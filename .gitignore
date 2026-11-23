@@ -56,3 +56,9 @@ __pycache__/
 /work/**/*dexdump*.txt
 /work/**/*-evidence.json
 /work/**/package-staged-*.txt
+
+# --- NX identity art sources (small; the overlay build needs them) ----------------------
+!/work/nx-identity/**/*.svg
+!/work/nx-identity/wallpaper/*.png
+!/work/nx-identity/overlay/res/**/*.png
+/work/nx-identity/*-after.png

@@ -9,6 +9,8 @@
 | `/system/product/overlay/NX1Cutout.apk`, `NXStatusBar.apk` | NX1 cutout and status-bar RROs |
 | `/system/product/overlay/config/config.xml` | Those RROs enabled by default, also after a factory reset |
 | `/system/priv-app/PackageInstaller/PackageInstaller.apk` | NX Installer (platform key). The stock `oat/` is removed. |
+| `/system/product/overlay/NXIdentity.apk` | NX squircle icon shape (`config_icon_mask`) and the NX default wallpaper (`../nx-identity/overlay`) |
+| `build.prop` in system, product, system_ext | NX OS identity: brand/manufacturer `NX`, model `NX1`, build number `NX OS 1.0 (CP3A…)`. Device and name props stay generic. Files keep the GSI's 0600 mode. |
 
 It then rewrites the canonical CN20260602 super: `product_a` is removed, `system_a` becomes the new image, and every
 other China partition stays byte-identical. Every injected file is checked byte-for-byte, along with owner, mode
@@ -32,3 +34,8 @@ update `INPUTS` if newer NX builds exist.
   `updated-package` record from packages.xml; the file on `/system` is NX Installer.
 
 Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (the previous NX super).
+
+## NX OS identity build (2026-11-24)
+
+- super expanded SHA-256 `13d49306fa6ce146c03ea44f5dc8dffa626e8f193c5895d82862f18be39e8e3b`, system `08e26990…`
+- Rollback to the 2026-11-23 super: `fastboot flash super out/previous/super-nx-prefix.sparse.img`

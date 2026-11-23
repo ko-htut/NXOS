@@ -9,6 +9,10 @@ rm /system/product/overlay/NX1Cutout.apk
 rm /system/product/overlay/NXStatusBar.apk
 rm /system/product/overlay/config/config.xml
 rm /system/priv-app/PackageInstaller/PackageInstaller.apk
+rm /system/product/overlay/NXIdentity.apk
+rm /system/build.prop
+rm /system/product/etc/build.prop
+rm /system/system_ext/etc/build.prop
 mkdir /system/media
 set_inode_field /system/media mode 040755
 set_inode_field /system/media uid 0
@@ -72,4 +76,32 @@ set_inode_field /system/priv-app/PackageInstaller/PackageInstaller.apk mode 0100
 set_inode_field /system/priv-app/PackageInstaller/PackageInstaller.apk uid 0
 set_inode_field /system/priv-app/PackageInstaller/PackageInstaller.apk gid 0
 ea_set -f selinux.label /system/priv-app/PackageInstaller/PackageInstaller.apk security.selinux
+cd /
+cd /system/product/overlay
+write in7.bin NXIdentity.apk
+set_inode_field /system/product/overlay/NXIdentity.apk mode 0100644
+set_inode_field /system/product/overlay/NXIdentity.apk uid 0
+set_inode_field /system/product/overlay/NXIdentity.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXIdentity.apk security.selinux
+cd /
+cd /system
+write in8.bin build.prop
+set_inode_field /system/build.prop mode 0100600
+set_inode_field /system/build.prop uid 0
+set_inode_field /system/build.prop gid 0
+ea_set -f selinux.label /system/build.prop security.selinux
+cd /
+cd /system/product/etc
+write in9.bin build.prop
+set_inode_field /system/product/etc/build.prop mode 0100600
+set_inode_field /system/product/etc/build.prop uid 0
+set_inode_field /system/product/etc/build.prop gid 0
+ea_set -f selinux.label /system/product/etc/build.prop security.selinux
+cd /
+cd /system/system_ext/etc
+write in10.bin build.prop
+set_inode_field /system/system_ext/etc/build.prop mode 0100600
+set_inode_field /system/system_ext/etc/build.prop uid 0
+set_inode_field /system/system_ext/etc/build.prop gid 0
+ea_set -f selinux.label /system/system_ext/etc/build.prop security.selinux
 cd /

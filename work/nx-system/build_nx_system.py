@@ -7,6 +7,8 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
   * /system/product/overlay/NX1Cutout.apk, NXStatusBar.apk    NX1 cutout + status bar RROs
   * /system/product/overlay/config/config.xml                 those RROs enabled by default
   * /system/priv-app/PackageInstaller/PackageInstaller.apk    NX Installer (stale oat removed)
+  * /system/product/overlay/NXIdentity.apk                    NX icon shape + default wallpaper RRO
+  * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
 
 Then the canonical CN20260602 super is rewritten (see ../nx-bootanim-gsi/build_super.py):
 product_a removed, system_a = the new image, every other China partition byte-identical.
@@ -38,6 +40,19 @@ INPUTS = {
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
+    "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
+}
+
+# NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
+NX_DISPLAY_ID = "NX OS 1.0 (CP3A.260905.010)"
+PROP_EDITS = {
+    "/system/build.prop": {"ro.product.system.brand": "NX", "ro.product.system.manufacturer": "NX",
+                           "ro.product.system.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID},
+    "/system/product/etc/build.prop": {"ro.product.product.brand": "NX", "ro.product.product.manufacturer": "NX",
+                                       "ro.product.product.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID},
+    "/system/system_ext/etc/build.prop": {"ro.product.system_ext.brand": "NX",
+                                          "ro.product.system_ext.manufacturer": "NX",
+                                          "ro.product.system_ext.model": "NX1"},
 }
 
 OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
@@ -45,6 +60,7 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
 <config>
     <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
     <overlay package="dev.nx1.overlay.systemui" enabled="true" />
+    <overlay package="dev.nx1.overlay.framework.identity" enabled="true" />
 </config>
 """
 
@@ -76,6 +92,30 @@ def debugfs(image, script_lines, work):
     return proc.stdout + proc.stderr
 
 
+def mode_of(path):
+    """The GSI ships its build.prop files as 0600; everything else NX adds is 0644."""
+    return "0600" if path in PROP_EDITS else "0644"
+
+
+def edit_props(image, work):
+    """Returns {path: local edited copy} for every build.prop in PROP_EDITS."""
+    edited = {}
+    for index, (path, edits) in enumerate(PROP_EDITS.items()):
+        text = run(E2FS / "debugfs", "-R", f"cat {path}", image)
+        assert "ro.build.fingerprint" in text or "ro.product" in text, path
+        lines, seen = text.split("\n"), set()
+        for i, line in enumerate(lines):
+            key = line.split("=", 1)[0]
+            if key in edits and not line.startswith("#"):
+                lines[i] = f"{key}={edits[key]}"
+                seen.add(key)
+        assert seen == set(edits), (path, set(edits) - seen)
+        local = work / f"prop{index}.txt"
+        local.write_text("\n".join(lines))
+        edited[path] = local
+    return edited
+
+
 def build_system(gsi, out_dir):
     work = out_dir / "work"
     work.mkdir(parents=True, exist_ok=True)
@@ -99,6 +139,8 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXStatusBar.apk": INPUTS["rro_statusbar"],
         "/system/product/overlay/config/config.xml": config,
         "/system/priv-app/PackageInstaller/PackageInstaller.apk": INPUTS["nx_installer"],
+        "/system/product/overlay/NXIdentity.apk": INPUTS["rro_identity"],
+        **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config"]
 
@@ -119,7 +161,7 @@ def build_system(gsi, out_dir):
         staged[path] = local
     for path, src in files.items():
         parent, name = path.rsplit("/", 1)
-        lines += [f"cd {parent}", f"write {staged[path]} {name}", f"set_inode_field {path} mode 0100644",
+        lines += [f"cd {parent}", f"write {staged[path]} {name}", f"set_inode_field {path} mode 0100{mode_of(path)[1:]}",
                   f"set_inode_field {path} uid 0", f"set_inode_field {path} gid 0",
                   f"ea_set -f {label} {path} security.selinux", "cd /"]
     debugfs(image, lines, work)
@@ -141,7 +183,7 @@ def build_system(gsi, out_dir):
                        capture_output=True, cwd=work, check=True)
         assert sha(dump) == sha(src), path
         stat = run(E2FS / "debugfs", "-R", f"stat {path}", image)
-        assert "Mode:  0644" in stat and "User:     0   Group:     0" in stat, path
+        assert f"Mode:  {mode_of(path)}" in stat and "User:     0   Group:     0" in stat, path
         assert "system_file" in run(E2FS / "debugfs", "-R", f"ea_list {path}", image), path
         checked[path] = sha(src)
     oat = run(E2FS / "debugfs", "-R", "ls /system/priv-app/PackageInstaller", image)

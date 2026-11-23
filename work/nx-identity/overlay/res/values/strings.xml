@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name" translatable="false">NX OS identity</string>
+    <!-- NX squircle, the same soft rounded square as the NX mascot. Stock: 8/100 corner rounded square. -->
+    <string name="nx_icon_mask" translatable="false">M50,0 C10,0 0,10 0,50 C0,90 10,100 50,100 C90,100 100,90 100,50 C100,10 90,0 50,0 Z</string>
+</resources>
