@@ -325,6 +325,10 @@ object NavBar {
         private var downY = 0f
         private var lastY = 0f
         private var sideways = false
+
+        /** Where the swipe started: over an app (live transition), on Home, or in NX Recents. */
+        private enum class Origin { APP, HOME, RECENTS }
+        private var origin = Origin.APP
         private var lift = 0f
         private var tracking = false
         private var started = false
@@ -363,9 +367,14 @@ object NavBar {
                     if (sideways) return true
                     if (!started && -lift > slop) {
                         started = true
-                        SwipeGesture.start(context)
+                        origin = when {
+                            NxRecents.isShowing -> Origin.RECENTS
+                            !QuickSwitch.appInFront(context) -> Origin.HOME
+                            else -> Origin.APP
+                        }
+                        if (origin == Origin.APP) SwipeGesture.start(context)
                     }
-                    if (started) SwipeGesture.update(-lift / (screenH * 0.45f))
+                    if (started && origin == Origin.APP) SwipeGesture.update(-lift / (screenH * 0.45f))
                     // "Holding" = the finger nearly stops for 120 ms; small jitter does not reset it.
                     if (abs(event.rawY - lastY) > 6 * density) {
                         lastY = event.rawY
@@ -387,6 +396,19 @@ object NavBar {
                         reset()
                         return true
                     }
+                    if (started && origin != Origin.APP) {
+                        when (origin) {
+                            // Pixel: swipe up in Recents goes Home.
+                            Origin.RECENTS -> if (-lift > HOME_LIFT_DP * density) home(context)
+                            // On Home there is no app to shrink: hold or a long swipe opens Recents.
+                            else -> if (holding || -lift > RECENTS_LIFT_DP * density) {
+                                performHapticFeedback(HapticFeedbackConstants.GESTURE_END)
+                                NxRecents.show(context)
+                            }
+                        }
+                        reset()
+                        return true
+                    }
                     val end = when {
                         !started -> null
                         vy < -FLING_HOME_DP * density -> SwipeGesture.End.HOME
@@ -402,7 +424,7 @@ object NavBar {
                 }
                 MotionEvent.ACTION_CANCEL -> {
                     removeCallbacks(pauseCheck)
-                    if (started) SwipeGesture.end(SwipeGesture.End.CANCEL)
+                    if (started && origin == Origin.APP) SwipeGesture.end(SwipeGesture.End.CANCEL)
                     reset()
                 }
             }

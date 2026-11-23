@@ -2,6 +2,8 @@
     <!-- Recents sits over the wallpaper, like NX Home, with a soft NX scrim drawn by the activity. -->
     <style name="NxRecentsTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
         <item name="android:windowShowWallpaper">true</item>
+        <!-- Translucent so NX Home stays drawn behind it during a swipe (the window flies into its icon). -->
+        <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:statusBarColor">@android:color/transparent</item>

@@ -48,6 +48,10 @@ object QuickSwitch {
         }
     }
 
+    /** True when an app (not Home, not NX Recents) is the top task. */
+    fun appInFront(context: Context): Boolean =
+        isAppInFront(context, SystemTasks.recents(context).firstOrNull()?.taskId)
+
     /** True when the top task is the newest recents entry (an app is showing, not Home). */
     private fun isAppInFront(context: Context, newest: Int?): Boolean {
         if (newest == null) return false

@@ -107,6 +107,10 @@ class MainActivity : FlutterActivity() {
             "requestHomeRole" -> requestHomeRole(result)
             "exportLayout" -> exportLayout(call, result)
             "importLayout" -> importLayout(result)
+            "reportIconBounds" -> {
+                IconBounds.set(call.arguments as? Map<*, *>)
+                result.success(null)
+            }
             "openAppInfo" -> openForPackage(call, result, Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
             "uninstallApp" -> openForPackage(call, result, Intent.ACTION_DELETE)
             "openWallpaperPicker" -> openWallpaperPicker(result)

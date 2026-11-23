@@ -57,6 +57,11 @@
                 <action android:name="android.service.notification.NotificationListenerService" />
             </intent-filter>
         </service>
+        <!-- Home icon bounds for NX Quickstep's "back into the icon" animation. -->
+        <provider
+            android:name=".IconBoundsProvider"
+            android:authorities="dev.nx1.home.iconbounds"
+            android:exported="true" />
     </application>
     <queries>
         <intent>

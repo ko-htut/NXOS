@@ -63,6 +63,12 @@ object NxRecents {
     fun hide() {
         current.get()?.finish()
     }
+
+    val isShowing: Boolean get() = current.get()?.isOpen == true
+
+    fun reveal() {
+        current.get()?.revealContent()
+    }
 }
 
 class RecentsActivity : Activity() {
@@ -77,12 +83,21 @@ class RecentsActivity : Activity() {
 
     private val ink = Color.parseColor("#18251E")
     private val mint = Color.parseColor("#216B48")
-    private val scrim = Color.parseColor("#D9F4F6F5")
+    private val scrim = Color.parseColor("#F2F4F6F5")
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         window.setDecorFitsSystemWindows(false)
-        setContentView(buildLayout())
+        content = buildLayout()
+        // Hidden while only transiently launched behind a swipe from an app; shown when NX Recents opens.
+        content.alpha = if (SwipeGesture.running) 0f else 1f
+        setContentView(content)
+    }
+
+    private lateinit var content: View
+
+    fun revealContent() {
+        if (content.alpha < 1f) content.animate().alpha(1f).setDuration(150).start()
     }
 
     override fun onResume() {
@@ -103,6 +118,7 @@ class RecentsActivity : Activity() {
             return
         }
         isOpen = true
+        if (!SwipeGesture.running) revealContent()
         NxRecents.attach(this)
         reload()
     }

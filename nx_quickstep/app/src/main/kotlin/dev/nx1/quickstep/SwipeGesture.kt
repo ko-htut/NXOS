@@ -41,6 +41,7 @@ object SwipeGesture {
     private const val RUNNER_ON_CANCELED = 2
     private const val CONTROLLER_FINISH = 2
     private const val MODE_CLOSING = 1
+    private const val ACTIVITY_TYPE_HOME = 2
 
     enum class End { HOME, RECENTS, CANCEL }
 
@@ -48,8 +49,12 @@ object SwipeGesture {
     private val emphasized = PathInterpolator(0.2f, 0f, 0f, 1f)
 
     private var active = false
+
+    /** A swipe transition is in progress (NX Recents keeps its content hidden meanwhile). */
+    val running: Boolean get() = active
     private var controller: IBinder? = null
     private var leashes: List<Pair<SurfaceControl, Rect>> = emptyList()
+    private var closingPackage: String? = null
     private var progress = 0f
     private var pendingEnd: End? = null
     private var screenW = 1
@@ -128,6 +133,14 @@ object SwipeGesture {
     }
 
     private fun animateOut(how: End) {
+        if (how == End.HOME) {
+            val icon = closingPackage?.let { iconBounds(it) }
+            Log.i(TAG, "home: $closingPackage icon=$icon")
+            if (icon != null && leashes.isNotEmpty()) {
+                animateIntoIcon(icon)
+                return
+            }
+        }
         val from = progress
         val to = when (how) { End.HOME -> 1.6f; End.RECENTS -> 0.82f; End.CANCEL -> 0f }
         val fadeTo = if (how == End.HOME) 0f else 1f
@@ -146,6 +159,57 @@ object SwipeGesture {
     private fun ValueAnimator.doOnEnd(block: () -> Unit) = addListener(object : android.animation.AnimatorListenerAdapter() {
         override fun onAnimationEnd(animation: android.animation.Animator) = block()
     })
+
+    /** The app's icon on the visible NX Home page or dock, in screen pixels, or null. */
+    private fun iconBounds(packageName: String): Rect? = runCatching {
+        val ctx = appContext ?: return null
+        val out = ctx.contentResolver.call(
+            android.net.Uri.parse("content://dev.nx1.home.iconbounds"), "bounds", packageName, null,
+        )
+        val r = out?.getIntArray("rect") ?: return null
+        Rect(r[0], r[1], r[2], r[3]).takeIf { it.width() > 0 && it.height() > 0 }
+    }.onFailure { Log.w(TAG, "icon bounds for $packageName failed", it) }.getOrNull()
+
+    /**
+     * Home: the window keeps its current shrink, then crops to a square, shrinks onto the app's NX Home icon and
+     * fades into it (the icon is drawn by NX Home underneath; NX Recents stays invisible during the swipe).
+     */
+    private fun animateIntoIcon(icon: Rect) {
+        val p0 = progress
+        val s0 = max(0.12f, 1f - 0.5f * min(p0, 1.6f))
+        val lift0 = screenH * 0.18f * p0
+        ValueAnimator.ofFloat(0f, 1f).apply {
+            duration = 340
+            interpolator = emphasized
+            addUpdateListener {
+                val t = it.animatedValue as Float
+                val tx = SurfaceControl.Transaction()
+                for ((leash, bounds) in leashes) {
+                    val w = bounds.width().toFloat()
+                    val h = bounds.height().toFloat()
+                    val side = min(w, h)
+                    val cropTop = (h - side) / 2f * t
+                    val cropBottom = h - (h - side) / 2f * t
+                    val sF = icon.width() / side
+                    val scale = s0 + (sF - s0) * t
+                    val x0 = bounds.left + (w - w * s0) / 2f
+                    val y0 = bounds.top + (h - h * s0) / 2f - lift0
+                    val xF = icon.left.toFloat() - (w - side) / 2f * sF
+                    val yF = icon.top.toFloat() - (h - side) / 2f * sF
+                    tx.setCrop(leash, Rect(0, cropTop.toInt(), w.toInt(), cropBottom.toInt()))
+                    tx.setScale(leash, scale, scale)
+                    tx.setPosition(leash, x0 + (xF - x0) * t, y0 + (yF - y0) * t)
+                    tx.setAlpha(leash, if (t < 0.7f) 1f else 1f - (t - 0.7f) / 0.3f)
+                    val r0 = 22f * (screenW / 360f)
+                    val rF = icon.width() * 0.3f
+                    setCornerRadius(tx, leash, (r0 + (rF - r0) * t) / scale)
+                }
+                tx.apply()
+            }
+            doOnEnd { finish(End.HOME) }
+            start()
+        }
+    }
 
     /** Scale the app around the screen centre and lift it with the gesture. */
     private fun apply(p: Float, alpha: Float) {
@@ -177,6 +241,7 @@ object SwipeGesture {
         controller = null
         if (how == End.HOME) NxRecents.goHomeOnNextOpen = true
         if (how == End.RECENTS) NxRecents.dismissOnNextOpen = false
+        if (how == End.RECENTS) main.post { NxRecents.reveal() }
         if (ctrl != null) {
             val data = Parcel.obtain()
             val reply = Parcel.obtain()
@@ -225,10 +290,12 @@ object SwipeGesture {
                     val ctrl = data.readStrongBinder()
                     val apps = runCatching { data.createTypedArray(targetCreator) }.getOrNull() ?: emptyArray()
                     val closing = apps.mapNotNull { target -> leashOf(target) }
+                    val pkg = apps.firstNotNullOfOrNull { target -> closingPackageOf(target) }
                     Log.i(TAG, "recents transition started: ${apps.size} targets, ${closing.size} closing")
                     main.post {
                         controller = ctrl
                         leashes = closing
+                        closingPackage = pkg
                         if (!active) {
                             // The finger already let go and the end was handled; just cancel cleanly.
                             controller = ctrl; active = true; finish(End.CANCEL); return@post
@@ -246,10 +313,26 @@ object SwipeGesture {
         }
     }
 
+    /** RemoteAnimationTarget.taskInfo.baseActivity of the closing app. */
+    private fun closingPackageOf(target: Any): String? = runCatching {
+        val cls = target.javaClass
+        if (cls.getField("mode").getInt(target) != MODE_CLOSING || isHome(target)) return null
+        val info = cls.getField("taskInfo").get(target) as? android.app.TaskInfo ?: return null
+        (info.baseActivity ?: info.topActivity)?.packageName
+    }.getOrNull()
+
+    /** Home itself (swipe started on NX Home) is never shrunk: it would be left floating over NX Recents. */
+    private fun isHome(target: Any): Boolean = runCatching {
+        val info = target.javaClass.getField("taskInfo").get(target) ?: return false
+        val field = Class.forName("android.app.TaskInfo").getDeclaredField("topActivityType")
+        field.isAccessible = true
+        field.getInt(info) == ACTIVITY_TYPE_HOME
+    }.getOrDefault(false)
+
     private fun leashOf(target: Any): Pair<SurfaceControl, Rect>? = runCatching {
         val cls = target.javaClass
         val mode = cls.getField("mode").getInt(target)
-        if (mode != MODE_CLOSING) return null
+        if (mode != MODE_CLOSING || isHome(target)) return null
         val leash = cls.getField("leash").get(target) as SurfaceControl
         val bounds = (cls.getField("screenSpaceBounds").get(target) as? Rect) ?: Rect(0, 0, screenW, screenH)
         leash to Rect(bounds)

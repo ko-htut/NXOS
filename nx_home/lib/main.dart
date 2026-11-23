@@ -1,3 +1,4 @@
+import 'nx_icon_anchor.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
@@ -1098,67 +1099,88 @@ class _LauncherScreenState extends State<LauncherScreen>
   }
 
   @override
-  Widget build(BuildContext context) => PopScope(
-    canPop: false,
-    onPopInvokedWithResult: (didPop, result) {
-      if (didPop) return;
-      if (_drawer) {
-        _home();
-      } else if (_page != 0) {
-        _showPage(0);
-      }
-    },
-    child: AnnotatedRegion<SystemUiOverlayStyle>(
-      value: _barStyle,
-      child: Scaffold(
-        backgroundColor: _loading || _error != null ? _bg : Colors.transparent,
-        body: Stack(
-          fit: StackFit.expand,
-          children: [
-            if (!_loading && _error == null) _wallpaperContrast(),
-            SafeArea(
-              // Generic ROMs can report a smaller inset than the NX1 cutout.
-              minimum: const EdgeInsets.only(top: 64),
-              child: _loading
-                  ? const Center(child: CircularProgressIndicator())
-                  : _error != null
-                  ? Center(
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
+  Widget build(BuildContext context) {
+    _scheduleIconReport(context);
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) return;
+        if (_drawer) {
+          _home();
+        } else if (_page != 0) {
+          _showPage(0);
+        }
+      },
+      child: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: _barStyle,
+        child: Scaffold(
+          backgroundColor: _loading || _error != null
+              ? _bg
+              : Colors.transparent,
+          body: Stack(
+            fit: StackFit.expand,
+            children: [
+              if (!_loading && _error == null) _wallpaperContrast(),
+              SafeArea(
+                // Generic ROMs can report a smaller inset than the NX1 cutout.
+                minimum: const EdgeInsets.only(top: 64),
+                child: _loading
+                    ? const Center(child: CircularProgressIndicator())
+                    : _error != null
+                    ? Center(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Text(_error!),
+                            const SizedBox(height: 16),
+                            FilledButton(
+                              onPressed: _load,
+                              child: Text(_s.tryAgain),
+                            ),
+                          ],
+                        ),
+                      )
+                    : Stack(
+                        fit: StackFit.expand,
                         children: [
-                          Text(_error!),
-                          const SizedBox(height: 16),
-                          FilledButton(
-                            onPressed: _load,
-                            child: Text(_s.tryAgain),
+                          Offstage(
+                            offstage: _drawer && !_drawerDragOut,
+                            child: _wakeHomeView(),
                           ),
+                          if (_drawer)
+                            IgnorePointer(
+                              ignoring: _drawerDragOut,
+                              child: AnimatedOpacity(
+                                opacity: _drawerDragOut ? 0 : 1,
+                                duration: const Duration(milliseconds: 150),
+                                child: _drawerView(),
+                              ),
+                            ),
                         ],
                       ),
-                    )
-                  : Stack(
-                      fit: StackFit.expand,
-                      children: [
-                        Offstage(
-                          offstage: _drawer && !_drawerDragOut,
-                          child: _wakeHomeView(),
-                        ),
-                        if (_drawer)
-                          IgnorePointer(
-                            ignoring: _drawerDragOut,
-                            child: AnimatedOpacity(
-                              opacity: _drawerDragOut ? 0 : 1,
-                              duration: const Duration(milliseconds: 150),
-                              child: _drawerView(),
-                            ),
-                          ),
-                      ],
-                    ),
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+  }
+
+  /// Tells NX Quickstep where the visible icons are (its "back into the icon"
+  /// Home animation). Only changes are sent.
+  void _scheduleIconReport(BuildContext context) {
+    final media = MediaQuery.of(context);
+    final covered = !(ModalRoute.of(context)?.isCurrent ?? true);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      IconAnchors.report(
+        page: _page,
+        visible: !_drawer && !covered,
+        screen: media.size,
+        pixelRatio: media.devicePixelRatio,
+      );
+    });
+  }
 
   Widget _wallpaperContrast() {
     final tint = _status.darkWallpaperText ? Colors.white : Colors.black;
@@ -1454,7 +1476,12 @@ class _LauncherScreenState extends State<LauncherScreen>
         data: _AppDrag(page, app),
         label: app.label,
         icon: _icon(app, size: 32, padded: false),
-        child: _tile(app, large: columns == 3, draggable: true),
+        child: _tile(
+          app,
+          large: columns == 3,
+          draggable: true,
+          anchorPage: page,
+        ),
       );
     }
     return Padding(
@@ -1746,7 +1773,11 @@ class _LauncherScreenState extends State<LauncherScreen>
           child: Center(
             child: app == null
                 ? const SizedBox.shrink()
-                : _icon(app, size: 46, padded: false),
+                : IconAnchor(
+                    packageName: app.packageName,
+                    page: IconAnchors.dockPage,
+                    child: _icon(app, size: 46, padded: false),
+                  ),
           ),
         ),
       ),
@@ -1908,6 +1939,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     bool draggable = false,
     bool? workspace,
     int labelLines = 1,
+    int? anchorPage,
   }) => Semantics(
     button: true,
     label: _badges.packages.contains(app.packageName)
@@ -1924,7 +1956,14 @@ class _LauncherScreenState extends State<LauncherScreen>
         padding: const EdgeInsets.symmetric(horizontal: 2, vertical: 4),
         child: Column(
           children: [
-            _icon(app, size: large ? 50 : 44),
+            if (anchorPage == null)
+              _icon(app, size: large ? 50 : 44)
+            else
+              IconAnchor(
+                packageName: app.packageName,
+                page: anchorPage,
+                child: _icon(app, size: large ? 50 : 44),
+              ),
             const SizedBox(height: 4),
             Text(
               app.label,
