@@ -1,0 +1,8 @@
+<overlay>
+    <item target="dimen/common_tile_default_active_tile_corner_radius" value="@dimen/nx_tile_corner" />
+    <item target="dimen/common_tile_default_inactive_tile_corner_radius" value="@dimen/nx_tile_corner" />
+    <item target="dimen/common_tile_default_active_icon_corner_radius" value="@dimen/nx_tile_icon_corner" />
+    <item target="dimen/common_tile_default_inactive_icon_corner_radius" value="@dimen/nx_tile_icon_corner" />
+    <item target="dimen/notification_corner_radius" value="@dimen/nx_notification_corner" />
+    <item target="dimen/notification_scrim_corner_radius" value="@dimen/nx_scrim_corner" />
+</overlay>

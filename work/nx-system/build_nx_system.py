@@ -7,7 +7,8 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
   * /system/product/overlay/NX1Cutout.apk, NXStatusBar.apk    NX1 cutout + status bar RROs
   * /system/product/overlay/config/config.xml                 those RROs enabled by default
   * /system/priv-app/PackageInstaller/PackageInstaller.apk    NX Installer (stale oat removed)
-  * /system/product/overlay/NXIdentity.apk                    NX icon shape + default wallpaper RRO
+  * /system/product/overlay/NXIdentity.apk                    NX icon shape + default home/lock wallpaper RRO
+  * /system/product/overlay/NXShade.apk                       NX quick settings / notification corners RRO
   * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
 
 Then the canonical CN20260602 super is rewritten (see ../nx-bootanim-gsi/build_super.py):
@@ -41,6 +42,7 @@ INPUTS = {
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
     "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
+    "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
@@ -61,6 +63,7 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
     <overlay package="dev.nx1.overlay.systemui" enabled="true" />
     <overlay package="dev.nx1.overlay.framework.identity" enabled="true" />
+    <overlay package="dev.nx1.overlay.systemui.shade" enabled="true" />
 </config>
 """
 
@@ -140,6 +143,7 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/config/config.xml": config,
         "/system/priv-app/PackageInstaller/PackageInstaller.apk": INPUTS["nx_installer"],
         "/system/product/overlay/NXIdentity.apk": INPUTS["rro_identity"],
+        "/system/product/overlay/NXShade.apk": INPUTS["rro_shade"],
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config"]

@@ -62,3 +62,5 @@ __pycache__/
 !/work/nx-identity/wallpaper/*.png
 !/work/nx-identity/overlay/res/**/*.png
 /work/nx-identity/*-after.png
+!/work/nx-shade/theme-before.json
+/work/nx-shade/*.png

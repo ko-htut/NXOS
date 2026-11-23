@@ -4,4 +4,5 @@
     <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
     <overlay package="dev.nx1.overlay.systemui" enabled="true" />
     <overlay package="dev.nx1.overlay.framework.identity" enabled="true" />
+    <overlay package="dev.nx1.overlay.systemui.shade" enabled="true" />
 </config>

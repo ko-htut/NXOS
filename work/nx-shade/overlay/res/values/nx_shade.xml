@@ -1,0 +1,9 @@
+<resources>
+    <string name="app_name" translatable="false">NX shade</string>
+    <!-- NX soft cards: one corner for every tile and notification, close to NX Home's 18-26dp cards.
+         Stock: active tile 24dp, inactive tile 50dp pill, icons 16dp, notifications 28dp, scrim 32dp. -->
+    <dimen name="nx_tile_corner">22dp</dimen>
+    <dimen name="nx_tile_icon_corner">14dp</dimen>
+    <dimen name="nx_notification_corner">22dp</dimen>
+    <dimen name="nx_scrim_corner">26dp</dimen>
+</resources>

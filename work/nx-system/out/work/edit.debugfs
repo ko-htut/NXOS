@@ -10,6 +10,7 @@ rm /system/product/overlay/NXStatusBar.apk
 rm /system/product/overlay/config/config.xml
 rm /system/priv-app/PackageInstaller/PackageInstaller.apk
 rm /system/product/overlay/NXIdentity.apk
+rm /system/product/overlay/NXShade.apk
 rm /system/build.prop
 rm /system/product/etc/build.prop
 rm /system/system_ext/etc/build.prop
@@ -84,22 +85,29 @@ set_inode_field /system/product/overlay/NXIdentity.apk uid 0
 set_inode_field /system/product/overlay/NXIdentity.apk gid 0
 ea_set -f selinux.label /system/product/overlay/NXIdentity.apk security.selinux
 cd /
+cd /system/product/overlay
+write in8.bin NXShade.apk
+set_inode_field /system/product/overlay/NXShade.apk mode 0100644
+set_inode_field /system/product/overlay/NXShade.apk uid 0
+set_inode_field /system/product/overlay/NXShade.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXShade.apk security.selinux
+cd /
 cd /system
-write in8.bin build.prop
+write in9.bin build.prop
 set_inode_field /system/build.prop mode 0100600
 set_inode_field /system/build.prop uid 0
 set_inode_field /system/build.prop gid 0
 ea_set -f selinux.label /system/build.prop security.selinux
 cd /
 cd /system/product/etc
-write in9.bin build.prop
+write in10.bin build.prop
 set_inode_field /system/product/etc/build.prop mode 0100600
 set_inode_field /system/product/etc/build.prop uid 0
 set_inode_field /system/product/etc/build.prop gid 0
 ea_set -f selinux.label /system/product/etc/build.prop security.selinux
 cd /
 cd /system/system_ext/etc
-write in10.bin build.prop
+write in11.bin build.prop
 set_inode_field /system/system_ext/etc/build.prop mode 0100600
 set_inode_field /system/system_ext/etc/build.prop uid 0
 set_inode_field /system/system_ext/etc/build.prop gid 0

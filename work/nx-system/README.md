@@ -10,6 +10,7 @@
 | `/system/product/overlay/config/config.xml` | Those RROs enabled by default, also after a factory reset |
 | `/system/priv-app/PackageInstaller/PackageInstaller.apk` | NX Installer (platform key). The stock `oat/` is removed. |
 | `/system/product/overlay/NXIdentity.apk` | NX squircle icon shape (`config_icon_mask`) and the NX default wallpaper (`../nx-identity/overlay`) |
+| `/system/product/overlay/NXShade.apk` | NX quick settings tiles (22dp, icons 14dp) and notification corners (22dp / scrim 26dp), `../nx-shade/overlay` |
 | `build.prop` in system, product, system_ext | NX OS identity: brand/manufacturer `NX`, model `NX1`, build number `NX OS 1.0 (CP3A…)`. Device and name props stay generic. Files keep the GSI's 0600 mode. |
 
 It then rewrites the canonical CN20260602 super: `product_a` is removed, `system_a` becomes the new image, and every
@@ -39,3 +40,10 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
 
 - super expanded SHA-256 `13d49306fa6ce146c03ea44f5dc8dffa626e8f193c5895d82862f18be39e8e3b`, system `08e26990…`
 - Rollback to the 2026-11-23 super: `fastboot flash super out/previous/super-nx-prefix.sparse.img`
+
+## NX shade build (2026-11-24, flashed)
+
+- super expanded SHA-256 `49621b668774d4b58e3d99fb33daa641dc6f44d63cdf734331d2f8b362145462`; adds NXShade and the NX lock
+  wallpaper default (NXIdentity 1.1). Rollback: `out/previous-2026-11-24a/super-nx-prefix.sparse.img`.
+- The NX green system color is a runtime setting (`theme_customization_overlay_packages`: preset `FF216B48`,
+  `TONAL_SPOT`). After a factory reset Monet derives green from the NX default wallpaper instead.
