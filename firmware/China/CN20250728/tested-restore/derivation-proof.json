@@ -1,0 +1,349 @@
+{
+  "plan": {
+    "schema": "nx1-cn-clean-target-A-build-plan-v1",
+    "offline_only": true,
+    "builder_sha256": "a9bfdf9c70817cce6514e232566b116990b660be57fe8e7c696f3b1343829d43",
+    "archive_sha256": "7d2947e35cab81852b0f20e30b157bd5b9570a4f6cd5117c59be10c0d7b4af16",
+    "source_raw_super_sha256": "75577b5fddadc4a579dff91837af969420b794a72972a150a386b37480ec45e4",
+    "source_b_manifest_sha256": "8255fbbbc8510874709fe38ed7d6f3547bb1d188cf67873636d24095a31d02fc",
+    "whole_seven_source_proof_sha256": "1f2cdb949dd59c09db68d12407090383601c4c3557c3ea8f4ac5cff84d894461",
+    "frozen_validator_sha256": "066175647ca3854a7d53ab5632e2569ec7e14326cbe12d9428154124be06bc73",
+    "source_geometry_sha256": "a797e50acc7aed7027d6de98620698281edbe05974b2b81f58504a608a410bf8",
+    "source_vab_flag": 1,
+    "target_boot_slot": "a",
+    "source_boot_slot": "donor_b",
+    "all_payloads_from_validated_slot1_B": true,
+    "maps": {
+      "odm_dlkm_a": {
+        "bytes": 348160,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            348160,
+            0,
+            1048576
+          ]
+        ]
+      },
+      "odm_dlkm_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      },
+      "product_a": {
+        "bytes": 188674048,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            188674048,
+            0,
+            2097152
+          ]
+        ]
+      },
+      "product_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      },
+      "system_a": {
+        "bytes": 1105928192,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            1068437504,
+            0,
+            191889408
+          ],
+          [
+            1068437504,
+            700416,
+            0,
+            1396736
+          ],
+          [
+            1069137920,
+            1118208,
+            0,
+            190771200
+          ],
+          [
+            1070256128,
+            2158592,
+            0,
+            1260326912
+          ],
+          [
+            1072414720,
+            143360,
+            0,
+            1269682176
+          ],
+          [
+            1072558080,
+            999424,
+            0,
+            1968226304
+          ],
+          [
+            1073557504,
+            385024,
+            0,
+            2257199104
+          ],
+          [
+            1073942528,
+            31985664,
+            0,
+            2270261248
+          ]
+        ]
+      },
+      "system_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      },
+      "system_dlkm_a": {
+        "bytes": 7196672,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            7196672,
+            0,
+            1262485504
+          ]
+        ]
+      },
+      "system_dlkm_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      },
+      "system_ext_a": {
+        "bytes": 698445824,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            698400768,
+            0,
+            1269825536
+          ],
+          [
+            698400768,
+            45056,
+            0,
+            2302246912
+          ]
+        ]
+      },
+      "system_ext_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      },
+      "vendor_a": {
+        "bytes": 287973376,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            287973376,
+            0,
+            1969225728
+          ]
+        ]
+      },
+      "vendor_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      },
+      "vendor_dlkm_a": {
+        "bytes": 12677120,
+        "attributes": 1,
+        "group": "main_a",
+        "extents": [
+          [
+            0,
+            12677120,
+            0,
+            2257584128
+          ]
+        ]
+      },
+      "vendor_dlkm_b": {
+        "bytes": 0,
+        "attributes": 1,
+        "group": "main_b",
+        "extents": []
+      }
+    },
+    "source_to_target_boot_files": [
+      {
+        "target_file": "boot_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/boot_b.img",
+        "archive_member": "boot_b.img",
+        "bytes": 67108864,
+        "sha256": "25604c695701fa1f58acfbe011ec5c26183ce181c8793749e09548fa372ffd7c",
+        "archive_crc32": "20420FBC"
+      },
+      {
+        "target_file": "vendor_boot_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/vendor_boot_b.img",
+        "archive_member": "vendor_boot_b.img",
+        "bytes": 67108864,
+        "sha256": "6f5dd2eb67a251dca628b18befdedf39a2cb7fec5a08af3d7e0981d9332ae128",
+        "archive_crc32": "96217106"
+      },
+      {
+        "target_file": "init_boot_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/init_boot_b.img",
+        "archive_member": "init_boot_b.img",
+        "bytes": 8388608,
+        "sha256": "43d27a2b27802e9d002d2419a9a94ade17fe445e09547c9ef80cc53ccc1239b1",
+        "archive_crc32": "BA7F99F0"
+      },
+      {
+        "target_file": "dtbo_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/dtbo_b.img",
+        "archive_member": "dtbo_b.img",
+        "bytes": 8388608,
+        "sha256": "888bdfb45283725fb7d70fa7fcb745c24d8736d9e107c755d73d41d99f716fba",
+        "archive_crc32": "026B5779"
+      },
+      {
+        "target_file": "vbmeta_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/vbmeta_b.img",
+        "archive_member": "vbmeta_b.img",
+        "bytes": 8388608,
+        "sha256": "9aca8223171674974ce95d10d5f0822d7851f2839ce4c2038a9140cf3a00d95a",
+        "archive_crc32": "67C4EB7B"
+      },
+      {
+        "target_file": "vbmeta_system_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/vbmeta_system_b.img",
+        "archive_member": "vbmeta_system_b.img",
+        "bytes": 8388608,
+        "sha256": "9719eff601cf5c370677e253a202faa0d09a7de9214b70279824d8b7222af396",
+        "archive_crc32": "B9FF2DD8"
+      },
+      {
+        "target_file": "vbmeta_vendor_a.img",
+        "source_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/authenticated-b-extracted/vbmeta_vendor_b.img",
+        "archive_member": "vbmeta_vendor_b.img",
+        "bytes": 8388608,
+        "sha256": "e27754ecb43c54aad8e9df0379b564287efadb80baceb99f8bbbb0ea3e98fe3d",
+        "archive_crc32": "7FC1A73E"
+      }
+    ],
+    "metadata_windows": [
+      {
+        "offset": 12288,
+        "bytes": 65536,
+        "source_sha256": "18c8baeb6593808ef9f5006149df9c489e64ff4af2a08220beaa3b714643c971",
+        "new_sha256": "da7562c2845f472383176958083324471a5bd477953db2f5e1ae6e11db072a9f"
+      },
+      {
+        "offset": 77824,
+        "bytes": 65536,
+        "source_sha256": "8e1b291add36a5fdc01b67b5d4fa699d3988fca5f2f14c9ddd86b69db54744d5",
+        "new_sha256": "da7562c2845f472383176958083324471a5bd477953db2f5e1ae6e11db072a9f"
+      },
+      {
+        "offset": 143360,
+        "bytes": 65536,
+        "source_sha256": "18c8baeb6593808ef9f5006149df9c489e64ff4af2a08220beaa3b714643c971",
+        "new_sha256": "da7562c2845f472383176958083324471a5bd477953db2f5e1ae6e11db072a9f"
+      },
+      {
+        "offset": 208896,
+        "bytes": 65536,
+        "source_sha256": "18c8baeb6593808ef9f5006149df9c489e64ff4af2a08220beaa3b714643c971",
+        "new_sha256": "da7562c2845f472383176958083324471a5bd477953db2f5e1ae6e11db072a9f"
+      },
+      {
+        "offset": 274432,
+        "bytes": 65536,
+        "source_sha256": "8e1b291add36a5fdc01b67b5d4fa699d3988fca5f2f14c9ddd86b69db54744d5",
+        "new_sha256": "da7562c2845f472383176958083324471a5bd477953db2f5e1ae6e11db072a9f"
+      },
+      {
+        "offset": 339968,
+        "bytes": 65536,
+        "source_sha256": "18c8baeb6593808ef9f5006149df9c489e64ff4af2a08220beaa3b714643c971",
+        "new_sha256": "da7562c2845f472383176958083324471a5bd477953db2f5e1ae6e11db072a9f"
+      }
+    ],
+    "normalized_block_device_alignment": {
+      "old": 1048576,
+      "new": 4096,
+      "offset": 0,
+      "reason": "All selected physical offsets and lengths are4KiB aligned"
+    },
+    "physical_payload_edits_permitted": false,
+    "plan_validated_all_three_slots_by_frozen_parser": true,
+    "images_written": false,
+    "original_phone_compatibility_established": false,
+    "manufacturer_trust_established": false
+  },
+  "byte_change_audit": {
+    "source_sha256": "75577b5fddadc4a579dff91837af969420b794a72972a150a386b37480ec45e4",
+    "derived_sha256": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+    "outside_metadata_source_sha256": "392ead1e6a167ba4b123b53d123418e52eee4cf16edcc10b8329a107a4dda033",
+    "outside_metadata_derived_sha256": "392ead1e6a167ba4b123b53d123418e52eee4cf16edcc10b8329a107a4dda033",
+    "outside_metadata_byte_identical": true,
+    "changed_metadata_windows": [
+      {
+        "offset": 12288,
+        "bytes": 65536,
+        "changed_bytes": 199
+      },
+      {
+        "offset": 77824,
+        "bytes": 65536,
+        "changed_bytes": 320
+      },
+      {
+        "offset": 143360,
+        "bytes": 65536,
+        "changed_bytes": 199
+      },
+      {
+        "offset": 208896,
+        "bytes": 65536,
+        "changed_bytes": 199
+      },
+      {
+        "offset": 274432,
+        "bytes": 65536,
+        "changed_bytes": 320
+      },
+      {
+        "offset": 339968,
+        "bytes": 65536,
+        "changed_bytes": 199
+      }
+    ]
+  },
+  "source_super_unchanged": true,
+  "source_images_modified": false,
+  "payload_bytes_repacked": false
+}

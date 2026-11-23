@@ -1,0 +1,1022 @@
+--------- beginning of system
+11-16 22:24:47.097 17199 17199 E LoadedApk: Unable to instantiate appComponentFactory
+11-16 22:24:47.097 17199 17199 E LoadedApk: java.lang.ClassNotFoundException: Didn't find class "com.mediatek.camera.Camera" on path: DexPathList[[zip file "/data/app/~~5mAt6XgO3wfoD371G36F2g==/com.mediatek.camera-oOMTx524qv2uYna6D9pMjw==/base.apk"],nativeLibraryDirectories=[/data/app/~~5mAt6XgO3wfoD371G36F2g==/com.mediatek.camera-oOMTx524qv2uYna6D9pMjw==/lib/arm64, /system/lib64, /system/system_ext/lib64]]
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.LoadedApk.createAppFactory(LoadedApk.java:299)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1169)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1265)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.LoadedApk.getResourcesInner(LoadedApk.java:1547)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.LoadedApk.getResources(LoadedApk.java:1525)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3876)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3866)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8218)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2775)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.os.Looper.loop(Looper.java:398)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at android.app.ActivityThread.main(ActivityThread.java:9569)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at java.lang.reflect.Method.invoke(Native Method)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-16 22:24:47.097 17199 17199 E LoadedApk: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:918)
+11-16 22:24:47.103 17199 17199 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.mediatek.camera/cache
+11-16 22:24:47.137 17199 17219 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 22:24:47.335 17199 17199 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+--------- beginning of main
+11-16 22:26:15.623 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:15.720 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:15.823 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:15.923 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.021 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.121 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.223 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.323 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.425 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.523 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.624 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.722 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.823 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:16.924 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.022 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.124 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.224 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.326 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.388 17199 17199 W ThermalThrottle: type=1400 audit(0.0:23595): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:26:17.392 17199 17252 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:26:17.424 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.524 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.626 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.725 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.827 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:17.927 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.024 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.125 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.225 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.325 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.425 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.527 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.627 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.724 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.825 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:18.922 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.023 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.126 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.228 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.321 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.427 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.522 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.628 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.724 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.823 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:19.924 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.024 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.125 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.224 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.325 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.424 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.526 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.627 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.726 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.825 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:20.926 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.027 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.127 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.226 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.326 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.429 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.526 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.624 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.731 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.827 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:21.922 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.028 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.128 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.229 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.330 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.392 17199 17199 W ThermalThrottle: type=1400 audit(0.0:23596): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:26:22.396 17199 17252 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:26:22.429 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.529 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.629 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.729 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.829 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:22.922 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.026 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.128 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.228 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.328 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.429 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.529 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.624 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.723 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.825 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:23.926 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.026 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.129 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.228 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.328 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.430 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.527 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.629 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.722 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.822 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:24.926 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.023 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.128 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.230 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.329 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.428 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.531 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.626 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.724 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.825 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:25.827 17199 17199 D CamAp_CameraActivity: enableKeepScreenOn enabled false
+11-16 22:26:25.832 17199 17199 D CamAp_CameraActivity: handleMessage what = 1 arg1 = 0
+11-16 22:26:25.835 17199 17199 I CamAp_CameraAppUI: mCurrentCameraId=0
+11-16 22:26:25.835 17199 17199 I CamAp_ModeManager: [onCameraSelected], switch to camera:1
+11-16 22:26:25.835 17199 17199 D CamAp_CameraAppUI: applyAllUIEnabledImmediately + enabled false
+11-16 22:26:25.836 17199 17199 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:26:25.837 17199 17251 I CamAp_PhotoMode: [onCameraSelected] ,new id:1,current id:0
+11-16 22:26:25.837 17199 17251 D CamAp_PhotoMode: [canSelectCamera] +: true
+11-16 22:26:25.837 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled + enabled false
+11-16 22:26:25.837 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:26:25.837 17199 17251 D CamAp_ModePickerManager: onPreviewStarted  previewCameraId 1
+11-16 22:26:25.838 17199 17251 I CamAp_PhotoDevice2Controller: [closeCamera] + sync = true current state : CAMERA_OPENED
+11-16 22:26:25.838 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_CLOSING old =CAMERA_OPENED
+11-16 22:26:25.838 17199 17235 I CamAp_API2-Handler-0: [abortCaptures]+, pending time = 0ms.
+11-16 22:26:25.873 17199 17235 I CamAp_API2-Handler-0: [abortCaptures]-, executing time = 34ms.
+11-16 22:26:25.873 17199 17251 D CamAp_SettingManager-0: [updateModeDeviceStateToSetting] mode:PhotoMode,state:closed
+11-16 22:26:25.873 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState14646041, mInControlling:false
+11-16 22:26:25.873 17199 17251 D CamAp_Focus-0: [updateModeDeviceState] + newState = closed,mLastModeDeviceState = previewing
+11-16 22:26:25.873 17199 17251 D CamAp_Focus-0: [updateModeDeviceState] - mNeedPlayFocusSound = true,mNeedShowFocusUi = true
+11-16 22:26:25.873 17199 17251 D CamAp_Exposure-0: [updateModeDeviceState] + newState = closed,mLastModeState = previewing
+11-16 22:26:25.873 17199 17251 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState closed
+11-16 22:26:25.873 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState14646041
+11-16 22:26:25.873 17199 17251 D CamAp_PhotoDevice2Controller: [closeCamera] doCloseCamera(sync) +
+11-16 22:26:25.873 17199 17235 D CamAp_DeviceMgr2: handle close camera msg +
+11-16 22:26:25.974 17199 17235 D CamAp_DeviceMgr2: handle close camera msg -
+11-16 22:26:25.975 17199 17251 D CamAp_PhotoDevice2Controller: [closeCamera] doCloseCamera(sync) -
+11-16 22:26:25.975 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_UNKNOWN old =CAMERA_CLOSING
+11-16 22:26:25.975 17199 17251 D CamAp_PhotoDevice2Controller: [updatePreviewSurface] surfaceHolder = null state = CAMERA_UNKNOWN, session :null, mNeedSubSectionInitSetting:false
+11-16 22:26:25.975 17199 17251 D CamAp_CaptureSurface: [releaseCaptureSurface], mImageReaderManager
+11-16 22:26:25.975 17199 17251 D CamAp_ImageReaderManager: [releaseImageReader] release ImageReader = android.media.ImageReader@f249c8b width = 5184 height = 3888
+11-16 22:26:25.975 17199 17251 E ConsumerBase: [ImageReader-5184x3888f21m5-17199-1] abandonLocked: ConsumerBase is abandoned!
+11-16 22:26:25.975 17199 17251 D CamAp_CaptureSurface: [releaseCaptureSurface], mImageReaderManager
+11-16 22:26:25.976 17199 17251 D CamAp_ImageReaderManager: [releaseImageReader] release ImageReader = android.media.ImageReader@ebbea26 width = 192 height = 144
+11-16 22:26:25.976 17199 17251 E ConsumerBase: [ImageReader-192x144f23m5-17199-2] abandonLocked: ConsumerBase is abandoned!
+11-16 22:26:25.976 17199 17251 D CamAp_PhotoDevice2Controller: [updatePreviewSurface] surfaceHolder = null state = CAMERA_UNKNOWN, session :null, mNeedSubSectionInitSetting:false
+11-16 22:26:25.976 17199 17251 I CamAp_PhotoDevice2Controller: [closeCamera] -
+11-16 22:26:25.976 17199 17251 D CamAp_SettingManager-0: [unbindMode] modeKey:com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:25.976 17199 17251 D CamAp_SettingManager-0: [postRestriction], key_ais:key_ais post relation.
+11-16 22:26:25.976 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction14646041, mInControlling:false
+11-16 22:26:25.976 17199 17251 D CamAp_SceneMode: [overrideValues], headerKey:key_ais, currentValue:null, supportValues:null
+11-16 22:26:25.976 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction14646041
+11-16 22:26:25.976 17199 17251 D CamAp_Focus-0: [onModeClosed]
+11-16 22:26:25.977 17199 17251 D CamAp_SettingManager-0: [postRestriction], key_focus:focus unlock post relation.
+11-16 22:26:25.977 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction14646041, mInControlling:false
+11-16 22:26:25.977 17199 17251 D CamAp_Exposure-0: [overrideValues] + headerKey = key_focus ,currentValue = exposure-lock,supportValues [false]
+11-16 22:26:25.977 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction14646041
+11-16 22:26:25.977 17199 17251 D CamAp_SettingManager-0: [postRestriction], key_focus:focus unlock post relation.
+11-16 22:26:25.977 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction14646041, mInControlling:false
+11-16 22:26:25.977 17199 17251 D CamAp_Flash: [overrideValues] headerKey = key_focus ,currentValue = null,supportValues = null
+11-16 22:26:25.977 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction14646041
+11-16 22:26:25.978 17199 17251 D CamAp_SelfTimer: onModeClosed modeKey :com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:25.978 17199 17251 V CamAp_ExposureCaptureRequestConfigure: [updateEv] + value = 0
+11-16 22:26:25.978 17199 17251 V CamAp_ExposureCaptureRequestConfigure: [updateEv] -
+11-16 22:26:25.978 17199 17251 D CamAp_FaceDetection: [onModeClosed] modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:25.978 17199 17251 D CamAp_VideoQuality: onModeClosed
+11-16 22:26:25.978 17199 17251 D CamAp_FlashRequestConfigure: [changeFlashToTorchByAeState] + needChange = false,mAeState = 4
+11-16 22:26:25.978 17199 17251 D CamAp_FlashRequestConfigure: [changeFlashToTorchByAeState] - mNeedChangeFlashModeToTorch = false
+11-16 22:26:25.978 17199 17251 I CamAp_SettingManager-0: [unInit]+, mInitialized:true
+11-16 22:26:25.979 17199 17251 D CamAp_SettingAccessManager: [startControl]
+11-16 22:26:25.979 17199 17251 D CamAp_SettingAccessManager: [startControl], mActiveAccessCount:0
+11-16 22:26:25.979 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.zsd.ZSDSettingView@ae1c498
+11-16 22:26:25.980 17199 17251 D CamAp_Zoom-0: [unInit] zoom: com.mediatek.camera.feature.setting.zoom.Zoom@4ff37de, Gesture: com.mediatek.camera.feature.setting.zoom.Zoom$ZoomGestureImpl@7649dbf
+11-16 22:26:25.981 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.ais.AISSettingView@1015035
+11-16 22:26:25.981 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.eis.EISSettingView@5c91699
+11-16 22:26:25.981 17199 17251 D CamAp_Focus-0: [removeViewEntry]
+11-16 22:26:25.981 17199 17251 D CamAp_Focus-0: [unInit]+
+11-16 22:26:25.982 17199 17251 D CamAp_Focus-0: [unInit]-
+11-16 22:26:25.982 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.antiflicker.AntiFlickerSettingView@3fb7386
+11-16 22:26:25.983 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.line.LineSettingView@ee73447
+11-16 22:26:25.983 17199 17251 D CamAp_Line: unInit
+11-16 22:26:25.983 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.iso.ISOSettingView@b7a9244
+11-16 22:26:25.983 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.selftimer.SelfTimerSettingView@592f2d
+11-16 22:26:25.983 17199 17251 D CamAp_SelfTimerSoundManager: [release]
+11-16 22:26:25.983 17199 17251 D CamAp_SelfTimer: [initSelfTimerResBySwitch] is off
+11-16 22:26:25.983 17199 17251 D CamAp_SelfTimer: [removeViewEntry]
+11-16 22:26:25.983 17199 17251 D CamAp_SelfTimerSoundManager: [release]
+11-16 22:26:25.984 17199 17251 D CamAp_NoiseReduction: [uninit] com.mediatek.camera.feature.setting.noisereduction.NoiseReduction@8a85c89
+11-16 22:26:25.984 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.camerasound.CameraSoundSettingsView@491474
+11-16 22:26:25.984 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:null
+11-16 22:26:25.984 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.touchshutter.TouchShutterSettingsView@c26fc62
+11-16 22:26:25.984 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.picturesize.PictureSizeSettingView@9924a4f
+11-16 22:26:25.984 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.tpi.TpiSettingView@9113d9d
+11-16 22:26:25.984 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.whitebalance.WhiteBalanceSettingView@6cdd9b3
+11-16 22:26:25.985 17199 17251 D CamAp_SceneMode: [removeViewEntry], not support
+11-16 22:26:25.985 17199 17251 D CamAp_Exposure-0: [unInit] + 
+11-16 22:26:25.985 17199 17251 D CamAp_Exposure-0: [unInit] - 
+11-16 22:26:25.985 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.location.LocationSettingsView@18e3c61
+11-16 22:26:25.986 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.restoresettings.RestoreSettingsView@18b4212
+11-16 22:26:25.986 17199 17251 D CamAp_RestoreSettings: [unInit]
+11-16 22:26:25.986 17199 17251 D CamAp_FaceDetection: [unInit]
+11-16 22:26:25.986 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.videoquality.VideoQualitySettingView@ed76d5e
+11-16 22:26:25.986 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.microphone.MicroPhoneSettingView@9c0653f
+11-16 22:26:25.986 17199 17251 D CamAp_Hdr: [removeViewEntry]
+11-16 22:26:25.986 17199 17251 D CamAp_Hdr: unInit
+11-16 22:26:25.986 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.volumekey.VolumeKeySettingsView@258cde3
+11-16 22:26:25.988 17199 17251 D CamAp_SettingAccessManager: [stopControl]
+11-16 22:26:25.988 17199 17251 I CamAp_SettingManager-0: [unInit]-
+11-16 22:26:25.988 17199 17251 I CamAp_SettingManager-1: [init]+
+11-16 22:26:25.988 17199 17251 I CamAp_SettingManager-1: [init]-
+11-16 22:26:25.989 17199 17251 D CamAp_SettingManager-1: [bindMode] modeKey:com.mediatek.camera.common.mode.photo.PhotoMode, modeType:PHOTO
+11-16 22:26:25.989 17199 17251 I CamAp_PhotoDevice2Controller: [openCamera] cameraId : 1,sync = false
+11-16 22:26:25.989 17199 17251 I CamAp_PhotoDevice2Controller: [canOpenCamera] new id: 1 current camera :null isSameCamera = false current state : CAMERA_UNKNOWN isStateReady = true can open : true
+11-16 22:26:25.989 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_OPENING old =CAMERA_UNKNOWN
+11-16 22:26:25.989 17199 17251 I CamAp_DeviceMgr2: [openCamera] cameraId = 1
+11-16 22:26:25.989 17199 17251 D CamAp_DeviceMgr2: [checkPreconditions] mProxyCreatorMap size = 1
+11-16 22:26:25.990 17199 17251 D CamAp_SettingManager-1: [createAllSettings]+, mInitialized:true
+11-16 22:26:25.991 17199 17251 D CamAp_ISZEntry: [isSupport] = false
+11-16 22:26:25.991 17199 17531 D CamAp_DeviceMgr2: handle open camera msg +
+11-16 22:26:25.991 17199 17251 D CamAp_AINREntry: [isSupport] videoainr
+11-16 22:26:25.991 17199 17251 D CamAp_AFBCEntry: [isSupport] enable = 0
+11-16 22:26:25.991 17199 17251 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:26:25.991 17199 17251 I CamAp_VsdofQualityEntry: [isSupport] false, no logical camera id
+11-16 22:26:25.991 17199 17251 I CamAp_ShutterSpeedHelper: [isShutterSpeedSupported] shutterSpeedRange [100000, 400000000]
+11-16 22:26:25.991 17199 17251 I CamAp_LightSpotEntry: [isSupport] false, no logical camera id
+11-16 22:26:25.991 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:createAllSettings47673853, mInControlling:false
+11-16 22:26:25.991 17199 17251 D CamAp_ZoomViewCtrl: [init]
+11-16 22:26:25.993 17199 17251 D CamAp_Zoom-1: [init] zoom: com.mediatek.camera.feature.setting.zoom.Zoom@124cef2, Gesture: com.mediatek.camera.feature.setting.zoom.Zoom$ZoomGestureImpl@9968bc0
+11-16 22:26:25.994 17199 17251 D CamAp_PictureSize: [onModeOpened] modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:25.994 17199 17251 D CamAp_CameraSound: [init]
+11-16 22:26:25.994 17199 17251 D CamAp_CameraSound: [initValues] mValue=on
+11-16 22:26:25.994 17199 17251 D CamAp_CameraSoundSettingsView: longliang mEntryValues:[on, off]
+11-16 22:26:25.994 17199 17251 D CamAp_CameraSoundSettingsView: longliang mEntryValues:[on, off]
+11-16 22:26:25.995 17199 17251 D CamAp_WhiteBalance: [init]
+11-16 22:26:25.998 17199 17251 D CamAp_SelfTimer: parseIntent() mIsVoiceInteractionRoot = false, mIsOpenOnly = false, mExtraTimer = 3
+11-16 22:26:25.998 17199 17251 D CamAp_SelfTimer: onModeOpened modeKey com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:25.999 17199 17251 D CamAp_NoiseReduction: [init] com.mediatek.camera.feature.setting.noisereduction.NoiseReduction@42ad8a2
+11-16 22:26:25.999 17199 17251 D CamAp_TouchShutter: [init]
+11-16 22:26:25.999 17199 17251 D CamAp_TouchShutter: [initValues] mValue=off
+11-16 22:26:25.999 17199 17251 D CamAp_TouchShutterSettingsView: longliang mEntryValues:[on, off]
+11-16 22:26:25.999 17199 17251 D CamAp_TouchShutterSettingsView: longliang mEntryValues:[on, off]
+11-16 22:26:25.999 17199 17251 D CamAp_VolumeKey: [init]
+11-16 22:26:25.999 17199 17251 D CamAp_VolumeKey: [initValues] mValue=Shutter
+11-16 22:26:25.999 17199 17251 D CamAp_VolumeKeySettingsView: longliang mEntryValues:[Shutter, Zoom, Volume]
+11-16 22:26:26.000 17199 17251 D CamAp_Mirror: [init]
+11-16 22:26:26.000 17199 17251 D CamAp_Mirror: [initValues] mValue=off
+11-16 22:26:26.000 17199 17251 D CamAp_MirrorSettingView: longliang mEntryValues:[on, off]
+11-16 22:26:26.001 17199 17251 D CamAp_CameraSwitcher: <getCameraIdList> id is 0
+11-16 22:26:26.001 17199 17251 D CamAp_CameraSwitcher: <getCameraIdList> id is 1
+11-16 22:26:26.001 17199 17251 D CamAp_CameraSwitcher: [getCamerasFacing], cameraId is 0
+11-16 22:26:26.001 17199 17251 D CamAp_CameraSwitcher: [getCamerasFacing], cameraId is 1
+11-16 22:26:26.002 17199 17251 D CamAp_CameraSwitcher: onModeOpened modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:26:26.003 17199 17251 D CamAp_RestoreSettings: [init] cameraId=1
+11-16 22:26:26.003 17199 17251 D CamAp_VideoQuality: onModeOpened modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:26:26.003 17199 17251 D CamAp_Line: [init] mFlagGridOnly=true
+11-16 22:26:26.004 17199 17251 D CamAp_Line: [initValues] mValue=0
+11-16 22:26:26.004 17199 17251 D CamAp_Location: [init]
+11-16 22:26:26.004 17199 17251 D CamAp_Location: [initValues] mValue=on
+11-16 22:26:26.004 17199 17251 D CamAp_LocationSettingsView: longliang mEntryValues:[on, off]
+11-16 22:26:26.005 17199 17251 D CamAp_LocationSettingsView: longliang mEntryValues:[on, off]
+11-16 22:26:26.005 17199 17251 D CamAp_PreviewMode: [onModeOpened] modeKey com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:26.005 17199 17251 D CamAp_ZSD: [init], value:on
+11-16 22:26:26.005 17199 17251 D CamAp_Hdr: init
+11-16 22:26:26.005 17199 17251 D CamAp_Hdr: onModeOpened, modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:26.005 17199 17251 D CamAp_FaceDetection: [init]
+11-16 22:26:26.006 17199 17532 I CamAp_API2-De-Respond-1: [onOpened] camera = android.hardware.camera2.impl.CameraDeviceImpl@d5eae52
+11-16 22:26:26.006 17199 17532 D CamAp_AtomAccessor: [AtomAccessor]
+11-16 22:26:26.006 17199 17531 D CamAp_DeviceMgr2: handle open camera msg -
+11-16 22:26:26.007 17199 17251 D CamAp_FaceDetection: [onModeOpened] modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:26.007 17199 17251 D CamAp_Focus-1: [init]+
+11-16 22:26:26.008 17199 17251 D CamAp_Focus-1: [setDisplayOrientation] : mDisplayOrientation = 90, cameraId = 1,mMirror = true
+11-16 22:26:26.008 17199 17251 D CamAp_FocusViewController: [FocusViewController]
+11-16 22:26:26.008 17199 17251 D CamAp_Focus-1: [init]-
+11-16 22:26:26.008 17199 17251 D CamAp_Focus-1: [onModeOpened] modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:26:26.009 17199 17251 D CamAp_Exposure-1: [init] + 
+11-16 22:26:26.010 17199 17251 D CamAp_Exposure-1: [init] - mCompensationOrientation -1
+11-16 22:26:26.010 17199 17251 D CamAp_Exposure-1: [onModeOpened] modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:26:26.010 17199 17251 D CamAp_SceneMode: [init]
+11-16 22:26:26.011 17199 17251 D CamAp_Zoom-1: [getCaptureRequestConfigure]mZoomConfig: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@4ec884c
+11-16 22:26:26.012 17199 17251 D CamAp_PreviewMode: [getCaptureRequestConfigure] PreviewMode only support vsdof mode.
+11-16 22:26:26.013 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:createAllSettings47673853
+11-16 22:26:26.013 17199 17251 D CamAp_SettingManager-1: [createAllSettings]-
+11-16 22:26:26.016 17199 17251 I CamAp_CameraUtil: [getAvailableSessionKeys] key :com.mediatek.configure.setting.initrequest
+11-16 22:26:26.016 17199 17251 D CamAp_FaceDetection: [onPreviewAreaChanged]
+11-16 22:26:26.016 17199 17251 I CamAp_PhotoDevice2Controller: [onOpened]  camera2proxy = com.mediatek.camera.common.device.v2.Camera2Proxy@1056095 preview surface = null  mCameraState = CAMERA_OPENINGcamera2Proxy id = 1 mCameraId = 1
+11-16 22:26:26.016 17199 17251 D CamAp_SettingManager-1: [updateModeDeviceStateToSetting] mode:PhotoMode,state:opened
+11-16 22:26:26.017 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState47673853, mInControlling:false
+11-16 22:26:26.017 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] + newState = opened,mLastModeDeviceState = unknown
+11-16 22:26:26.017 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] - mNeedPlayFocusSound = true,mNeedShowFocusUi = true
+11-16 22:26:26.017 17199 17251 D CamAp_Exposure-1: [updateModeDeviceState] + newState = opened,mLastModeState = unknown
+11-16 22:26:26.017 17199 17251 D CamAp_Hdr: [updateModeDeviceState] mCurrentMode = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:26:26.017 17199 17251 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState opened
+11-16 22:26:26.017 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState47673853
+11-16 22:26:26.017 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_OPENED old =CAMERA_OPENING
+11-16 22:26:26.017 17199 17251 D CamAp_ThumbnailHelper: [setCameraCharacteristics], mIsSupport = true
+11-16 22:26:26.017 17199 17251 D CamAp_ThumbnailHelper: [setCameraCharacteristics], mKeyRequestSize = CaptureRequest.Key(com.mediatek.control.capture.postviewsize)
+11-16 22:26:26.017 17199 17251 D CamAp_SettingManager-1: [setCameraCharacteristics]+, mInitialized:true
+11-16 22:26:26.017 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:setCameraCharacteristics47673853, mInControlling:false
+11-16 22:26:26.017 17199 17251 D CamAp_ZSDCaptureRequestConfig: [setCameraCharacteristics] isLowRamDevice = false zsdOldValue = on
+11-16 22:26:26.017 17199 17251 D CamAp_ZSD: [initializeValue], platformSupportedValues:[off, on], defaultValue:on
+11-16 22:26:26.017 17199 17251 D CamAp_ISOCaptureRequestConfig: mKeyIsoRequestValue = CaptureRequest.Key(com.mediatek.3afeature.aeIsoSpeed)
+11-16 22:26:26.017 17199 17251 D CamAp_ISOCaptureRequestConfig: [getSupportedList] ISO range (100, 8000)
+11-16 22:26:26.017 17199 17251 D CamAp_ISOCaptureRequestConfig: [getSupportedList] values = [0, 100, 200, 400, 800, 1600, 3200, 6400]
+11-16 22:26:26.019 17199 17251 W libc    : Access denied finding property "vendor.debug.camera.set.jpeg.size"
+11-16 22:26:26.019 17199 17251 D CamAp_PictureSize: [onValueInitialized], supportedPictureSize:[2560x1920, 2880x1620, 1920x1440, 1920x1088, 1920x1080, 1440x1088, 1280x960, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 960x540, 720x720, 640x480, 640x360, 480x320, 352x288, 320x240]
+11-16 22:26:26.020 17199 17251 D wangyancamera: sizeToStr(size) >4 = [2560x1920, 1920x1440]
+11-16 22:26:26.020 17199 17199 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:26:26.020 17199 17251 D CamAp_PictureSize: [onValueInitialized], after filter, supportedPictureSize = [2560x1920, 1920x1440]
+11-16 22:26:26.020 17199 17251 D CamAp_PictureSize: [onValueInitialized], HX_DEF_MASTER_CAM_PICTURE_SIZE=, HX_DEF_FRONT_CAM_PICTURE_SIZE=
+11-16 22:26:26.020 17199 17199 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:26:26.020 17199 17251 D CamAp_ZoomCaptureRequestConfig: [setCameraCharacteristics] MaxZoom: 4.0
+11-16 22:26:26.020 17199 17251 D CamAp_FocusCaptureRequestConfigure: [initPlatformSupportedValues] availableAfModes = [0, 1, 2, 3, 4],mSupportedFocusModeList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:26:26.020 17199 17199 D CamAp_PhotoMode: Change mode device state to closed
+11-16 22:26:26.020 17199 17251 D CamAp_FocusCaptureRequestConfigure: [getAppSupportedFocusModes] availableAfModes = [0, 1, 2, 3, 4],appSupportedFocusModeList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:26:26.020 17199 17251 D CamAp_FocusCaptureRequestConfigure: [getAppSupportedFocusModes] availableAfModes = [0, 1, 2, 3, 4],appSupportedFocusModeList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:26:26.020 17199 17251 D CamAp_FocusCaptureRequestConfigure: [getSettingEntryValues] supportedList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:26:26.020 17199 17199 D CamAp_ExposureViewController: [resetExposureView] size 5
+11-16 22:26:26.020 17199 17251 D CamAp_AntiFlicker: [initializeValue], platformSupportedValues:[off, 50hz, 60hz, auto]default value:auto
+11-16 22:26:26.020 17199 17251 W CamAp_NoiseReductionCaptureRequestConfig: [setCameraCharacteristics] mNoiseReductionKey or mNoiseReductionAvailableModes is null
+11-16 22:26:26.020 17199 17251 D CamAp_TpiCaptureRequestConfig: mKeyTpiSupportValue = null mKeyTpiRequestValue null
+11-16 22:26:26.020 17199 17251 W CamAp_TpiCaptureRequestConfig: [getSupportedList] mKeyTpiSupportValue null
+11-16 22:26:26.020 17199 17199 D CamAp_OnScreenHintManager: hideScreenHint type = TYPE_ALWAYS_TOP string = AE/AF Lock
+11-16 22:26:26.020 17199 17251 D CamAp_WhiteBalance: [initializeValue], platformSupportedValues:[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:26:26.021 17199 17251 D CamAp_SceneModeCaptureRequestConfig: available asd modes key isn't existed
+11-16 22:26:26.021 17199 17251 D CamAp_SceneModeCaptureRequestConfig: asd request key isn't existed
+11-16 22:26:26.021 17199 17251 D CamAp_SceneModeCaptureRequestConfig: asd result key isn't existed
+11-16 22:26:26.021 17199 17251 D CamAp_SceneMode: [initializeValue], platformSupportedValues:[face-portrait, action, portrait, landscape, night, night-portrait, theatre, beach, snow, sunset, steadyphoto, fireworks, sports, party, candlelight, barcode, high-speed-video, off]default value:off
+11-16 22:26:26.021 17199 17251 D CamAp_SceneMode: [initializeValue], value:off
+11-16 22:26:26.021 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [setCameraCharacteristics] mIsFlashAvailable false
+11-16 22:26:26.021 17199 17251 I CamAp_ExposureCaptureRequestConfigure: [initFlashVendorKey] mIsFlashCustomizedSupported false,sIsCustomizedFlash true,mKeyFlashCustomizedResult = CaptureResult.Key(com.mediatek.flashfeature.customizedResult),mKeyFlashCustomizedColorResult = CaptureResult.Key(com.mediatek.3afeature.awbCct),mKeyFlashCalibrationState = CaptureResult.Key(com.mediatek.flashfeature.calibration.state)
+11-16 22:26:26.021 17199 17199 D CamAp_FocusViewController: clearFocusUi
+11-16 22:26:26.021 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [isExternalFlashSupported] isSupported = true
+11-16 22:26:26.021 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [initFlow] standard flow
+11-16 22:26:26.021 17199 17199 D CamAp_FlashViewController: view handleMessage: 3
+11-16 22:26:26.021 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [buildExposureCompensation]+ exposure compensation range (-4, 4),with step 0.5
+11-16 22:26:26.021 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [buildExposureCompensation] - values  = [-2, -1, 0, 1, 2]
+11-16 22:26:26.021 17199 17199 D CamAp_OnScreenHintManager: hideScreenHint type = TYPE_AUTO_HIDE string = null
+11-16 22:26:26.021 17199 17251 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:26:26.021 17199 17199 D CamAp_CameraAppUI: setUIVisibilityImmediately + module 4 visibility 0
+11-16 22:26:26.021 17199 17199 D CamAp_CameraAppUI: configUIVisibility + module 4 visibility 0
+11-16 22:26:26.021 17199 17199 D CamAp_FocusViewController: clearFocusUi
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView view = com.mediatek.camera.feature.setting.focus.FocusView{c1d54ce I.E...... .......D 142,132-399,389 #7f0900bc app:id/focus_view}
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 10
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 20
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView remove success
+11-16 22:26:26.022 17199 17199 D CamAp_FocusViewController: [removeFocusView]
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{be850ed V.ED..... ......ID 0,0-540,720 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 10
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 20
+11-16 22:26:26.022 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView remove success
+11-16 22:26:26.022 17199 17199 D CamAp_OnScreenHintManager: hideScreenHint type = TYPE_ALWAYS_TOP string = AE/AF Lock
+11-16 22:26:26.023 17199 17251 D CamAp_FaceCaptureRequestConfig: [setCameraCharacteristics] mIsRequestConfigSupported = true, mIsVendorFace3ASupported = true
+11-16 22:26:26.023 17199 17251 I CamAp_HdrRequestConfigure: initHdrVendorKey init vendor key from device spec mCameraId: 1
+11-16 22:26:26.023 17199 17251 D CamAp_Hdr: [resetRestriction] hdr
+11-16 22:26:26.023 17199 17251 D CamAp_SettingManager-1: [postRestriction], key_hdr:off post relation.
+11-16 22:26:26.023 17199 17199 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:26:26.023 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction47673853, mInControlling:false
+11-16 22:26:26.023 17199 17251 D CamAp_Flash: [overrideValues] headerKey = key_hdr ,currentValue = null,supportValues = null
+11-16 22:26:26.023 17199 17251 D CamAp_SceneMode: [overrideValues], headerKey:key_hdr, currentValue:null, supportValues:null
+11-16 22:26:26.023 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView view = com.mediatek.camera.feature.setting.facedetection.FaceView{ffb3205 G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:26:26.023 17199 17251 D CamAp_Exposure-1: [overrideValues] + headerKey = key_hdr ,currentValue = null,supportValues null
+11-16 22:26:26.023 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 10
+11-16 22:26:26.023 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView remove success
+11-16 22:26:26.023 17199 17251 D CamAp_Focus-1: [overrideValues] + headerKey = key_hdr,currentValue = null,supportValues null
+11-16 22:26:26.023 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction47673853
+11-16 22:26:26.023 17199 17199 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 20
+11-16 22:26:26.024 17199 17199 D CamAp_FaceView: [setVisibility] setVisibility = 8
+11-16 22:26:26.024 17199 17251 D CamAp_HdrRequestConfigure: [setCameraCharacteristics], mIsHdrSupported = false
+11-16 22:26:26.024 17199 17251 D CamAp_FlashRequestConfigure: [isExternalFlashSupported] isSupported = true
+11-16 22:26:26.024 17199 17251 D CamAp_FlashRequestConfigure: [setCameraCharacteristics], mIsPanelFlashSupported = true,mIsFlashSupported false
+11-16 22:26:26.024 17199 17199 D CamAp_QuickSwitcherManager: [removeFromQuickSwitcher]
+11-16 22:26:26.024 17199 17199 D CamAp_QuickSwitcherManager: [removeFromQuickSwitcher] priority = 10
+11-16 22:26:26.024 17199 17199 D CamAp_FlashViewController: view handleMessage: 2
+11-16 22:26:26.024 17199 17251 D CamAp_SettingManager-1: [postRestriction], key_focus:continuous-picture post relation.
+11-16 22:26:26.025 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction47673853, mInControlling:false
+11-16 22:26:26.025 17199 17199 D CamAp_QuickSwitcherManager: [removeFromQuickSwitcher]
+11-16 22:26:26.025 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction47673853
+11-16 22:26:26.025 17199 17199 D CamAp_QuickSwitcherManager: [removeFromQuickSwitcher] priority = 30
+11-16 22:26:26.025 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:setCameraCharacteristics47673853
+11-16 22:26:26.025 17199 17251 D CamAp_SettingManager-1: [setCameraCharacteristics]-
+11-16 22:26:26.025 17199 17251 I CamAp_PhotoDevice2Controller: [updatePreviewSize] :2560x1920
+11-16 22:26:26.028 17199 17251 D CamAp_CameraUtil: ratio mapping panel size: (720, 540)
+11-16 22:26:26.028 17199 17251 I CamAp_CameraUtil: findBestMatchPanelSize size: 720 X 540
+11-16 22:26:26.028 17199 17251 D CamAp_PhotoDevice2Controller: [getTargetPreviewSize] 720 X 540
+11-16 22:26:26.028 17199 17251 I CamAp_PhotoDevice2Controller: [updatePictureSize] :2560x1920
+11-16 22:26:26.028 17199 17251 D CamAp_PhotoDevice2Controller: mIsJpegRCapture: false
+11-16 22:26:26.028 17199 17251 D CamAp_DebugHelper: [isFixedRotaionSupported] fixed jpeg rotaion is supported: false
+11-16 22:26:26.028 17199 17251 I CamAp_CaptureSurface: [updatePictureInfo] width = 2560,height = 1920,format = 256,maxImage = 5, hasImageReader = false mCaptureType = jpeg
+11-16 22:26:26.028 17199 17251 I Surface : Creating surface for consumer unnamed-17199-5 with slotExpansion=1 for 64 slots
+11-16 22:26:26.028 17199 17251 I Surface : Creating surface for consumer ImageReader-2560x1920f21m5-17199-3 with slotExpansion=1 for 64 slots
+11-16 22:26:26.028 17199 17251 D CamAp_ImageReaderManager: [getImageReader] new ImageReader = android.media.ImageReader@b7fdd38 width = 2560 height = 1920 format = 256 maxImage = 5 captureType = jpeg
+11-16 22:26:26.028 17199 17251 I CamAp_PhotoDevice2Controller: [setPictureSize] get current captureType = jpeg format = 256
+11-16 22:26:26.028 17199 17251 D CamAp_ThumbnailHelper: [updateThumbnailSize], original, mWidth = 62
+11-16 22:26:26.028 17199 17199 D CamAp_FlashViewController: view handleMessage: 0
+11-16 22:26:26.029 17199 17251 D CamAp_ThumbnailHelper: [updateThumbnailSize 1], mWidth = 192, mHeight = 144
+11-16 22:26:26.029 17199 17251 I CamAp_ThumbnailHelper: [isSw3d], mIsSoftwareRendering = false
+11-16 22:26:26.030 17199 17251 I CamAp_CaptureSurface: [updatePictureInfo] width = 192,height = 144,format = 35,maxImage = 5, hasImageReader = false mCaptureType = thumbnail
+11-16 22:26:26.030 17199 17251 I Surface : Creating surface for consumer unnamed-17199-6 with slotExpansion=1 for 64 slots
+11-16 22:26:26.030 17199 17251 I Surface : Creating surface for consumer ImageReader-192x144f23m5-17199-4 with slotExpansion=1 for 64 slots
+11-16 22:26:26.030 17199 17251 D CamAp_ImageReaderManager: [getImageReader] new ImageReader = android.media.ImageReader@338b077 width = 192 height = 144 format = 35 maxImage = 5 captureType = thumbnail
+11-16 22:26:26.030 17199 17251 D CamAp_PhotoMode: [onPreviewSizeReady] previewSize: 720x540
+11-16 22:26:26.030 17199 17251 D CamAp_PhotoDevice2Controller: mIsJpegRCapture: false
+11-16 22:26:26.030 17199 17251 D CamAp_DebugHelper: [isFixedRotaionSupported] fixed jpeg rotaion is supported: false
+11-16 22:26:26.030 17199 17251 I CamAp_CaptureSurface: [updatePictureInfo] width = 2560,height = 1920,format = 256,maxImage = 5, hasImageReader = true mCaptureType = jpeg
+11-16 22:26:26.030 17199 17251 D CamAp_CaptureSurface: [updatePictureInfo],the info : 2560 x 1920,format = 256,maxImage = 5 is same as before
+11-16 22:26:26.030 17199 17251 I CamAp_PhotoDevice2Controller: [setPictureSize] get current captureType = jpeg format = 256
+11-16 22:26:26.030 17199 17251 D CamAp_ThumbnailHelper: [updateThumbnailSize], original, mWidth = 62
+11-16 22:26:26.031 17199 17251 D CamAp_ThumbnailHelper: [updateThumbnailSize 1], mWidth = 192, mHeight = 144
+11-16 22:26:26.031 17199 17251 I CamAp_ThumbnailHelper: [isSw3d], mIsSoftwareRendering = false
+11-16 22:26:26.031 17199 17251 I CamAp_CaptureSurface: [updatePictureInfo] width = 192,height = 144,format = 35,maxImage = 5, hasImageReader = true mCaptureType = thumbnail
+11-16 22:26:26.031 17199 17251 D CamAp_CaptureSurface: [updatePictureInfo],the info : 192 x 144,format = 35,maxImage = 5 is same as before
+11-16 22:26:26.031 17199 17251 D CamAp_PhotoMode: [updatePictureSizeAndPreviewSize] picture size: 2560 X1920,current preview size:0 X 0,new value :720 X 540
+11-16 22:26:26.032 17199 17251 D CamAp_SettingManager-1: [addViewEntry], mInitialized:true
+11-16 22:26:26.032 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:addViewEntry47673853, mInControlling:false
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.zsd.ZSDSettingView@ba51b50
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.iso.ISOSettingView@37f3149
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.selftimer.SelfTimerSettingView@5a26a4e
+11-16 22:26:26.032 17199 17251 D CamAp_SelfTimer: [addViewEntry] getValue() :0
+11-16 22:26:26.032 17199 17251 D CamAp_Mirror: [addViewEntry]
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.mirror.MirrorSettingView@8df376f
+11-16 22:26:26.032 17199 17251 D CamAp_PreviewMode: [addViewEntry] PreviewMode only support vsdof mode.
+11-16 22:26:26.032 17199 17251 D CamAp_TouchShutter: [addViewEntry]
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.touchshutter.TouchShutterSettingsView@8c89c7c
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.picturesize.PictureSizeSettingView@1009905
+11-16 22:26:26.032 17199 17251 D CamAp_Location: [addViewEntry]
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.location.LocationSettingsView@abedd5a
+11-16 22:26:26.032 17199 17251 D CamAp_Focus-1: [addViewEntry]
+11-16 22:26:26.032 17199 17199 D CamAp_PreviewFrameLayout: registerView child = com.mediatek.camera.feature.setting.facedetection.FaceView{851db8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view} priority 10
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.antiflicker.AntiFlickerSettingView@4410468
+11-16 22:26:26.032 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.line.LineSettingView@f76c081
+11-16 22:26:26.032 17199 17251 D CamAp_CameraSound: [addViewEntry]
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.camerasound.CameraSoundSettingsView@8fd7526
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.tpi.TpiSettingView@f00a567
+11-16 22:26:26.033 17199 17251 D CamAp_WhiteBalance: [addViewEntry] entryValue:[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:26:26.033 17199 17251 D CamAp_SceneMode: [addViewEntry], not support
+11-16 22:26:26.033 17199 17251 D CamAp_RestoreSettings: [addViewEntry]
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.restoresettings.RestoreSettingsView@a55ff14
+11-16 22:26:26.033 17199 17251 D CamAp_Hdr: [addViewEntry]
+11-16 22:26:26.033 17199 17251 D CamAp_VolumeKey: [addViewEntry]
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.volumekey.VolumeKeySettingsView@7cde3bd
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.eis.EISSettingView@f3bbdb2
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.videoquality.VideoQualitySettingView@9e83103
+11-16 22:26:26.033 17199 17251 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.microphone.MicroPhoneSettingView@21df880
+11-16 22:26:26.033 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:addViewEntry47673853
+11-16 22:26:26.033 17199 17251 D CamAp_SettingManager-1: [refreshViewEntry], mInitialized:true
+11-16 22:26:26.033 17199 17251 D CamAp_Focus-1: [setPreviewRect] 
+11-16 22:26:26.034 17199 17199 D CamAp_ExposureViewController: ExposureViewController current EV = null
+11-16 22:26:26.039 17199 17199 D CamAp_ExposureViewController: ExposureViewController mExposureView EV = com.mediatek.camera.feature.setting.exposure.ExposureView{813fd12 V.E...... ......I. 0,0-0,0 #7f0900ae app:id/exposure_view}
+11-16 22:26:26.039 17199 17199 D CamAp_FaceView: [updatePreviewSize] width = 540, height = 720
+11-16 22:26:26.040 17199 17199 D CamAp_PhotoMode: Change mode device state to opened
+11-16 22:26:26.040 17199 17199 D CamAp_FlashViewController: view handleMessage: 4
+11-16 22:26:26.040 17199 17199 D CamAp_FlashViewController: [updateFlashView] currentValue = auto
+11-16 22:26:26.042 17199 17199 D CamAp_FocusView: [onLayout] set ExpandView to left
+11-16 22:26:26.043 17199 17199 W View    : requestLayout() improperly called by android.widget.RelativeLayout{cc94d99 V.E...... ......ID 0,0-257,257} during layout: running second layout pass
+11-16 22:26:26.043 17199 17199 W View    : requestLayout() improperly called by android.widget.RelativeLayout{4b0d85e I.E...... ......ID 198,17-244,240 #7f0900ac app:id/expand_view} during layout: running second layout pass
+11-16 22:26:26.043 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:26:26.043 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{851db8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:26:26.044 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:26:26.044 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] currentPriority = -1
+11-16 22:26:26.045 17199 17199 D CamAp_ExposureView: [initExposureView] sDeProgress 100,max = 200
+11-16 22:26:26.045 17199 17199 I CamAp_PreviewManager: updatePreviewSize: new size (720 , 540 ) current size (720 , 540 )
+11-16 22:26:26.045 17199 17199 I CamAp_TextureViewController: updatePreviewSize: new size (720 , 540 ) current size (720 , 540 ),mIsSurfaceCreated = true listener = com.mediatek.camera.common.mode.photo.PhotoMode$SurfaceChangeListener@6c1d579
+11-16 22:26:26.045 17199 17199 E zhoull  : [updatePreviewSize] mIsNeedattachTextureView1: false
+11-16 22:26:26.045 17199 17199 D CamAp_PhotoMode: surfaceAvailable,device controller = com.mediatek.camera.common.mode.photo.device.PhotoDevice2Controller@ad0cc2b,w = 720,h = 540
+11-16 22:26:26.045 17199 17199 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.ais.AISSettingView@a09610c
+11-16 22:26:26.045 17199 17251 D CamAp_PhotoDevice2Controller: [updatePreviewSurface] surfaceHolder = android.graphics.SurfaceTexture@d5e3888 state = CAMERA_OPENED, session :null, mNeedSubSectionInitSetting:false
+11-16 22:26:26.045 17199 17251 I Surface : Creating surface for consumer SurfaceTexture-0-17199-0 with slotExpansion=0 for 64 slots
+11-16 22:26:26.045 17199 17251 I CamAp_PhotoDevice2Controller: [configureSession] +, isFromOpen :false
+11-16 22:26:26.045 17199 17251 D CamAp_PhotoDevice2Controller: mIsJpegRCapture: false
+11-16 22:26:26.046 17199 17251 D CamAp_ImageReaderManager: [getImageReader] get ImageReader = android.media.ImageReader@b7fdd38 width = 2560 height = 1920 format = 256 maxImage = 5 captureType = jpeg
+11-16 22:26:26.046 17199 17251 D CamAp_CaptureSurface: [getSurface] captureImageReader = android.media.ImageReader@b7fdd38
+11-16 22:26:26.046 17199 17251 D CamAp_ImageReaderManager: [getImageReader] get ImageReader = android.media.ImageReader@338b077 width = 192 height = 144 format = 35 maxImage = 5 captureType = thumbnail
+11-16 22:26:26.046 17199 17251 D CamAp_CaptureSurface: [getSurface] captureImageReader = android.media.ImageReader@338b077
+11-16 22:26:26.046 17199 17251 D CamAp_SettingManager-1: [configSessionSurface], mInitialized:true
+11-16 22:26:26.046 17199 17199 D CamAp_PreviewFrameLayout: registerView child = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{7ae1c6a V.ED..... ......I. 0,0-0,0 #7f0900f7 app:id/multi_focus_indicator} priority 20
+11-16 22:26:26.046 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:configSessionSurface47673853, mInControlling:false
+11-16 22:26:26.046 17199 17199 D CamAp_FocusViewController: [addMultiZoneAfView] mMultiZoneAfView = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{7ae1c6a V.ED..... ......I. 0,0-0,0 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:26:26.046 17199 17199 D CamAp_FocusViewController: [addFocusView] unknown orientation
+11-16 22:26:26.046 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:configSessionSurface47673853
+11-16 22:26:26.046 17199 17251 D CamAp_PhotoDevice2Controller: [configureSession] surface size : 3
+11-16 22:26:26.046 17199 17251 I CamAp_PhotoDevice2Controller: [doCreateAndConfigRequest] mCamera2Proxy =com.mediatek.camera.common.device.v2.Camera2Proxy@1056095
+11-16 22:26:26.046 17199 17531 I CamAp_API2-Handler-1: [createCaptureRequest]+, pending time = 0ms.
+11-16 22:26:26.047 17199 17199 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.whitebalance.WhiteBalanceSettingView@67181f8
+11-16 22:26:26.047 17199 17199 D CamAp_IndicatorViewManager: [registerToIndicatorView] priority = 8
+11-16 22:26:26.047 17199 17199 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:26:26.047 17199 17199 D CamAp_QuickSwitcherManager: [registerToQuickSwitcher] priority = 10
+11-16 22:26:26.047 17199 17199 D CamAp_HdrViewController: updateHdrEntryView, value: off
+11-16 22:26:26.048 17199 17531 I CamAp_API2-Handler-1: [createCaptureRequest]-, executing time = 2ms.
+11-16 22:26:26.048 17199 17199 D CamAp_FlashViewController: view handleMessage: 1
+11-16 22:26:26.048 17199 17199 D CamAp_QuickSwitcherManager: [registerToQuickSwitcher] priority = 30
+11-16 22:26:26.048 17199 17251 D CamAp_SettingManager-1: [configCaptureRequest], mInitialized:true
+11-16 22:26:26.048 17199 17199 D CamAp_FlashViewController: [updateFlashView] currentValue = off
+11-16 22:26:26.048 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:configCaptureRequest47673853, mInControlling:false
+11-16 22:26:26.048 17199 17251 D CamAp_ZSDCaptureRequestConfig: [configCaptureRequest] zsd on
+11-16 22:26:26.049 17199 17251 D CamAp_AISCaptureRequestConfig: [configCaptureRequest], value:off, ais override value:null
+11-16 22:26:26.049 17199 17251 D CamAp_AISCaptureRequestConfig: [configCaptureRequest], mode[0]:255
+11-16 22:26:26.049 17199 17199 D CamAp_FlashViewController: view handleMessage: 4
+11-16 22:26:26.049 17199 17251 D CamAp_ISOCaptureRequestConfig: [configCaptureRequest], value:0
+11-16 22:26:26.049 17199 17199 D CamAp_FlashViewController: [updateFlashView] currentValue = off
+11-16 22:26:26.049 17199 17251 D CamAp_MirrorCaptureRequestConfig: [configCaptureRequest] mirror off
+11-16 22:26:26.049 17199 17251 D CamAp_Zoom-1: [onGetOverrideValue] mOverrideValue = on
+11-16 22:26:26.049 17199 17199 D CamAp_QuickSwitcherManager: [updateQuickItems]
+11-16 22:26:26.049 17199 17199 D CamAp_QuickSwitcherManager: [updateQuickItems] currentModeEntry=com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:26:26.049 17199 17251 D CamAp_ZoomCaptureRequestConfig: [configCaptureRequest] this: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@4ec884c, mCurZoomRatio = 1.0, mDistanceRatio = 0.0 mZoomRatioSupported = true mSensorRect = Rect(0, 0 - 2592, 1944)
+11-16 22:26:26.049 17199 17251 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] before mExpectedFocusMode = 0,mCurrentFocusMode 4
+11-16 22:26:26.049 17199 17251 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] mCurrentFocusMode = 4
+11-16 22:26:26.049 17199 17199 D CamAp_QuickSwitcherManager: [updateQuickItems] add flash_icon.
+11-16 22:26:26.049 17199 17251 D CamAp_AntiFlickerCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:26:26.049 17199 17251 D CamAp_TpiCaptureRequestConfig: [configCaptureRequest], value:null
+11-16 22:26:26.049 17199 17251 D CamAp_WhiteBalanceCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:26:26.049 17199 17251 D CamAp_SceneModeCaptureRequestConfig: [configCaptureRequest], scene mode:off, mDetectedSceneMode:null
+11-16 22:26:26.049 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [configCaptureRequest, shutterValue null
+11-16 22:26:26.050 17199 17251 D CamAp_Exposure-1: [getCurrentFlashValue] flashValue off
+11-16 22:26:26.050 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [addBaselineCaptureKeysToRequest] mAEMode = 1,mAeLock false,exposureCompensationIndex 0
+11-16 22:26:26.050 17199 17251 D CamAp_FaceDeviceCtrl: [isNeedStart]  overrideState = true, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStart = true
+11-16 22:26:26.050 17199 17199 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:26:26.050 17199 17251 I CamAp_FaceCaptureRequestConfig: [configCaptureRequest] start face detection, this: com.mediatek.camera.feature.setting.facedetection.FaceCaptureRequestConfig@f38c5a4,mFaceDetectMode:0
+11-16 22:26:26.050 17199 17251 D CamAp_FaceDeviceCtrl: [isNeedStop]  overrideState = false, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStop = false
+11-16 22:26:26.050 17199 17199 D CamAp_SettingAccessManager: [activeAccess], access:refreshViewEntry138170125, mInControlling:false
+11-16 22:26:26.050 17199 17199 D CamAp_ZSDSettingView: longliang mEntryValues:[off, on]
+11-16 22:26:26.050 17199 17251 I CamAp_FlashRequestConfigure: [configCaptureRequest], mFlashMode = 0
+11-16 22:26:26.050 17199 17199 D CamAp_ZSDSettingView: [setChecked] mChecked=true
+11-16 22:26:26.050 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:configCaptureRequest47673853
+11-16 22:26:26.050 17199 17199 D CamAp_AISSettingView: longliang mEntryValues:[off, on]
+11-16 22:26:26.050 17199 17199 D CamAp_AISSettingView: longliang mEntryValues:[off, on]
+11-16 22:26:26.050 17199 17251 D CamAp_PhotoDevice2Controller: configureQuickPreview mQuickPreviewKey:CaptureRequest.Key(com.mediatek.configure.setting.initrequest)
+11-16 22:26:26.050 17199 17199 D CamAp_ISOSettingView: longliang mEntryValues:[0, 100, 200, 400, 800, 1600, 3200, 6400]
+11-16 22:26:26.050 17199 17251 D CamAp_BGServiceKeeper: supportByBGService captureType = jpeg
+11-16 22:26:26.050 17199 17251 D CamAp_PhotoDevice2Controller: configurePlatformCamera keyPlatformCamera:CaptureRequest.Key(com.mediatek.configure.setting.proprietaryRequest)
+11-16 22:26:26.050 17199 17199 D CamAp_SelfTimerSettingView: longliang mEntryValues:[0, 2, 10]
+11-16 22:26:26.050 17199 17251 D CamAp_PhotoDevice2Controller: configureP2PreInit keyP2PreInit:null
+11-16 22:26:26.050 17199 17251 D CamAp_SettingManager-1: [configSessionParams], mInitialized:true
+11-16 22:26:26.050 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:configSessionParams47673853, mInControlling:false
+11-16 22:26:26.050 17199 17199 D CamAp_PreviewMode: [refreshViewEntry] PreviewMode only support vsdof mode.
+11-16 22:26:26.050 17199 17199 D CamAp_PictureSizeSettingView: longliang mEntryValues:[2560x1920, 1920x1440]
+11-16 22:26:26.050 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:configSessionParams47673853
+11-16 22:26:26.050 17199 17531 I CamAp_API2-Handler-1: [createCaptureSession]+, pending time = 0ms.
+11-16 22:26:26.051 17199 17199 D CamAp_AntiFlickerSettingView: [setEntryValues] mOriginalEntryValues=[auto, off, 50hz, 60hz],entryValues=[off, 50hz, 60hz, auto]
+11-16 22:26:26.051 17199 17531 I CamAp_API2-Handler-1: [createCaptureSession] with parameters
+11-16 22:26:26.051 17199 17199 D CamAp_WhiteBalanceSettingView: setEntryValues mOriginalEntryValues=[auto, incandescent, daylight, fluorescent, cloudy-daylight, twilight, shade, warm-fluorescent, tungsten],entryValues=[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:26:26.051 17199 17199 D CamAp_WhiteBalanceIndicatorView: [updateIndicator], scene:auto
+11-16 22:26:26.051 17199 17199 D CamAp_WhiteBalanceIndicatorView: [updateIndicator], index:0
+11-16 22:26:26.051 17199 17199 D CamAp_SceneMode: [refreshViewEntry], entry values:[face-portrait, action, portrait, landscape, night, night-portrait, theatre, beach, snow, sunset, steadyphoto, fireworks, sports, party, candlelight, barcode, high-speed-video, off], value:off
+11-16 22:26:26.051 17199 17199 D CamAp_Hdr: refreshViewEntry, entry num = 0
+11-16 22:26:26.051 17199 17199 D CamAp_SettingAccessManager: [recycleAccess], access:refreshViewEntry138170125
+11-16 22:26:26.068 17199 17199 D CamAp_FocusView: [onLayout] set ExpandView to right
+11-16 22:26:26.068 17199 17199 W View    : requestLayout() improperly called by android.widget.RelativeLayout{cc94d99 V.E...... ......ID 0,0-257,257} during layout: running second layout pass
+11-16 22:26:26.068 17199 17199 W View    : requestLayout() improperly called by android.widget.RelativeLayout{4b0d85e I.E...... ......ID 12,17-58,240 #7f0900ac app:id/expand_view} during layout: running second layout pass
+11-16 22:26:26.069 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:26:26.069 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{851db8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:26:26.069 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:26:26.069 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{7ae1c6a V.ED..... ......ID 0,0-540,720 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:26:26.069 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] currentPriority = 20
+11-16 22:26:26.070 17199 17199 D CamAp_FlashViewController: view handleMessage: 4
+11-16 22:26:26.070 17199 17199 D CamAp_FlashViewController: [updateFlashView] currentValue = off
+11-16 22:26:26.148 17199 17531 I CamAp_API2-Handler-1: [createCaptureSession]-, executing time = 97ms.
+11-16 22:26:26.148 17199 17532 I CamAp_API2-Handler-1: [onConfigured], session = android.hardware.camera2.impl.CameraCaptureSessionImpl@debcf09
+11-16 22:26:26.148 17199 17532 D CamAp_AtomAccessor: [AtomAccessor]
+11-16 22:26:26.148 17199 17251 I CamAp_PhotoDevice2Controller: [onConfigured],session = com.mediatek.camera.common.device.v2.Camera2CaptureSessionProxy@72150e, mNeedFinalizeOutput:false
+11-16 22:26:26.148 17199 17251 I CamAp_PhotoDevice2Controller: [repeatingPreview] mSession =com.mediatek.camera.common.device.v2.Camera2CaptureSessionProxy@72150e mCamera =com.mediatek.camera.common.device.v2.Camera2Proxy@1056095,needConfigBuiler false
+11-16 22:26:26.148 17199 17532 I CamAp_API2-Handler-1: [onReady] mCameraCaptureSession = android.hardware.camera2.impl.CameraCaptureSessionImpl@debcf09,ready session = android.hardware.camera2.impl.CameraCaptureSessionImpl@debcf09
+11-16 22:26:26.148 17199 17531 I CamAp_API2-Handler-1: [setRepeatingRequest]+, pending time = 0ms.
+11-16 22:26:26.149 17199 17531 I CamAp_API2-Handler-1: [setRepeatingRequest]-, executing time = 1ms.
+11-16 22:26:26.149 17199 17532 I CamAp_API2-Handler-1: [onActive] mCameraCaptureSession = android.hardware.camera2.impl.CameraCaptureSessionImpl@debcf09,active session = android.hardware.camera2.impl.CameraCaptureSessionImpl@debcf09
+11-16 22:26:26.228 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_OPENED old =CAMERA_OPENED
+11-16 22:26:26.229 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled + enabled true
+11-16 22:26:26.229 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:26:26.229 17199 17251 D CamAp_CameraAppUI: applyAllUIVisibility + visibility 0
+11-16 22:26:26.229 17199 17251 D CamAp_CameraAppUI: applyAllUIVisibility -
+11-16 22:26:26.229 17199 17251 D CamAp_CameraAppUI: onPreviewStarted previewCameraId = 1
+11-16 22:26:26.229 17199 17251 D CamAp_ModePickerManager: onPreviewStarted  previewCameraId 1
+11-16 22:26:26.229 17199 17251 D CamAp_SettingManager-1: [updateModeDeviceStateToSetting] mode:PhotoMode,state:previewing
+11-16 22:26:26.229 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState47673853, mInControlling:false
+11-16 22:26:26.229 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] + newState = previewing,mLastModeDeviceState = opened
+11-16 22:26:26.229 17199 17251 D CamAp_Focus-1: [isLockActive] isLockActive =  false
+11-16 22:26:26.229 17199 17251 D CamAp_FocusCaptureRequestConfigure: getCurrentFocusMode continuous-picture
+11-16 22:26:26.230 17199 17251 D CamAp_Focus-1: [isContinuousFocusMode] true
+11-16 22:26:26.230 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] - mNeedPlayFocusSound = true,mNeedShowFocusUi = true
+11-16 22:26:26.230 17199 17251 D CamAp_Exposure-1: [updateModeDeviceState] + newState = previewing,mLastModeState = opened
+11-16 22:26:26.230 17199 17251 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState previewing
+11-16 22:26:26.230 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState47673853
+11-16 22:26:26.230 17199 17251 I CamAp_SoundPlaybackImpl: init
+11-16 22:26:26.230 17199 17199 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:26:26.231 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.231 17199 17199 D CamAp_ThumbnailViewManager: [setEnabled] enabled = true
+11-16 22:26:26.231 17199 17199 D CamAp_CameraAppUI: handleMessage what =  0,isNeedHideShutterView=false
+11-16 22:26:26.232 17199 17199 D CamAp_ShutterButtonManager: shutterButtonManager setVisibility=VISIBLE,mVisibilityLocked=false
+11-16 22:26:26.232 17199 17199 D CamAp_TextureViewController: removeTopSurface size = 0
+11-16 22:26:26.232 17199 17199 D CamAp_PhotoMode: [stopAllAnimations] run
+11-16 22:26:26.232 17199 17199 D CamAp_AnimationManager: End animation type: TYPE_CAPTURE
+11-16 22:26:26.232 17199 17199 D CamAp_PhotoMode: Change mode device state to previewing
+11-16 22:26:26.332 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.431 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.527 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.631 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.700 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.762 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.812 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.861 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.920 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:26.970 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.020 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.071 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.119 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.169 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.219 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.271 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.322 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.373 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.396 17199 17199 W ThermalThrottle: type=1400 audit(0.0:23603): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:26:27.400 17199 17252 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:26:27.422 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.472 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.523 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.573 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.623 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.672 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.724 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.775 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.825 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.872 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.920 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:27.968 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.019 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.068 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.121 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.172 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.220 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.270 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.322 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.374 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.423 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.469 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.526 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.571 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.623 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.671 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.719 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.768 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.819 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.870 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.917 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:28.968 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.013 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.061 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.116 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.168 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.218 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.268 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.321 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.372 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.421 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.473 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.522 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.566 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.616 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.667 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.718 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.766 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.820 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.869 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.918 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:29.969 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.018 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.071 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.121 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.170 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.224 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.270 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.321 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.370 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.422 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.471 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.519 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.571 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.621 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.670 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.718 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.768 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.821 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.872 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.920 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:30.969 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.023 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.073 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.125 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.174 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.223 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.273 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.321 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.369 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.421 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.471 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.520 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.574 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.618 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.670 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.720 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.770 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.821 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.866 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.885 17199 17199 D CamAp_CameraActivity: enableKeepScreenOn enabled false
+11-16 22:26:31.886 17199 17199 D CamAp_CameraActivity: handleMessage what = 1 arg1 = 0
+11-16 22:26:31.887 17199 17199 D CamAp_FlashViewController: view handleMessage: 3
+11-16 22:26:31.893 17199 17199 D CamAp_ShutterButtonManager: onShutterButtonClicked.
+11-16 22:26:31.894 17199 17199 D CamAp_Focus-1: [isExternalFlashSupported] isSupported = true
+11-16 22:26:31.894 17199 17199 W CamAp_Focus-1: [onShutterButtonClick] panel flash supported, return false
+11-16 22:26:31.894 17199 17199 D CamAp_Exposure-1: [onShutterButtonClick] need do capture after AE converted
+11-16 22:26:31.894 17199 17251 D CamAp_Exposure-1: [getCurrentFlashValue] flashValue off
+11-16 22:26:31.895 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [doStandardCapture] with flash = off
+11-16 22:26:31.896 17199 17199 D CamAp_PhotoMode: [onShutterButtonClick] UI thread
+11-16 22:26:31.897 17199 17251 I CamAp_PhotoDevice2Controller: [isReadyForCapture] canCapture = true
+11-16 22:26:31.898 17199 17251 I CamAp_PhotoMode: onShutterButtonClick, is storage ready : true,isDeviceReady = true
+11-16 22:26:31.898 17199 17251 D CamAp_SettingManager-1: [updateModeDeviceStateToSetting] mode:PhotoMode,state:capturing
+11-16 22:26:31.898 17199 17199 D CamAp_AnimationManager: Start animation type: TYPE_CAPTURE
+11-16 22:26:31.898 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState47673853, mInControlling:false
+11-16 22:26:31.898 17199 17199 D CamAp_AnimationManager: playCaptureAnimation +
+11-16 22:26:31.898 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] + newState = capturing,mLastModeDeviceState = previewing
+11-16 22:26:31.898 17199 17251 D CamAp_Focus-1: [isLockActive] isLockActive =  false
+11-16 22:26:31.898 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] - mNeedPlayFocusSound = false,mNeedShowFocusUi = false
+11-16 22:26:31.898 17199 17251 D CamAp_Exposure-1: [updateModeDeviceState] + newState = capturing,mLastModeState = previewing
+11-16 22:26:31.898 17199 17251 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState capturing
+11-16 22:26:31.898 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState47673853
+11-16 22:26:31.898 17199 17199 D CamAp_AnimationManager: playCaptureAnimation -
+11-16 22:26:31.898 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled + enabled false
+11-16 22:26:31.898 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:26:31.898 17199 17251 D CamAp_CameraAppUI: setUIEnabled + module 3 enabled true
+11-16 22:26:31.898 17199 17251 D CamAp_CameraAppUI: setUIEnabled - 
+11-16 22:26:31.898 17199 17251 D CamAp_CameraAppUI: setUIEnabled + module 7 enabled false
+11-16 22:26:31.898 17199 17251 D CamAp_CameraAppUI: setUIEnabled - 
+11-16 22:26:31.898 17199 17251 I CamAp_PhotoDevice2Controller: [takePicture] mSession= com.mediatek.camera.common.device.v2.Camera2CaptureSessionProxy@72150e
+11-16 22:26:31.899 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_CAPTURING old =CAMERA_OPENED
+11-16 22:26:31.899 17199 17251 I CamAp_PhotoDevice2Controller: [doCreateAndConfigRequest] mCamera2Proxy =com.mediatek.camera.common.device.v2.Camera2Proxy@1056095
+11-16 22:26:31.899 17199 17531 I CamAp_API2-Handler-1: [createCaptureRequest]+, pending time = 0ms.
+11-16 22:26:31.900 17199 17531 I CamAp_API2-Handler-1: [createCaptureRequest]-, executing time = 1ms.
+11-16 22:26:31.900 17199 17251 D CamAp_SettingManager-1: [configCaptureRequest], mInitialized:true
+11-16 22:26:31.900 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:configCaptureRequest47673853, mInControlling:false
+11-16 22:26:31.900 17199 17251 D CamAp_ZSDCaptureRequestConfig: [configCaptureRequest] zsd on
+11-16 22:26:31.901 17199 17251 D CamAp_ZSDCaptureRequestConfig: zsl timestamp request key isn't existed
+11-16 22:26:31.901 17199 17251 D CamAp_AISCaptureRequestConfig: [configCaptureRequest], value:off, ais override value:null
+11-16 22:26:31.901 17199 17251 D CamAp_AISCaptureRequestConfig: [configCaptureRequest], mode[0]:255
+11-16 22:26:31.901 17199 17251 D CamAp_ISOCaptureRequestConfig: [configCaptureRequest], value:0
+11-16 22:26:31.901 17199 17251 D CamAp_MirrorCaptureRequestConfig: [configCaptureRequest] mirror off
+11-16 22:26:31.902 17199 17251 D CamAp_Zoom-1: [onGetOverrideValue] mOverrideValue = on
+11-16 22:26:31.902 17199 17251 D CamAp_ZoomCaptureRequestConfig: [configCaptureRequest] this: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@4ec884c, mCurZoomRatio = 1.0, mDistanceRatio = 0.0 mZoomRatioSupported = true mSensorRect = Rect(0, 0 - 2592, 1944)
+11-16 22:26:31.902 17199 17251 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] before mExpectedFocusMode = 0,mCurrentFocusMode 4
+11-16 22:26:31.902 17199 17251 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] mCurrentFocusMode = 4
+11-16 22:26:31.902 17199 17251 D CamAp_AntiFlickerCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:26:31.903 17199 17251 D CamAp_TpiCaptureRequestConfig: [configCaptureRequest], value:null
+11-16 22:26:31.903 17199 17251 D CamAp_WhiteBalanceCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:26:31.903 17199 17251 D CamAp_SceneModeCaptureRequestConfig: [configCaptureRequest], scene mode:off, mDetectedSceneMode:null
+11-16 22:26:31.903 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [configCaptureRequest, shutterValue null
+11-16 22:26:31.903 17199 17251 D CamAp_Exposure-1: [getCurrentFlashValue] flashValue off
+11-16 22:26:31.903 17199 17251 D CamAp_ExposureCaptureRequestConfigure: [addBaselineCaptureKeysToRequest] mAEMode = 1,mAeLock false,exposureCompensationIndex 0
+11-16 22:26:31.904 17199 17251 I CamAp_FaceCaptureRequestConfig: [configCaptureRequest] capture request not has face dection.
+11-16 22:26:31.904 17199 17251 I CamAp_FlashRequestConfigure: [configCaptureRequest], mFlashMode = 0
+11-16 22:26:31.904 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:configCaptureRequest47673853
+11-16 22:26:31.904 17199 17251 D CamAp_PhotoDevice2Controller: configureQuickPreview mQuickPreviewKey:CaptureRequest.Key(com.mediatek.configure.setting.initrequest)
+11-16 22:26:31.904 17199 17251 D CamAp_BGServiceKeeper: supportByBGService captureType = jpeg
+11-16 22:26:31.904 17199 17251 D CamAp_PhotoDevice2Controller: configurePlatformCamera keyPlatformCamera:CaptureRequest.Key(com.mediatek.configure.setting.proprietaryRequest)
+11-16 22:26:31.904 17199 17251 D CamAp_ImageReaderManager: [getImageReader] get ImageReader = android.media.ImageReader@b7fdd38 width = 2560 height = 1920 format = 256 maxImage = 5 captureType = jpeg
+11-16 22:26:31.904 17199 17251 D CamAp_CaptureSurface: [getSurface] captureImageReader = android.media.ImageReader@b7fdd38
+11-16 22:26:31.905 17199 17251 D CamAp_ImageReaderManager: [getImageReader] get ImageReader = android.media.ImageReader@338b077 width = 192 height = 144 format = 35 maxImage = 5 captureType = thumbnail
+11-16 22:26:31.905 17199 17251 D CamAp_CaptureSurface: [getSurface] captureImageReader = android.media.ImageReader@338b077
+11-16 22:26:31.905 17199 17251 D CamAp_P2DoneInfo: [enableP2Done] return false
+11-16 22:26:31.905 17199 17251 D CamAp_DebugHelper: [isFixedRotaionSupported] fixed jpeg rotaion is supported: false
+11-16 22:26:31.906 17199 17251 I longliang: getLocation locationValue=on
+11-16 22:26:31.906 17199 17251 D CamAp_LocationProvider: [current],mValid = false
+11-16 22:26:31.906 17199 17251 D CamAp_LocationProvider: [current],mValid = false
+11-16 22:26:31.906 17199 17251 D CamAp_LocationProvider: No location received yet.
+11-16 22:26:31.906 17199 17531 I CamAp_API2-Handler-1: [capture]+, pending time = 0ms.
+11-16 22:26:31.908 17199 17531 I CamAp_API2-Handler-1: [capture]-, executing time = 2ms.
+11-16 22:26:31.910 17199 17199 D CamAp_FocusViewController: clearFocusUi
+11-16 22:26:31.910 17199 17199 D CamAp_PhotoMode: Change mode device state to capturing
+11-16 22:26:31.910 17199 17199 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:26:31.910 17199 17199 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:26:31.910 17199 17199 D CamAp_CameraAppUI: handleMessage what =  3,isNeedHideShutterView=false
+11-16 22:26:31.911 17199 17199 D CamAp_CameraAppUI: configUIEnabled + module 3 enabled true
+11-16 22:26:31.911 17199 17199 D CamAp_CameraAppUI: handleMessage what =  3,isNeedHideShutterView=false
+11-16 22:26:31.911 17199 17199 D CamAp_CameraAppUI: configUIEnabled + module 7 enabled false
+11-16 22:26:31.914 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.925 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:26:31.925 17199 17251 D CamAp_PhotoDevice2Controller: [onCaptureStarted] capture started, frame: 114
+11-16 22:26:31.925 17199 17251 D CamAp_BGServiceKeeper: supportByBGService captureType = jpeg
+11-16 22:26:31.925 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{851db8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:26:31.926 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:26:31.926 17199 17251 I CamAp_SoundPlaybackImpl: [play] play sound with action 3
+11-16 22:26:31.926 17199 17199 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{7ae1c6a V.ED..... ......ID 0,0-540,720 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:26:31.964 17199 17251 D CamAp_CaptureSurface: [onImageAvailable] mIsCreatedByBG = false, mBGEventCallbackQueue.size = 0, imageReader = android.media.ImageReader@338b077 captureFormat = thumbnail
+11-16 22:26:31.964 17199 17251 I CamAp_CaptureSurface: [getBuffer] image.getFormat = 35 image.getWidth = 192 image.getHeight = 144 format = 35 captureType = thumbnail
+11-16 22:26:31.965 17199 17251 D CamAp_PhotoDevice2Controller: <onPictureCallback> data = [B@53f6c72, format = 35, captureType = thumbnail, width = 192, height = 144, mCaptureDataCallback = com.mediatek.camera.common.mode.photo.PhotoMode@9fb18
+11-16 22:26:31.965 17199 17251 D CamAp_PhotoMode: [onPostViewCallback] data = [B@53f6c72,mIsResumed = true
+11-16 22:26:31.965 17199 17251 D CamAp_DebugHelper: [isFixedRotaionSupported] fixed jpeg rotaion is supported: false
+11-16 22:26:31.965 17199 17251 W libc    : Access denied finding property "vendor.mtkcam.rgb.postview"
+11-16 22:26:31.965 17199 17251 I CamAp_PhotoMode: [isSurfaceViewEnabled]false
+11-16 22:26:31.966 17199 17251 D CamAp_BitmapCreator: [createBitmapFromYuv] yuvData = [B@53f6c72, yuvWidth = 192, yuvHeight = 144, orientation = 270, imageFormat = 17
+11-16 22:26:31.966 17199 17251 D CamAp_BitmapCreator: [isNeedDumpYuv] return :false
+11-16 22:26:31.968 17199 17251 D CamAp_BitmapCreator: [createBitmapFromYuv] end
+11-16 22:26:31.969 17199 17251 D CamAp_PhotoMode: [onPostViewCallback] mirrorValue=off
+11-16 22:26:31.969 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:31.973 17199 17199 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:26:31.973 17199 17199 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:26:31.985 17199 17251 D CamAp_CaptureSurface: [onImageAvailable] mIsCreatedByBG = false, mBGEventCallbackQueue.size = 0, imageReader = android.media.ImageReader@b7fdd38 captureFormat = jpeg
+11-16 22:26:31.986 17199 17251 I CamAp_CaptureSurface: [getBuffer] image.getFormat = 256 image.getWidth = 2560 image.getHeight = 1920 format = 256 captureType = jpeg
+11-16 22:26:31.986 17199 17251 D CamAp_CaptureSurface: <getBuffer> image = android.media.ImageReader$SurfaceImage@34b51b1, buffer.remaining() = 1632004, plane.getPixelStride()0
+11-16 22:26:31.984 17199 17199 W com.mediatek.camera: type=1400 audit(0.0:23609): avc:  denied  { search } for  comm=6D6F646520746872656164 name="zram0" dev="sysfs" ino=62141 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:sysfs_zram:s0 tclass=dir permissive=0 app=com.mediatek.camera
+11-16 22:26:31.984 17199 17199 W com.mediatek.camera: type=1400 audit(0.0:23610): avc:  denied  { search } for  comm=6D6F646520746872656164 name="zram0" dev="sysfs" ino=62141 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:sysfs_zram:s0 tclass=dir permissive=0 app=com.mediatek.camera
+11-16 22:26:31.989 17199 17251 D CamAp_PhotoDevice2Controller: <onPictureCallback> data = [B@9dbe696, format = 256, captureType = jpeg, width = 2560, height = 1920, mCaptureDataCallback = com.mediatek.camera.common.mode.photo.PhotoMode@9fb18
+11-16 22:26:31.989 17199 17251 D CamAp_PhotoMode: onDataReceived, data = [B@9dbe696,mIsResumed = true,needUpdateThumbnail = false,needRestartPreview = false
+11-16 22:26:31.989 17199 17251 D CamAp_MemoryManagerImpl: checkOneShotMemoryAction, pictureSize: 1632004
+11-16 22:26:31.989 17199 17251 E mediatek.camera: Can't find memory status under: /sys/block/zram0/
+11-16 22:26:31.990 17199 17251 D CamAp_MemoryManagerImpl: checkOneShotMemoryAction, process total memory: 28492912, real used memory: 18584688
+11-16 22:26:31.992 17199 17251 D CamAp_CameraUtil: [getSizeFromSdkExif] width = 1920,height = 2560
+11-16 22:26:31.994 17199 17251 D CamAp_PhotoModeHelper: createContentValues, width : 1920,height = 2560,orientation = 0, dataTaken = 1794842791992, fileName = IMG_20261116_222631_992.jpg
+11-16 22:26:31.994 17199 17251 D CamAp_MediaSaver: [addSaveRequest]+, the queue number is = 0mSaveTask:null
+11-16 22:26:31.994 17199 17251 D CamAp_MediaSaver: [SaveTask]onPreExcute.
+11-16 22:26:31.994 17199 17251 D CamAp_MediaSaver: [addRequest]execute save AsyncTask.
+11-16 22:26:31.994 17199 17251 D CamAp_MediaSaver: [addRequest]-, the queue number is = 1
+11-16 22:26:31.994 17199 17251 D CamAp_BGServiceKeeper: supportByBGService captureType = jpeg
+11-16 22:26:31.994 17199 17218 D CamAp_MediaSaver: [SaveTask]doInBackground+, queue is empty = false
+11-16 22:26:31.994 17199 17251 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_OPENED old =CAMERA_CAPTURING
+11-16 22:26:31.994 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled + enabled true
+11-16 22:26:31.995 17199 17251 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:26:31.995 17199 17251 D CamAp_CameraAppUI: applyAllUIVisibility + visibility 0
+11-16 22:26:31.995 17199 17251 D CamAp_CameraAppUI: applyAllUIVisibility -
+11-16 22:26:31.995 17199 17251 D CamAp_CameraAppUI: onPreviewStarted previewCameraId = 1
+11-16 22:26:31.995 17199 17251 D CamAp_ModePickerManager: onPreviewStarted  previewCameraId 1
+11-16 22:26:31.995 17199 17251 D CamAp_SettingManager-1: [updateModeDeviceStateToSetting] mode:PhotoMode,state:previewing
+11-16 22:26:31.995 17199 17251 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState47673853, mInControlling:false
+11-16 22:26:31.996 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] + newState = previewing,mLastModeDeviceState = capturing
+11-16 22:26:31.996 17199 17251 D CamAp_Focus-1: [isLockActive] isLockActive =  false
+11-16 22:26:31.996 17199 17251 D CamAp_FocusCaptureRequestConfigure: getCurrentFocusMode continuous-picture
+11-16 22:26:31.996 17199 17251 D CamAp_Focus-1: [isContinuousFocusMode] true
+11-16 22:26:31.996 17199 17251 D CamAp_Focus-1: [updateModeDeviceState] - mNeedPlayFocusSound = true,mNeedShowFocusUi = true
+11-16 22:26:31.996 17199 17251 D CamAp_Exposure-1: [updateModeDeviceState] + newState = previewing,mLastModeState = capturing
+11-16 22:26:31.997 17199 17251 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState previewing
+11-16 22:26:31.997 17199 17251 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState47673853
+11-16 22:26:31.997 17199 17251 D CamAp_P2DoneInfo: [checkP2DoneResult] return false
+11-16 22:26:31.997 17199 17251 D CamAp_FocusCaptureRequestConfigure: [onCaptureCompleted] picture done
+11-16 22:26:32.012 17199 17251 W CamAp_FocusCaptureRequestConfigure: [autofocusStateChangeDispatcher] frame number, last:current 114:111 afState:0
+11-16 22:26:32.012 17199 17251 W CamAp_ExposureCaptureRequestConfigure: [updateAeState] current frame = 111 mLastAeStateUpdatedFrameNumber = 114
+11-16 22:26:32.012 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.020 17199 17199 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:26:32.020 17199 17199 D CamAp_ThumbnailViewManager: [setEnabled] enabled = true
+11-16 22:26:32.021 17199 17199 D CamAp_CameraAppUI: handleMessage what =  0,isNeedHideShutterView=false
+11-16 22:26:32.021 17199 17199 D CamAp_ShutterButtonManager: shutterButtonManager setVisibility=VISIBLE,mVisibilityLocked=false
+11-16 22:26:32.021 17199 17199 D CamAp_TextureViewController: removeTopSurface size = 0
+11-16 22:26:32.021 17199 17199 D CamAp_PhotoMode: [stopAllAnimations] run
+11-16 22:26:32.021 17199 17199 D CamAp_AnimationManager: End animation type: TYPE_CAPTURE
+11-16 22:26:32.021 17199 17199 D CamAp_PhotoMode: Change mode device state to previewing
+11-16 22:26:32.057 17199 17218 I NXCameraSdkCompat: Photo published through normal MediaStore; bytes=1632004
+11-16 22:26:32.063 17199 17251 W CamAp_FocusCaptureRequestConfigure: [autofocusStateChangeDispatcher] frame number, last:current 114:112 afState:0
+11-16 22:26:32.063 17199 17251 W CamAp_ExposureCaptureRequestConfigure: [updateAeState] current frame = 112 mLastAeStateUpdatedFrameNumber = 114
+11-16 22:26:32.064 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.080 17199 17218 D CamAp_CameraAppUI: applyAllUIVisibility + visibility 0
+11-16 22:26:32.080 17199 17218 D CamAp_CameraAppUI: applyAllUIVisibility -
+11-16 22:26:32.080 17199 17218 D CamAp_PhotoMode: [onFileSaved] uri = content://media/external_primary/images/media/34, mCapturingNumber = 0
+11-16 22:26:32.080 17199 17199 D CamAp_CameraAppUI: handleMessage what =  0,isNeedHideShutterView=false
+11-16 22:26:32.080 17199 17199 D CamAp_ShutterButtonManager: shutterButtonManager setVisibility=VISIBLE,mVisibilityLocked=false
+11-16 22:26:32.081 17199 17218 D CamAp_MediaSaver: [SaveTask] doInBackground-
+11-16 22:26:32.081 17199 17199 D CamAp_OnScreenHintManager: hideScreenHint type = TYPE_ALWAYS_BOTTOM string = null
+11-16 22:26:32.110 17199 17251 W CamAp_FocusCaptureRequestConfigure: [autofocusStateChangeDispatcher] frame number, last:current 114:113 afState:0
+11-16 22:26:32.111 17199 17251 W CamAp_ExposureCaptureRequestConfigure: [updateAeState] current frame = 113 mLastAeStateUpdatedFrameNumber = 114
+11-16 22:26:32.111 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.167 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.218 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.271 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.323 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.370 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.404 17199 17252 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:26:32.400 17199 17199 W ThermalThrottle: type=1400 audit(0.0:23611): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:26:32.421 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.473 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.520 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.573 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.623 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.674 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.719 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.771 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.818 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.869 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.917 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:32.969 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.018 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.073 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.124 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.173 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.221 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.274 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.322 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.374 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.421 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.471 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.520 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.566 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.611 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.667 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.720 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.769 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.819 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.871 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.919 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:33.972 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.021 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.070 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.121 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.170 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.218 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.270 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.321 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.368 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.421 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.475 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.520 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.569 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.624 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.674 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.723 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.772 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.820 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.869 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.918 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:34.971 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.020 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.070 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.118 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.170 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.219 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.272 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.317 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.374 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.419 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.472 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.519 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.573 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.619 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.672 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.719 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.771 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.819 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.870 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.919 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:35.969 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.021 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.071 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.120 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.169 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.219 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.275 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.323 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.372 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.418 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.469 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.520 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.570 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.620 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.669 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.722 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.769 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.819 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.868 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.921 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:36.971 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.017 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.071 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.120 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.173 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.223 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.275 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.323 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.372 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.404 17199 17199 W ThermalThrottle: type=1400 audit(0.0:23612): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:26:37.408 17199 17252 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:26:37.422 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.467 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.514 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.568 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.622 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.675 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.722 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.772 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.822 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.871 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.920 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:37.971 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.020 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.071 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.120 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.174 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.223 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.272 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.322 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.365 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.417 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.469 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.522 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.574 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null
+11-16 22:26:38.614 17199 17251 W CameraMetadataJV: Expect face scores and rectangles to be non-null

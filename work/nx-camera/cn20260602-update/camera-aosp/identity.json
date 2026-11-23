@@ -1,0 +1,8 @@
+{
+  "target": "TLF2608A000083",
+  "serial": "TLF2608A000083",
+  "sdk": "37",
+  "fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+  "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "captured_unix": 1794839047.6012852
+}

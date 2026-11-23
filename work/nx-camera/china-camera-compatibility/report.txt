@@ -1,0 +1,7 @@
+CN20260602 Camera APK: com.mediatek.camera 1.1.60030
+
+Intact APK extracted from verified June system_ext. No shared system UID or required Java shared-library manifest entry; distinct package from AOSP com.android.camera2, so side-by-side normal installation is the correct test.
+
+Runtime compatibility is not proved offline. GSI lacks Mediatek framework jars and all six native feature libraries requested by app feature class initializers. PowerHAL boosting has a direct uncaught dependency; PictureQuality handling is explicitly optional and catches missing class. Several signature/special permissions are requested, but ordinary installation will not make this an OEM platform-signed system app.
+
+Keep the AOSP app until normal preview and still capture work with China Camera. No APK patching, privilege changes, security-policy changes, or phone operations were performed by this agent.

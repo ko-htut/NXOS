@@ -1,0 +1,56 @@
+{
+  "created_utc": "2026-11-16T12:13:44.710387+00:00",
+  "phone_serial": "TLF2608A000083",
+  "phone_build": "CP3A.260905.010",
+  "scope": "UI APK and theme asset restore kit; NOT a full phone/userdata backup",
+  "private_app_data_backed_up": false,
+  "personal_photos_contacts_messages_backed_up": false,
+  "packages": {
+    "dev.nx1.home": {
+      "apk": "dev.nx1.home.apk",
+      "sha256": "28f23153dc91df2206a4b7805927a64f99b7f8408c3acb218d8d682531cb6f20",
+      "bytes": 16614490
+    },
+    "com.android.systemui": {
+      "apk": "com.android.systemui.apk",
+      "sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+      "bytes": 43636081
+    },
+    "dev.nx1.overlay.systemui": {
+      "apk": "dev.nx1.overlay.systemui.apk",
+      "sha256": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
+      "bytes": 21496
+    },
+    "dev.nx1.overlay.framework.cutout": {
+      "apk": "dev.nx1.overlay.framework.cutout.apk",
+      "sha256": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024",
+      "bytes": 12700
+    }
+  },
+  "desired_theme_settings": {
+    "nx_combined_status_enabled": "1",
+    "lock_screen_custom_clock_face": "{\"clockId\":\"DEFAULT\",\"metadata\":{},\"seedColor\":-13280947}",
+    "navigation_mode": "2"
+  },
+  "font_scale": "1.0",
+  "night_mode": "Night mode: no",
+  "overlay_enabled_state": "com.google.android.networkstack.tethering\n--- com.mediatek.networkstack.tethering.googleoverlay\n\ncom.google.android.go.networkstack\n--- com.mediatek.networkstack.gooverlay\n\ncom.android.networkstack\n[x] com.mediatek.networkstack.overlay\n\nandroid\n[x] com.mediatek.frameworkresoverlay\n[x] com.mediatek.FrameworkResOverlayExt\n[ ] com.android.internal.display.cutout.emulation.corner\n[ ] com.android.internal.display.cutout.emulation.double\n[ ] com.android.internal.display.cutout.emulation.hole\n[ ] com.android.internal.display.cutout.emulation.tall\n[ ] com.android.internal.systemui.navbar.threebutton\n[ ] com.android.theme.font.notoserifsource\n[ ] com.android.internal.display.cutout.emulation.waterfall\n[ ] com.android.internal.systemui.navbar.transparent\n[ ] com.android.role.notes.enabled\n[ ] android.gsi.overlay\n[x] com.android.internal.systemui.navbar.gestural\n[x] com.android.systemui:neutral\n[x] com.android.systemui:accent\n[x] com.android.systemui:dynamic\n[x] dev.nx1.overlay.framework.cutout\n\ncom.android.providers.settings\n--- com.mediatek.SettingsProviderResOverlay\n\ncom.google.android.networkstack\n--- com.mediatek.networkstack.nongooverlay\n\ncom.android.wifi.resources\n[x] com.android.wifi.resources.overlay\n\ncom.android.networkstack.tethering\n[x] com.mediatek.networkstack.tethering.overlay\n\ncom.android.cellbroadcastreceiver.module\n[x] com.mediatek.cellbroadcastuiresoverlay\n\ncom.android.settings\n--- com.mediatek.MtkSettingsResOverlay\n\ncom.google.android.wifi.resources\n--- com.android.wifi.mainline.resources.overlay\n\ncom.android.phone\n--- com.mediatek.MtkTelephonyServiceResOverlay\n\ncom.android.systemui\n--- com.mediatek.systemuiresoverlay\n[ ] com.android.systemui.gsi.overlay\n[x] dev.nx1.overlay.systemui",
+  "layout_notes": {
+    "home_columns_observed": 3,
+    "favourites_observed": [
+      "Settings",
+      "Files",
+      "Gallery",
+      "Clock",
+      "Calendar",
+      "Contacts"
+    ],
+    "dock_observed": [
+      "Phone",
+      "Messaging",
+      "Camera"
+    ],
+    "private_preferences_exported": false
+  },
+  "ownership_note": "Do not restore transient icon_blacklist or NX ownership journals. Reacquisition belongs to the actual SystemUI component."
+}

@@ -1,0 +1,37 @@
+{
+  "id": {
+    "stdout": "uid=2000(shell) gid=2000(shell) groups=2000(shell),1004(input),1007(log),1011(adb),1015(sdcard_rw),1028(sdcard_r),1078(ext_data_rw),1079(ext_obb_rw),3001(net_bt_admin),3002(net_bt),3003(inet),3006(net_bw_stats),3009(readproc),3011(uhid),3012(readtracefs) context=u:r:shell:s0\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "debuggable": {
+    "stdout": "0\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "build_type": {
+    "stdout": "user\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "secure": {
+    "stdout": "1\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "bootanimation_files": {
+    "stdout": "drwxr-x--x 5 root  root  3452 2026-11-16 14:04 /data/local\ndrwxrwx--x 3 shell shell 3452 2026-11-16 17:31 /data/local/tmp\ndrwxr-xr-x 3 root  root  4096 2009-01-01 07:00 /product/media\n",
+    "stderr": "ls: /system/bin/bootanimation: Permission denied\nls: /system/media: No such file or directory\nls: /oem/media: No such file or directory\n",
+    "rc": 1
+  },
+  "wallpaper_help": {
+    "stdout": "Wallpaper manager commands:\n  help\n    Print this help text.\n\n  set-dim-amount DIMMING\n    Sets the current dimming value to DIMMING (a number between 0 and 1).\n\n  dim-with-uid UID DIMMING\n    Sets the wallpaper dim amount to DIMMING as if an app with uid, UID, called it.\n\n  get-dim-amount\n    Get the current wallpaper dim amount.\n",
+    "stderr": "",
+    "rc": 0
+  },
+  "lock_settings_help": {
+    "stdout": "lockSettings service commands:\n\nNOTE: when a secure lock screen is set, most commands require the\n--old <CREDENTIAL> option.\n\n  help\n    Prints this help text.\n\n  get-disabled [--user USER_ID]\n    Prints true if the lock screen is completely disabled, i.e. set to None.\n    Otherwise prints false.\n\n  set-disabled [--user USER_ID] <true|false>\n    Sets whether the lock screen is disabled. If the lock screen is secure, this\n    has no immediate effect. I.e. this can only change between Swipe and None.\n\n  set-pattern [--old <CREDENTIAL>] [--user USER_ID] <PATTERN>\n    Sets a secure lock screen that uses the given PATTERN. PATTERN is a series\n    of digits 1-9 that identify the cells of the pattern.\n\n  set-pin [--old <CREDENTIAL>] [--user USER_ID] <PIN>\n    Sets a secure lock screen that uses the given PIN.\n\n  set-password [--old <CREDENTIAL>] [--user USER_ID] <PASSWORD>\n    Sets a secure lock screen that uses the given PASSWORD.\n\n  clear [--old <CREDENTIAL>] [--user USER_ID]\n    Clears the lock credential.\n\n  verify [--old <CREDENTIAL>] [--user USER_ID]\n    Verifies the lock credential.\n\n  remove-cache [--user USER_ID]\n    Removes cached unified challenge for the managed profile.\n\n  set-resume-on-reboot-provider-package <package_name>\n    Sets the package name for server based resume on reboot service provider.\n\n  require-strong-auth [--user USER_ID] <reason>\n    Requires strong authentication. The current supported reasons:\n    STRONG_AUTH_REQUIRED_AFTER_USER_LOCKDOWN.\n\n  is-user-secure [--user USER_ID]\n    Checks if the given user (or current user, when not specified) has a secure lock screen.\n\n",
+    "stderr": "",
+    "rc": 0
+  }
+}

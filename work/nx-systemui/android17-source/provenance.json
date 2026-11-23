@@ -1,0 +1,63 @@
+{
+  "repo": "platform/frameworks/base",
+  "ref": "android17-release",
+  "commit": "94b4c163b7dfe5ce3607f7bb8456f9573f7de57d",
+  "files": [
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/battery/shared/ui/BatteryGlyph.kt",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/battery/shared/ui/BatteryGlyph.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-src-com-android-systemui-statusbar-pipeline-battery-shared-ui-BatteryGlyph.kt",
+      "bytes": 18921,
+      "sha256": "713bf9df81f97268024ce0d1e968abd7f1a138aef00ea2202cf01e538c2ae2b0"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/battery/shared/ui/BatteryColors.kt",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/battery/shared/ui/BatteryColors.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-src-com-android-systemui-statusbar-pipeline-battery-shared-ui-BatteryColors.kt",
+      "bytes": 4564,
+      "sha256": "882fd5256e0264f221913d9e06647913fddc578a76520da637ebbde522a8565d"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBattery.kt",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBattery.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-src-com-android-systemui-statusbar-pipeline-battery-ui-composable-UnifiedBattery.kt",
+      "bytes": 19831,
+      "sha256": "6c5c84f6380b1ec152fac04242ad38618c4a8d9472460a0e67f32e96f7e5b768"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/pipeline/wifi/ui/compose/WifiIcon.kt",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/pipeline/wifi/ui/compose/WifiIcon.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-src-com-android-systemui-statusbar-pipeline-wifi-ui-compose-WifiIcon.kt",
+      "bytes": 2035,
+      "sha256": "1d4719f9e4f31e3e023a0cbec996eaad5e7eaccb127787603df651d90db1a150"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/connectivity/WifiIcons.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/connectivity/WifiIcons.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-src-com-android-systemui-statusbar-connectivity-WifiIcons.java",
+      "bytes": 4224,
+      "sha256": "8bc72e7a84ccde38b5421dc25d1e64c7c2bc63780ca009126b3acc3b1391b93d"
+    },
+    {
+      "path": "packages/SystemUI/res/layout/status_bar.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/res/layout/status_bar.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-res-layout-status_bar.xml",
+      "bytes": 8358,
+      "sha256": "2c0140c3ee20f35a393b7d238542ab0f5ce7682ea1487ffa1275383bfb965942"
+    },
+    {
+      "path": "packages/SystemUI/res/layout/status_bar_wifi_group_inner.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/res/layout/status_bar_wifi_group_inner.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-res-layout-status_bar_wifi_group_inner.xml",
+      "bytes": 3305,
+      "sha256": "f83bc15eb7c55752eee80f513846aa8a0d613f93677886cf43689b8897c7bdca"
+    },
+    {
+      "path": "packages/SystemUI/res/layout/system_icons.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/res/layout/system_icons.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/android17-source/packages-SystemUI-res-layout-system_icons.xml",
+      "bytes": 1604,
+      "sha256": "a63fbdb0f70491152827232e05de41a7efe41d39a9476311c8318bfdc9a21c85"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0+4",
+  "status": "complete",
+  "analyze": "No issues",
+  "tests_passed": 10,
+  "live": {
+    "version": "0.2.0+4",
+    "serial": "TLF2608A000083",
+    "settings_launch": true,
+    "cold_launch_retained_six_favorites": true,
+    "drawer_app_count": 11,
+    "navigation_mode": 2
+  },
+  "apk_sha256": "678287ad32277e0da164e6ed9d645dd497ff8c90841c6f1e3261cb94764fbc85"
+}

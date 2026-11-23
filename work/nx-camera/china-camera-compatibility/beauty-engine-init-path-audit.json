@@ -1,0 +1,994 @@
+{
+  "schema": "nx.beauty-engine-init-path-audit.v1",
+  "host_readonly_audit": true,
+  "phone_io": false,
+  "source_or_apk_changes": false,
+  "source_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-APK/CN20260602-Camera.apk",
+  "native_source_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/native-dependencies.json",
+  "java_io_scan": {
+    "packages": [
+      "com/ft",
+      "com/sc",
+      "com/gm",
+      "com/colorreco",
+      "com/bingcoo/face"
+    ],
+    "findings": "No /sdcard,/system absolute literals or FileOutputStream/getExternalStorage/getFilesDir/getCacheDir calls found in inspected Java packages. Context.getAssets used for observed shader/texture initialization. This does not prove all native functions avoid other file I/O."
+  },
+  "observed_asset_contract": {
+    "Shell.Init": "shaderpath sd/, respath pic/, shakerpath sk/",
+    "shader_loader": "ResManager.LoadVSFS \u2192 utFiles.LoadAssetsTxt \u2192 LoadAssetsEncrypt \u2192 Context AssetManager.open; encrypted filename fallback remains original",
+    "texture_loader": "ResManager.LoadImage \u2192 utBmp.LoadAssetsTexture \u2192 LoadAssetsEncrypt \u2192 BcCoder.QueryBInt/DecodeAA as format requires",
+    "example_required_present": [
+      "assets/sd/base_fs.txt",
+      "assets/sd/base_vs.txt",
+      "assets/sd/camera_fs.txt",
+      "assets/sd/curve_vs.txt",
+      "assets/sd/curve_fs.txt",
+      "assets/sd/skin_fs.txt",
+      "assets/sd/skin2_fs.txt",
+      "assets/sd/thin_fs.txt",
+      "assets/sd/thin_vs.txt",
+      "assets/pic/ldot.png",
+      "assets/pic/lowpwr.png",
+      "assets/pic/dm.dat",
+      "assets/pic/pack.dat",
+      "assets/sk/sk01.xml"
+    ],
+    "shared_storage_extract_required_by_observed_path": false
+  },
+  "native_face_init": {
+    "library": "libcrfaceV4.so",
+    "nativeInit": "0x7fbf0 always returns -1; original app instead calls nativeInitV2",
+    "nativeInitV2": "0x7fbf8, called by CRFaceV4.initSDKWithCtx and original FindFace2.do_init",
+    "model_init_call": "FaceAlignInit_ColorReco at0x85a00 \u2192 implementation0x84440",
+    "model_bytes": "implementation sets FileBufferCR memory from ELF data_sparse_landmark, 6,143,260 bytes (relocation0x2232f8 to symbol). Subsequent landmark reads are memory buffer calls.",
+    "external_path_literal_limit": "This function formats %s//colorreco.bin into a local buffer, but no fopen/mkdir is called in the traced model initialization implementation. External filename strings alone do not establish a required side-loaded model.",
+    "native_context_checks": "Original native context/SDK checks and original Java FakeContext are preserved; no new trust/license bypass was introduced or proposed."
+  },
+  "init_return_handling": {
+    "CRFaceV4.initSDKWithCtx": "Stores exact nativeInitV2 result into static init_state, returns it.",
+    "FindFace2.InitSDK": "Creates original wrapper/context, starts InitThread and unconditionally returns true; not engine-ready proof.",
+    "FindFace2.do_init": "Native init_state==1 indicates success. Initial result<=0 logs init failed and returns false; oddly sets LibReady=true in this failure path, so that boolean must not be mistaken for proof.",
+    "Monkey.InitGM": "CallSys1000 initialization, push own AssetManager/CallSys1002, then other original setup; returns actual stage status.",
+    "CameraRender.GLInit": "Ignores original Shell.Init/Monkey.InitGM return values; preview and face output must be observed."
+  },
+  "native_literal_paths_unproven_required": {
+    "libbcr.so": [
+      ".bingcoo_activation.txt",
+      "/data/system/Corejava/",
+      "/data/data/com.mediatek.camera/core/",
+      "/data/data/com.android.camera2/core/",
+      "/system/.../libjpg*_jni.so"
+    ],
+    "libcrfaceV4.so": [
+      "colorreco.bin",
+      "%s//colorreco.bin",
+      "//sdcard//facenetnet//facemodel.bin"
+    ],
+    "interpretation": "Presence is not an executed/required path. If a real original initialization failure identifies inaccessible or missing data, report that failure; do not fake checks or create private OS paths."
+  },
+  "all_original_assets": [
+    {
+      "path": "assets/cute/1/1/cute.id",
+      "bytes": 12,
+      "sha256": "ae9943924560843f57751250351c04a971e4bc60ede4e1c9196523fb605d815e"
+    },
+    {
+      "path": "assets/cute/1/1/index.txt",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "assets/cute/1/1/pack.dat",
+      "bytes": 1548432,
+      "sha256": "1f4cb34849544bc0374eb957c0a18dcf2d72787658f363f59c96f58efe551108"
+    },
+    {
+      "path": "assets/cute/1/1/thumbnail.png",
+      "bytes": 20231,
+      "sha256": "032bc9f344788060d1ea1effe7bc42805d7e5ae1523aff8ccb92944a27d0b6a9"
+    },
+    {
+      "path": "assets/cute/1/10/cute.id",
+      "bytes": 12,
+      "sha256": "7d2abaf320353d3a0951f4c06582c32219389e939574bae298ee66770bb0d5b6"
+    },
+    {
+      "path": "assets/cute/1/10/index.txt",
+      "bytes": 2,
+      "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+    },
+    {
+      "path": "assets/cute/1/10/pack.dat",
+      "bytes": 159184,
+      "sha256": "e89dc36a4f9e838c56b4d1334f8ec5056d9af297d0019f7c9863689f6ba36b8d"
+    },
+    {
+      "path": "assets/cute/1/10/thumbnail.png",
+      "bytes": 8983,
+      "sha256": "061c9da54d4d8be93590892bc605727023b280f9a057f9afeaebd0fdef3c9674"
+    },
+    {
+      "path": "assets/cute/1/11/cute.id",
+      "bytes": 12,
+      "sha256": "f580cde6075fc833575827dd19620ef083fcb7ca4f55dc1d5165b57d89320a59"
+    },
+    {
+      "path": "assets/cute/1/11/index.txt",
+      "bytes": 2,
+      "sha256": "4fc82b26aecb47d2868c4efbe3581732a3e7cbcc6c2efb32062c08170a05eeb8"
+    },
+    {
+      "path": "assets/cute/1/11/thumbnail.png",
+      "bytes": 12194,
+      "sha256": "e45d165473572b1c44878e224cfb4588b4a400f71a97a53455ec20fe3b09e6df"
+    },
+    {
+      "path": "assets/cute/1/12/cute.id",
+      "bytes": 12,
+      "sha256": "ae261020b2fefd9ba4bf1143a1cc4faf028e23f9d3b70698337301ca6928ebfe"
+    },
+    {
+      "path": "assets/cute/1/12/index.txt",
+      "bytes": 2,
+      "sha256": "6b51d431df5d7f141cbececcf79edf3dd861c3b4069f0b11661a3eefacbba918"
+    },
+    {
+      "path": "assets/cute/1/12/pack.dat",
+      "bytes": 7485424,
+      "sha256": "0968488f0f99fd2b1e86b0f99f81b3688c443bdcc6e4e2f904c60fec7e97c49f"
+    },
+    {
+      "path": "assets/cute/1/12/thumbnail.png",
+      "bytes": 19079,
+      "sha256": "7a8b03ef7e1c406fa7e0d8a6939fa13af368bf3b1b7018801bbe3e5424f90fa1"
+    },
+    {
+      "path": "assets/cute/1/13/cute.id",
+      "bytes": 12,
+      "sha256": "81f95eef39fd8255a6357b1a9c2a18ba6083c6e56d09a21c3ddfbc0a9ccb8f80"
+    },
+    {
+      "path": "assets/cute/1/13/index.txt",
+      "bytes": 2,
+      "sha256": "e629fa6598d732768f7c726b4b621285f9c3b85303900aa912017db7617d8bdb"
+    },
+    {
+      "path": "assets/cute/1/13/pack.dat",
+      "bytes": 152240,
+      "sha256": "5c6a6d8d724cc45c7525ac3123069ade20aac0d0d6f8e66a573462cb4049ec0e"
+    },
+    {
+      "path": "assets/cute/1/13/thumbnail.png",
+      "bytes": 8427,
+      "sha256": "f3c2ac0a6302aaa4a48dc8ab50bd7954ebe450a4361732ab4eea303d086aa903"
+    },
+    {
+      "path": "assets/cute/1/14/cute.id",
+      "bytes": 12,
+      "sha256": "e09496513c5e38dca808f251af9c3e1bc5c4a1632d2c3c0cd86c1f62a917a989"
+    },
+    {
+      "path": "assets/cute/1/14/index.txt",
+      "bytes": 2,
+      "sha256": "b17ef6d19c7a5b1ee83b907c595526dcb1eb06db8227d650d5dda0a9f4ce8cd9"
+    },
+    {
+      "path": "assets/cute/1/14/pack.dat",
+      "bytes": 1328328,
+      "sha256": "246f9025f16a9429cbed3ed3df7c1ac3835aa22fa4d2bb34fb94786f7ade479d"
+    },
+    {
+      "path": "assets/cute/1/14/thumbnail.png",
+      "bytes": 25267,
+      "sha256": "cd7e33f5bc133704989ed0194eca4f6e149908370455a284016a83921297f3ae"
+    },
+    {
+      "path": "assets/cute/1/15/cute.id",
+      "bytes": 12,
+      "sha256": "9adef43b8f0d9c6893b092d42516120c27259e6119a56875cf10ca0b00030a06"
+    },
+    {
+      "path": "assets/cute/1/15/index.txt",
+      "bytes": 2,
+      "sha256": "4523540f1504cd17100c4835e85b7eefd49911580f8efff0599a8f283be6b9e3"
+    },
+    {
+      "path": "assets/cute/1/15/thumbnail.png",
+      "bytes": 14609,
+      "sha256": "f1167878723d41bc41a7dfdc4c4deebff634f4e25ce5d75f5349105beaaa97f6"
+    },
+    {
+      "path": "assets/cute/1/2/cute.id",
+      "bytes": 12,
+      "sha256": "f0ef23b849b875522e0d3f0d41934542e65e34a8205d77b9d340a15b09b99948"
+    },
+    {
+      "path": "assets/cute/1/2/index.txt",
+      "bytes": 1,
+      "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "path": "assets/cute/1/2/pack.dat",
+      "bytes": 113456,
+      "sha256": "d6af117b015d7002f1e7df31edbf54899d1f2f9dd815e1c1b026a6c9c5d174d1"
+    },
+    {
+      "path": "assets/cute/1/2/thumbnail.png",
+      "bytes": 12336,
+      "sha256": "4f75a91d30044b7a27ebeb6ca90a51c1eb783aaf79c8d6b32bd9ce8c2a97516a"
+    },
+    {
+      "path": "assets/cute/1/3/cute.id",
+      "bytes": 12,
+      "sha256": "c5b03fa2b955b2c5e3289eed0ad6a75da5f7f515fe48e3e9b2f8c1fd8ccccf21"
+    },
+    {
+      "path": "assets/cute/1/3/index.txt",
+      "bytes": 1,
+      "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    },
+    {
+      "path": "assets/cute/1/3/pack.dat",
+      "bytes": 1791832,
+      "sha256": "ed656e1eb628f555e7366b7f94f709c4b65106aa2dbdde03c89da610ae49075b"
+    },
+    {
+      "path": "assets/cute/1/3/thumbnail.png",
+      "bytes": 17250,
+      "sha256": "2c91e2a71d265e63e819e2a482dab75614f8c0e21255d4e6c1cd8b58cb42c7e2"
+    },
+    {
+      "path": "assets/cute/1/4/cute.id",
+      "bytes": 12,
+      "sha256": "ea3d4f23de79541b5ca35bb6a8510c4eadecd732243e3f0ecbe66700a8e97724"
+    },
+    {
+      "path": "assets/cute/1/4/index.txt",
+      "bytes": 1,
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+    },
+    {
+      "path": "assets/cute/1/4/thumbnail.png",
+      "bytes": 18029,
+      "sha256": "5243edc75452de8ba45ead259c4acbe7da349ddd5961188adcd660a2cba1f317"
+    },
+    {
+      "path": "assets/cute/1/5/cute.id",
+      "bytes": 12,
+      "sha256": "d3365d169122461c860748cff0b4701f6a835cedf9b52da56cdfb90281da1cce"
+    },
+    {
+      "path": "assets/cute/1/5/index.txt",
+      "bytes": 1,
+      "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "path": "assets/cute/1/5/thumbnail.png",
+      "bytes": 17115,
+      "sha256": "971bdef7e983e4b00c26b1e6e627d8cb039529f971344a61a65c9f9d7834f15c"
+    },
+    {
+      "path": "assets/cute/1/6/cute.id",
+      "bytes": 12,
+      "sha256": "53280de36ae4fb7327209cc4e0012db00f1f789e7143723c70c9947b0365347f"
+    },
+    {
+      "path": "assets/cute/1/6/index.txt",
+      "bytes": 1,
+      "sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+      "path": "assets/cute/1/6/thumbnail.png",
+      "bytes": 11588,
+      "sha256": "03ea4521342bcc02270baf0692da7a4c2d38aa10f0cde3d278a3d9d9b6bab5db"
+    },
+    {
+      "path": "assets/cute/1/7/cute.id",
+      "bytes": 12,
+      "sha256": "657e53506fe23b7343ca00cf3d6bd8fa136cb81352b09c448299b7d82296d541"
+    },
+    {
+      "path": "assets/cute/1/7/index.txt",
+      "bytes": 1,
+      "sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+    },
+    {
+      "path": "assets/cute/1/7/thumbnail.png",
+      "bytes": 25480,
+      "sha256": "b5f3aa914e02bdec5db9405c593889fb01ab37aff424d79ab3f60301eeb6f5aa"
+    },
+    {
+      "path": "assets/cute/1/8/cute.id",
+      "bytes": 12,
+      "sha256": "bc3c24a104b9196d185e60eab0e1617dd5d77ed3f72832b2b0c8a0e989c2da2f"
+    },
+    {
+      "path": "assets/cute/1/8/index.txt",
+      "bytes": 1,
+      "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+    },
+    {
+      "path": "assets/cute/1/8/thumbnail.png",
+      "bytes": 17997,
+      "sha256": "a53719b20349c99a0ee9b4605ae85506661381d2f3331f49727e22b31d228fa1"
+    },
+    {
+      "path": "assets/cute/1/9/cute.id",
+      "bytes": 12,
+      "sha256": "f1089709379e929c4ac33da107169dafa050a5e352de85a95cbc2a4b72273374"
+    },
+    {
+      "path": "assets/cute/1/9/index.txt",
+      "bytes": 1,
+      "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+    },
+    {
+      "path": "assets/cute/1/9/thumbnail.png",
+      "bytes": 15425,
+      "sha256": "39560be7dbaba009c4ab9e501196b1df57a2c9cba6bca634cec2a9abc3cea7ec"
+    },
+    {
+      "path": "assets/cute/1/mode.txt",
+      "bytes": 6,
+      "sha256": "75eda7cc7957d3f22b1805702effa822f53ee04563b15e25e70f1c6df7f10521"
+    },
+    {
+      "path": "assets/cute/1/type_cute_face_enable.png",
+      "bytes": 7894,
+      "sha256": "b87b476b1b8df4c5f0faab20ba5d890edecdc6380900dc21c6abee3d3ec69a77"
+    },
+    {
+      "path": "assets/cute/2/3/cute.id",
+      "bytes": 12,
+      "sha256": "520028d58dc58ff6758a6677fb04295e63bc41b993e1e8d65c7fe983683f2b50"
+    },
+    {
+      "path": "assets/cute/2/3/index.txt",
+      "bytes": 1,
+      "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "path": "assets/cute/2/3/thumbnail.png",
+      "bytes": 45980,
+      "sha256": "cf5d312e57c9906367855146bddd219e2d810eea1ff44675c500ac0d0736bb8e"
+    },
+    {
+      "path": "assets/cute/2/4/cute.id",
+      "bytes": 12,
+      "sha256": "0395254b6d76c9aabe8bdd854d199834e5c9f08eb57759cca2c36ee80902b5be"
+    },
+    {
+      "path": "assets/cute/2/4/index.txt",
+      "bytes": 1,
+      "sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+      "path": "assets/cute/2/4/thumbnail.png",
+      "bytes": 58277,
+      "sha256": "a209fe3ac0d7fe34097146cb3c2e3655fb647bd17dc3d944b449ecd29cdc6e33"
+    },
+    {
+      "path": "assets/cute/2/6/cute.id",
+      "bytes": 12,
+      "sha256": "a23f60fcb605ed428a78c4dd48735ddbb95d6936e0b00c53f38fb39192ebf34f"
+    },
+    {
+      "path": "assets/cute/2/6/index.txt",
+      "bytes": 1,
+      "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+    },
+    {
+      "path": "assets/cute/2/6/pack.dat",
+      "bytes": 785808,
+      "sha256": "99a4c0569ac179ec5de2d315f35cd7bcc10d8d74ced38ba82aa2a2813d1f5131"
+    },
+    {
+      "path": "assets/cute/2/6/thumbnail.png",
+      "bytes": 59110,
+      "sha256": "a18ea6da0d72a99652706aafaa75a12c34afa88e1895bacc77db0f36410fc8e0"
+    },
+    {
+      "path": "assets/cute/2/7/cute.id",
+      "bytes": 12,
+      "sha256": "0eb0a3137848e94d429e34844c1c4d90bb2fdc3d6d258533813c2998073f9f00"
+    },
+    {
+      "path": "assets/cute/2/7/index.txt",
+      "bytes": 1,
+      "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+    },
+    {
+      "path": "assets/cute/2/7/pack.dat",
+      "bytes": 90344,
+      "sha256": "59bff8ec8e2c3cc5eb228afabba65ffa81797f26c8a3ec34643490e266919e77"
+    },
+    {
+      "path": "assets/cute/2/7/thumbnail.png",
+      "bytes": 27650,
+      "sha256": "5eafb82c25555844cfda91858d7697fed6577eba66624ccdc148a155beab935e"
+    },
+    {
+      "path": "assets/cute/2/8/cute.id",
+      "bytes": 12,
+      "sha256": "1430d48e0d1467dabdd43a1dbb94660f6d19c544f611a5f74f4cc042c3a74805"
+    },
+    {
+      "path": "assets/cute/2/8/index.txt",
+      "bytes": 2,
+      "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+    },
+    {
+      "path": "assets/cute/2/8/thumbnail.png",
+      "bytes": 73830,
+      "sha256": "d6db3e8eb264f0a41870f67e8dfaa8479d2afcbbaa22b29e77db34e6d11d5489"
+    },
+    {
+      "path": "assets/cute/2/mode.txt",
+      "bytes": 3,
+      "sha256": "5c3ef1bbc4081eeb41ea18197f019f465faa5b81a9f5f4ecefd6e9ac777db697"
+    },
+    {
+      "path": "assets/cute/2/type_cute_pip_enable.png",
+      "bytes": 4350,
+      "sha256": "5ea7e2a80baa1d79306881430017d579c014f32bc445c655f5bd224285eec7af"
+    },
+    {
+      "path": "assets/cute/3/1/cute.id",
+      "bytes": 12,
+      "sha256": "c0faa7750999bee40e9d3f64e59e5087dc89500edda93f991ddd3f3ad5dc0cfe"
+    },
+    {
+      "path": "assets/cute/3/1/index.txt",
+      "bytes": 1,
+      "sha256": "6b86b273ff34fce19d6b804eff5a3f5747ada4eaa22f1d49c01e52ddb7875b4b"
+    },
+    {
+      "path": "assets/cute/3/1/thumbnail.png",
+      "bytes": 50889,
+      "sha256": "c9440666afcc5ec5d8636bcfa49754063cb89d243e8caf77bf22429a6edd62c6"
+    },
+    {
+      "path": "assets/cute/3/10/cute.id",
+      "bytes": 12,
+      "sha256": "2a257a7d8f35484a55e1913828ac9438b67b3dcd047de28d48130afca0b735fd"
+    },
+    {
+      "path": "assets/cute/3/10/index.txt",
+      "bytes": 2,
+      "sha256": "4a44dc15364204a80fe80e9039455cc1608281820fe2b24f1e5233ade6af1dd5"
+    },
+    {
+      "path": "assets/cute/3/10/thumbnail.png",
+      "bytes": 53304,
+      "sha256": "73645b6749de6a7a9db15a074646ec93d49877ec1be31968b4dbeb3bb0e5c3d5"
+    },
+    {
+      "path": "assets/cute/3/2/cute.id",
+      "bytes": 12,
+      "sha256": "3271c5496bb2a1035c2b48e7937f160fc9086ba69778b666d53b1691117eccd6"
+    },
+    {
+      "path": "assets/cute/3/2/index.txt",
+      "bytes": 1,
+      "sha256": "d4735e3a265e16eee03f59718b9b5d03019c07d8b6c51f90da3a666eec13ab35"
+    },
+    {
+      "path": "assets/cute/3/2/thumbnail.png",
+      "bytes": 57802,
+      "sha256": "8d4f3b6475d110c1dbd7c1685f93d97ef43986587bed53773e69079131038cf1"
+    },
+    {
+      "path": "assets/cute/3/3/cute.id",
+      "bytes": 12,
+      "sha256": "88567cbd79f942da885884569c7816101c02f61106406ae0ef1c743b97cfb656"
+    },
+    {
+      "path": "assets/cute/3/3/index.txt",
+      "bytes": 1,
+      "sha256": "4e07408562bedb8b60ce05c1decfe3ad16b72230967de01f640b7e4729b49fce"
+    },
+    {
+      "path": "assets/cute/3/3/thumbnail.png",
+      "bytes": 48389,
+      "sha256": "946ecd608f8d3fd5d6a00b6a15827291372f208610ff9760117ca8ea205d68c2"
+    },
+    {
+      "path": "assets/cute/3/4/cute.id",
+      "bytes": 12,
+      "sha256": "462bccf310e6d94aa2c760e4ecc6aa24aab2e99bad0373363aa7f4dc475149f7"
+    },
+    {
+      "path": "assets/cute/3/4/index.txt",
+      "bytes": 1,
+      "sha256": "4b227777d4dd1fc61c6f884f48641d02b4d121d3fd328cb08b5531fcacdabf8a"
+    },
+    {
+      "path": "assets/cute/3/4/thumbnail.png",
+      "bytes": 46885,
+      "sha256": "5f6fe13852cc752fa9edce10bf817013036658ec18c62e50e5cbef3b70d48668"
+    },
+    {
+      "path": "assets/cute/3/5/cute.id",
+      "bytes": 12,
+      "sha256": "28a82a7e3698028b6cb1b9acd19dc9aec317a49f89037e4f1b4bf067d86ae2a8"
+    },
+    {
+      "path": "assets/cute/3/5/index.txt",
+      "bytes": 1,
+      "sha256": "ef2d127de37b942baad06145e54b0c619a1f22327b2ebbcfbec78f5564afe39d"
+    },
+    {
+      "path": "assets/cute/3/5/thumbnail.png",
+      "bytes": 48508,
+      "sha256": "fd094b99973bd9d6326b7684fc4be97e608506b579244b6d3db3e1ee09dfa956"
+    },
+    {
+      "path": "assets/cute/3/6/cute.id",
+      "bytes": 12,
+      "sha256": "64bbcbdd8f260649dc3cfe4323b3d74d39e0ff321f1060a2209d876a72e4b648"
+    },
+    {
+      "path": "assets/cute/3/6/index.txt",
+      "bytes": 1,
+      "sha256": "e7f6c011776e8db7cd330b54174fd76f7d0216b612387a5ffcfb81e6f0919683"
+    },
+    {
+      "path": "assets/cute/3/6/thumbnail.png",
+      "bytes": 54481,
+      "sha256": "955ccc0d5f7a5097ca737ef41bf056ab2165cf712e5fe3da0e5b4172e7ca4270"
+    },
+    {
+      "path": "assets/cute/3/7/cute.id",
+      "bytes": 12,
+      "sha256": "c6f0e4717c67ec973ffa9eff83ed2ec8d0c050fccd571fab3fca26fa3cd3be64"
+    },
+    {
+      "path": "assets/cute/3/7/index.txt",
+      "bytes": 1,
+      "sha256": "7902699be42c8a8e46fbbb4501726517e86b22c56a189f7625a6da49081b2451"
+    },
+    {
+      "path": "assets/cute/3/7/thumbnail.png",
+      "bytes": 48244,
+      "sha256": "5cbc278ba338b35d22bb35706524f1d110aa7110fc0e7908fc22bafeb844d127"
+    },
+    {
+      "path": "assets/cute/3/8/cute.id",
+      "bytes": 12,
+      "sha256": "0db7221645796a5e778e3917dbf4c7dd14dafeba694f6982ed9bb0dc277bde7f"
+    },
+    {
+      "path": "assets/cute/3/8/index.txt",
+      "bytes": 1,
+      "sha256": "2c624232cdd221771294dfbb310aca000a0df6ac8b66b696d90ef06fdefb64a3"
+    },
+    {
+      "path": "assets/cute/3/8/thumbnail.png",
+      "bytes": 27420,
+      "sha256": "623aea71d192817c4fb134c45e9d18a7ba530ade2f83efc94dfcfcafc3f5180d"
+    },
+    {
+      "path": "assets/cute/3/9/cute.id",
+      "bytes": 12,
+      "sha256": "d530e6fe2f5256a8a03c0f7597e7e5560f498d11f1441c93f7bb7746cba3f04c"
+    },
+    {
+      "path": "assets/cute/3/9/index.txt",
+      "bytes": 1,
+      "sha256": "19581e27de7ced00ff1ce50b2047e7a567c76b1cbaebabe5ef03f7c3017bb5b7"
+    },
+    {
+      "path": "assets/cute/3/9/thumbnail.png",
+      "bytes": 50148,
+      "sha256": "486a278dafb79e997737dd95ef8727fc04978206aa433529d8aa46456610ab23"
+    },
+    {
+      "path": "assets/cute/3/mode.txt",
+      "bytes": 6,
+      "sha256": "638e249f4a15ebb84957da130701d138a6e06d88dceeaa2e6dcd91db70cc1381"
+    },
+    {
+      "path": "assets/cute/3/type_cute_filter_enable.png",
+      "bytes": 5366,
+      "sha256": "2fa78b9fd8b3783e74b87e28030e822606b1e37e8e9757bb5ff4e3795eec587c"
+    },
+    {
+      "path": "assets/pic/ball.png",
+      "bytes": 14844,
+      "sha256": "0264df0d3e1677c8aee3a898ac6b36331361222668f8013b24fe86d0951c1360"
+    },
+    {
+      "path": "assets/pic/ball1.png",
+      "bytes": 17273,
+      "sha256": "feafe1c83c30bc39f1cf611c1985d719ac6c5c46199101235fa1368c05b05b2e"
+    },
+    {
+      "path": "assets/pic/ball4.png",
+      "bytes": 16364,
+      "sha256": "1941f8c214feb94c73a377843ff7737c6651d4065a1ea041fc2a001e414715ed"
+    },
+    {
+      "path": "assets/pic/cheek1.png",
+      "bytes": 10565,
+      "sha256": "b7283d1896f5ef9e983619877e4b46655492275ad89101ea8adec2f330855569"
+    },
+    {
+      "path": "assets/pic/demo0.png",
+      "bytes": 4274,
+      "sha256": "50ec5f02c887821a50561c9f7f0b0e41c0faa81075dc2c0c715ee45cc47bacc1"
+    },
+    {
+      "path": "assets/pic/dm.dat",
+      "bytes": 15651,
+      "sha256": "431ac4328d2f8cca8a796929cc9c59b6c3dcb1e5455689ab9fb50cb5c8e7a55a"
+    },
+    {
+      "path": "assets/pic/fc0.png",
+      "bytes": 25112,
+      "sha256": "74971a78866236331822a4500256ecee7a9aa8d7e173276c7f9bf88a421591ee"
+    },
+    {
+      "path": "assets/pic/fc1.png",
+      "bytes": 47496,
+      "sha256": "7a16e53f3da7a3c09761e3ef8b03984ca30a7bb65d9b5ca2a73ae22b49b12bfa"
+    },
+    {
+      "path": "assets/pic/ldot.png",
+      "bytes": 743,
+      "sha256": "e55ba993f032388df54b081fd77704bc5ce9ab7dd5dd4286cd79f1f42faea031"
+    },
+    {
+      "path": "assets/pic/ldot2.png",
+      "bytes": 901,
+      "sha256": "ecaf4c5b88bc28ea80d1a6ee040102d9176bc6827683e039e4d4b6dd576bb2ee"
+    },
+    {
+      "path": "assets/pic/lowpwr.png",
+      "bytes": 1748,
+      "sha256": "883a3023a84ed34a29485cf2bcf5b4e5b93aa0e93ac231dc1a9efb6e27a760fb"
+    },
+    {
+      "path": "assets/pic/lowpwr_cn.png",
+      "bytes": 6010,
+      "sha256": "67ae8837fcc9463913249ddec0e97f3bf7401cc38a70413dd17836d7d57ec73a"
+    },
+    {
+      "path": "assets/pic/lowpwr_en.png",
+      "bytes": 6263,
+      "sha256": "bf3563a1cd2f64c779efbc0f88d6417ab6d39cc7690513ada00ab3a2ef36428a"
+    },
+    {
+      "path": "assets/pic/stdball.png",
+      "bytes": 1567,
+      "sha256": "06b6fbb8b83da7d434bebeb017dc931b8ac0b7b62fae59200da34de0a0398593"
+    },
+    {
+      "path": "assets/pic/ti.png",
+      "bytes": 2578,
+      "sha256": "307f5fd836905a21a19dd880955c0e84090a79ad3a121ea3200039e7a5b1343e"
+    },
+    {
+      "path": "assets/bingcoo_custom_config.xml",
+      "bytes": 3066,
+      "sha256": "144f3cbc9a0c69c1c90ad4047ec19c6adfb133756d3b307f29f29bfaa3d94ec7"
+    },
+    {
+      "path": "assets/buildinplugin.xml",
+      "bytes": 4732,
+      "sha256": "82eb9dfda9ea491163bec90c8704cef1b7d1ea8faa876b6d2b7c2800891117ab"
+    },
+    {
+      "path": "assets/cs/filters.xml",
+      "bytes": 454,
+      "sha256": "f66b4ba2574879aac6682d70e989e088852fce650854ec5de48118e4d3b421a3"
+    },
+    {
+      "path": "assets/cs/fs_cool.txt",
+      "bytes": 358,
+      "sha256": "50d9d412b5ff44e57ac7c226c7d71052b67c1a404977e4003e0e5a147948a7f8"
+    },
+    {
+      "path": "assets/cs/fs_gray.txt",
+      "bytes": 272,
+      "sha256": "3b8a75940a645d5328051f9f114199722400c45fbd05be5f44f277664eb561cd"
+    },
+    {
+      "path": "assets/cs/fs_hsv_a.txt",
+      "bytes": 992,
+      "sha256": "e2549d1e6a13bf0ceba8c8a64a3041f87aec079d4c6c248ebb922fa023a830d4"
+    },
+    {
+      "path": "assets/cs/fs_hsv_d.txt",
+      "bytes": 978,
+      "sha256": "96ae0b958fdb7eef0b01a4b2f07afe1edbeb8eb31b2a0617384e3cf7f4d7adca"
+    },
+    {
+      "path": "assets/cs/fs_nature.txt",
+      "bytes": 357,
+      "sha256": "8bc54147da1250341ab89ccfac5d620efec51698014d12a7586b479083296e02"
+    },
+    {
+      "path": "assets/cs/fs_oldpt.txt",
+      "bytes": 449,
+      "sha256": "4cf7f841dcc49aa712292af7afe3738d415458d1d7f522b8e14a3c6f7303e663"
+    },
+    {
+      "path": "assets/cs/fs_pink.txt",
+      "bytes": 374,
+      "sha256": "d91eacefb7a7de3846610463f55a89ab604a87761b39445919c11b9d767feb85"
+    },
+    {
+      "path": "assets/cs/fs_print.txt",
+      "bytes": 349,
+      "sha256": "8413fd74c0cecadfdcf2fc24386021ac6af3b3a5311fa069e4fcc831cff93b33"
+    },
+    {
+      "path": "assets/cs/vs_filterbase.txt",
+      "bytes": 282,
+      "sha256": "25ecd764272b3416be2f915f6e7159fa9c70cb4ebf44e4ba5971af32fe85030d"
+    },
+    {
+      "path": "assets/cute/1/11/pack.dat",
+      "bytes": 616504,
+      "sha256": "f6e037535935c9882104dd54313552f1cc685e0bcd7b5ab6bc2081242e7f3f53"
+    },
+    {
+      "path": "assets/cute/1/15/pack.dat",
+      "bytes": 519992,
+      "sha256": "ef4ef27fe6f58babf57f8e0e6f36475d8f2506ecd100b656a87583e644d6d1eb"
+    },
+    {
+      "path": "assets/cute/1/4/pack.dat",
+      "bytes": 346296,
+      "sha256": "2ca8fa05425ba5bca61d12d1ca18162521ed8b1d80d9de8d3d7800a60a0f0d6d"
+    },
+    {
+      "path": "assets/cute/1/5/pack.dat",
+      "bytes": 1042664,
+      "sha256": "60efef106d5cd5b7f22be11ac5f33d8215686bd6e952123ade2e1c50f8ce8242"
+    },
+    {
+      "path": "assets/cute/1/6/pack.dat",
+      "bytes": 717712,
+      "sha256": "f4f8a6ab3693eda09179d7716a4939a5f34a1c422a5b45c8d8a4bc9614b7170d"
+    },
+    {
+      "path": "assets/cute/1/7/pack.dat",
+      "bytes": 790144,
+      "sha256": "4555f13d5bc424486f2ff981305269f806be1d46cf332bd6447823ff67ec100b"
+    },
+    {
+      "path": "assets/cute/1/8/pack.dat",
+      "bytes": 1335304,
+      "sha256": "b1b2cb690b033dc56d8da66bc3bac840e887655977dabbdde8683d4e8b704a33"
+    },
+    {
+      "path": "assets/cute/1/9/pack.dat",
+      "bytes": 1119952,
+      "sha256": "30dad4085093d2a81923e96ab16fd10a5b8bf609100ee6f3aab614c739765fda"
+    },
+    {
+      "path": "assets/cute/2/3/pack.dat",
+      "bytes": 29376,
+      "sha256": "b00b5913c9ee5c0875a2ed8af1fd11400385962045526179db444ac6a273f49a"
+    },
+    {
+      "path": "assets/cute/2/4/pack.dat",
+      "bytes": 40392,
+      "sha256": "b46226e499644f40a0b54d3d6a81b74bbd0848d81a86efd0cc328171cf9f18eb"
+    },
+    {
+      "path": "assets/cute/2/8/pack.dat",
+      "bytes": 8760,
+      "sha256": "955ed168bc3afdbcc5e9c0eb15c0db23e22d68c4fd808b6c5e278091eadbd491"
+    },
+    {
+      "path": "assets/cute/3/1/pack.dat",
+      "bytes": 1120,
+      "sha256": "28e38de4c1341405b3e0a7ff8f25e74b53acbb645d67c77517192fb58747a5d2"
+    },
+    {
+      "path": "assets/cute/3/10/pack.dat",
+      "bytes": 1232,
+      "sha256": "91a56f3642de433f1ca7df3dc11099cd943ae8fa746ade9ed9d4b34a8d062f0b"
+    },
+    {
+      "path": "assets/cute/3/2/pack.dat",
+      "bytes": 1136,
+      "sha256": "ad4406247515998b3e6b44b4a121e25bd7e6c5a1fb2bf600421e9a34359b8133"
+    },
+    {
+      "path": "assets/cute/3/3/pack.dat",
+      "bytes": 1136,
+      "sha256": "899ff239c1f4ead1c4b89d7d20f9b4d0f3e92e8da7af14bb9a55719009ddccfd"
+    },
+    {
+      "path": "assets/cute/3/4/pack.dat",
+      "bytes": 1128,
+      "sha256": "3f01d952783582bd517f0ceafc0aa09c9632391285275a98e8ec1ff91e3584c3"
+    },
+    {
+      "path": "assets/cute/3/5/pack.dat",
+      "bytes": 1136,
+      "sha256": "bbf8d805c4fc0ac3985c34d6739282c3f264b94bc077129b89a5b98ca7179c39"
+    },
+    {
+      "path": "assets/cute/3/6/pack.dat",
+      "bytes": 1232,
+      "sha256": "56909f1df2391325839f212237a0c096d5ee2e39151f03b99993b5a217d5bf6f"
+    },
+    {
+      "path": "assets/cute/3/7/pack.dat",
+      "bytes": 984,
+      "sha256": "5c80ec047a9ce9cef745f49655332fd499b94cdc075b38dde57042864fc084d1"
+    },
+    {
+      "path": "assets/cute/3/8/pack.dat",
+      "bytes": 568,
+      "sha256": "5ef7480e92e2df73f1cc703422d78568808da86bb72b39db2010eb342021cd5f"
+    },
+    {
+      "path": "assets/cute/3/9/pack.dat",
+      "bytes": 1464,
+      "sha256": "1585e19c0879a4eb3bee94aa7718ab18bffd89f0ffd7f98182a6629bd8dd5e80"
+    },
+    {
+      "path": "assets/pic/pack.dat",
+      "bytes": 2960,
+      "sha256": "39dbd207d259f0c73530de3c1f3f13f4975afdeb1c6a103862c6dceaab1e893b"
+    },
+    {
+      "path": "assets/sd/PMUpperBody____.txt",
+      "bytes": 13328,
+      "sha256": "4665f41e1ade87cdbd9faaf883f15a058d7e93da1d9c6310c9deb690d8841330"
+    },
+    {
+      "path": "assets/sd/base_fs.txt",
+      "bytes": 242,
+      "sha256": "e8e88c217572901fd7f4120652a88267575cd75a9cdedb06809101acc15f101b"
+    },
+    {
+      "path": "assets/sd/base_vs.txt",
+      "bytes": 269,
+      "sha256": "900269869c58463dd2c2bcd444b1e91eff0b5da123537347f1b505882c6abeb2"
+    },
+    {
+      "path": "assets/sd/bilateral_fs.txt",
+      "bytes": 1925,
+      "sha256": "d12602d74a844cb19cbeb2d97270ce0f79b89ec930055137648dabbbde5d7752"
+    },
+    {
+      "path": "assets/sd/blur5p_fs.txt",
+      "bytes": 493,
+      "sha256": "6e12f5d6420495a88ff732dfc8e715c029d38e65aef833e23b50611234cc46a1"
+    },
+    {
+      "path": "assets/sd/blur7p_fs.txt",
+      "bytes": 628,
+      "sha256": "650862d486b161c569b2f9e7d65b3017d8408f4380f936e105c1dc21ef80b321"
+    },
+    {
+      "path": "assets/sd/blurbila7p_fs.txt",
+      "bytes": 1326,
+      "sha256": "944afbc6ed2caeef665540d272212b3fcf13d92fa7717b778ff76f3c461125c5"
+    },
+    {
+      "path": "assets/sd/blurref_fs.txt",
+      "bytes": 835,
+      "sha256": "47722b475cdd2c1132cca09255032e5cb639dbfd5f0ffa4c3068452d1b9118c3"
+    },
+    {
+      "path": "assets/sd/blurring_fs.txt",
+      "bytes": 477,
+      "sha256": "a136d169f2950df09db2720fdb582b9e72e1a862a0fb82a5968fc4dabea69aee"
+    },
+    {
+      "path": "assets/sd/camera_fs.txt",
+      "bytes": 235,
+      "sha256": "44a493e4c9e514fc3e528d0ecf26494e546b4c605c620a9e8ed8bdb66a9676a5"
+    },
+    {
+      "path": "assets/sd/curve_fs.txt",
+      "bytes": 280,
+      "sha256": "e9d5a101c63e905715781c8195cacfc42a5f575f84da7619031e2ab4521b0db2"
+    },
+    {
+      "path": "assets/sd/curve_vs.txt",
+      "bytes": 512,
+      "sha256": "a68797df1c99297d22ce1cd30615c0798ce4618726a6832cf7b8f9dd3fc11386"
+    },
+    {
+      "path": "assets/sd/cute_fs.txt",
+      "bytes": 338,
+      "sha256": "1c989bc6db0f7a10607b84d0c449c3607f101ce4b2add91c2ece257746b7c306"
+    },
+    {
+      "path": "assets/sd/enlarge_fs.txt",
+      "bytes": 813,
+      "sha256": "a941ed57d5df410f7435ee8c0661ceee8db2d8e2eb14047eb272be688c56a738"
+    },
+    {
+      "path": "assets/sd/f_gray_fs.txt",
+      "bytes": 262,
+      "sha256": "f7ff2c1213197898a115314ba341a83311308acdcfacf2e04c3691ddc8caee7f"
+    },
+    {
+      "path": "assets/sd/mix2_fs.txt",
+      "bytes": 842,
+      "sha256": "29080356fc3b3f035b978570c600ee6adcc07c206a954d695b337d8d96213d9c"
+    },
+    {
+      "path": "assets/sd/mix_fs.txt",
+      "bytes": 691,
+      "sha256": "90a3abe3f85847f7458707881f888aae13e743c82cc0234d35927819ed57ac53"
+    },
+    {
+      "path": "assets/sd/rand_fs.txt",
+      "bytes": 854,
+      "sha256": "6010737c4a83ed3f1c7193bc1ef50edb0ffec91c4484df9cb88772a1a36b7d38"
+    },
+    {
+      "path": "assets/sd/rgb2yuv_fs.txt",
+      "bytes": 649,
+      "sha256": "99a39947bf23c1cde195189aed4240e4dccb6d47ad29d8697397f87b94ae7e9f"
+    },
+    {
+      "path": "assets/sd/skin2_fs.txt",
+      "bytes": 1226,
+      "sha256": "60550877a4ae829cc19b7335d89c122f3b61881c217fb321124f7b642b9dbf8f"
+    },
+    {
+      "path": "assets/sd/skin_fs.txt",
+      "bytes": 732,
+      "sha256": "c4144a189c6f64dc0a456d45e5826530decb8f10aaee8858e46c30bd31f99c4a"
+    },
+    {
+      "path": "assets/sd/skinpick_fs.txt",
+      "bytes": 540,
+      "sha256": "71929c85139a0287cce7d24d5e703e92a2d8c06320acf906a6382546774c8bc3"
+    },
+    {
+      "path": "assets/sd/small_fs.txt",
+      "bytes": 509,
+      "sha256": "8fe39e7ae65db9b4840faeb922241811f99a6989f11bba389a1577c2a6bd61f4"
+    },
+    {
+      "path": "assets/sd/subs_fs.txt",
+      "bytes": 856,
+      "sha256": "3b001ae09573f73da1b865813320848ac2750388247db8089465f72b8c4f0959"
+    },
+    {
+      "path": "assets/sd/thin_fs.txt",
+      "bytes": 687,
+      "sha256": "70dff15c42033751928da0410408f3df8107775cecc3be173e7b294a6cda5197"
+    },
+    {
+      "path": "assets/sd/thin_vs.txt",
+      "bytes": 288,
+      "sha256": "f75b7f030bfd410e2e64bcce11e7ea1f65862c3bef235a9509d032bf89f96189"
+    },
+    {
+      "path": "assets/sd/thinmix_fs.txt",
+      "bytes": 494,
+      "sha256": "864082c9a082f36d03a5c5cba445cbfed0917202bfafc1b1ceef635f5391406a"
+    },
+    {
+      "path": "assets/sd/yuv_fs.txt",
+      "bytes": 519,
+      "sha256": "8f6b3d2ce6e86054730726ada691133db6def9050af6366240dde996a0566c0f"
+    },
+    {
+      "path": "assets/sk/sk01.xml",
+      "bytes": 418,
+      "sha256": "a7a937e4f10216b82e44f53af560f19388e3d8eb688cc4968a58e8e05a378b9a"
+    }
+  ],
+  "validation_needed": [
+    "Packaged five-library actual JNI load/registration results.",
+    "Original genuine face init_state and shader/GL initialization logs.",
+    "Live Beauty preview with parameter changes, processed JPEG saved through central MediaSaver, full image decode.",
+    "Normal Photo/Video regression and camera release on Home because global renderer activation reroutes preview."
+  ]
+}

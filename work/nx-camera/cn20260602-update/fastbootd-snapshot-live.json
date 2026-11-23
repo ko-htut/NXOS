@@ -1,0 +1,47 @@
+{
+  "captured_unix": 1794837591.031303,
+  "serial": "TLF2608A000083",
+  "read_only": true,
+  "variables": {
+    "serialno": {
+      "rc": 0,
+      "text": "serialno: TLF2608A000083\nFinished. Total time: 0.002s\n"
+    },
+    "product": {
+      "rc": 0,
+      "text": "product: BLUEFOX_NX1\nFinished. Total time: 0.001s\n"
+    },
+    "is-userspace": {
+      "rc": 0,
+      "text": "is-userspace: yes\nFinished. Total time: 0.001s\n"
+    },
+    "secure": {
+      "rc": 0,
+      "text": "secure: yes\nFinished. Total time: 0.001s\n"
+    },
+    "current-slot": {
+      "rc": 0,
+      "text": "current-slot: a\nFinished. Total time: 0.001s\n"
+    },
+    "snapshot-update-status": {
+      "rc": 0,
+      "text": "snapshot-update-status: none\nFinished. Total time: 0.004s\n"
+    },
+    "super-partition-name": {
+      "rc": 0,
+      "text": "super-partition-name: super\nFinished. Total time: 0.002s\n"
+    },
+    "version-os": {
+      "rc": 0,
+      "text": "version-os: 15\nFinished. Total time: 0.001s\n"
+    },
+    "version-vndk": {
+      "rc": 0,
+      "text": "version-vndk: \nFinished. Total time: 0.001s\n"
+    },
+    "version-bootloader": {
+      "rc": 0,
+      "text": "version-bootloader: unknown\nFinished. Total time: 0.001s\n"
+    }
+  }
+}

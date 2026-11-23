@@ -1,0 +1,12 @@
+{
+  "chosen_at_utc": "2026-11-16T06:56:03.240475+00:00",
+  "purpose": "User prefers Android17 AOSP temporary DSU trial",
+  "version": "Android 17 QPR1 stable",
+  "build": "CP3A.260905.010",
+  "url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+  "published_sha256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+  "source": "https://developer.android.com/topic/generic-system-image/releases#android-17-qpr1",
+  "architecture": "ARM64",
+  "GMS_included": false,
+  "installation_started": false
+}

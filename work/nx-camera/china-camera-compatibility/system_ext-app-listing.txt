@@ -1,0 +1,46 @@
+Path : /app
+Size: 857  On-disk size: 857  directory
+NID: 55   Links: 38   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+        55    2  .
+        40    2  ..
+  21417078    2  ATMWifiMeta
+  21417082    2  AccessibilityMenu
+       111    2  BatteryWarning
+       115    2  Camera
+       119    2  DebugLoggerUI
+       123    2  DeskClockGoogle
+  21416682    2  EngineerMode
+  21416686    2  FaceIdService
+  21416690    2  LocationEM2
+  21416694    2  MDMConfig
+  21416698    2  MDMLSample
+  21416192    2  MiraVision
+  21416196    2  MtkCalendar
+  21416200    2  MtkGallery2
+  21416204    2  OP07Dialer
+  21416208    2  OP07Entitlement
+  21416212    2  OP07Entitlement-Fcm
+  21416216    2  OP07Settings
+  21416220    2  OP07SystemUI
+  21416224    2  OP07Telecomm
+  21416228    2  OP07Wos
+  21416232    2  OP08Dialer
+  21416236    2  OP08Ims
+  21416240    2  OP08Settings
+  21416244    2  OP08SystemUI
+  21416248    2  OP08TeleService
+  21416252    2  OP08Wos
+  21416256    2  OP12Dialer
+  21416260    2  OP12Ims
+  21416264    2  OP12Settings
+  21416268    2  OP12SystemUI
+  21416272    2  OP18Omacp
+  21416276    2  OP18Telecomm
+  21416280    2  Op18Mms
+  21416284    2  YGPS
+  21416288    2  mediatek-res

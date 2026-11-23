@@ -1,0 +1,21 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android": "17",
+  "installed": "Performing Streamed Install\nSuccess",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 267\nWaitTime: 270\nComplete",
+  "installed_sha256": "6ad198a6188ff25d103bd1b53b5b2f7704a60742925fc3765e5139d2704cdd03",
+  "app_foreground": false,
+  "error": "The test Camera is not in the foreground",
+  "thermal_constructor_failure_bypassed": true,
+  "beauty_reached": false,
+  "photo_captured": false,
+  "demo_visibility": "not reached",
+  "new_crash": [
+    "java.lang.NullPointerException: Attempt to invoke virtual method 'android.hardware.camera2.impl.CameraMetadataNative$Key android.hardware.camera2.CaptureRequest$Key.getNativeKey()' on a null object reference",
+    "at android.hardware.camera2.impl.CameraMetadataNative.set(CameraMetadataNative.java:533)",
+    "at android.hardware.camera2.CaptureRequest$Builder.set(CaptureRequest.java:900)",
+    "at com.mediatek.camera.feature.setting.mirror.MirrorCaptureRequestConfig.configCaptureRequest(MirrorCaptureRequestConfig.java:104)",
+    "at com.mediatek.camera.common.setting.SettingManager.configCaptureRequest(SettingManager.java:591)",
+    "at com.mediatek.camera.common.mode.photo.device.PhotoDevice2Controller.doCreateAndConfigRequest(PhotoDevice2Controller.java:985)"
+  ]
+}

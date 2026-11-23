@@ -1,0 +1,130 @@
+11-16 13:30:59.407 99716 8503456 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:30:59.407 99716 8503456 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:30:59.407 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:00.412 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:00.413 99716 8503529 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:00.413 99716 8503530 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:00.413 99716 8503530 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:00.413 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:01.419 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:01.420 99716 8503633 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:01.420 99716 8503634 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:01.420 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:01.420 99716 8503634 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:02.427 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:02.427 99716 8503665 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:02.427 99716 8503666 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:02.427 99716 8503666 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:02.427 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:03.432 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:03.432 99716 8503696 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:03.432 99716 8503697 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:03.433 99716 8503697 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:03.433 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:04.437 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:04.437 99716 8503755 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:04.437 99716 8503756 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:04.437 99716 8503756 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:04.437 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:05.444 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:05.444 99716 8503777 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:05.444 99716 8503778 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:05.444 99716 8503778 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:05.444 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:06.451 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:06.451 99716 8503795 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:06.451 99716 8503796 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:06.451 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:06.451 99716 8503796 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:07.457 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:07.458 99716 8503856 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:07.458 99716 8503857 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:07.458 99716 8503857 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:07.458 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:08.465 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:08.465 99716 8503869 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:08.465 99716 8503869 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:08.465 99716 8503868 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:08.465 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:09.471 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:09.471 99716 8503892 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:09.471 99716 8503893 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:09.471 99716 8503893 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:09.471 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:10.477 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:10.478 99716 8503914 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:10.478 99716 8503915 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:10.478 99716 8503915 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:10.478 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:11.481 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:11.481 99716 8503938 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:11.481 99716 8503939 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:11.481 99716 8503939 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:11.481 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:12.487 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:12.487 99716 8503980 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:12.487 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:12.487 99716 8503981 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:12.487 99716 8503981 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:13.494 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:13.494 99716 8504016 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:13.494 99716 8504017 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:13.494 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:13.494 99716 8504017 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:14.496 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:14.496 99716 8504056 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:14.496 99716 8504057 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:14.496 99716 8504057 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:14.496 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:15.503 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:15.503 99716 8504080 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:15.504 99716 8504081 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:15.504 99716 8504081 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:15.504 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:16.509 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:16.509 99716 8504183 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:16.509 99716 8504184 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:16.509 99716 8504184 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:16.509 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:17.512 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:17.512 99716 8504238 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:17.512 99716 8504239 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:17.513 99716 8504239 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:17.512 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:18.516 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:18.517 99716 8504246 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:18.517 99716 8504247 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:18.517 99716 8504247 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:18.517 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:19.524 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for  is 512
+11-16 13:31:19.524 99716 8504256 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:19.524 99716 8504257 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002ed
+11-16 13:31:19.525 99716 8504257 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:19.525 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:28.566 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for TLF2608A000083 is 512
+11-16 13:31:28.762 99716 8504655 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:31:28.762 99716 8504655 I adb     : transport.cpp:1222 TLF2608A000083: connection terminated: read failed
+11-16 13:31:28.762 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:31:28.869 99716 8504656 E adb     : usb_osx.cpp:593 usb_write failed with status: e00002d8
+11-16 13:31:28.869 99716 8504656 E adb     : transport_usb.cpp:137 remote usb: 1 - write terminated: Undefined error: 0
+11-16 13:31:29.571 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for TLF2608A000083 is 512
+11-16 13:32:24.860 99716 8504740 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:32:24.860 99716 8504740 I adb     : transport.cpp:1222 TLF2608A000083: connection terminated: read failed
+11-16 13:32:24.860 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:33:53.309 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for TLF2608A000083 is 512
+11-16 13:33:53.312 99716 8509144 I adb     : transport.cpp:1222 TLF2608A000083: connection terminated: read failed
+11-16 13:33:53.312 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:33:54.316 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for TLF2608A000083 is 512
+11-16 13:35:24.164 99716 7504043 I adb     : transport.cpp:1116 resetting transport 0x7979030000 TLF2608A000083
+11-16 13:35:24.164 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:35:24.164 99716 8509161 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002eb
+11-16 13:35:24.164 99716 8509161 I adb     : transport.cpp:1222 TLF2608A000083: connection terminated: read failed
+11-16 13:35:24.164 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:35:24.164 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:35:24.816 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for TLF2608A000083 is 512
+11-16 13:35:24.819 99716 8511098 I adb     : transport.cpp:1222 TLF2608A000083: connection terminated: read failed
+11-16 13:35:24.819 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle
+11-16 13:35:25.822 99716 7504048 I adb     : usb_osx.cpp:323 reported max packet size for TLF2608A000083 is 512
+11-16 13:35:45.291 99716 8511118 E adb     : usb_osx.cpp:631 usb_read failed with status: e00002ed
+11-16 13:35:45.291 99716 8511118 I adb     : transport.cpp:1222 TLF2608A000083: connection terminated: read failed
+11-16 13:35:45.291 99716 7504043 I adb     : usb_osx.cpp:656 Kicking handle

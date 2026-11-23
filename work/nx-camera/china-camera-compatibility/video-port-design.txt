@@ -1,0 +1,45 @@
+Video port is feasible, but moderate work beyond Photo. Keep Video hidden until this lifecycle and actual recorder tests pass; existing public FD usage by itself is insufficient.
+
+MediaRecorder.stop succeeds -> existing doAfterRecorderStoped(true)/STATE_SAVING -> modern addFileToMediaStore resets/releases recorder -> close original PFD -> detach STOPPED_QUEUED token -> enqueue existing MediaSaver request with null filepath -> worker publish owned URI -> existing asynchronous callback. Failure stop -> modern deleteCurrentFile resets/releases -> closes -> deletes owned row -> existing false UI recovery.
+
+Do not call mFileSavedListener synchronously from stop or addFileToMediaStore. Keep existing SaveTask.doInBackground callback and global-listener path; only replace transaction persistence inside Request.
+
+com/mediatek/camera/common/mode/video/VideoHelper.smali :: getVideoTempPath()Ljava/lang/String;
+API29+ return one stable private cache preview .mp4 path, store in existing mTempPath. Never derive it from public DCIM. Create only if mTempPath null. Deletion must read stored mTempPath without calling this allocator.
+
+com/mediatek/camera/common/mode/video/VideoHelper.smali :: getVideoFD()Ljava/io/FileDescriptor;
+API29+ if mNxVideoOutput has a live OPEN PFD return same descriptor; otherwise begin app-owned VideoOutput using normalized MediaStore values. Store VideoOutput strongly in new field and mirror created Uri into existing mUri. Entire insert/open operation catches IO/runtime errors and rolls back only created row. Failure throws controlled IllegalStateException after cleanup rather than returning null; removes meaningful retry/duplicate insert risk in original modifyRecorderSpec.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: initRecorder(Z)Z
+Keep original RECORDING/PRE_RECORDING early guards. After guards: release old recorder, abort any still-owned old pending output, then put configRecorderSpec, timeout check, recorder.init, and initForHal3 inside one RuntimeException handler. Any failure/timeout resets/releases recorder, closes original PFD, aborts current owned row, returns false. Original timeout and config currently fall outside adequate cleanup.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: releaseRecorder()V
+Replace modern body with robust reset/release cleanup: retain local recorder, clear field, try reset, always attempt release even if reset throws, then finally nxCloseVideoWriter + delete only cached preview file. CloseWriter closes PFD and records any failure; it must NOT delete row or mark stopped/published. Return/reset failure must prohibit success commit. This method runs at begin-init and failures as well as normal stop.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: addFileToMediaStore()V
+This method has exactly one normal callsite, doAfterRecorderStoped(true), after successful MediaRecorder.stop. Call releaseRecorder first. Then nxDetachStoppedVideo transitions the closed owned output to STOPPED_QUEUED and returns captured Uri; leave mUri intact, clear mNxVideoOutput so next preview/teardown cannot delete queued output. Enqueue existing MediaSaver.addSaveRequest(null, capturedUri, mFileSavedListener), avoiding _data. If detach/enqueue fails: explicitly abort detached transaction by exact owned token/Uri and invoke doAfterRecorderStoped(false) to restore UI; never report success.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: deleteCurrentFile()V
+Stop-failure hook: call robust releaseRecorder, then nxAbortVideo on current owned output. Delete only that newly created pending row; clear matching mUri, not arbitrary/caller-provided URI. Delete cache preview by existing stored path, no getVideoTempPath allocation. Idempotent.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: startRecordingFail()V
+After existing releaseRecorder, invoke nxAbortVideo before existing UI recovery. This is necessary when MediaRecorder.start throws after successful init/prepare.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: pauseForRecorder()V
+Preserve original recording/paused auto-stop behavior. After it returns, release/abort only an output still attached to mVideoHelper (e.g. abandoned PRE_RECORDING). A successful stop already detached the ready URI, so this cannot delete queued media. Existing pause(DeviceUsage) holds mStartRecordingLock; retain that serialization.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: release()V
+After existing releaseRecorder, nxAbortVideo attached output; preview cache cleanup idempotent. This covers unInit->release while leaving detached STOPPED_QUEUED transaction to MediaSaver worker. Do not clear helper registry globally.
+
+com/mediatek/camera/common/mode/video/VideoMode.smali :: updateThumbnail(Landroid/net/Uri;)V
+For API29+ load thumbnail from callback argument Uri with public ContentResolver.loadThumbnail(uri, Size(width,width), null), catch IO/runtime errors. Avoid getVideoFilePath/_data and BitmapCreator.createBitmapFromVideo(String). Preserve existing updateThumbnail(Bitmap) call.
+
+com/mediatek/camera/common/storage/MediaSaver$Request.smali :: updateVideoContentValues(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)V
+For API29+ hand exact request.mUri to helper.publishStoppedVideo(resolver, uri). Accept only a helper-created STOPPED_QUEUED transaction with closed writer. Obtain optional duration with MediaMetadataRetriever.setDataSource(Context, uri), not String. update IS_PENDING=0 and require update count1; success removes owned registry/journal and returns same Uri; failure closes/deletes only this owned pending transaction and returns null. Set both request.mUri and receiver.mUri to returned value. No fallback privilege/legacy publication for unknown URI in this normal-mode port.
+
+com/mediatek/camera/common/mode/video/VideoMode$3.smali :: onFileSaved(Landroid/net/Uri;)V
+Keep existing callback contract. If Uri non-null: notifyNewMedia + URI thumbnail. If null: skip those success actions and show normal save error/log. In both cases preserve STATE_SAVING -> STATE_PREVIEW. Existing MediaSaver.SaveTask queue + listener scheduling remains unchanged.
+
+Count: {'affected_original_classes': 4, 'existing_original_methods_modified': 12, 'new_original_helper_methods': 3, 'new_original_fields': 1, 'additional_helper_source_classes': 'Extend NxSdkCompat + add nested VideoOutput; static registry/journal and public SDK methods.', 'optional_additional_methods': 'If global MediaSaver listeners cannot accept null, guard those callbacks while preserving mode failure callback; if enabling codec UI, disable or validate vendor HDR10/HEVC profile hooks separately.'}
+
+FD order: Do not close original PFD between setOutputFile(fd) and prepare. This design retains it until stop/reset/release, avoiding dependence on native duplication timing. Reset/release recorder first so native writer cannot keep recording into a row being deleted; then close the original PFD, then publish/delete. MediaRecorder release does not substitute for closing our original PFD.

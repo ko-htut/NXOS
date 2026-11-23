@@ -1,0 +1,92 @@
+{
+  "schema": "nx.bcr-activation-binding.v2",
+  "read_only_host_audit": true,
+  "phone_io": false,
+  "source_apk_native_or_policy_changes": false,
+  "key_or_identifier_values_emitted": false,
+  "library": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcr.so",
+  "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+  "normal_Java_callers": {
+    "Smell": "CameraRender.taste(Context): BCR.Smell(\"\", \"\")",
+    "Taste": "CameraRender/CameraRenderBK normal processing uses original BCR.Taste string call sites",
+    "APIs": "Only Bell(int), ExistD(String), Smell(String,String), Taste(String) are declared on original BCR Java class."
+  },
+  "file_loading": {
+    "primary": {
+      "filename": ".bingcoo_activation.txt",
+      "open": "0xbfb8\u20130xbff0",
+      "decode_and_cache": "0xc078\u20130xc084 then0xc1f8\u20130xc2ac; final parsed-input cacheglobal0x60a10"
+    },
+    "fallback": {
+      "filename": ".ba.txt",
+      "selected_when": "Primary fopen returnsnull at0xc074, branch0xc0d0",
+      "open": "0xc0d0\u20130xc118",
+      "decode_and_cache": "0xc18c\u20130xc1a4, same global0x60a10"
+    },
+    "serial_companion": {
+      "filename": ".ser.txt",
+      "open": "0xc31c\u20130xc364",
+      "load": "0xc3d8\u20130xc480 into global0x60a40; original decoding continues0xc518\u20130xc5bc",
+      "limit": "Companion is read after an activation-source load; it is not evidence a standalone new serial file is a valid activation."
+    },
+    "shared_root": "Environment.getExternalStorageDirectory().toString(), cached global0x609e0; no verified existing private-directory setter."
+  },
+  "actual_identity_inputs": {
+    "android_id": {
+      "read": "0xa648 helper; actual JNI Settings.Secure.getString(Application.getContentResolver(), \"android_id\") call0xa7b8\u20130xa7dc",
+      "cache": "global0x609f8",
+      "init_call": "0xb9b8\u21920xba5c invokes helper; Smell0xfae0\u20130xfae8 and Taste0xeac4\u20130xeacc callthisinitializer",
+      "not_incidental": true
+    },
+    "serial": {
+      "read": "0xab98 helper obtains android.os.Build.SERIAL via JNI field lookup0xac04\u20130xac2c",
+      "cache": "global0x60a28",
+      "not_a_cert_query": true
+    },
+    "certificate_and_package": "No direct PackageManager/signature/certificate or getPackageName query identified in the audited BCR JNI paths or library method-name literals. This does not prove there is no indirect dependency; ANDROID_ID scoping can make signing/user context relevant. CRFaceV4 package validation is separate and remains original."
+  },
+  "normal_verification_branches": {
+    "Taste": [
+      {
+        "addresses": "0xf034\u20130xf064",
+        "operation": "Read parsed activation androidId, compare against real cached AndroidID0x609f8."
+      },
+      {
+        "addresses": "0xf0cc\u20130xf0d4",
+        "operation": "Positive AndroidID comparison uses original positive result path."
+      },
+      {
+        "addresses": "0xf0d8\u20130xf0f8",
+        "operation": "If AndroidID comparison did not match, compare real cached Build.SERIAL0x60a28 against loaded companion serial0x60a40."
+      }
+    ],
+    "Smell": [
+      {
+        "addresses": "0x103bc\u20130x10460",
+        "operation": "Compare parsed androidId against actual cached0x609f8."
+      },
+      {
+        "addresses": "0x10464\u20130x10484",
+        "operation": "Positive AndroidID comparison contributes original status0x80."
+      },
+      {
+        "addresses": "0x104ac\u20130x104d8",
+        "operation": "Otherwise compare real Build.SERIAL0x60a28 with loaded serial0x60a40; positive comparison can also contribute0x80."
+      },
+      {
+        "addresses": "0x10280\u20130x102fc",
+        "operation": "A separate cpuId/caller-input comparison branch also exists. The normal Java caller supplies an empty second argument; no supported new input values are inferred."
+      }
+    ],
+    "primary_vs_fallback": "Both file load routes converge into the same activation cache0x60a10 and the same downstream normal Smell/Taste comparisons; no different mandatory-AndroidID rule was identified merely by primary/fallback filename."
+  },
+  "answer_to_transfer_question": {
+    "AndroidID_always_mandatory": false,
+    "why": "The observed normal path has an alternative existing serial comparison. A signing-key-associated AndroidID change therefore does not by itself prove every genuine activation-file transfer must fail.",
+    "genuine_copy_guaranteed_to_work": false,
+    "why_not": "No genuine original activation files/companion were found in inspected host/firmware sources, so the actual original license fields, accepted branch, signature/parse outcome and same-device applicability remain untested.",
+    "empty_or_universal_types": "An empty/missing AndroidID is not itself an observed authorization condition; normal Smell falls through to the other existing comparisons. No explicit wildcard/universal-license discriminator was identified in this bounded audit. Do not construct or alter a license based on this finding.",
+    "safe_next_evidence": "If genuine original China device activation data is found, preserve exact bytes and original validator; compare success/failure without displaying key material or identifier values. Record only provenance, size/hash, existence and boolean verifier outcomes."
+  },
+  "supported_import_limit": "No documented/called private-storage override or Uri/PFD importer was found. Smell has an observed nonempty activation-text intake branch but original app only passes empty strings; its schema and intended supported use remain unknown. No import implementation is authorized by this audit."
+}

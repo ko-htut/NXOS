@@ -1,0 +1,4 @@
+SENSOR PRIVACY MANAGER STATE (dumpsys sensor_privacy)
+{
+  storage_implementation=com.android.server.sensorprivacy.SensorPrivacyStateControllerImpl
+}

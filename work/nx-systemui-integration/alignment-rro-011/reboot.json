@@ -1,0 +1,10 @@
+{
+  "build": "CP3A.260905.010",
+  "boot_id": "8f864655-7dc4-4767-a144-b9af8ee0adbd",
+  "pid": "1846",
+  "overlay_path": "package:/data/app/~~6HXc22GdoR6LbdtbvDwDUw==/dev.nx1.overlay.systemui-nU17qg47WLRcHQoYewO_yg==/base.apk",
+  "overlay_sha256": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
+  "native_restored": true,
+  "one_shot_enable": "Live image install successfully enabled.",
+  "reboot_requested_utc": "2026-11-16T10:47:11.054998+00:00"
+}

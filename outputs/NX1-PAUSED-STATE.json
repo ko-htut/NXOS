@@ -1,0 +1,233 @@
+{
+  "schema": "nx1-paused-resume-checkpoint-v1",
+  "status": "paused_by_explicit_user_request",
+  "checkpoint_client_date": "2026-11-20",
+  "timezone": "Asia/Bangkok",
+  "workspace": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP",
+  "user_request": "ခန ရပ်ထားပါမယ် . အခြအနေတွေအားလု့းကိုမှတ်သားထားပါ",
+  "pause_rules": [
+    "No more phone commands, builds, library patches, reboots, background investigation or reconnect attempts until the user resumes.",
+    "Environment/date updates alone do not resume the task.",
+    "All three active research/build agents were interrupted; no background watcher or automation was created."
+  ],
+  "active_task_when_paused": {
+    "objective": "Restore original China Camera processing/features in AOSP and investigate why the copied engine shows Demo.",
+    "latest_user_evidence": "User explicitly confirmed original China ROM Camera did NOT show Bingcoo Demo / Non-production version.",
+    "original_China_demo_present": false,
+    "original_China_demo_status_confirmed_by_user": true,
+    "latest_request_for_input": "Current Wireless debugging IP address & port requested because no ADB connection; user instead chose to pause."
+  },
+  "connection": {
+    "current_phone_state": "UNVERIFIED while offline; all OS/app values below are last observed, not a claim about the phone today.",
+    "last_adb_devices": "No devices attached; Bonjour discovery returned an empty list.",
+    "last_known_target": "192.168.1.82:35467",
+    "old_target_last_attempt": "Connection refused",
+    "hardware_serial": "TLF2608A000083",
+    "next_connection_requirement": "After explicit resume, obtain a current Wireless debugging endpoint or USB connection, then verify serial and actual OS before any action.",
+    "never_target": "emulator-5554"
+  },
+  "last_observed_device": {
+    "time": 1794847114.176995,
+    "apk_sha256": "eeef8df8f8be549d0a664d2c46f3e468624310bcfcba987d069e08fddbedcde9",
+    "native_hashes": {
+      "libbcco.so": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+      "libbcgbsnap.so": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+      "libbcr.so": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+      "libcrfaceV4.so": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+      "libglf.so": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+      "libgmgl.so": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf"
+    },
+    "serial": "TLF2608A000083",
+    "sdk": 37,
+    "probe_cleanup": "Success",
+    "boot_id": "53891d0a-06f3-4064-8b39-82b90442cf4c",
+    "system_fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+    "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+    "original_aosp_camera_enabled": true,
+    "navigation_mode": "2",
+    "combined_status_enabled": "1",
+    "nx_overlays": [
+      "[x] dev.nx1.overlay.framework.cutout",
+      "[x] dev.nx1.overlay.systemui"
+    ],
+    "active_camera_clients": "[]"
+  },
+  "firmware_completed": {
+    "target": "Official China CN20260602",
+    "stock_system_build": "T69_S39_BLUEFOX_NX1_20260602",
+    "stock_vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+    "scope": "Six official incremental OTAs reconstructed offline through June02. All14 reconstructed OS partitions/stage hashes and AVB/FEC/LP checks passed. Eight OS writes completed; native China and existing AOSP guest rear/front actual preview+JPEG probes passed.",
+    "data_preservation": "No userdata erase/format or lowlevel/NV/preloader/modem rewrite in this completed June update.",
+    "initial_failed_representation": "Raw9GiB super sparse write failed at its final chunk; do NOT rerun that failed raw representation.",
+    "successful_deployment": "Prefix-only sparse retaining full9GiB LP metadata and all allocated A partitions; no trailing DONT_CARE/FILL.",
+    "deployment_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/recovery-sparse/super-required-prefix-only.sparse.img",
+    "deployment_image_sha256": "6ad813ab05080eb88eeb1c0cbe07b768df18a4882b95961656ff60f17b84fdbf",
+    "report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-Result.json",
+    "logs_archive": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/NX1-CN20260602-Update-Camera-Logs.zip",
+    "important": "Firmware repair is complete. Activation work does not require reflashing OS partitions."
+  },
+  "aosp_and_ui_last_observed": {
+    "sdk": 37,
+    "release": "AOSP17 CP3A.260905.010/16176746",
+    "mode": "Existing DSU guest; one-shot consumed, reported running/installed/disabled. A normal reboot can return to China15.",
+    "guest_data": "Existing DSU slot dsu retained; app data and custom UI retained.",
+    "home_package": "dev.nx1.home",
+    "home_version": "0.4.1+7",
+    "default_home": "dev.nx1.home/.MainActivity",
+    "theme": "Light Cute NX icons/clock/widgets, no forced circular icon borders.",
+    "favorites": [
+      "Settings",
+      "Files",
+      "Gallery",
+      "Clock",
+      "Calendar",
+      "Contacts"
+    ],
+    "home_columns": 3,
+    "dock": [
+      "Phone",
+      "Messaging",
+      "com.mediatek.camera/.CameraLauncher"
+    ],
+    "navigation_mode": "2 (thin gesture bar)",
+    "combined_status_enabled": "1",
+    "overlays": [
+      "dev.nx1.overlay.framework.cutout",
+      "dev.nx1.overlay.systemui"
+    ],
+    "display": "540x1168; density270",
+    "cutout": "safeTop58, physical bounds [160,20]-[380,58] in last corrected display dump",
+    "last_guest_boot_id": "53891d0a-06f3-4064-8b39-82b90442cf4c",
+    "current_state_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-home-current-state.json"
+  },
+  "camera_current_last_observed": {
+    "package": "com.mediatek.camera",
+    "upstream_version": "1.1.60030",
+    "revision": "original-engines-v9",
+    "target_sdk": 34,
+    "installed_as": "Ordinary data app, normal own developer certificate; not a platform/privileged app.",
+    "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-AOSP17-original-engines-v9.apk",
+    "apk_sha256": "eeef8df8f8be549d0a664d2c46f3e468624310bcfcba987d069e08fddbedcde9",
+    "signer_sha256": "39c483c97b2640d0bd5384735981b822f7744eae5a80f9ef5f5d180d3f0501c0",
+    "manifest_permissions_resources": "Original SDK/manifest/permissions/resources and all1130 original noncode entries retained byte-for-byte;44 reviewed OEM class changes,5 helper classes,6 new native entries.",
+    "native_libraries": {
+      "libbcco.so": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+      "libbcgbsnap.so": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+      "libbcr.so": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+      "libcrfaceV4.so": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+      "libglf.so": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+      "libgmgl.so": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf"
+    },
+    "native_source": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system.img",
+    "native_source_image_sha256": "41ba2f0c10a5de5a874b4f8877704564254e77d0bea55c283151f969b9c58d62",
+    "five_engines_loaded": [
+      "bcr",
+      "crfaceV4",
+      "gmgl",
+      "bcco",
+      "glf"
+    ],
+    "sixth_engine": "bcgbsnap copied exact, but its private libandroid_runtime.so dependency cannot link in ordinary app namespace; dormant.",
+    "snapshot_route": "Original CameraHolder sets SnapMethod0. Genuine original shader/readpixel/BcCoder capture retained. Only optional GBSnap warmup is skipped for modes0/1.",
+    "actual_factory_beauty_entry": "com.bingcoo.camera.cutefacemode.CuteFaceModeEntry (visible Beauty tab). Legacy BeautyFaceModeEntry is unused by factory loader and remains gated.",
+    "initialization": "Actual original Monkey.InitGM returned0; original face-worker getInitState logged1. Class-load success alone was not treated as production activation.",
+    "license_status": "Bingcoo Demo / Non-production version watermark remains. Do not claim full production-activated stock Beauty.",
+    "night_status": "Not restored. OEM xapiCapFeature request not present in observed vendor metadata. Standard scene NIGHT5 exists, but was not silently substituted for OEM Night.",
+    "fallback_original_aosp_camera": "com.android.camera2 still enabled. NX Home dock points explicitly to the China port.",
+    "last_finish": "Returned to NX Home with Camera left in rear Photo mode; camera clients empty; temporary phone UI dumps and loader-probe app removed."
+  },
+  "v9_runtime_proof": {
+    "beauty_front": "Owned image41,1920x2560 JPEG899657B; genuine CuteFace ProcessPhotoThread trace -> MediaSaver -> public MediaStore; full decode PASS. Demo remains.",
+    "ordinary_back_photo": "Image42,3888x5184 JPEG6212828B, full decode PASS.",
+    "ordinary_front_photo": "Image45,1920x2560 JPEG1692485B, full decode PASS.",
+    "back_video": "Video43,1920x1080 H264+AAC48kmono,5.1714s,81 decoded video frames; publish+full read/decode PASS.",
+    "front_video": "Video44,1280x720 H264+AAC48kmono,5.0535s,100 decoded video frames; publish+full read/decode PASS.",
+    "fps_limit": "Observed averages approximately16.24fps back and20fps front on v9; no sustained30fps guarantee.",
+    "additional_v7_tests": "Both lens Photo/Video, pause/resume timer, background auto-stop/publish, camera release and dock launch all passed on v7.",
+    "limits": "No controlled face-effect/perceptual benchmark, arbitrary provider/ENOSPC/forced-death fault injection, or long thermal/storage stress.",
+    "media": "Test captures remain in the phone Gallery. Captured JPEG/MP4 files were decoded via temporary host files and not retained/exported; local UI QA screenshots exist but are excluded from delivery archives.",
+    "report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json",
+    "metadata_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/media-qa",
+    "device_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/device-original-engines-v9"
+  },
+  "activation_findings": {
+    "guest_files_absent": [
+      "/sdcard/.bingcoo_activation.txt",
+      "/sdcard/.ba.txt",
+      "/sdcard/.ser.txt"
+    ],
+    "offline_search": "No genuine activation found in original APK assets,6 OTA ZIP member lists, retained archives/backups,7,392 image directory entries,753 configuration files and relevant odm_dlkm props.",
+    "backup_caveat": "Guest public backup contains13 files/232570B. It is not a full native-China userdata or NVRAM license backup.",
+    "factory_configuration": "Verified June system build.prop has ro.hx_use_bingcoo_libs=1. No explicit ro.bingcoo.camera.face.beauty/depth.offocus/hx_yk312_hw_camera across inspected configs; original defaults are face/depth=true,hxHW=false. Flags do not prove production license.",
+    "native_China_user_storage_checked": false,
+    "real_binding": "BCR actually reads live app-context Settings.Secure.ANDROID_ID and compares decoded license androidId. RSATaste also has a Build.SERIAL fallback. Therefore transfer may succeed or fail depending on the genuine file; do not assume either outcome.",
+    "signer_effect": "No direct BCR certificate query found; AndroidID itself is scoped by signing key/user/device, so own signer and DSU user may affect binding.",
+    "api_limits": "No established vendor app-private directory/Uri/PFD importer. Original app calls Smell(empty,empty). Nonempty Smell parsing exists internally but is undocumented; do not guess path/string contract or fabricate acceptance.",
+    "no_original_checks_changed": true,
+    "audits": [
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/bcr-activation-binding-v2.json",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/bingcoo-legitimate-activation-audit.json",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/bingcoo-legitimate-activation-transfer-plan.json",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/cn-bingcoo-factory-properties.json",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/cn-bingcoo-license-image-search.json",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/beauty-engine-init-path-audit.json",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/gbsnap-native-contract.json"
+    ]
+  },
+  "unimplemented_path_only_candidate": {
+    "status": "Read-only analysis only; NO binary patch/build/device change made.",
+    "library": "libbcr.so",
+    "original_sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+    "finding": "Single22-byte android/os/Environment at fileoffset/VA0x42f99. dev/nx1/cameraport/Lib is also22 bytes.",
+    "xref": "Path resolver0xb294: FindClass0xb2fc -> GetStaticMethodID getExternalStorageDirectory ()Ljava/io/File;0xb318/0xb328 -> CallStaticObject0xb338 -> File.toString0xb37c -> cached path global0x609e0.",
+    "proposal": "After further xref/lifecycle review, own public Java bridge could return app-owned external/files directory to allow legitimate signed-file I/O while retaining all original validator/AndroidID/serial checks.",
+    "prerequisites": [
+      "Genuine activation data and original unchanged validation.",
+      "Verify all xrefs/lifecycle before any implementation.",
+      "Never change acceptance branches, spoof IDs, fabricate keys or remove Demo markings."
+    ]
+  },
+  "resume_order": [
+    "Wait for the user to explicitly resume; do not reconnect/build/patch in the background.",
+    "Read this checkpoint, then current engine result and binding/path-transfer audit files.",
+    "Obtain fresh USB/Wireless connection, verify TLF2608A000083, read actual SDK/fingerprint/DSU status; last observed v9/AOSP values may be stale.",
+    "Inspect genuine native-China user storage for the three exact activation filenames. If a reversible OS switch is necessary, preserve DSU slot/data and ensure a way to reconnect/return; do not flash or format.",
+    "If genuine files exist, keep bytes private and record hashes/provenance; do not print license material. Test original validator without spoofing IDs.",
+    "Only if necessary and reviewed, implement app-owned storage path compatibility. Do not modify licensing or OS/linker policy.",
+    "After any app/native change, verify real engine init, Beauty JPEG and ordinary Photo/Video both lenses, then return to Home and update proof.",
+    "If original validation rejects or genuine files are unavailable, report the exact limitation; do not fabricate a production-activation result."
+  ],
+  "working_constraints": [
+    "Root is sole phone I/O owner; helper agents do host-only analysis/builds.",
+    "Never touch emulator-5554.",
+    "Use fvm flutter / fvm dart for all Flutter/Dart commands; no direct flutter/dart.",
+    "Keep same normal Camera Port signing key for install-r and data preservation.",
+    "No OS/security-policy/linker/SELinux exemptions, platform signing, privileged-storage grants, license-check bypass, fabricated key or ID spoofing.",
+    "No vendor/forum/email outreach unless explicitly instructed.",
+    "Do not repeat firmware flashing or broad tests already passed unless a new change/failure justifies them."
+  ],
+  "important_artifacts": {
+    "current_engine_demo_archive": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/NX1-China-Processing-Engine-v9-Demo-Tested.zip",
+    "current_archive_sha256": "03f348a84f7a1944271c8125ea360df9b65f1e434c1ef4c9ef333234d0840eed",
+    "current_archive_crc": "PASS;76 files;29498246B; no raw camera media/private keys/activation data included.",
+    "stable_v7_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-AOSP17-compat-photo-video-v7.apk",
+    "stable_v7_apk_sha256": "a0b751b8ea69530e637f1f29adcffa8210c875045d8e9109efda5cd740b170e3",
+    "stable_v7_scope": "Working normal Photo/Video with advanced native modes disabled, no forced OEM renderer. Same signer for install-r rollback without data wipe.",
+    "stable_v7_archive": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/NX1-China-Camera-AOSP17-v7-Tested.zip",
+    "stable_v7_archive_sha256": "e4ab755f31f6369c40036f9d36a502e5aa9479d186bf4d7764d25d9b859dddc8",
+    "probe_proof": [
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/engine-probe-direct-v2",
+      "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/engine-probe-owner-first-v1"
+    ],
+    "probe_build": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/engine-loader-probe",
+    "source_patches": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/patches",
+    "builder": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/repack_camera.py",
+    "engine_helper": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/oem-engine-helper/dev/nx1/cameraport/NxOemEngines.java",
+    "ui_source": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home"
+  },
+  "agents_at_pause": {
+    "/root/china_camera_compat": "interrupted",
+    "/root/china_camera_compat/gsi_camera_deps": "interrupted",
+    "/root/ota_install_route": "interrupted"
+  }
+}

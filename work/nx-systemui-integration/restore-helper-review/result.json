@@ -1,0 +1,18 @@
+{
+  "checks_passed": 10,
+  "checks": [
+    "exact_serial_build_user0_accepted",
+    "wrong_serial_rejected_before_write",
+    "wrong_build_rejected_before_write",
+    "wrong_user_rejected_before_write",
+    "waits_for_async_journal_and_native_release",
+    "only_feature_flag_written_no_journal_or_blacklist_mutation",
+    "unreleased_journal_times_out_before_followup",
+    "unknown_owned_slot_stops_before_mutation",
+    "no_journal_worker_grace_with_prior_feature_1",
+    "no_journal_worker_grace_with_prior_feature_0"
+  ],
+  "fake_transport_only": true,
+  "adb_called": false,
+  "device_operations": false
+}

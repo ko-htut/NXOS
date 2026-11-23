@@ -1,0 +1,1026 @@
+{
+  "captured_at": "2026-11-16T12:42:10.839893+07:00",
+  "files": [
+    {
+      "file": "outputs/nx1-bootloader-refresh.json",
+      "bytes": 1675,
+      "sha256": "68a0915a5470f961a67ce2a350d5f86244a55802acbc2b6f5011ba3ca9594c43"
+    },
+    {
+      "file": "outputs/nx1-china-restore-result.json",
+      "bytes": 3139,
+      "sha256": "5dc3ef4c72ab94393d40a7852ab9e8fe768b50902184c49009673c26e109fe40"
+    },
+    {
+      "file": "outputs/nx1-current-fastboot-state.json",
+      "bytes": 3057,
+      "sha256": "260cc0181f415ac778049486f9004ac9927ab542e7a56d157af7a1179405a3a2"
+    },
+    {
+      "file": "outputs/nx1-fastbootd-attempt.json",
+      "bytes": 1069,
+      "sha256": "dfe83330a3c96f830d7f4983fa6a4bf88b72d451b00c035f49c8dd1b6b500809"
+    },
+    {
+      "file": "outputs/nx1-fastbootd-diagnostic.json",
+      "bytes": 1383,
+      "sha256": "0584a44d5b3c5ddc1a39392a3f4a4b6b4b9f124f23ffd9db85e1bef01747c947"
+    },
+    {
+      "file": "outputs/nx1-final-fastboot-state.json",
+      "bytes": 108,
+      "sha256": "166dde54d800f618c8a3f2984b2e485f4706b94822f776bff4c89f46737317e2"
+    },
+    {
+      "file": "outputs/nx1-latest-update-status.json",
+      "bytes": 1727,
+      "sha256": "96356fb8b44068a5d542af90374a9639c4b773dcfe75fe2fdb4d11bcf0a03ef5"
+    },
+    {
+      "file": "outputs/nx1-live-recovery-state.json",
+      "bytes": 11796,
+      "sha256": "596724ca28b3e25dfd4c8430374bfd6f8caf7ff4dfac2b708c8845e30d1f0650"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/PROVISIONAL-boot-kernels.json",
+      "bytes": 1500,
+      "sha256": "48e8c48273863628a4981de793172ebf0b1be5dde5ad41e8e5c2e4789082f4a6"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/PROVISIONAL-init-dtbo-analysis.json",
+      "bytes": 1144,
+      "sha256": "6eb256f0576beb150a69b0853a6b0d45bff6c348a15d4cf76c148fd526bf1071"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/PROVISIONAL-pack-streams.json",
+      "bytes": 300,
+      "sha256": "0b7a5db59cb30af529b2bb6523607f0c74175bd0220e912df8a747b5b94180d4"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/UNAUTHENTICATED-listing.txt",
+      "bytes": 11458,
+      "sha256": "68ad2d5d2db2c2799d41ed15741fe7d6616c3ffc1d577fba68cecaff41f7c9b8"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/authenticated-archive-listing.txt",
+      "bytes": 11428,
+      "sha256": "8497cdff322de86191c10de9a5bcda1afd409f00b06414e766cacfbeda8fb9cc"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/authenticated-b-extracted/extraction-manifest.json",
+      "bytes": 3055,
+      "sha256": "8255fbbbc8510874709fe38ed7d6f3547bb1d188cf67873636d24095a31d02fc"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/authenticated-extracted/extraction-manifest.json",
+      "bytes": 3055,
+      "sha256": "5e233072c2775b404d829bda6df05091585aeb06cae59ad2572046aee86b983c"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/b-chain-to-super-a-comparison.json",
+      "bytes": 20373,
+      "sha256": "f7048f6644a9de7c47430fd03e36f6e7821b5fb5cbeed6ab2459fa459737477b"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-build-plan.json",
+      "bytes": 8583,
+      "sha256": "5d85558501863f7bf5a732595bbdca4affd4980a3671c8f12985f24acdbf738e"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-profile/build-result.json",
+      "bytes": 924,
+      "sha256": "5632f5e511f09ef249011b200d9dfd299314b7e62a9ef3679bbf096eb5e2f82c"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-profile/derivation-proof.json",
+      "bytes": 10389,
+      "sha256": "8d622767a68021edbc8375a52e91a74516fd3e32536b48088560f4590a631163"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-profile/extraction-manifest.json",
+      "bytes": 5328,
+      "sha256": "3ff10168c2801c24e45a6c58768b167dee89ec631965059c360633ae01cdc35f"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-profile/offline-coherence-v2.json",
+      "bytes": 18671,
+      "sha256": "5cd34ac61076c5664fc8a6498fb876d4207168527c81fd5cca4f9e5701a8d41d"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-profile/offline-coherence-v2.stderr.log",
+      "bytes": 543,
+      "sha256": "05ee22090e9e59a597abffecdb7c99ec46aad98c79bb4f6aeded186cd259f844"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/clean-a-profile-fsync-result.json",
+      "bytes": 410,
+      "sha256": "9f659fe48db0bfa8d5e6eb940ad0ab1d50d137db1e2e9f330c351570ddfdddd5"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/encrypted-ranges/plan.json",
+      "bytes": 1930,
+      "sha256": "a233ec4662324075a02a359e9d7018d9ca3c073269409060e8a3190d92478dcf"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/encrypted-ranges-8m/plan.json",
+      "bytes": 14512,
+      "sha256": "2c189749f38da247a3ec29d5f54168b7909da4e401d9a24113a8643ddbd9877b"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/offline-coherence-v2-failed.json",
+      "bytes": 18698,
+      "sha256": "5d9a4d850eb2a018fb9ac47568bc3efbb9ccc6fd82884416566f313584706cf6"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/public-source.json",
+      "bytes": 721,
+      "sha256": "ea77321fb3feb9f85b5911923fae8de292b4b99b05e42041e59b52e7a48fcde6"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/range-coverage.json",
+      "bytes": 467,
+      "sha256": "c14e5e5bf0a218873e81c2adde2cbd5c32b695a73214ef59090f495fb3fdc632"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/selected-b-extraction.log",
+      "bytes": 648,
+      "sha256": "001aaa08232cf564968cf3ffc20c0c0089532ad1b7c587c99f0539fc64a3dc05"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/selected-extraction.log",
+      "bytes": 648,
+      "sha256": "8fb39b2bb0347e1445985d305eb2283c7cc8fffcb20786e368e7a1077c4cb999"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/slot1-seven-B-linear-audit.json",
+      "bytes": 14108,
+      "sha256": "1f2cdb949dd59c09db68d12407090383601c4c3557c3ea8f4ac5cff84d894461"
+    },
+    {
+      "file": "work/alternate-rom/author-cn/slot1-system-b-linear-diagnostic.json",
+      "bytes": 6452,
+      "sha256": "a40e81e98d5cefb9d1b6cf39b82390431225c60b80517004225d1a5a591a640a"
+    },
+    {
+      "file": "work/alternate-rom/cn-clean-a-independent-audit.json",
+      "bytes": 18671,
+      "sha256": "5cd34ac61076c5664fc8a6498fb876d4207168527c81fd5cca4f9e5701a8d41d"
+    },
+    {
+      "file": "work/alternate-rom/cn-coherence-report.json",
+      "bytes": 18698,
+      "sha256": "5d9a4d850eb2a018fb9ac47568bc3efbb9ccc6fd82884416566f313584706cf6"
+    },
+    {
+      "file": "work/alternate-rom/current-boot-evidence.json",
+      "bytes": 4461,
+      "sha256": "557155e0010e02e7e3339ca227dcf970f76880405c422b330672ecd21d80a5e6"
+    },
+    {
+      "file": "work/alternate-rom/derpfest-NX1.json",
+      "bytes": 453,
+      "sha256": "5debb9486199b6e1bcb7287f8a280b964c73e944dba456cbb2cd42e38e0be97d"
+    },
+    {
+      "file": "work/alternate-rom/official-updater-history.json",
+      "bytes": 5210,
+      "sha256": "20d30587ef724fc17a730b05c78b9e531cdf83d2e48b65edb7c67380dc2a5723"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-all-dex-strings.json",
+      "bytes": 599895,
+      "sha256": "4c111edad247023358c8ca5661c9af7f9da6aa3fc0bf8eb3de51ad03f8368c8b"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-badging.txt",
+      "bytes": 7358,
+      "sha256": "d1cd4d2c141c61fee77a39edadd4211bc423554499bd63236f3225c88ae6a2aa"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-dex-exact-strings.json",
+      "bytes": 23236,
+      "sha256": "cdadc1125c40db1da115a6a205203073fbdb0e37ccfbf1060075e186dbb72d4a"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-install-mid-methods.json",
+      "bytes": 179838,
+      "sha256": "a2932d8bb74b168d120fec501b08464b1635ef98c4cc70142bdf41cb567e81b6"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-key-methods.json",
+      "bytes": 343847,
+      "sha256": "351bc324304a4adcc7f712ab063f5098111be447d5bb6f81fa5562d344204b84"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-manifest.txt",
+      "bytes": 22411,
+      "sha256": "14ed2d397b0897996c4a444e57b61a302ff002f7a1d802e283a63aff4d80dd4f"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-persistence-methods.json",
+      "bytes": 528267,
+      "sha256": "82e04e82710a4e3d6648a930365cb93c71eedb87e98746335b5c53ad39f3d741"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-selected-strings.json",
+      "bytes": 13914,
+      "sha256": "940f44cfeab1f8239f6c1ae40294572ddfa1a0ce4a178b3745732750e7207987"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/FotaApp-verify-methods.json",
+      "bytes": 29724,
+      "sha256": "217cde1adb27d66a4a3b14b4b5da69dadbb3b3851c405f84675baced67a0b70a"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/adb-driver-change.json",
+      "bytes": 536,
+      "sha256": "f549228185ee45c63b3fee05f9acb168996c4b27d5a83c06b5d443bcfd1affe0"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/cn-full-metadata-rhudn1ca/report.json",
+      "bytes": 1566,
+      "sha256": "112660dd1acc3d7d97ea18f0ca1cb99e7baf1684d757e2073cd9c2fe59a1580c"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/cn-full-metadata-rhudn1ca/request.json",
+      "bytes": 932,
+      "sha256": "644fd91b9d02faa2f812d92c7c928777cc7499bef66c968f93609dd084bbf7f5"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/cn-ota-local-report.json",
+      "bytes": 7270,
+      "sha256": "2cafacfff28608b581815a73da23309f164211e6a4dec90fc03bfcb4cfa4e76e"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/cn_fota_envelope_offline.py",
+      "bytes": 5793,
+      "sha256": "b92392b883fc370598b101ee5b4f79ff73182e616f74ac90c30cafbd6f57f016"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/fota-project-locale-code-trace.json",
+      "bytes": 13457,
+      "sha256": "192dd1bb9597492101f5f12d76c6a9c088c56c4cd222cca423c539595d31bd1d"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/installation-gate-code-evidence.json",
+      "bytes": 35031,
+      "sha256": "7c2b293de8b0e64b4dd2868be1263e9d5c8860f5ec3ff0541e5d6d294a35ace1"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/minimal-query-offline-self-check.json",
+      "bytes": 505,
+      "sha256": "d0c6b9ee7e2c21b4589af3abf5b37691ecf9bf8d980ad92145ffad7190df2362"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/mtp-ota-read-6g4ccsuf/private-session.log",
+      "bytes": 255,
+      "sha256": "e37c9e021cc2711ba6ab982e7caf3796cecb76db5db91883e013716449995316"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/mtp-ota-read-6g4ccsuf/report.json",
+      "bytes": 162,
+      "sha256": "74ab5af2682d3d7194d6eafb612d0ea4f338e8dad94b9e00fa046193cba6430a"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/mtp-ota-usbbound-202_jw99/private-session.log",
+      "bytes": 82,
+      "sha256": "cca51293eb57c3c56e7f7e13c2a8952cd0d87dd3b82a6a3bb69a250e68bf0bf3"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/mtp-ota-usbbound-202_jw99/report.json",
+      "bytes": 218,
+      "sha256": "38f355e4c3d67fe2f6974f06e561d97cf14b15698a73828653b7e2a7e1b3092d"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/ota-public-storage-trace.json",
+      "bytes": 140277,
+      "sha256": "88d0374f1aacee87895efc95bfd378addf224ffc338d727deec88560865cf2eb"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/product.build.prop",
+      "bytes": 1671,
+      "sha256": "8a7f5691075d31997bb0d6ebc8848acae863cf30f640824fb9d185f7934ad102"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/query_cn_full_metadata.py",
+      "bytes": 10774,
+      "sha256": "e665c94d0f95b3a967e241d9f9c63105e02e30ee025858f80ea29a28fa3927f5"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/ramdisk-fota-properties.json",
+      "bytes": 1235,
+      "sha256": "5a1388631fdc97532a44d9ff07dc5ad7a908845e6c0951056a60c0de20c909a9"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/read_ota_mtp.c",
+      "bytes": 5858,
+      "sha256": "44fe540ef9646fc0442f236d738d02bd98434c13a909d734ddec9e15edf6301b"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/request-schema-code-evidence.json",
+      "bytes": 116400,
+      "sha256": "37c3e1fcb8076cd53b105609712182f03d8b0c29a4b87993888880f73ab8be26"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/selected-file-provenance.json",
+      "bytes": 1296,
+      "sha256": "5eb78f4967469787fbd072aab01834611e8d0619fdbae3c86a3f7bb7b1d35860"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/system-logical-provenance.json",
+      "bytes": 1405,
+      "sha256": "63f155acf2eb2e778081d3112201f361f9af438e25074cd77b1def9b012106ea"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/system.build.prop",
+      "bytes": 10872,
+      "sha256": "e26a76bff516aa2e5a904ab26d882a8a5d67c15c9de33397cf316d8b667decae"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/system_ext.build.prop",
+      "bytes": 1194,
+      "sha256": "4dd19ff55aaebe545832d093d1b63d9b235302fcc25b234e1dc8084f190839e1"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/vendor.build.prop",
+      "bytes": 24921,
+      "sha256": "1618253149f131275459b96ef33ae7ea261aa26a5af9864e259e34cd5bbec555"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/vendor.ro.prop",
+      "bytes": 146,
+      "sha256": "99a6ad67d19e2b01aae9ccdbab140d6137c16c0cb124d0aff658382605f8b7c2"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/FINALIZER-REVIEW.txt",
+      "bytes": 2622,
+      "sha256": "ad0f16af2150b84bf141ea520bf0a8511bc02d0bd51156e65690ac03e9b7c932"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/HOME-SCREEN-RESET-REVIEW.txt",
+      "bytes": 3468,
+      "sha256": "908e5532bdafed4edc1af2bd31ccadc3a19328304c739ac818bcd1605b3eb990"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/REVIEW.txt",
+      "bytes": 5278,
+      "sha256": "a3032b8cf48fbccff1f7b42da4f9015d122314bb3e9464d99431ccb796abe3f3"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/allocated-super-fake-test-result.json",
+      "bytes": 753,
+      "sha256": "c1d186c84fbe1169c101dd13cf28e19194a9bd464cb2c186491fe2286b81678c"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/attestation.root-reviewed.json",
+      "bytes": 3369,
+      "sha256": "78a8a371bef18a594021148f041233c3f4866a744489d09702fa94e2cb378e3e"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/attestation.template.json",
+      "bytes": 1224,
+      "sha256": "a53ca541880f4504f25252c64bbe7a3ba553725cb5289797d4442ce01f22926e"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/audit_interrupted_prefix.py",
+      "bytes": 13368,
+      "sha256": "2256263098d3125eaa8e2d26baba424827bd8c520961ac31222d402fb3ba5e43"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/audit_interrupted_prefix10.reviewed.py",
+      "bytes": 13161,
+      "sha256": "eae733ce2c550285b6069b5964f9617ff2df0d3189483c6ea13a19990bf58e6b"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/cn-recovery-format-evidence.json",
+      "bytes": 3686,
+      "sha256": "4e4650dc89034fe78e541bd7dc78e22a3b877f5637793063010ce5693ae4c334"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/drain_failed_read_status.py",
+      "bytes": 4248,
+      "sha256": "0426c409f98e35e16716a7d362f7a59c72ead6a2e142ce3805060a10f572beae"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/finalize_misc.bbcf.reviewed.py",
+      "bytes": 17118,
+      "sha256": "bbcf6baf3cba4fb7f24575981eb50f91e2e7c390eb1923b361483f930955968c"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/finalize_misc.py",
+      "bytes": 17118,
+      "sha256": "c73bf7b1cca392f93a407a117dc5fc2bbf70ba460dc52e43fe0ea81c82c67440"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/finalizer-fake-test-result.json",
+      "bytes": 891,
+      "sha256": "c297c6cd06270eae2f6f4eb4b58f2ab3b0f2b7e8544d964b6ec398d20f5dbb5e"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/first-stage-fstab.txt",
+      "bytes": 4998,
+      "sha256": "542aa231e0bfeb9b5934b8f56aa34e4dd44110b479f74d0417747bbca501dce3"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/home-screen-reset-fake-test-result.json",
+      "bytes": 1150,
+      "sha256": "9ea109316bf253dff8255f3acd999d540fc67e65fbe48ff2b3a348747198298e"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/init-recovery-mt6768.rc.txt",
+      "bytes": 889,
+      "sha256": "a5b62431e4322144749b2460cbfb919dff0d854ab0bae957f69b71951735454c"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/interrupted-prefix-fake-test-result.json",
+      "bytes": 719,
+      "sha256": "9d8bc46844a1d326f4447801677e451266df11562e7434db33bc7673f69f1db3"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/interrupted-prefix31-fake-test-result.json",
+      "bytes": 834,
+      "sha256": "079283b76f224371d0ad161213835bb771f0fb41bfd3f273b02b50f2fe17741f"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/live-wrapper-fake-test-result.json",
+      "bytes": 1512,
+      "sha256": "f8d4c8351eb155c39d369999773c49f270d2148d2fbed73605e49534f00f035d"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/normal-shutdown-feasibility.json",
+      "bytes": 1862,
+      "sha256": "69769fc246a9e58b76580e49e89800977e36004ff31634460be8b423f0f4d080"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/offline-test-result.json",
+      "bytes": 1749,
+      "sha256": "b3f077e897b77f727289cd75782d0fa568560f03bd780423343cafefb9c273e8"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/offline_normal_shutdown.py",
+      "bytes": 5606,
+      "sha256": "8ff5801a614dcbdd9ebe12eaf85e69fe509cdf63a6ab8bb6eb4d6ea420895450"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/post-cn-boot-observation.json",
+      "bytes": 166,
+      "sha256": "53e4681526457411f993acd93bb8c5b437c64a37104c179d3425537e2ece7557"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/post-cn-normal-selection-observation.json",
+      "bytes": 694,
+      "sha256": "8750f169c242d10edab7970eb7a368b3cccc61abbed5a857a306f0afd038cada"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/post-cn-power-restart-observation.json",
+      "bytes": 132,
+      "sha256": "1f846ed0d0622e90bb9de567ad16d4d0de96d45df351db0a410246c141409079"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prefix-audit-11b1zy16/manifest.json",
+      "bytes": 6139,
+      "sha256": "d048ba6618bc311e70b801bbd87db31b93605ee48fa97563d390c9e683e4dfde"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prefix-audit-11b1zy16/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prefix-audit-f70m2v86/manifest.json",
+      "bytes": 15117,
+      "sha256": "969e7c03e441b5967cc0c4bef46c8fd9fa65bd280a438850817591e91a902483"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prefix-audit-f70m2v86/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-15m9ona3/before-misc.bin",
+      "bytes": 524288,
+      "sha256": "5cc2a4226bbb5dde8f15ded7509109d0f6be8fb03fe955ebbc317f8669446645"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-15m9ona3/execution-reservation.json",
+      "bytes": 231,
+      "sha256": "7bd728fea6954364ea1c7c0806481c5643995694f82c34b1c2d596b18be7f257"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-15m9ona3/journal.jsonl",
+      "bytes": 8827,
+      "sha256": "280b208bb8d2ad576280026c4e5af4dbe2cceb162473d4d2fc6d737d3665fed3"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-15m9ona3/plan.json",
+      "bytes": 1168458,
+      "sha256": "04bbe0e978309c9d6366946cfa5ddbd6d1ae6bdebc87b58e548e0e720689e6d5"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-15m9ona3/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-15m9ona3/result.json",
+      "bytes": 781,
+      "sha256": "3080c538a58b6627691de7be22a2bb584155951c15ce6d036df9e32cc9499d0f"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/before-misc.bin",
+      "bytes": 524288,
+      "sha256": "5cc2a4226bbb5dde8f15ded7509109d0f6be8fb03fe955ebbc317f8669446645"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/execution-reservation.json",
+      "bytes": 231,
+      "sha256": "832e72b0bb8a0958763c65f1f0b036e68fad682c927971d8d1116b9a224a4c94"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/journal.jsonl",
+      "bytes": 4265284,
+      "sha256": "c08e3504d025d5ce5776145f895e4290d07c1168e5b1bec1e282add28e90465f"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/manual-full-rewrite-review.json",
+      "bytes": 1005,
+      "sha256": "8c38982c6759c002105f453b53b4df513680f13bb0ef243e20aa9d3543ad361c"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/plan.json",
+      "bytes": 1168458,
+      "sha256": "b6c9de8937b89d1d99442279ecbd85cffec85b15733483319a7563178d722736"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/result.json",
+      "bytes": 3899,
+      "sha256": "e1a69763e2887c24dedb1ae5146f73f7976754bc11cb8b3693140637bed2eb90"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/execution-reservation.json",
+      "bytes": 232,
+      "sha256": "fccec67d6bdd08219f489a4c8db1577c881fc031f9216c6c6cc04c58f5615687"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/journal.jsonl",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/plan.json",
+      "bytes": 1168458,
+      "sha256": "06a3376071e2aba84852683c8b013cc835d42ef41c22b56507bbfdb0ca573b7b"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/read-status-drain-reservation.json",
+      "bytes": 217,
+      "sha256": "7bfd27cc4a972c60c95c2a6be57b275cdc246ced49d5e39f4a44a1ac80bbc142"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/read-status-drain-result.json",
+      "bytes": 172,
+      "sha256": "fb0f6fbe42e31d90a8c32d6e7508b1f264b59af2076aee5a63a45606f209e082"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-crk2ze93/result.json",
+      "bytes": 763,
+      "sha256": "824a3078bf33bf59c5ff792c99c062e1f5912c4127d7b7c916aa39897f4a296b"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/before-misc.bin",
+      "bytes": 524288,
+      "sha256": "5cc2a4226bbb5dde8f15ded7509109d0f6be8fb03fe955ebbc317f8669446645"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/execution-reservation.json",
+      "bytes": 231,
+      "sha256": "f672e35224429b83d98c266597b1359dfd8b7ef9ffd125e0a347765a9ae35b0a"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/journal.jsonl",
+      "bytes": 27669,
+      "sha256": "1307562b26a83e02473b6feb4a47a584a34ac8172b3d03aeb33ac86ce92ed7f2"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/manual-full-rewrite-review.json",
+      "bytes": 1026,
+      "sha256": "09db7f06a7de8316ad294a4a6c8c6cac71b2ab3148cba8dc6449c18a8c65f0de"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/plan.json",
+      "bytes": 1168458,
+      "sha256": "04bbe0e978309c9d6366946cfa5ddbd6d1ae6bdebc87b58e548e0e720689e6d5"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-cn-da-xzu8vrej/result.json",
+      "bytes": 796,
+      "sha256": "7b6d74cf156913e515fcb606ebd52166b5493e2df4162ba823ff93df5949a8a6"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/bcb-command-sector.bin",
+      "bytes": 512,
+      "sha256": "dbc96691bd7ce8f087bb8ef02ce748db8313341a2c124c7e88a7e1bfa19b01f8"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/before-misc.bin",
+      "bytes": 524288,
+      "sha256": "5cc2a4226bbb5dde8f15ded7509109d0f6be8fb03fe955ebbc317f8669446645"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/execution-reservation.json",
+      "bytes": 142,
+      "sha256": "ea4d8bf2cc9ae069e10faa1aed5c154ed978145ef395a46260e8f1a8e2c81933"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/expected-misc.bin",
+      "bytes": 524288,
+      "sha256": "444ebf344282923a5866a6c123a97072d605e773e3b2c1663fcb03b542751b68"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/journal.jsonl",
+      "bytes": 2005,
+      "sha256": "b2161a0797df4554160378ef5dcb9fa05fffba4ad9fadfc8054ad774b2056803"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/live-before-misc.bin",
+      "bytes": 524288,
+      "sha256": "5cc2a4226bbb5dde8f15ded7509109d0f6be8fb03fe955ebbc317f8669446645"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/plan.json",
+      "bytes": 5001,
+      "sha256": "5ab1d4e0fb6ac57bf02890a635f0228e22405754ccf946df683db89150ea6110"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/result.json",
+      "bytes": 677,
+      "sha256": "5620e7057b5fa5d53253e3da2d3c69ebf9fd6f9c8c39a7bab76a911356c9864d"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/slot-a-sector.bin",
+      "bytes": 512,
+      "sha256": "e3b9b2ee19c220ced3cb084494f702233d5216044b84d91dd893b15405d38bdb"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/verified-after-misc.bin",
+      "bytes": 524288,
+      "sha256": "444ebf344282923a5866a6c123a97072d605e773e3b2c1663fcb03b542751b68"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/execution-reservation.json",
+      "bytes": 141,
+      "sha256": "c104a24f0601b1b0e40d298ca13d772ad71a6b303a20b5d49bff8afd50f4776a"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/journal.jsonl",
+      "bytes": 515,
+      "sha256": "0e543ea075eb07757171d0e1377742fd87cf5290520f99a229c5d873b6cbac98"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/live-finalized-misc.bin",
+      "bytes": 524288,
+      "sha256": "444ebf344282923a5866a6c123a97072d605e773e3b2c1663fcb03b542751b68"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/plan.json",
+      "bytes": 1883,
+      "sha256": "64507db1c76e32b613a85a651d89836f61f09e7c56e31ccb04e626150a9983a1"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/result.json",
+      "bytes": 546,
+      "sha256": "50682451eee0a24ae07dcd96304b7e927a2a77624f38955f3e1385b0bf363e8d"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/protocol_prototype.py",
+      "bytes": 6493,
+      "sha256": "2c57a5625b41ce3673929f9d6a4e2c9a910175d6e1d1706d6477c53f788e1f7c"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/ready-manifest.root-reviewed.json",
+      "bytes": 3112,
+      "sha256": "39aac97c2bfaf94709233b45426e3f8594bd68c877b0f1b5eac373d721da2cdb"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/ready-manifest.template.json",
+      "bytes": 1483,
+      "sha256": "6d7df831fdb82713fc9ecfe5a45576a6823f04015b2166dfe1a4aa669a4d83b5"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/recovery-fstab.txt",
+      "bytes": 4998,
+      "sha256": "542aa231e0bfeb9b5934b8f56aa34e4dd44110b479f74d0417747bbca501dce3"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/reset_after_cn.py",
+      "bytes": 12829,
+      "sha256": "266b6516eb32ae9a9cbef9ddfc1f787d3a321014fc73f480383b6e45a5383d33"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/restore_da.py",
+      "bytes": 43043,
+      "sha256": "ce546ff5347013e9cd40c09e17541b5b80195c0525fb2b7e3d80fd732f4ddc9c"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/test_allocated_super_offline.py",
+      "bytes": 5447,
+      "sha256": "a8750f06f26bc1f1969412dab1b00ef99a858795c423938f66c2b91cee5bccb1"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/test_finalize_misc_offline.py",
+      "bytes": 4810,
+      "sha256": "8966ca90467b1e30b431f9d0d8c20f5d723e03d783b133ce2148feaa282e64cc"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/test_interrupted_prefix_offline.py",
+      "bytes": 3619,
+      "sha256": "712bfb4cf6cfe65ddff6e0600538cd8cc0ce1e93da98f6ecb96ba557768927b1"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/test_live_writer_offline.py",
+      "bytes": 13375,
+      "sha256": "671bf33e4cd2846f7e0f845ed68c156cbccc067f46bb2765367fe243d6618a56"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/test_protocol_offline.py",
+      "bytes": 8331,
+      "sha256": "9228fad1f0332778623dfbdaa0e524c50e20a308bb948f3db2f09d5b25f3a2df"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/test_reset_after_cn_offline.py",
+      "bytes": 4077,
+      "sha256": "6d0c48fbdd5614b1542d9208363edd0cdd9b08f9509d4e0dba51b5502238e3cf"
+    },
+    {
+      "file": "work/alternate-rom/restore-cn/direct-da/write-feasibility.json",
+      "bytes": 5609,
+      "sha256": "e95efa186da59d9ef7f6fb34dcb66a77b4cc077a42a972b806eddba76a735080"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/BCB-fastboot-feasibility.json",
+      "bytes": 2056,
+      "sha256": "1b81f2540956fb515673b9978faf7a6d84b107433ec1036ed1207d73277a99ab"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/expdb/report.json",
+      "bytes": 2748,
+      "sha256": "a4c6eade54d2d4a14940185700a7d66e5ffdeaf4d252122522c215096b82ebde"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/expdb/tail-ring-pointer-rotation-candidate.bin.strings.txt",
+      "bytes": 2058276,
+      "sha256": "eff39ffc7bf120309add1aef82dfdef127a8ac2070c68ee05c495e5b4a35f50f"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/expdb/tail-ring-storage-order.bin.strings.txt",
+      "bytes": 2058277,
+      "sha256": "d3bbea040411bc45e541bebe69e24b5f181f48c307576d1e117c1dc12ce60208"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/misc.json",
+      "bytes": 853,
+      "sha256": "c1b1c9c3e0577341885b8c5e43287df8efde7dd969fdb41d6b0a76caa5ef04de"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/runtime-excerpts.txt",
+      "bytes": 1301,
+      "sha256": "816488adbf94ad520ad99d65324f94d01f32f316ecb90026e49b67d56c2c35b1"
+    },
+    {
+      "file": "work/alternate-rom/runtime-evidence/runtime-summary.json",
+      "bytes": 4888,
+      "sha256": "624e5fa4950043fc42b28780ab584b4bc6a337e5036c261eecca9ded99eb8937"
+    },
+    {
+      "file": "work/nx1-diagnostic/fastboot-detection.json",
+      "bytes": 79,
+      "sha256": "ed72e65b791b3eeecd13185176be0c76fa22093f09a4e211bd46e0f40f7006c0"
+    },
+    {
+      "file": "work/nx1-diagnostic/fastboot-readonly-state.json",
+      "bytes": 3057,
+      "sha256": "260cc0181f415ac778049486f9004ac9927ab542e7a56d157af7a1179405a3a2"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-78bryqcd/manifest.json",
+      "bytes": 587,
+      "sha256": "932513455ffeccba4008614898b01135b1af306c201942c9932363b507e38d52"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-78bryqcd/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-jgk4lb_u/expdb-head.bin",
+      "bytes": 16384,
+      "sha256": "711c1e12fb31ad4ed65c21207a4f6ac856ce1a7d747a879ada9ac01b1bcabb80"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-jgk4lb_u/expdb-tail.bin",
+      "bytes": 2097152,
+      "sha256": "7df59241dcc3736acf6010a211d1a1631832a7ba666baec23f1ced96e085e7f2"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-jgk4lb_u/manifest.json",
+      "bytes": 1903,
+      "sha256": "a81b83bd69cbd629f80de78ecddf9e5a4dc4942aef8741550eb069908aa3cd9a"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-jgk4lb_u/misc.bin",
+      "bytes": 524288,
+      "sha256": "5cc2a4226bbb5dde8f15ded7509109d0f6be8fb03fe955ebbc317f8669446645"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-bounded-capture-jgk4lb_u/private-session.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-resident-da2-ao_6dhuq/resident-attestation.json",
+      "bytes": 607,
+      "sha256": "4f2670ad8a4cce969346ca8c651634f444d0d5c2a36b6949a8ef749496c8f6d8"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-resident-da2-rgyxh3mr/resident-attestation.json",
+      "bytes": 486,
+      "sha256": "13b4e14693b4d9065856499ac8668aee5c3c106f2867217a811d5df49a54cae2"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-21ad0fqn/hwparam.json",
+      "bytes": 183,
+      "sha256": "65eee35d4af67e0ed12aae6491db1765ac635364dca5e8c2ae70a87a9bbe82dc"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-21ad0fqn/inspection.json",
+      "bytes": 8108,
+      "sha256": "c15ff7689cc563bcfcc164cb7eefd0470b60aa89b9031584ae839925e6f5d3fa"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-21ad0fqn/private-session.log",
+      "bytes": 7110,
+      "sha256": "3a9b62240b180f594273d34969045d72387837b5042d00f9ac214df144e7fb54"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-417o2pu6/inspection.json",
+      "bytes": 473,
+      "sha256": "08c0b57216caede934e1682fcd0ef2023feb17b39c90b0bb5a100a10303d71b3"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-417o2pu6/private-session.log",
+      "bytes": 32015,
+      "sha256": "76a3119b10bae418058993c5139132455dd841b5b0b4b28ba3c42f0948ce2080"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-8ggh7e4p/hwparam.json",
+      "bytes": 140,
+      "sha256": "3c878ad3e119ce258aef9cb7a6ddb28b0d7396da1da9ef1db04410a22af1597b"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-8ggh7e4p/inspection.json",
+      "bytes": 479,
+      "sha256": "510f0a4457589439464e636418863fa5a319d65446588a0a85c52c2b124c794c"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-8ggh7e4p/private-session.log",
+      "bytes": 4251,
+      "sha256": "b4fadec651d587e20850449ca55aa334f1744fb0225d6025e584255a5ec560ad"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-9esn5fzq/hwparam.json",
+      "bytes": 183,
+      "sha256": "65eee35d4af67e0ed12aae6491db1765ac635364dca5e8c2ae70a87a9bbe82dc"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-9esn5fzq/inspection.json",
+      "bytes": 8108,
+      "sha256": "c15ff7689cc563bcfcc164cb7eefd0470b60aa89b9031584ae839925e6f5d3fa"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-9esn5fzq/private-session.log",
+      "bytes": 5368,
+      "sha256": "9f1a95c0a4a77394954b9b884f0fbd05be333f74f7a1eddd3ebbf7f581ff0e8e"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-_b8gu9r8/hwparam.json",
+      "bytes": 140,
+      "sha256": "3c878ad3e119ce258aef9cb7a6ddb28b0d7396da1da9ef1db04410a22af1597b"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-_b8gu9r8/inspection.json",
+      "bytes": 479,
+      "sha256": "510f0a4457589439464e636418863fa5a319d65446588a0a85c52c2b124c794c"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-_b8gu9r8/private-session.log",
+      "bytes": 8791,
+      "sha256": "ee7064d11beb4750ee596c31405d1eb6e064770622cf93fe664815f4d7400d8d"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-k0x6eww6/hwparam.json",
+      "bytes": 183,
+      "sha256": "65eee35d4af67e0ed12aae6491db1765ac635364dca5e8c2ae70a87a9bbe82dc"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-k0x6eww6/inspection.json",
+      "bytes": 8108,
+      "sha256": "c15ff7689cc563bcfcc164cb7eefd0470b60aa89b9031584ae839925e6f5d3fa"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-k0x6eww6/private-session.log",
+      "bytes": 1978,
+      "sha256": "2019e9b000ae0d1844d2e7f62e0a272e55f00c43f699e97a4b2d493ded926b12"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-v6cva9n6/inspection.json",
+      "bytes": 473,
+      "sha256": "08c0b57216caede934e1682fcd0ef2023feb17b39c90b0bb5a100a10303d71b3"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-v6cva9n6/private-session.log",
+      "bytes": 36543,
+      "sha256": "08596cef42c134aa66fec534001f71a799a1a97698c67f5de0bddbcda3fd3214"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-wyryuq4o/hwparam.json",
+      "bytes": 183,
+      "sha256": "65eee35d4af67e0ed12aae6491db1765ac635364dca5e8c2ae70a87a9bbe82dc"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-wyryuq4o/inspection.json",
+      "bytes": 8108,
+      "sha256": "c15ff7689cc563bcfcc164cb7eefd0470b60aa89b9031584ae839925e6f5d3fa"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-wyryuq4o/private-session.log",
+      "bytes": 1416,
+      "sha256": "b24e4e711023eaffee7e2369634a9bbb86edb3d621f1cbfe1309e7212a40c774"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-z8qvmv8r/inspection.json",
+      "bytes": 473,
+      "sha256": "08c0b57216caede934e1682fcd0ef2023feb17b39c90b0bb5a100a10303d71b3"
+    },
+    {
+      "file": "work/nx1-diagnostic/nx1-stock-inspect-z8qvmv8r/private-session.log",
+      "bytes": 32292,
+      "sha256": "64065c5ea3ba743deeb2d3e147dd7aedd13cf90c76af2f2d5b0f11425a361015"
+    },
+    {
+      "file": "work/nx1-diagnostic/read-plan.json",
+      "bytes": 7538,
+      "sha256": "5d83855f19efea48fd712baebafbd7d79825b8fa89e9152aa2646074d37bd18a"
+    },
+    {
+      "file": "host-snapshots/adb.501.log",
+      "source_path": "/var/folders/dv/0707wbnn2pj43py4lz8fx1j80000gn/T/adb.501.log",
+      "bytes": 1317595,
+      "sha256": "70f0ef6da2ae753d9c0c7e012e8dbedb78e695a49a1063bfdde2d51304562a37"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/cn-full-metadata-rhudn1ca/response-com.body",
+      "bytes": 15,
+      "sha256": "f33f307be6d4ba4b2a06653a29e1cd765660bdcfbf9434d85602264d33fddc7e"
+    },
+    {
+      "file": "work/alternate-rom/ota-local/cn-full-metadata-rhudn1ca/response-cn.body",
+      "bytes": 15,
+      "sha256": "f33f307be6d4ba4b2a06653a29e1cd765660bdcfbf9434d85602264d33fddc7e"
+    }
+  ],
+  "file_count": 202,
+  "source_bytes": 24057359,
+  "Android_logcat_captured": false,
+  "latest_update_installed": false,
+  "current_Android_boot_confirmed": true,
+  "archive_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/outputs/nx1-logs-2026-11-16.zip",
+  "archive_sha256": "57765658fe2246fb686d1aa026f0cd33a9346164ba7cd6b0fdc0563b4278460b",
+  "archive_bytes": 3347466,
+  "all_archived_member_SHA256_rechecked_at": "2026-11-16T12:43:39.622526+07:00",
+  "source_HTTP_response_logs_checked_unchanged": true
+}

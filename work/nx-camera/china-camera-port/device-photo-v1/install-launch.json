@@ -1,0 +1,53 @@
+{
+  "time": 1794840949.693596,
+  "target": "192.168.1.82:35467",
+  "scope": "Replace only the newly installed, permission-gated OEM trial with normally signed SDK-compatible candidate; original AOSP Camera remains enabled.",
+  "old_trial_sha": {
+    "rc": 0,
+    "out": "578deb3d02a32e6a371da57094ffccbe1d621428623a96a758110719b272b92e  /data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==/base.apk",
+    "err": ""
+  },
+  "remove_only_trial": {
+    "rc": 0,
+    "out": "Success",
+    "err": ""
+  },
+  "install": {
+    "rc": 0,
+    "out": "Performing Streamed Install\nSuccess",
+    "err": ""
+  },
+  "normal_grants": {
+    "CAMERA": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    },
+    "RECORD_AUDIO": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    },
+    "ACCESS_COARSE_LOCATION": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    },
+    "ACCESS_FINE_LOCATION": {
+      "rc": 0,
+      "out": "",
+      "err": ""
+    }
+  },
+  "location_note": "Original trial user manually granted precise/coarse location and microphone; same app intent/user preference retained. No storage/system privileges granted.",
+  "launch": {
+    "rc": 0,
+    "out": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: com.mediatek.camera/.CameraActivity\nWaitTime: 228\nComplete",
+    "err": ""
+  },
+  "pid": {
+    "rc": 1,
+    "out": "",
+    "err": ""
+  }
+}

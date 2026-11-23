@@ -1,0 +1,17 @@
+{
+  "tool_version": "3.0.10",
+  "source_dex_sha256": "ac9ae2cc6498ad362afa74adfce374e1287c1005b7b28f39e90352cd7476f006",
+  "unchanged_roundtrip_passed": true,
+  "canonical_smali_files": 17241,
+  "canonical_changed_files": 0,
+  "exact_call_inspection_passed": true,
+  "feature_apply_executed": false,
+  "apk_modified": false,
+  "device_operations": false,
+  "source_hashes": {
+    "DexRoundTrip.java": "1169e6e96b7881892a1e8493e745920042e0303ebf6e983b7b874af44ed6e3d2",
+    "ExactBatteryInvokeRetarget.java": "6242043a6d19e96c978f5561d7f1c038e2fa133abf195c6e90bce98bf52f3a8b",
+    "tool-artifact-provenance.json": "332353a0ef31efc3745b0e45178cd3f07f53fb1b544db0267724cb81bae3728c",
+    "README.md": "d4b7aa4ff4895fca65965b8ab3500d6660c9772fea85ab5c7cc1e77b16b45d5d"
+  }
+}

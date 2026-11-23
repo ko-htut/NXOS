@@ -1,0 +1,30 @@
+NX HOME 0.8.1 — PHYSICAL QA RECEIPT
+2026-11-23, around 14:58 +07 | BLUEFOX NX1, AOSP 17 CP3A.260905.010
+
+Transcribed from the same session's observed deployment and physical QA tool
+output. live-device.txt records a later read-only snapshot. No new gestures were
+sent to create this file.
+
+Deployment
+  package: dev.nx1.home
+  versionName: 0.8.1
+  versionCode: 12
+  APK SHA-256: d210814a12b4b195328738fd0ba4c318fe47a5493dd831fd113af89cf6d34cca
+  Build: FVM release ARM64, version/package/ABI and existing signer checked.
+  Install: ADB install -r --no-incremental --user 0. Default HOME and installed
+  APK hash verified after install. Existing 2-app folder visible on page 1.
+
+Physical test on the device
+  1. Loaded page 3. Clock/Open Clock, Wi-Fi connected/Open Wi-Fi settings,
+     and Battery, 100 percent appeared in the launcher accessibility tree.
+  2. Dragged Clock page 3 -> 2. Checked page 2 selected and Clock present.
+  3. Dragged Wi-Fi page 3 -> 2. Checked Clock and Wi-Fi on page 2.
+  4. Dragged Battery page 3 -> 2. Checked all three cards on page 2.
+  5. Force-stopped just dev.nx1.home and relaunched its Home activity.
+     Page 1 still showed the existing 2-app folder. Page 2 still held all cards.
+  6. Returned the test cards in Clock/Wi-Fi/Battery sequence to page 3.
+     Verified Clock above the status cards, Wi-Fi left of Battery. Restored
+     the original Widgets page arrangement.
+
+The later device exit-info records the deliberate force-stop at 14:58:45.
+Host validation conducted separately is retained in nx-home-fvm-validation.txt.

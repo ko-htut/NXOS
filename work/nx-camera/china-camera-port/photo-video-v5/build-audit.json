@@ -1,0 +1,216 @@
+{
+  "stage": "photo-video-v5",
+  "original_apk_sha256": "578deb3d02a32e6a371da57094ffccbe1d621428623a96a758110719b272b92e",
+  "candidate_dex_sha256": "aea227317ec9da7ef1945f80836dfa1ad21fa17b28f2684f02bad3c2633d838e",
+  "extra_helper_dex_sha256": "5fdf035b36efe3f813cf9729109e83c21b3f5cd92137d2d3503d23b283c038b5",
+  "extra_helper_class_paths": [
+    "dev/nx1/cameraport/NxSdkCompat.smali",
+    "dev/nx1/cameraport/NxVideoStore$1.smali",
+    "dev/nx1/cameraport/NxVideoStore$Output.smali",
+    "dev/nx1/cameraport/NxVideoStore.smali"
+  ],
+  "signed_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/photo-video-v5/CN20260602-Camera-AOSP17-compat.apk",
+  "signed_apk_sha256": "8564e7a998f2a336bf225844fc1c2621d2638823d0bcf648ccbd179c3fed732c",
+  "signed_apk_bytes": 25951994,
+  "canonical_classes": 3790,
+  "raw_changed_class_paths": [
+    "androidx/appcompat/widget/VectorEnabledTintResources.smali",
+    "androidx/core/graphics/TypefaceCompatApi21Impl.smali",
+    "androidx/core/view/KeyEventDispatcher.smali",
+    "androidx/core/view/ViewCompat.smali",
+    "androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali",
+    "androidx/core/view/WindowInsetsCompat$Impl20.smali",
+    "androidx/loader/app/LoaderManagerImpl.smali",
+    "androidx/recyclerview/widget/RecyclerView.smali",
+    "com/bingcoo/camera/beautyfacemode/BeautyFaceModeEntry.smali",
+    "com/bingcoo/camera/cutefacemode/CuteFaceHandler.smali",
+    "com/bingcoo/camera/cutefacemode/CuteFaceModeEntry.smali",
+    "com/bingcoo/camera/depthoffocusmode/DepthoffocusModeEntry.smali",
+    "com/ft/CameraHolder.smali",
+    "com/ft/IBingcooUtil.smali",
+    "com/ft/TakePhoto$PhotoPack.smali",
+    "com/mediatek/camera/CameraApplication.smali",
+    "com/mediatek/camera/common/debug/LogUtil.smali",
+    "com/mediatek/camera/common/mode/video/VideoHelper.smali",
+    "com/mediatek/camera/common/mode/video/VideoMode$3.smali",
+    "com/mediatek/camera/common/mode/video/VideoMode.smali",
+    "com/mediatek/camera/common/mode/video/intentvideo/IntentVideoModeEntry.smali",
+    "com/mediatek/camera/common/permission/PermissionManager.smali",
+    "com/mediatek/camera/common/storage/MediaSaver$Request.smali",
+    "com/mediatek/camera/common/storage/Storage.smali",
+    "com/mediatek/camera/common/utils/CpuBoost.smali",
+    "com/mediatek/camera/feature/mode/longexposure/LongExposureModeEntry.smali",
+    "com/mediatek/camera/feature/mode/microspur/MicrospurModeEntry.smali",
+    "com/mediatek/camera/feature/mode/more/MoreModeEntry.smali",
+    "com/mediatek/camera/feature/mode/night/NightModeEntry.smali",
+    "com/mediatek/camera/feature/mode/nightvideo/NightVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/qrcode/QRcodeModeEntry.smali",
+    "com/mediatek/camera/feature/mode/slowmotion/SlowMotionEntry.smali",
+    "com/mediatek/camera/feature/mode/vsdof/photo/SdofPhotoEntry.smali",
+    "com/mediatek/camera/feature/mode/vsdof/video/SdofVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/wideAngle/WideAngleModeEntry.smali",
+    "com/mediatek/camera/feature/setting/ContinuousShotEntry.smali",
+    "com/mediatek/camera/feature/setting/displayp3/DisplayP3Entry.smali",
+    "com/mediatek/camera/feature/setting/dng/DngEntry.smali",
+    "com/mediatek/camera/feature/setting/format/FormatEntry.smali",
+    "com/mediatek/camera/feature/setting/fps60/Fps60Entry.smali",
+    "com/mediatek/camera/feature/setting/hdr10/Hdr10Entry.smali",
+    "com/mediatek/camera/feature/setting/pcstandardhdr10/PcStandardHDR10Entry.smali",
+    "com/mediatek/camera/feature/setting/slowmotionquality/SlowMotionQualityEntry.smali",
+    "com/mediatek/camera/feature/setting/standardhdr10/StandardHDR10Entry.smali",
+    "com/mediatek/camera/feature/setting/storagepath/StoragePathEntry.smali",
+    "com/mediatek/camera/feature/setting/videoformat/VideoFormatEntry.smali",
+    "com/mediatek/camera/feature/setting/vssformat/VssFormatEntry.smali",
+    "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+    "kotlinx/coroutines/DebugKt.smali"
+  ],
+  "semantic_changed_class_paths": [
+    "com/bingcoo/camera/beautyfacemode/BeautyFaceModeEntry.smali",
+    "com/bingcoo/camera/cutefacemode/CuteFaceModeEntry.smali",
+    "com/bingcoo/camera/depthoffocusmode/DepthoffocusModeEntry.smali",
+    "com/ft/IBingcooUtil.smali",
+    "com/mediatek/camera/CameraApplication.smali",
+    "com/mediatek/camera/common/mode/video/VideoHelper.smali",
+    "com/mediatek/camera/common/mode/video/VideoMode$3.smali",
+    "com/mediatek/camera/common/mode/video/VideoMode.smali",
+    "com/mediatek/camera/common/mode/video/intentvideo/IntentVideoModeEntry.smali",
+    "com/mediatek/camera/common/permission/PermissionManager.smali",
+    "com/mediatek/camera/common/storage/MediaSaver$Request.smali",
+    "com/mediatek/camera/common/storage/Storage.smali",
+    "com/mediatek/camera/common/utils/CpuBoost.smali",
+    "com/mediatek/camera/feature/mode/longexposure/LongExposureModeEntry.smali",
+    "com/mediatek/camera/feature/mode/microspur/MicrospurModeEntry.smali",
+    "com/mediatek/camera/feature/mode/more/MoreModeEntry.smali",
+    "com/mediatek/camera/feature/mode/night/NightModeEntry.smali",
+    "com/mediatek/camera/feature/mode/nightvideo/NightVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/qrcode/QRcodeModeEntry.smali",
+    "com/mediatek/camera/feature/mode/slowmotion/SlowMotionEntry.smali",
+    "com/mediatek/camera/feature/mode/vsdof/photo/SdofPhotoEntry.smali",
+    "com/mediatek/camera/feature/mode/vsdof/video/SdofVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/wideAngle/WideAngleModeEntry.smali",
+    "com/mediatek/camera/feature/setting/ContinuousShotEntry.smali",
+    "com/mediatek/camera/feature/setting/displayp3/DisplayP3Entry.smali",
+    "com/mediatek/camera/feature/setting/dng/DngEntry.smali",
+    "com/mediatek/camera/feature/setting/format/FormatEntry.smali",
+    "com/mediatek/camera/feature/setting/fps60/Fps60Entry.smali",
+    "com/mediatek/camera/feature/setting/hdr10/Hdr10Entry.smali",
+    "com/mediatek/camera/feature/setting/pcstandardhdr10/PcStandardHDR10Entry.smali",
+    "com/mediatek/camera/feature/setting/slowmotionquality/SlowMotionQualityEntry.smali",
+    "com/mediatek/camera/feature/setting/standardhdr10/StandardHDR10Entry.smali",
+    "com/mediatek/camera/feature/setting/storagepath/StoragePathEntry.smali",
+    "com/mediatek/camera/feature/setting/videoformat/VideoFormatEntry.smali",
+    "com/mediatek/camera/feature/setting/vssformat/VssFormatEntry.smali",
+    "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali"
+  ],
+  "default_normalization": "Only explicit static false/null versus legally omitted typed defaults; all other canonical text must match outside reviewed classes",
+  "default_semantics_reference": "https://source.android.com/docs/core/runtime/dex-format#class-def-item",
+  "unchanged_non_dex_non_signature_entries": 1130,
+  "all_non_dex_non_signature_bytes_unchanged": true,
+  "manifest_unchanged": true,
+  "permission_expansion": false,
+  "sdk_downgraded": false,
+  "platform_signed": false,
+  "signing_verification": [
+    "Verifies",
+    "Verified using v1 scheme (JAR signing): true",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): true",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Verified for SourceStamp: false",
+    "Number of signers: 1",
+    "Signer #1 certificate DN: CN=NX Camera Port, O=Local Development, C=TH",
+    "Signer #1 certificate SHA-256 digest: 39c483c97b2640d0bd5384735981b822f7744eae5a80f9ef5f5d180d3f0501c0",
+    "Signer #1 certificate SHA-1 digest: 79e9b2c34fb5acec9164df5e931076da51ce97bd",
+    "Signer #1 certificate MD5 digest: cb376d2d322cb441c8ff977c599da716",
+    "Signer #1 key algorithm: RSA",
+    "Signer #1 key size (bits): 2048",
+    "Signer #1 public key SHA-256 digest: 2c03ac31d16057be00c3ce39fe8a32c6577191de63f1d808f88eed668b09cd77",
+    "Signer #1 public key SHA-1 digest: 1ed73bf2ceb8fe1c6924ec6065e8de43d7189d94",
+    "Signer #1 public key MD5 digest: bfeffcaad181fc51fee216721333b090"
+  ],
+  "tool_provenance": "tools/download-provenance.json + existing dex-tooling/tool-artifact-provenance.json",
+  "verified_tool_artifacts": [
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-dexlib2-3.0.10.pom",
+      "sha256": "9c6021368f139a6810ed2b9d09cb42bbcfc8d3981ae574d4aa0f161eae818bcc",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.10/smali-dexlib2-3.0.10.pom"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-dexlib2-3.0.10.jar",
+      "sha256": "688dee6a46962a4dd1774b64be926534b0b6504bfd5d5c9f89c0f5af284f50c1",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.10/smali-dexlib2-3.0.10.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-baksmali-3.0.10.pom",
+      "sha256": "8824f79370018120f365ac3c0a6c45d035d0e50f58dbc37add0d3f4335d53ce3",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-baksmali/3.0.10/smali-baksmali-3.0.10.pom"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-baksmali-3.0.10.jar",
+      "sha256": "7d6578dfe5c44f1984b64268e91834432b0942d49e08186a501039dd92b58213",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-baksmali/3.0.10/smali-baksmali-3.0.10.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-util-3.0.10.pom",
+      "sha256": "4a1361e30b97b311482f3798e4d4c9ef282873b65629d017aabc760a3919b240",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-util/3.0.10/smali-util-3.0.10.pom"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-util-3.0.10.jar",
+      "sha256": "cc2ef8349765644e4b15371f2c9f77d69b5412a094a38fe5fd992a124b7322fe",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-util/3.0.10/smali-util-3.0.10.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/smali-dexlib2-3.0.10-sources.jar",
+      "sha256": "6bde2a8845cea10623cc46434053bc002feb89a28437d0cc6dd15568039da06a",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.10/smali-dexlib2-3.0.10-sources.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/guava-31.1-android.jar",
+      "sha256": "32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309",
+      "source": "https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/jsr305-3.0.2.jar",
+      "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7",
+      "source": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/dex-tooling/lib/jcommander-1.85.jar",
+      "sha256": "fa7552d2831a2b20778d86851d093edca68fbc0a77f792b6223110e4fae67a70",
+      "source": "https://repo.maven.apache.org/maven2/org/jcommander/jcommander/1.85/jcommander-1.85.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/tools/smali-3.0.10.jar",
+      "sha256": "b54c34f7a1b769b1e637f8a26909c68f399c273f3e5cde3e308e91107c135305",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali/3.0.10/smali-3.0.10.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/tools/antlr-3.5.2.jar",
+      "sha256": "5ac36c2acfb0a0f3d37dafe20b5b570f2643e2d000c648d44503c2738be643df",
+      "source": "https://repo.maven.apache.org/maven2/org/antlr/antlr/3.5.2/antlr-3.5.2.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/tools/antlr-runtime-3.5.2.jar",
+      "sha256": "ce3fc8ecb10f39e9a3cddcbb2ce350d272d9cd3d0b1e18e6fe73c3b9389c8734",
+      "source": "https://repo.maven.apache.org/maven2/org/antlr/antlr-runtime/3.5.2/antlr-runtime-3.5.2.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/tools/stringtemplate-3.2.1.jar",
+      "sha256": "f66ce72e965e5301cb0f020e54d2ba6ad76feb91b3cbfc30dbbf00c06a6df6d7",
+      "source": "https://repo.maven.apache.org/maven2/org/antlr/stringtemplate/3.2.1/stringtemplate-3.2.1.jar"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/tools/smali-3.0.10.pom",
+      "sha256": "57cabb02cf8b1fff0f7a271970ed7c8c86d6583f9c6fb99f7aef110620dc0c82",
+      "source": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali/3.0.10/smali-3.0.10.pom"
+    }
+  ],
+  "packager_sha256": "f2e9c1e83b34c3f13eba6b7d1d01fd2360d2d63f99fc2b114d1fa3b98ad821cf",
+  "canonical_dump_source_sha256": "515cf2b01500082d76b020550067837f072a30523e7bae64f3fb1f8f28401eb0",
+  "apksigner_script_sha256": "b47549e373b895ce6ca620d0c7887e674d9615ffa837a86ac601dcfd04adb0f0",
+  "phone_IO": false,
+  "installed": false,
+  "runtime_tested": false
+}

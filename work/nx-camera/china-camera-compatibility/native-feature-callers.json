@@ -1,0 +1,54 @@
+{
+  "Lcom/gm/Monkey;": [
+    "Lcom/bingcoo/face/FindFace2;::do_find",
+    "Lcom/ft/CameraRender;::GLDestroy",
+    "Lcom/ft/CameraRender;::GLInit"
+  ],
+  "Lcom/colorreco/libface/CRFaceV4;": [
+    "Lcom/bingcoo/face/FindFace2;::do_find",
+    "Lcom/bingcoo/face/FindFace2;::do_init"
+  ],
+  "Lcom/sc/util/BcCoder;": [
+    "Lcom/ft/CameraRender;::deal_mail",
+    "Lcom/ft/CameraRenderBK;::deal_mail",
+    "Lcom/ft/LovelyLoader;::LoadPackedTexture",
+    "Lcom/ft/TakePhoto$PhotoPack;::SnapCompress",
+    "Lcom/ft/TakePhoto$PhotoPack;::compressImage",
+    "Lcom/sc/util/utBmp;::LoadAssetsTexture"
+  ],
+  "Lcom/bingcoo/GBSnap;": [
+    "Lcom/ft/TakePhoto;::DealPhoto",
+    "Lcom/ft/TakePhoto;::RunEmpty"
+  ],
+  "Lcom/sc/util/GLFunc;": [
+    "Lcom/sc/PointerPack;::InitCaps",
+    "Lcom/sc/ResManager;::LoadVSFS",
+    "Lcom/sc/ResManager;::LoadVSFSIdp",
+    "Lcom/sc/ResManager;::MakeZeroTxu",
+    "Lcom/sc/math/sMtx4;::BuildSRT",
+    "Lcom/sc/math/sMtx4;::LookAt",
+    "Lcom/sc/math/sMtx4;::LookAt2D",
+    "Lcom/sc/math/sMtx4;::Multiply",
+    "Lcom/sc/math/sMtx4;::Ortho",
+    "Lcom/sc/math/sMtx4;::Perspective",
+    "Lcom/sc/math/sMtx4;::VP2D",
+    "Lcom/sc/math/sMtx4;::VP3D",
+    "Lcom/sc/obj/oMtxStack;::SetRotate",
+    "Lcom/sc/obj/oMtxStack;::SetSRT",
+    "Lcom/sc/obj/oNodeCurve$NTCurve;::CreateCurve",
+    "Lcom/sc/obj/oNodeCurve$NTCurve;::Draw",
+    "Lcom/sc/obj/oNodeCurve$NTCurve;::KillMe",
+    "Lcom/sc/obj/oNodeCurve$NTCurve;::Modify",
+    "Lcom/sc/obj/oTexture;::Clear",
+    "Lcom/sc/util/GLFunc$BufferImageInfo;::CountSize",
+    "Lcom/sc/util/GLFunc$BufferImageInfo;::NewByteBuffer",
+    "Lcom/sc/util/utBmp;::GetDot9Info",
+    "Lcom/sc/util/utBmp;::TextureFromByteArray"
+  ],
+  "Lcom/bingcoo/BCR;": [
+    "Lcom/ft/CameraRender;::GLPause",
+    "Lcom/ft/CameraRender;::deal_mail",
+    "Lcom/ft/CameraRender;::taste",
+    "Lcom/ft/CameraRenderBK;::deal_mail"
+  ]
+}

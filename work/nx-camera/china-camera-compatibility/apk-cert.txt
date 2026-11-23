@@ -1,0 +1,4 @@
+Signer #1 certificate DN: EMAILADDRESS=wangliang@waterworld.com.cn, CN=WaterWorld-8, OU=WCD, O=WaterWorld, L=NanShan, ST=ShenZhen, C=CN
+Signer #1 certificate SHA-256 digest: 0cf05d27cd9903945d5472faf17187e26f57ffcea86c62274c03f1eaf94641b2
+Signer #1 certificate SHA-1 digest: 7ce496d4e115504d30d5153ca34f1251e5e5cb48
+Signer #1 certificate MD5 digest: b7c8b95fb5ba6487a316c9a91e638cea

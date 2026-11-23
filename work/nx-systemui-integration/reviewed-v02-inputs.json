@@ -1,0 +1,6 @@
+{
+  "audit_sha256": "d9efd4e247ef0d006f04ce2383300aeb20cc6ab3ac9a28dbef690e4e3a2400f5",
+  "extra_dex_sha256": "bbe138ed9c6a54d7140f8197848d3c711883a37abb544e27fad4ed5325bd9f54",
+  "patched_dex_sha256": "4790fd861b2f3d874bb6c028598dc2a86adea65fb308c3c2b2a36ca1f8402fa4",
+  "producer_source_sha256": "6242043a6d19e96c978f5561d7f1c038e2fa133abf195c6e90bce98bf52f3a8b"
+}

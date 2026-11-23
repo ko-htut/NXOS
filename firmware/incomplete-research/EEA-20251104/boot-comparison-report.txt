@@ -1,0 +1,17 @@
+EEA251104 boot comparison — offline only
+
+Google Drive returned a bounded HTML “Quota exceeded” response. No complete older boot.img, init_boot.img or vendor_boot.img was acquired. One earlier 4 MiB compressed prefix remains incomplete and unanalyzed. Therefore the older EEA kernel release and boot header layouts are still unknown. No alternative source, quota workaround, USB operation or flashing was attempted.
+
+The already verified EEA251104 build.prop identifies Android 15 / API 35, product BF001_EEA, build November 4, 2025 and security patch October 5, 2025. Its SHA-256 matches the recorded CRC-verified archive member. This establishes older system metadata, not the contents of its unavailable boot images.
+
+The three complete May EEA images match their recorded SHA-256 values. boot and init_boot use Android header v4, 1584-byte headers and 4096-byte alignment. boot contains a gzip-compressed kernel and no ramdisk; init_boot contains the generic ramdisk and no kernel. vendor_boot uses header v4, 2128-byte header and 4096-byte pages; it contains separate platform and recovery ramdisks plus a DTB region. Its bootconfig size is zero.
+
+May kernel: 6.6.82-android15-8-g076ac12bde16-ab13715361-4k. Its kernel banner dates compilation June 30, 2025; the firmware system build is May 6, 2026, with security patch March 5, 2026. Both boot headers have os_version=0, which supplies no version or patch date. signature_size=0 does not establish absence of AVB signing.
+
+The saved original CN device summary records 6.6.50-android15-8-g30b37f0490f0-ab12693001-4k. There is no original boot image to compare. These facts show that the current May kernel differs from the original CN release. They do not establish that EEA251104 matches the original kernel, is compatible with this exact hardware, or would resolve the boot loop.
+
+Source listing: https://firmwarefile.com/bluefox-nx1/
+Public archive: https://drive.google.com/file/d/1m1lX0BDSf1LGqX1qKiyu7ay1TetdDTjf/view?usp=sharing
+Header semantics: https://android.googlesource.com/platform/system/tools/mkbootimg/+/refs/heads/android15-release/include/bootimg/bootimg.h
+
+Detailed byte counts, hashes, layouts and provenance are in boot-comparison-evidence.json. The bounded fetch script and unsuccessful range manifests are retained under work/firmware for audit. Third-party stock labels and archive integrity checks alone do not establish OEM authenticity.

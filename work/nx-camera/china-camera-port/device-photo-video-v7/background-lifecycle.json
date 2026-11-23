@@ -1,0 +1,14 @@
+{
+  "time": 1794843365.1246452,
+  "pid": "19138",
+  "media_rows": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100\nRow: 1 _id=36, _size=12971606, is_pending=0, width=1280, height=720, duration=11087\nRow: 2 _id=37, _size=2241571, is_pending=0, width=1280, height=720, duration=1652",
+  "camera_after_home": "\n[]\n",
+  "reopen": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: HOT\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 69\nWaitTime: 72\nComplete",
+  "reopen_labels": [
+    "Camera mode",
+    "VideoMode is previewing",
+    "Photo",
+    "Video",
+    "Has Content"
+  ]
+}

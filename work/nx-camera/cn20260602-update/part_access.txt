@@ -1,0 +1,3 @@
+lrwxrwxrwx 1 root root 21 2026-11-16 17:47 /dev/block/by-name/boot_a -> /dev/block/mmcblk0p25
+lrwxrwxrwx 1 root root 21 2026-11-16 17:47 /dev/block/by-name/boot_b -> /dev/block/mmcblk0p41
+lrwxrwxrwx 1 root root 21 2026-11-16 17:47 /dev/block/by-name/super -> /dev/block/mmcblk0p46

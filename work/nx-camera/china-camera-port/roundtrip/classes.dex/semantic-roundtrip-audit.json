@@ -1,0 +1,53 @@
+{
+  "rewritten-smali": {
+    "original_classes": 3790,
+    "rebuilt_classes": 3790,
+    "same_class_set": true,
+    "raw_changed_classes": 14,
+    "raw_changed_paths": [
+      "com/ft/CameraHolder.smali",
+      "com/ft/IBingcooUtil.smali",
+      "com/ft/TakePhoto$PhotoPack.smali",
+      "com/bingcoo/camera/cutefacemode/CuteFaceHandler.smali",
+      "com/mediatek/camera/common/debug/LogUtil.smali",
+      "kotlinx/coroutines/DebugKt.smali",
+      "androidx/appcompat/widget/VectorEnabledTintResources.smali",
+      "androidx/recyclerview/widget/RecyclerView.smali",
+      "androidx/loader/app/LoaderManagerImpl.smali",
+      "androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali",
+      "androidx/core/view/ViewCompat.smali",
+      "androidx/core/view/KeyEventDispatcher.smali",
+      "androidx/core/view/WindowInsetsCompat$Impl20.smali",
+      "androidx/core/graphics/TypefaceCompatApi21Impl.smali"
+    ],
+    "semantic_changed_classes": 0,
+    "semantic_changed_paths": [],
+    "normalization": "Only explicit static boolean false / reference null compared to equivalent omitted typed defaults; no instruction/debug/annotation normalization."
+  },
+  "assembled-smali": {
+    "original_classes": 3790,
+    "rebuilt_classes": 3790,
+    "same_class_set": true,
+    "raw_changed_classes": 14,
+    "raw_changed_paths": [
+      "com/ft/CameraHolder.smali",
+      "com/ft/IBingcooUtil.smali",
+      "com/ft/TakePhoto$PhotoPack.smali",
+      "com/bingcoo/camera/cutefacemode/CuteFaceHandler.smali",
+      "com/mediatek/camera/common/debug/LogUtil.smali",
+      "kotlinx/coroutines/DebugKt.smali",
+      "androidx/appcompat/widget/VectorEnabledTintResources.smali",
+      "androidx/recyclerview/widget/RecyclerView.smali",
+      "androidx/loader/app/LoaderManagerImpl.smali",
+      "androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali",
+      "androidx/core/view/ViewCompat.smali",
+      "androidx/core/view/KeyEventDispatcher.smali",
+      "androidx/core/view/WindowInsetsCompat$Impl20.smali",
+      "androidx/core/graphics/TypefaceCompatApi21Impl.smali"
+    ],
+    "semantic_changed_classes": 0,
+    "semantic_changed_paths": [],
+    "normalization": "Only explicit static boolean false / reference null compared to equivalent omitted typed defaults; no instruction/debug/annotation normalization."
+  },
+  "reference": "https://source.android.com/docs/core/runtime/dex-format#class-def-item"
+}

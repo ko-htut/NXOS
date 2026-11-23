@@ -1,0 +1,4 @@
+--------- beginning of main
+11-16 18:09:14.347  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:09:14.449  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:09:14.656  5119  5119 I NXHomeTheme: userPresent: NX Home reveal

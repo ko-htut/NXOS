@@ -1,0 +1,45 @@
+{
+  "time_utc": "2026-11-16T07:00:24.377347+00:00",
+  "attempts": [
+    {
+      "time": "2026-11-16T07:00:24.390643+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:27.411865+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:30.439460+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:33.465912+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:36.489473+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:39.511777+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:42.529357+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:45.547214+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:48.570867+00:00",
+      "phone_present": false
+    },
+    {
+      "time": "2026-11-16T07:00:51.597760+00:00",
+      "phone_present": false
+    }
+  ]
+}

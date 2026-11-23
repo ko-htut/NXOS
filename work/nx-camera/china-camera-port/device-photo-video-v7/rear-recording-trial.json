@@ -1,0 +1,43 @@
+{
+  "started_unix": 1794843209.44382,
+  "pid": "19138",
+  "lens": "back",
+  "start_control": "shutter_btn_custom",
+  "recording_controls": [
+    {
+      "resource-id": "com.mediatek.camera:id/recording_time",
+      "text": "00:05",
+      "content-desc": "",
+      "clickable": "false",
+      "enabled": "true",
+      "bounds": "[227,166][338,225]"
+    },
+    {
+      "resource-id": "com.mediatek.camera:id/video_stop_shutter",
+      "text": "",
+      "content-desc": "",
+      "clickable": "true",
+      "enabled": "true",
+      "bounds": "[216,930][324,1038]"
+    },
+    {
+      "resource-id": "com.mediatek.camera:id/btn_pause_resume",
+      "text": "",
+      "content-desc": "",
+      "clickable": "true",
+      "enabled": "true",
+      "bounds": "[452,928][540,1029]"
+    }
+  ],
+  "stop_control": "video_stop_shutter",
+  "after_stop_labels": [
+    "flash auto",
+    "Camera mode",
+    "VideoMode is previewing",
+    "Photo",
+    "Video",
+    "Has Content"
+  ],
+  "video_rows": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100, mime_type=video/mp4",
+  "pid_after": "19138"
+}

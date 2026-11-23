@@ -1,0 +1,22 @@
+{
+  "set_mtp": {
+    "code": 0,
+    "out": "setCurrentFunctions opId:1\n",
+    "err": ""
+  },
+  "usb_config": {
+    "code": 0,
+    "out": "mtp,adb\n",
+    "err": ""
+  },
+  "usb_state": {
+    "code": 0,
+    "out": "mtp,adb\n",
+    "err": ""
+  },
+  "last_usb_shell": {
+    "code": 1,
+    "out": "",
+    "err": "adb: device 'TLF2608A000083' not found\n"
+  }
+}

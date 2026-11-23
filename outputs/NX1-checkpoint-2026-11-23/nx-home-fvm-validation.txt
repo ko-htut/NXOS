@@ -1,0 +1,39 @@
+2026-11-23 15:45:07 +07
+4.0.5
+Flutter 3.41.5 • channel stable • https://github.com/flutter/flutter.git
+Framework • revision 2c9eb20739 (8 months ago) • 2026-03-17 16:14:01 -0700
+Engine • hash c1db59d880ca73dd86cec08a6663f287522d9f39 (revision 052f31d115) (8 months ago) • 2026-03-17 20:29:11.000Z
+Tools • Dart 3.11.3 • DevTools 2.54.2
+Analyzing nx_home...                                            
+No issues found! (ran in 1.4s)
+00:00 +0: loading /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/nx_icons_test.dart
+00:00 +0: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/nx_home_widgets_test.dart: time, date and status update without treating unknown as zero
+00:00 +1: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/nx_home_widgets_test.dart: time, date and status update without treating unknown as zero
+00:00 +2: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/nx_home_widgets_test.dart: time, date and status update without treating unknown as zero
+00:00 +3: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/nx_home_widgets_test.dart: time, date and status update without treating unknown as zero
+00:00 +4: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: unlock reveal runs once and respects reduced motion
+00:00 +5: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: unlock reveal runs once and respects reduced motion
+00:00 +6: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: unlock reveal runs once and respects reduced motion
+00:00 +7: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: unlock reveal runs once and respects reduced motion
+00:00 +8: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: search filters apps and launches the exact activity on a small screen
+00:00 +9: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: an intentionally empty home stays empty after remount
+00:00 +10: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: adding and removing a favourite survives app remounts
+00:00 +11: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: the system Home event closes all apps and clears its search
+00:00 +12: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: horizontal Home, Apps and Widgets pages keep the dock fixed
+00:00 +13: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: dock swipe opens the drawer, Back closes it and Home resets it
+00:00 +14: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: page 2 pins survive remount with a legacy 3-column home
+00:01 +15: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: page 2 pins survive remount with a legacy 4-column home
+00:01 +16: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: an upward swipe opens the drawer when Home content fits
+00:01 +17: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: an icon moves across all three pages without losing other pins
+00:01 +18: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: an icon drop outside Home keeps its layout
+00:01 +19: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: an icon drop canceled keeps its layout
+00:01 +20: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: a hosted widget moves to other pages with its identity retained
+00:01 +21: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: centre drops create and populate a folder that survives remount
+00:01 +22: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: edge drops reorder and canceled grouping leaves shortcuts alone
+00:01 +23: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: large text keeps a full home and app search usable
+00:01 +24: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: home and drawer respect cutout fallback without double padding
+00:01 +25: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: cute icons retain app actions across home, dock and drawer
+00:02 +26: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: NX cards move independently and survive reopening Home
+00:02 +27: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: home cards open the installed Clock and Wi-Fi settings
+00:02 +28: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/test/widget_test.dart: home clock follows minute boundaries and realigns after resume
+00:02 +29: All tests passed!

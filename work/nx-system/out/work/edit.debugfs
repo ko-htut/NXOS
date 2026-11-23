@@ -1,0 +1,75 @@
+rm /system/priv-app/PackageInstaller/oat/arm64/PackageInstaller.odex
+rm /system/priv-app/PackageInstaller/oat/arm64/PackageInstaller.vdex
+rmdir /system/priv-app/PackageInstaller/oat/arm64
+rmdir /system/priv-app/PackageInstaller/oat
+rm /system/media/bootanimation.zip
+rm /system/product/media/bootanimation.zip
+rm /system/product/app/NXHome/NXHome.apk
+rm /system/product/overlay/NX1Cutout.apk
+rm /system/product/overlay/NXStatusBar.apk
+rm /system/product/overlay/config/config.xml
+rm /system/priv-app/PackageInstaller/PackageInstaller.apk
+mkdir /system/media
+set_inode_field /system/media mode 040755
+set_inode_field /system/media uid 0
+set_inode_field /system/media gid 0
+ea_set -f selinux.label /system/media security.selinux
+mkdir /system/product/app/NXHome
+set_inode_field /system/product/app/NXHome mode 040755
+set_inode_field /system/product/app/NXHome uid 0
+set_inode_field /system/product/app/NXHome gid 0
+ea_set -f selinux.label /system/product/app/NXHome security.selinux
+mkdir /system/product/overlay/config
+set_inode_field /system/product/overlay/config mode 040755
+set_inode_field /system/product/overlay/config uid 0
+set_inode_field /system/product/overlay/config gid 0
+ea_set -f selinux.label /system/product/overlay/config security.selinux
+cd /system/media
+write in0.bin bootanimation.zip
+set_inode_field /system/media/bootanimation.zip mode 0100644
+set_inode_field /system/media/bootanimation.zip uid 0
+set_inode_field /system/media/bootanimation.zip gid 0
+ea_set -f selinux.label /system/media/bootanimation.zip security.selinux
+cd /
+cd /system/product/media
+write in1.bin bootanimation.zip
+set_inode_field /system/product/media/bootanimation.zip mode 0100644
+set_inode_field /system/product/media/bootanimation.zip uid 0
+set_inode_field /system/product/media/bootanimation.zip gid 0
+ea_set -f selinux.label /system/product/media/bootanimation.zip security.selinux
+cd /
+cd /system/product/app/NXHome
+write in2.bin NXHome.apk
+set_inode_field /system/product/app/NXHome/NXHome.apk mode 0100644
+set_inode_field /system/product/app/NXHome/NXHome.apk uid 0
+set_inode_field /system/product/app/NXHome/NXHome.apk gid 0
+ea_set -f selinux.label /system/product/app/NXHome/NXHome.apk security.selinux
+cd /
+cd /system/product/overlay
+write in3.bin NX1Cutout.apk
+set_inode_field /system/product/overlay/NX1Cutout.apk mode 0100644
+set_inode_field /system/product/overlay/NX1Cutout.apk uid 0
+set_inode_field /system/product/overlay/NX1Cutout.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NX1Cutout.apk security.selinux
+cd /
+cd /system/product/overlay
+write in4.bin NXStatusBar.apk
+set_inode_field /system/product/overlay/NXStatusBar.apk mode 0100644
+set_inode_field /system/product/overlay/NXStatusBar.apk uid 0
+set_inode_field /system/product/overlay/NXStatusBar.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXStatusBar.apk security.selinux
+cd /
+cd /system/product/overlay/config
+write in5.bin config.xml
+set_inode_field /system/product/overlay/config/config.xml mode 0100644
+set_inode_field /system/product/overlay/config/config.xml uid 0
+set_inode_field /system/product/overlay/config/config.xml gid 0
+ea_set -f selinux.label /system/product/overlay/config/config.xml security.selinux
+cd /
+cd /system/priv-app/PackageInstaller
+write in6.bin PackageInstaller.apk
+set_inode_field /system/priv-app/PackageInstaller/PackageInstaller.apk mode 0100644
+set_inode_field /system/priv-app/PackageInstaller/PackageInstaller.apk uid 0
+set_inode_field /system/priv-app/PackageInstaller/PackageInstaller.apk gid 0
+ea_set -f selinux.label /system/priv-app/PackageInstaller/PackageInstaller.apk security.selinux
+cd /

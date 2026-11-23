@@ -1,0 +1,23 @@
+<resources>
+    <color name="nx_dark">#FF35594D</color>
+    <color name="nx_dark_background">#4D35594D</color>
+    <color name="nx_light">#FFFFFCF1</color>
+    <color name="nx_light_background">#66FFFCF1</color>
+    <dimen name="nx_clock_size">15sp</dimen>
+    <dimen name="nx_wifi_size">18sp</dimen>
+    <dimen name="nx_battery_height">16sp</dimen>
+    <dimen name="nx_signal_height">16sp</dimen>
+    <dimen name="nx_signal_padded_height">18sp</dimen>
+    <dimen name="nx_spacing">4sp</dimen>
+    <dimen name="nx_edge_padding">12dp</dimen>
+    <dimen name="nx_edge_padding_end">12dp</dimen>
+    <dimen name="nx_content_padding_top">0dp</dimen>
+    <style name="NxStatusClock" parent="@android:style/TextAppearance.StatusBar.Icon">
+        <item name="android:textSize">@dimen/nx_clock_size</item>
+        <item name="android:textColor">@color/nx_light</item>
+        <item name="android:fontFamily">casual</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFeatureSettings">tnum</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

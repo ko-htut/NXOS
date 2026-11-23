@@ -1,0 +1,14 @@
+{
+  "serial": "TLF2608A000083",
+  "sdk": "37",
+  "build": "CP3A.260905.010",
+  "boot_completed": "1",
+  "boot_id": "8f864655-7dc4-4767-a144-b9af8ee0adbd",
+  "dsu": "running\ninstalled\ndisabled",
+  "feature": "0",
+  "blacklist": "null",
+  "pid": "1846",
+  "package": "package:/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk",
+  "installed_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f  /data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk",
+  "session_applied": true
+}

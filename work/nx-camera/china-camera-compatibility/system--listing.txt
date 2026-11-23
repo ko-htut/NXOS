@@ -1,0 +1,44 @@
+Path : /
+Size: 679  On-disk size: 679  directory
+NID: 59   Links: 28   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+        59    2  .
+        59    2  ..
+        82    2  acct
+        86    2  apex
+        90    7  bin
+        92    2  bootstrap-apex
+        96    7  bugreports
+       100    7  cache
+       103    2  config
+       106    7  d
+       109    2  data
+       113    2  data_mirror
+       117    2  debug_ramdisk
+       120    2  dev
+       124    7  etc
+  37815040    7  init
+  37815043    1  init.environ.rc
+  37815060    2  linkerconfig
+  37815064    2  metadata
+  37815068    2  mnt
+  37815071    2  odm
+  37815079    2  odm_dlkm
+  37815082    2  oem
+  37815086    2  postinstall
+  37815090    2  proc
+  37815093    2  product
+  37815096    7  sdcard
+  37815099    2  second_stage_resources
+  37815102    2  storage
+  37815106    2  sys
+  37815110    2  system
+  37815122    2  system_dlkm
+  37815126    2  system_ext
+  37815129    2  tmp
+  37815133    2  vendor
+  37815136    2  vendor_dlkm

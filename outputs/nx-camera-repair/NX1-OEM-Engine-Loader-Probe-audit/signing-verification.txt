@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=NX Engine Loader Probe, O=Local Development, C=TH
+Signer #1 certificate SHA-256 digest: 41f8de24a150e2d458520fa55b181defbbcaaff2fa26482a42707c338b4dec18
+Signer #1 certificate SHA-1 digest: 1c6744139170d17d8c35c2773b4eebbc14cd53d5
+Signer #1 certificate MD5 digest: 684d55474d4e573dfb3cebf358931bdd
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 274413024b6708128e80b985223cd0a4c04fbf37a2e3be4a4b3b80c20b2a04b1
+Signer #1 public key SHA-1 digest: f6ebd69922db7f62b02eda20c7d82b90ddfc4864
+Signer #1 public key MD5 digest: d89f2874a6a811f35a49d55e72f3bf03

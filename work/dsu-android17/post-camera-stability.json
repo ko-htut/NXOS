@@ -1,0 +1,44 @@
+{
+  "time_utc": "2026-11-16T07:08:31.724479+00:00",
+  "target": "192.168.1.82:34085",
+  "serial": {
+    "code": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "build": {
+    "code": 0,
+    "stdout": "CP3A.260905.010\n",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  "GSI_status": {
+    "code": 0,
+    "stdout": "running\ninstalled\ndisabled\n",
+    "stderr": ""
+  },
+  "uptime": {
+    "code": 0,
+    "stdout": "246.01 1326.02\n",
+    "stderr": ""
+  },
+  "boot_id": {
+    "code": 0,
+    "stdout": "7a881530-88d1-4ba2-8bdc-813e0724fe5c\n",
+    "stderr": ""
+  },
+  "system_server_pid": {
+    "code": 0,
+    "stdout": "1546\n",
+    "stderr": ""
+  },
+  "system_server_start_count": {
+    "code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  }
+}

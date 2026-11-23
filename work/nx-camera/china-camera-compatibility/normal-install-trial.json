@@ -1,0 +1,24 @@
+{
+  "time": 1794839503.168569,
+  "scope": "Normal user-app side-by-side install; original AOSP Camera retained, no privileged grants/security policy changes",
+  "before": {
+    "rc": 1,
+    "out": "",
+    "err": ""
+  },
+  "install": {
+    "rc": 0,
+    "out": "Performing Streamed Install\nSuccess",
+    "err": ""
+  },
+  "grant_camera": {
+    "rc": 0,
+    "out": "",
+    "err": ""
+  },
+  "launcher": {
+    "rc": 0,
+    "out": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.mediatek.camera/.CameraLauncher",
+    "err": ""
+  }
+}

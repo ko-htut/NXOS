@@ -1,0 +1,76 @@
+{
+  "scope": "Read-only independent proposal; no phone actions, no authorization checkpoint introduced",
+  "current_status": "All offline artifact gates passed; root performing fresh supported live identity/snapshot/USB preflight. No phone writes by this agent.",
+  "not_ready_to_flash": true,
+  "source_scripts_reviewed": {
+    "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/build_clean_cn_a_profile.py": "a9bfdf9c70817cce6514e232566b116990b660be57fe8e7c696f3b1343829d43",
+    "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/inspect_cn_super_offline.py": "066175647ca3854a7d53ab5632e2569ec7e14326cbe12d9428154124be06bc73",
+    "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/restore-cn/restore_cn.py": "38687c9743659c6d2878876a1425209cc65dd62422876f972e916b2c7b044f26"
+  },
+  "reuse_limitations": [
+    "Old clean profile builder is July-specific, reuses validated donor-B physical extents and fixed logical dimensions; cannot repack larger June images without a new reviewed layout.",
+    "Old restore writer pins July archive/sourcekind/image/kernel/misc snapshot evidence. Do not patch out old guards indiscriminately; construct explicit new OTA-derived manifest and fresh device evidence.",
+    "Old writer supports formatting userdata/erasing metadata and set_active operations; all destructive data branches must be absent from this preservation update plan."
+  ],
+  "expected_geometry": {
+    "super_bytes": 9663676416,
+    "metadata_max_size": 65536,
+    "metadata_slots": 3,
+    "logical_block_size": 4096,
+    "virtual_ab_header_flag": 1,
+    "main_group_maximum_from_OTA": 9661579264,
+    "seven_logical_target_bytes": 2432081920,
+    "safe_possible_first_extent_offset": 1048576,
+    "new_lp_names": "Exactly seven _a assigned readonly and seven _b empty readonly, groups main_a/main_b; no cow or donor snapshots",
+    "all_primary_backup_metadata_slots": "Parse independently and require identical active mappings, valid geometry/header/tables SHA, correctbounds/nooverlaps, exactbytes, A logical hashes equal finalOTA target hashes"
+  },
+  "offline_artifact_gates": [
+    "All14 reconstructedOSimages exactJuneOTAtargetlength+SHA256, samehashfromfullZIPwhoseSHAis93438792bae1f9ef6550ae28214ead0043518636b1540d7eef238192eb20ee07.",
+    "Static AVB four self-signatures valid; three chain childkeys match; exactdescriptorcoverage, seven boot hash descriptors match.",
+    "Seven logical AVB roots and stored hashtrees independently regenerate to signed parent descriptors; tree/FEC ranges insidelogicalimage. CompleteimageSHAincludesFECbytes; do not claim independent mathematicalFEC verification unless performed.",
+    "Minimal vbmeta8KB/4KB/4KB must retainexactOTAprefix; if8MBphysicalfilesrequired, onlyappendzeroes to8MB withoutchangingflags, descriptors orsignatures.",
+    "Freshsupermetadata all3slots validated andeachmappedAlogicalSHA matchesJuneOTA; superphysical9GiB, noBdata; eightflashfilefullSHA+pinnedmanifest recorded."
+  ],
+  "live_gates_for_root_only": [
+    "Match actualserial retaineddeviceTLF2608A000083 binding; ignore unrelatedemulator.",
+    "Require normalOEMfastboot is-userspace=no, productyk313_k69v1_64, unchangedJune bootloader version, bootloaderunlocked, actualslotA and2slots, actualeightOSpartitionbytes equalexpected.",
+    "Fresh supportedlive snapshot state must show NONE/noactiveVABmerge before replacingentiresuper; historicalNovsnapshotrecordmustnotbepassedasfresh. Do notcancel/delete snapshotsorrawBCBtoforcegate.",
+    "StableUSBdataenumeration andknownwritepath beforefirstwrite; wirelessADBdoesnotcarryfastboottransfer.",
+    "Currentuserdatametadata/NV/GPT/lowlevel untouched; preserveDSUguest files andNXUIkit. Recordthatuserdata-preservationdoesnotbyitselfprovefutureDSUlaunchcompatibility."
+  ],
+  "mutation_allowlist": [
+    "flash super",
+    "flash boot_a",
+    "flash vendor_boot_a",
+    "flash init_boot_a",
+    "flash dtbo_a",
+    "flash vbmeta_system_a",
+    "flash vbmeta_vendor_a",
+    "flash vbmeta_a"
+  ],
+  "forbidden_mutations": [
+    "format/erase userdata",
+    "erase metadata",
+    "flash GPT",
+    "flash preloader/lk/gz/modem/scp/spmfw/sspm/tee",
+    "flash NV/NVRAM/nvdata/nvcfg/persist/protect/FRP/seccfg",
+    "raw BCB/misc modification",
+    "bootloader relock",
+    "automatic repeatedflashonerror"
+  ],
+  "sequence_and_recovery": [
+    "Recordfullimagehashes andfreshidentitygeometry/snapshot evidence beforewrite.",
+    "Useexplicitserial and128MiB orsmallerverifiedsparsechunkcap forsuper. Confirmreturncode+noFAILED for eachcommand; fsyncjournal/checkpoint aftereverycompletedpartition.",
+    "Failure muststopinfastbootwithoutautoboot/retry. Do notboot a mixed old/newOS set. RetainknownpreviousOSrecoveryartifacts.",
+    "Avoid redundant set_active ifalreadyA; ifbooteligibilitychangeactuallyrequired useordinaryfastboot supportedcommandonlyandrecordchangedbootcontrol (not rawBCB).",
+    "Afterall8writes independently requeryidentity/slot/eligibility andonlythen normalboot. PreserveUSBrecoveryroute untilAndroidbuild+rearcamverified."
+  ],
+  "post_install_validation": [
+    "Verifyhostbuildincremental2025_20260602/sdk35 andvendorbuildJune; do notconfuseDSUguestbuildwithhostupdateconfirmation.",
+    "dumpsysmedia.camera enumerationmustshowphysicalrear, thenopenrearpreviewandcaptureonephotoonlyasauthorizedcamera-test; inspectframe/shutterresult notjustUIspinner.",
+    "Preservepersonalcameraimages; do notvieworuploadirrelevantphotos.",
+    "Onlyafterhostandcamerahealth confirmed attempt supportedDSUreturn andverifyAOSPguestcamera usingupdatedvendor."
+  ],
+  "independent_review_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/final-images/independent-review.json",
+  "offline_artifact_gate_pass": true
+}

@@ -1,0 +1,15 @@
+{
+  "source": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/root-helper/dev/nx1/cameraport/NxSdkCompat.java",
+  "source_sha256": "5488e93f073c73c35f443c59a32c283840568db9e0346546effd13cfd0003f18",
+  "compile_sdk": 35,
+  "java_source_target": 8,
+  "min_api": 23,
+  "dex": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/root-helper-build-v3-publicfallback/dex/classes.dex",
+  "dex_sha256": "07987d0b71d1a93cf9c503a5a0e0a838447c5384eed5d777dd7d060bd441fde6",
+  "dex_bytes": 5572,
+  "source_not_modified": true,
+  "phone_IO": false,
+  "original_APK_modified": false,
+  "helper_only_root_NxSdkCompat": true,
+  "video_helper_included": false
+}

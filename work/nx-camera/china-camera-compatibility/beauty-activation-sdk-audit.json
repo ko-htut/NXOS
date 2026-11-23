@@ -1,0 +1,314 @@
+{
+  "schema": "nx.beauty-activation-sdk-audit.v1",
+  "read_only_investigation": true,
+  "phone_io": false,
+  "production_or_build_changes": false,
+  "public_sdk_audit": {
+    "jar": "/Users/minthanhtut/Library/Android/sdk/platforms/android-37.0/android.jar",
+    "sha256": "bf1b4387cc7ca94fc6ef684f040d9d16fbf16248e181819f020736ea2053f177",
+    "smali_classes_inspected": 197,
+    "android_javax_invocations_checked": 731,
+    "comparison": "Invoke target method signature membership in public SDK37 classfiles including superclass/interface resolution. Does not prove runtime state, native behavior, resource readiness, permissions, or every path reachable.",
+    "absent_signatures": [
+      "android/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z",
+      "android/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;",
+      "android/os/SystemProperties;->getInt(Ljava/lang/String;I)I"
+    ],
+    "interpretation": "No other missing public Android/javax invoke target was found in the selected engine, Beauty, CameraActivity, QuickActivity, TextureViewController, callback and PreviewManager classes. Existing v7 execution already uses some SystemProperties calls; missing public SDK signatures are not evidence those calls actually crashed on this device."
+  },
+  "global_flag_scope": {
+    "classes": 22,
+    "methods": 45,
+    "callsites": 56,
+    "branches": [
+      {
+        "class": "com/mediatek/camera/QuickActivity.smali",
+        "method": ".method protected final onCreate(Landroid/os/Bundle;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/QuickActivity.smali",
+        "method": ".method protected final onNewIntent(Landroid/content/Intent;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/CameraActivity.smali",
+        "method": ".method protected onCreateTasks(Landroid/os/Bundle;)V",
+        "call_count": 3
+      },
+      {
+        "class": "com/mediatek/camera/CameraActivity.smali",
+        "method": ".method protected onDestroyTasks()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/CameraActivity.smali",
+        "method": ".method protected onNewIntentTasks(Landroid/content/Intent;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "method": ".method private applyAllUIVisibilityImmediately(I)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "method": ".method public onCameraSelected(Ljava/lang/String;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "method": ".method public registerMode(Ljava/util/List;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/CameraAppUI$ConfigUIHandler.smali",
+        "method": ".method public handleMessage(Landroid/os/Message;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/CameraSwitcher$2.smali",
+        "method": ".method public onClick(Landroid/view/View;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/ContinuousShotBase.smali",
+        "method": ".method public onModeOpened(Ljava/lang/String;Lcom/mediatek/camera/common/mode/ICameraMode$ModeType;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/ContinuousShotBase.smali",
+        "method": ".method public onShutterButtonLongPressed()Z",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/facedetection/FaceViewCtrl.smali",
+        "method": ".method private showView()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/facedetection/FaceView.smali",
+        "method": ".method protected onDraw(Landroid/graphics/Canvas;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/facedetection/FaceDetection$2$1.smali",
+        "method": ".method public run()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/focus/FocusView.smali",
+        "method": ".method public startActiveFocus()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/focus/FocusView.smali",
+        "method": ".method public startPassiveFocus()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/focus/FocusView.smali",
+        "method": ".method public stopFocusAnimations()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/focus/FocusViewController$2.smali",
+        "method": ".method public run()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/focus/FocusViewController$7.smali",
+        "method": ".method public run()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/feature/setting/focus/FocusViewController$1.smali",
+        "method": ".method public run()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/TextureViewController.smali",
+        "method": ".method public constructor <init>(Lcom/mediatek/camera/common/app/IApp;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/TextureViewController.smali",
+        "method": ".method public onPause()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/TextureViewController.smali",
+        "method": ".method public updatePreviewSize(IILcom/mediatek/camera/common/IAppUiListener$ISurfaceStatusListener;)V",
+        "call_count": 4
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/PreviewManager.smali",
+        "method": ".method public constructor <init>(Lcom/mediatek/camera/common/app/IApp;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/PreviewManager.smali",
+        "method": ".method public updatePreviewSize(IILcom/mediatek/camera/common/IAppUiListener$ISurfaceStatusListener;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/TextureViewController$SurfaceChangeCallback.smali",
+        "method": ".method public onSurfaceTextureAvailable(Landroid/graphics/SurfaceTexture;II)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/TextureViewController$SurfaceChangeCallback.smali",
+        "method": ".method public onSurfaceTextureDestroyed(Landroid/graphics/SurfaceTexture;)Z",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/TextureViewController$SurfaceChangeCallback.smali",
+        "method": ".method public onSurfaceTextureSizeChanged(Landroid/graphics/SurfaceTexture;II)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/PreviewManager$2.smali",
+        "method": ".method public onTouch(Landroid/view/View;Landroid/view/MotionEvent;)Z",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/SurfaceViewController$SurfaceChangeCallback.smali",
+        "method": ".method public surfaceChanged(Landroid/view/SurfaceHolder;III)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/SurfaceViewController$SurfaceChangeCallback.smali",
+        "method": ".method public surfaceCreated(Landroid/view/SurfaceHolder;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/SurfaceViewController$SurfaceChangeCallback.smali",
+        "method": ".method public surfaceDestroyed(Landroid/view/SurfaceHolder;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/SurfaceViewController.smali",
+        "method": ".method public constructor <init>(Lcom/mediatek/camera/common/app/IApp;)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/SurfaceViewController.smali",
+        "method": ".method public onPause()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/preview/SurfaceViewController.smali",
+        "method": ".method public updatePreviewSize(IILcom/mediatek/camera/common/IAppUiListener$ISurfaceStatusListener;)V",
+        "call_count": 3
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterRootLayout.smali",
+        "method": ".method private doShutterAnimation(II)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterRootLayout.smali",
+        "method": ".method public computeScroll()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterView.smali",
+        "method": ".method private updateShutterView(III)V",
+        "call_count": 5
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterView.smali",
+        "method": ".method protected onFinishInflate()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterView.smali",
+        "method": ".method protected onMeasure(II)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterView.smali",
+        "method": ".method public updateShutterView(Z)V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+        "method": ".method protected getView()Landroid/view/View;",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+        "method": ".method public onPause()V",
+        "call_count": 1
+      },
+      {
+        "class": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+        "method": ".method public onResume()V",
+        "call_count": 1
+      }
+    ],
+    "normal_mode_effect": "Normal PhotoMode/VideoMode have no direct Bingcoo flag/controller references, but their preview transport and the common UI/focus/shutter code change globally."
+  },
+  "surface_contract": [
+    {
+      "class": "com/mediatek/camera/ui/preview/TextureViewController.smali",
+      "method": "<init>(IApp)",
+      "evidence_lines": [
+        360,
+        367,
+        379,
+        396
+      ],
+      "effect": "Create CameraHolder, register orientation and install IBingcooGLController in IApp."
+    },
+    {
+      "class": "com/mediatek/camera/ui/preview/TextureViewController$SurfaceChangeCallback.smali",
+      "method": "onSurfaceTextureAvailable",
+      "effect": "Register ES2Context callback, bind display TextureView surface to renderer, resume renderer and notify display size."
+    },
+    {
+      "class": "com/mediatek/camera/ui/preview/TextureViewController$SurfaceChangeCallback.smali",
+      "method": "onSurfaceTextureCreate",
+      "effect": "Deliver renderer-owned GL input SurfaceTexture to normal camera surface listener after its readiness callback."
+    },
+    {
+      "class": "com/ft/CameraHolder.smali",
+      "method": "<init>(Context)",
+      "effect": "Start foreground/background ES2 contexts and assign static config/phone properties."
+    }
+  ],
+  "known_optional_private_calls": [
+    {
+      "class": "com/mediatek/camera/CameraActivity.smali",
+      "method": "onCreateTasks",
+      "lines": [
+        1779,
+        1820
+      ],
+      "purpose": "Log ro.custom.project.code and ro.build.display.id when global flag is true.",
+      "ordinary_sdk_option": "Omit project logging and use public Build.DISPLAY for build logging. Current original catches Exception only, which would not catch linkage Error; no actual new runtime failure has been observed."
+    },
+    {
+      "class": "com/bingcoo/camera/beautyfacemode/SeekBarWithIndicator.smali",
+      "method": "init",
+      "purpose": "Reflect ProgressBar.mMinHeight for label/seekbar layout.",
+      "ordinary_sdk_option": "Use public getMinimumHeight/explicit existing dimension; current reflection exception is caught and does not itself establish a capture failure."
+    }
+  ],
+  "minimal_candidate_change_boundaries": [
+    "IBingcooUtil.bingcooCameraEnable: replace forced v7 false with honest engine-available gate, not blanket unsupported feature success.",
+    "BeautyFaceModeEntry.isSupport: retain third-party-intent exclusion and original advanced-mode gates; only enable Beauty after engine initialization and capture validation.",
+    "Package the exact five public-direct-dependency OEM JNI libraries and retained original assets as normal app-owned resources, after loader probe results.",
+    "If bcgbsnap cannot load, guard the optional RunEmpty/mode2 warmup while preserving original configured SnapMethod0 path. Parent is tracing exact warmup control flow; no patch has been made.",
+    "Remove newly entered CameraActivity hidden property-only logging; optional public UI min-height adaptation if reflection produces a visible defect."
+  ],
+  "runtime_blockers_remaining": [
+    "Actual five-library JNI loading and registrations, not inferred from DT_NEEDED.",
+    "Monkey/face initialization must genuinely succeed with retained assets and context; do not bypass or fake returned engine status.",
+    "GL input/output SurfaceTexture readiness and callbacks must complete without deadlock or invalid output.",
+    "Actual Beauty JPEG processing/save/decode and lens-switch behavior must pass.",
+    "Normal Photo/Video capture, pause/resume and background lifecycle must be retested because global flag reroutes their previews too."
+  ],
+  "no_evidence_of_requirement": "No additional mandatory private Java camera/graphics framework was identified by the selected method-signature audit. Native initialization and outputs remain unproven; no claim all OEM engines are restored.",
+  "not_changed": "Core v7 APK, source patch modules, OS/HAL/linker/security policies, device state all untouched by this audit."
+}

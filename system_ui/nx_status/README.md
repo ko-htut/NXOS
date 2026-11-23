@@ -1,0 +1,46 @@
+# NX combined status component
+
+Version 0.2 is installed and enabled in the NX1's temporary Android 17 CP3A.260905.010 guest. It combines the battery ring, Wi-Fi marks and four cellular-strength dots in the real global status bar. This now includes a Java View, service-state adapter, reversible native-icon ownership, and a narrowly retargeted Compose battery call. It is no longer only a drawable prototype.
+
+The applied APK SHA256 is `8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f`. The recorded boot is `8f864655-7dc4-4767-a144-b9af8ee0adbd`; SystemUI PID 1846 remained unchanged through activation and interaction checks. This describes the observed field trial, not a general compatibility claim for other Android builds.
+
+## Verified field behavior
+
+- [Home enabled](../../outputs/nx-combined-status/phone-home.png) and [final Home](../../outputs/nx-combined-status/phone-home.png): one combined cluster, without duplicate native Wi-Fi/battery icons.
+- [Settings light](../../outputs/nx-combined-status/phone-settings.png) and [Settings dark](../../outputs/nx-combined-status/phone-settings-dark.png): native dark-area tint produces dark/light marks appropriately.
+- [Quick Settings](../../outputs/nx-combined-status/phone-quick-settings.png): native Wi-Fi and charging battery remain visible. Shade transitions logged ownership 4 → 0 → 4.
+- [Hot-disabled Home](../../outputs/nx-combined-status/phone-native-fallback.png): native Wi-Fi and green charging battery returned; tuner blacklist and both ownership journals returned to raw null. A fresh [timing receipt](../../work/nx-systemui-integration/field-v02/hot-disable-timing.json) measured 3.76seconds. Hot-disable can wait for one 10 second worker poll; it is not guaranteed on the next frame.
+
+The final receipt has feature 1, ownership journal `wifi,mobile,stacked_mobile`, light mode, font scale 1.0, gesture navigation, and both existing NX RROs still enabled. See [final state](../../work/nx-systemui-integration/field-v02/final-state.json), [interaction log](../../work/nx-systemui-integration/field-v02/interaction-logcat.txt), and [activation monitor](../../work/nx-systemui-integration/field-v02/activation-monitor.json).
+
+Physical field evidence covers full validated Wi-Fi, no SIM, and a healthy 100% charging battery. Lock-screen behavior, live SIM/subscription switching, roaming/satellite, low battery/saver/defender/incompatible-charger warnings, and landscape have not been established by this trial. Those conditions have native-preservation guards in code; their physical behavior remains unclaimed. Accessibility descriptions are currently English and have not been TalkBack-tested.
+
+## Component API and geometry
+
+`NxStatusDrawable` remains passive: no polling or permission logic. `NxStatusView` owns actual SDK reads, events, a 10 second worker poll, tint callbacks and lifecycle cleanup. `NxTunerPlan` is a pure ownership planner. `NxComposeState` and the typed `NxComposeBridge` affect only the unlocked status-bar battery call; the original renderer is still invoked.
+
+`NxStatusDrawable.setStatus(NxStatusState)` accepts immutable validated inputs. Use `setColor(int)`/`setTint(int)` for actual native tint, or `setPalette(...)`/`setLightBackground(boolean)` for standalone hosts. Alpha and color filters affect every mark. Its coordinate space is 32 units; intrinsic size is 32 pixels. The installed View reserves 32dp width, matches its parent's height and draws a centered square capped at 32dp, shrinking when space is shorter.
+
+The ring is centered at (16,15), radius 13, start 140 degrees/sweep 260 degrees, stroke 1.8. Four bottom dots at x 11/14.3/17.6/20.9,y27,r1 represent one selected cellular subscription's strength, not four SIMs. Three Wi-Fi arcs plus a dot represent levels 0..4; inactive marks use 25% opacity. Unknown battery is dashed; unknown RSSI is not silently treated as measured zero. Disconnected/unvalidated Wi-Fi, absent/unknown SIM signal and charging have distinct marks.
+
+```java
+new NxStatusState(batteryPercent, charging,
+    wifiConnected, wifiLevel, wifiValidated, wifiSignalKnown,
+    simPresent, simLevel, signalKnown);
+```
+
+Battery accepts -1 or 0..100; levels accept0..4. Unknown signal carries level 0 and its known flag false. `wifiSignalKnown` concerns RSSI, independently of validation; `signalKnown` concerns cellular. The older eight-argument constructor treats a connected Wi-Fi level as known; new integrations should use all nine arguments. The schema does not encode every native warning, so unsupported conditions must retain native presentation.
+
+## Rollback
+
+[restore-native-status-icons.py](../../outputs/restore-native-status-icons.py) requires explicit `--target`, verifies this phone/build/user 0, disables the feature and waits for tuner ownership release. It retains the cutout fix and NX Home. Its optional `--remove-update` runs only after that release is confirmed.
+
+[restore-stock-status-bar.py](../../outputs/restore-stock-status-bar.py) first performs the same verified hot-disable, then disables both NX resource overlays. It retains NX Home and the inactive SystemUI update. Neither helper uses a cached wireless endpoint. They were source-reviewed and host-tested with fake transports for this documentation update; they were not executed against the phone by the documentation agent.
+
+See [INTEGRATION.md](INTEGRATION.md) for the exact integration boundary and source/proof records. `compile.sh` builds the Android-only sources; Flutter work elsewhere in this project must continue through FVM.
+
+Current logical cutout/insets were verified after a reversible framework-overlay refresh following the staged guest boot. A later explicit DSU boot may need the same refresh; automatic boot persistence is not claimed. Ordinary one-shot DSU reboot fallback to China OS is unchanged. See [final phone verification](../../outputs/nx-combined-status/phone-verification.json).
+
+## Later portrait alignment update
+
+The resource-only status-bar overlay v0.1.1 moves shared portrait contents down 4dp and the end group right 6dp, preserving start padding, corner protection and the 60dp bar. Actual bounds changed from `[444,0][492,90]` to `[453,12][501,90]`; the centered glyph moved +9,+6px. A normal explicit guest reboot was required to apply this update to the retained SystemUI instance. The v0.2.0 SystemUI APK hash is unchanged. Current proof and screenshots are in [alignment verification](../../outputs/nx-status-alignment/verification.json). Earlier field-trial receipts remain historical records.

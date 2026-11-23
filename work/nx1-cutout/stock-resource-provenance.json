@@ -1,0 +1,46 @@
+[
+  {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/stock-resources/ProductFramework.apk",
+    "sha256": "cd0f9f3a4e7db679dc64528df9358adacd9e08df06311c63afc0f20d9bfae376",
+    "bytes": 111013,
+    "source_super": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/super.img",
+    "source_super_sha256_previously_verified": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+    "source_partition_offset": 2097152,
+    "source_path": "/overlay/framework-res__sys_mssi_64_ww_armv82__auto_generated_rro_product.apk"
+  },
+  {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/stock-resources/VendorFramework.apk",
+    "sha256": "86478d929f3defe68c3cf2d124d7c7b4d1d9f34ef8e4c053d582b7e6540126f3",
+    "bytes": 12781,
+    "source_super": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/super.img",
+    "source_super_sha256_previously_verified": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+    "source_partition_offset": 1969225728,
+    "source_path": "/overlay/FrameworkResOverlay/FrameworkResOverlay.apk"
+  },
+  {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/stock-resources/VendorFrameworkExt.apk",
+    "sha256": "8e55c5882ed8e4a12b58242b3433a29c4f4f83b15014d5833b1d5f969657b573",
+    "bytes": 8542,
+    "source_super": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/super.img",
+    "source_super_sha256_previously_verified": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+    "source_partition_offset": 1969225728,
+    "source_path": "/overlay/FrameworkResOverlayExt/FrameworkResOverlayExt.apk"
+  },
+  {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/stock-resources/VendorSystemUI.apk",
+    "sha256": "dd4e8b2e7ebd052ad296f0b6206d12dd6be20b68ced47a445af9393ea01e8c81",
+    "bytes": 8542,
+    "source_super": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/super.img",
+    "source_super_sha256_previously_verified": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+    "source_partition_offset": 1969225728,
+    "source_path": "/overlay/SystemUIResOverlay/SystemUIResOverlay.apk"
+  },
+  {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/stock-resources/ChinaFramework-res.apk",
+    "sha256": "6671da4deb17473ce51bcc2d2dc465de1f395afc1c33797a34b40dd0b7438e72",
+    "bytes": 20800887,
+    "source_image": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/ota-local/system_a.logical.img",
+    "source_image_sha256_previously_verified": "924b0616457dd9e3f62d19749780f73fd212b996d84776413073d6fda93c6473",
+    "source_path": "/system/framework/framework-res.apk"
+  }
+]

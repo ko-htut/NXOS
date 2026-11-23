@@ -1,0 +1,12 @@
+{
+  "version": "0.3.0+5",
+  "serial": "TLF2608A000083",
+  "clock_card_launch": true,
+  "wifi_card_launch": true,
+  "cold_launch_retained_six_favorites": true,
+  "navigation_mode": 2,
+  "versions": [
+    "versionCode=5 minSdk=26 targetSdk=36",
+    "versionName=0.3.0"
+  ]
+}

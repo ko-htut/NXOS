@@ -1,0 +1,3065 @@
+{
+  "APK": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/SystemUI-android17.apk",
+  "APK_sha256": "8bd6490cb42e3de628805cfdf17854f24ef150dc1e5cb193fc4e98af4901a789",
+  "exact_build": "CP3A.260905.010",
+  "classes": {
+    "com.android.systemui.Dependency": {
+      "dex": "classes.dex",
+      "descriptor": "Lcom/android/systemui/Dependency;",
+      "class_flags": [
+        "public",
+        "final"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "BG_LOOPER",
+          "type": "Lcom/android/systemui/Dependency$DependencyKey;",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "TIME_TICK_HANDLER",
+          "type": "Lcom/android/systemui/Dependency$DependencyKey;",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "sDependency",
+          "type": "Lcom/android/systemui/Dependency;",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mAmbientStateLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mAssistManager",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mBgLooper",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mBluetoothController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mBroadcastDispatcher",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mCommandQueue",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mDarkIconDispatcher",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mDependencies",
+          "type": "Landroid/util/ArrayMap;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mDeviceProvisionedController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mDialogTransitionAnimatorLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mDumpManager",
+          "type": "Lcom/android/systemui/dump/DumpManager;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mFeatureFlagsLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mFragmentService",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mGroupExpansionManagerLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mGroupMembershipManagerLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mKeyguardUpdateMonitor",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mLauncherProxyService",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mLightBarController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mLockscreenSmartspaceControllerLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mMetricsLogger",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mNavBarModeController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mNavigationBarController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mNotificationMediaManager",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mNotificationSectionsManagerLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mPluginManager",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mPluginPackageConfig",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mProviders",
+          "type": "Landroid/util/ArrayMap;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mScreenOffAnimationController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mStatusBarStateController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mStatusBarWindowControllerStoreLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mSysUIStateDisplaysInteractor",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mSysUiStateFlagsContainer",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mSystemUIDialogManagerLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mTimeTickHandler",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mTunerService",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mUiEventLogger",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mUiOffloadThread",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mUserTrackerLazy",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "mVolumeDialogController",
+          "type": "Ldagger/Lazy;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "category": "direct",
+          "access_flags": [
+            "static",
+            "constructor"
+          ],
+          "code_offset": 5605180
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "setInstance",
+          "descriptor": "(Lcom/android/systemui/Dependency;)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 5605236
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "createDependency",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 5604932
+        },
+        {
+          "owner": "Lcom/android/systemui/Dependency;",
+          "name": "getDependencyInner",
+          "descriptor": "(Ljava/lang/Object;)Ljava/lang/Object;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final",
+            "declared-synchronized"
+          ],
+          "code_offset": 5605092
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.policy.BatteryController$BatteryStateChangeCallback": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+      "class_flags": [
+        "public",
+        "interface",
+        "abstract"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [
+        "Lcom/android/systemui/Dumpable;"
+      ],
+      "fields": [],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "dump",
+          "descriptor": "(Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6100332
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "onBatteryLevelChanged",
+          "descriptor": "(IZZ)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878412
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "onBatteryUnknownStateChanged",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "onIsBatteryDefenderChanged",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "onIsIncompatibleChargingChanged",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "onPowerSaveChanged",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryController$BatteryStateChangeCallback;",
+          "name": "onWirelessChargingChanged",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.policy.CallbackController": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/policy/CallbackController;",
+      "class_flags": [
+        "public",
+        "interface",
+        "abstract"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/CallbackController;",
+          "name": "addCallback",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/CallbackController;",
+          "name": "observe",
+          "descriptor": "(Landroidx/lifecycle/Lifecycle;Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6107180
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/CallbackController;",
+          "name": "removeCallback",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        }
+      ]
+    },
+    "com.android.systemui.plugins.DarkIconDispatcher$DarkReceiver": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;",
+      "class_flags": [
+        "public",
+        "interface",
+        "abstract"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;",
+          "name": "VERSION",
+          "type": "I",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;",
+          "name": "onDarkChanged",
+          "descriptor": "(Ljava/util/ArrayList;FI)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;",
+          "name": "onDarkChangedWithContrast",
+          "descriptor": "(Ljava/util/ArrayList;II)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878412
+        }
+      ]
+    },
+    "com.android.systemui.plugins.DarkIconDispatcher": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+      "class_flags": [
+        "public",
+        "interface",
+        "abstract"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "DEFAULT_ICON_TINT",
+          "type": "I",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "DEFAULT_INVERSE_ICON_TINT",
+          "type": "I",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "VERSION",
+          "type": "I",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "sTmpInt2",
+          "type": "[I",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "sTmpRect",
+          "type": "Landroid/graphics/Rect;",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "category": "direct",
+          "access_flags": [
+            "static",
+            "constructor"
+          ],
+          "code_offset": 3389896
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "getInverseTint",
+          "descriptor": "(Ljava/util/Collection;Landroid/view/View;I)I",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 3389824
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "getTint",
+          "descriptor": "(Ljava/util/Collection;Landroid/view/View;I)I",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 3389860
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "isInArea",
+          "descriptor": "(Landroid/graphics/Rect;Landroid/graphics/Rect;)Z",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 3389392
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "isInArea",
+          "descriptor": "(Landroid/graphics/Rect;Landroid/view/View;)Z",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 3389516
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "isInAreas",
+          "descriptor": "(Ljava/util/Collection;Landroid/graphics/Rect;)Z",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 3389656
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "isInAreas",
+          "descriptor": "(Ljava/util/Collection;Landroid/view/View;)Z",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "static"
+          ],
+          "code_offset": 3389740
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "addDarkReceiver",
+          "descriptor": "(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "applyDark",
+          "descriptor": "(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "removeDarkReceiver",
+          "descriptor": "(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "setIconsDarkArea",
+          "descriptor": "(Ljava/util/ArrayList;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "abstract"
+          ],
+          "code_offset": 0
+        },
+        {
+          "owner": "Lcom/android/systemui/plugins/DarkIconDispatcher;",
+          "name": "stop",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878580
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.connectivity.SignalCallback": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+      "class_flags": [
+        "public",
+        "interface",
+        "abstract"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setConnectivityStatus",
+          "descriptor": "(ZZZ)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878412
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setEthernetIndicators",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/IconState;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setIsAirplaneMode",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/IconState;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setMobileDataEnabled",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setMobileDataIndicators",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setNoSims",
+          "descriptor": "(ZZ)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878520
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setSubs",
+          "descriptor": "(Ljava/util/List;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/SignalCallback;",
+          "name": "setWifiIndicators",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/WifiIndicators;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6878620
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.connectivity.CallbackHandler": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+      "class_flags": [
+        "public"
+      ],
+      "superclass": "Landroid/os/Handler;",
+      "interfaces": [
+        "Lcom/android/systemui/statusbar/connectivity/SignalCallback;"
+      ],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "SSDF",
+          "type": "Ljava/text/SimpleDateFormat;",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "mEmergencyListeners",
+          "type": "Ljava/util/ArrayList;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "mHistory",
+          "type": "[Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "mHistoryIndex",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "mLastCallback",
+          "type": "Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "mSignalCallbacks",
+          "type": "Ljava/util/ArrayList;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "category": "direct",
+          "access_flags": [
+            "static",
+            "constructor"
+          ],
+          "code_offset": 4980948
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "<init>",
+          "descriptor": "(Landroid/os/Looper;)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 4980984
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "handleMessage",
+          "descriptor": "(Landroid/os/Message;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4981048
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "recordLastCallback",
+          "descriptor": "(Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4981540
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setConnectivityStatus",
+          "descriptor": "(ZZZ)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4981584
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setEthernetIndicators",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/IconState;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4981776
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setIsAirplaneMode",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/IconState;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4981884
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setMobileDataEnabled",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4982048
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setMobileDataIndicators",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4982084
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setNoSims",
+          "descriptor": "(ZZ)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4982208
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setSubs",
+          "descriptor": "(Ljava/util/List;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4982244
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "name": "setWifiIndicators",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/WifiIndicators;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4982424
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.connectivity.IconState": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+      "class_flags": [
+        "public",
+        "final"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "contentDescription",
+          "type": "Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "icon",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "visible",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "<init>",
+          "descriptor": "(ILjava/lang/String;Z)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 4984248
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4983992
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "hashCode",
+          "descriptor": "()I",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4984084
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4984148
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.connectivity.MobileDataIndicators": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+      "class_flags": [
+        "public",
+        "final"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "activityIn",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "activityOut",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "qsDescription",
+          "type": "Ljava/lang/CharSequence;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "qsIcon",
+          "type": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "qsType",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "roaming",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "showTriangle",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "statusIcon",
+          "type": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "statusType",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "subId",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "typeContentDescription",
+          "type": "Ljava/lang/CharSequence;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "typeContentDescriptionHtml",
+          "type": "Ljava/lang/CharSequence;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "<init>",
+          "descriptor": "(Lcom/android/systemui/statusbar/connectivity/IconState;Lcom/android/systemui/statusbar/connectivity/IconState;IIZZLjava/lang/CharSequence;Ljava/lang/CharSequence;Ljava/lang/CharSequence;IZZ)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 4985060
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4984284
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "hashCode",
+          "descriptor": "()I",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4984540
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/MobileDataIndicators;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4984752
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.connectivity.NetworkControllerImpl": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+      "class_flags": [
+        "public"
+      ],
+      "superclass": "Landroid/content/BroadcastReceiver;",
+      "interfaces": [
+        "Lcom/android/systemui/demomode/DemoMode;",
+        "Lcom/android/systemui/Dumpable;",
+        "Lcom/android/systemui/statusbar/policy/CallbackController;"
+      ],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "CHATTY",
+          "type": "Z",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "DEBUG",
+          "type": "Z",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "SSDF",
+          "type": "Ljava/text/SimpleDateFormat;",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mAccessPoints",
+          "type": "Lcom/android/systemui/statusbar/connectivity/AccessPointControllerImpl;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mActiveMobileDataSubscription",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mAirplaneMode",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mBgExecutor",
+          "type": "Ljava/util/concurrent/Executor;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mBgLooper",
+          "type": "Landroid/os/Looper;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mBroadcastDispatcher",
+          "type": "Lcom/android/systemui/broadcast/BroadcastDispatcher;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mCallbackHandler",
+          "type": "Lcom/android/systemui/statusbar/connectivity/CallbackHandler;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mClearForceValidated",
+          "type": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl$$ExternalSyntheticLambda2;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mConfig",
+          "type": "Lcom/android/settingslib/mobile/MobileMappings$Config;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mConnectedTransports",
+          "type": "Ljava/util/BitSet;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mConnectivityManager",
+          "type": "Landroid/net/ConnectivityManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mContext",
+          "type": "Landroid/content/Context;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mCurrentSubscriptions",
+          "type": "Ljava/util/List;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mDataSaverController",
+          "type": "Lcom/android/systemui/statusbar/policy/DataSaverControllerImpl;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mDefaultSignalController",
+          "type": "Lcom/android/systemui/statusbar/connectivity/MobileSignalController;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mDemoInetCondition",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mDemoModeController",
+          "type": "Lcom/android/systemui/demomode/DemoModeController;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mEmergencySource",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mEthernetSignalController",
+          "type": "Lcom/android/systemui/statusbar/connectivity/EthernetSignalController;",
+          "category": "instance",
+          "access_flags": [
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mForceCellularValidated",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mHasMobileDataFeature",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mHasNoSubs",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mHistory",
+          "type": "[Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mHistoryIndex",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mInetCondition",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mIsEmergency",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mLastDefaultNetworkCapabilities",
+          "type": "Landroid/net/NetworkCapabilities;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mLastServiceState",
+          "type": "Landroid/telephony/ServiceState;",
+          "category": "instance",
+          "access_flags": []
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mListening",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": []
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mLocale",
+          "type": "Ljava/util/Locale;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mLock",
+          "type": "Ljava/lang/Object;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mLogBuffer",
+          "type": "Lcom/android/systemui/log/LogBuffer;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mMobileFactory",
+          "type": "Lcom/android/systemui/statusbar/connectivity/MobileSignalControllerFactory;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mMobileSignalControllers",
+          "type": "Landroid/util/SparseArray;",
+          "category": "instance",
+          "access_flags": [
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mNoDefaultNetwork",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mNoNetworksAvailable",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mPhone",
+          "type": "Landroid/telephony/TelephonyManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mPhoneStateListener",
+          "type": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl$$ExternalSyntheticLambda6;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mReceiverHandler",
+          "type": "Landroid/os/Handler;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mRegisterListeners",
+          "type": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl$$ExternalSyntheticLambda2;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mSimDetected",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mSubDefaults",
+          "type": "Lcom/android/settingslib/mobile/MobileStatusTracker$SubscriptionDefaults;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mSubscriptionListener",
+          "type": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl$SubListener;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mSubscriptionManager",
+          "type": "Landroid/telephony/SubscriptionManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mTelephonyListenerManager",
+          "type": "Lcom/android/systemui/telephony/TelephonyListenerManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mUserChangedCallback",
+          "type": "Lcom/android/systemui/settings/UserTracker$Callback;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mUserSetup",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mValidatedTransports",
+          "type": "Ljava/util/BitSet;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mWifiManager",
+          "type": "Landroid/net/wifi/WifiManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "mWifiSignalController",
+          "type": "Lcom/android/systemui/statusbar/connectivity/WifiSignalController;",
+          "category": "instance",
+          "access_flags": [
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "category": "direct",
+          "access_flags": [
+            "static",
+            "constructor"
+          ],
+          "code_offset": 4994356
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "<init>",
+          "descriptor": "(Landroid/content/Context;Landroid/net/ConnectivityManager;Landroid/telephony/TelephonyManager;Lcom/android/systemui/telephony/TelephonyListenerManager;Landroid/net/wifi/WifiManager;Landroid/telephony/SubscriptionManager;Lcom/android/settingslib/mobile/MobileMappings$Config;Landroid/os/Looper;Ljava/util/concurrent/Executor;Lcom/android/systemui/statusbar/connectivity/CallbackHandler;Lcom/android/systemui/statusbar/connectivity/AccessPointControllerImpl;Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;Lcom/android/settingslib/net/DataUsageController;Lcom/android/settingslib/mobile/MobileStatusTracker$SubscriptionDefaults;Lcom/android/systemui/statusbar/policy/DeviceProvisionedController;Lcom/android/systemui/broadcast/BroadcastDispatcher;Lcom/android/systemui/settings/UserTracker;Lcom/android/systemui/demomode/DemoModeController;Lcom/android/systemui/util/CarrierConfigTracker;Lcom/android/systemui/statusbar/connectivity/WifiStatusTrackerFactory;Lcom/android/systemui/statusbar/connectivity/MobileSignalControllerFactory;Landroid/os/Handler;Lcom/android/systemui/dump/DumpManager;Lcom/android/systemui/log/LogBuffer;Lcom/android/systemui/shade/domain/interactor/ShadeModeInteractor;)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 4994428
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "<init>",
+          "descriptor": "(Landroid/content/Context;Landroid/os/Looper;Ljava/util/concurrent/Executor;Landroid/telephony/SubscriptionManager;Lcom/android/systemui/statusbar/connectivity/CallbackHandler;Lcom/android/systemui/statusbar/policy/DeviceProvisionedController;Lcom/android/systemui/broadcast/BroadcastDispatcher;Lcom/android/systemui/settings/UserTracker;Landroid/net/ConnectivityManager;Landroid/telephony/TelephonyManager;Lcom/android/systemui/telephony/TelephonyListenerManager;Landroid/net/wifi/WifiManager;Lcom/android/systemui/statusbar/connectivity/AccessPointControllerImpl;Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;Lcom/android/systemui/demomode/DemoModeController;Lcom/android/systemui/util/CarrierConfigTracker;Lcom/android/systemui/statusbar/connectivity/WifiStatusTrackerFactory;Lcom/android/systemui/statusbar/connectivity/MobileSignalControllerFactory;Landroid/os/Handler;Lcom/android/systemui/dump/DumpManager;Lcom/android/systemui/log/LogBuffer;Lcom/android/systemui/shade/domain/interactor/ShadeModeInteractor;)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 4995604
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "addCallback",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4995800
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "addDemoModeSignalController",
+          "descriptor": "(II)Landroid/telephony/SubscriptionInfo;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4993788
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "demoCommands",
+          "descriptor": "()Ljava/util/List;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4994316
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "dispatchDemoCommand",
+          "descriptor": "(Landroid/os/Bundle;Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4996000
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "doUpdateMobileControllers",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 4997608
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "dump",
+          "descriptor": "(Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4997900
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "getControllerWithSubId",
+          "descriptor": "(I)Lcom/android/systemui/statusbar/connectivity/MobileSignalController;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4994200
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "handleConfigurationChanged",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 4999084
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "hasCorrectMobileControllers",
+          "descriptor": "(Ljava/util/List;)Z",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 4994068
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "isUserSetup",
+          "descriptor": "()Z",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 4994176
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "notifyAllListeners",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4999292
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "notifyListeners",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4999384
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "onDemoModeFinished",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4999468
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "onDemoModeStarted",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4999608
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "onReceive",
+          "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 4999760
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "pushConnectivityToSignals",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5000608
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "recalculateEmergency",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5000748
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "refreshLocale",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5001220
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "registerListeners",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 5001336
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "removeCallback",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5001736
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "setCurrentSubscriptionsLocked",
+          "descriptor": "(Ljava/util/List;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 5001780
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "setNoNetworksAvailable",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 5002408
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "updateAirplaneMode",
+          "descriptor": "(Z)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5002432
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "updateConnectivity",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5002572
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "updateMobileControllers",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5003012
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/NetworkControllerImpl;",
+          "name": "updateNoSims",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 5003048
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.connectivity.WifiIndicators": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+      "class_flags": [
+        "public",
+        "final"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "activityIn",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "activityOut",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "description",
+          "type": "Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "enabled",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "qsIcon",
+          "type": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "statusIcon",
+          "type": "Lcom/android/systemui/statusbar/connectivity/IconState;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "statusLabel",
+          "type": "Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5004400
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "hashCode",
+          "descriptor": "()I",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5004572
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/connectivity/WifiIndicators;",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5004728
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.phone.DarkIconDispatcherImpl": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+      "class_flags": [
+        "public",
+        "final"
+      ],
+      "superclass": "Ljava/lang/Object;",
+      "interfaces": [
+        "Lcom/android/systemui/statusbar/phone/SysuiDarkIconDispatcher;",
+        "Lcom/android/systemui/statusbar/phone/LightBarTransitionsController$DarkIntensityApplier;",
+        "Lcom/android/systemui/display/dagger/SystemUIDisplaySubcomponent$LifecycleListener;"
+      ],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mContrastTint",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mDarkChangeFlow",
+          "type": "Lkotlinx/coroutines/flow/StateFlowImpl;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mDarkIntensity",
+          "type": "F",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mDarkModeContrastColor",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mDarkModeIconColorSingleTone",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mDumpManager",
+          "type": "Lcom/android/systemui/dump/DumpManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mDumpableName",
+          "type": "Ljava/lang/String;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mIconTint",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mLightModeContrastColor",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mLightModeIconColorSingleTone",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mReceivers",
+          "type": "Landroid/util/ArrayMap;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mTintAreas",
+          "type": "Ljava/util/ArrayList;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "mTransitionsController",
+          "type": "Lcom/android/systemui/statusbar/phone/LightBarTransitionsController;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "<init>",
+          "descriptor": "(ILcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider$166;Lcom/android/systemui/dump/DumpManager;)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 5679912
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "addDarkReceiver",
+          "descriptor": "(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680072
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "applyDark",
+          "descriptor": "(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680136
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "applyDarkIntensity",
+          "descriptor": "(F)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680224
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "applyIconTint",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680356
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "dump",
+          "descriptor": "(Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680508
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "getTintAnimationDuration",
+          "descriptor": "()I",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6875884
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "removeDarkReceiver",
+          "descriptor": "(Lcom/android/systemui/plugins/DarkIconDispatcher$DarkReceiver;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680892
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "setIconsDarkArea",
+          "descriptor": "(Ljava/util/ArrayList;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680920
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/phone/DarkIconDispatcherImpl;",
+          "name": "stop",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 5680992
+        }
+      ]
+    },
+    "com.android.systemui.statusbar.policy.BatteryControllerImpl": {
+      "dex": "classes2.dex",
+      "descriptor": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+      "class_flags": [
+        "public"
+      ],
+      "superclass": "Landroid/content/BroadcastReceiver;",
+      "interfaces": [
+        "Lcom/android/systemui/Dumpable;",
+        "Lcom/android/systemui/demomode/DemoMode;",
+        "Lcom/android/systemui/statusbar/policy/CallbackController;"
+      ],
+      "fields": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "$r8$clinit",
+          "type": "I",
+          "category": "static",
+          "access_flags": [
+            "public",
+            "static",
+            "final",
+            "synthetic"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mAodPowerSave",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mBgHandler",
+          "type": "Landroid/os/Handler;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mBroadcastDispatcher",
+          "type": "Lcom/android/systemui/broadcast/BroadcastDispatcher;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mChangeCallbacks",
+          "type": "Ljava/util/ArrayList;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mCharged",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mCharging",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mContext",
+          "type": "Landroid/content/Context;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mDemoModeController",
+          "type": "Lcom/android/systemui/demomode/DemoModeController;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mDumpManager",
+          "type": "Lcom/android/systemui/dump/DumpManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mEstimate",
+          "type": "Lcom/android/settingslib/fuelgauge/Estimate;",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mEstimateLock",
+          "type": "Ljava/lang/Object;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mEstimates",
+          "type": "Lcom/android/systemui/power/EnhancedEstimates;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mFetchCallbacks",
+          "type": "Ljava/util/ArrayList;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mFetchingEstimate",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mHasReceivedBattery",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": []
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mIsBatteryDefender",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mIsIncompatibleCharging",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mLevel",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mLogger",
+          "type": "Lcom/android/systemui/statusbar/policy/BatteryControllerLogger;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mMainHandler",
+          "type": "Landroid/os/Handler;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mPluggedChargingSource",
+          "type": "I",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mPluggedIn",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mPowerManager",
+          "type": "Landroid/os/PowerManager;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mPowerSave",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mPowerSaverStartExpandable",
+          "type": "Ljava/util/concurrent/atomic/AtomicReference;",
+          "category": "instance",
+          "access_flags": [
+            "public",
+            "final"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mStateUnknown",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mTestMode",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "mWirelessCharging",
+          "type": "Z",
+          "category": "instance",
+          "access_flags": [
+            "public"
+          ]
+        }
+      ],
+      "methods": [
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "<init>",
+          "descriptor": "(Landroid/content/Context;Lcom/android/systemui/power/EnhancedEstimates;Landroid/os/PowerManager;Lcom/android/systemui/broadcast/BroadcastDispatcher;Lcom/android/systemui/demomode/DemoModeController;Lcom/android/systemui/dump/DumpManager;Lcom/android/systemui/statusbar/policy/BatteryControllerLogger;Ldagger/Lazy;Landroid/os/Handler;Landroid/os/Handler;)V",
+          "category": "direct",
+          "access_flags": [
+            "public",
+            "constructor"
+          ],
+          "code_offset": 6101196
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "addCallback",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6101396
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "demoCommands",
+          "descriptor": "()Ljava/util/List;",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6101156
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "dispatchDemoCommand",
+          "descriptor": "(Landroid/os/Bundle;Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6101540
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "dispatchSafeChange",
+          "descriptor": "(Ljava/util/function/Consumer;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6101844
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "dump",
+          "descriptor": "(Ljava/io/PrintWriter;[Ljava/lang/String;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6101948
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "fireBatteryLevelChanged",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6102284
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "fireBatteryUnknownStateChanged",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6102412
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "firePowerSaveChanged",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6102516
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "isBatteryDefender",
+          "descriptor": "()Z",
+          "category": "virtual",
+          "access_flags": [
+            "public"
+          ],
+          "code_offset": 6101132
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "onDemoModeFinished",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6102620
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "onDemoModeStarted",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6102652
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "onReceive",
+          "descriptor": "(Landroid/content/Context;Landroid/content/Intent;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6102680
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "registerReceiver$1",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6103508
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "removeCallback",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6103588
+        },
+        {
+          "owner": "Lcom/android/systemui/statusbar/policy/BatteryControllerImpl;",
+          "name": "updatePowerSave",
+          "descriptor": "()V",
+          "category": "virtual",
+          "access_flags": [
+            "public",
+            "final"
+          ],
+          "code_offset": 6103648
+        }
+      ]
+    }
+  },
+  "missing_classes": [
+    "com.android.systemui.statusbar.policy.BatteryController",
+    "com.android.systemui.statusbar.connectivity.NetworkController"
+  ],
+  "phone_IO": false,
+  "APK_modified": false
+}

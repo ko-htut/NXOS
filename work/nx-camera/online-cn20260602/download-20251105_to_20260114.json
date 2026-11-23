@@ -1,0 +1,13 @@
+{
+  "source_version": "T69_S39_BLUEFOX_NX1_20251105_20251105-1239",
+  "target_version": "T69_S39_BLUEFOX_NX1_20260114_20260114-1101",
+  "bytes": 21476511,
+  "server_sha256": "6558457bccfe6470fa4b824b6be698a3be1893e0d8b4793e401c00afec5ebd4b",
+  "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20251105_to_20260114_official.zip",
+  "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260114_20260114-1101/2026011417465822470.zip",
+  "isFull": 0,
+  "exact_offered_URL_used": true,
+  "http_status": 206,
+  "verified": true,
+  "actual_sha256": "6558457bccfe6470fa4b824b6be698a3be1893e0d8b4793e401c00afec5ebd4b"
+}

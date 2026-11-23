@@ -1,0 +1,11 @@
+{
+  "host_only": true,
+  "emulator_io": false,
+  "phone_io": false,
+  "result": "PASS: 30 thermal policy assertions",
+  "source_sha256": {
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/thermal-helper/dev/nx1/cameraport/NxThermalPolicy.java": "a2d3f5c2f6f787c1db756c4fad3cf053ecacb4f00f8e40e92d525893ceade9ba",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/thermal-helper-tests/dev/nx1/cameraport/NxThermalPolicyTest.java": "2c2b9660740dbd168e37229c9bcbb9c5896fb21ded8c5141bbefa7d7c4bc596f"
+  },
+  "scope": "Pure Java threshold/deadline/cooling/hysteresis tests; does not establish Android listener or device runtime behavior."
+}

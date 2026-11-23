@@ -1,0 +1,8 @@
+{
+  "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Canonical-Reference-OS.zip",
+  "bytes": 1839093960,
+  "sha256": "74d6c80dc474da1c1780b421b635ed6255ea14e14428d49443176134e83d6132",
+  "artifact_kind": "Canonical OTA-derived OS reference; raw full-size super representation failed on this NX1 OEM Fastboot; not the selected deployment representation",
+  "installation_claimed": false,
+  "selected_deployment_super": "work/nx-camera/cn20260602-update/recovery-sparse/super-required-prefix-only.sparse.img"
+}

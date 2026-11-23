@@ -1,0 +1,179 @@
+{
+  "time_utc": "2026-11-16T06:58:44.684395+00:00",
+  "source_avbtool": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/nx1-hashtree-audit/avbtool-reference.py",
+  "source_avbtool_sha256": "e5a664a38db623da00f080219bc0ee60a640a9dc4a872803616fae4938ac749b",
+  "ZIP_full_SHA_verified_by": "root",
+  "published_ZIP_SHA256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+  "verified_package_receipt_sha256": "cb1a8c20aba4f3261039bb66137e89c5bde17c92427b7f87f62034df384f0f51",
+  "zip_inventory": [
+    {
+      "name": "system.img",
+      "bytes": 2072014848,
+      "compressed": 1166859693,
+      "crc32": "4cb4e6f1"
+    },
+    {
+      "name": "vbmeta.img",
+      "bytes": 4096,
+      "compressed": 2274,
+      "crc32": "dc55a13f"
+    },
+    {
+      "name": "build.prop",
+      "bytes": 5650,
+      "compressed": 1876,
+      "crc32": "be9b6ec0"
+    }
+  ],
+  "build_prop_sha256": "6f84089e35e93e4e09db758ac0f0f6d0f2e1842043ed0db6c51831261f3ffe35",
+  "extracted_build_prop_equals_ZIP_member": true,
+  "selected_build_properties": {
+    "ro.system.product.cpu.abilist": "arm64-v8a,armeabi-v7a,armeabi",
+    "ro.system.product.cpu.abilist32": "armeabi-v7a,armeabi",
+    "ro.system.product.cpu.abilist64": "arm64-v8a",
+    "ro.system.build.fingerprint": "Android/generic_system/generic:17/CP3A.260905.010/16176746:user/release-keys",
+    "ro.system.build.id": "CP3A.260905.010",
+    "ro.system.build.version.release": "17",
+    "ro.system.build.version.sdk": "37",
+    "ro.system.build.version.sdk_full": "37.1",
+    "ro.build.id": "CP3A.260905.010",
+    "ro.build.version.incremental": "16176746",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.sdk_full": "37.1",
+    "ro.build.version.preview_sdk": "0",
+    "ro.build.version.preview_sdk_fingerprint": "REL",
+    "ro.build.version.codename": "REL",
+    "ro.build.version.all_codenames": "REL",
+    "ro.build.version.known_codenames": "Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr1,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream,Baklava,CANARY,CinnamonBun",
+    "ro.build.version.release": "17",
+    "ro.build.version.release_or_codename": "17",
+    "ro.build.version.release_or_preview_display": "17",
+    "ro.build.version.security_patch": "2026-09-05",
+    "ro.build.version.base_os": "",
+    "ro.build.version.min_supported_target_sdk": "28",
+    "ro.build.type": "user",
+    "ro.build.flavor": "generic_system-user",
+    "ro.product.cpu.abi": "arm64-v8a"
+  },
+  "embedded_system_AVB": {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-android17/system.img",
+    "disk_bytes": 2072014848,
+    "expanded_bytes": 2072014848,
+    "sparse": false,
+    "AVB_self_signature_verified": true,
+    "algorithm": "SHA256_RSA4096",
+    "public_key_sha256": "e53f344beb2646b49651ea8dd336dbe75117183e96ef34beed4b367a4a0ae925",
+    "public_key_sha1": "1ffb1af796b18ebf40d18faed213f686720f73f2",
+    "public_key_bits": 4096,
+    "flags": 0,
+    "rollback_index": 1788566400,
+    "rollback_index_location": 0,
+    "required_libavb_version": [
+      1,
+      0
+    ],
+    "release_string": "avbtool 1.4.0",
+    "vbmeta_sha256": "90efe74687706b3a14a42b4b20a2100555405527a82868a600991a276284a3ad",
+    "vbmeta_bytes": 2432,
+    "properties": {
+      "com.android.build.system.os_version": "17",
+      "com.android.build.system.fingerprint": "Android/generic_system/generic:17/CP3A.260905.010/16176746:user/release-keys",
+      "com.android.build.system.security_patch": "2026-09-05"
+    },
+    "descriptors": [
+      {
+        "class": "AvbHashtreeDescriptor",
+        "tag": null,
+        "data": null,
+        "dm_verity_version": 1,
+        "image_size": 2039234560,
+        "tree_offset": 2039234560,
+        "tree_size": 16064512,
+        "data_block_size": 4096,
+        "hash_block_size": 4096,
+        "fec_num_roots": 2,
+        "fec_offset": 2055299072,
+        "fec_size": 16252928,
+        "hash_algorithm": "sha256",
+        "flags": 0,
+        "partition_name": "system",
+        "salt": "d12a7049c000e6c8d5456fb2ff984d9bcc2603b499b49eb25bf9f18a46db61f0",
+        "root_digest": "09680a1aca350e11b7f61a6c35d3062ad071604523a7f9514da5158c41c5c18e"
+      },
+      {
+        "class": "AvbPropertyDescriptor",
+        "tag": null,
+        "data": null,
+        "key": "com.android.build.system.os_version",
+        "value": "3137"
+      },
+      {
+        "class": "AvbPropertyDescriptor",
+        "tag": null,
+        "data": null,
+        "key": "com.android.build.system.fingerprint",
+        "value": "416e64726f69642f67656e657269635f73797374656d2f67656e657269633a31372f435033412e3236303930352e3031302f31363137363734363a757365722f72656c656173652d6b657973"
+      },
+      {
+        "class": "AvbPropertyDescriptor",
+        "tag": null,
+        "data": null,
+        "key": "com.android.build.system.security_patch",
+        "value": "323032362d30392d3035"
+      }
+    ],
+    "footer": {
+      "magic": "41564266",
+      "version_major": 1,
+      "version_minor": 0,
+      "original_image_size": 2039234560,
+      "vbmeta_offset": 2071552000,
+      "vbmeta_size": 2432
+    },
+    "file_stamp_unchanged": true
+  },
+  "bundled_vbmeta_AVB": {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-android17/vbmeta.img",
+    "disk_bytes": 4096,
+    "expanded_bytes": 4096,
+    "sparse": false,
+    "AVB_self_signature_verified": true,
+    "algorithm": "SHA256_RSA4096",
+    "public_key_sha256": "7728e30f50bfa5cea165f473175a08803f6a8346642b5aa10913e9d9e6defef6",
+    "public_key_sha1": "2597c218aae470a130f61162feaae70afd97f011",
+    "public_key_bits": 4096,
+    "flags": 2,
+    "rollback_index": 0,
+    "rollback_index_location": 0,
+    "required_libavb_version": [
+      1,
+      0
+    ],
+    "release_string": "avbtool 1.1.0",
+    "vbmeta_sha256": "27bafc4e739d6404a070a96e3ad71d3cbe5315e306ec8e3aef57c92ffd9e5092",
+    "vbmeta_bytes": 2496,
+    "properties": {},
+    "descriptors": [
+      {
+        "class": "AvbChainPartitionDescriptor",
+        "tag": null,
+        "data": null,
+        "rollback_index_location": 1,
+        "flags": 0,
+        "partition_name": "system",
+        "public_key": "00000800c9d87d7bc65551dd3224a2e00ebc7efdbda2538058697ef54a4087959054593d55caff36341afae1e0902a1a32685bf3dfad0bf9b1d0f7eaab471f76be1b984b67a362fadfe6b5f8ee73165fb8b182de4989d53dd7a842998175c8d8847bbd54a8226444bc3406103c89c2d1f32c036591b1a0d1c82156159948202774ef017a76a50b6bfde3faed0df90f7a41fa76053749fe344f4b0149e498f7898ecd36aa391da97d5d6b5a52d17569a8df7cde1c1bf9d9195bb7474cb9702eade5d6887ced926e460810b576033e09ac4db62ccd1200bdd4a703d31b910823365b11feaf5969b33c8824372d61bac599511897f92342969f872ecdb24d5fa924f245dae26526264d1efa3b53abc5d379532f66b82194669a936f3526438c8f96b9ffaccdf4006ebeb673548450854653d5dd43feb26a784079569f86f3d3813b3d409035329a517ff8c34bc7d6a1ca30fb1bfd270ab8644134c117dea1769aebcf0c50d913f50d0b2c9924cbb5b4f8c60ad026b15bfd4d44669db076aa799dc05c3b9436c18ffec9d25a6aa046e1a28b2f516151a3369183b4fbcda9403446988a1a91dfd92c3abf573a464620f2f0bc315e29fe5890325c6697999a8e1523eba947d363c618bb8ed2209f78af71b32e0889a1f17db130a0e61bbd6ec8f633e1dab0bd1641fe076f6e978b6a33d2d780036a4de70582281fef6aa9757ee14ee2955b4fe6dc03b981"
+      }
+    ],
+    "footer": null,
+    "file_stamp_unchanged": true
+  },
+  "same_system_AVB_key_as_Android15_trial": true,
+  "full_filesystem_hashtree_recomputed": false,
+  "limitations": [
+    "AVB self-signature authenticates metadata to its embedded key; official package provenance comes from the published ZIP SHA verified by root.",
+    "No claim of NX1 vendor/kernel compatibility or successful Android17 boot.",
+    "Bundled vbmeta is inspection-only; not a DSU flash target."
+  ],
+  "phone_IO": false,
+  "offline_only": true
+}

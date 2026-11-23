@@ -1,0 +1,7 @@
+{
+  "time_utc": "2026-11-16T07:19:28.310336+00:00",
+  "user_clarified_OS_is_NOT_restarting": true,
+  "same_boot_ID_system_server_PID_and_start_count_observed": true,
+  "recovery_disable_or_reboot_commands_sent": false,
+  "Android17_DSU_left_running": true
+}

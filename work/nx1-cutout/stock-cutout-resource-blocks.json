@@ -1,0 +1,360 @@
+[
+  {
+    "line": 3806,
+    "text": [
+      "    resource 0x01010586 attr/windowLayoutInDisplayCutoutMode PUBLIC",
+      "      () (attr) type=enum size=4",
+      "        always(0x010201ea)=0x00000003",
+      "        default(0x010202a7)=0x00000000",
+      "        never(0x010203e5)=0x00000002",
+      "        shortEdges(0x010204d8)=0x00000001"
+    ]
+  },
+  {
+    "line": 43684,
+    "text": [
+      "    resource 0x0104027b string/config_mainBuiltInDisplayCutout",
+      "      () \"M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z\""
+    ]
+  },
+  {
+    "line": 43686,
+    "text": [
+      "    resource 0x0104027c string/config_mainBuiltInDisplayCutoutRectApproximation",
+      "      () @string/config_mainBuiltInDisplayCutout"
+    ]
+  },
+  {
+    "line": 44204,
+    "text": [
+      "    resource 0x010402b0 string/config_secondaryBuiltInDisplayCutout",
+      "      () \"\""
+    ]
+  },
+  {
+    "line": 44206,
+    "text": [
+      "    resource 0x010402b1 string/config_secondaryBuiltInDisplayCutoutRectApproximation",
+      "      () @string/config_secondaryBuiltInDisplayCutout"
+    ]
+  },
+  {
+    "line": 144587,
+    "text": [
+      "    resource 0x010500fd dimen/config_signalCutoutHeightFraction",
+      "      () 17"
+    ]
+  },
+  {
+    "line": 144589,
+    "text": [
+      "    resource 0x010500fe dimen/config_signalCutoutWidthFraction",
+      "      () 7"
+    ]
+  },
+  {
+    "line": 144804,
+    "text": [
+      "    resource 0x0105015b dimen/display_cutout_touchable_region_size",
+      "      () 12.000000dp"
+    ]
+  },
+  {
+    "line": 145668,
+    "text": [
+      "    resource 0x010502db dimen/rounded_corner_content_padding",
+      "      () 0.000000dp"
+    ]
+  },
+  {
+    "line": 145670,
+    "text": [
+      "    resource 0x010502dc dimen/rounded_corner_radius",
+      "      () 0.000000dp"
+    ]
+  },
+  {
+    "line": 145672,
+    "text": [
+      "    resource 0x010502dd dimen/rounded_corner_radius_adjustment",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145674,
+    "text": [
+      "    resource 0x010502de dimen/rounded_corner_radius_bottom",
+      "      () 0.000000dp"
+    ]
+  },
+  {
+    "line": 145676,
+    "text": [
+      "    resource 0x010502df dimen/rounded_corner_radius_bottom_adjustment",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145678,
+    "text": [
+      "    resource 0x010502e0 dimen/rounded_corner_radius_top",
+      "      () 0.000000dp"
+    ]
+  },
+  {
+    "line": 145680,
+    "text": [
+      "    resource 0x010502e1 dimen/rounded_corner_radius_top_adjustment",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145736,
+    "text": [
+      "    resource 0x010502eb dimen/secondary_rounded_corner_radius",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145738,
+    "text": [
+      "    resource 0x010502ec dimen/secondary_rounded_corner_radius_adjustment",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145740,
+    "text": [
+      "    resource 0x010502ed dimen/secondary_rounded_corner_radius_bottom",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145742,
+    "text": [
+      "    resource 0x010502ee dimen/secondary_rounded_corner_radius_bottom_adjustment",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145744,
+    "text": [
+      "    resource 0x010502ef dimen/secondary_rounded_corner_radius_top",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145746,
+    "text": [
+      "    resource 0x010502f0 dimen/secondary_rounded_corner_radius_top_adjustment",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145748,
+    "text": [
+      "    resource 0x010502f1 dimen/secondary_waterfall_display_bottom_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145750,
+    "text": [
+      "    resource 0x010502f2 dimen/secondary_waterfall_display_left_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145752,
+    "text": [
+      "    resource 0x010502f3 dimen/secondary_waterfall_display_right_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145754,
+    "text": [
+      "    resource 0x010502f4 dimen/secondary_waterfall_display_top_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 145791,
+    "text": [
+      "    resource 0x01050303 dimen/status_bar_height",
+      "      () @dimen/status_bar_height_portrait",
+      "      (land) @dimen/status_bar_height_landscape"
+    ]
+  },
+  {
+    "line": 145794,
+    "text": [
+      "    resource 0x01050304 dimen/status_bar_height_default",
+      "      () 60.000000dp"
+    ]
+  },
+  {
+    "line": 145796,
+    "text": [
+      "    resource 0x01050305 dimen/status_bar_height_landscape",
+      "      () @dimen/status_bar_height_portrait"
+    ]
+  },
+  {
+    "line": 145798,
+    "text": [
+      "    resource 0x01050306 dimen/status_bar_height_portrait",
+      "      () 60.000000dp"
+    ]
+  },
+  {
+    "line": 146011,
+    "text": [
+      "    resource 0x0105034d dimen/waterfall_display_bottom_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 146013,
+    "text": [
+      "    resource 0x0105034e dimen/waterfall_display_left_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 146015,
+    "text": [
+      "    resource 0x0105034f dimen/waterfall_display_right_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 146017,
+    "text": [
+      "    resource 0x01050350 dimen/waterfall_display_top_edge_size",
+      "      () 0.000000px"
+    ]
+  },
+  {
+    "line": 148756,
+    "text": [
+      "    resource 0x0107004f array/config_displayCutoutApproximationRectArray",
+      "      () (array) size=2",
+      "        [@string/config_mainBuiltInDisplayCutoutRectApproximation, @string/config_secondaryBuiltInDisplayCutoutRectApproximation]"
+    ]
+  },
+  {
+    "line": 148759,
+    "text": [
+      "    resource 0x01070050 array/config_displayCutoutPathArray",
+      "      () (array) size=2",
+      "        [@string/config_mainBuiltInDisplayCutout, @string/config_secondaryBuiltInDisplayCutout]"
+    ]
+  },
+  {
+    "line": 148762,
+    "text": [
+      "    resource 0x01070051 array/config_displayCutoutSideOverrideArray",
+      "      () (array) size=2",
+      "        [@array/config_mainBuiltInDisplayCutoutSideOverride, @array/config_secondaryBuiltInDisplayCutoutSideOverride]"
+    ]
+  },
+  {
+    "line": 148876,
+    "text": [
+      "    resource 0x01070076 array/config_fillBuiltInDisplayCutoutArray",
+      "      () (array) size=2",
+      "        [@bool/config_fillMainBuiltInDisplayCutout, @bool/config_fillSecondaryBuiltInDisplayCutout]"
+    ]
+  },
+  {
+    "line": 148956,
+    "text": [
+      "    resource 0x0107008f array/config_mainBuiltInDisplayCutoutSideOverride",
+      "      () (array) size=0",
+      "        []"
+    ]
+  },
+  {
+    "line": 148959,
+    "text": [
+      "    resource 0x01070090 array/config_mainBuiltInDisplayWaterfallCutout",
+      "      () (array) size=4",
+      "        [@dimen/waterfall_display_left_edge_size, @dimen/waterfall_display_top_edge_size, @dimen/waterfall_display_right_edge_size, @dimen/waterfall_display_bottom_edge_size]"
+    ]
+  },
+  {
+    "line": 148965,
+    "text": [
+      "    resource 0x01070092 array/config_maskBuiltInDisplayCutoutArray",
+      "      () (array) size=2",
+      "        [@bool/config_maskMainBuiltInDisplayCutout, @bool/config_maskSecondaryBuiltInDisplayCutout]"
+    ]
+  },
+  {
+    "line": 149106,
+    "text": [
+      "    resource 0x010700be array/config_secondaryBuiltInDisplayCutoutSideOverride",
+      "      () (array) size=0",
+      "        []"
+    ]
+  },
+  {
+    "line": 149109,
+    "text": [
+      "    resource 0x010700bf array/config_secondaryBuiltInDisplayWaterfallCutout",
+      "      () (array) size=4",
+      "        [@dimen/secondary_waterfall_display_left_edge_size, @dimen/secondary_waterfall_display_top_edge_size, @dimen/secondary_waterfall_display_right_edge_size, @dimen/secondary_waterfall_display_bottom_edge_size]"
+    ]
+  },
+  {
+    "line": 149241,
+    "text": [
+      "    resource 0x010700e0 array/config_waterfallCutoutArray",
+      "      () (array) size=2",
+      "        [@array/config_mainBuiltInDisplayWaterfallCutout, @array/config_secondaryBuiltInDisplayWaterfallCutout]"
+    ]
+  },
+  {
+    "line": 166098,
+    "text": [
+      "    resource 0x01110126 bool/config_decoupleStatusBarAndDisplayCutoutFromScreenSize",
+      "      () false"
+    ]
+  },
+  {
+    "line": 166319,
+    "text": [
+      "    resource 0x01110192 bool/config_fillMainBuiltInDisplayCutout",
+      "      () false"
+    ]
+  },
+  {
+    "line": 166321,
+    "text": [
+      "    resource 0x01110193 bool/config_fillSecondaryBuiltInDisplayCutout",
+      "      () false"
+    ]
+  },
+  {
+    "line": 166361,
+    "text": [
+      "    resource 0x011101a6 bool/config_hideDisplayCutoutWithDisplayArea",
+      "      () false"
+    ]
+  },
+  {
+    "line": 166452,
+    "text": [
+      "    resource 0x011101d3 bool/config_maskMainBuiltInDisplayCutout",
+      "      () false"
+    ]
+  },
+  {
+    "line": 166454,
+    "text": [
+      "    resource 0x011101d4 bool/config_maskSecondaryBuiltInDisplayCutout",
+      "      () false"
+    ]
+  }
+]

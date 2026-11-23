@@ -1,0 +1,17 @@
+{
+  "pid": "1796",
+  "boot_id": "9019d879-83f0-4427-a993-cd5b017d2461",
+  "feature": "1",
+  "blacklist": "rotate,headset,wifi,mobile,stacked_mobile",
+  "original_journal": "@NX:null",
+  "owned_journal": "wifi,mobile,stacked_mobile",
+  "night": "Night mode: no",
+  "font_scale": "1.0",
+  "navigation_mode": "2",
+  "systemui_path": "package:/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk",
+  "overlay_path": "package:/data/app/~~6HXc22GdoR6LbdtbvDwDUw==/dev.nx1.overlay.systemui-nU17qg47WLRcHQoYewO_yg==/base.apk",
+  "dsu": "running\ninstalled\ndisabled",
+  "systemui_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+  "overlay_sha256": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
+  "utc": "2026-11-16T10:49:25.556024+00:00"
+}

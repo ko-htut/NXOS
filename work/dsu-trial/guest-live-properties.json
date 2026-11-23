@@ -1,0 +1,29 @@
+{
+  "captured_at_utc": "2026-11-16T06:52:33.917419+00:00",
+  "getprop_code": 0,
+  "properties": {
+    "ro.serialno": "TLF2608A000083",
+    "ro.boot.serialno": "TLF2608A000083",
+    "ro.product.model": "BLUEFOX NX1",
+    "ro.product.device": "BLUEFOX_NX1",
+    "ro.build.display.id": "T69_S39_BLUEFOX_NX1_20250728",
+    "ro.build.version.release": "15",
+    "ro.build.version.sdk": "35",
+    "ro.build.version.security_patch": "2025-03-05",
+    "ro.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/dev-keys",
+    "ro.system.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/release-keys",
+    "ro.vendor.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/release-keys",
+    "ro.gsid.image_running": "",
+    "ro.gsid.image_installed": "",
+    "ro.boot.dsu_slot": "",
+    "sys.boot_completed": "",
+    "ro.boot.slot_suffix": "_a",
+    "ro.boot.vbmeta.device_state": "unlocked",
+    "ro.boot.verifiedbootstate": "orange",
+    "ro.debuggable": "0",
+    "ro.adb.secure": "1",
+    "sys.usb.state": "adb"
+  },
+  "stderr": "",
+  "transport": "USB via LIBUSB5038"
+}

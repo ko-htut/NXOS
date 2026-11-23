@@ -1,0 +1,42 @@
+{
+  "repo": "platform/frameworks/base",
+  "ref": "android17-release",
+  "commit": "94b4c163b7dfe5ce3607f7bb8456f9573f7de57d",
+  "sources": [
+    {
+      "path": "services/core/java/com/android/server/om/IdmapManager.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/services/core/java/com/android/server/om/IdmapManager.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/android17-source/services-core-java-com-android-server-om-IdmapManager.java",
+      "sha256": "ef75aabd5eef93d3470e50a193e61a04ad00a6bb39dd2d6bde3435d8495a5026",
+      "bytes": 15342
+    },
+    {
+      "path": "cmds/idmap2/libidmap2/ResourceMapping.cpp",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/cmds/idmap2/libidmap2/ResourceMapping.cpp",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/android17-source/cmds-idmap2-libidmap2-ResourceMapping.cpp",
+      "sha256": "5792d6cf6323d9551c233eafdbb34e1ab2aef590d28f84696c380f17f320ee2c",
+      "bytes": 8716
+    },
+    {
+      "path": "packages/overlays/DisplayCutoutEmulationTallOverlay/AndroidManifest.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/overlays/DisplayCutoutEmulationTallOverlay/AndroidManifest.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/android17-source/packages-overlays-DisplayCutoutEmulationTallOverlay-AndroidManifest.xml",
+      "sha256": "7d855df6bb913158d79d19c79f6221800e65f116abbc84403a01dd2827656af1",
+      "bytes": 1113
+    },
+    {
+      "path": "packages/overlays/DisplayCutoutEmulationTallOverlay/res/values/config.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/overlays/DisplayCutoutEmulationTallOverlay/res/values/config.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/android17-source/packages-overlays-DisplayCutoutEmulationTallOverlay-res-values-config.xml",
+      "sha256": "971b2b65291965a2364b032c8757255c901280195412c206dbd858dc9e083a29",
+      "bytes": 2371
+    },
+    {
+      "path": "core/java/android/view/CutoutSpecification.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/core/java/android/view/CutoutSpecification.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/android17-source/core-java-android-view-CutoutSpecification.java",
+      "sha256": "dad90d34b1c028ea9baa04cce723879b4ec4934c860c85d9f9bbe793e3f0659c",
+      "bytes": 20531
+    }
+  ]
+}

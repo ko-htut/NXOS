@@ -1,0 +1,16 @@
+{
+  "time_utc": "2026-11-16T07:43:31.348946+00:00",
+  "target": "192.168.1.82:34829",
+  "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/build/app/outputs/flutter-apk/app-release.apk",
+  "SHA256": "96b34292e7dc6fca2281019cc83a3d889d749f06728c8e2076e3d2e7fb25439a",
+  "install": {
+    "code": 0,
+    "stdout": "Performing Push Install\nSuccess\n",
+    "stderr": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/build/app/outputs/flutter-apk/app-release.apk: 1 file pushed, 0 skipped. 14.1 MB/s (16461370 bytes in 1.115s)\n"
+  },
+  "preview_launch": {
+    "code": 0,
+    "stdout": "Starting: Intent { act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] cmp=dev.nx1.home/.MainActivity }\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: dev.nx1.home/.MainActivity\nWaitTime: 3049\nComplete\n",
+    "stderr": ""
+  }
+}

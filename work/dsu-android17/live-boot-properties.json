@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-11-16T07:06:04.488444+00:00",
+  "ADB_port": 5038,
+  "transport": "TLF2608A000083",
+  "properties": {
+    "ro.serialno": "TLF2608A000083",
+    "ro.boot.serialno": "TLF2608A000083",
+    "ro.product.model": "AOSP on ARM64",
+    "ro.product.device": "generic_arm64",
+    "ro.build.display.id": "CP3A.260905.010",
+    "ro.build.fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+    "ro.system.build.fingerprint": "Android/generic_system/generic:17/CP3A.260905.010/16176746:user/release-keys",
+    "ro.vendor.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/release-keys",
+    "ro.build.version.release": "17",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.security_patch": "2026-09-05",
+    "ro.gsid.image_running": "",
+    "ro.boot.dsu_slot": "",
+    "sys.boot_completed": "1",
+    "ro.boot.slot_suffix": "_a",
+    "ro.boot.vbmeta.device_state": "unlocked",
+    "ro.boot.verifiedbootstate": "orange",
+    "service.adb.tls.port": "",
+    "ro.debuggable": "0",
+    "ro.adb.secure": "1"
+  }
+}

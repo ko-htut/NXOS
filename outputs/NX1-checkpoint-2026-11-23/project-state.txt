@@ -1,0 +1,86 @@
+NX1 / AOSP PROJECT CHECKPOINT
+2026-11-23 | Asia/Bangkok
+Workspace — /Users/minthanhtut/project/os/New AI Room AOSP
+Former workspace path redirects here — /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP
+
+၁။ လက်ရှိ scope
+
+BLUEFOX NX1 ကို China Android 15 အခြေခံ firmware နဲ့ ပြန်အသုံးပြုနိုင်အောင် ပြင်ခဲ့ပြီး AOSP 17 ကို ယာယီ DSU guest အနေနဲ့ စမ်းသုံးထားသည်။ Guest ထဲတွင် NX Home launcher၊ system-wide cutout/status bar၊ Cute NX lock-screen အပြင်အဆင်နဲ့ China Camera port ကို စမ်းသပ်ထားသည်။ နောက်ဆုံးပြောင်းလဲမှုက NX Home ရဲ့ နာရီ၊ Wi‑Fi နဲ့ Battery widget တွေကို Home စာမျက်နှာတွေကြား ရွှေ့နိုင်စေခြင်း ဖြစ်သည်။
+
+ယခု checkpoint အတွက် ဖုန်းအခြေအနေကို ADB ဖြင့် ဖတ်ရှုပြီး host ပေါ်မှာ launcher tests ပြန် run ခဲ့သည်။ ROM flash၊ reboot၊ app install၊ setting ပြောင်းလဲမှု၊ capture အသစ်တို့ကို ဤ checkpoint အတွက် မလုပ်ခဲ့ပါ။
+
+၂။ 2026-11-23 15:46 +07 တွင် တိုက်ရိုက်ဖတ်ရသည့်အခြေအနေ
+
+• BLUEFOX NX1 serial TLF2608A000083၊ Android user 0။ ADB သည် 192.168.1.82:43581 မှာ authorized ဖြစ်ခဲ့သည်။ USB ပြတ်တောက်ဖူးသဖြင့် နောက်တစ်ကြိမ် current transport ကို ပြန်စစ်ရန်။
+• Android 17 CP3A.260905.010၊ SDK 37၊ build 16176746၊ boot completed 1။ Vendor fingerprint တွင် China Android 15 AP3A.240905.015.A2 / 2025_20260602 ကို အတည်ပြုခဲ့သည်။
+• gsi_tool status = running / installed / disabled။ One-shot DSU သမိုင်းအရ သာမန် full reboot က China ROM သို့ ပြန်သွားမည်ဟု မျှော်မှန်းထားသည်။ ရှိပြီးသား guest ကို ပြန်ဝင်ရန် လိုလာလျှင် အရင် runtime နဲ့ DSU အခြေအနေ စစ်ရန်။
+• Bootloader unlocked၊ verified boot orange၊ SELinux Enforcing။ SIM နှစ်ပေါက်လုံး ABSENT။
+• NX Home 0.8.1+12၊ dev.nx1.home/.MainActivity ကို Home role holder နှင့် default Home အဖြစ် စစ်အောင်ခဲ့သည်။ Snapshot ဖတ်ချိန်၌ NotificationShade က window focus ရထားသည်။
+• SystemUI Combined 0.2.0 installed hash တူသည်။ nx_combined_status_enabled=1၊ navigation_mode=2၊ framework cutout RRO 1.0 နဲ့ SystemUI RRO 0.1.1 နှစ်ခု enabled ဖြစ်သည်။
+• 540×1168 px၊ snapshot density 270 dpi။ Camera cutout [160,20][380,58]၊ top safe inset 58 px၊ status-bar frame [0,0][540,101]။ အရင် alignment receipt က 240 dpi / 90 px တိုင်းတာမှု ဖြစ်သည်။ Layout ပြင်ရာတွင် လက်ရှိ insets/density ကို အသုံးပြုရန်။
+• Camera v17 port (package com.mediatek.camera၊ Android versionName 1.1.60030၊ versionCode 60030) ၏ installed APK hash ကို NX1 v17 test နှင့် တိုက်စစ်နိုင်သည်။ AOSP Camera2 package com.android.camera2 လည်း တင်ထားသည်။
+• Command outputs၊ bounds၊ package SHA-256 နှင့် recent NX Home process exit records ကို live-device.txt တွင် သိမ်းထားသည်။ 14:58 force-stop သည် widget persistence QA အတွက် launcher process ကို ရပ်ခဲ့သည့် မှတ်တမ်း ဖြစ်သည်။
+
+၃။ Recovery → DSU → CN20260602 သမိုင်း
+
+• Global ROM တင်ခဲ့ပြီးနောက် Orange State bootloop ဖြစ်ခဲ့သည်။ USB replug ကြောင့် ပထမ OS write ပြတ်ခဲ့ပြီး ပြန်ရေး၍ China 20250728 Android 15 ကို boot လုပ်နိုင်ခဲ့သည်။ အရင် recovery report တွင် OS ranges 8 ခု၊ readback verified transactions 4,728 ခု မှတ်တမ်းရှိသည်။ Normal boot logo ပြီး Android အထိရောက်ကြောင်း အသုံးပြုသူက အတည်ပြုခဲ့သည်။
+• Android 15 ယာယီ GSI ကို same-major baseline အဖြစ် DSU စမ်းပြီး UI တက်ကာ China ROM ပြန်ဝင်နိုင်ခဲ့သည်။ Android 15 guest ၏ ရေရှည်တည်ငြိမ်မှုကို အဲဒီအချိန် စစ်မပြီးခဲ့ပါ။ Restart အကြောင်း နောက်ပိုင်း user correction ကို work/dsu-restart/user-correction.json တွင် ဖတ်နိုင်သည်။
+• Android 17 GSI (arm64၊ no GMS) CP3A.260905.010 ကို သိမ်းထားသည့် hash နှင့် phone copy တိုက်စစ်၍ 8 GiB guest data နဲ့ စမ်းခဲ့သည်။ Boot complete၊ wireless ADB၊ camera preview၊ bounded runtime checks အောင်ခဲ့သည်။ အစောပိုင်း DSU log ထဲက vendor 20250728 သည် June update မတိုင်မီ ဖြစ်သည်။
+• Stock မှာပါ rear camera ပြဿနာရှိကြောင်း အသုံးပြုသူက ပြောခဲ့သည်။ CN20260602 အထိ official incremental OTA 6 ဆင့်ကို 20250728 base ကနေ တည်ဆောက်ပြီး final logical image 14 ခု hash တူကြောင်း စစ်ခဲ့သည်။ Initial super write ၏ နောက်ဆုံး chunk မအောင်ခဲ့ပြီး prefix-only sparse super နဲ့ recovery လုပ်ကာ OS write 8 ခု ပြီးခဲ့သည်။ Firmware outcome report တွင် boot နှစ်မျိုးနှင့် camera probe ကို အတည်ပြုထားသည်။
+• China15 T69_S39_BLUEFOX_NX1_20260602 နဲ့ အဲဒီ vendor ပါဝင်သည့် AOSP17 guest နှစ်ခုလုံးတွင် Camera2 rear ID 0 / front ID 1 တို့က preview နှင့် decode လုပ်နိုင်သည့် JPEG ရခဲ့သည်။ Update ပြီးနောက်ရှိသည့် guest ကို ပြန်သုံးခဲ့သည်။ Update work folder ထဲက guest-public-files သည် public storage snapshot ဖြစ်သည်။
+• Early recovery logs ZIP နှစ်ခု၏ workspace copy နှင့် result/index ကို early-recovery/ တွင် ထည့်ထားသည်။ မူရင်း archive နှင့် raw support path များကို evidence-index.tsv တွင် တွေ့နိုင်သည်။
+• DSU report/logs — outputs/nx1-android17-dsu-result.json၊ outputs/nx1-android17-dsu-logs-2026-11-16.zip၊ outputs/nx1-dsu-session-logs-manifest.json၊ work/dsu-primary/၊ work/dsu-trial/၊ work/dsu-android17/၊ work/dsu-restart/။
+• June firmware — outputs/nx-camera-repair/CN20260602-Official-OTA/manifest.json၊ CN20260602-Camera-Result.json၊ NX1-CN20260602-Update-Camera-Logs.zip တို့နှင့် work/nx-camera/cn20260602-rebuild/၊ cn20260602-update/။ Canonical Reference OS ZIP သည် အဲဒီ build အတွက် reference artifact ဖြစ်သည်။ အောင်ခဲ့သည့် write artifact နှင့် receipt ကို cn20260602-update/ ထဲတွင် ကြည့်ရန်။
+
+၄။ AOSP system UI နှင့် startup
+
+• Framework RRO dev.nx1.overlay.framework.cutout က NX1 ၏ hardware camera-island path နှင့် 60 dp portrait bar height ကို Android တစ်လျှောက် အသိပေးသည်။ SystemUI RRO dev.nx1.overlay.systemui က spacing/ပုံစံ resources ပေးသည်။ Guest တချို့ boot တွင် RRO enabled ဖြစ်သော်လည်း WindowManager cutout refresh ပြန်လိုခဲ့သည့် သက်သေ ရှိသည်။
+• SystemUI 0.2.0 မှာ battery arc၊ Wi‑Fi နှင့် SIM signal indicator ကို cluster တစ်ခုအဖြစ် status bar မှာ ပေါင်းပြသည်။ Home၊ Settings light/dark၊ Clock နှင့် Quick Settings တို့မှာ စစ်ခဲ့သည်။ Alignment RRO 0.1.1 နဲ့ အရင် 240 dpi မှာ row ကို 6 px အောက်၊ ညာဘက် component ကို 9 px ညာ ရွှေ့ခဲ့သည်။ Native QS Wi‑Fi/battery နဲ့ hot-disable fallback ကို စစ်ခဲ့သည်။ Live SIM/roaming/satellite ကို field test မပြီးသေးပါ။
+• Cute NX lock-only wallpaper နှင့် native clock seed color #FF35594D ကို အရင် test တွင် စစ်ခဲ့သည်။ NX Home 340 ms arrival animation ကို Android unlock ပြီးမှ run သည်။ Cute bootanimation.zip ကို ထုတ်ထားပြီး ဖုန်းတွင် deploy မပြီးပါ။ Bootloader warning/logo အတွက် ပြင်ဆင်မှု မှတ်တမ်းမရှိပါ။
+• Evidence — system_ui/README.md၊ work/nx-systemui/၊ work/nx-systemui-integration/၊ outputs/nx-combined-status/phone-verification.json၊ outputs/nx-status-alignment/verification.json၊ outputs/NX-SystemUI-0.2.0-phone-test-logs.zip၊ outputs/NX-StatusBar-0.1.1-alignment-logs.zip၊ outputs/nx-cute-startup/phone-verification.json၊ outputs/NX-Cute-Startup-0.4.1-logs.zip။
+• Compatible fallback/restore artifacts — outputs/restore-native-status-icons.py၊ outputs/restore-stock-status-bar.py၊ outputs/nx-camera-repair/NX1-UI-Restore-Kit.zip။ UI restore kit ထဲတွင် Home 0.4.1 အဟောင်းပါဝင်သည်။
+
+၅။ China Camera port နှင့် hardware checks
+
+• v1–v7 က China Camera UI ကို AOSP app အဖြစ် အသုံးပြုနိုင်ရန် Photo/Video compatibility ဆင့်ကဲ ပြင်ခဲ့သည်။ v7 NX1 evidence တွင် rear/front Photo နှင့် Video ပါဝင်သည်။
+• v8/v9 တွင် OEM libs 6 ခု ကူးထားပြီး 5 ခု load လုပ်နိုင်ခဲ့သည်။ v9 မှာ NX1 Beauty/CuteFace front capture နှင့် rear/front Photo/Video စမ်းသပ်ပြီး Bingcoo Demo တွေ့ခဲ့သည်။ Native China Camera မှာ Demo မတွေ့ကြောင်း user က အတည်ပြုထားသည်။ Offline evidence တွင် China image ရဲ့ OEM JPEG companion ကို guest ထဲမှာ မတွေ့ဘဲ factory engine check ကွာကြောင်း မှတ်တမ်းရှိသည်။ အင်ဂျင် activation အောင်ကြောင်း သက်သေ မရှိသေးပါ။
+• Pixel 11 Pro Fold တွင် v9 startup crash ကို စစ်၍ v10 startup၊ v11 Beauty mirror၊ v12 Demo preview artwork ကို UI အဆင့်တွင် ပြင်ခဲ့သည်။ v12 Pixel front Beauty JPEG decode အောင်ခဲ့သည်။ v13–v17 Night bindings၊ grouping၊ ZSL behavior နှင့် preview request ကို ပြင်ပြီး v17 Pixel rear Night JPEG 4000×2000 decode အောင်ခဲ့သည်။
+• 2026-11-23 NX1 v17 test မှာ rear camera ID 0၊ Night preview နှင့် still အတွက် Camera2 scene=5၊ control=2 ကို request/result နှစ်ခုလုံးမှာ စစ်အောင်ခဲ့သည်။ MediaStore JPEG 3888×5184၊ 5,970,954 bytes ကို decode လုပ်နိုင်ခဲ့သည်။ Source captures ကို report နဲ့အတူ သိမ်းမထားပြီး JPEG SHA-256 နှင့် trace ရှိသည်။
+• v17 OCR တွင် Demo စာကြောင်း မတွေ့ခဲ့ကြောင်း reports မှတ်တမ်းတင်ထားပြီး result သည် inconclusive ဖြစ်သည်။ v17 NX1 Beauty capture၊ Video recording နှင့် activation ကို NX1 Night report ဖြင့် သက်သေပြနိုင်ခြင်း မရှိသေးပါ။ Pixel နဲ့ NX1 device evidence ကို သီးခြား report များအဖြစ် ထားသည်။
+• Current shipped APK — outputs/nx-camera-repair/CN20260602-Camera-AOSP17-Pixel-night-preview-v17.apk။ Filename တွင် Pixel ပါပြီး report တွင် တူညီသည့် APK ကို NX1 ပေါ်မှာလည်း စစ်ထားသည်။
+• Evidence — outputs/nx-camera-repair/NX1-AOSP17-Camera-v17-Night-Test.json၊ Pixel-11-Pro-Fold-Camera-v9-Test.json မှ v17 Night အထိ device receipts၊ NX1-Camera-Offline-Findings.txt၊ China-Processing-Engine-Copy-Result.json၊ NX1-China-Processing-Engine-v9-Demo-Tested.zip၊ NX1-China-Camera-AOSP17-v7-Tested.zip။ Port sources/audits — work/nx-camera/china-camera-port/ နှင့် china-camera-compatibility/။
+
+၆။ NX Home 0.8.1 ပြောင်းလဲမှုနှင့် build လုပ်ပုံ
+
+• Light theme၊ cute icon family၊ dock၊ app drawer/search၊ system wallpaper၊ cutout safeguards၊ Home/Apps/Widgets အလျားလိုက် စာမျက်နှာ 3 ခု၊ page-to-page drag၊ folder grouping ထည့်ထားသည်။ App အသစ်ကြည့်ရန် အပေါ်ကို swipe လုပ်နိုင်ပြီး နေရာလွတ်ကို ဖိ၍ Android widget အသစ်ထည့်နိုင်သည်။ Icon အလယ်ပေါ် icon တစ်ခုပစ်ချလျှင် folder ဖန်တီးနိုင်သည်။
+• Nov 23 ARM64 release APK အစဉ်မှာ 0.5.0+8၊ 0.6.0+9၊ 0.7.0+10၊ 0.8.0+11၊ 0.8.1+12 ဖြစ်သည်။ 0.7.0 တွင် folder grouping၊ 0.8.0 တွင် ပုံမှန် launcher ပုံစံ system wallpaper workspace နှင့် widgets သီးသန့် page၊ 0.8.1 တွင် built-in NX cards ကို တစ်ခုချင်း drag နိုင်မှု ထည့်ခဲ့သည်။
+• 0.8.1 က Clock/Wi‑Fi/Battery ရဲ့ page နှင့် card order ကို homeCards preference အဖြစ် သီးခြားမှတ်သည်။ Layout အဟောင်းအတွက် တတိယ page တွင် Clock၊ Wi‑Fi၊ Battery အစီအစဉ်နဲ့ စတင်သည်။ Card ကို ဖိပြီး 420 ms ခန့် workspace အစွန်းတွင် ကပ်ထားလျှင် page ပြောင်းသည်။ Android AppWidget host IDs၊ shortcut/folder IDs နှင့် card IDs တို့ကို သီးခြားသိမ်းသည်။
+• Source — nx_home/lib/main.dart (drag နှင့် page UI)၊ nx_home/lib/launcher_platform.dart (homeCards model)၊ nx_home/lib/nx_home_widgets.dart (cards)၊ nx_home/android/app/src/main/kotlin/dev/nx1/home/MainActivity.kt (Android preferences)၊ nx_home/test/widget_test.dart (cross-page/persistence regression)။
+• nx_home/ မှာ အသုံးပြုခဲ့သည့် build/verification commands
+  fvm --version
+  fvm flutter --version
+  fvm flutter analyze --no-pub
+  fvm flutter test --no-pub --reporter expanded
+  fvm flutter build apk --release --target-platform android-arm64 --no-pub
+• Flutter 3.41.5 stable၊ Dart 3.11.3၊ FVM 4.0.5။ Flutter/Dart ဆိုင်ရာ command များအတွက် fvm flutter သို့မဟုတ် fvm dart ကို အသုံးပြုရန်။ Android release output ကို build/app/outputs/flutter-apk/app-release.apk မှ outputs/NX-Home-0.8.1-arm64.apk သို့ သိမ်းခဲ့သည်။ အရင် release signer နှင့် APK identity စစ်ပြီး target NX1 user 0 မှာ data-retaining install ဖြင့် တင်ခဲ့သည်။
+• Latest APK SHA-256 d210814a12b4b195328738fd0ba4c318fe47a5493dd831fd113af89cf6d34cca။ Checkpoint live installed hash နှင့် တူသည်။
+• Physical QA တွင် မူလ page 3 မှ NX cards သုံးခုကို page 2 သို့ တစ်ခုချင်းရွှေ့ပြီး launcher process ပိတ်/ပြန်ဖွင့်ပြီးနောက် page 2 တွင် အကုန်ရှိကြောင်း စစ်ခဲ့သည်။ Page 1 ရှိ 2-app folder ကိုလည်း စစ်ခဲ့သည်။ စမ်းပြီး page 3 တွင် မူလအစီအစဉ် ပြန်ထားခဲ့သည်။ ထိုရလဒ်ကို nx-home-0.8.1-phone-qa.txt တွင် သီးခြားမှတ်ထားသည်။ 2026-11-23 checkpoint အတွက် rerun တွင် analyze clean၊ tests 29/29 အောင်ခဲ့သည်။
+• Repo တွင် Git HEAD commit မရှိသေးဘဲ အလုပ်ဖိုင်များ local untracked အဖြစ် ရှိသည်။ Evidence index တွင် source files နှင့် APK hashes ပါသည်။
+
+၇။ ဆက်လုပ်ချိန် ပြန်စစ်ရန်
+
+• Checkpoint ထဲက ADB endpoint သည် timestamp တစ်ခု၏ observation ဖြစ်သည်။ Firmware/SystemUI/APK အလုပ်မစမီ adb devices -l၊ ro.serialno၊ Android build၊ vendor fingerprint နဲ့ DSU status တိုက်စစ်ရန်။
+• Launcher အလုပ်အတွက် nx_home/ source နှင့် latest APK ကို သုံးပြီး release တင်မီ FVM analysis/test၊ လက်ရှိ signer၊ app role နှင့် existing layout ကို စစ်ရန်။ Current drag layout က page/within-card order ကို မှတ်သည်။
+• Camera v17 ကို feature ဆက်ပြင်ရာတွင် NX1 real rear/front Photo၊ Beauty JPEG၊ Video/audio၊ mode switching နဲ့ Demo အခြေအနေကို သီးခြားပြန်စစ်ရန်။ True OEM activation အခြေအနေမှာ မသေချာသေးသည်။
+• Boot animation deploy နှင့် SystemUI က SIM ထည့်ထားသည့်အခါ ပြသပုံက ကျန်နေသေးသည်။ DSU အတွက် cellular calls/mobile data၊ Bluetooth/audio နှင့် ရေရှည်ခံနိုင်ရည်ကို အပြည့်စုံ field test မလုပ်ရသေးပါ။
+
+၈။ Log index နှင့် provenance
+
+• evidence-index.tsv က workspace နှစ်ခုရှိ project logs၊ receipts၊ test media၊ tools/source နှင့် release artifacts 2,607 ခုကို path၊ bytes၊ mtime ဖြင့် စာရင်းပြုထားသည်။ 96 MiB အထိ ဖိုင် 2,559 ခုအတွက် SHA-256 ပါသည်။ Firmware images အကြီးများကို မူရင်း hash manifests မှာ ပြန်စစ်နိုင်သည်။ Build caches နဲ့ unpacked bytecode ကို log index ထဲ မထည့်ထားပါ။
+• ယခင် logs အများစုကို မူရင်း path တွင် သိမ်းထားသည်။ အစောပိုင်း recovery log ZIP နှစ်ခုနှင့် manifests၊ ယခု checkpoint logs တို့ကို checkpoint directory မှာ စုထားသည်။
+• outputs/NX1-PAUSED-STATE.txt၊ outputs/NX1-PAUSED-STATE.json၊ outputs/nx-home-current-state.json နှင့် previous-resume-2026-11-20.txt တို့သည် သမိုင်းမှတ်တမ်းများ ဖြစ်သည်။ အဲဒီထဲက v9 Camera၊ Home 0.4.1 နှင့် ဟောင်းသွားသည့် ADB endpoint တို့အတွက် အပိုင်း ၂ ကို အသုံးပြုရန်။
+• ဖိုင်အသစ်များကို local တွင်သာ သိမ်းထားသည်။ Hardware field tests ကို ထပ်မလုပ်ခဲ့သောကြောင့် physical test facts များအတွက် ယခင် test receipt နှင့် session outputs ကို သုံးထားသည်။ မိမိတို့ သိမ်းထားသော log files နှင့် ပြန်ရနိုင်သည့် evidence ကိုသာ index လုပ်ထားသည်။
+
+၉။ Firmware collection
+
+• firmware/ တွင် CN20250728၊ CN20260602၊ EEA 20260506 နှင့် AOSP 15/17 GSI package များ၊ သက်ဆိုင်ရာ မူရင်း hash နဲ့ evidence ကို စုထားသည်။ အပြည့်အစုံ ရရှိမှုနှင့် boot စမ်းသပ်မှုရလဒ်ကို firmware/README.txt မှာ ကြည့်နိုင်သည်။ Firmware သီးသန့် inventory နှင့် checksum ကို firmware/manifest.json နှင့် firmware/SHA256SUMS.txt တွင် သိမ်းထားသည်။

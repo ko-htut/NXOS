@@ -1,0 +1,114 @@
+{
+  "scope": "Offline read-only audit of normal Photo session outputs, v5 runtime logs supplied by root, and exact original SDK37 GSI framework classes. No phone IO or APK patches.",
+  "confirmed_runtime_failure": {
+    "source": "work/nx-camera/china-camera-port/device-photo-video-v5/full-scoped-launch-log.txt",
+    "sequence": [
+      "22:20:27.104 createCaptureSession returns",
+      "22:20:27.105 CameraCaptureSession.onConfigured succeeds",
+      "22:20:27.106 OEM onConfigured mNeedFinalizeOutput:true",
+      "22:20:27.107 IllegalArgumentException: Deferred config is not part of this session",
+      "22:20:27.108 stack CameraDeviceImpl.finalizeOutputConfigs -> CameraCaptureSessionImpl.finalizeOutputConfigurations -> Camera2Handler.finalizeOutputConfigurations",
+      "22:20:27.108 OEM handler synthesizes error1 and closes device; later repeating requests see camera closed"
+    ],
+    "log_lines": [
+      554,
+      555,
+      556,
+      558,
+      559,
+      560,
+      561,
+      572
+    ],
+    "implication": "Failure occurs in framework configuration matching after a successful HAL session, before a usable repeating request. Later setting logs and proc permission failures are not demonstrated causes."
+  },
+  "actual_outputs": {
+    "preview": "Deferred SurfaceTexture output720x540; actual TextureViewController delivers SurfaceTexture@ad8b776. SurfaceView mismatch hypothesis is disproven by full log lines516,518,539,540.",
+    "jpeg": "ImageReader5184x3888 JPEG256 maxImages5; log423-426",
+    "postview": "ImageReader192x144 YUV_420_88835 maxImages5; log437-439",
+    "raw": "Optional RawOutputConfiguration hook exists, but RAW entry disabled and no runtime evidence of a RAW reader in this session."
+  },
+  "comparison_with_passing_diag": {
+    "source": "work/nx-camera/camera2-diagnostic/src/dev/nx1/cameradiag/MainActivity.java",
+    "outputs": "Concrete preview SurfaceTexture + JPEG<=5MP ImageReader, maxImages2. No deferred finalization.",
+    "request": "Public TEMPLATE_PREVIEW, CONTROL_MODE_AUTO, supported AF_CONTINUOUS_PICTURE/AE_ON/AWB_AUTO; still capture to JPEG reader.",
+    "inference": "Baseline proves sensor+Camera2+normal app path work on same boot (root rerun PASS). It does not independently prove OEM max20MP+postview combination, but that combination configured successfully before current failure."
+  },
+  "original_app_path": [
+    {
+      "method": "DeviceInfo.getNeedFastStartPreview()Z",
+      "path": "com/mediatek/camera/common/mode/photo/DeviceInfo.smali",
+      "behavior": "Returns mNeedFastStartPreview; only PhotoDevice2Controller uses this getter in original call-site scan."
+    },
+    {
+      "method": "PhotoDevice2Controller.openCamera(DeviceInfo)",
+      "path": "com/mediatek/camera/common/mode/photo/device/PhotoDevice2Controller.smali",
+      "source_lines": [
+        246,
+        247
+      ],
+      "behavior": "Copies getter value into mNeedSubSectionInitSetting."
+    },
+    {
+      "method": "PhotoDevice2Controller.configureSession(Z)V",
+      "source_lines": [
+        756,
+        759,
+        761,
+        765,
+        770,
+        787
+      ],
+      "behavior": "true branch creates deferred OutputConfiguration(Size, SurfaceTexture.class), JPEG and optional postview outputs, then creates SessionConfiguration using full output-config list."
+    },
+    {
+      "method": "PhotoDevice2Controller.updatePreviewSurface(Object)V / inner session callback",
+      "source_lines": [
+        309,
+        310,
+        311,
+        312
+      ],
+      "behavior": "Adds actual preview surface to first deferred OutputConfiguration and passes full mOutputConfigs to finalizeOutputConfigurations."
+    },
+    {
+      "method": "PhotoDevice2Controller.configureSession(Z)V false branch",
+      "source_lines": [
+        793,
+        794,
+        795,
+        796,
+        799
+      ],
+      "behavior": "Builds concrete Surface list from mPreviewSurface, JPEG and optional postview, sets mNeedFinalizeOutput=false, configures with concrete outputs. No deferred finalization required."
+    }
+  ],
+  "actual_sdk37_framework_evidence": {
+    "framework_jar_sha256": "bc8a175a95dcb50b5ae62a03a0ec2ba0fdea34169f83b2aab3c8bf2790707587",
+    "image": "work/dsu-android17/system.img original SDK37 GSI",
+    "extraction": "aosp37-output-config/extraction.json",
+    "classes": "aosp37-output-config/smali/android/hardware/camera2/{params/OutputConfiguration,impl/CameraDeviceImpl}.smali",
+    "verified_facts": [
+      "OutputConfiguration copy constructor clones mMirrorModeForSurfaces, rather than sharing the list.",
+      "OutputConfiguration.addSurface appends a per-surface mirror-mode element.",
+      "OutputConfiguration.equals unconditionally compares per-surface mirror-list sizes and elements, including deferred objects.",
+      "CameraDeviceImpl.finalizeOutputConfigs throws the exact observed exception when no configured output matches. If seamlessTransitions flag enabled it first normalizes deferred objects; otherwise direct equals is used."
+    ],
+    "hypothesis": "Per-surface metadata after copy/addSurface can make deferred config unequal to the original session copy. Exact runtime seamlessTransitions flag and object-field snapshots are not available, so do not claim this specific equality field is conclusively causal.",
+    "confirmed_boundary": "The observed exception conclusively identifies a deferred configuration/session match failure; neither sensor hardware nor privilege bypass is implicated."
+  },
+  "approved_v6_change": {
+    "owner": "parent/root implementation, not this agent",
+    "method": "DeviceInfo.getNeedFastStartPreview()Z",
+    "behavior": "For scoped-storage/normal SDK port return false; retain legacy getter implementation below migrated API. This selects existing concrete-preview path and loads settings without the subsection/deferred startup optimization.",
+    "why": "Avoid deferred output matching entirely while preserving real SurfaceTexture, JPEG capture and ordinary session callbacks. No framework/security/signature changes."
+  },
+  "verification_for_root": [
+    "Log uses configureSession(false), mNeedSubSectionInitSetting:false and no finalizeOutputConfigurations call.",
+    "Camera remains connected, repeating preview advances frames, no synthesized error1.",
+    "Capture rear/front JPEG and verify save URI/thumbnail.",
+    "Switch Photo->Video->Photo and rerun at least one capture.",
+    "Only if new runtime failure points to unsupported stream combination, test JPEG<=5MP and/or no optional postview as a separate evidence-driven change."
+  ],
+  "mutations": "Created inert audit report and extracted two framework classes from local GSI image only. Video helper and patch module remain frozen."
+}

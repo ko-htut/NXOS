@@ -1,0 +1,108 @@
+--------- beginning of main
+11-16 23:14:08.776 32661 32661 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10131/pid_32661
+11-16 23:14:08.788 32661 32661 I Zygote  : Process 32661 created for dev.nx1.engineprobe
+11-16 23:14:08.789 32661 32661 I nx1.engineprobe: Late-enabling -Xcheck:jni
+11-16 23:14:08.820 32661 32661 I nx1.engineprobe: Using generational CollectorTypeCC GC.
+11-16 23:14:08.835 32661 32661 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 23:14:08.861 32661 32661 D CompatChangeReporter: Compat change id reported: 242716250; UID 10131; state: ENABLED
+11-16 23:14:08.946 32661 32661 D nativeloader: Configuring clns-9 for other apk /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64:/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.nx1.engineprobe
+--------- beginning of system
+11-16 23:14:08.956 32661 32661 D ActivityThread: Set OS env TMPDIR to /data/user/0/dev.nx1.engineprobe/cache
+11-16 23:14:08.959 32661 32661 V GraphicsEnvironment: Currently set values for:
+11-16 23:14:08.959 32661 32661 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 23:14:08.959 32661 32661 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 23:14:08.959 32661 32661 V GraphicsEnvironment: dev.nx1.engineprobe is not listed in per-application setting
+11-16 23:14:08.960 32661 32661 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 23:14:08.960 32661 32661 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 23:14:08.981 32661 32679 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 23:14:08.984 32661 32679 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64'
+11-16 23:14:08.985 32661 32679 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a'
+11-16 23:14:08.993 32661 32679 D MMUD    : mtk_memory_debug_init dev.nx1.engineprobe 0xb40000768bc7e5d0
+11-16 23:14:09.077 32661 32661 W HWUI    : Unknown dataspace 0
+11-16 23:14:09.095 32661 32684 D MMUD    : get_leak_baseline 3246391296
+11-16 23:14:09.125 32661 32661 D nativeloader: Load /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64/libbcco.so using class loader ns clns-9 (caller=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex): ok
+11-16 23:14:09.126 32661 32661 W nx1.engineprobe: CheckJNI: method to register "SetParamInt" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2011a88 -----
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe: Failed to register native method com.sc.util.BcCoder.SetParamInt(Ljava/lang/String;[I)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:14:09.126 32661 32661 W nx1.engineprobe: CheckJNI: method to register "DecodeAB" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2011a88 -----
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:14:09.126 32661 32661 E nx1.engineprobe: Failed to register native method com.sc.util.BcCoder.DecodeAB([BLandroid/graphics/Bitmap;[I)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:14:09.126 32661 32661 W nx1.engineprobe: CheckJNI: method to register "EncodeBA" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2011a88 -----
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: Failed to register native method com.sc.util.BcCoder.EncodeBA(Landroid/graphics/Bitmap;[I)[B in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:14:09.127 32661 32661 W nx1.engineprobe: CheckJNI: method to register "ExifGetData" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2011a88 -----
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: Failed to register native method com.sc.util.BcCoder.ExifGetData(III)[B in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:14:09.127 32661 32661 W nx1.engineprobe: CheckJNI: method to register "ExifSetData" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2011a88 -----
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: Failed to register native method com.sc.util.BcCoder.ExifSetData(III[B)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:14:09.127 32661 32661 W nx1.engineprobe: CheckJNI: method to register "ExifGetTag" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2011a88 -----
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:14:09.127 32661 32661 E nx1.engineprobe: Failed to register native method com.sc.util.BcCoder.ExifGetTag(II)Ljava/lang/String; in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:14:09.154 32661 32661 D VRI[MainActivity]: WindowInsets changed: 540x1168 statusBars:[0,101,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,101,0,54] 
+11-16 23:14:09.158 32661 32661 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@62ba2f3
+11-16 23:14:09.160 32661 32699 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@62ba2f3
+11-16 23:14:09.160 32661 32661 I HWUI    : Using FreeType backend (prop=Auto)
+11-16 23:14:09.181 32661 32661 I Surface : Creating surface for consumer unnamed-32661-0 with slotExpansion=1 for 64 slots
+11-16 23:14:09.185 32661 32661 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 23:14:09.200 32661 32679 I GrallocExtra: gralloc_extra_query:is_SW3D 0

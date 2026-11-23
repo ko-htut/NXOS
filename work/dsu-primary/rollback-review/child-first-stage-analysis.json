@@ -1,0 +1,46 @@
+{
+  "schema": "child-android15-first-stage-dsu-rollback-v1",
+  "scope": "Upstream source-only analysis; no phone access; NX1 OEM implementation not independently equated to upstream",
+  "system_core_commit": "32bd7a7dd5190626302b661d818f1d23d9be7b0b",
+  "callflow": [
+    {
+      "file": "first_stage_init.cpp",
+      "line": 520,
+      "function": "FirstStageMain -> DoFirstStageMount"
+    },
+    {
+      "file": "first_stage_mount.cpp",
+      "line": 265,
+      "function": "DoFirstStageMount -> MountPartitions at272"
+    },
+    {
+      "file": "first_stage_mount.cpp",
+      "line": 574,
+      "function": "MountPartitions -> TrySwitchSystemAsRoot at575"
+    },
+    {
+      "file": "first_stage_mount.cpp",
+      "line": 512,
+      "function": "TrySwitchSystemAsRoot -> UseDsuIfPresent at513"
+    },
+    {
+      "file": "first_stage_mount.cpp",
+      "line": 679,
+      "function": "UseDsuIfPresent -> CanBootIntoGsi at682, before MapAllImages at700 and TransformFstabForDsu at713"
+    }
+  ],
+  "failure_paths": {
+    "ineligible_dsu": "CanBootIntoGsi false returns without fstab transformation and explicitly proceeds with normal boot (682-684).",
+    "dsu_slot_or_mapping_or_indicator_failure": "GetActiveDsu, MapAllImages, MarkSystemAsGsi failures return before TransformFstabForDsu; original fstab stays selected (694-707).",
+    "required_mount_failure_after_guest_selection": "No in-process stock retry shown: DoFirstStageMount false causes FATAL in FirstStageMain (520-521). Subsequent genuine boot reevaluates DSU eligibility."
+  },
+  "one_shot": "Previously pinned libgsi CanBootIntoGsi writes disabled and fsyncs before returning eligible for first guest boot (89-102). Thus consumption precedes guest mapping, system mounting and framework.",
+  "restart_distinction": "A genuine kernel/init boot reruns first-stage selection; ordinary framework/zygote restarts within current boot do not. A boot-animation restart alone cannot establish which occurred.",
+  "rollback_limits": [
+    "A full power reset should choose stock after one-shot consumption if OEM follows upstream flow and stock boots.",
+    "If reset happens before CanBootIntoGsi or OEM differs, consumption is not established.",
+    "DSU selection transforms runtime fstab to mapped guest backing images; this source flow is not a permanent flash of stock super or boot. This is a mechanism statement, not a post-trial byte-for-byte device audit.",
+    "No erasure or physical A/B slot change is part of the one-shot fallback described here.",
+    "No automatic reboot from a hung guest is provided by this eligibility function."
+  ]
+}

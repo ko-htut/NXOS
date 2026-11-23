@@ -1,0 +1,11 @@
+{
+  "pid": "19138",
+  "lens": "front",
+  "recording_timer": "00:04",
+  "paused_timer": "00:04",
+  "still_paused_timer": "00:04",
+  "resumed_timer": "00:10",
+  "idle_after_stop": true,
+  "published_media_id": 36,
+  "pass": true
+}

@@ -1,0 +1,55 @@
+NX1 RETAINED FIRMWARE CANDIDATES — LOCAL READ-ONLY CHECK
+
+No retained candidate establishes a complete matched 6.6.50 kernel/vendor
+package with the S5K2T7SP driver needed by the leading camera diagnosis.
+
+Candidate          Local evidence              Kernel          S5K2T7SP evidence
+Original CN Jun26  historical device report    6.6.50           original rear array 5200x3880;
+                                                               physical ID unconfirmed
+Restored CN Jul25  complete verified images   6.6.50           absent from compiled kernel
+EEA May26         complete verified images   6.6.82           compiled kernel + tuning present
+USA Oct25         partial archive; boot full  6.6.82           configuration declares it;
+                                                               no retained vendor/module
+EEA Nov25         configs + 4MiB boot prefix  exact unknown    configuration declares it;
+                                                               no retained vendor/module
+
+USA 20251029: complete provisional boot kernel was re-read and decompressed.
+Its entire 14,538,864-byte gzip kernel is byte-identical to May 2026 EEA:
+b71c04b0cf39fab8223b0a59ab8f546f1130da68b9cadc5401e16b81e365f79f
+Banner: 6.6.82-android15-8-g076ac12bde16-ab13715361-4k.
+The complete boot file matches its earlier recorded CRC and SHA256.
+Its full publisher archive has not been authenticated; no super/vendor image
+or compiled camera module is retained. SystemConfig.mk lines123-128 declare
+S5K2T7SP for HAL and kernel main sensors, which is configuration evidence only.
+
+EEA 20251104: retained SystemConfig.mk, ProjectConfig.mk, build.prop and dtbo
+were rehashed against the earlier CRC-verified ZIP-member SHA256 records.
+SystemConfig.mk lines123-128 declare S5K2T7SP, but compiled support is unverified.
+The only retained boot data is an incomplete 4,194,304-byte ZIP deflate prefix.
+Its SHA256 matches the earlier HTTP range manifest. It inflates to 4,199,666
+boot bytes, advertising a 14,538,864-byte kernel. The retained 4,195,570-byte
+gzip kernel prefix is byte-identical to May EEA, and differs from restored CN.
+It yields an 8,513,159-byte uncompressed kernel prefix, also identical to May.
+No Linux banner occurs within the prefix; May's banner appears at offset
+17,301,762. Thus exact November kernel release remains unconfirmed, while the
+existing bytes strongly suggest the same May/USA stack rather than restored CN.
+
+Restored CN boot banner matches the original reported release exactly:
+6.6.50-android15-8-g30b37f0490f0-ab12693001-4k.
+Its compiled camera module vermagic is:
+6.6.50-android15-8-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+May EEA compiled camera module vermagic is:
+6.6.82-android15-8-maybe-dirty-4k SMP preempt mod_unload modversions aarch64
+Matching a release/vermagic string alone does not prove complete module ABI,
+board configuration, calibration or runtime compatibility.
+
+The May EEA package previously failed to boot on this phone. Neither retained
+October USA nor November EEA evidence establishes a validated replacement.
+The next useful package evidence is a complete coherent CN kernel/vendor set
+with S5K2T7SP support, ideally the original June 2026 CN build or a verified
+matching hardware revision. This inspection supplies no mixed-blob patch plan.
+
+No network requests, downloads, phone access or source modifications occurred.
+Detailed paths, SHA256 checks, banners and provenance are recorded in
+retained-firmware-candidate-matrix.json. Reproduce with
+inspect_retained_candidates.py in this directory.

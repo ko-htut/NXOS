@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX1: enable the NX overlays by default, also after a factory reset. -->
+<config>
+    <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
+    <overlay package="dev.nx1.overlay.systemui" enabled="true" />
+</config>

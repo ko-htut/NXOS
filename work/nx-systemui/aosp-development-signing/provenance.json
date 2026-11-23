@@ -1,0 +1,26 @@
+{
+  "schema": "nx1-verified-public-aosp-development-signer-v1",
+  "source_material": [
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/aosp-development-signing/platform.x509.pem",
+      "url": "https://android.googlesource.com/platform/build/+/5ce6f787337d0223710bf7d4a16dbe6d2a35f777/target/product/security/platform.x509.pem",
+      "source_commit": "5ce6f787337d0223710bf7d4a16dbe6d2a35f777",
+      "bytes": 1675,
+      "sha256": "9837de028f460c35cc8d3fa45f14eecce30f6fbfe4b93d399aef1acb80c20d14",
+      "description": "Intentionally public AOSP development/test signing material, not user private credentials."
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/aosp-development-signing/platform.pk8",
+      "url": "https://android.googlesource.com/platform/build/+/5ce6f787337d0223710bf7d4a16dbe6d2a35f777/target/product/security/platform.pk8",
+      "source_commit": "5ce6f787337d0223710bf7d4a16dbe6d2a35f777",
+      "bytes": 1216,
+      "sha256": "1ad8ef556870edb70f69a9d3c112544c07de5162ba440d84d33f8bb0c5962875",
+      "description": "Intentionally public AOSP development/test signing material, not user private credentials."
+    }
+  ],
+  "certificate_sha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+  "key_matches_certificate_public_key": true,
+  "public_key_pem_sha256": "316fe4fa525dd51c26eaf2ff8f509ea6a0ac9091d2924eb631fd317e6133cb8e",
+  "matches_actual_systemui_and_framework_target_signer": true,
+  "scope": "Material acquired only for root-reviewed inert resource overlay artifact. No APK/signature/device install or system privilege action executed."
+}

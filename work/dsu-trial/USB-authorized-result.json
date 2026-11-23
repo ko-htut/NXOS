@@ -1,0 +1,9 @@
+{
+  "time": "2026-11-16T06:36:05.839962+00:00",
+  "host_key_fingerprint_matched": "99:17:A7:9F:AD:D9:53:77:36:AA:8E:11:11:BE:4B:49",
+  "always_allow_own_host": true,
+  "allow_tapped": true,
+  "USB_shell_returncode": 1,
+  "USB_shell_serial": "",
+  "stderr": "adb: device 'TLF2608A000083' not found\n"
+}

@@ -1,0 +1,9 @@
+{
+  "utc": "2026-11-16T13:55:15Z",
+  "purpose": "Enter OEM Fastboot for read-only identity, geometry, snapshot and connection preflight. No OS write.",
+  "command_result": {
+    "rc": 0,
+    "out": "",
+    "err": ""
+  }
+}

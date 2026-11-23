@@ -1,0 +1,15 @@
+{
+  "framework_jar_sha256": "bc8a175a95dcb50b5ae62a03a0ec2ba0fdea34169f83b2aab3c8bf2790707587",
+  "matches": [
+    {
+      "entry": "classes2.dex",
+      "descriptor": "Landroid/hardware/camera2/params/OutputConfiguration;",
+      "bytes": 9045764
+    },
+    {
+      "entry": "classes2.dex",
+      "descriptor": "Landroid/hardware/camera2/impl/CameraDeviceImpl;",
+      "bytes": 9045764
+    }
+  ]
+}

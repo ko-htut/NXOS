@@ -1,0 +1,25 @@
+{
+  "name": "lk",
+  "stage": "CN_20251105_to_20260114_official.zip",
+  "source_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-lk/stages/CN_20250919_to_20251105/lk.img",
+  "source_info": {
+    "size": 1191936,
+    "sha256": "1f1e228cd9b993632ec74f7902948228c6ff6ebafe3f1e42ba66d84f21271b71"
+  },
+  "target_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-lk/stages/CN_20251105_to_20260114/lk.img",
+  "target_info": {
+    "size": 1196032,
+    "sha256": "edd5565dfefa39301ef665d42fc54c2326d75f8478366efb37fcffc086addc0f"
+  },
+  "target_hash_verified": true,
+  "operations": {
+    "SOURCE_COPY": 7,
+    "BROTLI_BSDIFF": 1,
+    "ZERO": 4
+  },
+  "source_extent_hash_checks": 8,
+  "data_blob_hash_checks": 1,
+  "verity": null,
+  "fec": null,
+  "phone_io": false
+}

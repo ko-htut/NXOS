@@ -1,0 +1,26 @@
+Path : /system
+Size: 312  On-disk size: 312  directory
+NID: 37815110   Links: 12   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+  37815110    2  .
+        59    2  ..
+       131    2  apex
+       173    2  app
+  37815168    2  bin
+       198    1  build.prop
+       201    2  etc
+  37815808    2  fonts
+  37816192    2  framework
+  37816215    2  lib
+  37816320    2  lib64
+  37816238    2  priv-app
+  37815294    7  product
+  37816432    1  ro.prop
+  37815930    1  rw.prop
+  37815932    7  system_ext
+  37816440    2  usr
+  37815934    7  vendor

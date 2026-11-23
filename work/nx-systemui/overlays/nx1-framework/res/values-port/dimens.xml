@@ -1,0 +1,4 @@
+<resources>
+    <dimen name="nx1_status_bar_height_default">60dp</dimen>
+    <dimen name="nx1_status_bar_height_portrait">60dp</dimen>
+</resources>

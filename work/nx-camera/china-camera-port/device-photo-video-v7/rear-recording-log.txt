@@ -1,0 +1,1460 @@
+--------- beginning of system
+11-16 22:32:15.203 19138 19138 E LoadedApk: Unable to instantiate appComponentFactory
+11-16 22:32:15.203 19138 19138 E LoadedApk: java.lang.ClassNotFoundException: Didn't find class "com.mediatek.camera.Camera" on path: DexPathList[[zip file "/data/app/~~GZU7d2uF3hYQeaDh-3eKOQ==/com.mediatek.camera-exC5MG6QB03bFhqZ0dos5g==/base.apk"],nativeLibraryDirectories=[/data/app/~~GZU7d2uF3hYQeaDh-3eKOQ==/com.mediatek.camera-exC5MG6QB03bFhqZ0dos5g==/lib/arm64, /system/lib64, /system/system_ext/lib64]]
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.LoadedApk.createAppFactory(LoadedApk.java:299)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1169)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1265)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.LoadedApk.getResourcesInner(LoadedApk.java:1547)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.LoadedApk.getResources(LoadedApk.java:1525)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3876)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3866)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8218)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2775)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.os.Looper.loop(Looper.java:398)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at android.app.ActivityThread.main(ActivityThread.java:9569)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at java.lang.reflect.Method.invoke(Native Method)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-16 22:32:15.203 19138 19138 E LoadedApk: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:918)
+11-16 22:32:15.221 19138 19138 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.mediatek.camera/cache
+11-16 22:32:15.263 19138 19161 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 22:32:15.497 19138 19138 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+--------- beginning of main
+11-16 22:33:19.938 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:19.939 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:19.939 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:19.940 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:19.940 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:19.940 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:19.951 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:19.982 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:19.985 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:19.986 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@940c380
+11-16 22:33:19.987 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:19.987 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:19.987 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:19.987 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:20.290 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:20.290 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:20.290 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:20.290 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:20.290 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:20.290 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:20.301 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:20.332 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:20.334 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:20.335 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@a13752d
+11-16 22:33:20.335 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:20.335 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:20.335 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:20.335 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:20.538 19138 19194 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:33:20.532 19138 19138 W ThermalThrottle: type=1400 audit(0.0:26650): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:33:20.638 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:20.639 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:20.639 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:20.639 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:20.639 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:20.640 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:20.651 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:20.684 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:20.686 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:20.686 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@cf5e186
+11-16 22:33:20.687 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:20.687 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:20.688 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:20.688 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:20.992 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:20.992 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:20.992 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:20.992 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:20.993 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:20.993 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:21.005 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:21.040 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:21.042 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:21.042 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@50d0c5b
+11-16 22:33:21.042 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:21.043 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:21.043 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:21.043 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:21.345 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:21.345 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:21.345 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:21.345 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:21.345 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:21.345 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:21.354 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:21.380 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:21.382 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:21.382 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@2ffe03c
+11-16 22:33:21.382 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:21.383 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:21.383 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:21.383 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:21.686 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:21.686 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:21.686 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:21.687 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:21.687 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:21.687 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:21.699 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:21.739 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:21.741 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:21.741 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@15afb79
+11-16 22:33:21.742 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:21.742 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:21.742 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:21.742 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:22.045 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:22.045 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:22.045 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:22.045 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:22.046 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:22.046 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:22.059 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:22.102 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:22.105 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:22.105 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@802a922
+11-16 22:33:22.106 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:22.106 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:22.106 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:22.106 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:22.410 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:22.410 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:22.410 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:22.410 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:22.411 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:22.411 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:22.418 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:22.449 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:22.451 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:22.452 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@678d607
+11-16 22:33:22.452 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:22.452 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:22.452 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:22.453 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:22.755 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:22.756 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:22.756 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:22.756 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:22.756 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:22.757 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:22.767 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:22.804 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:22.807 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:22.807 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@95b91b8
+11-16 22:33:22.808 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:22.808 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:22.808 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:22.808 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:23.110 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:23.110 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:23.110 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:23.110 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:23.111 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:23.111 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:23.122 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:23.160 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:23.161 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:23.162 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@e0c6b85
+11-16 22:33:23.162 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:23.162 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:23.162 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:23.163 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:23.466 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:23.466 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:23.466 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:23.467 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:23.467 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:23.467 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:23.478 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:23.518 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:23.520 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:23.520 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@195bb7e
+11-16 22:33:23.520 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:23.521 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:23.521 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:23.521 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:23.824 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:23.825 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:23.825 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:23.825 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:23.825 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:23.825 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:23.838 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:23.876 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:23.877 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:23.877 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@81df2a9
+11-16 22:33:23.878 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:23.878 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:23.878 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:23.878 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:24.186 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:24.188 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:24.188 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:24.188 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:24.188 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:24.188 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:24.200 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:24.235 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:24.238 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:24.238 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@2656d92
+11-16 22:33:24.239 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:24.239 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:24.239 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:24.239 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:24.541 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:24.542 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:24.542 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:24.542 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:24.542 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:24.542 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:24.548 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:24.568 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:24.569 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:24.569 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@3364ab7
+11-16 22:33:24.569 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:24.569 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:24.569 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:24.569 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:24.870 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:24.871 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:24.871 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:24.871 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:24.872 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:24.872 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:24.880 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:24.916 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:24.918 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:24.919 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@8dfada8
+11-16 22:33:24.919 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:24.919 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:24.919 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:24.919 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:25.221 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:25.222 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:25.222 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:25.222 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:25.222 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:25.222 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:25.233 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:25.265 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:25.267 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:25.268 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@18969b5
+11-16 22:33:25.279 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:25.279 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:25.279 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:25.279 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:25.544 19138 19194 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:33:25.540 19138 19138 W ThermalThrottle: type=1400 audit(0.0:26651): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:33:25.591 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:25.592 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:25.592 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:25.592 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:25.592 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:25.592 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:25.603 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:25.639 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:25.642 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:25.642 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@fae8aee
+11-16 22:33:25.643 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:25.643 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:25.643 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:25.644 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:25.947 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:25.948 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:25.948 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:25.949 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:25.949 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:25.949 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:25.961 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:26.003 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:26.006 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:26.006 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@8e79b23
+11-16 22:33:26.007 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:26.007 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:26.007 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:26.007 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:26.312 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:26.312 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:26.312 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:26.312 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:26.313 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:26.313 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:26.324 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:26.361 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:26.363 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:26.364 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@d4232e4
+11-16 22:33:26.364 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:26.364 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:26.364 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:26.365 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:26.668 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:26.669 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:26.669 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:26.669 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:26.669 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:26.669 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:26.679 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:26.718 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:26.721 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:26.721 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@c6b2681
+11-16 22:33:26.721 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:26.721 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:26.721 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:26.721 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:27.024 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:27.025 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:27.025 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:27.025 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:27.025 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:27.026 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:27.039 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:27.081 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:27.084 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:27.084 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@3215f0a
+11-16 22:33:27.088 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:27.088 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:27.088 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:27.088 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:27.391 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:27.391 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:27.392 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:27.392 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:27.392 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:27.392 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:27.403 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:27.429 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:27.430 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:27.431 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@bfd2f4f
+11-16 22:33:27.431 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:27.431 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:27.431 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:27.431 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:27.732 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:27.733 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:27.733 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:27.733 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:27.734 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:27.734 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:27.746 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:27.788 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:27.791 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:27.791 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@f5eb4e0
+11-16 22:33:27.792 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:27.792 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:27.792 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:27.792 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:28.095 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:28.096 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:28.096 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:28.096 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:28.096 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:28.096 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:28.109 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:28.139 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:28.141 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:28.142 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@b69950d
+11-16 22:33:28.142 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:28.142 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:28.142 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:28.142 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:28.444 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:28.445 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:28.445 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:28.446 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:28.446 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:28.446 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:28.458 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:28.499 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:28.501 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:28.502 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@28125e6
+11-16 22:33:28.502 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:28.503 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:28.503 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:28.503 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:28.806 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:28.806 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:28.806 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:28.806 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:28.807 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:28.807 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:28.820 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:28.853 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:28.854 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:28.854 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@6b9d33b
+11-16 22:33:28.855 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:28.855 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:28.855 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:28.855 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:29.157 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:29.158 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:29.158 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:29.159 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:29.159 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:29.159 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:29.171 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:29.208 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:29.211 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:29.211 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@9b74f9c
+11-16 22:33:29.211 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:29.212 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:29.212 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:29.212 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:29.385 19138 19138 D CamAp_CameraActivity: enableKeepScreenOn enabled false
+11-16 22:33:29.387 19138 19138 D CamAp_CameraActivity: handleMessage what = 1 arg1 = 0
+11-16 22:33:29.388 19138 19138 D CamAp_FlashViewController: view handleMessage: 3
+11-16 22:33:29.401 19138 19138 D CamAp_ShutterButtonManager: onShutterButtonClicked.
+11-16 22:33:29.402 19138 19138 I CamAp_VideoMode: video onShutterButtonClick mVideoState = STATE_PREVIEW
+11-16 22:33:29.402 19138 19138 D CamAp_CameraAppUI: applyAllUIEnabledImmediately + enabled false
+11-16 22:33:29.403 19138 19138 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:33:29.403 19138 19138 I CamAp_SoundPlaybackImpl: [play] play sound with resourceId 2131623946,volume 100.0
+11-16 22:33:29.404 19138 19138 I CamAp_VideoMode: onShutterButtonClick mDelayTime = 200
+11-16 22:33:29.414 19138 19563 D MediaCodecList: codecHandlesFormat: no format, so no extra checks
+11-16 22:33:29.414 19138 19563 I MediaCodec: Retry enabled for HDCP failure
+11-16 22:33:29.417 19138 19563 W CCodecResources: Failed to query component store for system resources: 6
+11-16 22:33:29.418 19138 19564 D CCodec  : allocate(c2.android.vorbis.decoder)
+11-16 22:33:29.421 19138 19564 I CCodec  : setting up 'default' as default (vendor) store
+11-16 22:33:29.427 19138 19564 W mediatek.camera: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+11-16 22:33:29.427 19138 19564 I CCodec  : Created component [c2.android.vorbis.decoder] for [c2.android.vorbis.decoder]
+11-16 22:33:29.428 19138 19564 D CCodecConfig: read media type: audio/vorbis
+11-16 22:33:29.432 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.max-count.values
+11-16 22:33:29.432 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: output.subscribed-indices.values
+11-16 22:33:29.433 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: input.buffers.allocator-ids.values
+11-16 22:33:29.433 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.allocator-ids.values
+11-16 22:33:29.433 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.allocator-ids.values
+11-16 22:33:29.433 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: output.buffers.pool-ids.values
+11-16 22:33:29.434 19138 19564 D ReflectedParamUpdater: extent() != 1 for single value type: algo.buffers.pool-ids.values
+11-16 22:33:29.435 19138 19564 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+11-16 22:33:29.435 19138 19564 D CCodecConfig: c2 config diff is Dict {
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 coded.bitrate.value = 64000
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 input.buffers.max-size.value = 32768
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 input.delay.value = 0
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   string input.media-type.value = "audio/vorbis"
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 output.large-frame.max-size = 0
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 output.large-frame.threshold-size = 0
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   string output.media-type.value = "audio/raw"
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 raw.channel-count.value = 1
+11-16 22:33:29.435 19138 19564 D CCodecConfig:   c2::u32 raw.sample-rate.value = 48000
+11-16 22:33:29.435 19138 19564 D CCodecConfig: }
+11-16 22:33:29.437 19138 19564 D CCodec  : [c2.android.vorbis.decoder] buffers are bound to CCodec for this session
+11-16 22:33:29.437 19138 19564 D CCodecConfig: no c2 equivalents for durationUs
+11-16 22:33:29.438 19138 19564 D CCodecConfig: no c2 equivalents for track-id
+11-16 22:33:29.438 19138 19564 D CCodecConfig: no c2 equivalents for csd-1
+11-16 22:33:29.438 19138 19564 D CCodecConfig: no c2 equivalents for flags
+11-16 22:33:29.438 19138 19564 D CCodecConfig: c2 config diff is   c2::u32 coded.bitrate.value = 224000
+11-16 22:33:29.438 19138 19564 D CCodecConfig:   c2::u32 raw.channel-count.value = 2
+11-16 22:33:29.439 19138 19564 D CCodec  : encoding statistics level = 0
+11-16 22:33:29.440 19138 19564 D CCodec  : setup formats input: AMessage(what = 0x00000000) = {
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t bitrate = 224000
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t channel-count = 2
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t max-input-size = 32768
+11-16 22:33:29.440 19138 19564 D CCodec  :   string mime = "audio/vorbis"
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t sample-rate = 48000
+11-16 22:33:29.440 19138 19564 D CCodec  : }
+11-16 22:33:29.440 19138 19564 D CCodec  : setup formats output: AMessage(what = 0x00000000) = {
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t buffer-batch-max-output-size = 0
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t buffer-batch-threshold-output-size = 0
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t channel-count = 2
+11-16 22:33:29.440 19138 19564 D CCodec  :   string mime = "audio/raw"
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t sample-rate = 48000
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t channel-mask = 3
+11-16 22:33:29.440 19138 19564 D CCodec  :   int32_t android._config-pcm-encoding = 2
+11-16 22:33:29.440 19138 19564 D CCodec  : }
+11-16 22:33:29.440 19138 19564 I CCodecConfig: query failed after returning 8 values (BAD_INDEX)
+11-16 22:33:29.441 19138 19564 W CCodecResources: Failed to query component interface for required system resources: 6
+11-16 22:33:29.444 19138 19564 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb40000743e2a5970) with descriptor: 'android.hardware.media.bufferpool2.IAccessor'
+11-16 22:33:29.444 19138 19564 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb40000743e2a79c0) with descriptor: 'android.hardware.media.bufferpool2.IAccessor'
+11-16 22:33:29.444 19138 19564 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb40000743e2a3df0) with descriptor: 'android.hardware.media.bufferpool2.IAccessor'
+11-16 22:33:29.445 19138 19564 I libbinder.BpBinder: onLastStrongRef automatically unlinking death recipients for binder (0xb40000743e2a40b0) with descriptor: 'android.hardware.media.bufferpool2.IAccessor'
+11-16 22:33:29.445 19138 19564 D CCodecBufferChannel: [c2.android.vorbis.decoder#234] Created input block pool with allocatorID 16 => poolID 21 - OK (0)
+11-16 22:33:29.447 19138 19564 I CCodecBufferChannel: [c2.android.vorbis.decoder#234] Created output block pool with allocatorID 16 => poolID 928 - OK
+11-16 22:33:29.447 19138 19564 D CCodecBufferChannel: [c2.android.vorbis.decoder#234] Configured output block pool ids 928 => OK
+11-16 22:33:29.451 19138 19564 W mediatek.camera: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+11-16 22:33:29.459 19138 19209 W mediatek.camera: AIBinder_linkToDeath is being called with a non-null cookie and no onUnlink callback set. Use AIBinder_DeathRecipient_setOnUnlinked to manage the lifetime of the cookie. This will become an abort.
+11-16 22:33:29.465 19138 19564 D CCodecBuffers: [c2.android.vorbis.decoder#234:Output[N]] grabBuffer failed: -12
+11-16 22:33:29.465 19138 19564 D CCodecBuffers: [c2.android.vorbis.decoder#234:Output[N]] reallocating with linear buffer of size 8192
+11-16 22:33:29.523 19138 19564 D CCodecBufferChannel: [c2.android.vorbis.decoder#234] MediaCodec discarded an unknown buffer
+11-16 22:33:29.523 19138 19564 D CCodecBufferChannel: [c2.android.vorbis.decoder#234] MediaCodec discarded an unknown buffer
+11-16 22:33:29.525 19138 19566 D CCodec  : hold CodecLooper(1) until release
+11-16 22:33:29.528 19138 19193 D CamAp_SoundPlayer: onLoadComplete : 1 load success
+11-16 22:33:29.529 19138 19193 I SoundPool: volume l=100.000000 r=100.000000 out of (0.f, 1.f) bounds, using 1.f
+11-16 22:33:29.531 19138 19567 D AudioSystem: onNewServiceWithAdapter: media.audio_flinger service obtained 0xb40000758e27bad0
+11-16 22:33:29.532 19138 19567 D AudioSystem: getService: IAudioFlingerService retrieved: 0xb4000075de2970f0  IAudioFlinger cached: 0xb40000758e27bad0
+11-16 22:33:29.539 19138 19567 I AudioTrack: createTrack_l(0): AUDIO_OUTPUT_FLAG_FAST successful; frameCount 0 -> 18000
+11-16 22:33:29.605 19138 19138 D CamAp_VideoMode: [startRecording] + 
+11-16 22:33:29.607 19138 19138 I CamAp_VideoDevice2Controller: [isReadyForCapture] canCapture = true
+11-16 22:33:29.607 19138 19138 D CamAp_VideoMode: [updateVideoState] new state = STATE_PRE_RECORDING old state =STATE_PREVIEW
+11-16 22:33:29.640 19138 19138 D CamAp_VideoHelper: [configRecorderSpec] recorderSpec.isHEVC = false
+11-16 22:33:29.641 19138 19138 I longliang: getLocation locationValue=on
+11-16 22:33:29.641 19138 19138 D CamAp_LocationProvider: [current],mValid = false
+11-16 22:33:29.641 19138 19138 D CamAp_LocationProvider: [current],mValid = false
+11-16 22:33:29.641 19138 19138 D CamAp_LocationProvider: No location received yet.
+11-16 22:33:29.642 19138 19138 D CamAp_VideoHelper: [createFileName] + fileName = VID_20261116_223329_641.mp4
+11-16 22:33:29.672 19138 19138 I NXVideoStore: Opened owned pending video
+11-16 22:33:29.672 19138 19138 D CamAp_VideoMode: [modifyRecorderSpec] captureRate = 0
+11-16 22:33:29.682 19138 19138 D CamAp_NormalRecorder: [init]   filePath = java.io.FileDescriptor@c441a0  spec.captureRate = 0  spec.videoFrameRate = 0  spec.orientationHint = 90  spec.profile.videoFrameRate = 30  spec.profile.videoFrameWidth = 1920  spec.profile.videoFrameHeight = 1080
+11-16 22:33:29.723 19138 19276 D GraphicBufferSource: setting dataspace: 0x10c10000, acquired=0
+11-16 22:33:29.787 19138 19138 I CamAp_VideoDevice2Controller: [configCamera] + 
+11-16 22:33:29.787 19138 19138 I CamAp_VideoDevice2Controller: [configCamera] - 
+11-16 22:33:29.787 19138 19138 I CamAp_VideoHelper: [pauseAudioPlayback]
+11-16 22:33:29.787 19138 19138 W AudioManager: Use of stream types is deprecated for operations other than volume control
+11-16 22:33:29.787 19138 19193 D CamAp_VideoDevice2Controller: [handleMessage] what = 1
+11-16 22:33:29.787 19138 19193 D CamAp_VideoDevice2Controller: [doUpdatePreviewSurface] mPreviewSurface = Surface(name=android.graphics.SurfaceTexture@69757c0 mNativeObject=-5476376644670920736)/@0x8374533 state = CAMERA_OPENED mNeedRConfigSession = false mRecordSurface = Surface(name=null mNativeObject=-5476376644670787248)/@0xf1030f0
+11-16 22:33:29.787 19138 19138 W AudioManager: See the documentation of requestAudioFocus() for what to use instead with android.media.AudioAttributes to qualify your playback use case
+11-16 22:33:29.790 19138 19138 D CamAp_SettingManager-0: [updateModeDeviceStateToSetting] mode:VideoMode,state:recording
+11-16 22:33:29.790 19138 19138 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState83834846, mInControlling:false
+11-16 22:33:29.790 19138 19138 D CamAp_Focus-0: [updateModeDeviceState] + newState = recording,mLastModeDeviceState = previewing
+11-16 22:33:29.791 19138 19138 D CamAp_Focus-0: [isLockActive] isLockActive =  false
+11-16 22:33:29.791 19138 19138 D CamAp_FocusViewController: clearFocusUi
+11-16 22:33:29.791 19138 19138 D CamAp_Focus-0: [updateModeDeviceState] - mNeedPlayFocusSound = false,mNeedShowFocusUi = true
+11-16 22:33:29.791 19138 19138 D CamAp_Exposure-0: [updateModeDeviceState] + newState = recording,mLastModeState = previewing
+11-16 22:33:29.791 19138 19138 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState recording
+11-16 22:33:29.791 19138 19138 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState83834846
+11-16 22:33:29.791 19138 19138 D CamAp_VideoMode: Change mode device state to recording
+11-16 22:33:29.791 19138 19138 D CamAp_Flash: [onStatusChanged] + key key_video_status,value recording
+11-16 22:33:29.791 19138 19138 D CamAp_FlashRequestConfigure: [changeFlashToTorchByAeState] + needChange = true,mAeState = 4
+11-16 22:33:29.791 19138 19138 D CamAp_FlashRequestConfigure: [changeFlashToTorchByAeState] + mNeedChangeFlashModeToTorch = true
+11-16 22:33:29.791 19138 19138 D CamAp_Flash: [onStatusChanged] -
+11-16 22:33:29.791 19138 19138 D CamAp_Exposure-0: [onStatusChanged] + key key_video_status,value recording
+11-16 22:33:29.791 19138 19138 D CamAp_ExposureCaptureRequestConfigure: [changeFlashToTorchByAeState] + needChange = true,mAeState = 4,mLastConvergedState = 4
+11-16 22:33:29.791 19138 19138 D CamAp_Exposure-0: [getCurrentFlashValue] flashValue auto
+11-16 22:33:29.792 19138 19138 D CamAp_ExposureCaptureRequestConfigure: [changeFlashToTorchByAeState] - mNeedChangeFlashModeToTorch = true
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: applyAllUIVisibilityImmediately + visibility 8
+11-16 22:33:29.792 19138 19138 D CamAp_ShutterButtonManager: shutterButtonManager setVisibility=GONE,mVisibilityLocked=false
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: setUIVisibilityImmediately + module 4 visibility 0
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: configUIVisibility + module 4 visibility 0
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: setUIVisibilityImmediately + module 5 visibility 0
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: configUIVisibility + module 5 visibility 0
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: setUIVisibilityImmediately + module 8 visibility 0
+11-16 22:33:29.792 19138 19138 D CamAp_CameraAppUI: configUIVisibility + module 8 visibility 0
+11-16 22:33:29.793 19138 19138 I CamAp_VideoDevice2Controller: [startRecording] + 
+11-16 22:33:29.793 19138 19177 I CamAp_API2-Handler-0: [createCaptureRequest]+, pending time = 0ms.
+11-16 22:33:29.794 19138 19177 I CamAp_API2-Handler-0: [createCaptureRequest]-, executing time = 0ms.
+11-16 22:33:29.794 19138 19138 D CamAp_VideoDevice2Controller: configureQuickPreview mQuickPreviewKey:CaptureRequest.Key(com.mediatek.configure.setting.initrequest)
+11-16 22:33:29.794 19138 19138 D CamAp_VideoDevice2Controller: configureP2PreInit keyP2PreInit:null
+11-16 22:33:29.794 19138 19138 D CamAp_VideoDevice2Controller: configurePlatformCamera keyPlatformCamera:CaptureRequest.Key(com.mediatek.configure.setting.proprietaryRequest)
+11-16 22:33:29.794 19138 19138 D CamAp_SettingManager-0: [configCaptureRequest], mInitialized:true
+11-16 22:33:29.794 19138 19138 D CamAp_SettingAccessManager: [activeAccess], access:configCaptureRequest83834846, mInControlling:false
+11-16 22:33:29.794 19138 19138 D CamAp_EISCaptureRequestConfig: configCaptureRequest EIS to off
+11-16 22:33:29.794 19138 19138 D CamAp_Zoom-0: [onGetOverrideValue] mOverrideValue = on
+11-16 22:33:29.795 19138 19138 D CamAp_ZoomCaptureRequestConfig: [configCaptureRequest] this: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@641bd1c, mCurZoomRatio = 1.0, mDistanceRatio = 0.0 mZoomRatioSupported = true mSensorRect = Rect(0, 0 - 5184, 3880)
+11-16 22:33:29.795 19138 19138 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] before mExpectedFocusMode = 0,mCurrentFocusMode 3
+11-16 22:33:29.795 19138 19138 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] mCurrentFocusMode = 3
+11-16 22:33:29.795 19138 19138 D CamAp_AntiFlickerCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:33:29.795 19138 19138 D CamAp_TpiCaptureRequestConfig: [configCaptureRequest], value:null
+11-16 22:33:29.796 19138 19138 D CamAp_WhiteBalanceCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:33:29.796 19138 19138 D CamAp_SceneModeCaptureRequestConfig: [configCaptureRequest], scene mode:off, mDetectedSceneMode:null
+11-16 22:33:29.797 19138 19138 D CamAp_ExposureCaptureRequestConfigure: [configCaptureRequest, shutterValue null
+11-16 22:33:29.797 19138 19138 D CamAp_Exposure-0: [getCurrentFlashValue] flashValue auto
+11-16 22:33:29.797 19138 19138 D CamAp_ExposureCaptureRequestConfigure: [addBaselineCaptureKeysToRequest] mAEMode = 1,mAeLock false,exposureCompensationIndex 0
+11-16 22:33:29.797 19138 19138 D CamAp_FaceDeviceCtrl: [isNeedStart]  overrideState = false, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStart = false
+11-16 22:33:29.797 19138 19138 D CamAp_FaceDeviceCtrl: [isNeedStop]  overrideState = true, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStop = true
+11-16 22:33:29.797 19138 19138 I CamAp_FaceCaptureRequestConfig: [configCaptureRequest] stop face detection
+11-16 22:33:29.797 19138 19138 D CamAp_FlashRequestConfigure: [updateFlashMode] change flash mode to torch
+11-16 22:33:29.797 19138 19138 I CamAp_FlashRequestConfigure: [configCaptureRequest], mFlashMode = 2
+11-16 22:33:29.797 19138 19138 D CamAp_SettingAccessManager: [recycleAccess], access:configCaptureRequest83834846
+11-16 22:33:29.798 19138 19177 I CamAp_API2-Handler-0: [setRepeatingRequest]+, pending time = 1ms.
+11-16 22:33:29.799 19138 19177 I CamAp_API2-Handler-0: [setRepeatingRequest]-, executing time = 1ms.
+11-16 22:33:29.800 19138 19138 D CamAp_VideoDevice2Controller: [startRecording] - 
+11-16 22:33:29.800 19138 19138 E CamAp_VideoUI: [updateUIState] mUIState = STATE_PREVIEW new state = STATE_PRE_RECORDING
+11-16 22:33:29.801 19138 19138 D CamAp_VideoUI: [show] + mRecordingRootView = null
+11-16 22:33:29.801 19138 19138 D CamAp_VideoUI: [getView] +
+11-16 22:33:29.817 19138 19138 D CamAp_VideoUI: [getView] - 
+11-16 22:33:29.819 19138 19138 D CamAp_VideoUI: [show] - 
+11-16 22:33:29.819 19138 19138 D CamAp_VideoUI: [updateOrientation] orientation = -1 mUIState = STATE_PRE_RECORDING
+11-16 22:33:29.819 19138 19138 E CamAp_VideoUI: error orientation = -1
+11-16 22:33:29.837 19138 19138 D CamAp_CameraActivity: enableKeepScreenOn enabled true
+11-16 22:33:29.837 19138 19138 D CamAp_VideoMode: [updateVideoState] new state = STATE_RECORDING old state =STATE_PRE_RECORDING
+11-16 22:33:29.838 19138 19138 E CamAp_VideoUI: [updateUIState] mUIState = STATE_PRE_RECORDING new state = STATE_RECORDING
+11-16 22:33:29.838 19138 19138 E CamAp_VideoUI: [updateUIState] mUIState = STATE_RECORDING new state = STATE_RECORDING
+11-16 22:33:29.838 19138 19138 D CamAp_CameraAppUI: setUIEnabledImmediately + module 3 enabled true
+11-16 22:33:29.838 19138 19138 D CamAp_CameraAppUI: configUIEnabled + module 3 enabled true
+11-16 22:33:29.838 19138 19138 D CamAp_VideoMode: [startRecording] - 
+11-16 22:33:29.842 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:33:29.842 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{f249c8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:33:29.842 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:33:29.842 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{16c6b70 V.ED..... ......ID 0,0-540,960 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:33:29.843 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:29.844 19138 19138 D CamAp_CameraActivity: handleMessage what = 1 arg1 = 1
+11-16 22:33:29.844 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:29.844 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:29.844 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:29.844 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:29.844 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:29.851 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:29.872 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:29.873 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:29.873 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@dd81201
+11-16 22:33:29.874 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:29.874 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:29.874 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:29.874 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:30.176 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:30.176 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:30.176 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:30.176 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:30.176 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:30.176 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:30.184 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:30.213 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:30.215 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:30.215 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@f07ac8a
+11-16 22:33:30.215 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:30.215 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:30.215 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:30.215 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:30.277 19138 19151 D GraphicBufferSource: got buffer with new dataSpace 0x10c10000
+11-16 22:33:30.519 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:30.519 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:30.519 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:30.520 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:30.520 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:30.520 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:30.529 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:30.550 19138 19194 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:33:30.544 19138 19138 W ThermalThrottle: type=1400 audit(0.0:26657): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:33:30.558 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:30.559 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:30.559 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@5116cf
+11-16 22:33:30.559 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:30.559 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:30.559 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:30.559 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:30.868 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:30.868 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:30.868 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:30.868 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:30.869 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:30.869 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:30.876 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:30.908 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:30.910 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:30.911 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@af20f19
+11-16 22:33:30.911 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:30.911 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:30.912 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:30.912 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:31.215 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:31.216 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:31.216 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:31.216 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:31.217 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:31.217 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:31.228 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:31.265 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:31.267 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:31.268 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@22bda42
+11-16 22:33:31.268 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:31.268 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:31.268 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:31.268 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:31.491 19138 19177 D CamAp_FocusCaptureRequestConfigure: [notifyFocusStateChanged] mLastResultAFState 2,afState 1
+11-16 22:33:31.492 19138 19193 D CamAp_Focus-0: [handleMessage] msg.what = 2
+11-16 22:33:31.492 19138 19138 D CamAp_Exposure-0: [onStatusChanged] + key key_focus_state,value PASSIVE_SCAN
+11-16 22:33:31.493 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate] passive focus start with state PASSIVE_SCAN , mNeedShowFocusUi true
+11-16 22:33:31.493 19138 19138 D CamAp_Focus-0: [isLockActive] isLockActive =  false
+11-16 22:33:31.493 19138 19138 D CamAp_FocusView: [isActiveFocusRunning] mState =  STATE_IDLE
+11-16 22:33:31.494 19138 19138 D CamAp_FocusViewController: clearFocusUi
+11-16 22:33:31.495 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView view = com.mediatek.camera.feature.setting.focus.FocusView{a2e30f9 I.E...... .......D 142,252-399,509 #7f0900bc app:id/focus_view}
+11-16 22:33:31.495 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 10
+11-16 22:33:31.496 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 20
+11-16 22:33:31.496 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView remove success
+11-16 22:33:31.496 19138 19138 D CamAp_PreviewFrameLayout: registerView child = com.mediatek.camera.feature.setting.focus.FocusView{a2e30f9 I.E...... .......D 142,252-399,509 #7f0900bc app:id/focus_view} priority 20
+11-16 22:33:31.497 19138 19138 D CamAp_FocusViewController: hasMultiAFData result = false
+11-16 22:33:31.497 19138 19138 D CamAp_FocusViewController: [showPassiveFocusAtCenter]
+11-16 22:33:31.498 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate]-
+11-16 22:33:31.498 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] enter, focusState = PASSIVE_SCAN, mWaitFocusState = WAIT_NOTHING
+11-16 22:33:31.499 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] mIsEnable is false, ignore this time
+11-16 22:33:31.513 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:33:31.513 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{f249c8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:33:31.513 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:33:31.513 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{16c6b70 V.ED..... ......ID 0,0-540,960 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:33:31.572 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:31.573 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:31.573 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:31.573 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:31.573 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:31.573 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:31.582 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:31.619 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:31.620 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:31.621 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@8beff54
+11-16 22:33:31.621 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:31.621 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:31.621 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:31.621 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:31.923 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:31.924 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:31.924 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:31.924 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:31.924 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:31.924 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:31.932 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:31.954 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:31.956 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:31.956 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@4318331
+11-16 22:33:31.956 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:31.956 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:31.956 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:31.956 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:32.258 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:32.259 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:32.259 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:32.259 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:32.259 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:32.259 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:32.266 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:32.293 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:32.295 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:32.295 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@a5c2fa
+11-16 22:33:32.296 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:32.296 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:32.296 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:32.296 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:32.380 19138 19177 D CamAp_FocusCaptureRequestConfigure: [notifyFocusStateChanged] mLastResultAFState 1,afState 2
+11-16 22:33:32.380 19138 19193 D CamAp_Focus-0: [handleMessage] msg.what = 2
+11-16 22:33:32.394 19138 19138 D CamAp_Exposure-0: [onStatusChanged] + key key_focus_state,value PASSIVE_FOCUSED
+11-16 22:33:32.394 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate] passive focus done with state PASSIVE_FOCUSED
+11-16 22:33:32.394 19138 19138 D CamAp_Focus-0: [isLockActive] isLockActive =  false
+11-16 22:33:32.394 19138 19138 D CamAp_FocusView: [isActiveFocusRunning] mState =  STATE_PASSIVE_FOCUSING
+11-16 22:33:32.395 19138 19138 D CamAp_FocusView: [isPassiveFocusRunning] mState =  STATE_PASSIVE_FOCUSING
+11-16 22:33:32.395 19138 19138 D CamAp_FocusViewController: hasMultiAFData result = false
+11-16 22:33:32.395 19138 19138 D CamAp_FocusView: [isPassiveFocusRunning] mState =  STATE_PASSIVE_FOCUSING
+11-16 22:33:32.395 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate]-
+11-16 22:33:32.395 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] enter, focusState = PASSIVE_FOCUSED, mWaitFocusState = WAIT_NOTHING
+11-16 22:33:32.395 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] mIsEnable is false, ignore this time
+11-16 22:33:32.598 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:32.599 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:32.599 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:32.599 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:32.600 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:32.600 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:32.609 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:32.639 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:32.641 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:32.642 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@f93494c
+11-16 22:33:32.642 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:32.642 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:32.642 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:32.642 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:32.837 19138 19138 D CamAp_FocusView: [Disappear run +] mState STATE_PASSIVE_FOCUSING
+11-16 22:33:32.848 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:33:32.849 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{f249c8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:33:32.849 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:33:32.849 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{16c6b70 V.ED..... ........ 0,0-540,960 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:33:32.944 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:32.944 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:32.944 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:32.944 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:32.945 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:32.945 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:32.955 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:32.989 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:32.992 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:32.992 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@765ce49
+11-16 22:33:32.993 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:32.993 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:32.993 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:32.993 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:33.296 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:33.296 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:33.297 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:33.297 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:33.297 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:33.297 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:33.307 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:33.347 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:33.348 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:33.349 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@f3b46b2
+11-16 22:33:33.349 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:33.349 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:33.349 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:33.349 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:33.651 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:33.652 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:33.652 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:33.652 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:33.653 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:33.653 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:33.665 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:33.705 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:33.708 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:33.709 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@e82fb57
+11-16 22:33:33.709 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:33.710 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:33.710 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:33.710 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:34.013 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:34.014 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:34.014 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:34.014 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:34.015 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:34.015 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:34.027 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:34.056 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:34.058 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:34.058 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@cbb67c8
+11-16 22:33:34.059 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:34.059 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:34.059 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:34.059 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:34.361 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:34.362 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:34.362 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:34.362 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:34.362 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:34.363 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:34.373 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:34.418 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:34.419 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:34.420 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@b1b5755
+11-16 22:33:34.420 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:34.420 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:34.420 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:34.420 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:34.444 19138 19271 D AidlBufferPool: bufferpool2 0xb4000073fe272068 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/72 (fetch/transfer)
+11-16 22:33:34.445 19138 19271 D AidlBufferPoolAcc: evictor expired: 1, evicted: 1
+11-16 22:33:34.725 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:34.725 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:34.725 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:34.725 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:34.725 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:34.725 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:34.736 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:34.775 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:34.777 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:34.777 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@a79ee0e
+11-16 22:33:34.778 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:34.778 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:34.778 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:34.778 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:35.081 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:35.082 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:35.082 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:35.082 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:35.083 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:35.083 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:35.095 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:35.132 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:35.133 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:35.134 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@556ceb1
+11-16 22:33:35.134 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:35.134 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:35.134 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:35.134 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:35.437 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:35.437 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:35.437 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:35.437 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:35.437 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:35.438 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:35.445 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:35.479 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:35.481 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:35.481 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@976f07a
+11-16 22:33:35.499 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:35.499 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:35.499 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:35.499 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:35.552 19138 19138 W ThermalThrottle: type=1400 audit(0.0:26660): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:33:35.556 19138 19194 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:33:35.801 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:35.802 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:35.802 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:35.802 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:35.803 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:35.803 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:35.816 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:35.843 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:35.845 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:35.845 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@89f9cff
+11-16 22:33:35.857 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:35.857 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:35.857 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:35.857 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:36.159 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:36.159 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:36.159 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:36.160 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:36.160 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:36.160 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:36.170 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:36.207 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:36.209 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:36.210 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@e6fc5d0
+11-16 22:33:36.210 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:36.210 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:36.210 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:36.210 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:36.514 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:36.514 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:36.514 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:36.515 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:36.515 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:36.515 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:36.527 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:36.556 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:36.558 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:36.558 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@b0143d
+11-16 22:33:36.559 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:36.559 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:36.559 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:36.559 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:36.868 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:36.868 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:36.868 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:36.868 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:36.869 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:36.869 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:36.878 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:36.914 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:36.918 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:36.918 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@7005256
+11-16 22:33:36.919 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:36.919 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:36.919 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:36.920 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:37.222 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:37.223 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:37.223 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:37.223 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:37.224 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:37.224 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:37.234 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:37.269 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:37.271 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:37.271 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@44d0feb
+11-16 22:33:37.271 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:37.271 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:37.271 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:37.271 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:37.575 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:37.575 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:37.575 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:37.575 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:37.576 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:37.576 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:37.586 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:37.628 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:37.629 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:37.630 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@4d9138c
+11-16 22:33:37.630 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:37.630 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:37.630 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:37.630 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:37.933 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:37.933 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:37.933 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:37.933 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:37.933 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:37.933 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:37.942 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:37.973 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:37.974 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:37.975 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@b5e789
+11-16 22:33:37.975 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:37.975 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:37.975 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:37.976 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:38.278 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:38.279 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:38.279 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:38.279 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:38.279 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:38.280 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:38.289 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:38.321 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:38.323 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:38.323 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@c9f92f2
+11-16 22:33:38.323 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:38.323 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:38.323 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:38.323 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:38.625 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:38.626 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:38.626 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:38.626 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:38.626 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:38.626 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:38.634 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:38.663 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:38.665 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:38.665 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@d4e97
+11-16 22:33:38.666 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:38.666 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:38.666 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:38.666 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:38.968 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:38.969 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:38.969 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:38.969 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:38.970 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:38.970 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:38.982 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:39.022 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:39.025 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:39.025 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@237c608
+11-16 22:33:39.025 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:39.025 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:39.026 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:39.026 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:39.328 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:39.329 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:39.329 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:39.329 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:39.329 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:39.329 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:39.336 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:39.358 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:39.359 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:39.359 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@1713495
+11-16 22:33:39.360 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:39.360 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:39.360 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:39.360 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:39.662 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:39.663 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:39.663 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:39.663 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:39.664 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:39.664 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:39.675 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:39.714 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:39.717 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:39.717 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@7206e4e
+11-16 22:33:39.718 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:39.718 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:39.718 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:39.718 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:40.021 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:40.022 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:40.022 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:40.022 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:40.022 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:40.022 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:40.033 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:40.060 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:40.062 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:40.062 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@179a503
+11-16 22:33:40.063 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:40.063 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:40.063 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:40.063 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:40.365 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:40.366 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:40.366 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:40.366 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:40.366 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:40.366 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:40.378 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:40.420 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:40.423 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:40.423 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@fba7944
+11-16 22:33:40.424 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:40.424 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:40.424 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:40.424 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:40.556 19138 19138 W ThermalThrottle: type=1400 audit(0.0:26663): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:33:40.562 19138 19194 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:33:40.726 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:40.727 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:40.727 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:40.727 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:40.727 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:40.727 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:40.733 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:40.761 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:40.764 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:40.764 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@196a761
+11-16 22:33:40.764 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:40.765 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:40.765 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:40.765 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:40.953 19138 19138 I CamAp_VideoMode: [mStopRecordingListener] click video state = STATE_RECORDING
+11-16 22:33:40.954 19138 19193 D CamAp_VideoMode: [handleMessage] msg = 1
+11-16 22:33:40.954 19138 19193 D CamAp_VideoMode: [stopRecording]+ VideoState = STATE_RECORDING
+11-16 22:33:40.954 19138 19193 D CamAp_VideoMode: [updateVideoState] new state = STATE_PRE_SAVING old state =STATE_RECORDING
+11-16 22:33:40.954 19138 19193 D CamAp_CameraAppUI: applyAllUIEnabled + enabled false
+11-16 22:33:40.955 19138 19193 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:33:40.955 19138 19138 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:33:40.955 19138 19138 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:33:40.957 19138 19193 E CamAp_VideoUI: [updateUIState] mUIState = STATE_RECORDING new state = STATE_PREVIEW
+11-16 22:33:40.958 19138 19193 D CamAp_Flash: [onStatusChanged] + key key_video_status,value preview
+11-16 22:33:40.958 19138 19193 D CamAp_FlashRequestConfigure: [changeFlashToTorchByAeState] + needChange = false,mAeState = 2
+11-16 22:33:40.958 19138 19193 D CamAp_FlashRequestConfigure: [changeFlashToTorchByAeState] - mNeedChangeFlashModeToTorch = false
+11-16 22:33:40.958 19138 19193 D CamAp_Flash: [onStatusChanged] -
+11-16 22:33:40.958 19138 19193 D CamAp_Exposure-0: [onStatusChanged] + key key_video_status,value preview
+11-16 22:33:40.958 19138 19193 D CamAp_ExposureCaptureRequestConfigure: [changeFlashToTorchByAeState] + needChange = false,mAeState = 2,mLastConvergedState = 2
+11-16 22:33:40.958 19138 19193 D CamAp_ExposureCaptureRequestConfigure: [changeFlashToTorchByAeState] - mNeedChangeFlashModeToTorch = false
+11-16 22:33:40.959 19138 19193 I CamAp_VideoDevice2Controller: [stopRecording] +
+11-16 22:33:40.959 19138 19193 I CamAp_SoundPlaybackImpl: [play] play sound with resourceId 2131623946,volume 100.0
+11-16 22:33:40.959 19138 19193 I SoundPool: volume l=100.000000 r=100.000000 out of (0.f, 1.f) bounds, using 1.f
+11-16 22:33:40.965 19138 19193 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 22:33:40.967 19138 19193 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 22:33:40.975 19138 19193 D CamAp_VideoDevice2Controller: AVAILABLE_RECORD_STATES support value is 0
+11-16 22:33:40.975 19138 19193 D CamAp_VideoDevice2Controller: AVAILABLE_RECORD_STATES support value is 1
+11-16 22:33:40.975 19138 19193 D CamAp_VideoDevice2Controller: AVAILABLE_RECORD_STATES support value is 0
+11-16 22:33:40.975 19138 19193 D CamAp_VideoDevice2Controller: AVAILABLE_RECORD_STATES support value is 1
+11-16 22:33:40.976 19138 19177 I CamAp_API2-Handler-0: [setRepeatingRequest]+, pending time = 0ms.
+11-16 22:33:40.978 19138 19177 I CamAp_API2-Handler-0: [setRepeatingRequest]-, executing time = 2ms.
+11-16 22:33:40.979 19138 19193 D CamAp_VideoDevice2Controller: [stopRecording] -
+11-16 22:33:40.979 19138 19193 D CamAp_CameraActivity: enableKeepScreenOn enabled true
+11-16 22:33:40.979 19138 19193 D CamAp_CameraAppUI: applyAllUIVisibility + visibility 0
+11-16 22:33:40.979 19138 19193 D CamAp_CameraAppUI: applyAllUIVisibility -
+11-16 22:33:40.979 19138 19193 I CamAp_VideoMode: [stopRecording] media recorder stop + 
+11-16 22:33:40.990 19138 19138 D CamAp_CameraActivity: handleMessage what = 1 arg1 = 1
+11-16 22:33:40.990 19138 19138 D CamAp_CameraAppUI: handleMessage what =  0,isNeedHideShutterView=false
+11-16 22:33:40.991 19138 19138 D CamAp_ShutterButtonManager: shutterButtonManager setVisibility=VISIBLE,mVisibilityLocked=false
+11-16 22:33:40.991 19138 19138 D CamAp_CameraAppUI: handleMessage what =  4,isNeedHideShutterView=false
+11-16 22:33:41.007 19138 19138 D CamAp_ShutterRootLayout: onLayout() = falsel = 0  t = 821 r = 540 b = 977
+11-16 22:33:41.008 19138 19138 W CamAp_ShutterRootLayout: doShutterAnimation whichShutter=1
+11-16 22:33:41.052 19138 19138 D CamAp_VideoMode: MediaRecorder =android.media.MediaRecorder@98ba83fwhat = 536871912 extra = -1011
+11-16 22:33:41.067 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:41.067 19138 19160 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:41.067 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:41.068 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:41.068 19138 19160 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:41.068 19138 19160 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:41.077 19138 19160 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:41.100 19138 19160 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:41.101 19138 19160 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:41.102 19138 19160 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@fff1936
+11-16 22:33:41.102 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:41.102 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:41.102 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:41.102 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:41.195 19138 19138 D CamAp_VideoMode: MediaRecorder =android.media.MediaRecorder@98ba83fwhat = 268436456 extra = -1011
+11-16 22:33:41.195 19138 19138 D CamAp_VideoMode: [stopRecording]+ VideoState = STATE_PRE_SAVING
+11-16 22:33:41.196 19138 19138 D CamAp_CameraAppUI: applyAllUIEnabledImmediately + enabled true
+11-16 22:33:41.197 19138 19138 D CamAp_ThumbnailViewManager: [setEnabled] enabled = true
+11-16 22:33:41.197 19138 19138 D CamAp_VideoMode: [stopRecording] -
+11-16 22:33:41.276 19138 19212 W GraphicBufferSource: onFrameAvailable: EOS is sent, ignoring frame
+11-16 22:33:41.346 19138 19193 I CamAp_VideoMode: [stopRecording] media recorder stop - 
+11-16 22:33:41.346 19138 19193 D CamAp_VideoMode: [updateVideoState] new state = STATE_SAVING old state =STATE_PRE_SAVING
+11-16 22:33:41.350 19138 19193 D CamAp_MediaSaver: [addSaveRequest]+, the queue number is = 0mSaveTask:null
+11-16 22:33:41.350 19138 19193 D CamAp_MediaSaver: [SaveTask]onPreExcute.
+11-16 22:33:41.350 19138 19193 D CamAp_MediaSaver: [addRequest]execute save AsyncTask.
+11-16 22:33:41.351 19138 19160 D CamAp_MediaSaver: [SaveTask]doInBackground+, queue is empty = false
+11-16 22:33:41.351 19138 19193 D CamAp_MediaSaver: [addRequest]-, the queue number is = 1
+11-16 22:33:41.351 19138 19193 D CamAp_CameraActivity: enableKeepScreenOn enabled false
+11-16 22:33:41.351 19138 19193 I CamAp_VideoDevice2Controller: [repeatingPreview] + with needConfigBuiler true
+11-16 22:33:41.351 19138 19138 D CamAp_CameraActivity: handleMessage what = 1 arg1 = 0
+11-16 22:33:41.351 19138 19177 I CamAp_API2-Handler-0: [createCaptureRequest]+, pending time = 0ms.
+11-16 22:33:41.353 19138 19177 I CamAp_API2-Handler-0: [createCaptureRequest]-, executing time = 2ms.
+11-16 22:33:41.354 19138 19193 D CamAp_VideoDevice2Controller: configureQuickPreview mQuickPreviewKey:CaptureRequest.Key(com.mediatek.configure.setting.initrequest)
+11-16 22:33:41.354 19138 19193 D CamAp_VideoDevice2Controller: configureP2PreInit keyP2PreInit:null
+11-16 22:33:41.354 19138 19193 D CamAp_VideoDevice2Controller: configurePlatformCamera keyPlatformCamera:CaptureRequest.Key(com.mediatek.configure.setting.proprietaryRequest)
+11-16 22:33:41.354 19138 19193 D CamAp_SettingManager-0: [configCaptureRequest], mInitialized:true
+11-16 22:33:41.354 19138 19193 D CamAp_SettingAccessManager: [activeAccess], access:configCaptureRequest83834846, mInControlling:false
+11-16 22:33:41.354 19138 19193 D CamAp_EISCaptureRequestConfig: configCaptureRequest EIS to off
+11-16 22:33:41.354 19138 19193 D CamAp_Zoom-0: [onGetOverrideValue] mOverrideValue = on
+11-16 22:33:41.355 19138 19193 D CamAp_ZoomCaptureRequestConfig: [configCaptureRequest] this: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@641bd1c, mCurZoomRatio = 1.0, mDistanceRatio = 0.0 mZoomRatioSupported = true mSensorRect = Rect(0, 0 - 5184, 3880)
+11-16 22:33:41.355 19138 19193 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] before mExpectedFocusMode = 0,mCurrentFocusMode 3
+11-16 22:33:41.355 19138 19193 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] mCurrentFocusMode = 3
+11-16 22:33:41.355 19138 19193 D CamAp_AntiFlickerCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:33:41.355 19138 19193 D CamAp_TpiCaptureRequestConfig: [configCaptureRequest], value:null
+11-16 22:33:41.355 19138 19193 D CamAp_WhiteBalanceCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:33:41.355 19138 19193 D CamAp_SceneModeCaptureRequestConfig: [configCaptureRequest], scene mode:off, mDetectedSceneMode:null
+11-16 22:33:41.355 19138 19193 D CamAp_ExposureCaptureRequestConfigure: [configCaptureRequest, shutterValue null
+11-16 22:33:41.356 19138 19193 D CamAp_Exposure-0: [getCurrentFlashValue] flashValue auto
+11-16 22:33:41.356 19138 19193 D CamAp_ExposureCaptureRequestConfigure: [addBaselineCaptureKeysToRequest] mAEMode = 2,mAeLock false,exposureCompensationIndex 0
+11-16 22:33:41.356 19138 19193 D CamAp_FaceDeviceCtrl: [isNeedStart]  overrideState = false, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStart = false
+11-16 22:33:41.356 19138 19193 D CamAp_FaceDeviceCtrl: [isNeedStop]  overrideState = true, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStop = true
+11-16 22:33:41.356 19138 19193 I CamAp_FaceCaptureRequestConfig: [configCaptureRequest] stop face detection
+11-16 22:33:41.356 19138 19193 I CamAp_FlashRequestConfigure: [configCaptureRequest], mFlashMode = 0
+11-16 22:33:41.356 19138 19193 D CamAp_SettingAccessManager: [recycleAccess], access:configCaptureRequest83834846
+11-16 22:33:41.357 19138 19177 I CamAp_API2-Handler-0: [setRepeatingRequest]+, pending time = 1ms.
+11-16 22:33:41.360 19138 19177 I CamAp_API2-Handler-0: [setRepeatingRequest]-, executing time = 3ms.
+11-16 22:33:41.360 19138 19193 D CamAp_VideoDevice2Controller: [repeatingPreview] - 
+11-16 22:33:41.360 19138 19193 D CamAp_SettingManager-0: [updateModeDeviceStateToSetting] mode:VideoMode,state:previewing
+11-16 22:33:41.361 19138 19193 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState83834846, mInControlling:false
+11-16 22:33:41.361 19138 19193 D CamAp_Focus-0: [updateModeDeviceState] + newState = previewing,mLastModeDeviceState = recording
+11-16 22:33:41.361 19138 19193 D CamAp_Focus-0: [isLockActive] isLockActive =  false
+11-16 22:33:41.361 19138 19193 D CamAp_FocusCaptureRequestConfigure: getCurrentFocusMode continuous-video
+11-16 22:33:41.361 19138 19193 D CamAp_FocusCaptureRequestConfigure: getCurrentFocusMode continuous-video
+11-16 22:33:41.361 19138 19193 D CamAp_Focus-0: [isContinuousFocusMode] true
+11-16 22:33:41.361 19138 19193 D CamAp_Focus-0: [updateModeDeviceState] - mNeedPlayFocusSound = true,mNeedShowFocusUi = true
+11-16 22:33:41.361 19138 19193 D CamAp_Exposure-0: [updateModeDeviceState] + newState = previewing,mLastModeState = recording
+11-16 22:33:41.361 19138 19193 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState previewing
+11-16 22:33:41.361 19138 19193 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState83834846
+11-16 22:33:41.361 19138 19193 D CamAp_CameraAppUI: applyAllUIEnabled + enabled true
+11-16 22:33:41.361 19138 19193 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:33:41.361 19138 19193 D CamAp_VideoMode: [stopRecording] -
+11-16 22:33:41.363 19138 19138 D CamAp_VideoMode: Change mode device state to previewing
+11-16 22:33:41.363 19138 19138 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:33:41.363 19138 19138 D CamAp_ThumbnailViewManager: [setEnabled] enabled = true
+11-16 22:33:41.379 19138 19276 W GraphicBufferSource: onFrameAvailable: EOS is sent, ignoring frame
+11-16 22:33:41.382 19138 19177 I CamAp_SoundPlaybackImpl: init
+11-16 22:33:41.382 19138 19177 D CamAp_CameraAppUI: onPreviewStarted previewCameraId = 0
+11-16 22:33:41.382 19138 19177 D CamAp_ModePickerManager: onPreviewStarted  previewCameraId 0
+11-16 22:33:41.397 19138 19138 D CamAp_AnimationManager: End animation type: TYPE_SWITCH_CAMERA
+11-16 22:33:41.398 19138 19138 D CamAp_AnimationManager: End animation type: TYPE_SWITCH_MODE
+11-16 22:33:41.398 19138 19138 D CamAp_TextureViewController: removeTopSurface size = 0
+11-16 22:33:41.404 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:41.405 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:41.405 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:41.406 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:41.406 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:41.406 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:41.411 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=34, orientation=0, dateTaken=1794842791965, uri=content://media/external/file/34, mediaType=1, filePath=/storage/emulated/0/DCIM/Camera/IMG_20261116_222631_992.jpg)
+11-16 22:33:41.431 19138 19644 D CamAp_BitmapCreator: get bitmap from exif thumbnail
+11-16 22:33:41.431 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/images/media/34
+11-16 22:33:41.431 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@61e3be6
+11-16 22:33:41.431 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:41.431 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:41.431 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:41.431 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:41.474 19138 19276 W GraphicBufferSource: onFrameAvailable: EOS is sent, ignoring frame
+11-16 22:33:41.484 19138 19160 I NXVideoStore: Published owned video through normal MediaStore
+11-16 22:33:41.485 19138 19160 D CamAp_VideoMode: [onFileSaved] uri = content://media/external_primary/video/media/35
+11-16 22:33:41.578 19138 19276 W GraphicBufferSource: onFrameAvailable: EOS is sent, ignoring frame
+11-16 22:33:41.676 19138 19212 W GraphicBufferSource: onFrameAvailable: EOS is sent, ignoring frame
+11-16 22:33:41.732 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:41.741 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:41.741 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:41.742 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:41.742 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:41.742 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:41.752 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:41.779 19138 19212 W GraphicBufferSource: onFrameAvailable: EOS is sent, ignoring frame
+11-16 22:33:41.802 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:41.802 19138 19160 D CamAp_VideoMode: [updateVideoState] new state = STATE_PREVIEW old state =STATE_SAVING
+11-16 22:33:41.802 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:41.804 19138 19160 D CamAp_MediaSaver: [SaveTask] doInBackground-
+11-16 22:33:41.806 19138 19138 D CamAp_OnScreenHintManager: hideScreenHint type = TYPE_ALWAYS_BOTTOM string = null
+11-16 22:33:41.994 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:41.994 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@1d2abed
+11-16 22:33:41.994 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:41.994 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:41.994 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:41.994 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:42.297 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:42.298 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:42.299 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:42.299 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:42.299 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:42.300 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:42.309 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:42.326 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:42.327 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@7924b7a
+11-16 22:33:42.327 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:42.327 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:42.327 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:42.327 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:42.629 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:42.630 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:42.630 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:42.630 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:42.630 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:42.630 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:42.641 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:42.653 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:42.654 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@f58a8a3
+11-16 22:33:42.654 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:42.654 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:42.654 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:42.654 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:42.896 19138 19177 D CamAp_FocusCaptureRequestConfigure: [notifyFocusStateChanged] mLastResultAFState 2,afState 1
+11-16 22:33:42.896 19138 19193 D CamAp_Focus-0: [handleMessage] msg.what = 2
+11-16 22:33:42.900 19138 19138 D CamAp_Exposure-0: [onStatusChanged] + key key_focus_state,value PASSIVE_SCAN
+11-16 22:33:42.901 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate] passive focus start with state PASSIVE_SCAN , mNeedShowFocusUi true
+11-16 22:33:42.901 19138 19138 D CamAp_Focus-0: [isLockActive] isLockActive =  false
+11-16 22:33:42.901 19138 19138 D CamAp_FocusView: [isActiveFocusRunning] mState =  STATE_IDLE
+11-16 22:33:42.902 19138 19138 D CamAp_FocusViewController: clearFocusUi
+11-16 22:33:42.903 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView view = com.mediatek.camera.feature.setting.focus.FocusView{a2e30f9 I.E...... .......D 142,252-399,509 #7f0900bc app:id/focus_view}
+11-16 22:33:42.903 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 10
+11-16 22:33:42.903 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView While loop priority = 20
+11-16 22:33:42.904 19138 19138 D CamAp_PreviewFrameLayout: unRegisterView remove success
+11-16 22:33:42.904 19138 19138 D CamAp_PreviewFrameLayout: registerView child = com.mediatek.camera.feature.setting.focus.FocusView{a2e30f9 I.E...... .......D 142,252-399,509 #7f0900bc app:id/focus_view} priority 20
+11-16 22:33:42.904 19138 19138 D CamAp_FocusViewController: hasMultiAFData result = false
+11-16 22:33:42.904 19138 19138 D CamAp_FocusViewController: [showPassiveFocusAtCenter]
+11-16 22:33:42.906 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate]-
+11-16 22:33:42.907 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] enter, focusState = PASSIVE_SCAN, mWaitFocusState = WAIT_NOTHING
+11-16 22:33:42.907 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] mIsEnable is false, ignore this time
+11-16 22:33:42.921 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:33:42.921 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{f249c8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:33:42.921 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:33:42.922 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{16c6b70 V.ED..... ......ID 0,0-540,960 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:33:42.957 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:42.958 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:42.958 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:42.958 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:42.958 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:42.958 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:42.966 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:42.976 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:42.976 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@40c9091
+11-16 22:33:42.976 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:42.976 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:42.976 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:42.976 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:43.277 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:43.278 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:43.278 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:43.278 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:43.279 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:43.279 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:43.288 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:43.300 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:43.301 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@d1083ce
+11-16 22:33:43.301 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:43.301 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:43.301 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:43.301 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:43.608 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:43.609 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:43.609 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:43.609 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:43.609 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:43.609 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:43.621 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:43.634 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:43.634 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@a1670e7
+11-16 22:33:43.635 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:43.635 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:43.635 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:43.635 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:43.888 19138 19177 D CamAp_FocusCaptureRequestConfigure: [notifyFocusStateChanged] mLastResultAFState 1,afState 2
+11-16 22:33:43.888 19138 19193 D CamAp_Focus-0: [handleMessage] msg.what = 2
+11-16 22:33:43.902 19138 19138 D CamAp_Exposure-0: [onStatusChanged] + key key_focus_state,value PASSIVE_FOCUSED
+11-16 22:33:43.902 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate] passive focus done with state PASSIVE_FOCUSED
+11-16 22:33:43.902 19138 19138 D CamAp_Focus-0: [isLockActive] isLockActive =  false
+11-16 22:33:43.902 19138 19138 D CamAp_FocusView: [isActiveFocusRunning] mState =  STATE_PASSIVE_FOCUSING
+11-16 22:33:43.902 19138 19138 D CamAp_FocusView: [isPassiveFocusRunning] mState =  STATE_PASSIVE_FOCUSING
+11-16 22:33:43.902 19138 19138 D CamAp_FocusViewController: hasMultiAFData result = false
+11-16 22:33:43.902 19138 19138 D CamAp_FocusView: [isPassiveFocusRunning] mState =  STATE_PASSIVE_FOCUSING
+11-16 22:33:43.902 19138 19138 D CamAp_Focus-0: [onFocusStateUpdate]-
+11-16 22:33:43.903 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] enter, focusState = PASSIVE_FOCUSED, mWaitFocusState = WAIT_NOTHING
+11-16 22:33:43.903 19138 19138 D CamAp_FaceViewCtrl: [updateFacesViewByFocus] mIsEnable is false, ignore this time
+11-16 22:33:43.938 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:43.938 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:43.938 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:43.939 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:43.939 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:43.939 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:43.947 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:43.959 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:43.959 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@695b4f5
+11-16 22:33:43.960 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:43.960 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:43.960 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:43.960 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:44.263 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:44.263 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:44.263 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:44.264 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:44.264 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:44.264 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:44.276 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:44.285 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:44.285 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@cd138e2
+11-16 22:33:44.292 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:44.293 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:44.293 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:44.293 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:44.345 19138 19138 D CamAp_FocusView: [Disappear run +] mState STATE_PASSIVE_FOCUSING
+11-16 22:33:44.356 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:33:44.356 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{f249c8b G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:33:44.356 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:33:44.356 19138 19138 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{16c6b70 V.ED..... ........ 0,0-540,960 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:33:44.597 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:44.598 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:44.598 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:44.598 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:44.598 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:44.598 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:44.607 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:44.623 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:44.624 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@303ceeb
+11-16 22:33:44.624 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:44.624 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:44.624 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:44.624 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:44.926 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:44.927 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:44.927 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:44.927 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:44.927 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:44.927 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:44.936 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:44.948 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:44.949 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@629f460
+11-16 22:33:44.949 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:44.949 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:44.949 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:44.949 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:45.251 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:45.251 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:45.252 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:45.252 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:45.252 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:45.252 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:45.263 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:45.275 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:45.276 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@a8db651
+11-16 22:33:45.276 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:45.276 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:45.276 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:45.276 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:45.564 19138 19138 W ThermalThrottle: type=1400 audit(0.0:26664): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:33:45.569 19138 19194 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:33:45.578 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:45.579 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:45.579 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:45.579 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:45.579 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:45.580 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:45.590 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:45.604 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:45.605 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@55ae8e
+11-16 22:33:45.605 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:45.605 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:45.606 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:45.606 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:45.909 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:45.910 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:45.910 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:45.910 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:45.911 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:45.911 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:45.922 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:45.938 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:45.938 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@19adca7
+11-16 22:33:45.938 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:45.938 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:45.938 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:45.939 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:46.241 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:46.242 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:46.242 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:46.242 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:46.242 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:46.243 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:46.254 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:46.270 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:46.270 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@b3baaec
+11-16 22:33:46.270 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:46.270 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:46.271 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:46.271 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail
+11-16 22:33:46.574 19138 19138 D CamAp_ThumbnailViewManager: [cancelLoadThumbnail]...
+11-16 22:33:46.574 19138 19644 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:33:46.574 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:33:46.574 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:33:46.575 19138 19644 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:33:46.575 19138 19644 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:33:46.585 19138 19644 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=Media(id=35, orientation=90, dateTaken=1794843221000, uri=content://media/external/file/35, mediaType=3, filePath=/storage/emulated/0/DCIM/Camera/VID_20261116_223329_641.mp4)
+11-16 22:33:46.598 19138 19644 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground] notifyNewMedia uri:content://media/external/video/media/35
+11-16 22:33:46.598 19138 19644 D CamAp_ThumbnailViewManager: getLastBitmapFromDatabase bitmap = android.graphics.Bitmap@ede2f6d
+11-16 22:33:46.598 19138 19138 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:33:46.598 19138 19138 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:33:46.598 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:33:46.598 19138 19138 D CamAp_ThumbnailViewManager: [updateThumbnailView] set created thumbnail

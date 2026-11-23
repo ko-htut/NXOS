@@ -1,0 +1,36 @@
+Class #12974            -
+  Class descriptor  : 'Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;)
+      name          : 'bindableIcons'
+      type          : 'Ljava/util/List;'
+      access        : 0x0011 (PUBLIC FINAL)
+  Direct methods    -
+    #0              : (in Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;)
+      name          : '<init>'
+      type          : '(Lcom/android/systemui/statusbar/pipeline/satellite/ui/DeviceBasedSatelliteBindableIcon;Lcom/android/systemui/statusbar/pipeline/mobile/ui/StackedMobileBindableIcon;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 2
+      insns size    : 14 16-bit code units
+58a264:                                        |[58a264] com.android.systemui.statusbar.pipeline.icons.shared.BindableIconsRegistryImpl.<init>:(Lcom/android/systemui/statusbar/pipeline/satellite/ui/DeviceBasedSatelliteBindableIcon;Lcom/android/systemui/statusbar/pipeline/mobile/ui/StackedMobileBindableIcon;)V
+58a274: 7010 f3d4 0000                         |0000: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@d4f3
+58a27a: 2420 4e54 2100                         |0003: filled-new-array {v1, v2}, [Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon; // type@544e
+58a280: 0c01                                   |0006: move-result-object v1
+58a282: 7110 f2d7 0100                         |0007: invoke-static {v1}, Lkotlin/collections/CollectionsKt__CollectionsKt;.listOf:([Ljava/lang/Object;)Ljava/util/List; // method@d7f2
+58a288: 0c01                                   |000a: move-result-object v1
+58a28a: 5b01 07bb                              |000b: iput-object v1, v0, Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;.bindableIcons:Ljava/util/List; // field@bb07
+58a28e: 0e00                                   |000d: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+  Virtual methods   -
+  source_file_idx   : 46797 (go/retraceme 730117cc0386cc2d7fc4302a1e4b05da9598a00a6a6040a3eb69aec8b8baa50d)
+

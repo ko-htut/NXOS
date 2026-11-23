@@ -1,0 +1,25 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android": "17",
+  "installed": "Performing Streamed Install\nSuccess",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 228\nWaitTime: 230\nComplete",
+  "installed_sha256": "14bc0286eb9507a497a009b8d78504015109eeadac8b5f82014fe6bf26c63cf9",
+  "app_foreground": true,
+  "visible_labels": [
+    "Beauty",
+    "Camera mode",
+    "Has Content",
+    "Photo",
+    "PhotoMode is previewing",
+    "Video",
+    "flash on"
+  ],
+  "camera_id": "0",
+  "error": "('Night', 'shutter_text', 0)",
+  "capture_evidence": [
+    "11-20 02:18:15.889 22947 22947 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:18:15.891 22947 22947 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:18:15.896 22947 22947 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:18:15.897 22947 22947 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2"
+  ]
+}

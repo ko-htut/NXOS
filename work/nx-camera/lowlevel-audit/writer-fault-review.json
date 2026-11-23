@@ -1,0 +1,32 @@
+{
+  "writer_sha256": "2cf1d79c3b2e267b13cce0bb1c9d4edc7817892e18df66be51fde00bcb6c3ed4",
+  "phone_IO": false,
+  "subprocesses_mocked": true,
+  "tests": [
+    {
+      "scenario": "failed_rc_zero",
+      "rejected": true,
+      "flash_processes": 1,
+      "error": "Write failed; no retry or reboot: super"
+    },
+    {
+      "scenario": "wrong_identity",
+      "rejected": true,
+      "flash_processes": 0,
+      "error": "Require exactly the bound NX1 in Fastboot"
+    },
+    {
+      "scenario": "stale_snapshot",
+      "rejected": true,
+      "flash_processes": 0,
+      "error": "Fresh native snapshot-none/return-to-OEM evidence required"
+    },
+    {
+      "scenario": "changed_image",
+      "rejected": true,
+      "flash_processes": 0,
+      "error": "Prepared image no longer matches: boot_a"
+    }
+  ],
+  "source_modified": false
+}

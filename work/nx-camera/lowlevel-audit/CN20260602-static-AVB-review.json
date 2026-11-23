@@ -1,0 +1,456 @@
+{
+  "scope": "Independent offline AVB static self-signature, chain key and exactdescriptorcoverage, staticpayloadhash verification. Logical tree data pending.",
+  "validator_sha256": "066175647ca3854a7d53ab5632e2569ec7e14326cbe12d9428154124be06bc73",
+  "AOSP_reference_sha256": "e5a664a38db623da00f080219bc0ee60a640a9dc4a872803616fae4938ac749b",
+  "coverage": {
+    "avb_header_owners": [
+      "boot",
+      "dtbo",
+      "init_boot",
+      "vbmeta",
+      "vbmeta_system",
+      "vbmeta_vendor",
+      "vendor_boot"
+    ],
+    "signed_owner_count": 4,
+    "unsigned_owner_count": 3,
+    "algorithm_counts": {
+      "0": 3,
+      "1": 4
+    },
+    "chain_child_names": [
+      "boot",
+      "vbmeta_system",
+      "vbmeta_vendor"
+    ],
+    "chain_descriptor_count": 3,
+    "unique_boot_hash_targets": [
+      "boot",
+      "dtbo",
+      "init_boot",
+      "vendor_boot"
+    ],
+    "boot_hash_descriptor_count": 7,
+    "unique_filesystem_targets": [
+      "odm_dlkm",
+      "product",
+      "system",
+      "system_dlkm",
+      "system_ext",
+      "vendor",
+      "vendor_dlkm"
+    ],
+    "filesystem_descriptor_count": 7,
+    "exact_per_owner_descriptor_coverage": true,
+    "unsigned_footer_metadata_authenticated": false,
+    "unsigned_footer_payload_descriptors_agree_with_signed_parent": true
+  },
+  "static_hash_checks": [
+    {
+      "owner": "vbmeta",
+      "name": "dtbo",
+      "data_bytes": 43232,
+      "matches": true
+    },
+    {
+      "owner": "vbmeta",
+      "name": "init_boot",
+      "data_bytes": 2617344,
+      "matches": true
+    },
+    {
+      "owner": "vbmeta",
+      "name": "vendor_boot",
+      "data_bytes": 24408064,
+      "matches": true
+    },
+    {
+      "owner": "boot",
+      "name": "boot",
+      "data_bytes": 14434304,
+      "matches": true
+    },
+    {
+      "owner": "dtbo",
+      "name": "dtbo",
+      "data_bytes": 43232,
+      "matches": true
+    },
+    {
+      "owner": "init_boot",
+      "name": "init_boot",
+      "data_bytes": 2617344,
+      "matches": true
+    },
+    {
+      "owner": "vendor_boot",
+      "name": "vendor_boot",
+      "data_bytes": 24408064,
+      "matches": true
+    }
+  ],
+  "images": {
+    "vbmeta": {
+      "algorithm": 1,
+      "self_signature_valid": true,
+      "signature_status": "signed_valid",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "22de3994532196f61c039e90260d78a93a4c57362c7e789be928036e80b77c8c",
+      "properties": {
+        "com.android.build.dtbo.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.init_boot.os_version": "15",
+        "com.android.build.init_boot.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.init_boot.security_patch": "2024-04-26",
+        "com.android.build.odm_dlkm.os_version": "15",
+        "com.android.build.odm_dlkm.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.product.os_version": "15",
+        "com.android.build.product.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.product.security_patch": "2025-10-05",
+        "com.android.build.system_dlkm.os_version": "15",
+        "com.android.build.system_dlkm.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.system_ext.os_version": "15",
+        "com.android.build.system_ext.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.system_ext.security_patch": "2025-10-05",
+        "com.android.build.vendor_boot.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.vendor_dlkm.os_version": "15",
+        "com.android.build.vendor_dlkm.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys"
+      },
+      "descriptors": [],
+      "descriptor_types": [
+        "AvbChainPartitionDescriptor",
+        "AvbChainPartitionDescriptor",
+        "AvbChainPartitionDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbHashDescriptor",
+        "AvbHashDescriptor",
+        "AvbHashDescriptor",
+        "AvbHashtreeDescriptor",
+        "AvbHashtreeDescriptor",
+        "AvbHashtreeDescriptor",
+        "AvbHashtreeDescriptor",
+        "AvbHashtreeDescriptor"
+      ],
+      "hash_descriptors": [
+        {
+          "name": "dtbo",
+          "size": 43232,
+          "salt": "2e236ef652ca6fd09b26661a9e599781229ba9b8043bd2d309299c1b2bffe5db",
+          "digest": "abc8a0ca4711b4f32cdc0c2afe7424f63ca4d4fd0f621495df9db201588ea584"
+        },
+        {
+          "name": "init_boot",
+          "size": 2617344,
+          "salt": "2e236ef652ca6fd09b26661a9e599781229ba9b8043bd2d309299c1b2bffe5db",
+          "digest": "eba4a753bc1b773e9920383b0a968e466007bad3f78c653be1d867cf9617634b"
+        },
+        {
+          "name": "vendor_boot",
+          "size": 24408064,
+          "salt": "2e236ef652ca6fd09b26661a9e599781229ba9b8043bd2d309299c1b2bffe5db",
+          "digest": "7970b039a84ec0bfa3e0fc24b3aabe20d2532bbf89e93a17e99af88b1d72d9ec"
+        }
+      ],
+      "tree_descriptors": [
+        {
+          "name": "odm_dlkm",
+          "image_size": 40960,
+          "tree_offset": 40960,
+          "tree_size": 4096,
+          "fec_offset": 45056,
+          "fec_size": 8192,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "9c9a2b2ef1679c10b3d029b9d84919793c862a1642c56526af022794c8b6f249"
+        },
+        {
+          "name": "product",
+          "image_size": 185061376,
+          "tree_offset": 185061376,
+          "tree_size": 1462272,
+          "fec_offset": 186523648,
+          "fec_size": 1474560,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "65c180b38a9ec65c2d8cb75bd90444a58577de88b9ebbf2b19cec7cea25b22cb"
+        },
+        {
+          "name": "system_dlkm",
+          "image_size": 6979584,
+          "tree_offset": 6979584,
+          "tree_size": 61440,
+          "fec_offset": 7041024,
+          "fec_size": 57344,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "82e4eed19ea25675d86658bbeafa34a089577a73376a4ce04b5cbe226544b99d"
+        },
+        {
+          "name": "system_ext",
+          "image_size": 686034944,
+          "tree_offset": 686034944,
+          "tree_size": 5410816,
+          "fec_offset": 691445760,
+          "fec_size": 5472256,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "3018ff18fa8f23e982bde542c5cf359a40b68b90908bfda267c1c7e182330e36"
+        },
+        {
+          "name": "vendor_dlkm",
+          "image_size": 12374016,
+          "tree_offset": 12374016,
+          "tree_size": 102400,
+          "fec_offset": 12476416,
+          "fec_size": 106496,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "c5cf9f135f0366d20e53c95d206a57e9c2a6737918854fd8f41de224875ff902"
+        }
+      ]
+    },
+    "vbmeta_system": {
+      "algorithm": 1,
+      "self_signature_valid": true,
+      "signature_status": "signed_valid",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "8ed2308034351c3d1f527e5d099f3f779cbb96d930d379a795aacb5a694347a2",
+      "properties": {
+        "com.android.build.system.os_version": "15",
+        "com.android.build.system.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.system.security_patch": "2025-10-05"
+      },
+      "descriptors": [],
+      "descriptor_types": [
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbHashtreeDescriptor"
+      ],
+      "hash_descriptors": [],
+      "tree_descriptors": [
+        {
+          "name": "system",
+          "image_size": 1212289024,
+          "tree_offset": 1212289024,
+          "tree_size": 9555968,
+          "fec_offset": 1221844992,
+          "fec_size": 9666560,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "4441a836df93ced4a1a45101b97999707b4c49ce8db8525b06ef4ba0ec9fa0b0"
+        }
+      ]
+    },
+    "vbmeta_vendor": {
+      "algorithm": 1,
+      "self_signature_valid": true,
+      "signature_status": "signed_valid",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "2e3ed2168550331b634a7546c4a8b2bfff8c5902bbf72864553fb46fd617c0af",
+      "properties": {
+        "com.android.build.vendor.os_version": "15",
+        "com.android.build.vendor.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.vendor.security_patch": "2025-10-05"
+      },
+      "descriptors": [],
+      "descriptor_types": [
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbHashtreeDescriptor"
+      ],
+      "hash_descriptors": [],
+      "tree_descriptors": [
+        {
+          "name": "vendor",
+          "image_size": 282939392,
+          "tree_offset": 282939392,
+          "tree_size": 2236416,
+          "fec_offset": 285175808,
+          "fec_size": 2260992,
+          "fec_num_roots": 2,
+          "salt": "6212c458a8c2c63dd946cce563bd0290da943102060f394c8641416254c02b7e",
+          "root_digest": "84cb45692aa46717d2ffdfb1079f73f6b47edb5268c4dd011fa897bb6e118098"
+        }
+      ]
+    },
+    "boot": {
+      "algorithm": 1,
+      "self_signature_valid": true,
+      "signature_status": "signed_valid",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "75521791cbf8e91b4ab790ea29c551776092e9ed76d9b5722d590fb493d3db1d",
+      "properties": {
+        "com.android.build.boot.os_version": "15",
+        "com.android.build.boot.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.boot.security_patch": "2024-04-26"
+      },
+      "descriptors": [],
+      "footer": {
+        "original_image_size": 14434304,
+        "vbmeta_offset": 14434304,
+        "vbmeta_size": 1664
+      },
+      "descriptor_types": [
+        "AvbHashDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor"
+      ],
+      "hash_descriptors": [
+        {
+          "name": "boot",
+          "size": 14434304,
+          "salt": "c115166459c03a405e996d6d7bbb246e4a86af541ed1b4a340b3c64299c08d17",
+          "digest": "7ed8ba525ccea62b2d05db9fc7716122fdcbc0876d8ccaa8412866b992491d34"
+        }
+      ],
+      "tree_descriptors": []
+    },
+    "dtbo": {
+      "algorithm": 0,
+      "self_signature_valid": null,
+      "signature_status": "unsigned",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "properties": {
+        "com.android.build.dtbo.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys"
+      },
+      "descriptors": [],
+      "footer": {
+        "original_image_size": 43232,
+        "vbmeta_offset": 45056,
+        "vbmeta_size": 640
+      },
+      "descriptor_types": [
+        "AvbHashDescriptor",
+        "AvbPropertyDescriptor"
+      ],
+      "hash_descriptors": [
+        {
+          "name": "dtbo",
+          "size": 43232,
+          "salt": "2e236ef652ca6fd09b26661a9e599781229ba9b8043bd2d309299c1b2bffe5db",
+          "digest": "abc8a0ca4711b4f32cdc0c2afe7424f63ca4d4fd0f621495df9db201588ea584"
+        }
+      ],
+      "tree_descriptors": []
+    },
+    "init_boot": {
+      "algorithm": 0,
+      "self_signature_valid": null,
+      "signature_status": "unsigned",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "properties": {
+        "com.android.build.init_boot.os_version": "15",
+        "com.android.build.init_boot.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys",
+        "com.android.build.init_boot.security_patch": "2024-04-26"
+      },
+      "descriptors": [],
+      "footer": {
+        "original_image_size": 2617344,
+        "vbmeta_offset": 2617344,
+        "vbmeta_size": 832
+      },
+      "descriptor_types": [
+        "AvbHashDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor",
+        "AvbPropertyDescriptor"
+      ],
+      "hash_descriptors": [
+        {
+          "name": "init_boot",
+          "size": 2617344,
+          "salt": "2e236ef652ca6fd09b26661a9e599781229ba9b8043bd2d309299c1b2bffe5db",
+          "digest": "eba4a753bc1b773e9920383b0a968e466007bad3f78c653be1d867cf9617634b"
+        }
+      ],
+      "tree_descriptors": []
+    },
+    "vendor_boot": {
+      "algorithm": 0,
+      "self_signature_valid": null,
+      "signature_status": "unsigned",
+      "required_libavb_version": [
+        1,
+        0
+      ],
+      "rollback_index": 0,
+      "flags": 0,
+      "public_key_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "properties": {
+        "com.android.build.vendor_boot.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260529:user/release-keys"
+      },
+      "descriptors": [],
+      "footer": {
+        "original_image_size": 24408064,
+        "vbmeta_offset": 24408064,
+        "vbmeta_size": 640
+      },
+      "descriptor_types": [
+        "AvbHashDescriptor",
+        "AvbPropertyDescriptor"
+      ],
+      "hash_descriptors": [
+        {
+          "name": "vendor_boot",
+          "size": 24408064,
+          "salt": "2e236ef652ca6fd09b26661a9e599781229ba9b8043bd2d309299c1b2bffe5db",
+          "digest": "7970b039a84ec0bfa3e0fc24b3aabe20d2532bbf89e93a17e99af88b1d72d9ec"
+        }
+      ],
+      "tree_descriptors": []
+    }
+  },
+  "all_static_checks_pass": true,
+  "logical_tree_checks_complete": false,
+  "flash_ready": false
+}

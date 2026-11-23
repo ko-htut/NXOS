@@ -1,0 +1,2218 @@
+[
+  {
+    "filename": "CN_20250728_to_20250829_official.zip",
+    "bytes": 92855445,
+    "metadata": {
+      "ota-property-files": "payload_metadata.bin:6073:2351073,payload.bin:6073:92845924,payload_properties.txt:92852055:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                    ",
+      "ota-required-cache": "0",
+      "ota-streaming-property-files": "payload.bin:6073:92845924,payload_properties.txt:92852055:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                      ",
+      "ota-type": "AB",
+      "post-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250829:user/dev-keys",
+      "post-build-incremental": "2025_20250829",
+      "post-sdk-level": "35",
+      "post-security-patch-level": "2025-03-05",
+      "post-timestamp": "1756458499",
+      "pre-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/dev-keys",
+      "pre-build-incremental": "2025_20250728",
+      "pre-device": "BLUEFOX_NX1"
+    },
+    "block_size": 4096,
+    "minor_version": 9,
+    "payload_blob_offset": 2351073,
+    "partitions": [
+      {
+        "name": "boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "25604c695701fa1f58acfbe011ec5c26183ce181c8793749e09548fa372ffd7c"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "c8cd17cc5a4d7bf213db479fdd5055eefd173fd99d221cd875fcbeb741965a01"
+        },
+        "operations": {
+          "SOURCE_COPY": 8,
+          "ZERO": 27,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "dtbo",
+        "old": {
+          "size": 8388608,
+          "sha256": "888bdfb45283725fb7d70fa7fcb745c24d8736d9e107c755d73d41d99f716fba"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "4e4e7187e90e6678f343ef239037eb81ea0d580145991173fd189cde8275f7d0"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "gz",
+        "old": {
+          "size": 2715648,
+          "sha256": "6a721d7360bb96648668e280c1eac1ed0bf9afe7c28fc3d38b34d25a1ebfeb67"
+        },
+        "new": {
+          "size": 2719744,
+          "sha256": "e4a3262e44368ca42cdb42723619f26a1a6bb8e858581d804f34653f302d65cb"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "ZERO": 6,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "init_boot",
+        "old": {
+          "size": 8388608,
+          "sha256": "43d27a2b27802e9d002d2419a9a94ade17fe445e09547c9ef80cc53ccc1239b1"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "9655c1264810110284e4e10ce7c8b27161f8946b54c21322e88f60641c4315af"
+        },
+        "operations": {
+          "SOURCE_COPY": 3,
+          "BROTLI_BSDIFF": 2,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "lk",
+        "old": {
+          "size": 1191936,
+          "sha256": "c13fbe44bb10cb6d254a4cba55fd8964410b6a9c7565bb51f22a4e9f342eff1b"
+        },
+        "new": {
+          "size": 1196032,
+          "sha256": "3d7fc7b673795b4fcff2ba5c038c5f31cc52b4d1167c5319ae4a0c5b41fdbb7e"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "modem",
+        "old": {
+          "size": 49782784,
+          "sha256": "bc5ebb5ae9706a41d955fdc21c72ec4a203e6570844e8b374e195f4ddf280849"
+        },
+        "new": {
+          "size": 49786880,
+          "sha256": "c0d6ba6204805ed2b6a96aa5db671a02b74261ee52a2f0520883b4825ec9d8b6"
+        },
+        "operations": {
+          "SOURCE_COPY": 101,
+          "ZERO": 78,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "odm_dlkm",
+        "old": {
+          "size": 348160,
+          "sha256": "2013bba1ddca32986c5e6b006e7f61fc190f35cf3871498171e748e8bbec6df0"
+        },
+        "new": {
+          "size": 348160,
+          "sha256": "c031c684064498ceecc2f7a57c0810cb9b0f0b3fe5ef10a4373590d70f4e9077"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 2,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "preloader",
+        "old": {
+          "size": 323584,
+          "sha256": "b7bccfaf3d02628e3ea5ebe40e266d83e50ee30ba390ef5522b6c7d8cb236be6"
+        },
+        "new": {
+          "size": 327680,
+          "sha256": "383c12ca147f07b8ec706b113810107b42b7fc81fecda69e5311cae58c97d108"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 7
+        }
+      },
+      {
+        "name": "product",
+        "old": {
+          "size": 188674048,
+          "sha256": "e21997c88d7983fb367c788763923865b8c4b7fab41812dc09326c622beedc59"
+        },
+        "new": {
+          "size": 188669952,
+          "sha256": "a00a55cdc32058c6efe6fdfaed1ee7ac2016f1b16cf7b345e25022ea47470387"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 133,
+          "SOURCE_COPY": 81,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "scp",
+        "old": {
+          "size": 667648,
+          "sha256": "1f0c024e89c3b1a9e0d29aa15b4188614c24410b17c5a5c61d5c23931dc51252"
+        },
+        "new": {
+          "size": 671744,
+          "sha256": "175e8d161dd4d706613012a892872b57b820c6c82fabaaf1dac99b58ca1a147d"
+        },
+        "operations": {
+          "SOURCE_COPY": 5,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "spmfw",
+        "old": {
+          "size": 49152,
+          "sha256": "8fed5a0f8ebb901f0925dd1a572e58f322a945a727f83e33255e000255e4c689"
+        },
+        "new": {
+          "size": 53248,
+          "sha256": "c68f41d663b0e1af2304f36cde88a7895d252dcc562aef61987f6d8fcd1b5c97"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "sspm",
+        "old": {
+          "size": 499712,
+          "sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31"
+        },
+        "new": {
+          "size": 503808,
+          "sha256": "5e9751a402df76aba981705707287a74a0e87ece7099d7760eb11e80f2e85312"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "REPLACE_XZ": 1
+        }
+      },
+      {
+        "name": "system",
+        "old": {
+          "size": 1105928192,
+          "sha256": "924b0616457dd9e3f62d19749780f73fd212b996d84776413073d6fda93c6473"
+        },
+        "new": {
+          "size": 1196023808,
+          "sha256": "2c3b8591323d0dfe713315f56bddbb72b5ee1a5369e19777dfceeb83dc7d6ee4"
+        },
+        "operations": {
+          "REPLACE_XZ": 58,
+          "BROTLI_BSDIFF": 429,
+          "SOURCE_COPY": 590,
+          "ZERO": 36,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "system_dlkm",
+        "old": {
+          "size": 7196672,
+          "sha256": "88aa86fcda92e96b0463530c1966485273dccc3b891594a91ec80e39a0cc230e"
+        },
+        "new": {
+          "size": 7196672,
+          "sha256": "10350a42a50e39ccfc7820f04a2a64dd1ce6fdc5ac20e2c88f85517663e4eea3"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 5,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "system_ext",
+        "old": {
+          "size": 698445824,
+          "sha256": "a85401863f8746864e573fcb1eb9993298bd001c01e5e34f8a13813311185575"
+        },
+        "new": {
+          "size": 698503168,
+          "sha256": "57899c9ceb82e3cf82da9371a311d8b24c9874b5498f0a92bc1399dfae8d4b8a"
+        },
+        "operations": {
+          "REPLACE_XZ": 24,
+          "SOURCE_COPY": 352,
+          "ZERO": 7,
+          "BROTLI_BSDIFF": 64,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "tee",
+        "old": {
+          "size": 155648,
+          "sha256": "52c2a1444cbf02569119787772adad458892062918ddcb015696031ef0f8f7e1"
+        },
+        "new": {
+          "size": 159744,
+          "sha256": "aa0b290fccd9276ebd040cbac8f00ec38697ad7c95b464f94d6318e9a2f6d993"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 2
+        }
+      },
+      {
+        "name": "vbmeta",
+        "old": {
+          "size": 8192,
+          "sha256": "9c59edb0ddc1f9c65d7ba07cdb986bb49e0c887f10cc9a0443b457ef3655443e"
+        },
+        "new": {
+          "size": 8192,
+          "sha256": "229c8635fedfe542625c7dec3255ae00b0a3c3118540e8a6f2bea6ea2ede4c0f"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_system",
+        "old": {
+          "size": 4096,
+          "sha256": "a852785b85020bbe29b3ae0a934a2f42c240f58337d6056badf20c4ed71812ab"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "7ab11633a93151b967f1024b9e38ce07b580e090b4e65a92b7140d7c9553a60b"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_vendor",
+        "old": {
+          "size": 4096,
+          "sha256": "d8ad3ebd289536e2ad3e5a9fb8edd87eb655bd7774ad8e849da587e3d85efa05"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "a1bae06808d637f2a1574ffebe6866039f01e8048d2498a883e469df545d37a2"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vendor",
+        "old": {
+          "size": 287973376,
+          "sha256": "836490f35674b5f76ea2553f27d3584b336225a17c6b857529adaec1117d10e1"
+        },
+        "new": {
+          "size": 287973376,
+          "sha256": "964f5729ccd49049f52ef05f5e9c16505fd3a81a33545950ae9be3f95907b838"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 8,
+          "SOURCE_COPY": 146,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "vendor_boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "6f5dd2eb67a251dca628b18befdedf39a2cb7fec5a08af3d7e0981d9332ae128"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "16ff21f96f21caf2630762fa2c039aef65917870a80600c138d691547d96e0a3"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 6,
+          "ZERO": 21
+        }
+      },
+      {
+        "name": "vendor_dlkm",
+        "old": {
+          "size": 12677120,
+          "sha256": "bf931e0237cdbc24292e9e6272dbdebf19a6c959ec56b7c90274830e52107bdc"
+        },
+        "new": {
+          "size": 12677120,
+          "sha256": "359d1ca2a86fee714ccf096ad2edea5690c674594e5fdd557caf4414929d4b46"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 3,
+          "SOURCE_COPY": 9,
+          "ZERO": 1
+        }
+      }
+    ]
+  },
+  {
+    "filename": "CN_20250829_to_20250919_official.zip",
+    "bytes": 16718967,
+    "metadata": {
+      "ota-property-files": "payload_metadata.bin:6073:2082089,payload.bin:6073:16709446,payload_properties.txt:16715577:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                    ",
+      "ota-required-cache": "0",
+      "ota-streaming-property-files": "payload.bin:6073:16709446,payload_properties.txt:16715577:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                      ",
+      "ota-type": "AB",
+      "post-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250919:user/dev-keys",
+      "post-build-incremental": "2025_20250919",
+      "post-sdk-level": "35",
+      "post-security-patch-level": "2025-09-05",
+      "post-timestamp": "1758249977",
+      "pre-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250829:user/dev-keys",
+      "pre-build-incremental": "2025_20250829",
+      "pre-device": "BLUEFOX_NX1"
+    },
+    "block_size": 4096,
+    "minor_version": 9,
+    "payload_blob_offset": 2082089,
+    "partitions": [
+      {
+        "name": "boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "c8cd17cc5a4d7bf213db479fdd5055eefd173fd99d221cd875fcbeb741965a01"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "a80f6e23fe09a7b5b363df76d2ec02c82f0f339734861aa38f7530a9e6362779"
+        },
+        "operations": {
+          "SOURCE_COPY": 8,
+          "ZERO": 27,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "dtbo",
+        "old": {
+          "size": 8388608,
+          "sha256": "4e4e7187e90e6678f343ef239037eb81ea0d580145991173fd189cde8275f7d0"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "c6e30070f874732b1adfb289ffe9d9bc9a6c9d0636053c5a56c93af95fac78d8"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "gz",
+        "old": {
+          "size": 2715648,
+          "sha256": "1d421f7d987d83bd3f25289ba7ae630746651a73fde0ce261d87b9e6d7897770"
+        },
+        "new": {
+          "size": 2719744,
+          "sha256": "aafa5a112a8c780b5748b50c9fe91658144b3d66c33710c4a09f190eaf85524e"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "ZERO": 6,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "init_boot",
+        "old": {
+          "size": 8388608,
+          "sha256": "9655c1264810110284e4e10ce7c8b27161f8946b54c21322e88f60641c4315af"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "1b72f926b633a8f9c055ece955be30a8a02d35846ac5ca2b552ddb7975d91ecb"
+        },
+        "operations": {
+          "SOURCE_COPY": 3,
+          "BROTLI_BSDIFF": 2,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "lk",
+        "old": {
+          "size": 1191936,
+          "sha256": "6fa82444e506899bf3a1eca23d4edab1b230fed542da86f5351c1b7c889f8409"
+        },
+        "new": {
+          "size": 1196032,
+          "sha256": "a4cf1cdd876a74ef074d5ace315fce4e489b5d29d484af86f7d8b66219e2c8ea"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "modem",
+        "old": {
+          "size": 49782784,
+          "sha256": "d555c9e1c788293a5e59c366c319eb6d985d5a968196aa64498385d726d428de"
+        },
+        "new": {
+          "size": 49786880,
+          "sha256": "65970f68b9bf50f86942794f5c9298892fe1b42136d1904e24aa3cabc7e169ef"
+        },
+        "operations": {
+          "SOURCE_COPY": 101,
+          "ZERO": 78,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "odm_dlkm",
+        "old": {
+          "size": 348160,
+          "sha256": "c031c684064498ceecc2f7a57c0810cb9b0f0b3fe5ef10a4373590d70f4e9077"
+        },
+        "new": {
+          "size": 348160,
+          "sha256": "b5dd1dd15043dcb8d190f4f4bd5e18b34170b1a51009b83806aa36dfc65c17b9"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 2,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "preloader",
+        "old": {
+          "size": 323584,
+          "sha256": "19b3edaecfe406d535ff9adfe8a72eec6d3f0f9ad54327849cd77f5f7845d9e1"
+        },
+        "new": {
+          "size": 327680,
+          "sha256": "a8a93675b4ea40505c9272b133708e15f5578b12fd8795cca7ed899701b9477b"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "product",
+        "old": {
+          "size": 188669952,
+          "sha256": "a00a55cdc32058c6efe6fdfaed1ee7ac2016f1b16cf7b345e25022ea47470387"
+        },
+        "new": {
+          "size": 188669952,
+          "sha256": "efd10ec21bd77b8a3dc834a8c98b00c3623cd96e90ed20e8dc0135a955bf3d74"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 12,
+          "SOURCE_COPY": 98,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "scp",
+        "old": {
+          "size": 667648,
+          "sha256": "be94e6ee36386d6ceac9ae6b69a54f4514f3efb7d3811f031708150a06722a3d"
+        },
+        "new": {
+          "size": 671744,
+          "sha256": "12a27ccfa6f4c82ea0af87e743bee5aa3d6f6b46072fcfc01277812a9ca57dd8"
+        },
+        "operations": {
+          "SOURCE_COPY": 5,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "spmfw",
+        "old": {
+          "size": 49152,
+          "sha256": "c5e1013d44aa3e7c4f2196130ac95be774daa7f0634ef6308340ed51d93d0d51"
+        },
+        "new": {
+          "size": 53248,
+          "sha256": "a563b272d07796af80630230cbb4efe2ccc059de42a703ca12c4d2b2cdbf13fb"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "sspm",
+        "old": {
+          "size": 499712,
+          "sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31"
+        },
+        "new": {
+          "size": 503808,
+          "sha256": "c30b80265e9177f38bddf226644e4c750ad4deb499e736faa3efe01ebc8653d3"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "REPLACE_XZ": 1
+        }
+      },
+      {
+        "name": "system",
+        "old": {
+          "size": 1196023808,
+          "sha256": "2c3b8591323d0dfe713315f56bddbb72b5ee1a5369e19777dfceeb83dc7d6ee4"
+        },
+        "new": {
+          "size": 1198604288,
+          "sha256": "47d4eaae8c6e0888b2c92b080e53c8dc41d627aa32f976bcb5c09b3503057a46"
+        },
+        "operations": {
+          "REPLACE_XZ": 49,
+          "BROTLI_BSDIFF": 586,
+          "SOURCE_COPY": 861,
+          "ZERO": 36,
+          "REPLACE": 1,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "system_dlkm",
+        "old": {
+          "size": 7196672,
+          "sha256": "10350a42a50e39ccfc7820f04a2a64dd1ce6fdc5ac20e2c88f85517663e4eea3"
+        },
+        "new": {
+          "size": 7196672,
+          "sha256": "f4b8616a7a4c3d0a4a534ec2e0e6f063aa086a30c6790ce9b51d4692cd7d762c"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 5,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "system_ext",
+        "old": {
+          "size": 698503168,
+          "sha256": "57899c9ceb82e3cf82da9371a311d8b24c9874b5498f0a92bc1399dfae8d4b8a"
+        },
+        "new": {
+          "size": 698511360,
+          "sha256": "769d56600d398bbfb67d3e3ffc0e077d6247c19761380f91e6795e9eb518e87c"
+        },
+        "operations": {
+          "REPLACE_XZ": 24,
+          "SOURCE_COPY": 423,
+          "ZERO": 7,
+          "BROTLI_BSDIFF": 183,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "tee",
+        "old": {
+          "size": 155648,
+          "sha256": "aeeb4fd2f630c340da459721337a5aa4f9203f739c23f17668ad8d80efd80ebb"
+        },
+        "new": {
+          "size": 159744,
+          "sha256": "51b5a4c9321712678dd4f19cfc3c0840442fcb0f077258d9a9cf287bda4f8600"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 2
+        }
+      },
+      {
+        "name": "vbmeta",
+        "old": {
+          "size": 8192,
+          "sha256": "229c8635fedfe542625c7dec3255ae00b0a3c3118540e8a6f2bea6ea2ede4c0f"
+        },
+        "new": {
+          "size": 8192,
+          "sha256": "b77d79d586bf0dcedc305fa72d1bd78bd758d9b58536d3cf1e90c5553f3ce669"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_system",
+        "old": {
+          "size": 4096,
+          "sha256": "7ab11633a93151b967f1024b9e38ce07b580e090b4e65a92b7140d7c9553a60b"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "36bb8fd4dfc532a2e34acbae26085bf612f5cec51a571af03dd27cf4f7f0124f"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_vendor",
+        "old": {
+          "size": 4096,
+          "sha256": "a1bae06808d637f2a1574ffebe6866039f01e8048d2498a883e469df545d37a2"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "9ff3fc1f7e745c8fdefc38951f01f784053ac15d9fd3d8a3575bcceae29e8444"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vendor",
+        "old": {
+          "size": 287973376,
+          "sha256": "964f5729ccd49049f52ef05f5e9c16505fd3a81a33545950ae9be3f95907b838"
+        },
+        "new": {
+          "size": 288432128,
+          "sha256": "0660ec1098c73ed6c910998593028395ffb78748dd9d593edb595edbaa6c50a3"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 262,
+          "SOURCE_COPY": 151,
+          "ZERO": 3,
+          "REPLACE_XZ": 2
+        }
+      },
+      {
+        "name": "vendor_boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "16ff21f96f21caf2630762fa2c039aef65917870a80600c138d691547d96e0a3"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "2d2c1bb0a1677d96748568ce371a27a73f845e7c550a5f1cefb8650bb990a13e"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 6,
+          "ZERO": 21
+        }
+      },
+      {
+        "name": "vendor_dlkm",
+        "old": {
+          "size": 12677120,
+          "sha256": "359d1ca2a86fee714ccf096ad2edea5690c674594e5fdd557caf4414929d4b46"
+        },
+        "new": {
+          "size": 12701696,
+          "sha256": "169f047ff3020bc69e9003a15b7ef16b8f08ecc9ac43ade0f40424c9eea628cc"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 6,
+          "SOURCE_COPY": 9,
+          "ZERO": 1
+        }
+      }
+    ]
+  },
+  {
+    "filename": "CN_20250919_to_20251105_official.zip",
+    "bytes": 29635952,
+    "metadata": {
+      "ota-property-files": "payload_metadata.bin:6073:1823619,payload.bin:6073:29626431,payload_properties.txt:29632562:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                    ",
+      "ota-required-cache": "0",
+      "ota-streaming-property-files": "payload.bin:6073:29626431,payload_properties.txt:29632562:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                      ",
+      "ota-type": "AB",
+      "post-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20251105:user/dev-keys",
+      "post-build-incremental": "2025_20251105",
+      "post-sdk-level": "35",
+      "post-security-patch-level": "2025-10-05",
+      "post-timestamp": "1762316552",
+      "pre-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250919:user/dev-keys",
+      "pre-build-incremental": "2025_20250919",
+      "pre-device": "BLUEFOX_NX1"
+    },
+    "block_size": 4096,
+    "minor_version": 9,
+    "payload_blob_offset": 1823619,
+    "partitions": [
+      {
+        "name": "boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "a80f6e23fe09a7b5b363df76d2ec02c82f0f339734861aa38f7530a9e6362779"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "f7956dd16fe9d0e61b73c84cb9b10309837514bc7e6acc0cf2bfbe53c1aa2704"
+        },
+        "operations": {
+          "SOURCE_COPY": 8,
+          "ZERO": 27,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "dtbo",
+        "old": {
+          "size": 8388608,
+          "sha256": "c6e30070f874732b1adfb289ffe9d9bc9a6c9d0636053c5a56c93af95fac78d8"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "54d90cde8abb1a8079eff970d5bf9cc63d17dd4c8179c6203cf60e5ca04b5837"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "gz",
+        "old": {
+          "size": 2715648,
+          "sha256": "7fecd979192f02c0bfd8058c4effdba1efdb717ea3675e26b4d4ec1137ae7729"
+        },
+        "new": {
+          "size": 2719744,
+          "sha256": "8216899a0f623cc1508862cf1e9338c354454f1ae4464a53c37ff0693069bee4"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "ZERO": 6,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "init_boot",
+        "old": {
+          "size": 8388608,
+          "sha256": "1b72f926b633a8f9c055ece955be30a8a02d35846ac5ca2b552ddb7975d91ecb"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "4c5c9aa509799961096e0f03177787df641901d50080069b0660a44fa1413b91"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 3,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "lk",
+        "old": {
+          "size": 1191936,
+          "sha256": "7d87127bf91bacf2a52c2dcbe4bc871ae9d320232f02f3efe4f48fec139deed4"
+        },
+        "new": {
+          "size": 1196032,
+          "sha256": "9f798b62891b7c99a4bd480534898242e079bb8065c574f59f607364df1df2b5"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "modem",
+        "old": {
+          "size": 49782784,
+          "sha256": "419ca1b837b4cef2b14d6538b8388cb212d4a451be6347b878ac870719122ac0"
+        },
+        "new": {
+          "size": 49786880,
+          "sha256": "cda6e9cb55e580efb398a65680f710c8b424012e8ee652e5c7369967314890cf"
+        },
+        "operations": {
+          "SOURCE_COPY": 101,
+          "ZERO": 78,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "odm_dlkm",
+        "old": {
+          "size": 348160,
+          "sha256": "b5dd1dd15043dcb8d190f4f4bd5e18b34170b1a51009b83806aa36dfc65c17b9"
+        },
+        "new": {
+          "size": 348160,
+          "sha256": "a3926bb6f60c687eaf11a5798bba8ca8bdf112fe18089a6b19c4fd27f46d104f"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 2,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "preloader",
+        "old": {
+          "size": 323584,
+          "sha256": "7409afdc6b9947ccc5f7809bb097271dd2efe33bcee03762fadfa8e89c97614b"
+        },
+        "new": {
+          "size": 327680,
+          "sha256": "ff50c1aba42dab8273af23e7edc8fb40d183eaad1ff344489ac2f1e875140938"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 3
+        }
+      },
+      {
+        "name": "product",
+        "old": {
+          "size": 188669952,
+          "sha256": "efd10ec21bd77b8a3dc834a8c98b00c3623cd96e90ed20e8dc0135a955bf3d74"
+        },
+        "new": {
+          "size": 188669952,
+          "sha256": "5f0b350d8764d5ffc25abcb75128c90fcd2631e9bcdc0c81d42b8de0782dad96"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 11,
+          "SOURCE_COPY": 97,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "scp",
+        "old": {
+          "size": 667648,
+          "sha256": "e5e237b39835bcb69900fc66f26b0f6a1e71f1d36dcd000325982380c1c65c0c"
+        },
+        "new": {
+          "size": 671744,
+          "sha256": "2f2cd073c55ab6df193fe34785c0d9040d12de37b04df60652e1f1d844b66f44"
+        },
+        "operations": {
+          "SOURCE_COPY": 5,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "spmfw",
+        "old": {
+          "size": 49152,
+          "sha256": "ad28c93cef0ba03518fbd42d414d96d288fba2f16ef3ec2081eec61dbdfa9c24"
+        },
+        "new": {
+          "size": 53248,
+          "sha256": "163e049d206916d571feb37a2e349c1011567ba1ebe21976a7e9486b681abb3b"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "sspm",
+        "old": {
+          "size": 499712,
+          "sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31"
+        },
+        "new": {
+          "size": 503808,
+          "sha256": "11df488ee76ecfe4123b5d156cd52b96716d6a3b8ea76d0167cf37f14076fb6c"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "REPLACE_XZ": 1
+        }
+      },
+      {
+        "name": "system",
+        "old": {
+          "size": 1198604288,
+          "sha256": "47d4eaae8c6e0888b2c92b080e53c8dc41d627aa32f976bcb5c09b3503057a46"
+        },
+        "new": {
+          "size": 1234386944,
+          "sha256": "90f4b2d6770a5d23c8e75df17e8694a7a642ec918749cce90cee585dd97f038f"
+        },
+        "operations": {
+          "REPLACE_XZ": 78,
+          "BROTLI_BSDIFF": 659,
+          "SOURCE_COPY": 924,
+          "ZERO": 36,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "system_dlkm",
+        "old": {
+          "size": 7196672,
+          "sha256": "f4b8616a7a4c3d0a4a534ec2e0e6f063aa086a30c6790ce9b51d4692cd7d762c"
+        },
+        "new": {
+          "size": 7196672,
+          "sha256": "71f51ab19799695272a2f40be1ee990c2e690452e876115ac55b6a83da3bbce2"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 5,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "system_ext",
+        "old": {
+          "size": 698511360,
+          "sha256": "769d56600d398bbfb67d3e3ffc0e077d6247c19761380f91e6795e9eb518e87c"
+        },
+        "new": {
+          "size": 698630144,
+          "sha256": "dbde6f10b4cbcabc06952134f4ba0e8125e0e425a3c1390f4129306311663f1d"
+        },
+        "operations": {
+          "REPLACE_XZ": 33,
+          "SOURCE_COPY": 383,
+          "ZERO": 7,
+          "BROTLI_BSDIFF": 193,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "tee",
+        "old": {
+          "size": 155648,
+          "sha256": "a8d3f35360d30e3e8b47012ad7559085ab9e87062897ae1e51bfff407f2bdb71"
+        },
+        "new": {
+          "size": 159744,
+          "sha256": "ea3e6c363f716b8b05efbd26af93ec4e8be48254add8a0673e5c0ce71187331e"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 1
+        }
+      },
+      {
+        "name": "vbmeta",
+        "old": {
+          "size": 8192,
+          "sha256": "b77d79d586bf0dcedc305fa72d1bd78bd758d9b58536d3cf1e90c5553f3ce669"
+        },
+        "new": {
+          "size": 8192,
+          "sha256": "0e3fb394cac4039e34545cf290b6346bc159ec66a74af96f80d7911bed53c74d"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_system",
+        "old": {
+          "size": 4096,
+          "sha256": "36bb8fd4dfc532a2e34acbae26085bf612f5cec51a571af03dd27cf4f7f0124f"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "e00ff7f18854d3ce140a9e7782f3c53a13db362c5274e520eb527c5cab4099b8"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_vendor",
+        "old": {
+          "size": 4096,
+          "sha256": "9ff3fc1f7e745c8fdefc38951f01f784053ac15d9fd3d8a3575bcceae29e8444"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "d4aa23ee44601870633db5fa9993eab9f9f91519ecf00ac977e0b998f12d33d4"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vendor",
+        "old": {
+          "size": 288432128,
+          "sha256": "0660ec1098c73ed6c910998593028395ffb78748dd9d593edb595edbaa6c50a3"
+        },
+        "new": {
+          "size": 288428032,
+          "sha256": "29598c5f3041ac999c7488828058ea8885c0f39c01750d42eac271ee334add54"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 231,
+          "SOURCE_COPY": 156,
+          "ZERO": 3,
+          "REPLACE_XZ": 6
+        }
+      },
+      {
+        "name": "vendor_boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "2d2c1bb0a1677d96748568ce371a27a73f845e7c550a5f1cefb8650bb990a13e"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "1f80d88c21e370d882b9ac777bb7a44a906d2fabe376b7b4d82737648fc8ff5b"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 6,
+          "ZERO": 21
+        }
+      },
+      {
+        "name": "vendor_dlkm",
+        "old": {
+          "size": 12701696,
+          "sha256": "169f047ff3020bc69e9003a15b7ef16b8f08ecc9ac43ade0f40424c9eea628cc"
+        },
+        "new": {
+          "size": 12701696,
+          "sha256": "ef3358c6515f757e5d224405ff8ccb1ec1c5571d64bb09f1557a6e391bd61337"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 3,
+          "SOURCE_COPY": 9,
+          "ZERO": 1
+        }
+      }
+    ]
+  },
+  {
+    "filename": "CN_20251105_to_20260114_official.zip",
+    "bytes": 21476511,
+    "metadata": {
+      "ota-property-files": "payload_metadata.bin:6081:1129686,payload.bin:6081:21466982,payload_properties.txt:21473121:155,apex_info.pb:3664:1326,care_map.pb:5037:997,metadata:69:809,metadata.pb:946:2670                    ",
+      "ota-required-cache": "0",
+      "ota-streaming-property-files": "payload.bin:6081:21466982,payload_properties.txt:21473121:155,apex_info.pb:3664:1326,care_map.pb:5037:997,metadata:69:809,metadata.pb:946:2670                      ",
+      "ota-type": "AB",
+      "post-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260114:user/release-keys",
+      "post-build-incremental": "2025_20260114",
+      "post-sdk-level": "35",
+      "post-security-patch-level": "2025-10-05",
+      "post-timestamp": "1768358626",
+      "pre-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20251105:user/dev-keys",
+      "pre-build-incremental": "2025_20251105",
+      "pre-device": "BLUEFOX_NX1"
+    },
+    "block_size": 4096,
+    "minor_version": 9,
+    "payload_blob_offset": 1129686,
+    "partitions": [
+      {
+        "name": "boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "f7956dd16fe9d0e61b73c84cb9b10309837514bc7e6acc0cf2bfbe53c1aa2704"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "9fa9c147f0b7711b3bb65a56c7f52e83cf03904c1c6762960ea26ae130accd2b"
+        },
+        "operations": {
+          "SOURCE_COPY": 8,
+          "ZERO": 27,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "dtbo",
+        "old": {
+          "size": 8388608,
+          "sha256": "54d90cde8abb1a8079eff970d5bf9cc63d17dd4c8179c6203cf60e5ca04b5837"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "c9960cfd9b84f1f809d35295072ba3be24880275c9672cb1f43750f4dce7144f"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "gz",
+        "old": {
+          "size": 2715648,
+          "sha256": "57515e2d0a5800e507f0c2e57ad2747cdd6418481ee5fa87f1c5177e4f6f3c98"
+        },
+        "new": {
+          "size": 2719744,
+          "sha256": "d3582c9a3548e8ca8fcee80c92d2e741179c59bd6df48890aaeeb8e6189905e8"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "ZERO": 6,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "init_boot",
+        "old": {
+          "size": 8388608,
+          "sha256": "4c5c9aa509799961096e0f03177787df641901d50080069b0660a44fa1413b91"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "2190d70b783db7b4387d2970092e58b84a34a97c9af9068ce9b9e2ad858a69dc"
+        },
+        "operations": {
+          "SOURCE_COPY": 3,
+          "BROTLI_BSDIFF": 2,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "lk",
+        "old": {
+          "size": 1191936,
+          "sha256": "1f1e228cd9b993632ec74f7902948228c6ff6ebafe3f1e42ba66d84f21271b71"
+        },
+        "new": {
+          "size": 1196032,
+          "sha256": "edd5565dfefa39301ef665d42fc54c2326d75f8478366efb37fcffc086addc0f"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "modem",
+        "old": {
+          "size": 49782784,
+          "sha256": "4afdc1671b118ec09ee731d657f93215021b17888be429c67c395c7d0b7bb247"
+        },
+        "new": {
+          "size": 49786880,
+          "sha256": "f322bd400f51532eaf86e07e1adfe91f7fb5d18373d77a085b9232b416cb456a"
+        },
+        "operations": {
+          "SOURCE_COPY": 101,
+          "ZERO": 78,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "odm_dlkm",
+        "old": {
+          "size": 348160,
+          "sha256": "a3926bb6f60c687eaf11a5798bba8ca8bdf112fe18089a6b19c4fd27f46d104f"
+        },
+        "new": {
+          "size": 348160,
+          "sha256": "70453c60236dc676cbcb3cb1119a900c2a1a2f39d54c1d3f3d831f36dd282905"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 2,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "preloader",
+        "old": {
+          "size": 323584,
+          "sha256": "e7afee5bf014b23d68c21677c0a59cb4ed0b5695b00afafddd0f25069f5c9748"
+        },
+        "new": {
+          "size": 327680,
+          "sha256": "6af9d398a0c369eb602ca623544cfe3abbf110a4d0bb9528cdc566f97ea1ceb1"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "product",
+        "old": {
+          "size": 188669952,
+          "sha256": "5f0b350d8764d5ffc25abcb75128c90fcd2631e9bcdc0c81d42b8de0782dad96"
+        },
+        "new": {
+          "size": 188682240,
+          "sha256": "328fcf491a2a49dd50680a972d561e91f7fb293f86f1bd0b30e2401c9bc98599"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 26,
+          "SOURCE_COPY": 109,
+          "REPLACE_XZ": 3,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "scp",
+        "old": {
+          "size": 667648,
+          "sha256": "8a1a9d7736e3554b8d6239f8c914c35826b8acc480ba9123e5d82d6fde09ca8c"
+        },
+        "new": {
+          "size": 671744,
+          "sha256": "919f7a8bb8d79d1cf351f319362cddb1c5a292d2954b1427163f9127c8677795"
+        },
+        "operations": {
+          "SOURCE_COPY": 5,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "spmfw",
+        "old": {
+          "size": 49152,
+          "sha256": "cb31eeed0c6159587ca7aeb04063a45c2d789b99b8e9dafed7f76495bd921484"
+        },
+        "new": {
+          "size": 53248,
+          "sha256": "3b9c8d68a523bcd51ed21503cdbecd907cb808e7f0811a4d1e291824d72b599a"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "sspm",
+        "old": {
+          "size": 499712,
+          "sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31"
+        },
+        "new": {
+          "size": 503808,
+          "sha256": "a188f35e0ecbfc7944e0aa473d88459d300bb04485c6a93d792f361078c48280"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "REPLACE_XZ": 1
+        }
+      },
+      {
+        "name": "system",
+        "old": {
+          "size": 1234386944,
+          "sha256": "90f4b2d6770a5d23c8e75df17e8694a7a642ec918749cce90cee585dd97f038f"
+        },
+        "new": {
+          "size": 1198829568,
+          "sha256": "e3fdc2ac8d17d8dbe22bdb12684e4977e87ec1ba08152496563516f5f73dc7b0"
+        },
+        "operations": {
+          "REPLACE_XZ": 73,
+          "BROTLI_BSDIFF": 658,
+          "SOURCE_COPY": 895,
+          "ZERO": 36,
+          "REPLACE_BZ": 2
+        }
+      },
+      {
+        "name": "system_dlkm",
+        "old": {
+          "size": 7196672,
+          "sha256": "71f51ab19799695272a2f40be1ee990c2e690452e876115ac55b6a83da3bbce2"
+        },
+        "new": {
+          "size": 7196672,
+          "sha256": "df684674c1f093ae6277ae89a869c2490ad36ce868e8b6df47d8bf2c9a5adc6b"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 5,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "system_ext",
+        "old": {
+          "size": 698630144,
+          "sha256": "dbde6f10b4cbcabc06952134f4ba0e8125e0e425a3c1390f4129306311663f1d"
+        },
+        "new": {
+          "size": 699203584,
+          "sha256": "74c9394e254cc69fd53200d3b2b13627ebcd9c1f342c1f3fd1a37260f0a0c18d"
+        },
+        "operations": {
+          "REPLACE_XZ": 31,
+          "SOURCE_COPY": 398,
+          "ZERO": 7,
+          "BROTLI_BSDIFF": 184,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "tee",
+        "old": {
+          "size": 155648,
+          "sha256": "2a4ed331a4cf8efd7c1bdbde5e82cb7880a17d8db007d65e8b8f2c8b74140ea1"
+        },
+        "new": {
+          "size": 159744,
+          "sha256": "7a0ef891980d0a97b26919247f706f6bc801fb3e8a7cbf19710ed15f7ae6ceb7"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 2
+        }
+      },
+      {
+        "name": "vbmeta",
+        "old": {
+          "size": 8192,
+          "sha256": "0e3fb394cac4039e34545cf290b6346bc159ec66a74af96f80d7911bed53c74d"
+        },
+        "new": {
+          "size": 8192,
+          "sha256": "9192b3fdc5ffad58e0f12ec728053412db50dae3ed038dcb943d47d6150c6767"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_system",
+        "old": {
+          "size": 4096,
+          "sha256": "e00ff7f18854d3ce140a9e7782f3c53a13db362c5274e520eb527c5cab4099b8"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "c1af05fc0a4e18a59bf745a1b0db559a106ba08d1d3f91e80fd602f49d23e147"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_vendor",
+        "old": {
+          "size": 4096,
+          "sha256": "d4aa23ee44601870633db5fa9993eab9f9f91519ecf00ac977e0b998f12d33d4"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "462ea2ee9e6017794e14711774cf173b87d866f07928b92baa9b4b2403c2cf09"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vendor",
+        "old": {
+          "size": 288428032,
+          "sha256": "29598c5f3041ac999c7488828058ea8885c0f39c01750d42eac271ee334add54"
+        },
+        "new": {
+          "size": 288428032,
+          "sha256": "85df432bde5baec095c921aa46ca7f8e9e42e6fbacdca6c387c50f9c76e959b1"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 6,
+          "SOURCE_COPY": 140,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "vendor_boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "1f80d88c21e370d882b9ac777bb7a44a906d2fabe376b7b4d82737648fc8ff5b"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "dc276ca31c99a1881ee306b350e543199a7ca8723f9b27b6a7fbf1cf76af3dd9"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 6,
+          "ZERO": 21
+        }
+      },
+      {
+        "name": "vendor_dlkm",
+        "old": {
+          "size": 12701696,
+          "sha256": "ef3358c6515f757e5d224405ff8ccb1ec1c5571d64bb09f1557a6e391bd61337"
+        },
+        "new": {
+          "size": 12701696,
+          "sha256": "1bcda9365aa389f5700dc63b067c5ea2133a388d0ea27a3dc1f3f84ad20af323"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 3,
+          "SOURCE_COPY": 9,
+          "ZERO": 1
+        }
+      }
+    ]
+  },
+  {
+    "filename": "CN_20260114_to_20260325_official.zip",
+    "bytes": 136927154,
+    "metadata": {
+      "ota-property-files": "payload_metadata.bin:6105:2123244,payload.bin:6105:136917600,payload_properties.txt:136923763:156,apex_info.pb:3688:1326,care_map.pb:5061:997,metadata:69:821,metadata.pb:958:2682                      ",
+      "ota-required-cache": "0",
+      "ota-streaming-property-files": "payload.bin:6105:136917600,payload_properties.txt:136923763:156,apex_info.pb:3688:1326,care_map.pb:5061:997,metadata:69:821,metadata.pb:958:2682                        ",
+      "ota-type": "AB",
+      "post-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260325:user/release-keys",
+      "post-build-incremental": "2025_20260325",
+      "post-sdk-level": "35",
+      "post-security-patch-level": "2025-10-05",
+      "post-timestamp": "1774425559",
+      "pre-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260114:user/release-keys",
+      "pre-build-incremental": "2025_20260114",
+      "pre-device": "BLUEFOX_NX1"
+    },
+    "block_size": 4096,
+    "minor_version": 9,
+    "payload_blob_offset": 2123244,
+    "partitions": [
+      {
+        "name": "boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "9fa9c147f0b7711b3bb65a56c7f52e83cf03904c1c6762960ea26ae130accd2b"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "f5721c118c7df1bef81766355c286887bd27b8f6882cc1b562f2b7c734ae1fc3"
+        },
+        "operations": {
+          "SOURCE_COPY": 8,
+          "ZERO": 27,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "dtbo",
+        "old": {
+          "size": 8388608,
+          "sha256": "c9960cfd9b84f1f809d35295072ba3be24880275c9672cb1f43750f4dce7144f"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "c72e1684b6c33606cdd735b4db6efc73e742276d6e8dc280170f6a98f19e7cc0"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "gz",
+        "old": {
+          "size": 2715648,
+          "sha256": "2c293eef81894065bbc94861a15bebc97c1c3f9cd16ba37f9803de6d367095b5"
+        },
+        "new": {
+          "size": 2719744,
+          "sha256": "ecb20ac73a9f545e2410a3f3b00d62131979a43c9d571d07678aeddc0fc998f2"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "ZERO": 6,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "init_boot",
+        "old": {
+          "size": 8388608,
+          "sha256": "2190d70b783db7b4387d2970092e58b84a34a97c9af9068ce9b9e2ad858a69dc"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "579fcc1fa68bf579a7fdb851029e37081f0ccdef45f7129196ef448a6c215f26"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 3,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "lk",
+        "old": {
+          "size": 1191936,
+          "sha256": "bffa486ff40c9d868f3818083a3083437ddc68e1c97d09a212d3b744212a1ec2"
+        },
+        "new": {
+          "size": 1196032,
+          "sha256": "443cafd057d4712b67b8fc24fba515f15d0997545207adb5569552f7c605ea5f"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "modem",
+        "old": {
+          "size": 49782784,
+          "sha256": "7ddf07e273c8a6af7ebb8bb46a18b609f377cc9b5286935d437fa8cb9c1b101a"
+        },
+        "new": {
+          "size": 49786880,
+          "sha256": "4e12af7542f2132d49b468816ac1ee058215e616a51418847c19a70edc088146"
+        },
+        "operations": {
+          "SOURCE_COPY": 101,
+          "ZERO": 78,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "odm_dlkm",
+        "old": {
+          "size": 348160,
+          "sha256": "70453c60236dc676cbcb3cb1119a900c2a1a2f39d54c1d3f3d831f36dd282905"
+        },
+        "new": {
+          "size": 348160,
+          "sha256": "493927a4d0912b2f763687a63af05621ec7f980194a72353de68b67051fc1e72"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 2,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "preloader",
+        "old": {
+          "size": 323584,
+          "sha256": "092f675f84f1063916e803545c72e88e7c6d39dbf21c9a2c37cc8c8c63a9691b"
+        },
+        "new": {
+          "size": 327680,
+          "sha256": "7291092b78f3082e519a9dc689f4a3cdb820b9aa806148fc991c66e33bb1e5be"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "product",
+        "old": {
+          "size": 188682240,
+          "sha256": "328fcf491a2a49dd50680a972d561e91f7fb293f86f1bd0b30e2401c9bc98599"
+        },
+        "new": {
+          "size": 188682240,
+          "sha256": "b498eb99dbf4776ab37ee44d0eaa6444ae66ed71adafaf882a0e0e5d9bdd42a3"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 10,
+          "SOURCE_COPY": 96,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "scp",
+        "old": {
+          "size": 667648,
+          "sha256": "a8c9b7ffc6cfd9e428bcfc66b4d693b6f17a293868b5d8e1159646f9e85aca81"
+        },
+        "new": {
+          "size": 671744,
+          "sha256": "57a572cc97b9b8906ebf91ff1a93169cb83a54536bb6c23b61802a8c0de80802"
+        },
+        "operations": {
+          "SOURCE_COPY": 5,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "spmfw",
+        "old": {
+          "size": 49152,
+          "sha256": "a41e61cd62bef6415e6cbef84c7294cdd8aa971fda8b65f3722758d0608c432c"
+        },
+        "new": {
+          "size": 53248,
+          "sha256": "5825440d003a9e7a7c0b946f49fdf4f32f277663a91b68e4f652f28a703b6a86"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "sspm",
+        "old": {
+          "size": 499712,
+          "sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31"
+        },
+        "new": {
+          "size": 503808,
+          "sha256": "3080605040892d1ef46c82b574eec8ce138c976c642effbba70033001cb74313"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "REPLACE_XZ": 1
+        }
+      },
+      {
+        "name": "system",
+        "old": {
+          "size": 1198829568,
+          "sha256": "e3fdc2ac8d17d8dbe22bdb12684e4977e87ec1ba08152496563516f5f73dc7b0"
+        },
+        "new": {
+          "size": 1235349504,
+          "sha256": "8cd355eab39088ff247b81b5e0203c347b9ff446fe7df1b6297037b2bc340843"
+        },
+        "operations": {
+          "REPLACE_XZ": 83,
+          "BROTLI_BSDIFF": 638,
+          "SOURCE_COPY": 750,
+          "ZERO": 36,
+          "REPLACE": 2,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "system_dlkm",
+        "old": {
+          "size": 7196672,
+          "sha256": "df684674c1f093ae6277ae89a869c2490ad36ce868e8b6df47d8bf2c9a5adc6b"
+        },
+        "new": {
+          "size": 7196672,
+          "sha256": "7b7a6f525aaf7b0282d0ba4c4872cd5370d0aff93e52d7dfd57716e39ad43475"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 5,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "system_ext",
+        "old": {
+          "size": 699203584,
+          "sha256": "74c9394e254cc69fd53200d3b2b13627ebcd9c1f342c1f3fd1a37260f0a0c18d"
+        },
+        "new": {
+          "size": 699211776,
+          "sha256": "0d89d20d77a96376e08b6c36292d807952457ac47570e2b12a7b10ff3d5d33d9"
+        },
+        "operations": {
+          "REPLACE_XZ": 28,
+          "SOURCE_COPY": 482,
+          "ZERO": 7,
+          "BROTLI_BSDIFF": 168,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "tee",
+        "old": {
+          "size": 155648,
+          "sha256": "0e06858aeda55042274881d3b7e156bf9a4fb3ddd25e6ca84d3a68149ce7c102"
+        },
+        "new": {
+          "size": 159744,
+          "sha256": "ede78b52688d6ed37a0c21449364a60eb6f2d03b439eb6a0e066550db9634589"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 2
+        }
+      },
+      {
+        "name": "vbmeta",
+        "old": {
+          "size": 8192,
+          "sha256": "9192b3fdc5ffad58e0f12ec728053412db50dae3ed038dcb943d47d6150c6767"
+        },
+        "new": {
+          "size": 8192,
+          "sha256": "8d64467d021fe4a3918702304d0d1d19a734b894a7a48f2ff17faf68bf34ba9a"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_system",
+        "old": {
+          "size": 4096,
+          "sha256": "c1af05fc0a4e18a59bf745a1b0db559a106ba08d1d3f91e80fd602f49d23e147"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "df24f4bf2e499040b5441bdf34e4538fcd7ac6bf09f8a794800d32843fda4f64"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_vendor",
+        "old": {
+          "size": 4096,
+          "sha256": "462ea2ee9e6017794e14711774cf173b87d866f07928b92baa9b4b2403c2cf09"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "169cb33e086f0de14285b8db424c1796dc43e58be5ade1067a90335bc12df6ed"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vendor",
+        "old": {
+          "size": 288428032,
+          "sha256": "85df432bde5baec095c921aa46ca7f8e9e42e6fbacdca6c387c50f9c76e959b1"
+        },
+        "new": {
+          "size": 288428032,
+          "sha256": "89234044e15f3dfb21a5a176d0299e8f3073455c9a536c81b5f03dc303b8950e"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 6,
+          "SOURCE_COPY": 140,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "vendor_boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "dc276ca31c99a1881ee306b350e543199a7ca8723f9b27b6a7fbf1cf76af3dd9"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "40c369086fd5077272c89463094ab603f08f8a7525c18dbeb4fe1b5535c39a58"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 5,
+          "ZERO": 21
+        }
+      },
+      {
+        "name": "vendor_dlkm",
+        "old": {
+          "size": 12701696,
+          "sha256": "1bcda9365aa389f5700dc63b067c5ea2133a388d0ea27a3dc1f3f84ad20af323"
+        },
+        "new": {
+          "size": 12701696,
+          "sha256": "e709e0c4d88045c89743385674953b7924544a7e5b509ca2ad846ff7fcf7d271"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 3,
+          "SOURCE_COPY": 16,
+          "ZERO": 1
+        }
+      }
+    ]
+  },
+  {
+    "filename": "CN_20260325_to_20260602_official.zip",
+    "bytes": 19043475,
+    "metadata": {
+      "ota-property-files": "payload_metadata.bin:6089:1761185,payload.bin:6089:19033938,payload_properties.txt:19040085:155,apex_info.pb:3672:1326,care_map.pb:5045:997,metadata:69:813,metadata.pb:950:2674                    ",
+      "ota-required-cache": "0",
+      "ota-streaming-property-files": "payload.bin:6089:19033938,payload_properties.txt:19040085:155,apex_info.pb:3672:1326,care_map.pb:5045:997,metadata:69:813,metadata.pb:950:2674                      ",
+      "ota-type": "AB",
+      "post-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+      "post-build-incremental": "2025_20260602",
+      "post-sdk-level": "35",
+      "post-security-patch-level": "2025-10-05",
+      "post-timestamp": "1780398683",
+      "pre-build": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260325:user/release-keys",
+      "pre-build-incremental": "2025_20260325",
+      "pre-device": "BLUEFOX_NX1"
+    },
+    "block_size": 4096,
+    "minor_version": 9,
+    "payload_blob_offset": 1761185,
+    "partitions": [
+      {
+        "name": "boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "f5721c118c7df1bef81766355c286887bd27b8f6882cc1b562f2b7c734ae1fc3"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "0450354f70d8bd7862a1006d605a6e6ff9758696dc22137d8c3ff3aab44a38de"
+        },
+        "operations": {
+          "SOURCE_COPY": 8,
+          "ZERO": 27,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "dtbo",
+        "old": {
+          "size": 8388608,
+          "sha256": "c72e1684b6c33606cdd735b4db6efc73e742276d6e8dc280170f6a98f19e7cc0"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "86f480607a7041a750e192fb99aadb18ff26b44681180debb8c95ac86cbce2c9"
+        },
+        "operations": {
+          "SOURCE_COPY": 2,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 4
+        }
+      },
+      {
+        "name": "gz",
+        "old": {
+          "size": 2715648,
+          "sha256": "34c863b17d07f3e0758373136f05d7c1c43da220f7a530a253a1a775a56cc337"
+        },
+        "new": {
+          "size": 2719744,
+          "sha256": "543b72c46bad879446e2535ae13a60ad641be42c81349d4163e04052f9c7236d"
+        },
+        "operations": {
+          "SOURCE_COPY": 7,
+          "ZERO": 6,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "init_boot",
+        "old": {
+          "size": 8388608,
+          "sha256": "579fcc1fa68bf579a7fdb851029e37081f0ccdef45f7129196ef448a6c215f26"
+        },
+        "new": {
+          "size": 8388608,
+          "sha256": "b27750f505a3e02711140ac23a5e5b3c0a2a8d0029e58af66cdcc90a764bf3f4"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 3,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "lk",
+        "old": {
+          "size": 1191936,
+          "sha256": "557449656c70c4d4bfb5ed2dbfdd3e4f2b23e8274aa270336ef071b7c07e3d94"
+        },
+        "new": {
+          "size": 1200128,
+          "sha256": "542493036c781ce1eea19081bcf107c12d198d0cd9024d40df770f45805f6d1c"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 4,
+          "ZERO": 2
+        }
+      },
+      {
+        "name": "modem",
+        "old": {
+          "size": 49782784,
+          "sha256": "d32fa4cbad6cd060935f5d16c102f622cbc78b080ec2ddc5403221ec8e1ff88f"
+        },
+        "new": {
+          "size": 49786880,
+          "sha256": "82bd062523c994770c635aa2cbc5c3822aba53d2ba46e0b0bb6d99ff39017b68"
+        },
+        "operations": {
+          "SOURCE_COPY": 101,
+          "ZERO": 78,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "odm_dlkm",
+        "old": {
+          "size": 348160,
+          "sha256": "493927a4d0912b2f763687a63af05621ec7f980194a72353de68b67051fc1e72"
+        },
+        "new": {
+          "size": 348160,
+          "sha256": "3399f82f09c06975727446e8e640ffac33df13571a247e63511c1ba8b284c074"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 2,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "preloader",
+        "old": {
+          "size": 323584,
+          "sha256": "76386456a836eee5b9b165baaeccb2159674cf615e5818b1d49ef4b78ce4a1d0"
+        },
+        "new": {
+          "size": 327680,
+          "sha256": "b94a64ac47063469e278f9f1568d108bed5e7e551735960cc745dd054e7f2d92"
+        },
+        "operations": {
+          "SOURCE_COPY": 3,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "product",
+        "old": {
+          "size": 188682240,
+          "sha256": "b498eb99dbf4776ab37ee44d0eaa6444ae66ed71adafaf882a0e0e5d9bdd42a3"
+        },
+        "new": {
+          "size": 188682240,
+          "sha256": "5f9319671236fc8a4cc2fd18c008de375b972588ccc07c538fd033a2dfa793b3"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 16,
+          "SOURCE_COPY": 101,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "scp",
+        "old": {
+          "size": 667648,
+          "sha256": "6bb93c13e43d75751ab2bb05f9dd97eedf8c725a8c8caa8501aa28c110433a19"
+        },
+        "new": {
+          "size": 671744,
+          "sha256": "f2b2e39ac264c916e6c5f9f534a16d51b835f5d1f4090fb8024e8cb1e17740c9"
+        },
+        "operations": {
+          "SOURCE_COPY": 5,
+          "BROTLI_BSDIFF": 1,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "spmfw",
+        "old": {
+          "size": 49152,
+          "sha256": "981bab4ed9d0266e893188e18ed219a7a4d4352bd072cc309f91f128a66180b1"
+        },
+        "new": {
+          "size": 53248,
+          "sha256": "e4187cd1eb019921370eedea0769ec24631d93a222b642796411d20f364226c3"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "sspm",
+        "old": {
+          "size": 499712,
+          "sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31"
+        },
+        "new": {
+          "size": 503808,
+          "sha256": "c8409a44cb3f4e763e2e1f442f2dd0ffc2c883e33df47df9d1a5781865bf3242"
+        },
+        "operations": {
+          "SOURCE_COPY": 1,
+          "REPLACE_XZ": 1
+        }
+      },
+      {
+        "name": "system",
+        "old": {
+          "size": 1235349504,
+          "sha256": "8cd355eab39088ff247b81b5e0203c347b9ff446fe7df1b6297037b2bc340843"
+        },
+        "new": {
+          "size": 1235509248,
+          "sha256": "41ba2f0c10a5de5a874b4f8877704564254e77d0bea55c283151f969b9c58d62"
+        },
+        "operations": {
+          "REPLACE_XZ": 74,
+          "BROTLI_BSDIFF": 647,
+          "SOURCE_COPY": 970,
+          "ZERO": 36,
+          "REPLACE": 2,
+          "REPLACE_BZ": 1
+        }
+      },
+      {
+        "name": "system_dlkm",
+        "old": {
+          "size": 7196672,
+          "sha256": "7b7a6f525aaf7b0282d0ba4c4872cd5370d0aff93e52d7dfd57716e39ad43475"
+        },
+        "new": {
+          "size": 7196672,
+          "sha256": "75ac5061c435a4d61c472b8696d4844680858b7c109d3c4fdebfa05939dcdbea"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 2,
+          "SOURCE_COPY": 5,
+          "ZERO": 1
+        }
+      },
+      {
+        "name": "system_ext",
+        "old": {
+          "size": 699211776,
+          "sha256": "0d89d20d77a96376e08b6c36292d807952457ac47570e2b12a7b10ff3d5d33d9"
+        },
+        "new": {
+          "size": 699211776,
+          "sha256": "e2ed471c768348ee2652403786b36e56e2d16c7186968d3da47e875a28675a84"
+        },
+        "operations": {
+          "REPLACE_XZ": 25,
+          "SOURCE_COPY": 501,
+          "ZERO": 7,
+          "BROTLI_BSDIFF": 175
+        }
+      },
+      {
+        "name": "tee",
+        "old": {
+          "size": 155648,
+          "sha256": "1fca8c035d0679b9646b6c61ce44db7ecd8b5865abd12780ebf4fddb4ee81c1a"
+        },
+        "new": {
+          "size": 159744,
+          "sha256": "a71c65ccaf37818b8a43a3d3fecf9046b649b73f2acafba688c57f170f5285d8"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 2
+        }
+      },
+      {
+        "name": "vbmeta",
+        "old": {
+          "size": 8192,
+          "sha256": "8d64467d021fe4a3918702304d0d1d19a734b894a7a48f2ff17faf68bf34ba9a"
+        },
+        "new": {
+          "size": 8192,
+          "sha256": "51352b6f3ac00e63a9464f82631b5ed05881632bf598d395d9bd1eb25848ce80"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_system",
+        "old": {
+          "size": 4096,
+          "sha256": "df24f4bf2e499040b5441bdf34e4538fcd7ac6bf09f8a794800d32843fda4f64"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "03bddb22872a8b5fb3a85162b359365494c67cdffd6d77635e52eaf61be7a5c5"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vbmeta_vendor",
+        "old": {
+          "size": 4096,
+          "sha256": "169cb33e086f0de14285b8db424c1796dc43e58be5ade1067a90335bc12df6ed"
+        },
+        "new": {
+          "size": 4096,
+          "sha256": "174c820b13615a8ea5e7357d90caabd7f79ce4d8a24abec24941a158fa716939"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1
+        }
+      },
+      {
+        "name": "vendor",
+        "old": {
+          "size": 288428032,
+          "sha256": "89234044e15f3dfb21a5a176d0299e8f3073455c9a536c81b5f03dc303b8950e"
+        },
+        "new": {
+          "size": 288432128,
+          "sha256": "0d4049e76693e82996b598287fd1e7463e6c7b7dc4c7caad6b2aab8321e0dbc9"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 146,
+          "SOURCE_COPY": 200,
+          "ZERO": 3
+        }
+      },
+      {
+        "name": "vendor_boot",
+        "old": {
+          "size": 67108864,
+          "sha256": "40c369086fd5077272c89463094ab603f08f8a7525c18dbeb4fe1b5535c39a58"
+        },
+        "new": {
+          "size": 67108864,
+          "sha256": "9c271baa8f6d995815e0ef40c8292bc45f4d12fb0e4a7fb02336b49f9e8f117d"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 1,
+          "SOURCE_COPY": 6,
+          "ZERO": 21
+        }
+      },
+      {
+        "name": "vendor_dlkm",
+        "old": {
+          "size": 12701696,
+          "sha256": "e709e0c4d88045c89743385674953b7924544a7e5b509ca2ad846ff7fcf7d271"
+        },
+        "new": {
+          "size": 12701696,
+          "sha256": "137b01cc7d57c8bc65664cfc02ae06bbc917911042981c0e8d1750b664d8ae18"
+        },
+        "operations": {
+          "BROTLI_BSDIFF": 3,
+          "SOURCE_COPY": 17,
+          "ZERO": 1
+        }
+      }
+    ]
+  }
+]

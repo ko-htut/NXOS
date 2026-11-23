@@ -1,0 +1,163 @@
+--------- beginning of main
+11-16 23:13:31.833 32165 32165 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10131/pid_32165
+11-16 23:13:31.843 32165 32165 I Zygote  : Process 32165 created for dev.nx1.engineprobe
+11-16 23:13:31.843 32165 32165 I nx1.engineprobe: Late-enabling -Xcheck:jni
+11-16 23:13:31.870 32165 32165 I nx1.engineprobe: Using generational CollectorTypeCC GC.
+11-16 23:13:31.882 32165 32165 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 23:13:31.906 32165 32165 D CompatChangeReporter: Compat change id reported: 242716250; UID 10131; state: ENABLED
+11-16 23:13:31.993 32165 32165 D nativeloader: Configuring clns-9 for other apk /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64:/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.nx1.engineprobe
+--------- beginning of system
+11-16 23:13:32.003 32165 32165 D ActivityThread: Set OS env TMPDIR to /data/user/0/dev.nx1.engineprobe/cache
+11-16 23:13:32.006 32165 32165 V GraphicsEnvironment: Currently set values for:
+11-16 23:13:32.006 32165 32165 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 23:13:32.006 32165 32165 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 23:13:32.006 32165 32165 V GraphicsEnvironment: dev.nx1.engineprobe is not listed in per-application setting
+11-16 23:13:32.007 32165 32165 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 23:13:32.008 32165 32165 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 23:13:32.028 32165 32179 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 23:13:32.029 32165 32179 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64'
+11-16 23:13:32.030 32165 32179 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a'
+11-16 23:13:32.037 32165 32179 D MMUD    : mtk_memory_debug_init dev.nx1.engineprobe 0xb40000768bc7e5d0
+11-16 23:13:32.118 32165 32165 W HWUI    : Unknown dataspace 0
+11-16 23:13:32.139 32165 32184 D MMUD    : get_leak_baseline 3246391296
+11-16 23:13:32.168 32165 32165 D nativeloader: Load /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64/libgmgl.so using class loader ns clns-9 (caller=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk): ok
+11-16 23:13:32.169 32165 32165 V CLOG    : JNILH found class : com/gm/Monkey
+11-16 23:13:32.169 32165 32165 D CLOG    : JNILH RegFunc: CallSys = 1
+11-16 23:13:32.169 32165 32165 W nx1.engineprobe: CheckJNI: method to register "Call" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.Call(Ljava/lang/String;)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.169 32165 32165 D CLOG    : JNILH RegFunc: Call = 0
+11-16 23:13:32.169 32165 32165 D CLOG    : JNILH RegFunc: PushInt = 1
+11-16 23:13:32.169 32165 32165 W nx1.engineprobe: CheckJNI: method to register "PushFloat" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.169 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.PushFloat(D)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushFloat = 0
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushArrayByte = 1
+11-16 23:13:32.170 32165 32165 W nx1.engineprobe: CheckJNI: method to register "PushArrayShort" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.PushArrayShort([S)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushArrayShort = 0
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushArrayInt = 1
+11-16 23:13:32.170 32165 32165 W nx1.engineprobe: CheckJNI: method to register "PushArrayFloat" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.PushArrayFloat([F)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushArrayFloat = 0
+11-16 23:13:32.170 32165 32165 W nx1.engineprobe: CheckJNI: method to register "PushBMP" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.PushBMP(Landroid/graphics/Bitmap;)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushBMP = 0
+11-16 23:13:32.170 32165 32165 W nx1.engineprobe: CheckJNI: method to register "PushString" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.PushString(Ljava/lang/String;)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushString = 0
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: PushObj = 1
+11-16 23:13:32.170 32165 32165 W nx1.engineprobe: CheckJNI: method to register "GetResult" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: ----- class 'Lcom/gm/Monkey;' cl=0x2011a88 -----
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: void com.gm.Monkey.<clinit>()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:13:32.170 32165 32165 E nx1.engineprobe: Failed to register native method com.gm.Monkey.GetResult()[Ljava/lang/Object; in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:32.170 32165 32165 D CLOG    : JNILH RegFunc: GetResult = 0
+11-16 23:13:32.170 32165 32165 V CLOG    : JNILH Reg: 5 / 12
+11-16 23:13:32.187 32165 32165 D VRI[MainActivity]: WindowInsets changed: 540x1168 statusBars:[0,101,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,101,0,54] 
+11-16 23:13:32.191 32165 32165 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:32.192 32165 32198 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:32.193 32165 32165 I HWUI    : Using FreeType backend (prop=Auto)
+11-16 23:13:32.215 32165 32165 I Surface : Creating surface for consumer unnamed-32165-0 with slotExpansion=1 for 64 slots
+11-16 23:13:32.218 32165 32165 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 23:13:32.232 32165 32179 I GrallocExtra: gralloc_extra_query:is_SW3D 0

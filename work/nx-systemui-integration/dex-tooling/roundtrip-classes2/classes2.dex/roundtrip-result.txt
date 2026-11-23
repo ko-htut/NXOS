@@ -1,0 +1,6 @@
+source_sha256=ac9ae2cc6498ad362afa74adfce374e1287c1005b7b28f39e90352cd7476f006
+rewritten_sha256=2e651c42a54f77a81946db7083d9d303c91cace8cbffe090a1a68dbfdf044e48
+counts={annotations=162, classes=17241, code_units=2073560, debug_items=1560, fields=60377, handlers=3042, implementations=44167, instructions=1053421, methods=45558, registers=215674, try_blocks=2841}
+canonical_smali_files=17241
+changed_smali_files=0
+changed_paths=[]

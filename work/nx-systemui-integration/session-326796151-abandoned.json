@@ -1,0 +1,57 @@
+{
+  "utc": "2026-11-16T09:45:29.212375+00:00",
+  "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX-SystemUI-CP3A-Combined-0.1.1.apk",
+  "sha256": "db504c9c4b5638a6fc14db7ee776c7bcce617c78fe492d7429c79428fe6d034a",
+  "remote": "/data/local/tmp/nx-systemui-combined-0.1.1.apk",
+  "commands": [
+    {
+      "args": [
+        "install-create",
+        "--user",
+        "0",
+        "-r",
+        "--staged",
+        "--enable-rollback",
+        "0",
+        "-S",
+        "43578737"
+      ],
+      "rc": 0,
+      "stdout": "Success: created install session [326796151]",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "install-write",
+        "-S",
+        "43578737",
+        "326796151",
+        "base.apk",
+        "/data/local/tmp/nx-systemui-combined-0.1.1.apk"
+      ],
+      "rc": 0,
+      "stdout": "Success: streamed 43578737 bytes",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "install-commit",
+        "326796151"
+      ],
+      "rc": 0,
+      "stdout": "Success. Reboot device to apply staged session",
+      "stderr": ""
+    }
+  ],
+  "rebooted": false,
+  "session_id": 326796151,
+  "commit_returned_success": true,
+  "active_install_dump": "Active install sessions:\n  Active Session 326796151:\n    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=com.android.shell \n    installerPackageName=com.android.shell installInitiatingPackageName=com.android.shell \n    installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1794822328858 updatedMillis=1794822329356 \n    committedMillis=1794822329223 stageDir=/data/app-staging/session_326796151 stageCid=null \n    mode=1 installFlags=0x440032 installLocation=1 installReason=0 installScenario=0 sizeBytes=43578737 \n    appPackageName=null appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null \n    abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null \n    autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=true forceQueryable=false \n    requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 \n    rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicationEnabledSettingPersistent=false \n    developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerification=false \n    isAutoInstallDependenciesEnabled=true extensionParams=null \n    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true \n    mPermissionsManuallyAccepted=false mStageDirInUse=false mDestroyed=false mFds=0 mBridges=0 mFinalStatus=0 \n    mFinalMessage=null params.isMultiPackage=false params.isStaged=true mParentSessionId=-1 mChildSessionIds=[] \n    mSessionApplied=false mSessionFailed=false mSessionReady=true mSessionErrorCode=0 mSessionErrorMessage= \n    mPreapprovalDetails=null mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 \n  \n  \nFinalized install sessions:\n  \n",
+  "abandoned_for_revision": "Add live feature-disable switch before first activation",
+  "abandon_result": {
+    "rc": 0,
+    "stdout": "Success",
+    "stderr": ""
+  },
+  "active_after_abandon": "Active install sessions:\n  \n"
+}

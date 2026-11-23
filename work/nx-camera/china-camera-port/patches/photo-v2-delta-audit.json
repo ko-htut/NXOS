@@ -1,0 +1,18 @@
+{
+  "change": "checkCameraLaunchPermissions SDK>=29 public actual-permission-only wrapper",
+  "runtime_evidence": "device-photo-v1/startup-ui.json",
+  "removed_from_modern_execution": [
+    "Environment.isExternalStorageManager",
+    "AppOpsManager.setUidMode"
+  ],
+  "retained_public_checks": [
+    "CAMERA",
+    "RECORD_AUDIO"
+  ],
+  "preserved_normal_request_flow": true,
+  "permission_result_fabricated": false,
+  "security_policy_changes": false,
+  "class": "com/mediatek/camera/common/permission/PermissionManager.smali",
+  "v1_canonical_available": true,
+  "v2_smali_sha256": "02cfc37227f082ef3c088205ae3666052e3b83c2582770e12cc7e1fecf91ed13"
+}

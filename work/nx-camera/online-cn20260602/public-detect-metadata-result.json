@@ -1,0 +1,59 @@
+{
+  "schema": "nx1-public-detect-metadata-check-v1",
+  "timestamp": "2026-11-16T13:39:27.897169+00:00",
+  "route_evidence": "Stock APK o1.b.e detectSchedule.do; public example https://github.com/TBT8A10/adups-fota/blob/master/adups_search_updates.py uses project/version only",
+  "fields": {
+    "project": "waterworld$MTK$15.0_BLUEFOX$NX1_zh-CN_other",
+    "version": "T69_S39_BLUEFOX_NX1_20250728_20250728-1818"
+  },
+  "phone_IO": false,
+  "device_identifiers": false,
+  "registration": false,
+  "firmware_download": false,
+  "requests": [
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "attempts": 1,
+      "http_status": 200,
+      "bytes": 1753,
+      "sha256": "bef7f8193865ff5cca14e4af670f8024ac50536fb924d3a164c812b1cbdde81e",
+      "status": 1000,
+      "top_level_keys": [
+        "flag",
+        "version",
+        "status"
+      ],
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20250829_20250829-1709",
+        "filesize": "92855445",
+        "sha": "3bb888c4fc709bf34bc8eda4a608971c2d2bf445b32ddbfaf3312511e0e52a6c",
+        "md5sum": "db5e47b529143a2d89247fb0dffcb52c",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20250829_20250829-1709/2025082917435655504.zip",
+      "download_query_omitted": true
+    },
+    {
+      "endpoint": "https://fota5p.adups.cn/otainter-5.0/fota5/detectSchedule.do",
+      "attempts": 1,
+      "http_status": 200,
+      "bytes": 1753,
+      "sha256": "bef7f8193865ff5cca14e4af670f8024ac50536fb924d3a164c812b1cbdde81e",
+      "status": 1000,
+      "top_level_keys": [
+        "flag",
+        "version",
+        "status"
+      ],
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20250829_20250829-1709",
+        "filesize": "92855445",
+        "sha": "3bb888c4fc709bf34bc8eda4a608971c2d2bf445b32ddbfaf3312511e0e52a6c",
+        "md5sum": "db5e47b529143a2d89247fb0dffcb52c",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20250829_20250829-1709/2025082917435655504.zip",
+      "download_query_omitted": true
+    }
+  ]
+}

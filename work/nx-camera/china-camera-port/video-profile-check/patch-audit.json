@@ -1,0 +1,25 @@
+{
+  "schema": "nx-public-sdk-video-profile-port-v1",
+  "changed_classes": [
+    "com/mediatek/camera/feature/setting/videoquality/VideoQuality.smali",
+    "com/mediatek/camera/feature/setting/videoquality/VideoQualityCaptureRequestConfig.smali",
+    "com/mediatek/camera/portability/CamcorderProfileEx.smali"
+  ],
+  "changed_existing_methods": [
+    "com/mediatek/camera/portability/CamcorderProfileEx.smali :: getProfile(II)Landroid/media/CamcorderProfile;",
+    "com/mediatek/camera/feature/setting/videoquality/VideoQualityCaptureRequestConfig.smali :: featureCharacteristics(II)Z",
+    "com/mediatek/camera/feature/setting/videoquality/VideoQualityCaptureRequestConfig.smali :: getSupportedListQuality(I)Ljava/util/List;",
+    "com/mediatek/camera/feature/setting/videoquality/VideoQualityCaptureRequestConfig.smali :: getDefaultQuality()Ljava/lang/String;",
+    "com/mediatek/camera/feature/setting/videoquality/VideoQuality.smali :: updateValue(Ljava/lang/String;)V"
+  ],
+  "disabled_mode_or_setting_classes": [],
+  "supported_normal_quality_candidates": [
+    6,
+    5,
+    4
+  ],
+  "profile_lookup": "Exact public hasProfile/get; unsupported/vendor requests return null, never HIGH substitution.",
+  "default_and_stored_selection": "Default first supported standard; stale stored selection normalized to supported default.",
+  "script_sha256": "f1fbb0716a62d883afc35423f601254e394f68d7f42d63388dad5cda74670dc6",
+  "phone_io": false
+}

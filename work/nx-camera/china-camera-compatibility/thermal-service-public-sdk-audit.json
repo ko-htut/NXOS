@@ -1,0 +1,257 @@
+{
+  "scope": "Read-only host source audit; derived report only. No phone/emulator I/O, source edits, builds or runtime tests.",
+  "camera_context_branch": {
+    "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/CameraContext.smali",
+    "lines": [
+      168,
+      189
+    ],
+    "condition": "isThermalFileExist true -> original ThermalThrottle (proc); false -> ThermalThrottleFromService. Only service implementation is in proposed port scope."
+  },
+  "contract": "IThermalThrottle resume()V / pause()V / destroy()V; constructor(IApp).",
+  "original": {
+    "resume": {
+      "reset_seconds": 30,
+      "getCurrentThermalStatus": "Original reads hidden aggregate status only when service object is null; later resumes reuse stored status until typed events arrive.",
+      "launch_status_threshold": 5,
+      "launch_response": "If status>=5 and not Activity.isFinishing(): original pref_thermal_dialog_content_launch long toast, then Activity.finish immediately. Still proceeds to registration.",
+      "listeners": {
+        "skin_type": 3,
+        "cpu_type": 0
+      }
+    },
+    "skin_event": {
+      "updates": "mThermalStatus from Temperature.getStatus",
+      "boost_disable_at_or_above": 3,
+      "boost_reenable_on_cooling": false,
+      "start_warning_at_or_above": 5,
+      "start_guard": "mWaitingTime==30 only; no hasMessages/counter-running guard.",
+      "cooling_below_5": "If warning is currently visible: hide and reset waitingTime30. If already hidden, leave current waitingTime unchanged. Does not cancel queued ticks."
+    },
+    "cpu_event": {
+      "updates": "mCpuThermalStatus from Temperature.getStatus",
+      "boost_disable_at_or_above": 3,
+      "boost_reenable_on_cooling": false,
+      "warning_or_close": false
+    },
+    "timer": {
+      "tick_ms": 1000,
+      "message_what": 1,
+      "active_status_lower_bound": 1,
+      "hysteresis_evidence": "Original log explicitly names THERMAL_BUFFER_VALUE for status<1 branch.",
+      "positive_count": "Decrement; update WarningDialog text; schedule next only when resumed.",
+      "zero_count": "Next invocation at already-zero count calls guarded Activity.finish on UI thread.",
+      "normal_elapsed_until_finish_seconds": 31,
+      "normal_elapsed_note": "30->0 over30 one-second ticks, then finish next tick; queue timing/duplicate messages can vary.",
+      "status_zero": "Hide if showing, reset text30 and waitingTime30, no next timer message."
+    },
+    "dialog": {
+      "type": "In-app RotateLayout attached to IAppUi.getModeRootView; not AlertDialog/System dialog.",
+      "resource": "warning_dialog layout; alert_dialog_time; alert_dialog_button.",
+      "initial_text": "30",
+      "button": "WarningDialog$3.onClick only calls hide(); it does not cancel timer, close Activity, or disable thermal enforcement.",
+      "orientation": "Registers original IApp orientation listener; CameraUtil.rotateRotateLayoutChildView(Activity,root,degrees,true).",
+      "ui_thread": "show/hide runOnUiThread; setCountDownTime directly updates TextView. Listener replacement should run on main executor.",
+      "capture_control": "No direct shutter disabling or recording stop from these classes; enforcement closes Activity and relies on existing pause lifecycle."
+    },
+    "pause": "Unregister both typed listeners; set resumedfalse; removeCallbacksAndMessages(null); hide warning if visible; reset text30/waitingTime30.",
+    "destroy": "Unregister both typed listeners; WarningDialog.uninitView unregisters orientation listener and removes root. Original assumes pause came first; destroy itself does not cancel timer or set resumedfalse."
+  },
+  "public_sdk_mapping": {
+    "input": "PowerManager.getCurrentThermalStatus() and OnThermalStatusChangedListener deliver aggregate thermal severity. Status integers0..6 correspond to NONE/LIGHT/MODERATE/SEVERE/CRITICAL/EMERGENCY/SHUTDOWN. Parent owns API documentation/build verification.",
+    "initialization": "Main-thread resume, fresh getCurrentThermalStatus per resume; explicit resumed/destroyed/registered state; keep original launch toast+finish at>=5.",
+    "events": "Main executor; suppress optional CpuBoost at aggregate>=3; do not label aggregate as per-CPU or per-skin. Start original warning/countdown when aggregate>=5, guarded to one timer.",
+    "lifecycle": "Remove public listener, cancel all ticks, hide/reset on pause; destroy calls idempotent cleanup before original WarningDialog.uninitView; guard late callbacks/Activity.isDestroyed.",
+    "cooling_policy_requires_explicit_choice": "Literal original starts>=5 but ticks while>=1; skin1..4 hides/resets only if visible and never cancels queued ticks. Cancelling at<5 changes the original buffer/hysteresis. A cleaned single-timer policy keeping enforcement until0 is closer to original safety intent, but literal visibility/reset mismatches need explicit decision.",
+    "no_sensor_equivalence": "Public aggregate cannot reproduce distinct CPU>=3 events if aggregate remains<3. This is a documented port limitation, not a reason to request hidden thermal permissions.",
+    "service_absence": "Do not invent a normal temperature/status if PowerManager unavailable/read fails; log clearly. Parent to choose fallback without hidden APIs.",
+    "unchanged": "Original proc thermal implementation, thresholds, app lifecycle camera release; no privilege, permission, linker, SELinux or device configuration changes."
+  },
+  "verification_limits": "Only existing OEM smali audited. No new helper reviewed, no device thermal simulation or real overheat test performed. Parent/root owns SDK compilation and runtime checks.",
+  "sources": [
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+      "sha256": "64d1f9868a82e46c571d4d6a56f36bf530fd6b3d6472cf3be13890c215f93492",
+      "methods": [
+        {
+          "line": 138,
+          "signature": ".method static constructor <clinit>()V"
+        },
+        {
+          "line": 157,
+          "signature": ".method public constructor <init>(Lcom/mediatek/camera/common/app/IApp;)V"
+        },
+        {
+          "line": 231,
+          "signature": ".method private initIThermalService()V"
+        },
+        {
+          "line": 338,
+          "signature": ".method private updateCountDownTime(Landroid/app/Activity;)V"
+        },
+        {
+          "line": 472,
+          "signature": ".method public destroy()V"
+        },
+        {
+          "line": 536,
+          "signature": ".method public pause()V"
+        },
+        {
+          "line": 640,
+          "signature": ".method public resume()V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/ThermalThrottleFromService$SkinThermalEventListener.smali",
+      "sha256": "3f227f178550c00fcdf742f4ec12e35e31e571041ebb70dff9632eebe9ab41fc",
+      "methods": [
+        {
+          "line": 22,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/ThermalThrottleFromService;)V"
+        },
+        {
+          "line": 43,
+          "signature": ".method public notifyThrottling(Landroid/os/Temperature;)V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/ThermalThrottleFromService$CpuThermalEventListener.smali",
+      "sha256": "55e44bc119948991257eab914c918132bc89f90a2c4d8fc80ed5c6cc7ca8abb0",
+      "methods": [
+        {
+          "line": 22,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/ThermalThrottleFromService;)V"
+        },
+        {
+          "line": 43,
+          "signature": ".method public notifyThrottling(Landroid/os/Temperature;)V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/ThermalThrottleFromService$MainHandler.smali",
+      "sha256": "cf1fc9ad5051c4fc1f1ccd201c13dfe45bb2c16a25283ad8541c263b42a21e58",
+      "methods": [
+        {
+          "line": 22,
+          "signature": ".method public constructor <init>(Lcom/mediatek/camera/common/thermal/ThermalThrottleFromService;Landroid/os/Looper;)V"
+        },
+        {
+          "line": 46,
+          "signature": ".method public handleMessage(Landroid/os/Message;)V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/ThermalThrottleFromService$1.smali",
+      "sha256": "4441666448c14c0e02ca317ebea5531ea52448531f3c2097c517d393109890ba",
+      "methods": [
+        {
+          "line": 27,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/ThermalThrottleFromService;Landroid/app/Activity;)V"
+        },
+        {
+          "line": 58,
+          "signature": ".method public run()V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/WarningDialog.smali",
+      "sha256": "0c6b8e47d9a1e1d766a749378a7fab4c2e01fbbc808a2c90e8ba810dad637024",
+      "methods": [
+        {
+          "line": 52,
+          "signature": ".method static constructor <clinit>()V"
+        },
+        {
+          "line": 71,
+          "signature": ".method public constructor <init>(Lcom/mediatek/camera/common/app/IApp;)V"
+        },
+        {
+          "line": 97,
+          "signature": ".method private initView()V"
+        },
+        {
+          "line": 251,
+          "signature": ".method public hide()V"
+        },
+        {
+          "line": 266,
+          "signature": ".method public isShowing()Z"
+        },
+        {
+          "line": 289,
+          "signature": ".method public setCountDownTime(Ljava/lang/String;)V"
+        },
+        {
+          "line": 304,
+          "signature": ".method public show()V"
+        },
+        {
+          "line": 319,
+          "signature": ".method public uninitView()V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/WarningDialog$1.smali",
+      "sha256": "a4998ef54451b621eaf8860307779a690fcfdd665ab91c16f6eeb500617f84e1",
+      "methods": [
+        {
+          "line": 25,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/WarningDialog;)V"
+        },
+        {
+          "line": 46,
+          "signature": ".method public run()V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/WarningDialog$2.smali",
+      "sha256": "f36f5f460a5b00b9cb2f03e492424341dd44657f8b47b977b64de76d1826598c",
+      "methods": [
+        {
+          "line": 25,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/WarningDialog;)V"
+        },
+        {
+          "line": 46,
+          "signature": ".method public run()V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/WarningDialog$3.smali",
+      "sha256": "1e298e901bc36f5ed8dc9400c809a55489d385bf4175ad0ab8f3b9dac945acdd",
+      "methods": [
+        {
+          "line": 25,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/WarningDialog;)V"
+        },
+        {
+          "line": 46,
+          "signature": ".method public onClick(Landroid/view/View;)V"
+        }
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/mediatek/camera/common/thermal/WarningDialog$4.smali",
+      "sha256": "72ab588cd294f17d27e8d83d8129390d18dbf4af31b23112a09df8d11dd0159c",
+      "methods": [
+        {
+          "line": 25,
+          "signature": ".method constructor <init>(Lcom/mediatek/camera/common/thermal/WarningDialog;)V"
+        },
+        {
+          "line": 46,
+          "signature": ".method public onOrientationChanged(I)V"
+        }
+      ]
+    }
+  ]
+}

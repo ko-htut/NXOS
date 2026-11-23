@@ -1,0 +1,53 @@
+NX1 CAMERA FIRMWARE COMPARISON — OFFLINE, READ ONLY
+
+The restored July 2025 CN firmware lacks the S5K2T7SP rear sensor driver.
+The retained May 2026 EEA firmware includes it. The S5K2T7SP driver's full
+pixel array is exactly 5200 x 3880, matching the original June 2026 CN phone's
+pre-flash Android camera metadata. This is strong evidence for a rear sensor
+variant mismatch in the restored older firmware. The physical rear chip ID
+has not been read, so this remains a diagnosis supported by binary evidence.
+
+COMPARISON MATRIX
+Evidence                         GC5025       OV5670       IMX230       S5K2T7SP
+July 2025 CN kernel sensor table  0x5025       0x5670       0x0230       ABSENT
+May 2026 EEA kernel sensor table  0x5025       0x5670       0x0230       0x2147
+Kernel full pixel array          2592x1944    2592x1944    5344x4016    5200x3880
+July 2025 CN tuning/IdxMgr files  present      absent       present      ABSENT
+May 2026 EEA tuning/IdxMgr files  present      present      present      present
+Original CN 20260602 metadata    front=2592x1944; rear=5200x3880
+Current AOSP17 DSU vendor HAL    parent agent observed GC5025 front only
+
+POSITIVE BINARY ASSOCIATION
+Sensor arrays were associated through actual ELF relocations, not by proximity:
+kdSensorList -> named SensorInit -> sensor_func -> feature_control ->
+imgsensor_winsize_info. The JSON report records every symbol and crop record.
+EEA S5K2T7SP: ID 0x2147, crop table file offset 0x21ae8. All five records start
+with uint16(5200,3880), then crop x=8,y=0 to 5184x3880 before scaling/output.
+EEA IMX230: crop table file offset 0x21882, full array 5344x4016.
+July CN IMX230: crop table file offset 0x182ea, full array 5344x4016.
+The July CN imgsensor module and four inspected vendor libraries contain no
+literal uint16 or uint32 pair (5200,3880). Its kernel table has three entries
+and contains no S5K2T7SP SensorInit function. Generic S5K2T7SP metadata functions
+exist in libcam.halsensor.so, but do not supply its missing kernel driver.
+
+PROVENANCE AND LIMITS
+Restored CN vendor fingerprint:
+BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/release-keys
+Source clean-a-profile/super.img SHA256:
+888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9
+The complete source image was rehashed and matches its existing manifest.
+The EEA sparse super image was also rehashed and matches its existing manifest.
+The EEA package is a downloaded candidate, not the original June 2026 CN ROM;
+its earlier installation failed to boot on this phone. This comparison does
+not establish a safe firmware flash or isolated camera-module swap procedure.
+No original June 2026 boot/vendor/super backup was found. Historical status
+explicitly says FULL ORIGINAL ROM BACKUP: NOT CREATED. A historical report
+mentions IMX230/S5K2T7SP/OV5670/GC5025 original vendor driver names, but the raw
+original vendor directory listing was not located. No phone calls were made
+and no source image, phone partition, calibration or setting was changed.
+
+REPRODUCIBLE EVIDENCE
+camera-firmware-comparison.json: sensor table, relocation chain and crop records.
+restored-rom-camera-evidence.json: restored image provenance and historical lines.
+inspect_restored_camera_rom.py: source validation and controlled file extraction.
+compare_camera_modules.py: ELF relocation association and comparison.

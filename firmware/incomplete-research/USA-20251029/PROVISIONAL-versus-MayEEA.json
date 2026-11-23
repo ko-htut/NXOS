@@ -1,0 +1,20 @@
+{
+  "provisional_US_source_full_archive_authenticated": false,
+  "US_and_May_EEA_kernel_payload_identical": true,
+  "US_kernel_gzip_sha256": "b71c04b0cf39fab8223b0a59ab8f546f1130da68b9cadc5401e16b81e365f79f",
+  "May_EEA_kernel_gzip_sha256": "b71c04b0cf39fab8223b0a59ab8f546f1130da68b9cadc5401e16b81e365f79f",
+  "other_image_comparisons": [
+    {
+      "file": "dtbo.img",
+      "byte_identical": false,
+      "US_sha256": "99dd5a4bed2c3b8ae1f0c40c822d753d2b44088fc368f384acdf8ab558a4cf37",
+      "May_EEA_sha256": "b5bcd8c608142445d7df4dc2bc0b782a97d7ce87183d2867566cb6c1696fe035"
+    },
+    {
+      "file": "init_boot.img",
+      "byte_identical": false,
+      "US_sha256": "d112d417ab4feab02da2fcc0ae57c5b272962045a87d21877909e07037bd5f16",
+      "May_EEA_sha256": "72cf8e0ed5fa33243c08454d7576b8b229d179be288d1076e0abdd1b6fe1b22e"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "observed_utc": "2026-11-16T06:55:39.542928+00:00",
+  "source_url": "https://dl.google.com/developers/android/gsi/gsi-src.json",
+  "http_status": 200,
+  "sha256": "0a1970abfceb6bf3962177881b255e6af9d4f43903aac3ba9aef2c1e5b4a2d09",
+  "bytes": 508,
+  "includes": [
+    "https://dl.google.com/developers/android/rvc/images/gsi/gsi-dsc.json",
+    "https://dl.google.com/developers/android/sc/images/gsi/gsi-dsc.json",
+    "https://dl.google.com/developers/android/tm/images/gsi/gsi-dsc.json",
+    "https://dl.google.com/developers/android/udc/images/gsi/gsi-dsc.json",
+    "https://dl.google.com/developers/android/vic/images/gsi/gsi-dsc.json",
+    "https://dl.google.com/developers/android/baklava/images/gsi/gsi-dsc.json"
+  ],
+  "saved_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-childonly/child-live-google-dsu-root.json",
+  "note": "Only primary Google metadata GET; no image payload requested."
+}

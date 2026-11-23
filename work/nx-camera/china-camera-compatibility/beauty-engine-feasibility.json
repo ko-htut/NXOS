@@ -1,0 +1,632 @@
+{
+  "schema": "nx1.oem-beauty-readonly-feasibility.v1",
+  "date_local": "2026-11-16",
+  "scope": "Host-only existing-source/ELF inspection. No phone I/O, APK edits, build, policy/HAL change, or new replacement implementation.",
+  "conclusion": "Copying the original APK alone omits six CN system JNI libraries. Five have public direct dependencies and remain runtime candidates. The private-platform-dependent libbcgbsnap is used by mode2 and RunEmpty, but original CameraHolder sets SnapMethod0 for normal capture. Therefore it is not established that bcgbsnap is indispensable to all Beauty capture; loader/engine initialization and warmup/capture testing must decide.",
+  "entry_checks": "BeautyFaceModeEntry.isSupport rejects third-party intents only; it is not a native engine availability check.",
+  "pipeline": [
+    "BeautyFaceMode.init gets IBingcooGLController and immediately selects MODE_BEAUTY_FACE.",
+    "CameraHolder implements the controller and creates foreground/background GL rendering contexts.",
+    "BeautyFaceMode.onDataReceived queues data through CameraHolder.ProcessPhotoThread.",
+    "Default encoded SnapMethod is2, but CameraHolder.setStatics sets0 after SetPhoneProperty. TakePhoto.DealPhoto invokes GBSnap.Create/Delete only in mode2; mode0 uses the existing texture upload/readpixel snapshot branch. RunEmpty still has unconditional GBSnap.Create/Delete and must be audited separately.",
+    "PreviewMng initializes FindFace2; native face operations use CRFaceV4 and Monkey."
+  ],
+  "evidence": [
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceModeEntry.smali",
+      "line": 271,
+      "method": "public isSupport(Lcom/mediatek/camera/common/device/CameraDeviceManagerFactory$CameraApi;Landroid/app/Activity;)Z",
+      "instruction": "invoke-virtual {p0, p2}, Lcom/mediatek/camera/common/loader/FeatureEntryBase;->isThirdPartyIntent(Landroid/app/Activity;)Z"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 1343,
+      "method": "public init(Lcom/mediatek/camera/common/app/IApp;Lcom/mediatek/camera/common/ICameraContext;Z)V",
+      "instruction": "invoke-interface {p3}, Lcom/mediatek/camera/common/app/IApp;->getIBingcooGLController()Lcom/mediatek/camera/common/IBingcooGLController;"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 1352,
+      "method": "public init(Lcom/mediatek/camera/common/app/IApp;Lcom/mediatek/camera/common/ICameraContext;Z)V",
+      "instruction": "invoke-interface {p3, v0}, Lcom/mediatek/camera/common/IBingcooGLController;->setCurrentMode(I)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 1595,
+      "method": "public onDataReceived(Lcom/mediatek/camera/common/mode/photo/device/IDeviceController$DataCallbackInfo;)V",
+      "instruction": "invoke-virtual {v0, p1}, Lcom/ft/CameraHolder$ProcessPhotoThread;->updatePhotoData([B)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 2120,
+      "method": "public unInit()V",
+      "instruction": "invoke-interface {v0, v1}, Lcom/mediatek/camera/common/IBingcooGLController;->setCurrentMode(I)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 445,
+      "method": "public updatePhotoData([B)V",
+      "instruction": ".method public updatePhotoData([B)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 455,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v2, \"[ProcessPhotoThread]->updatePhotoData  data=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 472,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v2, \"[ProcessPhotoThread]->updatePhotoData  isProcessing=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 494,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string p1, \"[ProcessPhotoThread]->updatePhotoData  has process task already!\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 528,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v1, \"[ProcessPhotoThread]->updatePhotoData  photoData=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 547,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v1, \"[ProcessPhotoThread]->updatePhotoData  mHandler=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 576,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v1, \"[ProcessPhotoThread]->updatePhotoData mProcessPhotoRunnable=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1051,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1082,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1304,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1310,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 197,
+      "method": "public DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v12, v15}, Lcom/bingcoo/GBSnap;->Create([I[B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 1034,
+      "method": "public DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v1}, Lcom/bingcoo/GBSnap;->Delete([B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 1741,
+      "method": "public RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v9, v5}, Lcom/bingcoo/GBSnap;->Create([I[B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 1952,
+      "method": "public RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v5}, Lcom/bingcoo/GBSnap;->Delete([B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/PreviewMng.smali",
+      "line": 142,
+      "method": "public constructor <init>(Lcom/sc/Shell;)V",
+      "instruction": "invoke-static {p1}, Lcom/bingcoo/face/FindFace2;->InitSDK(Landroid/content/Context;)Z"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/face/FindFace2.smali",
+      "line": 271,
+      "method": "private do_find(Lcom/bingcoo/face/FindFace2$FindPack;)I",
+      "instruction": "invoke-virtual/range {v7 .. v12}, Lcom/colorreco/libface/CRFaceV4;->faceDetectWithTrackingLandmark([BII[FI)[I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/face/FindFace2.smali",
+      "line": 826,
+      "method": "private static do_init(Landroid/content/Context;)Z",
+      "instruction": "invoke-virtual {v0, p0, v1}, Lcom/colorreco/libface/CRFaceV4;->initSDKWithCtx(Landroid/content/Context;Ljava/lang/String;)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRender.smali",
+      "line": 849,
+      "method": "public GLInit(Landroid/content/Context;Lcom/sc/util/utMail;)V",
+      "instruction": "invoke-static {p2, v0}, Lcom/gm/Monkey;->InitGM(Landroid/content/res/AssetManager;Landroid/content/Context;)I"
+    }
+  ],
+  "java_native_library_loads": [
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/BCR.smali",
+      "line": 13,
+      "context": [
+        "    .registers 1",
+        "",
+        "    .line 5",
+        "    const-string v0, \"bcr\"",
+        "",
+        "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+        ""
+      ]
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/GBSnap.smali",
+      "line": 13,
+      "context": [
+        "    .registers 1",
+        "",
+        "    .line 6",
+        "    const-string v0, \"bcgbsnap\"",
+        "",
+        "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+        ""
+      ]
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/colorreco/libface/CRFaceV4.smali",
+      "line": 21,
+      "context": [
+        "    .registers 1",
+        "",
+        "    .line 9",
+        "    const-string v0, \"crfaceV4\"",
+        "",
+        "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+        ""
+      ]
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/gm/Monkey.smali",
+      "line": 25,
+      "context": [
+        "    .registers 1",
+        "",
+        "    .line 12",
+        "    const-string v0, \"gmgl\"",
+        "",
+        "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+        ""
+      ]
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/sc/util/GLFunc.smali",
+      "line": 25,
+      "context": [
+        "    .registers 1",
+        "",
+        "    .line 10",
+        "    const-string v0, \"glf\"",
+        "",
+        "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+        ""
+      ]
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/sc/util/BcCoder.smali",
+      "line": 13,
+      "context": [
+        "    .registers 1",
+        "",
+        "    .line 7",
+        "    const-string v0, \"bcco\"",
+        "",
+        "    invoke-static {v0}, Ljava/lang/System;->loadLibrary(Ljava/lang/String;)V",
+        ""
+      ]
+    }
+  ],
+  "native_libraries": [
+    {
+      "name": "libbcr.so",
+      "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+      "ABI": "ELF64 little-endian AArch64",
+      "DT_NEEDED": [
+        "liblog.so",
+        "libandroid.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libbcgbsnap.so",
+      "sha256": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+      "ABI": "ELF64 little-endian AArch64",
+      "DT_NEEDED": [
+        "libandroid_runtime.so",
+        "libcutils.so",
+        "libutils.so",
+        "libui.so",
+        "libgui.so",
+        "libion.so",
+        "liblog.so",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "nonpublic_direct_dependencies": [
+        "libandroid_runtime.so",
+        "libcutils.so",
+        "libutils.so",
+        "libui.so",
+        "libgui.so",
+        "libion.so",
+        "libc++.so"
+      ]
+    },
+    {
+      "name": "libcrfaceV4.so",
+      "sha256": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+      "ABI": "ELF64 little-endian AArch64",
+      "DT_NEEDED": [
+        "liblog.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so",
+        "libdl.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libgmgl.so",
+      "sha256": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf",
+      "ABI": "ELF64 little-endian AArch64",
+      "DT_NEEDED": [
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "libjnigraphics.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libbcco.so",
+      "sha256": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+      "ABI": "ELF64 little-endian AArch64",
+      "DT_NEEDED": [
+        "libm.so",
+        "liblog.so",
+        "libandroid.so",
+        "libjnigraphics.so",
+        "libGLESv3.so",
+        "libc.so",
+        "libstdc++.so",
+        "libdl.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libglf.so",
+      "sha256": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+      "ABI": "ELF64 little-endian AArch64",
+      "DT_NEEDED": [
+        "libm.so",
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "libjnigraphics.so",
+        "libdl.so",
+        "libc.so",
+        "libstdc++.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    }
+  ],
+  "snapshot_library": {
+    "JNI_related_exports": [
+      "methods",
+      "classPathName",
+      "JNI_OnLoad"
+    ],
+    "observed_class_identifier_strings": [
+      "com/bingcoo/GBSnap"
+    ],
+    "undefined_private_GraphicBuffer_symbols": [
+      "_ZN7android13GraphicBuffer4lockEjPPv",
+      "_ZN7android13GraphicBuffer6unlockEv",
+      "_ZN7android13GraphicBufferC1EjjijNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "_ZNK7android13GraphicBuffer15getNativeBufferEv"
+    ],
+    "interpretation": "This library is not public-NDK-only. Runtime use may be optional; native registration and default-preview reachability need Java/native call-path inspection. No claim of runtime failure based solely on library presence."
+  },
+  "gsi_inventory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/gsi-dependency-inventory.json",
+  "limits": [
+    "All six OEM JNI feature libraries are absent from the inspected GSI; the original APK has no bundled lib/ directory.",
+    "Five libraries have only public direct DT_NEEDED dependencies. This is necessary evidence, not runtime proof of successful JNI, assets, SDK initialization, or face processing.",
+    "libbcgbsnap.so directly needs libandroid_runtime, libcutils, libutils, libui, libgui, libion, and platform libc++; these are not public GSI app libraries. Some app-owned libc++ can be packaged normally, but that does not remove its private Android GraphicBuffer dependency.",
+    "Private platform libraries exist in the GSI image; mere existence does not grant a normal app access. Exact cross-version C++ ABI compatibility was not established.",
+    "No conclusion that a full OEM ROM or privileged permission is inherently necessary; rebuilding/replacing the snapshot implementation using supported interfaces is an unresolved engineering task.",
+    "Do not globally enable Bingcoo or fake feature availability based on these entry checks. No such change was made."
+  ],
+  "source_native_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/native-dependencies.json",
+  "smali_evidence": [
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceModeEntry.smali",
+      "line": 271,
+      "method": "public isSupport(Lcom/mediatek/camera/common/device/CameraDeviceManagerFactory$CameraApi;Landroid/app/Activity;)Z",
+      "instruction": "invoke-virtual {p0, p2}, Lcom/mediatek/camera/common/loader/FeatureEntryBase;->isThirdPartyIntent(Landroid/app/Activity;)Z"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 1343,
+      "method": "public init(Lcom/mediatek/camera/common/app/IApp;Lcom/mediatek/camera/common/ICameraContext;Z)V",
+      "instruction": "invoke-interface {p3}, Lcom/mediatek/camera/common/app/IApp;->getIBingcooGLController()Lcom/mediatek/camera/common/IBingcooGLController;"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 1352,
+      "method": "public init(Lcom/mediatek/camera/common/app/IApp;Lcom/mediatek/camera/common/ICameraContext;Z)V",
+      "instruction": "invoke-interface {p3, v0}, Lcom/mediatek/camera/common/IBingcooGLController;->setCurrentMode(I)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 1595,
+      "method": "public onDataReceived(Lcom/mediatek/camera/common/mode/photo/device/IDeviceController$DataCallbackInfo;)V",
+      "instruction": "invoke-virtual {v0, p1}, Lcom/ft/CameraHolder$ProcessPhotoThread;->updatePhotoData([B)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/camera/beautyfacemode/BeautyFaceMode.smali",
+      "line": 2120,
+      "method": "public unInit()V",
+      "instruction": "invoke-interface {v0, v1}, Lcom/mediatek/camera/common/IBingcooGLController;->setCurrentMode(I)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 445,
+      "method": "public updatePhotoData([B)V",
+      "instruction": ".method public updatePhotoData([B)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 455,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v2, \"[ProcessPhotoThread]->updatePhotoData  data=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 472,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v2, \"[ProcessPhotoThread]->updatePhotoData  isProcessing=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 494,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string p1, \"[ProcessPhotoThread]->updatePhotoData  has process task already!\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 528,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v1, \"[ProcessPhotoThread]->updatePhotoData  photoData=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 547,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v1, \"[ProcessPhotoThread]->updatePhotoData  mHandler=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraHolder$ProcessPhotoThread.smali",
+      "line": 576,
+      "method": "public updatePhotoData([B)V",
+      "instruction": "const-string v1, \"[ProcessPhotoThread]->updatePhotoData mProcessPhotoRunnable=\""
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1051,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1082,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1304,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRenderBK.smali",
+      "line": 1310,
+      "method": "deal_mail()V",
+      "instruction": "invoke-virtual {v3, v4}, Lcom/ft/TakePhoto;->DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 197,
+      "method": "public DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v12, v15}, Lcom/bingcoo/GBSnap;->Create([I[B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 1034,
+      "method": "public DealPhoto(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v1}, Lcom/bingcoo/GBSnap;->Delete([B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 1741,
+      "method": "public RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v9, v5}, Lcom/bingcoo/GBSnap;->Create([I[B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/TakePhoto.smali",
+      "line": 1952,
+      "method": "public RunEmpty(Lcom/ft/TakePhoto$PhotoPack;)V",
+      "instruction": "invoke-static {v5}, Lcom/bingcoo/GBSnap;->Delete([B)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/PreviewMng.smali",
+      "line": 142,
+      "method": "public constructor <init>(Lcom/sc/Shell;)V",
+      "instruction": "invoke-static {p1}, Lcom/bingcoo/face/FindFace2;->InitSDK(Landroid/content/Context;)Z"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/face/FindFace2.smali",
+      "line": 271,
+      "method": "private do_find(Lcom/bingcoo/face/FindFace2$FindPack;)I",
+      "instruction": "invoke-virtual/range {v7 .. v12}, Lcom/colorreco/libface/CRFaceV4;->faceDetectWithTrackingLandmark([BII[FI)[I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/bingcoo/face/FindFace2.smali",
+      "line": 826,
+      "method": "private static do_init(Landroid/content/Context;)Z",
+      "instruction": "invoke-virtual {v0, p0, v1}, Lcom/colorreco/libface/CRFaceV4;->initSDKWithCtx(Landroid/content/Context;Ljava/lang/String;)I"
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRender.smali",
+      "line": 849,
+      "method": "public GLInit(Landroid/content/Context;Lcom/sc/util/utMail;)V",
+      "instruction": "invoke-static {p2, v0}, Lcom/gm/Monkey;->InitGM(Landroid/content/res/AssetManager;Landroid/content/Context;)I"
+    }
+  ],
+  "java_native_library_map": {
+    "com.bingcoo.BCR": "libbcr.so",
+    "com.bingcoo.GBSnap": "libbcgbsnap.so",
+    "com.colorreco.libface.CRFaceV4": "libcrfaceV4.so",
+    "com.gm.Monkey": "libgmgl.so",
+    "com.sc.util.GLFunc": "libglf.so",
+    "com.sc.util.BcCoder": "libbcco.so"
+  },
+  "libraries": [
+    {
+      "name": "libbcr.so",
+      "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+      "DT_NEEDED": [
+        "liblog.so",
+        "libandroid.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libbcgbsnap.so",
+      "sha256": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+      "DT_NEEDED": [
+        "libandroid_runtime.so",
+        "libcutils.so",
+        "libutils.so",
+        "libui.so",
+        "libgui.so",
+        "libion.so",
+        "liblog.so",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "nonpublic_direct_dependencies": [
+        "libandroid_runtime.so",
+        "libcutils.so",
+        "libutils.so",
+        "libui.so",
+        "libgui.so",
+        "libion.so",
+        "libc++.so"
+      ]
+    },
+    {
+      "name": "libcrfaceV4.so",
+      "sha256": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+      "DT_NEEDED": [
+        "liblog.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so",
+        "libdl.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libgmgl.so",
+      "sha256": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf",
+      "DT_NEEDED": [
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "libjnigraphics.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libbcco.so",
+      "sha256": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+      "DT_NEEDED": [
+        "libm.so",
+        "liblog.so",
+        "libandroid.so",
+        "libjnigraphics.so",
+        "libGLESv3.so",
+        "libc.so",
+        "libstdc++.so",
+        "libdl.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    },
+    {
+      "name": "libglf.so",
+      "sha256": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+      "DT_NEEDED": [
+        "libm.so",
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "libjnigraphics.so",
+        "libdl.so",
+        "libc.so",
+        "libstdc++.so"
+      ],
+      "nonpublic_direct_dependencies": []
+    }
+  ],
+  "supersedes_earlier_unconditional_capture_summary": true
+}

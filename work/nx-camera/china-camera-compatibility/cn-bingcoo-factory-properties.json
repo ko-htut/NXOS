@@ -1,0 +1,49 @@
+{
+  "schema": "nx.cn-bingcoo-factory-properties.v1",
+  "read_only": true,
+  "phone_io": false,
+  "partitions": [
+    {
+      "partition": "system",
+      "configs_scanned": 222,
+      "hits": [
+        {
+          "path": "/system/build.prop",
+          "bytes": 11734,
+          "sha256": "38d953a9702075239f36630de7c362d2b4ef22375b72aef85c9fafa6b2e9aa8d",
+          "matching_lines": [
+            "ro.hx_use_bingcoo_libs=1"
+          ]
+        }
+      ]
+    },
+    {
+      "partition": "system_ext",
+      "configs_scanned": 92,
+      "hits": []
+    },
+    {
+      "partition": "product",
+      "configs_scanned": 12,
+      "hits": []
+    },
+    {
+      "partition": "vendor",
+      "configs_scanned": 427,
+      "hits": []
+    }
+  ],
+  "original_default_semantics": {
+    "ro.hx_yk312_hw_camera": false,
+    "ro.bingcoo.camera.face.beauty": true,
+    "ro.bingcoo.camera.depth.offocus": true,
+    "isGts": "must befalse"
+  },
+  "retained_base_metadata": {
+    "odm_partition_present": false,
+    "odm_dlkm_a_etc_build_prop_bytes": 1000,
+    "matching_properties": [],
+    "note": "Base Super partition metadata inspected; final OTA reconstructed system/system_ext/product/vendor audited independently."
+  },
+  "conclusion": "No explicit ro.bingcoo.camera.* or ro.hx_yk312_hw_camera value was found in 753 scanned configuration files. ro.hx_use_bingcoo_libs=1 is present. Original code defaults face/depth true; absence is neither an explicit factory 0 nor proof of a production license."
+}

@@ -1,0 +1,231 @@
+Active install sessions:
+  Active Session 326796151:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=com.android.shell 
+    installerPackageName=com.android.shell installInitiatingPackageName=com.android.shell 
+    installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1794822328858 updatedMillis=1794822329356 
+    committedMillis=1794822329223 stageDir=/data/app-staging/session_326796151 stageCid=null 
+    mode=1 installFlags=0x440032 installLocation=1 installReason=0 installScenario=0 sizeBytes=43578737 
+    appPackageName=null appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null 
+    abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null 
+    autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=true forceQueryable=false 
+    requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 
+    rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicationEnabledSettingPersistent=false 
+    developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerification=false 
+    isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=false mDestroyed=false mFds=0 mBridges=0 mFinalStatus=0 
+    mFinalMessage=null params.isMultiPackage=false params.isStaged=true mParentSessionId=-1 mChildSessionIds=[] 
+    mSessionApplied=false mSessionFailed=false mSessionReady=true mSessionErrorCode=0 mSessionErrorMessage= 
+    mPreapprovalDetails=null mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  
+Finalized install sessions:
+  
+Historical install sessions:
+  Session 1749733094:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794815012571 updatedMillis=1794815013142 committedMillis=1794815012659 
+    stageDir=/data/app/vmdl1749733094.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16461370 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 1480384203:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794815465497 updatedMillis=1794815466168 committedMillis=1794815465570 
+    stageDir=/data/app/vmdl1480384203.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16461430 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 1265202935:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794815888713 updatedMillis=1794815889343 committedMillis=1794815888789 
+    stageDir=/data/app/vmdl1265202935.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16461270 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 1640380652:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794816759373 updatedMillis=1794816760009 committedMillis=1794816759442 
+    stageDir=/data/app/vmdl1640380652.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16461274 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 1707935523:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794817493843 updatedMillis=1794817494473 committedMillis=1794817493911 
+    stageDir=/data/app/vmdl1707935523.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16330458 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 256050078:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794818496826 updatedMillis=1794818497486 committedMillis=1794818496896 
+    stageDir=/data/app/vmdl256050078.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16395618 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 1687511703:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794818578616 updatedMillis=1794818579226 committedMillis=1794818578686 
+    stageDir=/data/app/vmdl1687511703.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16395618 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 1037242904:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794818698215 updatedMillis=1794818698823 committedMillis=1794818698288 
+    stageDir=/data/app/vmdl1037242904.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16461154 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 496872722:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794819062964 updatedMillis=1794819063620 committedMillis=1794819063038 
+    stageDir=/data/app/vmdl496872722.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=16461154 appPackageName=n
+    ull appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=n
+    ull mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPack
+    ageName=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalle
+    dVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicatio
+    nEnabledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerificati
+    on=false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.home mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 908842281:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794819554491 updatedMillis=1794819554600 committedMillis=1794819554515 
+    stageDir=/data/app/vmdl908842281.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=12700 appPackageName=null
+     appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null
+     mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackage
+    Name=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVe
+    rsionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicationEn
+    abledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerification=
+    false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.overlay.framework.cutout mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  Session 97627868:
+    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=null installerPackageName=null 
+    installInitiatingPackageName=com.android.shell installOriginatingPackageName=null mInstallerUid=2000 
+    createdMillis=1794819554957 updatedMillis=1794819555063 committedMillis=1794819554987 
+    stageDir=/data/app/vmdl97627868.tmp stageCid=null 
+    mode=1 installFlags=0x400072 installLocation=1 installReason=0 installScenario=0 sizeBytes=17400 appPackageName=null
+     appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null abiOverride=null volumeUuid=null
+     mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null autoRevokePermissions=3 installerPackage
+    Name=null isMultiPackage=false isStaged=false forceQueryable=false requireUserAction=UNSPECIFIED requiredInstalledVe
+    rsionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicationEn
+    abledSettingPersistent=false developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerification=
+    false isAutoInstallDependenciesEnabled=true extensionParams=null 
+    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true 
+    mPermissionsManuallyAccepted=false mStageDirInUse=true mDestroyed=true mFds=0 mBridges=0 mFinalStatus=1 
+    mFinalMessage=Session installed mParentSessionId=-1 mChildSessionIds=[] mSessionApplied=true mSessionFailed=false 
+    mSessionReady=false mSessionErrorCode=1 mSessionErrorMessage= mPreapprovalDetails=null mPreVerifiedDomains=null 
+    mAppPackageName=dev.nx1.overlay.systemui mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 
+  
+  
+Legacy install sessions:
+  {}
+  
+Gentle update with constraints info:
+  hasPendingIdleJob=false 
+  Num of PendingIdleFutures=0 
+  Num of PendingChecks=0 
+    VerificationPolicyPerUser={0=0} 

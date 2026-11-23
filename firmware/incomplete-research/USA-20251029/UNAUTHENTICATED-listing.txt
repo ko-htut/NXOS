@@ -1,0 +1,309 @@
+
+7-Zip (z) 26.04 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-10-05
+ 64-bit arm_v:8.5-A locale=C.UTF-8 Threads:18 OPEN_MAX:1048575, ASM
+
+Scanning the drive for archives:
+1 file, 2345599644 bytes (2237 MiB)
+
+Listing archive: /Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-us/early-layout/UNAUTHENTICATED-sparse-layout.7z
+
+--
+Path = /Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-us/early-layout/UNAUTHENTICATED-sparse-layout.7z
+Type = 7z
+Physical Size = 2345599644
+Headers Size = 742
+Method = ARM64 LZMA2:28
+Solid = +
+Blocks = 2
+
+----------
+Path = APDB_MT6768_S01__W2534
+Size = 217613
+Packed Size = 2208961435
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 4C9AA992
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = MDDB.META.ODB_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.XML.GZ
+Size = 192199
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rwxrwxr-x
+CRC = 5AEDBB12
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = MDDB.META_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.EDB
+Size = 272462
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rwxrwxr-x
+CRC = 2C1A5035
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = MDDB_InfoCustomAppSrcP_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.EDB
+Size = 14809963
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rwxrwxr-x
+CRC = 0A7527C2
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = MT6768_Android_scatter.txt
+Size = 22797
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 81D891B2
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = ProjectConfig.mk
+Size = 20014
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rwxrwxr-x
+CRC = AD5AA9B5
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = SystemConfig.mk
+Size = 8530
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = B159CE89
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = WMT_SOC.cfg
+Size = 166
+Packed Size = 
+Modified = 2025-10-30 00:02:56.0000000
+Attributes = A -rw-rw-r--
+CRC = EDBAD23F
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = boot.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 8CAD3C02
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = build.prop
+Size = 17226
+Packed Size = 
+Modified = 2025-10-30 00:02:56.0000000
+Attributes = A -rw-rw-r--
+CRC = 24293BFD
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = dtbo.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 94362442
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = gz.img
+Size = 2719024
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = C373767A
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = init_boot.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 4260C0C6
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = lk.img
+Size = 1196944
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 9E857B9A
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = logo.bin
+Size = 1718896
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 7806FEE9
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = modem.img
+Size = 49775904
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = D33FEF8E
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = preloader_yk313_k69v1_64.bin
+Size = 326600
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 9A3CFDEB
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = scp.img
+Size = 671680
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 1906058C
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = spmfw.img
+Size = 49344
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 3FBCEDD6
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = sspm.img
+Size = 503136
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = C5772438
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = super.img
+Size = 3512158052
+Packed Size = 
+Modified = 2025-10-30 00:02:56.0000000
+Attributes = A -rw-r--r--
+CRC = D90BB235
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = tee.img
+Size = 806720
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = DF5A395B
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = userdata.img
+Size = 2380076
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = ACADA3C1
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = vbmeta.img
+Size = 8192
+Packed Size = 
+Modified = 2025-10-30 00:02:56.0000000
+Attributes = A -rw-rw-r--
+CRC = F228C9B1
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = vbmeta_system.img
+Size = 4096
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 79CD2ECF
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = vbmeta_vendor.img
+Size = 4096
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = B852B2DB
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = vendor_boot-debug.img
+Size = 24158208
+Packed Size = 
+Modified = 2025-10-30 00:02:56.0000000
+Attributes = A -rw-rw-r--
+CRC = 1318E806
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = vendor_boot.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 7ED1B0C6
+Encrypted = -
+Method = LZMA2:28
+Block = 0
+
+Path = vmlinux
+Size = 179132720
+Packed Size = 136637467
+Modified = 2025-10-30 00:02:54.0000000
+Attributes = A -rwxr-xr-x
+CRC = AF873AAF
+Encrypted = -
+Method = ARM64 LZMA2:28
+Block = 1
+

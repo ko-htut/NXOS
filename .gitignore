@@ -1,0 +1,58 @@
+# NX1 / AOSP workspace. Git holds source, scripts and evidence text only.
+# Firmware, disk images, APKs and other build outputs (tens of GB) stay on disk.
+
+# --- Signing keys and machine-local config: never commit -------------------------------
+*.pk8
+*.keystore
+*.jks
+*.p12
+local.properties
+
+# --- Build outputs ----------------------------------------------------------------------
+build/
+.gradle/
+.dart_tool/
+__pycache__/
+*.pyc
+.DS_Store
+
+# --- Firmware library: only its README, checksums and manifests -------------------------
+/firmware/**
+!/firmware/**/
+!/firmware/**/*.txt
+!/firmware/**/*.json
+!/firmware/**/*.md
+
+# --- Work areas: scripts, sources, docs and receipts; no images or dumps ---------------
+/work/**
+!/work/**/
+!/work/**/*.py
+!/work/**/*.md
+!/work/**/*.sh
+!/work/**/*.kt
+!/work/**/*.java
+!/work/**/*.c
+!/work/**/*.cc
+!/work/**/*.h
+!/work/**/*.rc
+!/work/**/*.xml
+!/work/**/*.json
+!/work/**/*.txt
+!/work/**/*.tsv
+!/work/**/*.debugfs
+
+# --- Outputs: evidence text and receipts; APKs, images and zips stay out ----------------
+/outputs/**
+!/outputs/**/
+!/outputs/**/*.md
+!/outputs/**/*.txt
+!/outputs/**/*.json
+!/outputs/**/*.tsv
+!/outputs/**/*.py
+
+# --- Large generated dumps inside work/ (regenerable from the images) -------------------
+/work/**/logcat*.txt
+/work/**/*resources*.txt
+/work/**/*dexdump*.txt
+/work/**/*-evidence.json
+/work/**/package-staged-*.txt

@@ -1,0 +1,81 @@
+{
+  "scope": "Read-only original CN20260602 Camera smali + live vendor media-profiles snapshot; no phone IO, frozen helper unchanged.",
+  "profile_wrapper": {
+    "method": "CamcorderProfileEx.getProfile(II)Landroid/media/CamcorderProfile;",
+    "dex_offset": "0x23f0e4",
+    "behavior": "Only calls getCamcorderProfileNative private-reflection wrapper. That wrapper catches reflection failures and returns null. No public fallback."
+  },
+  "supported_qualities": {
+    "vendor_first": [
+      123,
+      111,
+      110,
+      109,
+      108
+    ],
+    "standard_fallback": [
+      13,
+      8,
+      11,
+      6,
+      5,
+      4,
+      3,
+      7,
+      2
+    ],
+    "method": "VideoQualityCaptureRequestConfig.getSupportedListQuality(I)Ljava/util/List;",
+    "offset": "0x234558",
+    "guard": "generateSupportedList@0x2346e4 uses public CamcorderProfile.hasProfile(cameraId,q), then featureCharacteristics@0x234144 calls reflected getProfile and dereferences width/height without checking null. Vendor branch suppresses all standard entries if it adds any vendor quality."
+  },
+  "defaults": {
+    "method": "getDefaultQuality()Ljava/lang/String;",
+    "offset": "0x2343ac",
+    "normal_defaults": "index0 when supported list<=2, or when count>2 with default max4/stringflagfalse/secondflagfalse and no override properties. OEM override properties can alter index1/2 or select matching quality. Captured property dump and reconstructed system build.prop contain no override properties queried here.",
+    "expected_real_public_default": {
+      "back": "6/QUALITY_1080P,1920x1080,30fps,H264,20Mbps",
+      "front": "5/QUALITY_720P,1280x720,30fps,H264,9Mbps"
+    },
+    "limit": "Expected standard-only defaults from actual vendor XML + advertised MediaRecorder sizes, not runtime proof of current stored selection."
+  },
+  "stored_value_risk": {
+    "method": "VideoQuality.updateValue(Ljava/lang/String;)V",
+    "offset": "0x235d00",
+    "behavior": "parseIntent if present, otherwise DataStore.getValue(key_video_quality,default,scope), then SettingBase.setValue. No supported-value membership validation. Stale vendor or front1080p preference can reach initProfile even after standard-only list generation."
+  },
+  "consumers_without_null_guards": [
+    {
+      "method": "VideoQualityHelper.getActivedValue",
+      "offset": "0x234884"
+    },
+    {
+      "method": "VideoQualityHelper.getCurrentResolution",
+      "offset": "0x23494c"
+    },
+    {
+      "method": "VideoQualityHelper.getQualityTitle",
+      "offset": "0x2349a0"
+    },
+    {
+      "method": "VideoDevice2Controller.initProfile",
+      "offset": "0x188e68",
+      "behavior": "Parses key_video_quality and cameraId, gets profile, stores mProfile, immediately calls reviseVideoCapability() which dereferences profile."
+    }
+  ],
+  "minimal_honest_public_migration": [
+    "CamcorderProfileEx modern wrapper calls exact public hasProfile/get with original cameraId+quality and returns null/logged unsupported on failure; no hidden reflection or HIGH substitution.",
+    "getSupportedListQuality modern path uses only standard quality candidates (for core30fps prototype prefer6,5,4...), preserving public hasProfile and advertised MediaRecorder-size filtering.",
+    "featureCharacteristics returns false when exact profile is null.",
+    "VideoQuality.updateValue validates stored/intent candidate belongs to actual nonempty supported entry list; select provided supported default or listfirst when invalid.",
+    "Guard initProfile failure if no genuinely supported profile is available; do not proceed to recorder or dereference null. Actual NX1 normal public profiles are present."
+  ],
+  "why_not_global_fallback": "Returning HIGH for unsupported quality123 in exact capability queries would advertise a nonexistent vendor quality under the wrong label and violate the supported-list model.",
+  "sources": [
+    "original-smali/com/mediatek/camera/portability/CamcorderProfileEx.smali",
+    "original-smali/com/mediatek/camera/feature/setting/videoquality/VideoQualityCaptureRequestConfig.smali",
+    "original-smali/com/mediatek/camera/feature/setting/videoquality/VideoQuality.smali",
+    "original-smali/com/mediatek/camera/feature/setting/videoquality/VideoQualityHelper.smali",
+    "original-smali/com/mediatek/camera/common/mode/video/device/v2/VideoDevice2Controller.smali",
+    "work/nx-camera/china-camera-compatibility/live-vendor-media-profiles.xml"
+  ]
+}

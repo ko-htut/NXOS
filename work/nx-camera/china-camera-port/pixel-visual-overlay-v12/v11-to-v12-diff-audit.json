@@ -1,0 +1,15 @@
+{
+  "v11_incremental_OEM_classes": [
+    "com/ft/CameraRender.smali"
+  ],
+  "only_changed_non_signature_APK_entry": "classes.dex",
+  "same_helper_DEX": true,
+  "same_six_OEM_native_libraries": true,
+  "same_manifest_and_resources": true,
+  "original_Smell_ExistD_verification_status_branches_unchanged": true,
+  "asset_load_unchanged": true,
+  "single_dedicated_texture_assignment_removed": true,
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

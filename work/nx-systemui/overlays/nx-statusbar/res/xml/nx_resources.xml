@@ -1,0 +1,27 @@
+<overlay>
+  <item target="color/dark_mode_icon_color_single_tone" value="@color/nx_dark" />
+  <item target="color/dark_mode_icon_color_dual_tone_fill" value="@color/nx_dark" />
+  <item target="color/dark_mode_icon_color_dual_tone_background" value="@color/nx_dark_background" />
+  <item target="color/light_mode_icon_color_single_tone" value="@color/nx_light" />
+  <item target="color/light_mode_icon_color_dual_tone_fill" value="@color/nx_light" />
+  <item target="color/light_mode_icon_color_dual_tone_background" value="@color/nx_light_background" />
+  <item target="dimen/status_bar_clock_size" value="@dimen/nx_clock_size" />
+  <item target="style/TextAppearance.StatusBar.Default" value="@style/NxStatusClock" />
+  <item target="dimen/status_bar_wifi_signal_size" value="@dimen/nx_wifi_size" />
+  <item target="dimen/status_bar_composable_wifi_icon_height" value="@dimen/nx_wifi_size" />
+  <item target="dimen/status_bar_composable_battery_icon_height" value="@dimen/nx_battery_height" />
+  <item target="dimen/status_bar_composable_icon_height" value="@dimen/nx_signal_height" />
+  <item target="dimen/status_bar_composable_icon_height_with_embedded_padding" value="@dimen/nx_signal_padded_height" />
+  <item target="dimen/status_bar_composable_icon_spacing" value="@dimen/nx_spacing" />
+  <item target="dimen/status_bar_padding_start" value="@dimen/nx_edge_padding" />
+  <item target="dimen/status_bar_padding_end" value="@dimen/nx_edge_padding_end" />
+  <item target="dimen/status_bar_padding_top" value="@dimen/nx_content_padding_top" />
+  <item target="drawable/ic_wifi_0" value="@drawable/ic_wifi_0" />
+  <item target="drawable/ic_wifi_0_error" value="@drawable/ic_wifi_0_error" />
+  <item target="drawable/ic_wifi_1" value="@drawable/ic_wifi_1" />
+  <item target="drawable/ic_wifi_1_error" value="@drawable/ic_wifi_1_error" />
+  <item target="drawable/ic_wifi_2" value="@drawable/ic_wifi_2" />
+  <item target="drawable/ic_wifi_2_error" value="@drawable/ic_wifi_2_error" />
+  <item target="drawable/ic_wifi_3" value="@drawable/ic_wifi_3" />
+  <item target="drawable/ic_wifi_3_error" value="@drawable/ic_wifi_3_error" />
+</overlay>

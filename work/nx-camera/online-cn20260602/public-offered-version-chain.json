@@ -1,0 +1,136 @@
+{
+  "schema": "nx1-public-offered-version-chain-v1",
+  "timestamp": "2026-11-16T13:39:54.219681+00:00",
+  "metadata_only": true,
+  "phone_IO": false,
+  "registration": false,
+  "identifiers": false,
+  "request_cap": 8,
+  "project": "waterworld$MTK$15.0_BLUEFOX$NX1_zh-CN_other",
+  "requests": [
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "source_version": "T69_S39_BLUEFOX_NX1_20250829_20250829-1709",
+      "attempts": 1,
+      "http_status": 200,
+      "status": 1000,
+      "body_bytes": 1753,
+      "body_sha256": "f7c4d17ea1974ae137ff5ff135dd688f1081073a0ccc8f42088b316f0597e1e5",
+      "flag": {
+        "isFull": 0,
+        "isupgrade": 1
+      },
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20250919_20250919-1105",
+        "filesize": "16718967",
+        "sha": "72b016653451287f3142b88c638cf02bf251108d4c7bd77cc29d356b1876a83a",
+        "md5sum": "23acbe5467dd7a5dc61c0b668850dff1",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20250919_20250919-1105/2025091917203743748.zip",
+      "download_query_omitted": true
+    },
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "source_version": "T69_S39_BLUEFOX_NX1_20250919_20250919-1105",
+      "attempts": 1,
+      "http_status": 200,
+      "status": 1000,
+      "body_bytes": 1753,
+      "body_sha256": "ce94bbe60e7f131e3c279f25c2bb65ce0c274dc0110f3afaddf8bff22da5682a",
+      "flag": {
+        "isFull": 0,
+        "isupgrade": 1
+      },
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20251105_20251105-1239",
+        "filesize": "29635952",
+        "sha": "d170899455fae5a51b9b909e68e3720cb38c72f1794d8a89d3800f7a19ca9dd4",
+        "md5sum": "7be055475af737ee27f6bef674c2a6ca",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20251105_20251105-1239/2025110617295314248.zip",
+      "download_query_omitted": true
+    },
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "source_version": "T69_S39_BLUEFOX_NX1_20251105_20251105-1239",
+      "attempts": 1,
+      "http_status": 200,
+      "status": 1000,
+      "body_bytes": 1753,
+      "body_sha256": "0dc24dcef190cbbd365bdd2f45cb1c5a477bf81a8a0148983a33815ba0379878",
+      "flag": {
+        "isFull": 0,
+        "isupgrade": 1
+      },
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20260114_20260114-1101",
+        "filesize": "21476511",
+        "sha": "6558457bccfe6470fa4b824b6be698a3be1893e0d8b4793e401c00afec5ebd4b",
+        "md5sum": "2d370547d0209e76470ba001e5005d53",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260114_20260114-1101/2026011417465822470.zip",
+      "download_query_omitted": true
+    },
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "source_version": "T69_S39_BLUEFOX_NX1_20260114_20260114-1101",
+      "attempts": 1,
+      "http_status": 200,
+      "status": 1000,
+      "body_bytes": 1756,
+      "body_sha256": "163100bafe90239270be9325d4549ce4ff5aa5314a72a0d757b0d4066a588d1c",
+      "flag": {
+        "isFull": 0,
+        "isupgrade": 1
+      },
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20260325_20260325-1616",
+        "filesize": "136927154",
+        "sha": "9969ca71ea2a33e47a9602d1a1380f5b2551cd80bf3e61f4a29b471abd080980",
+        "md5sum": "80f21b77de4c3bfca55209ee68e209e7",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260325_20260325-1616/2026032717495847719.zip",
+      "download_query_omitted": true
+    },
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "source_version": "T69_S39_BLUEFOX_NX1_20260325_20260325-1616",
+      "attempts": 1,
+      "http_status": 200,
+      "status": 1000,
+      "body_bytes": 1752,
+      "body_sha256": "5ac0fcd5b2c8d434b34f1d1c3828026bc20e74dd73906ba7ccce1c847102aca7",
+      "flag": {
+        "isFull": 0,
+        "isupgrade": 1
+      },
+      "version": {
+        "versionName": "T69_S39_BLUEFOX_NX1_20260602_20260602-1937",
+        "filesize": "19043475",
+        "sha": "93438792bae1f9ef6550ae28214ead0043518636b1540d7eef238192eb20ee07",
+        "md5sum": "2acca6b20145f98c98cb963c84ee1710",
+        "isOldPkg": "1"
+      },
+      "download_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260602_20260602-1937/2026060317185034270.zip",
+      "download_query_omitted": true
+    },
+    {
+      "endpoint": "https://fota5p.adups.com/otainter-5.0/fota5/detectSchedule.do",
+      "source_version": "T69_S39_BLUEFOX_NX1_20260602_20260602-1937",
+      "attempts": 1,
+      "http_status": 200,
+      "status": 1010,
+      "body_bytes": 186,
+      "body_sha256": "6a6717c52d5325e1ab5ee6e6b5be230728f1bc3b5214e11956009d07e5be20a3",
+      "flag": {
+        "isFull": 0,
+        "isupgrade": 1
+      },
+      "version": {}
+    }
+  ]
+}

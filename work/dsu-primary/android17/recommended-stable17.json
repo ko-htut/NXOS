@@ -1,0 +1,37 @@
+{
+  "checked_utc": "2026-11-16T06:56:25.760860+00:00",
+  "classification": "Newest Android 17 stable ARM64 no-GMS GSI listed on the retrieved official releases page; QPR2 and QPR3 entries are beta and excluded.",
+  "android_major": 17,
+  "release": "Android 17 QPR1 (stable release)",
+  "build_id": "CP3A.260905.010",
+  "build_number": "16176746",
+  "release_date": "2026-09-17",
+  "published_security_patch_level": "September 2026",
+  "exact_patch_day_verified": false,
+  "architecture": "ARM64",
+  "gms": false,
+  "filename": "aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+  "url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+  "published_sha256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+  "head_content_length_bytes": 1166864309,
+  "head_status": 200,
+  "sources": {
+    "release_classification_and_checksum": "https://developer.android.com/topic/generic-system-image/releases#17-qpr1-stable",
+    "qpr1_release_notes": "https://developer.android.com/about/versions/17/qpr1/gsi-release-notes",
+    "general_requirements": "https://developer.android.com/topic/generic-system-image"
+  },
+  "evidence": {
+    "releases.html_sha256": "00b28c415cbe5fee28b3d968a597f14476b6da6eea06d72d6ba89b81b59ec676",
+    "section_html_sha256": "9b65b29c9f08c0f60cc78c40ca380b48d23b16ff8594051f49ae49885edf94fd",
+    "head_report": "stable17-head.json",
+    "root_dsu_metadata": "gsi-src.json"
+  },
+  "limits": [
+    "Only metadata GET and image HEAD performed here; no image body downloaded or phone I/O.",
+    "Published ZIP SHA must match full downloaded ZIP before trusting image build properties.",
+    "Current Google DSU root metadata includes only Android 11 through Android 16 directories; Android 17 absence from loader list is not a compatibility conclusion.",
+    "NX1 is absent from Google's validated Pixel device list. Current CN Android 15 vendor/kernel compatibility with Android 17 is not proven.",
+    "Use the authorized temporary DSU route. Permanent system/vbmeta flashing, userdata erasure or partition deletion are not part of this candidate recommendation.",
+    "The exact security patch day and embedded image architecture/build should be checked in the full-SHA-verified ZIP build.prop/AVB metadata."
+  ]
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "file": "lib/smali-dexlib2-3.0.10.pom",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.10/smali-dexlib2-3.0.10.pom",
+    "bytes": 2027,
+    "sha256": "9c6021368f139a6810ed2b9d09cb42bbcfc8d3981ae574d4aa0f161eae818bcc"
+  },
+  {
+    "file": "lib/smali-dexlib2-3.0.10.jar",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.10/smali-dexlib2-3.0.10.jar",
+    "bytes": 1200356,
+    "sha256": "688dee6a46962a4dd1774b64be926534b0b6504bfd5d5c9f89c0f5af284f50c1"
+  },
+  {
+    "file": "lib/smali-baksmali-3.0.10.pom",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-baksmali/3.0.10/smali-baksmali-3.0.10.pom",
+    "bytes": 2378,
+    "sha256": "8824f79370018120f365ac3c0a6c45d035d0e50f58dbc37add0d3f4335d53ce3"
+  },
+  {
+    "file": "lib/smali-baksmali-3.0.10.jar",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-baksmali/3.0.10/smali-baksmali-3.0.10.jar",
+    "bytes": 132976,
+    "sha256": "7d6578dfe5c44f1984b64268e91834432b0942d49e08186a501039dd92b58213"
+  },
+  {
+    "file": "lib/smali-util-3.0.10.pom",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-util/3.0.10/smali-util-3.0.10.pom",
+    "bytes": 2385,
+    "sha256": "4a1361e30b97b311482f3798e4d4c9ef282873b65629d017aabc760a3919b240"
+  },
+  {
+    "file": "lib/smali-util-3.0.10.jar",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-util/3.0.10/smali-util-3.0.10.jar",
+    "bytes": 33389,
+    "sha256": "cc2ef8349765644e4b15371f2c9f77d69b5412a094a38fe5fd992a124b7322fe"
+  },
+  {
+    "file": "lib/smali-dexlib2-3.0.10-sources.jar",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.10/smali-dexlib2-3.0.10-sources.jar",
+    "bytes": 1009367,
+    "sha256": "6bde2a8845cea10623cc46434053bc002feb89a28437d0cc6dd15568039da06a"
+  },
+  {
+    "file": "lib/guava-31.1-android.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/google/guava/guava/31.1-android/guava-31.1-android.jar",
+    "bytes": 2785359,
+    "sha256": "32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309"
+  },
+  {
+    "file": "lib/jsr305-3.0.2.jar",
+    "url": "https://repo.maven.apache.org/maven2/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar",
+    "bytes": 19936,
+    "sha256": "766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7"
+  },
+  {
+    "file": "lib/jcommander-1.85.jar",
+    "url": "https://repo.maven.apache.org/maven2/org/jcommander/jcommander/1.85/jcommander-1.85.jar",
+    "bytes": 93826,
+    "sha256": "fa7552d2831a2b20778d86851d093edca68fbc0a77f792b6223110e4fae67a70"
+  }
+]

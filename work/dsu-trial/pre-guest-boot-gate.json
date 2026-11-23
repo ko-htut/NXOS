@@ -1,0 +1,27 @@
+{
+  "serial": {
+    "code": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  "build": {
+    "code": 0,
+    "stdout": "T69_S39_BLUEFOX_NX1_20250728\n",
+    "stderr": ""
+  },
+  "gsi": {
+    "code": 0,
+    "stdout": "installed\ndisabled\n",
+    "stderr": ""
+  },
+  "battery": {
+    "code": 0,
+    "stdout": "Current Battery Service state:\n  AC powered: false\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 3178000\n  status: 3\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 4315\n  temperature: 310\n  technology: Li-ion\n  Charging state: 0\n  Charging policy: 0\n",
+    "stderr": ""
+  }
+}

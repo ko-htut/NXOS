@@ -1,0 +1,20 @@
+Path : /etc/permissions
+Size: 415  On-disk size: 415  directory
+NID: 21421036   Links: 2   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+  21421036    2  .
+  21416064    2  ..
+  21427968    1  androidx.window.extensions.xml
+  21427996    1  androidx.window.sidecar.xml
+  21428024    1  com.android.carrierconfig.xml
+  21428224    1  com.android.emergency.xml
+  21428268    1  com.android.launcher3.xml
+  21424123    1  com.android.settings.xml
+  21428053    1  com.android.storagemanager.xml
+  21424125    1  com.android.systemui.xml
+  21428339    1  system-ext-permissions-mediatek.xml
+  21428736    1  verizon.net.sip.xml

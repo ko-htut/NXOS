@@ -1,0 +1,283 @@
+{
+  "schema": "nx1-android15-dsu-reviewed-command-plan-v1",
+  "inert": true,
+  "scope": "No device command has been executed by this author. Commands are argv templates for root review; root remains sole phone-I/O owner.",
+  "binding": {
+    "serial": "TLF2608A000083",
+    "require_before_mutation": [
+      "exact getprop ro.serialno match",
+      "stock China boot: ro.gsid.image_running empty and boot_completed=1",
+      "no existing/in-progress DSU task; normal state and fresh logs establish baseline",
+      "exact host official ZIP published SHA and transferred on-device SHA match",
+      "sufficient storage and stable power/cable before guest reboot"
+    ],
+    "read_only_argv": [
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "getprop",
+        "ro.serialno"
+      ],
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "getprop",
+        "ro.gsid.image_running"
+      ],
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "gsi_tool",
+        "status"
+      ],
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "dumpsys",
+        "activity",
+        "services",
+        "com.android.dynsystem"
+      ],
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "dumpsys",
+        "battery"
+      ]
+    ]
+  },
+  "chosen_artifact": {
+    "build": "BP1A.250405.005.C1",
+    "os": "Android 15 QPR2 AOSP ARM64 GSI",
+    "published_zip_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7",
+    "remote_uri_template": "file:///storage/emulated/0/Download/<HOST_VERIFIED_NAME>.zip",
+    "image_validation_note": "ZIP parser accepts all root *.img except vbmeta/boot/userdata/dtbo/super_empty/system_other/scratch; independently list archive and require expected system.img + allowed nonimage entries before push/install. Nested *.img names are NOT normalized by DSU source."
+  },
+  "install": {
+    "route": "normal stock non-root VerificationActivity; shell holds INSTALL_DYNAMIC_SYSTEM in AOSP Shell manifest",
+    "argv": [
+      "<ADB_ABSOLUTE_PATH>",
+      "-s",
+      "<CURRENT_VERIFIED_TRANSPORT>",
+      "shell",
+      "am",
+      "start-activity",
+      "--user",
+      "0",
+      "-W",
+      "-n",
+      "com.android.dynsystem/com.android.dynsystem.VerificationActivity",
+      "-a",
+      "android.os.image.action.START_INSTALL",
+      "-d",
+      "file:///storage/emulated/0/Download/<HOST_VERIFIED_NAME>.zip",
+      "--el",
+      "KEY_USERDATA_SIZE",
+      "8589934592",
+      "--ez",
+      "KEY_ONE_SHOT",
+      "true",
+      "--ez",
+      "KEY_ENABLE_WHEN_COMPLETED",
+      "false"
+    ],
+    "extras": {
+      "KEY_USERDATA_SIZE": 8589934592,
+      "KEY_ONE_SHOT": true,
+      "KEY_ENABLE_WHEN_COMPLETED": false,
+      "KEY_SYSTEM_SIZE": "OMITTED FOR ZIP: ZipEntry or Android sparse header supplies raw size",
+      "KEY_DSU_SLOT": "omitted -> default dsu; never use name ending .lock",
+      "KEY_PUBKEY": "not required by local ZIP route; host/device whole ZIP SHA binds chosen official artifact"
+    },
+    "verification": "If no device PIN/password, VerificationActivity auto-approves and starts same-process service. If credential exists, OS credential UI must succeed; do not bypass by invoking START_INSTALL service directly. Service verifies exact URI was seen by activity.",
+    "effects": "Creates DSU userdata/images through existing stock system service. Existing DSU storage is removed at task start. No fastboot, physical OS partition flashing, root or bootloader relock."
+  },
+  "format_support": {
+    "file_zip": "new ZipFile(File(URL.toURI)); supports random access, image entry sizes, sparse/raw conversion. Retain ZIP untouched until completion. file URI extension must end exact lowercase zip.",
+    "network_zip": "URL.openStream + ZipInputStream; uncompressed size may be -1, so raw unsparse entry may fail unless size known; local ZIP preferred.",
+    "gzip": "Must pass raw system size KEY_SYSTEM_SIZE if raw image, not compressed length; only system + userdata. File URI ends gz or gzip.",
+    "source_lines": {
+      "InstallationAsyncTask.java": [
+        377,
+        393,
+        418,
+        540,
+        549,
+        566,
+        599,
+        621,
+        638
+      ]
+    }
+  },
+  "in_flight_monitoring": {
+    "read_only_argv": [
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "gsi_tool",
+        "status"
+      ],
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "logcat",
+        "-b",
+        "all",
+        "-d",
+        "-t",
+        "400",
+        "DynamicSystemInstallationService:D",
+        "InstallationAsyncTask:D",
+        "VerificationActivity:D",
+        "*:S"
+      ],
+      [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "logcat",
+        "-b",
+        "events",
+        "-d",
+        "-t",
+        "200",
+        "dsu_progress_update:I",
+        "dsu_install_complete:I",
+        "dsu_install_failed:I",
+        "dsu_install_insufficient_space:I",
+        "*:S"
+      ]
+    ],
+    "ready_gate": "Require fresh install-specific READY/INSTALL_COMPLETED (or event120001) AND successful gsi_tool status including installed and disabled, no failure after completion; normal output is never an in-progress/complete indicator. Correlate start timestamp/PID/URI to avoid old logs.",
+    "events": {
+      "120000": "dsu_progress_update",
+      "120001": "dsu_install_complete",
+      "120002": "dsu_install_failed",
+      "120003": "dsu_install_insufficient_space"
+    },
+    "binder_status": "DynamicSystemClient.bind() binds service using BIND_AUTO_CREATE, sends Messenger MSG_REGISTER_LISTENER=1 with replyTo; service immediately replies MSG_POST_STATUS=3 with arg1 status1NOT_STARTED/2IN_PROGRESS/3READY/4IN_USE and arg2 cause; KEY_INSTALLED_SIZE and KEY_EXCEPTION_DETAIL in Bundle. Unbind sends2. This requires app context/INSTALL_DYNAMIC_SYSTEM; no ordinary CLI binding command is supplied and no helper APK is needed for log-based monitoring.",
+    "native_progress": "IGsiService.getInstallProgress explicitly supports concurrent operation but is SYSTEM-only. Shell-supported gsi_tool status queries isGsiRunning/isGsiInstalled/isGsiEnabled, not progress. Queries may block on service mutex; use bounded host timeout and never interpret a host timeout as failed installation.",
+    "do_not": [
+      "do not repeat START_INSTALL while task running",
+      "do not force-stop dynsystem/gsid or clear app data/logs",
+      "do not use DISCARD during in-progress installation; it can reset service task reference without cancelling it",
+      "do not enable/reboot before completed installed marker",
+      "do not replace/move pushed ZIP until task complete"
+    ]
+  },
+  "controls_separate_no_automatic_execution": {
+    "cancel_running": {
+      "argv": [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "am",
+        "startservice",
+        "--user",
+        "0",
+        "-n",
+        "com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService",
+        "-a",
+        "com.android.dynsystem.ACTION_CANCEL_INSTALL"
+      ],
+      "condition": "Only ongoing RUNNING task; requests AsyncTask.cancel(false), cleanup on callback. Wait for cancellation and storage cleanup before any new start."
+    },
+    "boot_guest_once": {
+      "argv": [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "am",
+        "startservice",
+        "--user",
+        "0",
+        "-n",
+        "com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService",
+        "-a",
+        "com.android.dynsystem.ACTION_REBOOT_TO_DYN_SYSTEM"
+      ],
+      "condition": "Only root-confirmed ready gate and physical connectivity/power ready. Service commits oneShot then reboots dynsystem; service fresh default mOneShot is also true. Do not add sticky gsi_tool enable without --single-boot."
+    },
+    "return_normal": {
+      "argv": [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "am",
+        "startservice",
+        "--user",
+        "0",
+        "-n",
+        "com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService",
+        "-a",
+        "com.android.dynsystem.ACTION_REBOOT_TO_NORMAL"
+      ],
+      "condition": "Only in guest with stock dynsystem component available and verified guest transport. Disables DSU and ordinary reboot. One-shot also naturally exits on next ordinary reboot."
+    },
+    "discard_from_normal": {
+      "argv": [
+        "<ADB_ABSOLUTE_PATH>",
+        "-s",
+        "<CURRENT_VERIFIED_TRANSPORT>",
+        "shell",
+        "am",
+        "startservice",
+        "--user",
+        "0",
+        "-n",
+        "com.android.dynsystem/com.android.dynsystem.DynamicSystemInstallationService",
+        "-a",
+        "com.android.dynsystem.ACTION_DISCARD_INSTALL"
+      ],
+      "condition": "Only back in normal China OS, no running task, DSU installed/ready; service refuses discard while IN_USE."
+    },
+    "native_options_for_review_only": {
+      "enable_once": [
+        "gsi_tool",
+        "enable",
+        "--single-boot"
+      ],
+      "disable": [
+        "gsi_tool",
+        "disable"
+      ],
+      "wipe": [
+        "gsi_tool",
+        "wipe"
+      ],
+      "note": "enable/disable explicitly reject in-progress installs and shell mutation permitted only unlocked host; do not need these if stock service controls work. No root install path is proposed."
+    }
+  },
+  "remote_connectivity_constraint": "Guest has separate fresh DSU userdata, so current China wireless-debugging pairing/WiFi configuration must not be assumed in guest. USB cable/power and a credible guest ADB or fallback path must be reviewed before reboot. One-shot property does not create a host transport.",
+  "primary_sources": {
+    "framework_commit": "cc8bb19595c661f5cf42f330457000e643c67d1b",
+    "system_gsid_commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+    "aosp_documentation": "https://source.android.com/docs/core/ota/dynamic-system-updates",
+    "source_hash_manifest": "source-provenance.json"
+  },
+  "actual_stock_confirmation": {
+    "report": "stock-dsu-bytecode-trace.json",
+    "report_sha256": "e38300726ef015894ac5aef279ae786cec5d941c8b63821b351f1ea490985df4",
+    "apk_sha256": "c42ae13e8547c6403618d30eac0ea51301028711b00f18b442097a069efe449f",
+    "dex_sha256": "7922dc2f17c42124901da3915179211add2ee5a1dcb98cfbbd543b02ce2ddefb"
+  }
+}

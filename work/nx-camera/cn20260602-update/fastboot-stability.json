@@ -1,0 +1,72 @@
+[
+  {
+    "sample": 0,
+    "time": 1794837762.5088918,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 1,
+    "time": 1794837765.517986,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 2,
+    "time": 1794837768.527673,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 3,
+    "time": 1794837771.537107,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 4,
+    "time": 1794837774.5471418,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 5,
+    "time": 1794837777.556252,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 6,
+    "time": 1794837780.564595,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 7,
+    "time": 1794837783.5716312,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 8,
+    "time": 1794837786.5808582,
+    "serialno": {
+      "timeout": true
+    }
+  },
+  {
+    "sample": 9,
+    "time": 1794837789.590982,
+    "serialno": {
+      "timeout": true
+    }
+  }
+]

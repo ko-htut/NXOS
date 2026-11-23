@@ -1,0 +1,186 @@
+import 'package:flutter/material.dart';
+
+import 'launcher_widgets.dart';
+
+Future<LauncherWidgetOption?> showNxWidgetPicker(
+  BuildContext context,
+  List<LauncherWidgetOption> options,
+) => showModalBottomSheet<LauncherWidgetOption>(
+  context: context,
+  useSafeArea: true,
+  isScrollControlled: true,
+  builder: (sheet) => SizedBox(
+    height: MediaQuery.sizeOf(sheet).height * .66,
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
+          child: Text(
+            'Add widget',
+            style: Theme.of(sheet).textTheme.titleLarge,
+          ),
+        ),
+        Expanded(
+          child: options.isEmpty
+              ? const Padding(
+                  padding: EdgeInsets.all(20),
+                  child: Text(
+                    'No widgets are available from your installed apps.',
+                  ),
+                )
+              : ListView.builder(
+                  itemCount: options.length,
+                  itemBuilder: (_, index) {
+                    final option = options[index];
+                    return ListTile(
+                      leading: const Icon(Icons.widgets_outlined),
+                      title: Text(option.label),
+                      onTap: () => Navigator.pop(sheet, option),
+                    );
+                  },
+                ),
+        ),
+      ],
+    ),
+  ),
+);
+
+class NxWidgetCard extends StatelessWidget {
+  const NxWidgetCard({
+    super.key,
+    required this.placed,
+    this.onConfigure,
+    this.onRemove,
+    this.onResize,
+  });
+
+  final PlacedLauncherWidget placed;
+  final VoidCallback? onConfigure;
+  final VoidCallback? onRemove;
+  final VoidCallback? onResize;
+
+  @override
+  Widget build(BuildContext context) => Card(
+    margin: const EdgeInsets.only(bottom: 12),
+    clipBehavior: Clip.antiAlias,
+    child: Column(
+      children: [
+        ListTile(
+          horizontalTitleGap: 8,
+          minLeadingWidth: 20,
+          leading: Semantics(
+            label: 'Hold to move ${placed.label} widget',
+            child: Icon(
+              Icons.drag_indicator_rounded,
+              size: 20,
+              color: Theme.of(context).colorScheme.onSurfaceVariant,
+            ),
+          ),
+          title: Text(
+            placed.label,
+            maxLines: 2,
+            overflow: TextOverflow.ellipsis,
+          ),
+          trailing: PopupMenuButton<String>(
+            enabled:
+                onRemove != null ||
+                onResize != null ||
+                (placed.canConfigure && onConfigure != null),
+            tooltip: 'Manage ${placed.label} widget',
+            itemBuilder: (_) => [
+              if (placed.canConfigure)
+                PopupMenuItem(
+                  value: 'configure',
+                  enabled: onConfigure != null,
+                  child: const Text('Configure widget'),
+                ),
+              if (placed.available)
+                PopupMenuItem(
+                  value: 'resize',
+                  enabled: onResize != null,
+                  child: const Text('Resize widget'),
+                ),
+              PopupMenuItem(
+                value: 'remove',
+                enabled: onRemove != null,
+                child: const Text('Remove widget'),
+              ),
+            ],
+            onSelected: (action) {
+              if (action == 'configure') {
+                onConfigure?.call();
+              } else if (action == 'resize') {
+                onResize?.call();
+              } else if (action == 'remove') {
+                onRemove?.call();
+              }
+            },
+          ),
+        ),
+        if (placed.available)
+          SizedBox(
+            width: double.infinity,
+            height: placed.displayHeight,
+            child: LauncherWidgetView(
+              key: ValueKey(placed.id),
+              widgetId: placed.id,
+            ),
+          )
+        else
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
+            child: Text('Widget unavailable'),
+          ),
+      ],
+    ),
+  );
+}
+
+/// Lets the user pick a widget height, from the provider's minimum to about
+/// twice that, like dragging Launcher3's resize frame in fixed steps.
+Future<int?> showNxWidgetResize(
+  BuildContext context,
+  PlacedLauncherWidget placed,
+) {
+  final base = placed.minHeight.clamp(48, 280);
+  final sizes = <(String, int)>[
+    ('Default', 0),
+    ('Tall', (base * 1.5).round().clamp(48, 560)),
+    ('Taller', (base * 2).round().clamp(48, 560)),
+  ];
+  final current = placed.height;
+  return showModalBottomSheet<int>(
+    context: context,
+    useSafeArea: true,
+    builder: (sheet) => Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 20),
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(
+              'Resize ${placed.label}',
+              style: Theme.of(sheet).textTheme.titleMedium,
+            ),
+          ),
+          for (final (label, height) in sizes)
+            ListTile(
+              key: ValueKey('widget-size-$label'),
+              leading: Icon(
+                current == height
+                    ? Icons.radio_button_checked_rounded
+                    : Icons.radio_button_unchecked_rounded,
+              ),
+              title: Text(label),
+              subtitle: Text(
+                '${height == 0 ? placed.minHeight : height} dp tall',
+              ),
+              onTap: () => Navigator.pop(sheet, height),
+            ),
+        ],
+      ),
+    ),
+  );
+}

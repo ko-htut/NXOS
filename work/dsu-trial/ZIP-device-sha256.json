@@ -1,0 +1,7 @@
+{
+  "returncode": 0,
+  "stdout": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7  /storage/emulated/0/Download/nx1-dsu-aosp15-61d23231.zip\n",
+  "stderr": "",
+  "expected_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7",
+  "verified": true
+}

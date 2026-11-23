@@ -1,0 +1,19 @@
+{
+  "time_utc": "2026-11-16T06:47:36.745657+00:00",
+  "user_report": "Phone auto restarts",
+  "adb": {
+    "code": 0,
+    "stdout": "List of devices attached\nemulator-5554          device product:sdk_gphone64_arm64 model:sdk_gphone64_arm64 device:emu64a transport_id:2\n\n",
+    "stderr": ""
+  },
+  "mdns": {
+    "code": 0,
+    "stdout": "List of discovered mdns services\n\n",
+    "stderr": ""
+  },
+  "fastboot": {
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

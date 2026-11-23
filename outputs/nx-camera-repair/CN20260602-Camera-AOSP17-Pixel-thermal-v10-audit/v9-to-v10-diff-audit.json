@@ -1,0 +1,23 @@
+{
+  "v9_incremental_OEM_classes": [
+    "com/mediatek/camera/common/CameraContext.smali"
+  ],
+  "all_five_existing_helper_classes_identical": true,
+  "added_helper_classes": [
+    "dev/nx1/cameraport/NxThermalPolicy.smali",
+    "dev/nx1/cameraport/NxThermalThrottle$$ExternalSyntheticLambda0.smali",
+    "dev/nx1/cameraport/NxThermalThrottle$$ExternalSyntheticLambda1.smali",
+    "dev/nx1/cameraport/NxThermalThrottle$$ExternalSyntheticLambda2.smali",
+    "dev/nx1/cameraport/NxThermalThrottle$$ExternalSyntheticLambda3.smali",
+    "dev/nx1/cameraport/NxThermalThrottle.smali"
+  ],
+  "all_six_native_bytes_identical_to_v9": true,
+  "manifest_bytes_identical_to_v9": true,
+  "compile_only_stubs_packaged": false,
+  "OEM_thermal_proc_backend_unchanged": true,
+  "activation_license_Demo_code_unchanged": true,
+  "normal_signer_certificate_sha256": "39c483c97b2640d0bd5384735981b822f7744eae5a80f9ef5f5d180d3f0501c0",
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

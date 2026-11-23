@@ -1,0 +1,28 @@
+{
+  "source_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/SystemUI-android17.apk",
+  "source_apk_sha256": "8bd6490cb42e3de628805cfdf17854f24ef150dc1e5cb193fc4e98af4901a789",
+  "source_resources_arsc_sha256": "782849ff1e30813ef151fce8d28574dc69ce81e9e20a9e4de0c424909436b5df",
+  "resources_arsc_modified": false,
+  "entry": "res/layout/system_icons.xml",
+  "source_xml_sha256": "c608c448b2f2d31f3d45f88f85be34c85ee5ee777052ad5edf6585fb1d209aaa",
+  "candidate_xml_sha256": "06bb9108a90a215b37291b4affaf7e75a110925d0cac15a1be6931b9e4bcc4c3",
+  "candidate_xml_bytes": 1188,
+  "new_class": "dev.nx1.status.NxStatusView",
+  "new_id_allocated": false,
+  "bounds_dp": [
+    32,
+    32
+  ],
+  "gravity": "inherited from parent center_vertical",
+  "initial_visibility": "gone",
+  "all_original_nodes_attributes_references_identical": true,
+  "original_resource_map_ids_preserved": true,
+  "original_string_indices_preserved": true,
+  "new_string_indices": {
+    "dev.nx1.status.NxStatusView": 16,
+    "visibility": 17
+  },
+  "original_apk_modified": false,
+  "installable_apk_built": false,
+  "runtime_inflation_tested": false
+}

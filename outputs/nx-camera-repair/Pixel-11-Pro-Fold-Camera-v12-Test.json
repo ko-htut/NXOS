@@ -1,0 +1,60 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android": "17",
+  "installed": "Performing Streamed Install\nSuccess",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: WARM\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 102\nWaitTime: 106\nComplete",
+  "installed_sha256": "507cc965e1edc9d61fca2a38d87a63f7f088ba4ecac44441a0eac3cfbd173ed3",
+  "app_foreground": true,
+  "visible_labels": [
+    "Beauty",
+    "Camera mode",
+    "Has Content",
+    "Photo",
+    "PhotoMode is previewing",
+    "Video",
+    "continue focus",
+    "flash on"
+  ],
+  "camera_id": "0",
+  "beauty_preview": {
+    "labels": [
+      "Beauty",
+      "Camera mode",
+      "CuteFaceMode is previewing",
+      "Has Content",
+      "Photo",
+      "Video"
+    ],
+    "camera_id": "1",
+    "facing": "front"
+  },
+  "demo_watermark": {
+    "present": null,
+    "method": "OCR found neither expected phrase"
+  },
+  "beauty_photo": {
+    "media_id": 17288,
+    "row": "Row: 2 _id=17288, mime_type=image/jpeg, _size=346073, is_pending=0, width=1280, height=2560",
+    "jpeg_bytes": 346073,
+    "sha256": "292d35ca2017aa2ba0fffc4c074574854faa529874c2ebae17665b062cd3cf52",
+    "decoded": true,
+    "raw_media_retained": false,
+    "demo_watermark_ocr": {
+      "present": null,
+      "method": "OCR found neither expected phrase"
+    }
+  },
+  "result": "demo_preview_overlay_removed_and_front_beauty_capture_verified",
+  "baseline_v11_watermark": {
+    "present": true,
+    "matched_text": [
+      "Bingcoo Demo",
+      "Non-production version"
+    ],
+    "method": "OCR on in-memory image"
+  },
+  "verified_at": "2026-11-20T01:59:22.221478+07:00",
+  "installed_variant": "Pixel clean preview v12",
+  "visual_scope": "Dedicated preview texture display. Original engine license/status decisions are retained.",
+  "verification": "On-device v11 positive OCR control vs v12 front Beauty preview with neither phrase detected. Verified preview draw has no producer for Demo texture and verified a newly published Beauty JPEG."
+}

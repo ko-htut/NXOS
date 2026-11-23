@@ -1,0 +1,18 @@
+NX1 Camera — ဖုန်းမချိတ်ဘဲ စစ်ဆေးထားသော ရလဒ်
+၂၀၂၆ နိုဝင်ဘာ ၂၀၊ Asia/Bangkok
+
+မူရင်း China ROM မှာ Demo စာတန်း မပါခဲ့ကြောင်း အသုံးပြုသူ အတည်ပြုထားပါတယ်။ သိမ်းထားတဲ့ firmware နှစ်ခုကို တိုက်စစ်ရာမှာ China CN20260602 ထဲမှာ OEM JPEG library libjpg_v_jni.so ရှိပြီး Android 17 AOSP image ထဲမှာ မတွေ့ပါ။ ယခင် v9 စမ်းသပ်မှု log မှာလည်း Camera engine က အဲဒီ library ကို ဖွင့်မရခဲ့တာ မှတ်တမ်းတင်ထားပါတယ်။ မူရင်း engine က စက်ရုံထုတ် system ဖိုင်တွေကိုပါ စစ်ပြီး Demo စာတန်း ပြမပြ ဆုံးဖြတ်တာဖြစ်လို့ ဒီကွာခြားချက်က စာတန်းပေါ်လာရတဲ့ ဖြစ်နိုင်ခြေတစ်ခုပါ။
+
+APK နှစ်ခုမှာ Demo ပုံဖိုင် တစ်ထပ်တည်း ဖြစ်ပါတယ်။ Demo ဆုံးဖြတ်တဲ့ CameraRender.taste method လည်း တစ်ထပ်တည်းဖြစ်ပြီး v9 ထဲထည့်ထားတဲ့ native library ခြောက်ခုလုံးကို ဇွန် ၂ ရက် firmware ထဲက bytes နဲ့ တိုက်စစ်ရာမှာ တူပါတယ်။ China ROM နဲ့ v9 တို့၏ APK signing certificate ကွာပါတယ်။ Android က app signing key၊ user နဲ့ device ပေါ်မူတည်ပြီး ANDROID_ID သတ်မှတ်တဲ့အတွက် ဖိုင်တစ်ခု ရလာရင်တောင် အဲဒီဖိုင်ကို လက်ခံမလက်ခံ စစ်ဖို့ လိုပါတယ်။
+
+ဖုန်းပြန်ရမှ စစ်နိုင်မယ့်အပိုင်းက China ROM အောက်မှာ Camera စဖွင့်ချိန် ဘယ်စစ်ဆေးမှု အောင်သလဲ၊ မူရင်း activation ဖိုင်တွေ ရှိသလား ဆိုတာပါ။ Demo ကင်းတဲ့ build အသစ်ကို မပြုလုပ်ရသေးပါ။ ဖုန်းချိတ်ဆက်ခြင်း၊ စမ်းသပ်ခြင်း သို့မဟုတ် firmware/app ပြောင်းလဲခြင်း မလုပ်ခဲ့ပါ။
+
+Verification details
+
+- CN20260602 stock system image. The EROFS entry /system/lib/libjpg_v_jni.so is 137,448 bytes, ELF32 ARM. SHA-256 3ea104d7be97791ae1700d9038f7505aacf1f1b6c9455d5c7dce1ae776640ec4.
+- AOSP image CP3A.260905.010. The local image matches system.img inside the retained GSI ZIP. SHA-256 e5db44e3365f9e542ee3f6d4caf88ece554a460e2987086b8bf21f6c440a25ec. Both 7-Zip and the retained EXT4 reader confirm the stock JPEG companion is absent. The 7-Zip check located the expected system/build.prop as a positive control.
+- June stock Camera.apk matched the system_ext image. All six v9 libraries matched the original system image byte for byte. The stock and v9 binary AndroidManifest.xml entries match. APK signatures verified independently with apksigner.
+- Existing v9 startup log under work/nx-camera/china-camera-port/device-original-engines-v9/awake-startup-log.txt, lines 1296, 1298, 1300 and 1336–1339. The three candidate activation-file attempts report missing files. The stock JPEG companion lookup failed during the same startup. This log contains app identifiers elsewhere, so the report records only the relevant outcomes.
+- Original and v9 assets/pic/dm.dat SHA-256 431ac4328d2f8cca8a796929cc9c59b6c3dcb1e5455689ab9fb50cb5c8e7a55a. The renderer's factory check can omit that texture when the expected stock component is present. The prior stock Camera session has no retained startup trace to establish which branch it took.
+- Local evidence: work/nx-camera/china-camera-compatibility/bcr-watermark-order-and-factory-paths.json and bcr-activation-binding-v2.json.
+- Android reference: https://developer.android.com/reference/android/provider/Settings.Secure#ANDROID_ID

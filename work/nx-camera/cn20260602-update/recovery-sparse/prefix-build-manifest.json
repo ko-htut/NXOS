@@ -1,0 +1,23 @@
+{
+  "schema": "nx1-prefix-only-sparse-super-v1",
+  "phone_io": false,
+  "source_sparse": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/recovery-sparse/super-required-raw-tail-dontcare.sparse.img",
+  "source_sparse_sha256": "f815b79fe3a1bc25e3e7ce805d3d993e7cc2f046c17e2dd540d53971acddbdba",
+  "sparse": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/recovery-sparse/super-required-prefix-only.sparse.img",
+  "sparse_bytes": 2433131448,
+  "sparse_sha256": "6ad813ab05080eb88eeb1c0cbe07b768df18a4882b95961656ff60f17b84fdbf",
+  "raw_chunk_count": 77,
+  "fill_chunk_count": 0,
+  "dontcare_chunk_count": 0,
+  "block_size": 4096,
+  "expanded_prefix_bytes": 2433130496,
+  "actual_canonical_device_bytes": 9663676416,
+  "canonical_super_sha256": "1ca057e65d48a2b281325c9fb3ece988721fc64ed06f2989ed29bfa2300741df",
+  "required_RAW_stream_sha256": "430ec833d1ed09eafc16f6a969624595501d0f6743c838410e1a3d745dbb2b70",
+  "source_modified": false,
+  "representation": "Partial physical partition prefix: sparse file expands through the last allocated logical byte only. Embedded LP real device geometry remains 9GiB.",
+  "limits": [
+    "No phone operations; this does not establish bootloader acceptance or successful recovery.",
+    "No requirement or claim of writing or zeroing the remaining unallocated physical tail."
+  ]
+}

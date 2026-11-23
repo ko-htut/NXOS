@@ -1,0 +1,170 @@
+{
+  "offline_only": true,
+  "device_access": false,
+  "network_access": false,
+  "original_kernel_release_from_historical_device_report": "6.6.50-android15-8-g30b37f0490f0-ab12693001-4k",
+  "restored_cn_20250728": {
+    "path": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/boot_a.img",
+    "bytes": 67108864,
+    "sha256": "25604c695701fa1f58acfbe011ec5c26183ce181c8793749e09548fa372ffd7c",
+    "crc32": "20420FBC",
+    "kernel_bytes": 14411140,
+    "kernel_gzip_sha256": "c115166459c03a405e996d6d7bbb246e4a86af541ed1b4a340b3c64299c08d17",
+    "kernel_banners": [
+      "Linux version 6.6.50-android15-8-g30b37f0490f0-ab12693001-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Thu Nov 21 08:53:57 UTC 2024"
+    ],
+    "matches_original_reported_release": true
+  },
+  "eea_20260506": {
+    "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/eea20260506/boot.img",
+    "bytes": 67108864,
+    "sha256": "dbb71fbad94d0594ecdfe5b9961d7fddefd7ffe2a4b7146d70e402a5c4715fcc",
+    "crc32": "A5990268",
+    "kernel_bytes": 14538864,
+    "kernel_gzip_sha256": "b71c04b0cf39fab8223b0a59ab8f546f1130da68b9cadc5401e16b81e365f79f",
+    "kernel_banners": [
+      "Linux version 6.6.82-android15-8-g076ac12bde16-ab13715361-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Mon Jun 30 15:06:58 UTC 2025"
+    ],
+    "matches_original_reported_release": false
+  },
+  "usa_20251029": {
+    "path": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-us/early-layout/PROVISIONAL-extracted/boot.img",
+    "bytes": 67108864,
+    "sha256": "ddd5ce4b29d4c7aabde0dc9c35bd4ebf56ef8a1c6e59f2fd8af6092b4af8fdd5",
+    "crc32": "8CAD3C02",
+    "kernel_bytes": 14538864,
+    "kernel_gzip_sha256": "b71c04b0cf39fab8223b0a59ab8f546f1130da68b9cadc5401e16b81e365f79f",
+    "kernel_banners": [
+      "Linux version 6.6.82-android15-8-g076ac12bde16-ab13715361-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Mon Jun 30 15:06:58 UTC 2025"
+    ],
+    "matches_original_reported_release": false,
+    "full_archive_authenticated": false,
+    "matches_prior_recorded_boot_sha_crc": true,
+    "kernel_byte_identical_to_may_eea": true,
+    "local_vendor_or_super_image_available": false,
+    "camera_config": {
+      "path": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-us/early-layout/PROVISIONAL-extracted/SystemConfig.mk",
+      "bytes": 8530,
+      "sha256": "1114df0e8bb887f4f9c95d25eaff6c9cb464cac4dd7395f94d81aa90900547a3",
+      "selected_lines": [
+        {
+          "line": 123,
+          "text": "CUSTOM_HAL_IMGSENSOR = ov5670_mipi_raw gc5025_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        },
+        {
+          "line": 124,
+          "text": "CUSTOM_HAL_MAIN_IMGSENSOR = ov5670_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        },
+        {
+          "line": 126,
+          "text": "CUSTOM_KERNEL_IMGSENSOR = ov5670_mipi_raw gc5025_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        },
+        {
+          "line": 127,
+          "text": "CUSTOM_KERNEL_MAIN_IMGSENSOR = ov5670_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        }
+      ],
+      "source_scope": "Build configuration text; not verification of compiled driver binaries."
+    }
+  },
+  "eea_20251104": {
+    "complete_boot_available": false,
+    "complete_vendor_or_super_available": false,
+    "compiled_sensor_driver_verified": false,
+    "camera_config": {
+      "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/firmwarefile-eea251104-metadata/SystemConfig.mk",
+      "bytes": 8491,
+      "sha256": "6b620d182d558e48054d8777b0b6d10cdcc5d47691966ae3a74885d7d1fb8832",
+      "selected_lines": [
+        {
+          "line": 123,
+          "text": "CUSTOM_HAL_IMGSENSOR = ov5670_mipi_raw gc5025_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        },
+        {
+          "line": 124,
+          "text": "CUSTOM_HAL_MAIN_IMGSENSOR = ov5670_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        },
+        {
+          "line": 126,
+          "text": "CUSTOM_KERNEL_IMGSENSOR = ov5670_mipi_raw gc5025_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        },
+        {
+          "line": 127,
+          "text": "CUSTOM_KERNEL_MAIN_IMGSENSOR = ov5670_mipi_raw imx230_mipi_raw s5k2t7sp_mipi_raw"
+        }
+      ],
+      "source_scope": "Build configuration text; not verification of compiled driver binaries."
+    },
+    "retained_metadata_files_checked": [
+      {
+        "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/firmwarefile-eea251104-metadata/SystemConfig.mk",
+        "bytes": 8491,
+        "sha256": "6b620d182d558e48054d8777b0b6d10cdcc5d47691966ae3a74885d7d1fb8832",
+        "matches_existing_crc_verified_member_record": true
+      },
+      {
+        "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/firmwarefile-eea251104-metadata/ProjectConfig.mk",
+        "bytes": 19975,
+        "sha256": "e550aa9b1097d0e7a0e17b2fbb5f6059e2bdf0c3027e41a7f28e2b6644e4ad93",
+        "matches_existing_crc_verified_member_record": true
+      },
+      {
+        "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/firmwarefile-eea251104-metadata/build.prop",
+        "bytes": 17284,
+        "sha256": "72975aa07baf3d5fbcf189f67630824ef3df156458bf08332862487e1965d170",
+        "matches_existing_crc_verified_member_record": true
+      },
+      {
+        "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/firmwarefile-eea251104-metadata/dtbo.img",
+        "bytes": 8388608,
+        "sha256": "691c3d57399ea2850e3c740dfb4dcaacf713941ed88d0a1e0810c0e6f4131ab5",
+        "matches_existing_crc_verified_member_record": true
+      }
+    ],
+    "boot_prefix": {
+      "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/firmwarefile-eea251104-boot-review-z2ljlt97/boot.img.deflate",
+      "compressed_bytes": 4194304,
+      "compressed_sha256": "c981fa35516d393723a9016a3356602677f6f25312be90e1454c9f616d60e9c1",
+      "matches_existing_range_manifest": true,
+      "incomplete_zip_member": true,
+      "incomplete_gzip_kernel": true,
+      "inflated_boot_bytes": 4199666,
+      "advertised_kernel_bytes": 14538864,
+      "kernel_gzip_prefix_bytes": 4195570,
+      "kernel_gzip_prefix_sha256": "88fe1d641c8ac1ebda46e6ae428bb8d88933b05b748ac38af88bce2a12ffa16c",
+      "kernel_gzip_prefix_identical_to_may_eea": true,
+      "kernel_gzip_prefix_identical_to_restored_cn": false,
+      "kernel_raw_prefix_bytes": 8513159,
+      "kernel_raw_prefix_sha256": "d24da4227b0b0ab591483fbe0a26af50002c56f456c2364b575eff7c2b894773",
+      "kernel_raw_prefix_identical_to_may_eea": true,
+      "linux_banner_present_in_prefix": false,
+      "may_kernel_linux_banner_offset": 17301762,
+      "exact_older_kernel_release_established": false
+    }
+  },
+  "extracted_camera_module_vermagic": [
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/imgsensor_isp4_t.ko",
+      "sha256": "26aa6cec4ff9899fb36a8694bf298fb5c739de2521b45e8d1892edfead224ff2",
+      "vermagic": [
+        "vermagic=6.6.50-android15-8-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ]
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/eea20260506/imgsensor_isp4_t.ko",
+      "sha256": "6b91397188746efba784ec0f17f40506bfbee0bc7c3ed08fb6b31e1396878b06",
+      "vermagic": [
+        "vermagic=6.6.82-android15-8-maybe-dirty-4k SMP preempt mod_unload modversions aarch64"
+      ]
+    }
+  ],
+  "conclusion": "No retained candidate establishes a complete coherent original-release 6.6.50 kernel+vendor package with compiled S5K2T7SP support.",
+  "limits": [
+    "A matching kernel release or module vermagic alone does not prove full module ABI or hardware compatibility.",
+    "US kernel is complete and matches the earlier CRC/SHA record, but its complete publisher archive is not authenticated.",
+    "November EEA configuration declares S5K2T7SP; its compiled module and complete kernel have not been acquired.",
+    "November EEA first 4,195,570 gzip kernel bytes match May EEA exactly, suggesting the same stack; no Linux banner or complete kernel identity is established.",
+    "Downloaded May EEA package previously failed to boot on the phone.",
+    "No firmware downloads, device calls or source image changes were performed by this inspection."
+  ]
+}

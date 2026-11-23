@@ -1,0 +1,139 @@
+{
+  "status": "older_boot_acquisition_blocked_by_public_drive_quota",
+  "device_access": false,
+  "archive_contents_executed": false,
+  "older_source_page": "https://firmwarefile.com/bluefox-nx1/",
+  "older_archive_public_url": "https://drive.google.com/file/d/1m1lX0BDSf1LGqX1qKiyu7ay1TetdDTjf/view?usp=sharing",
+  "older_images_complete": [],
+  "older_kernel_release": null,
+  "older_build_prop": {
+    "android_release": "15",
+    "sdk": 35,
+    "security_patch": "2025-10-05",
+    "build_date": "2025-11-04",
+    "product_name": "BF001_EEA",
+    "vendor_fingerprint": "BLUEFOX/BF001_EEA/BLUEFOX:15/AP3A.240905.015.A2/2025_20251104:user/release-keys",
+    "recorded_crc_and_sha_verified": true,
+    "sha256": "72975aa07baf3d5fbcf189f67630824ef3df156458bf08332862487e1965d170"
+  },
+  "original_cn_kernel": {
+    "release": "6.6.50-android15-8-g30b37f0490f0-ab12693001-4k",
+    "evidence": "saved original-device summary outputs/nx1-firmware-request.txt line19; not original boot.img"
+  },
+  "may_eea": {
+    "boot.img": {
+      "file": "work/firmware/eea20260506/boot.img",
+      "bytes": 67108864,
+      "sha256": "dbb71fbad94d0594ecdfe5b9961d7fddefd7ffe2a4b7146d70e402a5c4715fcc",
+      "manifest_match": true,
+      "header_version": 4,
+      "header_bytes": 1584,
+      "kernel_bytes": 14538864,
+      "ramdisk_bytes": 0,
+      "os_version_raw": 0,
+      "signature_bytes": 0,
+      "payload_alignment": 4096,
+      "kernel_uncompressed_bytes": 36456960,
+      "kernel_arm64_magic_verified": true,
+      "kernel_banners": [
+        "Linux version 6.6.82-android15-8-g076ac12bde16-ab13715361-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Mon Jun 30 15:06:58 UTC 2025",
+        "Linux version 6.6.82-android15-8-g076ac12bde16-ab13715361-4k (kleaf@build-host) (Android (11368308, +pgo, +bolt, +lto, +mlgo, based on r510928) clang version 18.0.0 (https://android.googlesource.com/toolchain/llvm-project 477610d4d0d988e69dbc3fae4fe86bff3f07f2b5), LLD 18.0.0) #1 SMP PREEMPT Mon Jun 30 15:06:58 UTC 2025"
+      ]
+    },
+    "init_boot.img": {
+      "file": "work/firmware/eea20260506/init_boot.img",
+      "bytes": 8388608,
+      "sha256": "72cf8e0ed5fa33243c08454d7576b8b229d179be288d1076e0abdd1b6fe1b22e",
+      "manifest_match": true,
+      "header_version": 4,
+      "header_bytes": 1584,
+      "kernel_bytes": 0,
+      "ramdisk_bytes": 2609869,
+      "os_version_raw": 0,
+      "signature_bytes": 0,
+      "payload_alignment": 4096
+    },
+    "vendor_boot.img": {
+      "file": "work/firmware/eea20260506/vendor_boot.img",
+      "bytes": 67108864,
+      "sha256": "24b5c085814bc308dc56e37ecc36cbc1ecf767a2c73a9ce79eeb3d4358f57e4d",
+      "manifest_match": true,
+      "header_version": 4,
+      "header_bytes": 2128,
+      "page_size": 4096,
+      "vendor_ramdisk_bytes": 24379862,
+      "dtb_bytes": 149493,
+      "dtb_sha256": "6cec0c7318ed5713957c4ff665868faf66861a64765d05546668e634f7499bf1",
+      "ramdisk_table_bytes": 216,
+      "ramdisk_table_entry_bytes": 108,
+      "bootconfig_bytes": 0,
+      "ramdisk_fragments": [
+        {
+          "index": 0,
+          "bytes": 6208793,
+          "ramdisk_offset": 0,
+          "type": 1,
+          "name": "",
+          "board_id": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sha256": "a632d64e74c3f6d3c5faaf7626d67e2a89f60000f277ed6ebb55834838998faf"
+        },
+        {
+          "index": 1,
+          "bytes": 18171069,
+          "ramdisk_offset": 6208793,
+          "type": 2,
+          "name": "recovery",
+          "board_id": [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "sha256": "78ca46d4610ee7ef7781a7c4f745c53c02017d8428e5bda976313372ca29957f"
+        }
+      ]
+    }
+  },
+  "may_build_prop": {
+    "android_release": "15",
+    "sdk": 35,
+    "security_patch": "2026-03-05",
+    "build_date": "2026-05-06"
+  },
+  "limits": [
+    "Older images were not fully acquired, so no ZIP member CRC or complete-image SHA can be asserted for them.",
+    "A 4 MiB compressed prefix exists but was not analyzed.",
+    "Matching kernel releases, if later established, would not prove board compatibility or diagnose the current boot loop.",
+    "Third-party stock labels, CRC and computed SHA alone do not establish OEM authenticity."
+  ],
+  "boot_header_source": "https://android.googlesource.com/platform/system/tools/mkbootimg/+/refs/heads/android15-release/include/bootimg/bootimg.h"
+}

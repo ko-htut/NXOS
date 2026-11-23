@@ -1,0 +1,80 @@
+{
+  "schema": "nx1-android17-cross-major-primary-review-v1",
+  "offline_only": true,
+  "target": {
+    "stock_os": "Android15 China20250728",
+    "vendor_api_level": "202404",
+    "vendor_manifest_target_level": "202404",
+    "vendor_platform_sepolicy": "202404",
+    "kernel": "6.6.50-android15-8-g30b37f0490f0-ab12693001-4k",
+    "page_size_bytes": 4096,
+    "source_vendor_files": [
+      {
+        "image_path": "/etc/vintf/manifest.xml",
+        "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/retained-vendor-etc-vintf-manifest.xml",
+        "bytes": 8816,
+        "sha256": "4c6bd1c53878a76181e198b23259ad26b291d82235acb28b1c6f8d34ab8ee388"
+      },
+      {
+        "image_path": "/etc/selinux/plat_sepolicy_vers.txt",
+        "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/retained-vendor-etc-selinux-plat_sepolicy_vers.txt",
+        "bytes": 7,
+        "sha256": "eeca818079e5046c4dac8c144e375a211c660816162dff7596765a5b06427050"
+      }
+    ]
+  },
+  "conclusion": "No primary-source basis to reject this Android17 ARM64 GSI solely because NX1 vendor is Android15/202404, kernel6.6 or4KB. Actual candidate preserves required202404 compatibility tier and mapping; retained kernel config matches candidate tier. This permits a bounded DSU compatibility trial, not a guaranteed boot or full device support claim.",
+  "primary_findings": [
+    {
+      "claim": "Android17 supports android15-6.6 GKI according to official kernel compatibility matrix; new Android17 launch kernel branch is not a universal runtime GSI minimum.",
+      "url": "https://source.android.com/docs/core/architecture/kernel/android-common"
+    },
+    {
+      "claim": "Android15+ userspace built for16KB ELF alignment supports both4KB/16KB kernels. GSI aosp_arm64/gsi_release source sets page-agnostic bionic and max page size16384. This does not require changing existing NX1 kernel.",
+      "url": "https://source.android.com/docs/core/architecture/16kb-page-size/16kb",
+      "pinned_source": "build-target-product-gsi_release.mk"
+    },
+    {
+      "claim": "Android15-built vendor/product no longer set ro.vndk.version; empty value is expected after VNDK deprecation, not proof of lack of cross-major support.",
+      "url": "https://source.android.com/docs/core/architecture/vndk"
+    },
+    {
+      "claim": "Framework releases carry multiple upgradable FCMs; Android17 source SYSTEM_MATRIX_DEPS_A17 retains202404 and maps that tier to kernel_config_v_6.6. Actual candidate does so too.",
+      "url": "https://source.android.com/docs/core/architecture/vintf/fcm",
+      "pinned_source": "interfaces-compatibility_matrices-Android.bp"
+    },
+    {
+      "claim": "Official GSI requirements are unlocked bootloader, Treble compliance, supported launch version and matching CPU ABI; these general requirements do not certify this specific OEM model.",
+      "url": "https://developer.android.com/topic/generic-system-image"
+    },
+    {
+      "claim": "Chosen official17QPR1 ARM64 artifactCP3A.260905.010 publishedSHA4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa.",
+      "url": "https://developer.android.com/about/versions/17/qpr1/gsi-release-notes"
+    }
+  ],
+  "actual_candidate_gates_passed": {
+    "published_zip_sha": "verified by parent root",
+    "architecture": "ARM64, Android17 SDK37 per root extracted build.prop",
+    "fcm202404_matrix": true,
+    "sepolicy_mapping202404": true,
+    "sepolicy_compat_mapping202404": true,
+    "kernel6_6_0_tier": true,
+    "kernel_config279_instances_0_mismatches": true,
+    "filesystem": "raw Ext4, block4096",
+    "system_image_sha256": "e5db44e3365f9e542ee3f6d4caf88ece554a460e2987086b8bf21f6c440a25ec"
+  },
+  "remaining_uncertainties": [
+    "Full VINTF/HAL/framework matching was not executed by a genuine checkvintf binary; kernel subset and file presence are not complete proof.",
+    "SELinux mapping exists but complete CIL compilation against all OEM vendor/odm fragments was not executed.",
+    "Runtime modem/camera/GPU/display/graphics vendor services can fail even if metadata aligns.",
+    "Failed previous Android15 DSU guest does not itself prove Android17 will succeed or fail; no exact previous failure cause established.",
+    "No kernel/boot/vendor_boot replacement, page-size toggle, relock, data format or permanent GSI flash is proposed. Parent controls trial and one-shot return."
+  ],
+  "artifacts": {
+    "source_manifest": "pinned-source-provenance.json",
+    "presence_report": "candidate17-presence-audit.json",
+    "presence_report_sha256": "63cfe5c50a73c21b6b8fc896cc7de6226a16f8bb65448ac1f6b2373985bb072c",
+    "kernel_report": "candidate17-kernel-config-comparison.json",
+    "kernel_report_sha256": "52bde6d429f489f42070be33001888487cf33240903dca3e48ed2691cd015d4c"
+  }
+}

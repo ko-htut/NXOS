@@ -1,0 +1,175 @@
+{
+  "source_guide": "https://bluefox-guide.neocities.org/downgrade",
+  "public_folder": "https://mega.nz/folder/FH0FiAob#Z-KiYrb1o4CLwGq7SuGVIA",
+  "metadata_only": true,
+  "files": [
+    {
+      "name": "Bluefox NX1",
+      "bytes": null,
+      "upload_timestamp": 1766154324,
+      "node": "hbdECDbJ"
+    },
+    {
+      "name": "bluefox_nx1_eu.sha256",
+      "bytes": 84,
+      "upload_timestamp": 1766154373,
+      "node": "JSdSjD6R"
+    },
+    {
+      "name": "bluefox_nx1_eu.7z",
+      "bytes": 2434625392,
+      "upload_timestamp": 1766154608,
+      "node": "8KFWgTpS"
+    },
+    {
+      "name": "spflashtool.7z",
+      "bytes": 61377780,
+      "upload_timestamp": 1766155910,
+      "node": "0T8lyJBY"
+    },
+    {
+      "name": "bluefox_nx1_us.sha256",
+      "bytes": 84,
+      "upload_timestamp": 1766173817,
+      "node": "kDFgQDbB"
+    },
+    {
+      "name": "bluefox_nx1_us.7z",
+      "bytes": 2345599644,
+      "upload_timestamp": 1766173970,
+      "node": "JPcS0ByS"
+    },
+    {
+      "name": "bluefox_nx1_cn.sha256",
+      "bytes": 83,
+      "upload_timestamp": 1767788594,
+      "node": "AfdBlTqQ"
+    },
+    {
+      "name": "bluefox_nx1_cn.7z",
+      "bytes": 1372000945,
+      "upload_timestamp": 1767788728,
+      "node": "YOFTiDSQ"
+    },
+    {
+      "name": "eu_apk_dump.7z",
+      "bytes": 775433323,
+      "upload_timestamp": 1769189684,
+      "node": "IC0xgAaT"
+    },
+    {
+      "name": "APatch boot.img",
+      "bytes": null,
+      "upload_timestamp": 1769265982,
+      "node": "1PtkSSgA"
+    },
+    {
+      "name": "Windows",
+      "bytes": null,
+      "upload_timestamp": 1769325996,
+      "node": "wbUhhbLR"
+    },
+    {
+      "name": "gsi-userdata",
+      "bytes": null,
+      "upload_timestamp": 1771592945,
+      "node": "wO0Fhbqb"
+    },
+    {
+      "name": "nx1-gsi-patch.zip",
+      "bytes": 4957906,
+      "upload_timestamp": 1772300503,
+      "node": "RPFF3brL"
+    },
+    {
+      "name": "LineageOS",
+      "bytes": null,
+      "upload_timestamp": 1772816952,
+      "node": "YO9UgRaC"
+    },
+    {
+      "name": "LineageOS-22.1-20260306.7z",
+      "bytes": 727740101,
+      "upload_timestamp": 1772817754,
+      "node": "le9WXTbJ"
+    },
+    {
+      "name": "ramdisk.img",
+      "bytes": 2333701,
+      "upload_timestamp": 1772986165,
+      "node": "Ea9lxKpQ"
+    },
+    {
+      "name": "vbmeta.img",
+      "bytes": 4096,
+      "upload_timestamp": 1772986165,
+      "node": "9WlhWArT"
+    },
+    {
+      "name": "dtbo.img",
+      "bytes": 8388608,
+      "upload_timestamp": 1772986166,
+      "node": "VL1XwAzR"
+    },
+    {
+      "name": "init_boot.img",
+      "bytes": 8388608,
+      "upload_timestamp": 1772986166,
+      "node": "hX8h0SCA"
+    },
+    {
+      "name": "kernel",
+      "bytes": 14538864,
+      "upload_timestamp": 1772986168,
+      "node": "9T9FmaTb"
+    },
+    {
+      "name": "boot.img",
+      "bytes": 67108864,
+      "upload_timestamp": 1772986174,
+      "node": "1T0z2IJA"
+    },
+    {
+      "name": "vendor_boot.img",
+      "bytes": 67108864,
+      "upload_timestamp": 1772986181,
+      "node": "cH8BmQhD"
+    },
+    {
+      "name": "minimal_adb_fastboot_v1.4.3_setup.exe",
+      "bytes": 1053464,
+      "upload_timestamp": 1769326014,
+      "node": "oSMFBZIS"
+    },
+    {
+      "name": "EU",
+      "bytes": null,
+      "upload_timestamp": 1769266008,
+      "node": "NG8AhYqY"
+    },
+    {
+      "name": "US",
+      "bytes": null,
+      "upload_timestamp": 1769266014,
+      "node": "RH10RASC"
+    },
+    {
+      "name": "password.txt",
+      "bytes": 10,
+      "upload_timestamp": 1769266387,
+      "node": "8Glm0ATL"
+    },
+    {
+      "name": "boot.img",
+      "bytes": 67108864,
+      "upload_timestamp": 1769266468,
+      "node": "1CtSwCRL"
+    },
+    {
+      "name": "boot.img",
+      "bytes": 67108864,
+      "upload_timestamp": 1769267287,
+      "node": "RWtERC7S"
+    }
+  ]
+}

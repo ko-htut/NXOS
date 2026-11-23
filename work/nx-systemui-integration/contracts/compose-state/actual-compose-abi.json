@@ -1,0 +1,786 @@
+{
+  "apk_sha256": "8bd6490cb42e3de628805cfdf17854f24ef150dc1e5cb193fc4e98af4901a789",
+  "classes": {
+    "Landroidx/compose/runtime/SnapshotStateKt;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x11",
+      "super": "Ljava/lang/Object;",
+      "fields": [],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "mutableStateOf$default",
+          "descriptor": "(Ljava/lang/Object;Landroidx/compose/runtime/SnapshotMutationPolicy;ILjava/lang/Object;)Landroidx/compose/runtime/MutableState;",
+          "access": "0x9",
+          "code_offset": 3434892
+        }
+      ]
+    },
+    "Landroidx/compose/runtime/SnapshotStateKt__SnapshotStateKt;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x1401",
+      "super": "Ljava/lang/Object;",
+      "fields": [],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "rememberUpdatedState",
+          "descriptor": "(Ljava/lang/Object;Landroidx/compose/runtime/Composer;I)Landroidx/compose/runtime/MutableState;",
+          "access": "0x19",
+          "code_offset": 3434772
+        }
+      ]
+    },
+    "Landroidx/compose/runtime/ParcelableSnapshotMutableState;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x11",
+      "super": "Landroidx/compose/runtime/snapshots/StateObjectImpl;",
+      "fields": [
+        {
+          "kind": "static",
+          "name": "CREATOR",
+          "type": "Landroid/os/Parcelable$Creator;",
+          "access": "0x19"
+        },
+        {
+          "kind": "instance",
+          "name": "next",
+          "type": "Landroidx/compose/runtime/SnapshotMutableStateImpl$StateStateRecord;",
+          "access": "0x1"
+        },
+        {
+          "kind": "instance",
+          "name": "policy",
+          "type": "Landroidx/compose/runtime/SnapshotMutationPolicy;",
+          "access": "0x11"
+        }
+      ],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x10008",
+          "code_offset": 3410780
+        },
+        {
+          "kind": "direct",
+          "name": "<init>",
+          "descriptor": "(Ljava/lang/Object;Landroidx/compose/runtime/SnapshotMutationPolicy;)V",
+          "access": "0x10001",
+          "code_offset": 3410812
+        },
+        {
+          "kind": "virtual",
+          "name": "component1",
+          "descriptor": "()Ljava/lang/Object;",
+          "access": "0x11",
+          "code_offset": 3410580
+        },
+        {
+          "kind": "virtual",
+          "name": "component2",
+          "descriptor": "()Lkotlin/jvm/functions/Function1;",
+          "access": "0x11",
+          "code_offset": 3410740
+        },
+        {
+          "kind": "virtual",
+          "name": "describeContents",
+          "descriptor": "()I",
+          "access": "0x11",
+          "code_offset": 8025676
+        },
+        {
+          "kind": "virtual",
+          "name": "getFirstStateRecord",
+          "descriptor": "()Landroidx/compose/runtime/snapshots/StateRecord;",
+          "access": "0x11",
+          "code_offset": 3410496
+        },
+        {
+          "kind": "virtual",
+          "name": "getPolicy",
+          "descriptor": "()Landroidx/compose/runtime/SnapshotMutationPolicy;",
+          "access": "0x11",
+          "code_offset": 3410472
+        },
+        {
+          "kind": "virtual",
+          "name": "getValue",
+          "descriptor": "()Ljava/lang/Object;",
+          "access": "0x11",
+          "code_offset": 3410608
+        },
+        {
+          "kind": "virtual",
+          "name": "mergeRecords",
+          "descriptor": "(Landroidx/compose/runtime/snapshots/StateRecord;Landroidx/compose/runtime/snapshots/StateRecord;Landroidx/compose/runtime/snapshots/StateRecord;)Landroidx/compose/runtime/snapshots/StateRecord;",
+          "access": "0x11",
+          "code_offset": 3410520
+        },
+        {
+          "kind": "virtual",
+          "name": "prependStateRecord",
+          "descriptor": "(Landroidx/compose/runtime/snapshots/StateRecord;)V",
+          "access": "0x11",
+          "code_offset": 3410896
+        },
+        {
+          "kind": "virtual",
+          "name": "setValue",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "access": "0x11",
+          "code_offset": 3410924
+        },
+        {
+          "kind": "virtual",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x11",
+          "code_offset": 3410648
+        },
+        {
+          "kind": "virtual",
+          "name": "writeToParcel",
+          "descriptor": "(Landroid/os/Parcel;I)V",
+          "access": "0x11",
+          "code_offset": 3411040
+        }
+      ],
+      "interfaces": [
+        "Landroid/os/Parcelable;",
+        "Landroidx/compose/runtime/snapshots/SnapshotMutableState;"
+      ]
+    },
+    "Landroidx/compose/runtime/StructuralEqualityPolicy;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x11",
+      "super": "Ljava/lang/Object;",
+      "fields": [
+        {
+          "kind": "static",
+          "name": "INSTANCE",
+          "type": "Landroidx/compose/runtime/StructuralEqualityPolicy;",
+          "access": "0x19"
+        }
+      ],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x10008",
+          "code_offset": 3435232
+        },
+        {
+          "kind": "virtual",
+          "name": "equivalent",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Z",
+          "access": "0x11",
+          "code_offset": 3435180
+        },
+        {
+          "kind": "virtual",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x11",
+          "code_offset": 3435208
+        }
+      ],
+      "interfaces": [
+        "Landroidx/compose/runtime/SnapshotMutationPolicy;"
+      ]
+    },
+    "Landroidx/compose/runtime/SnapshotMutationPolicy;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x601",
+      "super": "Ljava/lang/Object;",
+      "fields": [],
+      "methods": [
+        {
+          "kind": "virtual",
+          "name": "equivalent",
+          "descriptor": "(Ljava/lang/Object;Ljava/lang/Object;)Z",
+          "access": "0x401",
+          "code_offset": 0
+        }
+      ]
+    },
+    "Landroidx/compose/runtime/MutableState;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x601",
+      "super": "Ljava/lang/Object;",
+      "fields": [],
+      "methods": [
+        {
+          "kind": "virtual",
+          "name": "component1",
+          "descriptor": "()Ljava/lang/Object;",
+          "access": "0x401",
+          "code_offset": 0
+        },
+        {
+          "kind": "virtual",
+          "name": "component2",
+          "descriptor": "()Lkotlin/jvm/functions/Function1;",
+          "access": "0x401",
+          "code_offset": 0
+        },
+        {
+          "kind": "virtual",
+          "name": "setValue",
+          "descriptor": "(Ljava/lang/Object;)V",
+          "access": "0x401",
+          "code_offset": 0
+        }
+      ],
+      "interfaces": [
+        "Landroidx/compose/runtime/State;"
+      ]
+    },
+    "Landroidx/compose/runtime/State;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x601",
+      "super": "Ljava/lang/Object;",
+      "fields": [],
+      "methods": [
+        {
+          "kind": "virtual",
+          "name": "getValue",
+          "descriptor": "()Ljava/lang/Object;",
+          "access": "0x401",
+          "code_offset": 0
+        }
+      ]
+    },
+    "Landroidx/compose/runtime/snapshots/SnapshotMutableStateImpl;": {
+      "defined": false,
+      "referenced_in": []
+    },
+    "Landroidx/compose/foundation/layout/SizeKt;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x11",
+      "super": "Ljava/lang/Object;",
+      "fields": [
+        {
+          "kind": "static",
+          "name": "FillWholeMaxHeight",
+          "type": "Landroidx/compose/foundation/layout/FillElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "FillWholeMaxSize",
+          "type": "Landroidx/compose/foundation/layout/FillElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "FillWholeMaxWidth",
+          "type": "Landroidx/compose/foundation/layout/FillElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "WrapContentHeightCenter",
+          "type": "Landroidx/compose/foundation/layout/WrapContentElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "WrapContentHeightTop",
+          "type": "Landroidx/compose/foundation/layout/WrapContentElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "WrapContentSizeCenter",
+          "type": "Landroidx/compose/foundation/layout/WrapContentElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "WrapContentSizeTopStart",
+          "type": "Landroidx/compose/foundation/layout/WrapContentElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "WrapContentWidthCenter",
+          "type": "Landroidx/compose/foundation/layout/WrapContentElement;",
+          "access": "0x19"
+        },
+        {
+          "kind": "static",
+          "name": "WrapContentWidthStart",
+          "type": "Landroidx/compose/foundation/layout/WrapContentElement;",
+          "access": "0x19"
+        }
+      ],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x10008",
+          "code_offset": 2573908
+        },
+        {
+          "kind": "direct",
+          "name": "defaultMinSize-VpY3zN4",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572200
+        },
+        {
+          "kind": "direct",
+          "name": "defaultMinSize-VpY3zN4$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFI)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2572148
+        },
+        {
+          "kind": "direct",
+          "name": "fillMaxHeight",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572292
+        },
+        {
+          "kind": "direct",
+          "name": "fillMaxHeight$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x1009",
+          "code_offset": 2572252
+        },
+        {
+          "kind": "direct",
+          "name": "fillMaxSize",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572392
+        },
+        {
+          "kind": "direct",
+          "name": "fillMaxSize$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x1009",
+          "code_offset": 2572352
+        },
+        {
+          "kind": "direct",
+          "name": "fillMaxWidth",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572492
+        },
+        {
+          "kind": "direct",
+          "name": "fillMaxWidth$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x1009",
+          "code_offset": 2572452
+        },
+        {
+          "kind": "direct",
+          "name": "height-3ABfNKs",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572552
+        },
+        {
+          "kind": "direct",
+          "name": "heightIn-VpY3zN4",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572660
+        },
+        {
+          "kind": "direct",
+          "name": "heightIn-VpY3zN4$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2572600
+        },
+        {
+          "kind": "direct",
+          "name": "requiredHeight-3ABfNKs",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572708
+        },
+        {
+          "kind": "direct",
+          "name": "requiredHeightIn-VpY3zN4$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFI)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2572756
+        },
+        {
+          "kind": "direct",
+          "name": "requiredSize-3ABfNKs",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572828
+        },
+        {
+          "kind": "direct",
+          "name": "requiredSize-VpY3zN4",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2572876
+        },
+        {
+          "kind": "direct",
+          "name": "requiredSizeIn-qDBjuR0$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFFFI)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2572924
+        },
+        {
+          "kind": "direct",
+          "name": "requiredWidthIn-VpY3zN4$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2573008
+        },
+        {
+          "kind": "direct",
+          "name": "size-3ABfNKs",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573060
+        },
+        {
+          "kind": "direct",
+          "name": "size-6HolHcs",
+          "descriptor": "(Landroidx/compose/ui/Modifier;J)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573108
+        },
+        {
+          "kind": "direct",
+          "name": "size-VpY3zN4",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573152
+        },
+        {
+          "kind": "direct",
+          "name": "sizeIn-qDBjuR0",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFFF)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573276
+        },
+        {
+          "kind": "direct",
+          "name": "sizeIn-qDBjuR0$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFFFI)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2573200
+        },
+        {
+          "kind": "direct",
+          "name": "width-3ABfNKs",
+          "descriptor": "(Landroidx/compose/ui/Modifier;F)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573324
+        },
+        {
+          "kind": "direct",
+          "name": "widthIn-VpY3zN4",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FF)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573428
+        },
+        {
+          "kind": "direct",
+          "name": "widthIn-VpY3zN4$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;FFI)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2573376
+        },
+        {
+          "kind": "direct",
+          "name": "wrapContentHeight",
+          "descriptor": "(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Vertical;Z)Landroidx/compose/ui/Modifier;",
+          "access": "0x19",
+          "code_offset": 2573540
+        },
+        {
+          "kind": "direct",
+          "name": "wrapContentHeight$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Vertical;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2573480
+        },
+        {
+          "kind": "direct",
+          "name": "wrapContentSize$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2573644
+        },
+        {
+          "kind": "direct",
+          "name": "wrapContentWidth$default",
+          "descriptor": "(Landroidx/compose/ui/Modifier;Landroidx/compose/ui/Alignment$Horizontal;ZILjava/lang/Object;)Landroidx/compose/ui/Modifier;",
+          "access": "0x9",
+          "code_offset": 2573776
+        }
+      ]
+    },
+    "Landroidx/compose/foundation/layout/SizeElement;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x10",
+      "super": "Landroidx/compose/ui/node/ModifierNodeElement;",
+      "fields": [
+        {
+          "kind": "instance",
+          "name": "enforceIncoming",
+          "type": "Z",
+          "access": "0x11"
+        },
+        {
+          "kind": "instance",
+          "name": "maxHeight",
+          "type": "F",
+          "access": "0x11"
+        },
+        {
+          "kind": "instance",
+          "name": "maxWidth",
+          "type": "F",
+          "access": "0x11"
+        },
+        {
+          "kind": "instance",
+          "name": "minHeight",
+          "type": "F",
+          "access": "0x11"
+        },
+        {
+          "kind": "instance",
+          "name": "minWidth",
+          "type": "F",
+          "access": "0x11"
+        }
+      ],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "<init>",
+          "descriptor": "(FFFFZ)V",
+          "access": "0x10001",
+          "code_offset": 2571956
+        },
+        {
+          "kind": "direct",
+          "name": "<init>",
+          "descriptor": "(FFFFZI)V",
+          "access": "0x10001",
+          "code_offset": 2572000
+        },
+        {
+          "kind": "virtual",
+          "name": "create",
+          "descriptor": "()Landroidx/compose/ui/Modifier$Node;",
+          "access": "0x11",
+          "code_offset": 2571652
+        },
+        {
+          "kind": "virtual",
+          "name": "equals",
+          "descriptor": "(Ljava/lang/Object;)Z",
+          "access": "0x11",
+          "code_offset": 2571720
+        },
+        {
+          "kind": "virtual",
+          "name": "hashCode",
+          "descriptor": "()I",
+          "access": "0x11",
+          "code_offset": 2571864
+        },
+        {
+          "kind": "virtual",
+          "name": "update",
+          "descriptor": "(Landroidx/compose/ui/Modifier$Node;)V",
+          "access": "0x11",
+          "code_offset": 2572084
+        }
+      ]
+    },
+    "Landroidx/compose/ui/Modifier;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x601",
+      "super": "Ljava/lang/Object;",
+      "fields": [
+        {
+          "kind": "static",
+          "name": "Companion",
+          "type": "Landroidx/compose/ui/Modifier$Companion;",
+          "access": "0x19"
+        }
+      ],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x10008",
+          "code_offset": 3539392
+        },
+        {
+          "kind": "virtual",
+          "name": "all",
+          "descriptor": "(Lkotlin/jvm/functions/Function1;)Z",
+          "access": "0x401",
+          "code_offset": 0
+        },
+        {
+          "kind": "virtual",
+          "name": "foldIn",
+          "descriptor": "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;",
+          "access": "0x401",
+          "code_offset": 0
+        },
+        {
+          "kind": "virtual",
+          "name": "then",
+          "descriptor": "(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;",
+          "access": "0x1",
+          "code_offset": 3539340
+        }
+      ]
+    },
+    "Landroidx/compose/ui/Modifier$Companion;": {
+      "defined": true,
+      "referenced_in": [
+        "classes.dex",
+        "classes2.dex"
+      ],
+      "dex": "classes.dex",
+      "dex_sha256": "06cbeac3380b76fb18000ded4e0558771047a2259374f23f5ed6f6a2c52b8cd6",
+      "class_access": "0x11",
+      "super": "Ljava/lang/Object;",
+      "fields": [
+        {
+          "kind": "static",
+          "name": "$$INSTANCE",
+          "type": "Landroidx/compose/ui/Modifier$Companion;",
+          "access": "0x1019"
+        }
+      ],
+      "methods": [
+        {
+          "kind": "direct",
+          "name": "<clinit>",
+          "descriptor": "()V",
+          "access": "0x10008",
+          "code_offset": 3538632
+        },
+        {
+          "kind": "virtual",
+          "name": "all",
+          "descriptor": "(Lkotlin/jvm/functions/Function1;)Z",
+          "access": "0x11",
+          "code_offset": 8025096
+        },
+        {
+          "kind": "virtual",
+          "name": "foldIn",
+          "descriptor": "(Ljava/lang/Object;Lkotlin/jvm/functions/Function2;)Ljava/lang/Object;",
+          "access": "0x11",
+          "code_offset": 3538588
+        },
+        {
+          "kind": "virtual",
+          "name": "then",
+          "descriptor": "(Landroidx/compose/ui/Modifier;)Landroidx/compose/ui/Modifier;",
+          "access": "0x11",
+          "code_offset": 8023632
+        },
+        {
+          "kind": "virtual",
+          "name": "toString",
+          "descriptor": "()Ljava/lang/String;",
+          "access": "0x11",
+          "code_offset": 3538608
+        }
+      ],
+      "interfaces": [
+        "Landroidx/compose/ui/Modifier;"
+      ]
+    },
+    "Landroidx/compose/runtime/SnapshotMutableStateImpl$StateStateRecord;": {
+      "defined": true,
+      "dex": "classes.dex",
+      "class_access": "0x11",
+      "super": "Landroidx/compose/runtime/snapshots/StateRecord;"
+    },
+    "Landroidx/compose/runtime/SnapshotMutableStateImpl;": {
+      "defined": false,
+      "note": "Correct runtime package descriptor independently checked; do not confuse with nonexistent runtime/snapshots path."
+    }
+  }
+}

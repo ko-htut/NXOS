@@ -1,0 +1,210 @@
+{
+  "archive": "T69_S39_BLUEFOX_NX1_C1EEA_20260506.zip",
+  "archive_bytes": 3003222787,
+  "archive_sha256": "454b3c6209a4952ecef7514468c3d4447bf9ac42c51c007ce340b3349b464033",
+  "members": [
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/preloader_yk313_k69v1_64.bin",
+      "bytes": 326600,
+      "crc32_checked": true,
+      "sha256": "66db4cfb9f5cb8896442860be1a7d447625053fc8e2e43e0cd640ad2138499ae",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/logo.bin",
+      "bytes": 1718896,
+      "crc32_checked": true,
+      "sha256": "ca0835493a2818b6fde3df114cd25516bdb05b5ec505eb992573802917d4d106",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/MDDB_InfoCustomAppSrcP_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.EDB",
+      "bytes": 14809963,
+      "crc32_checked": true,
+      "sha256": "654b243e117ebe20fc50acfb09f576c5149fab4d61833bde13498f06369538e9",
+      "extracted": false
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/APDB_MT6768_S01__W2534",
+      "bytes": 217613,
+      "crc32_checked": true,
+      "sha256": "ef4ce2d4b9491b0d689eda46e7f67b612f0ea304101403af59efb13281775884",
+      "extracted": false
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/MDDB.META_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.EDB",
+      "bytes": 272462,
+      "crc32_checked": true,
+      "sha256": "59aa738e0a999a818c4cc3da54c0263521081b8cf06b97304e4fb4ae7921532c",
+      "extracted": false
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/MDDB.META.ODB_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.XML.GZ",
+      "bytes": 192199,
+      "crc32_checked": true,
+      "sha256": "28106eba3d9516578d90911f348885dbfdf7fa5c6255248bfa54ff69bd814a11",
+      "extracted": false
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/dtbo.img",
+      "bytes": 8388608,
+      "crc32_checked": true,
+      "sha256": "b5bcd8c608142445d7df4dc2bc0b782a97d7ce87183d2867566cb6c1696fe035",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/tee.img",
+      "bytes": 806720,
+      "crc32_checked": true,
+      "sha256": "f770b1bfa8832841d3939b3a118199a476e8aec3e3036ad198760e82ba92427c",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/build.prop",
+      "bytes": 17826,
+      "crc32_checked": true,
+      "sha256": "47563442742990978815d60fd5e8c9dd33125d1a1eeb184ff6adf1fd7a638dae",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/modem.img",
+      "bytes": 49775904,
+      "crc32_checked": true,
+      "sha256": "67782d67bb48cb66123b3e41d23a6839d364753818669ea31c867399abc0adeb",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/ProjectConfig.mk",
+      "bytes": 22165,
+      "crc32_checked": true,
+      "sha256": "7613148cbd1a633bee4b9f98fe8e4327fc3c515085f0e3097d55f240d4365c31",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/gz.img",
+      "bytes": 2714928,
+      "crc32_checked": true,
+      "sha256": "3f6c62310093a807f1d2762905373066e21bec0b883c150f1a256e24cea13563",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/boot.img",
+      "bytes": 67108864,
+      "crc32_checked": true,
+      "sha256": "dbb71fbad94d0594ecdfe5b9961d7fddefd7ffe2a4b7146d70e402a5c4715fcc",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/vendor_boot.img",
+      "bytes": 67108864,
+      "crc32_checked": true,
+      "sha256": "24b5c085814bc308dc56e37ecc36cbc1ecf767a2c73a9ce79eeb3d4358f57e4d",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/scp.img",
+      "bytes": 671680,
+      "crc32_checked": true,
+      "sha256": "c869fa1f2dcb5dd847b73c7c3596ba1eaa70a2594231b6097c1e2ad121b36209",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/WMT_SOC.cfg",
+      "bytes": 166,
+      "crc32_checked": true,
+      "sha256": "4f74b7d38bb3f2b80837bd0712f7bb76ab34cbccca384e820940df926081bd24",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/vbmeta.img",
+      "bytes": 8192,
+      "crc32_checked": true,
+      "sha256": "83d306421a46b276c27adb2e3dcd09e2e5eae5313b8492f28c18396cff697cf4",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/lk.img",
+      "bytes": 1196944,
+      "crc32_checked": true,
+      "sha256": "9a6cea86155b2f61cf11c8dac02d7a6ce95e2953f2f5e82b72415072e6c93cd9",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/SystemConfig.mk",
+      "bytes": 10681,
+      "crc32_checked": true,
+      "sha256": "32ddaee004dc99096badee83496477a0ae59466c8e07acb0bf709eb2e1462050",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/super.img",
+      "bytes": 3586852720,
+      "crc32_checked": true,
+      "sha256": "0f17cc3a5432a42c4167112acebdf0c43a2d1e8df3de783b81a978b97a6851f8",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/MT6768_Android_scatter.txt",
+      "bytes": 22797,
+      "crc32_checked": true,
+      "sha256": "8559c3620c2431eff58c7bed1df42d7bc39ed0bb20d35fd86b96a1052147cc54",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/vbmeta_vendor.img",
+      "bytes": 4096,
+      "crc32_checked": true,
+      "sha256": "bacc7da2392f71c7fef4f681facdd76ac2ba33943ceebe808a5d92512fe76fb5",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/vendor_boot-debug.img",
+      "bytes": 24793088,
+      "crc32_checked": true,
+      "sha256": "59c73d1eae888be438c06bcefb40b3f32bfb4bb94b11b37084137b7e9671bf4b",
+      "extracted": false
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/sspm.img",
+      "bytes": 503136,
+      "crc32_checked": true,
+      "sha256": "4463c9d771c1341f5fa25d65be2e9a6e6bde54cb4f1a30bf4fd2f4116ffa4438",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/vbmeta_system.img",
+      "bytes": 4096,
+      "crc32_checked": true,
+      "sha256": "6d49d8e3191f2bdddc88b6a353987f4485808dbd00784d0f484fe2b1e0bd478c",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/spmfw.img",
+      "bytes": 49344,
+      "crc32_checked": true,
+      "sha256": "828cf1a46d85e77256d13608d84685ffb9928bdcf61e0e9ca12d0906a1539216",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/userdata.img",
+      "bytes": 2380076,
+      "crc32_checked": true,
+      "sha256": "dcd717a5d8ba522362346298bb9c47350809e9872611df5753fe5a545eed4099",
+      "extracted": true
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/vmlinux",
+      "bytes": 179132720,
+      "crc32_checked": true,
+      "sha256": "080d30b3fbc997ef246ae816d681de59f772f98aa58282bf97518799d871114f",
+      "extracted": false
+    },
+    {
+      "name": "T69_S39_BLUEFOX_NX1_C1EEA_20260506/init_boot.img",
+      "bytes": 8388608,
+      "crc32_checked": true,
+      "sha256": "72cf8e0ed5fa33243c08454d7576b8b229d179be288d1076e0abdd1b6fe1b22e",
+      "extracted": true
+    }
+  ]
+}

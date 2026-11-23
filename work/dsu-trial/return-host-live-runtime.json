@@ -1,0 +1,38 @@
+{
+  "time_utc": "2026-11-16T06:53:04.740450+00:00",
+  "serial": {
+    "code": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "build": {
+    "code": 0,
+    "stdout": "T69_S39_BLUEFOX_NX1_20250728\n",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  "gsi": {
+    "code": 0,
+    "stdout": "installed\ndisabled\n",
+    "stderr": ""
+  },
+  "uptime": {
+    "code": 0,
+    "stdout": " 13:53:04 up 0 min,  0 users,  load average: 9.88, 2.62, 0.88\n",
+    "stderr": ""
+  },
+  "battery": {
+    "code": 0,
+    "stdout": "Current Battery Service state:\n  AC powered: false\n  USB powered: true\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 3178000\n  status: 2\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 4364\n  temperature: 320\n  technology: Li-ion\n  Charging state: 0\n  Charging policy: 0\n",
+    "stderr": ""
+  },
+  "kernel": {
+    "code": 0,
+    "stdout": "Linux localhost 6.6.50-android15-8-g30b37f0490f0-ab12693001-4k #1 SMP PREEMPT Thu Nov 21 08:53:57 UTC 2024 aarch64 Toybox\n",
+    "stderr": ""
+  }
+}

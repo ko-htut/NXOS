@@ -1,0 +1,12 @@
+ota-property-files=payload_metadata.bin:6073:2351073,payload.bin:6073:92845924,payload_properties.txt:92852055:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                    
+ota-required-cache=0
+ota-streaming-property-files=payload.bin:6073:92845924,payload_properties.txt:92852055:155,apex_info.pb:3656:1326,care_map.pb:5029:997,metadata:69:805,metadata.pb:942:2666                      
+ota-type=AB
+post-build=BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250829:user/dev-keys
+post-build-incremental=2025_20250829
+post-sdk-level=35
+post-security-patch-level=2025-03-05
+post-timestamp=1756458499
+pre-build=BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/dev-keys
+pre-build-incremental=2025_20250728
+pre-device=BLUEFOX_NX1

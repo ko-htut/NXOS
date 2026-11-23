@@ -1,0 +1,49 @@
+{
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 563\nWaitTime: 585\nComplete\n",
+  "pid": "7225",
+  "active": "\n[\n(Camera ID: 0, Cost: 100, PID: 7225, Score: 0, State: 2User Id: 0, Client Package Name: com.mediatek.camera, Conflicting Client Devices: {2, })\n]\n",
+  "labels": [
+    {
+      "label": "flash auto",
+      "resource_id": "com.mediatek.camera:id/flash_icon",
+      "clickable": "true",
+      "bounds": "[64,137][115,188]"
+    },
+    {
+      "label": "Camera mode",
+      "resource_id": "com.mediatek.camera:id/mode",
+      "clickable": "true",
+      "bounds": "[472,136][523,187]"
+    },
+    {
+      "label": "PhotoMode is previewing",
+      "resource_id": "com.mediatek.camera:id/shutter_root",
+      "clickable": "true",
+      "bounds": "[0,879][540,1035]"
+    },
+    {
+      "label": "Video",
+      "resource_id": "com.mediatek.camera:id/shutter_text",
+      "clickable": "true",
+      "bounds": "[127,879][222,927]"
+    },
+    {
+      "label": "Photo",
+      "resource_id": "com.mediatek.camera:id/shutter_text",
+      "clickable": "true",
+      "bounds": "[222,879][317,927]"
+    },
+    {
+      "label": "Beauty",
+      "resource_id": "com.mediatek.camera:id/shutter_text",
+      "clickable": "true",
+      "bounds": "[317,879][412,927]"
+    },
+    {
+      "label": "Has Content",
+      "resource_id": "com.mediatek.camera:id/thumbnail",
+      "clickable": "true",
+      "bounds": "[14,967][76,1029]"
+    }
+  ]
+}

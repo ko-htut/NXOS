@@ -1,0 +1,82 @@
+{
+  "scope": "Offline source/code review only; no phone IO or installation performed by this agent",
+  "stock_updater": {
+    "package": "com.waterworld.update",
+    "version_name": "5.30",
+    "version_code": 216,
+    "main_exported_activity": "com.waterworld.update.GoogleOtaClient",
+    "local_update_present": true,
+    "UI_path": [
+      "Main updater popup menu",
+      "Native FileBrowserActivity (SDK>29)",
+      "Android file picker",
+      "Native SdcardUpdateActivity with selected_file",
+      "Native UpdateEngine.applyPayload(file://ZIP, payload_offset, FILE_SIZE, payload_properties)"
+    ],
+    "local_update_activities_exported": false,
+    "do_not_launch_nonexported_directly": true,
+    "DEX_evidence": [
+      {
+        "class_method": "x1.b$a.onClick",
+        "line": 675992,
+        "finding": "On SDK>29 launches native FileBrowserActivity if native updater state permits"
+      },
+      {
+        "class_method": "com.waterworld.update.activity.FileBrowserActivity.onActivityResult",
+        "line": 1162930,
+        "finding": "Resolves selected document and opens native SdcardUpdateActivity"
+      },
+      {
+        "class_method": "com.waterworld.update.activity.SdcardUpdateActivity.initWidget",
+        "line": 1167286,
+        "finding": "Reads selected_file extra"
+      },
+      {
+        "class_method": "com.waterworld.update.activity.SdcardUpdateActivity.z",
+        "line": 1167185,
+        "finding": "Stores ota_update_local/path then calls q1.b.e"
+      },
+      {
+        "class_method": "q1.b$a.run",
+        "line": 602429,
+        "finding": "Uses v1.a.p for AB updates"
+      },
+      {
+        "class_method": "v1.a$c.run",
+        "line": 646777,
+        "finding": "Native UpdateEngine.applyPayload with original payload metadata/properties, no application-side fingerprint string read found on this path"
+      }
+    ],
+    "metadata_fingerprint_mismatch": "Early OTA pre-build suffix user/dev-keys differs existing runtime/system fingerprint user/release-keys. Existing system.build.prop also contains ro.build.tags=dev-keys despite ro.system.build.tags=release-keys. Do not infer OTA binary incompatibility from this label alone; source hashes, signatures, and native update result govern."
+  },
+  "DSU_return": {
+    "current_reported_state": "Android17 running/installed/disabled (consumed one-shot)",
+    "normal_reboot": "Returns stock China host with existing DSU guest installation retained unless another action removes it",
+    "supported_reenable_candidate": "gsi_tool enable --single-boot --dsuslot dsu",
+    "native_service_reenable_alternative": "am startservice --user 0 -n com.android.dynsystem/.DynamicSystemInstallationService -a com.android.dynsystem.ACTION_REBOOT_TO_DYN_SYSTEM",
+    "prefer_gsi_tool_reason": "Native service failure path calls mDynSystem.remove(), while gsi_tool enable returns an error without removing DSU installation",
+    "shell_authorization": "Reviewed native gsid source permits AID_SHELL on ordinary non-.lock DSU installations. Confirm exact device command support and installed slot before use.",
+    "reinstall_needed": false,
+    "reconnect": {
+      "historically_confirmed_host_endpoint": "192.168.1.162:37841",
+      "historical_evidence": "work/dsu-android17/host-wireless-preflight.json (2026-11-16T07:01:18Z)",
+      "host_identity": "TLF2608A000083 / T69_S39_BLUEFOX_NX1_20250728",
+      "guest_endpoint": "192.168.1.82:37173 (root-current, not checked by this agent)",
+      "instruction": "After normal reboot rediscover adb-TLF2608A000083 via mDNS and verify serial/SDK/build; host and guest can receive different DHCP addresses and TLS ports. Do not target emulator-5554."
+    }
+  },
+  "preconditions_before_any_update": [
+    "Trusted host reconnect and retained DSU installation",
+    "Battery and free storage",
+    "All included payload source extent/whole-partition hashes",
+    "OEM payload signing key verification",
+    "All target-slot writes complete and postinstall success before reboot",
+    "No root/remount/SELinux bypass"
+  ],
+  "local_original_source": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/ota-local/FotaApp.dexdump.txt",
+  "AOSP_references": [
+    "https://android.googlesource.com/platform/frameworks/base/+/master/packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+    "https://android.googlesource.com/platform/system/gsid/+/master/gsi_tool.cpp",
+    "https://android.googlesource.com/platform/system/gsid/+/master/gsi_service.cpp"
+  ]
+}

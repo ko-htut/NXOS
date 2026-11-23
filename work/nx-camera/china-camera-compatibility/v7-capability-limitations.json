@@ -1,0 +1,159 @@
+{
+  "schema": "nx-camera-v7-final-host-capability-audit-v1",
+  "scope": "Host-only inspection of v7 source, build manifest and root-collected device reports. Root performed actual phone/decoding tests. This audit made no production edits or phone IO.",
+  "installed_apk": {
+    "path": "outputs/nx-camera-repair/CN20260602-Camera-AOSP17-compat-photo-video-v7.apk",
+    "sha256": "a0b751b8ea69530e637f1f29adcffa8210c875045d8e9109efda5cd740b170e3",
+    "target_sdk_changed": false,
+    "sdk_migration_minimum": 29
+  },
+  "root_observed_capabilities": [
+    {
+      "capability": "Rear and front ordinary Photo JPEG capture + full decode",
+      "result": "PASS per root final QA and lens capture reports",
+      "evidence": [
+        "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/media-qa/photo-after-video-verified-v7.json",
+        "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/media-qa/front-photo-verified-v7.json"
+      ]
+    },
+    {
+      "capability": "Rear ordinary MP4 recording, stop and owned MediaStore publication",
+      "result": "PASS",
+      "evidence": [
+        "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/media-qa/rear-video-verified-v7.json",
+        "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/device-photo-video-v7/rear-recording-log.txt"
+      ],
+      "published_row": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100, mime_type=video/mp4"
+    },
+    {
+      "capability": "Rear1080p and front720p H264 video + AAC audio full file decode",
+      "result": "PASS per root actual decode checks; this host audit did not repeat decode",
+      "evidence": "Root runtime verification; corresponding media rows35/36 are IS_PENDING=0"
+    },
+    {
+      "capability": "Front pause/resume and timer behavior",
+      "result": "PASS",
+      "evidence": [
+        "front-pause-resume-result.json"
+      ],
+      "report_pass": true,
+      "media_id": 36
+    },
+    {
+      "capability": "Background/home auto-stop publishes third clip and releases camera",
+      "result": "PASS",
+      "evidence": [
+        "background-lifecycle.json"
+      ],
+      "published_rows": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100\nRow: 1 _id=36, _size=12971606, is_pending=0, width=1280, height=720, duration=11087\nRow: 2 _id=37, _size=2241571, is_pending=0, width=1280, height=720, duration=1652",
+      "camera_clients_after_home": "\n[]\n"
+    },
+    {
+      "capability": "NX Home dock launches com.mediatek Camera through ordinary pin UI",
+      "result": "PASS",
+      "evidence": [
+        "home-dock-launch-result.json"
+      ],
+      "report_pass": true
+    }
+  ],
+  "public_sdk_profile_policy": {
+    "capability_query": "CamcorderProfileEx.getProfile uses public hasProfile(cameraId,quality) + get(cameraId,quality) for exact standard qualities. Unsupported/vendor numeric qualities return null; no global HIGH alias substitution.",
+    "exposed_normal_quality_candidates": [
+      6,
+      5,
+      4
+    ],
+    "candidate_names": [
+      "1080p",
+      "720p",
+      "480p"
+    ],
+    "filtering": "Still requires actual hasProfile plus dimensions in camera advertised video sizes. Null exact-profile lookup is skipped. Current stored setting is checked against supported platform values.",
+    "default": "First supported standard: rear1080p, front720p for current XML/camera0/1.",
+    "encoding_request": "Lifecycle module requests SDR H264/MPEG4 and profile frameRate30; HEVC/HDR10/60fps UI gated.",
+    "actual_fps_limit": "30fps is a requested profile/encoder setting, not a guarantee of delivered or decoded average frame rate. No blanket actual30fps claim should be made; lighting/HAL/encoder timestamps can change observed rate."
+  },
+  "public_sdk_storage_policy": {
+    "photo": "NxSdkCompat.savePhoto inserts a new app-owned external_primary pending image row, writes JPEG via resolver OutputStream, flushes/closes, sets IS_PENDING=0 and requires one updated row. Failure tries to delete only local created URI.",
+    "video": "NxVideoStore inserts new app-owned external_primary pending video with only normalized name/MIME/dimensions/relative DCIM/Camera metadata. Retains original ParcelFileDescriptor strongly until stop/reset/release.",
+    "ordering": "Success: recorder.stop -> reset/release -> close original PFD -> detach STOPPED_QUEUED output -> existing asynchronous MediaSaver queue publishes owned URI -> thumbnail via loadThumbnail(Uri).",
+    "ownership": "Generic teardown only aborts attached output. Detached queued URI is protected from the next preview initialization; publication/queue failure explicitly owns that token. No existing or caller-supplied media URI is adopted.",
+    "failure_cleanup": "Init/start/stop/cancel failure closes writer and attempts deletion of exact helper-created URI only while still pending and owned by this package. Delete count0 must be independently confirmed gone/committed; otherwise journal retained. Committed rows are never deleted by orphan recovery.",
+    "preview": "MediaRecorder preview preparation uses helper-prefixed private cache .mp4 file; normal recorder release deletes that stored private path. Shared DCIM/.videorecorder.tmp no longer used by the modern normal Video path."
+  },
+  "cleanup_limits": [
+    "Normal recording/stop, pause/resume and home-background auto-stop were exercised; arbitrary ENOSPC/provider failure/PFD-close failure/start failure were not exhaustively fault-injected.",
+    "Pending URI journal recovery runs once on next normal Video preview/begin in a fresh process, rather than guaranteeing immediate recovery merely by opening Photo.",
+    "Forced process death prevents Java cleanup; recorded pending URI can be recovered on next Video use, but a process kill between MediaStore insert and durable journal commit can leave an unjournaled pending row.",
+    "Private preview cache files are cleaned on normal reset/release. Forced process death can leave a helper-prefixed private cache file until app/cache cleanup; no claim that all cache files survive zero crashes is made.",
+    "Provider rejection during cleanup is logged and owned journal retained; eventual cleanup depends on later accessible provider/recovery. No permission or OS policy changes are used to force cleanup."
+  ],
+  "disabled_advanced_features_summary": [
+    "Bingcoo native beauty/cute-face/depth renderer",
+    "Long exposure, macro/microspur, Night/Night Video, QR and More modes",
+    "Slow motion, stereo depth photo/video and wide-angle modes",
+    "Burst/continuous capture, RAW/DNG and HEIF/alternate still formats",
+    "Display P3, HDR10 variants, HEVC/alternate video formats,60fps and slow-motion quality controls",
+    "Secondary/removable storage selection",
+    "External caller-output video-intent mode"
+  ],
+  "disabled_mode_or_setting_classes": [
+    "com/bingcoo/camera/beautyfacemode/BeautyFaceModeEntry.smali",
+    "com/bingcoo/camera/cutefacemode/CuteFaceModeEntry.smali",
+    "com/bingcoo/camera/depthoffocusmode/DepthoffocusModeEntry.smali",
+    "com/mediatek/camera/common/mode/video/intentvideo/IntentVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/longexposure/LongExposureModeEntry.smali",
+    "com/mediatek/camera/feature/mode/microspur/MicrospurModeEntry.smali",
+    "com/mediatek/camera/feature/mode/more/MoreModeEntry.smali",
+    "com/mediatek/camera/feature/mode/night/NightModeEntry.smali",
+    "com/mediatek/camera/feature/mode/nightvideo/NightVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/qrcode/QRcodeModeEntry.smali",
+    "com/mediatek/camera/feature/mode/slowmotion/SlowMotionEntry.smali",
+    "com/mediatek/camera/feature/mode/vsdof/photo/SdofPhotoEntry.smali",
+    "com/mediatek/camera/feature/mode/vsdof/video/SdofVideoModeEntry.smali",
+    "com/mediatek/camera/feature/mode/wideAngle/WideAngleModeEntry.smali",
+    "com/mediatek/camera/feature/setting/ContinuousShotEntry.smali",
+    "com/mediatek/camera/feature/setting/displayp3/DisplayP3Entry.smali",
+    "com/mediatek/camera/feature/setting/dng/DngEntry.smali",
+    "com/mediatek/camera/feature/setting/format/FormatEntry.smali",
+    "com/mediatek/camera/feature/setting/fps60/Fps60Entry.smali",
+    "com/mediatek/camera/feature/setting/hdr10/Hdr10Entry.smali",
+    "com/mediatek/camera/feature/setting/pcstandardhdr10/PcStandardHDR10Entry.smali",
+    "com/mediatek/camera/feature/setting/slowmotionquality/SlowMotionQualityEntry.smali",
+    "com/mediatek/camera/feature/setting/standardhdr10/StandardHDR10Entry.smali",
+    "com/mediatek/camera/feature/setting/storagepath/StoragePathEntry.smali",
+    "com/mediatek/camera/feature/setting/videoformat/VideoFormatEntry.smali",
+    "com/mediatek/camera/feature/setting/vssformat/VssFormatEntry.smali"
+  ],
+  "disabled_count": 26,
+  "not_claimed_as_validated": [
+    "Third-party ACTION_VIDEO_CAPTURE/caller-output URI interoperability (disabled)",
+    "All advanced OEM modes/features",
+    "60fps/120fps/4K/HDR10/HEVC output",
+    "All third-party cameras or full ROM camera-stack replacement",
+    "Actual fixed30fps under all lighting/load conditions",
+    "Long-duration thermal/battery/low-storage stress behavior"
+  ],
+  "permission_and_system_scope": {
+    "normal_grants": [
+      "android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+      "android.permission.CAMERA: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]",
+      "android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]"
+    ],
+    "privileged_grants": [],
+    "original_aosp_camera_enabled": true,
+    "security_or_OS_policy_changed_by_app_port": false,
+    "hidden_API_or_linker_exemption_added": false,
+    "FPS_or_permission_checks_faked": false
+  },
+  "source_consistency": {
+    "video_helper_sha256": "0e56566024de932249e3d1c6134eca5a0f658fdb217cf512e4a958a969e1b22e",
+    "manifest_helper_sha256": "0e56566024de932249e3d1c6134eca5a0f658fdb217cf512e4a958a969e1b22e",
+    "helper_matches_manifest": true,
+    "lifecycle_and_profile_modules_frozen": true
+  },
+  "remaining_concerns": "No new blocker against the observed normal Photo/Video capabilities. Keep final claims limited to tested core modes/resolutions and actual decoded captures. Cleanup fault injection, forced-death recovery and long stress tests remain unproven.",
+  "evidence_base": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/device-photo-video-v7",
+  "evidence_reference_correction": "Root replaced two provisional report names with the exact saved verification JSON/log paths."
+}

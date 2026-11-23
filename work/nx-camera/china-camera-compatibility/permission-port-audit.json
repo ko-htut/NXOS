@@ -1,0 +1,26 @@
+{
+  "schema": "nx1-camera-modern-permission-port-audit-v2",
+  "read_only_phone": true,
+  "normal_grants_required": [
+    "android.permission.CAMERA",
+    "android.permission.RECORD_AUDIO"
+  ],
+  "optional_location": [
+    "android.permission.ACCESS_COARSE_LOCATION",
+    "android.permission.ACCESS_FINE_LOCATION"
+  ],
+  "false_path": [
+    "CameraApplication.onCreate initializes helper with application Context.",
+    "PermissionActivity.onPermissionCreateTasks: check false does not initialize camera.",
+    "PermissionActivity.onPermissionResumeTasks lines227-242: false -> requestCameraAllPermissions.",
+    "PermissionManager.requestCameraAllPermissions lines594-634: getNeedCheckPermissionList via actual ContextCompat.checkSelfPermission; ActivityCompat.requestPermissions requestCode100.",
+    "requestCameraAllPermissions returns false while prompt pending; caller returns without opening camera.",
+    "isCameraLaunchPermissionsResultReady modern wrapper checks actual current CAMERA+MIC grants; missing grants -> original finish path; granted -> original camera continuation."
+  ],
+  "v1_runtime_issue": "NoSuchMethodError AppOpsManager.setUidMode(III) inside legacy checkCameraLaunchPermissions.",
+  "v2_fix": "On SDK>=29 checkCameraLaunchPermissions directly returns helper cameraPermissionsReady, skipping original all-files/self-grant branch. Retains legacy method only below29.",
+  "legacy_appops_field": "mAppOpsManager only used in original checkCameraLaunchPermissions; no field regression outside skipped method.",
+  "security_policy_changes": false,
+  "permission_grants_faked": false,
+  "permission_grants_or_appops_applied_by_port": false
+}

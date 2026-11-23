@@ -1,0 +1,117 @@
+{
+  "assets": [
+    {
+      "resource": "drawable/ic_wifi_0",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_0.xml",
+      "sha256": "af6de7c2cd368c734a42b8b3250525eb550809ae4739ba88b63405de30c72a21",
+      "bytes": 1252,
+      "strength": 0,
+      "no_internet": false,
+      "active_elements": []
+    },
+    {
+      "resource": "drawable/ic_wifi_0_error",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_0_error.xml",
+      "sha256": "a63a897ad8ee96f0dd80b7df602f904602ebf0a6260569f9fe6fa2faf39567e4",
+      "bytes": 1707,
+      "strength": 0,
+      "no_internet": true,
+      "active_elements": []
+    },
+    {
+      "resource": "drawable/ic_wifi_1",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_1.xml",
+      "sha256": "8e61be9a2b9483888ec33e3df125b7903b65ba647d8faa2b8d5bac2db7b915b9",
+      "bytes": 1246,
+      "strength": 1,
+      "no_internet": false,
+      "active_elements": [
+        "face"
+      ]
+    },
+    {
+      "resource": "drawable/ic_wifi_1_error",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_1_error.xml",
+      "sha256": "63e5a56c861b069a1f368fc0b6124e58d315884a04adee81c52b3e44ab3f79c4",
+      "bytes": 1701,
+      "strength": 1,
+      "no_internet": true,
+      "active_elements": [
+        "face"
+      ]
+    },
+    {
+      "resource": "drawable/ic_wifi_2",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_2.xml",
+      "sha256": "da9b54ab91b1298866a7a23e92062e142dafcb333767df4ee1062c8b01a9b1ae",
+      "bytes": 1243,
+      "strength": 2,
+      "no_internet": false,
+      "active_elements": [
+        "face",
+        "inner_arc"
+      ]
+    },
+    {
+      "resource": "drawable/ic_wifi_2_error",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_2_error.xml",
+      "sha256": "b78b19a147087a62eaff590891f100bd26d6bee3d92e61d905d138a647df053a",
+      "bytes": 1698,
+      "strength": 2,
+      "no_internet": true,
+      "active_elements": [
+        "face",
+        "inner_arc"
+      ]
+    },
+    {
+      "resource": "drawable/ic_wifi_3",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_3.xml",
+      "sha256": "c637923ddd353ad42ce261a4f35db6c188b0150c2b59dc74c33c8266e33a1b11",
+      "bytes": 1240,
+      "strength": 3,
+      "no_internet": false,
+      "active_elements": [
+        "face",
+        "inner_arc",
+        "outer_arc"
+      ]
+    },
+    {
+      "resource": "drawable/ic_wifi_3_error",
+      "file": "work/nx-systemui/assets/res/drawable/ic_wifi_3_error.xml",
+      "sha256": "bd25e23e5675d7476f50bdae39c9695f6b728dd6f5d850a64243fe7cc9725fd8",
+      "bytes": 1695,
+      "strength": 3,
+      "no_internet": true,
+      "active_elements": [
+        "face",
+        "inner_arc",
+        "outer_arc"
+      ]
+    }
+  ],
+  "viewport": "24x24",
+  "intrinsic_dp": "24x24",
+  "state_contract": {
+    "level_0": "All signal elements dim: no active strength element.",
+    "level_1": "Face/dot active; both arcs dim.",
+    "level_2": "Face/dot and inner arc active; outer arc dim.",
+    "level_3": "Face/dot and both arcs active.",
+    "error": "Same strength plus a separate fully opaque exclamation mark; never substitutes for connected state."
+  },
+  "tint_contract": "Only black/transparent source colours; SystemUI controls light/dark tint. No enclosing background or circular frame.",
+  "untouched": [
+    "ic_wifi_off (animated vector)",
+    "ic_wifi_connecting (animated vector)",
+    "battery code or APK"
+  ],
+  "provenance": "Target names and full/error arrays confirmed in exact CP3A SystemUI DEX WifiIcons.<clinit> and WifiIcon$Companion.fromModel.",
+  "validation": {
+    "XML_parsed": true,
+    "aapt2_compile": "passed, 8 compiled resources",
+    "compiled_zip_sha256": "73f004987fc1eae962ac0b465463dea37c376489cb4fd0721f2e940f77b0ecbf",
+    "tool": "/Users/minthanhtut/Library/Android/sdk/build-tools/36.1.0/aapt2"
+  },
+  "phone_IO": false
+}

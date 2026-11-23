@@ -1,0 +1,958 @@
+{
+  "offline_only": true,
+  "device_access": false,
+  "restored_cn_evidence": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/restored-rom-camera-evidence.json",
+  "eea_source": {
+    "path": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/eea20260506/super.img",
+    "bytes": 3586852720,
+    "sha256": "0f17cc3a5432a42c4167112acebdf0c43a2d1e8df3de783b81a978b97a6851f8",
+    "existing_manifest": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/work/firmware/eea20260506/inspection-manifest.json",
+    "matches_existing_manifest": true,
+    "scope": "Downloaded EEA 20260506 firmware, not the original CN 20260602 firmware."
+  },
+  "restored_cn_kernel": {
+    "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/imgsensor_isp4_t.ko",
+    "bytes": 308472,
+    "sha256": "26aa6cec4ff9899fb36a8694bf298fb5c739de2521b45e8d1892edfead224ff2",
+    "sensors": [
+      {
+        "driver_name": "gc5025_mipi_raw",
+        "sensor_id_hex": "0x5025",
+        "kernel_table_record_file_offset": 100912,
+        "sensor_init_function": {
+          "name": "GC5025_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 46500,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 3304,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 53624,
+          "size": 2696
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 6372,
+          "size": 160
+        },
+        "crop_table_file_offset": 98604,
+        "crop_records_uint16": [
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ]
+        ],
+        "full_pixel_array": [
+          2592,
+          1944
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      },
+      {
+        "driver_name": "ov5670_mipi_raw",
+        "sensor_id_hex": "0x5670",
+        "kernel_table_record_file_offset": 100960,
+        "sensor_init_function": {
+          "name": "OV5670_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 25584,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 3144,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 26784,
+          "size": 2980
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 5950,
+          "size": 160
+        },
+        "crop_table_file_offset": 98182,
+        "crop_records_uint16": [
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1296,
+            972,
+            0,
+            0,
+            1296,
+            972,
+            1,
+            0,
+            1280,
+            960
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1,
+            0,
+            2560,
+            1920
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1296,
+            972,
+            0,
+            0,
+            1296,
+            972,
+            1,
+            0,
+            1280,
+            960
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            644,
+            480,
+            0,
+            0,
+            644,
+            480,
+            1,
+            0,
+            640,
+            480
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1296,
+            972,
+            0,
+            0,
+            1296,
+            972,
+            1,
+            0,
+            1280,
+            960
+          ]
+        ],
+        "full_pixel_array": [
+          2592,
+          1944
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      },
+      {
+        "driver_name": "imx230_mipi_raw",
+        "sensor_id_hex": "0x230",
+        "kernel_table_record_file_offset": 101008,
+        "sensor_init_function": {
+          "name": "IMX230_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 58916,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 10032,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 60236,
+          "size": 4696
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 6818,
+          "size": 160
+        },
+        "crop_table_file_offset": 99050,
+        "crop_records_uint16": [
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            2672,
+            2008,
+            0,
+            0,
+            2672,
+            2008,
+            0,
+            0,
+            2672,
+            2008
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            3004,
+            5344,
+            3004,
+            0,
+            0,
+            5344,
+            3004,
+            0,
+            0,
+            5344,
+            3004
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            1336,
+            1004,
+            28,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            1336,
+            1004,
+            28,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720
+          ]
+        ],
+        "full_pixel_array": [
+          5344,
+          4016
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      }
+    ]
+  },
+  "eea_kernel": {
+    "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/eea20260506/imgsensor_isp4_t.ko",
+    "bytes": 413672,
+    "sha256": "6b91397188746efba784ec0f17f40506bfbee0bc7c3ed08fb6b31e1396878b06",
+    "sensors": [
+      {
+        "driver_name": "gc5025_mipi_raw",
+        "sensor_id_hex": "0x5025",
+        "kernel_table_record_file_offset": 140288,
+        "sensor_init_function": {
+          "name": "GC5025_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 46708,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 3312,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 53832,
+          "size": 2756
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 6372,
+          "size": 160
+        },
+        "crop_table_file_offset": 136900,
+        "crop_records_uint16": [
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944
+          ]
+        ],
+        "full_pixel_array": [
+          2592,
+          1944
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      },
+      {
+        "driver_name": "ov5670_mipi_raw",
+        "sensor_id_hex": "0x5670",
+        "kernel_table_record_file_offset": 140336,
+        "sensor_init_function": {
+          "name": "OV5670_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 25792,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 3152,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 26992,
+          "size": 2980
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 5950,
+          "size": 160
+        },
+        "crop_table_file_offset": 136478,
+        "crop_records_uint16": [
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1296,
+            972,
+            0,
+            0,
+            1296,
+            972,
+            1,
+            0,
+            1280,
+            960
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1,
+            0,
+            2560,
+            1920
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1296,
+            972,
+            0,
+            0,
+            1296,
+            972,
+            1,
+            0,
+            1280,
+            960
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            644,
+            480,
+            0,
+            0,
+            644,
+            480,
+            1,
+            0,
+            640,
+            480
+          ],
+          [
+            2592,
+            1944,
+            0,
+            0,
+            2592,
+            1944,
+            1296,
+            972,
+            0,
+            0,
+            1296,
+            972,
+            1,
+            0,
+            1280,
+            960
+          ]
+        ],
+        "full_pixel_array": [
+          2592,
+          1944
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      },
+      {
+        "driver_name": "imx230_mipi_raw",
+        "sensor_id_hex": "0x230",
+        "kernel_table_record_file_offset": 140384,
+        "sensor_init_function": {
+          "name": "IMX230_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 59184,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 10032,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 60504,
+          "size": 4696
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 6818,
+          "size": 160
+        },
+        "crop_table_file_offset": 137346,
+        "crop_records_uint16": [
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            2672,
+            2008,
+            0,
+            0,
+            2672,
+            2008,
+            0,
+            0,
+            2672,
+            2008
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            3004,
+            5344,
+            3004,
+            0,
+            0,
+            5344,
+            3004,
+            0,
+            0,
+            5344,
+            3004
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            1336,
+            1004,
+            28,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720
+          ],
+          [
+            5344,
+            4016,
+            0,
+            0,
+            5344,
+            4016,
+            1336,
+            1004,
+            28,
+            0,
+            1280,
+            720,
+            0,
+            0,
+            1280,
+            720
+          ]
+        ],
+        "full_pixel_array": [
+          5344,
+          4016
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      },
+      {
+        "driver_name": "s5k2t7sp_mipi_raw",
+        "sensor_id_hex": "0x2147",
+        "kernel_table_record_file_offset": 140432,
+        "sensor_init_function": {
+          "name": "S5K2T7SP_MIPI_RAW_SensorInit",
+          "section_index": 14,
+          "value": 74200,
+          "size": 24
+        },
+        "sensor_function_table": {
+          "name": "sensor_func",
+          "section_index": 26,
+          "value": 10192,
+          "size": 152
+        },
+        "feature_control": {
+          "name": "feature_control",
+          "section_index": 14,
+          "value": 75336,
+          "size": 3276
+        },
+        "crop_table": {
+          "name": "imgsensor_winsize_info",
+          "section_index": 21,
+          "value": 7432,
+          "size": 160
+        },
+        "crop_table_file_offset": 137960,
+        "crop_records_uint16": [
+          [
+            5200,
+            3880,
+            8,
+            0,
+            5184,
+            3880,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940
+          ],
+          [
+            5200,
+            3880,
+            8,
+            0,
+            5184,
+            3880,
+            5184,
+            3880,
+            0,
+            0,
+            5184,
+            3880,
+            0,
+            0,
+            5184,
+            3880
+          ],
+          [
+            5200,
+            3880,
+            8,
+            0,
+            5184,
+            3880,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940
+          ],
+          [
+            5200,
+            3880,
+            8,
+            0,
+            5184,
+            3880,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940
+          ],
+          [
+            5200,
+            3880,
+            8,
+            0,
+            5184,
+            3880,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940,
+            0,
+            0,
+            2592,
+            1940
+          ]
+        ],
+        "full_pixel_array": [
+          5200,
+          3880
+        ],
+        "association": "ELF relocation chain: kdSensorList -> named SensorInit -> sensor_func -> feature_control -> imgsensor_winsize_info"
+      }
+    ]
+  },
+  "restored_cn_exact_pair_scan": [
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/imgsensor_isp4_t.ko",
+      "sha256": "26aa6cec4ff9899fb36a8694bf298fb5c739de2521b45e8d1892edfead224ff2",
+      "pair_5200_3880_uint16_first_offset": -1,
+      "pair_5200_3880_uint32_first_offset": -1
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/libcameracustom.so",
+      "sha256": "8d00f2976e0819f93071c5491dc5c37834b15ae1e5485894071d1734ee6a1bc9",
+      "pair_5200_3880_uint16_first_offset": -1,
+      "pair_5200_3880_uint32_first_offset": -1
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/libcam.utils.sensorprovider.so",
+      "sha256": "cddaa96fc7f99bca14d3e9f3bfdbdb307b9ee6272c176584da71f0b997b5e809",
+      "pair_5200_3880_uint16_first_offset": -1,
+      "pair_5200_3880_uint32_first_offset": -1
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/libcam.halsensor.so",
+      "sha256": "3e78fda2be95b0189a314dfcbb20c446bc1aef68cb2ae7d35970146c869df449",
+      "pair_5200_3880_uint16_first_offset": -1,
+      "pair_5200_3880_uint32_first_offset": -1
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/imx230_mipi_raw_IdxMgr.so",
+      "sha256": "5d80eec95d8292112345e89669abb28d436139660d74c1062a158b9996aa2a86",
+      "pair_5200_3880_uint16_first_offset": -1,
+      "pair_5200_3880_uint32_first_offset": -1
+    }
+  ],
+  "interpretation": {
+    "established": "CN July 2025 kernel lacks the S5K2T7SP 0x2147 driver that is compiled in EEA May 2026. Its 5200x3880 full array exactly matches original CN June 2026 Android metadata. Both kernels associate IMX230 with 5344x4016.",
+    "inference": "The original rear camera is likely the S5K2T7SP hardware variant, making missing driver support in the restored older ROM a strong explanation for front-only enumeration.",
+    "limits": [
+      "Original physical chip ID and original kernel/vendor binary are unavailable.",
+      "Original vendor driver filenames are mentioned only in a historical report, not a preserved raw listing.",
+      "A generic metadata constructor mentioning S5K2T7SP exists even in the older HAL library; this does not supply its absent kernel driver.",
+      "The EEA package previously failed to boot on this phone. The comparison is diagnostic evidence, not a validated flash or individual-module swap plan."
+    ]
+  }
+}

@@ -1,0 +1,1608 @@
+184754:                                        |[184754] com.mediatek.camera.common.mode.video.VideoHelper.deleteVideoFile:(Ljava/lang/String;)V
+184764: 2200 8f0f                              |0000: new-instance v0, Ljava/io/File; // type@0f8f
+184768: 7020 d769 4000                         |0002: invoke-direct {v0, v4}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7
+18476e: 6e10 db69 0000                         |0005: invoke-virtual {v0}, Ljava/io/File;.delete:()Z // method@69db
+184774: 0a00                                   |0008: move-result v0
+184776: 3900 1800                              |0009: if-nez v0, 0021 // +0018
+18477a: 6200 3e19                              |000b: sget-object v0, Lcom/mediatek/camera/common/mode/video/VideoHelper;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@193e
+18477e: 2201 da0f                              |000d: new-instance v1, Ljava/lang/StringBuilder; // type@0fda
+184782: 7010 206b 0100                         |000f: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@6b20
+184788: 1a02 7635                              |0012: const-string v2, "[deleteVideoFile] Could not delete " // string@3576
+18478c: 6e20 2b6b 2100                         |0014: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+184792: 6e20 2b6b 4100                         |0017: invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+184798: 6e10 366b 0100                         |001a: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@6b36
+18479e: 0c04                                   |001d: move-result-object v4
+1847a0: 7120 7738 4000                         |001e: invoke-static {v0, v4}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1847a6: 0e00                                   |0021: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=286
+        0x0005 line=287
+        0x000b line=288
+      locals        :
+        0x0000 - 0x0022 reg=3 this Lcom/mediatek/camera/common/mode/video/VideoHelper;
+        0x0000 - 0x0022 reg=4 (null) Ljava/lang/String;
+
+    #3              : (in Lcom/mediatek/camera/common/mode/video/VideoHelper;)
+      name          : 'extractRelativePath'
+      type          : '(Ljava/lang/String;)Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 3
+      insns size    : 47 16-bit code units
+
+1d01bc:                                        |[1d01bc] com.mediatek.camera.feature.mode.nightvideo.VideoHelper.deleteVideoFile:(Ljava/lang/String;)V
+1d01cc: 2200 8f0f                              |0000: new-instance v0, Ljava/io/File; // type@0f8f
+1d01d0: 7020 d769 4000                         |0002: invoke-direct {v0, v4}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7
+1d01d6: 6e10 db69 0000                         |0005: invoke-virtual {v0}, Ljava/io/File;.delete:()Z // method@69db
+1d01dc: 0a00                                   |0008: move-result v0
+1d01de: 3900 1800                              |0009: if-nez v0, 0021 // +0018
+1d01e2: 6200 b01e                              |000b: sget-object v0, Lcom/mediatek/camera/feature/mode/nightvideo/VideoHelper;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1eb0
+1d01e6: 2201 da0f                              |000d: new-instance v1, Ljava/lang/StringBuilder; // type@0fda
+1d01ea: 7010 206b 0100                         |000f: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@6b20
+1d01f0: 1a02 7635                              |0012: const-string v2, "[deleteVideoFile] Could not delete " // string@3576
+1d01f4: 6e20 2b6b 2100                         |0014: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+1d01fa: 6e20 2b6b 4100                         |0017: invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+1d0200: 6e10 366b 0100                         |001a: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@6b36
+1d0206: 0c04                                   |001d: move-result-object v4
+1d0208: 7120 7738 4000                         |001e: invoke-static {v0, v4}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1d020e: 0e00                                   |0021: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=284
+        0x0005 line=285
+        0x000b line=286
+      locals        :
+        0x0000 - 0x0022 reg=3 this Lcom/mediatek/camera/feature/mode/nightvideo/VideoHelper;
+        0x0000 - 0x0022 reg=4 (null) Ljava/lang/String;
+
+    #3              : (in Lcom/mediatek/camera/feature/mode/nightvideo/VideoHelper;)
+      name          : 'extractRelativePath'
+      type          : '(Ljava/lang/String;)Ljava/lang/String;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 3
+      insns size    : 47 16-bit code units
+
+1e2b64:                                        |[1e2b64] com.mediatek.camera.feature.mode.vsdof.video.SdofVideoHelper.deleteVideoFile:(Ljava/lang/String;)V
+1e2b74: 2200 8f0f                              |0000: new-instance v0, Ljava/io/File; // type@0f8f
+1e2b78: 7020 d769 4000                         |0002: invoke-direct {v0, v4}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7
+1e2b7e: 6e10 db69 0000                         |0005: invoke-virtual {v0}, Ljava/io/File;.delete:()Z // method@69db
+1e2b84: 0a00                                   |0008: move-result v0
+1e2b86: 3900 1800                              |0009: if-nez v0, 0021 // +0018
+1e2b8a: 6200 9b20                              |000b: sget-object v0, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoHelper;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@209b
+1e2b8e: 2201 da0f                              |000d: new-instance v1, Ljava/lang/StringBuilder; // type@0fda
+1e2b92: 7010 206b 0100                         |000f: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@6b20
+1e2b98: 1a02 7635                              |0012: const-string v2, "[deleteVideoFile] Could not delete " // string@3576
+1e2b9c: 6e20 2b6b 2100                         |0014: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+1e2ba2: 6e20 2b6b 4100                         |0017: invoke-virtual {v1, v4}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+1e2ba8: 6e10 366b 0100                         |001a: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@6b36
+1e2bae: 0c04                                   |001d: move-result-object v4
+1e2bb0: 7120 7738 4000                         |001e: invoke-static {v0, v4}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1e2bb6: 0e00                                   |0021: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=288
+        0x0005 line=289
+        0x000b line=290
+      locals        :
+        0x0000 - 0x0022 reg=3 this Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoHelper;
+        0x0000 - 0x0022 reg=4 (null) Ljava/lang/String;
+
+    #3              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoHelper;)
+      name          : 'getCameraCharacteristics'
+      type          : '(Landroid/app/Activity;Ljava/lang/String;)Landroid/hardware/camera2/CameraCharacteristics;'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 4
+      ins           : 3
+      outs          : 2
+      insns size    : 23 16-bit code units
+
+18b24c:                                        |[18b24c] com.mediatek.camera.common.mode.video.recorder.NormalRecorder.prepare:()V
+18b25c: 5420 f919                              |0000: iget-object v0, v2, Lcom/mediatek/camera/common/mode/video/recorder/NormalRecorder;.mMediaRecorder:Landroid/media/MediaRecorder; // field@19f9
+18b260: 6e10 1e04 0000                         |0002: invoke-virtual {v0}, Landroid/media/MediaRecorder;.prepare:()V // method@041e
+18b266: 0e00                                   |0005: return-void
+18b268: 0d00                                   |0006: move-exception v0
+18b26a: 2201 d40f                              |0007: new-instance v1, Ljava/lang/RuntimeException; // type@0fd4
+18b26e: 7020 e16a 0100                         |0009: invoke-direct {v1, v0}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V // method@6ae1
+18b274: 2701                                   |000c: throw v1
+      catches       : 1
+        0x0000 - 0x0005
+          Ljava/io/IOException; -> 0x0006
+      positions     :
+        0x0000 line=177
+        0x0007 line=179
+      locals        :
+        0x0000 - 0x000d reg=2 this Lcom/mediatek/camera/common/mode/video/recorder/NormalRecorder;
+
+    #4              : (in Lcom/mediatek/camera/common/mode/video/recorder/NormalRecorder;)
+      name          : 'release'
+      type          : '()V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 17 16-bit code units
+
+18b2f4:                                        |[18b2f4] com.mediatek.camera.common.mode.video.recorder.NormalRecorder.stop:()V
+18b304: 5410 f919                              |0000: iget-object v0, v1, Lcom/mediatek/camera/common/mode/video/recorder/NormalRecorder;.mMediaRecorder:Landroid/media/MediaRecorder; // field@19f9
+18b308: 6e10 3804 0000                         |0002: invoke-virtual {v0}, Landroid/media/MediaRecorder;.stop:()V // method@0438
+18b30e: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=190
+      locals        :
+        0x0000 - 0x0006 reg=1 this Lcom/mediatek/camera/common/mode/video/recorder/NormalRecorder;
+
+  source_file_idx   : 10698 (NormalRecorder.java)
+
+Class #2914            -
+  Class descriptor  : 'Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;'
+  Access flags      : 0x0601 (PUBLIC INTERFACE ABSTRACT)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Lcom/mediatek/camera/common/setting/ICameraSetting$ISettingChangeRequester;'
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+  Virtual methods   -
+    #0              : (in Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;)
+      name          : 'configCaptureRequest'
+      type          : '(Landroid/hardware/camera2/CaptureRequest$Builder;)V'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      code          : (none)
+
+    #1              : (in Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;)
+      name          : 'configRawSurface'
+      type          : '()Landroid/view/Surface;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      code          : (none)
+
+    #2              : (in Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;)
+      name          : 'configSessionParams'
+      type          : '(Landroid/hardware/camera2/CaptureRequest$Builder;)V'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      code          : (none)
+
+    #3              : (in Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;)
+      name          : 'configSessionSurface'
+      type          : '(Ljava/util/List;)V'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      code          : (none)
+
+    #4              : (in Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;)
+      name          : 'getRepeatingCaptureCallback'
+      type          : '()Landroid/hardware/camera2/CameraCaptureSession$CaptureCallback;'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      code          : (none)
+
+    #5              : (in Lcom/mediatek/camera/common/setting/ICameraSetting$ICaptureRequestConfigure;)
+      name          : 'setCameraCharacteristics'
+      type          : '(Landroid/hardware/camera2/CameraCharacteristics;)V'
+      access        : 0x0401 (PUBLIC ABSTRACT)
+      code          : (none)
+
+  source_file_idx   : 4861 (ICameraSetting.java)
+
+Class #2915            -
+  Class descriptor  : 'Lcom/mediatek/camera/common/setting/SettingBase;'
+  Access flags      : 0x0401 (PUBLIC ABSTRACT)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Lcom/mediatek/camera/common/setting/ICameraSetting;'
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mActivity'
+      type          : 'Landroid/app/Activity;'
+      access        : 0x0004 (PROTECTED)
+    #1              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mApp'
+      type          : 'Lcom/mediatek/camera/common/app/IApp;'
+      access        : 0x0004 (PROTECTED)
+    #2              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mAppUi'
+      type          : 'Lcom/mediatek/camera/common/IAppUi;'
+      access        : 0x0004 (PROTECTED)
+    #3              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mCameraContext'
+      type          : 'Lcom/mediatek/camera/common/ICameraContext;'
+      access        : 0x0004 (PROTECTED)
+    #4              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mDataStore'
+      type          : 'Lcom/mediatek/camera/common/relation/DataStore;'
+      access        : 0x0004 (PROTECTED)
+    #5              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mEntryValues'
+      type          : 'Ljava/util/List;'
+      access        : 0x0002 (PRIVATE)
+    #6              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mHandler'
+      type          : 'Landroid/os/Handler;'
+      access        : 0x0004 (PROTECTED)
+    #7              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mOverridesList'
+      type          : 'Lcom/mediatek/camera/common/setting/SettingBase$OverridesList;'
+      access        : 0x0002 (PRIVATE)
+    #8              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mSettingController'
+      type          : 'Lcom/mediatek/camera/common/setting/ISettingManager$SettingController;'
+      access        : 0x0004 (PROTECTED)
+    #9              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mSettingDevice2Requester'
+      type          : 'Lcom/mediatek/camera/common/setting/ISettingManager$SettingDevice2Requester;'
+      access        : 0x0004 (PROTECTED)
+    #10              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mSettingDeviceRequester'
+      type          : 'Lcom/mediatek/camera/common/setting/ISettingManager$SettingDeviceRequester;'
+      access        : 0x0004 (PROTECTED)
+    #11              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mStatusMonitor'
+      type          : 'Lcom/mediatek/camera/common/relation/StatusMonitor;'
+      access        : 0x0004 (PROTECTED)
+    #12              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mStatusResponder'
+      type          : 'Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder;'
+      access        : 0x0004 (PROTECTED)
+    #13              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mSupportedEntryValues'
+      type          : 'Ljava/util/List;'
+      access        : 0x0002 (PRIVATE)
+    #14              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mSupportedPlatformValues'
+      type          : 'Ljava/util/List;'
+      access        : 0x0002 (PRIVATE)
+    #15              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mValue'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+    #16              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : 'mValueInDataStore'
+      type          : 'Ljava/lang/String;'
+      access        : 0x0002 (PRIVATE)
+  Direct methods    -
+    #0              : (in Lcom/mediatek/camera/common/setting/SettingBase;)
+      name          : '<init>'
+      type          : '()V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 3
+      insns size    : 33 16-bit code units
+
+1d54c4:                                        |[1d54c4] com.mediatek.camera.feature.mode.nightvideo.recorder.NormalRecorder.prepare:()V
+1d54d4: 5420 501f                              |0000: iget-object v0, v2, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/NormalRecorder;.mMediaRecorder:Landroid/media/MediaRecorder; // field@1f50
+1d54d8: 6e10 1e04 0000                         |0002: invoke-virtual {v0}, Landroid/media/MediaRecorder;.prepare:()V // method@041e
+1d54de: 0e00                                   |0005: return-void
+1d54e0: 0d00                                   |0006: move-exception v0
+1d54e2: 2201 d40f                              |0007: new-instance v1, Ljava/lang/RuntimeException; // type@0fd4
+1d54e6: 7020 e16a 0100                         |0009: invoke-direct {v1, v0}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V // method@6ae1
+1d54ec: 2701                                   |000c: throw v1
+      catches       : 1
+        0x0000 - 0x0005
+          Ljava/io/IOException; -> 0x0006
+      positions     :
+        0x0000 line=152
+        0x0007 line=154
+      locals        :
+        0x0000 - 0x000d reg=2 this Lcom/mediatek/camera/feature/mode/nightvideo/recorder/NormalRecorder;
+
+    #4              : (in Lcom/mediatek/camera/feature/mode/nightvideo/recorder/NormalRecorder;)
+      name          : 'release'
+      type          : '()V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 17 16-bit code units
+
+1d556c:                                        |[1d556c] com.mediatek.camera.feature.mode.nightvideo.recorder.NormalRecorder.stop:()V
+1d557c: 5410 501f                              |0000: iget-object v0, v1, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/NormalRecorder;.mMediaRecorder:Landroid/media/MediaRecorder; // field@1f50
+1d5580: 6e10 3804 0000                         |0002: invoke-virtual {v0}, Landroid/media/MediaRecorder;.stop:()V // method@0438
+1d5586: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=165
+      locals        :
+        0x0000 - 0x0006 reg=1 this Lcom/mediatek/camera/feature/mode/nightvideo/recorder/NormalRecorder;
+
+  source_file_idx   : 10698 (NormalRecorder.java)
+
+Class #2993            -
+  Class descriptor  : 'Lcom/mediatek/camera/feature/mode/qrcode/QRcodeDevice2Controller$1;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Lcom/mediatek/camera/feature/mode/qrcode/QRScanDialog$OnClickBottomListener;'
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/mediatek/camera/feature/mode/qrcode/QRcodeDevice2Controller$1;)
+      name          : 'this$0'
+      type          : 'Lcom/mediatek/camera/feature/mode/qrcode/QRcodeDevice2Controller;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lcom/mediatek/camera/feature/mode/qrcode/QRcodeDevice2Controller$1;)
+      name          : '<init>'
+      type          : '(Lcom/mediatek/camera/feature/mode/qrcode/QRcodeDevice2Controller;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+
+1e8420:                                        |[1e8420] com.mediatek.camera.feature.mode.vsdof.video.recorder.SdofNormalRecorder.prepare:()V
+1e8430: 5420 5121                              |0000: iget-object v0, v2, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/SdofNormalRecorder;.mMediaRecorder:Landroid/media/MediaRecorder; // field@2151
+1e8434: 6e10 1e04 0000                         |0002: invoke-virtual {v0}, Landroid/media/MediaRecorder;.prepare:()V // method@041e
+1e843a: 0e00                                   |0005: return-void
+1e843c: 0d00                                   |0006: move-exception v0
+1e843e: 2201 d40f                              |0007: new-instance v1, Ljava/lang/RuntimeException; // type@0fd4
+1e8442: 7020 e16a 0100                         |0009: invoke-direct {v1, v0}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V // method@6ae1
+1e8448: 2701                                   |000c: throw v1
+      catches       : 1
+        0x0000 - 0x0005
+          Ljava/io/IOException; -> 0x0006
+      positions     :
+        0x0000 line=137
+        0x0007 line=139
+      locals        :
+        0x0000 - 0x000d reg=2 this Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/SdofNormalRecorder;
+
+    #4              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/SdofNormalRecorder;)
+      name          : 'release'
+      type          : '()V'
+      access        : 0x0001 (PUBLIC)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 17 16-bit code units
+
+1e84c8:                                        |[1e84c8] com.mediatek.camera.feature.mode.vsdof.video.recorder.SdofNormalRecorder.stop:()V
+1e84d8: 5410 5121                              |0000: iget-object v0, v1, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/SdofNormalRecorder;.mMediaRecorder:Landroid/media/MediaRecorder; // field@2151
+1e84dc: 6e10 3804 0000                         |0002: invoke-virtual {v0}, Landroid/media/MediaRecorder;.stop:()V // method@0438
+1e84e2: 0e00                                   |0005: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=150
+      locals        :
+        0x0000 - 0x0006 reg=1 this Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/SdofNormalRecorder;
+
+  source_file_idx   : 11670 (SdofNormalRecorder.java)
+
+Class #3029            -
+  Class descriptor  : 'Lcom/mediatek/camera/feature/mode/wideAngle/WideAngleDevice2Controller$1;'
+  Access flags      : 0x0000 ()
+  Superclass        : 'Lcom/mediatek/camera/common/device/v2/Camera2CaptureSessionProxy$StateCallback;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+    #0              : (in Lcom/mediatek/camera/feature/mode/wideAngle/WideAngleDevice2Controller$1;)
+      name          : 'this$0'
+      type          : 'Lcom/mediatek/camera/feature/mode/wideAngle/WideAngleDevice2Controller;'
+      access        : 0x1010 (FINAL SYNTHETIC)
+  Direct methods    -
+    #0              : (in Lcom/mediatek/camera/feature/mode/wideAngle/WideAngleDevice2Controller$1;)
+      name          : '<init>'
+      type          : '(Lcom/mediatek/camera/feature/mode/wideAngle/WideAngleDevice2Controller;)V'
+      access        : 0x10000 (CONSTRUCTOR)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 1
+      insns size    : 6 16-bit code units
+
+186614:                                        |[186614] com.mediatek.camera.common.mode.video.VideoMode.initForHal3:(Z)V
+186624: 1a00 f474                              |0000: const-string v0, "videoMode.mediaRecorderPrepare" // string@74f4
+186628: 1211                                   |0002: const/4 v1, #int 1 // #1
+18662a: 7130 7238 1001                         |0003: invoke-static {v0, v1, v1}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186630: 6002 b200                              |0006: sget v2, Landroid/os/Build$VERSION;.SDK_INT:I // field@00b2
+186634: 1303 1700                              |0008: const/16 v3, #int 23 // #17
+186638: 3432 1700                              |000a: if-lt v2, v3, 0021 // +0017
+18663c: 5442 8b19                              |000c: iget-object v2, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mSurface:Landroid/view/Surface; // field@198b
+186640: 3902 0800                              |000e: if-nez v2, 0016 // +0008
+186644: 7100 f603 0000                         |0010: invoke-static {}, Landroid/media/MediaCodec;.createPersistentInputSurface:()Landroid/view/Surface; // method@03f6
+18664a: 0c02                                   |0013: move-result-object v2
+18664c: 5b42 8b19                              |0014: iput-object v2, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mSurface:Landroid/view/Surface; // field@198b
+186650: 5442 8219                              |0016: iget-object v2, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mRecorder:Lcom/mediatek/camera/common/mode/video/recorder/IRecorder; // field@1982
+186654: 7210 bc3e 0200                         |0018: invoke-interface {v2}, Lcom/mediatek/camera/common/mode/video/recorder/IRecorder;.getMediaRecorder:()Landroid/media/MediaRecorder; // method@3ebc
+18665a: 0c02                                   |001b: move-result-object v2
+18665c: 5443 8b19                              |001c: iget-object v3, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mSurface:Landroid/view/Surface; // field@198b
+186660: 6e20 2604 3200                         |001e: invoke-virtual {v2, v3}, Landroid/media/MediaRecorder;.setInputSurface:(Landroid/view/Surface;)V // method@0426
+186666: 1202                                   |0021: const/4 v2, #int 0 // #0
+186668: 5443 8219                              |0022: iget-object v3, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mRecorder:Lcom/mediatek/camera/common/mode/video/recorder/IRecorder; // field@1982
+18666c: 7210 bf3e 0300                         |0024: invoke-interface {v3}, Lcom/mediatek/camera/common/mode/video/recorder/IRecorder;.prepare:()V // method@3ebf
+186672: 7130 7238 2001                         |0027: invoke-static {v0, v2, v1}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186678: 5440 8b19                              |002a: iget-object v0, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mSurface:Landroid/view/Surface; // field@198b
+18667c: 3800 0800                              |002c: if-eqz v0, 0034 // +0008
+186680: 5441 7419                              |002e: iget-object v1, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+186684: 7230 f13d 0105                         |0030: invoke-interface {v1, v0, v5}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@3df1
+18668a: 280c                                   |0033: goto 003f // +000c
+18668c: 5440 7419                              |0034: iget-object v0, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+186690: 5441 8219                              |0036: iget-object v1, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mRecorder:Lcom/mediatek/camera/common/mode/video/recorder/IRecorder; // field@1982
+186694: 7210 bd3e 0100                         |0038: invoke-interface {v1}, Lcom/mediatek/camera/common/mode/video/recorder/IRecorder;.getSurface:()Landroid/view/Surface; // method@3ebd
+18669a: 0c01                                   |003b: move-result-object v1
+18669c: 7230 f13d 1005                         |003c: invoke-interface {v0, v1, v5}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@3df1
+1866a2: 0e00                                   |003f: return-void
+1866a4: 0d00                                   |0040: move-exception v0
+1866a6: 3905 0800                              |0041: if-nez v5, 0049 // +0008
+1866aa: 5445 7419                              |0043: iget-object v5, v4, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+1866ae: 1201                                   |0045: const/4 v1, #int 0 // #0
+1866b0: 7230 f13d 1502                         |0046: invoke-interface {v5, v1, v2}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@3df1
+1866b6: 2205 d40f                              |0049: new-instance v5, Ljava/lang/RuntimeException; // type@0fd4
+1866ba: 7020 e16a 0500                         |004b: invoke-direct {v5, v0}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V // method@6ae1
+1866c0: 2705                                   |004e: throw v5
+      catches       : 1
+        0x0022 - 0x0027
+          Ljava/lang/RuntimeException; -> 0x0040
+      positions     :
+        0x0000 line=801
+        0x0006 line=802
+        0x000c line=803
+        0x0010 line=804
+        0x0016 line=806
+        0x0022 line=809
+        0x0027 line=816
+        0x002a line=817
+        0x002e line=818
+        0x0034 line=820
+        0x0043 line=812
+        0x0049 line=814
+      locals        :
+        0x0000 - 0x004f reg=4 this Lcom/mediatek/camera/common/mode/video/VideoMode;
+        0x0000 - 0x004f reg=5 (null) Z
+
+    #30              : (in Lcom/mediatek/camera/common/mode/video/VideoMode;)
+      name          : 'initRecorderFail'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 28 16-bit code units
+
+1869c8:                                        |[1869c8] com.mediatek.camera.common.mode.video.VideoMode.pauseForRecorder:()V
+1869d8: 6e10 b53d 0200                         |0000: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+1869de: 0c00                                   |0003: move-result-object v0
+1869e0: 6201 6919                              |0004: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1969
+1869e4: 3210 2900                              |0006: if-eq v0, v1, 002f // +0029
+1869e8: 6e10 b53d 0200                         |0008: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+1869ee: 0c00                                   |000b: move-result-object v0
+1869f0: 6201 6519                              |000c: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_PAUSED:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1965
+1869f4: 3210 2100                              |000e: if-eq v0, v1, 002f // +0021
+1869f8: 6e10 b53d 0200                         |0010: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+1869fe: 0c00                                   |0013: move-result-object v0
+186a00: 6201 6719                              |0014: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_PRE_RECORDING:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1967
+186a04: 3310 0300                              |0016: if-ne v0, v1, 0019 // +0003
+186a08: 2817                                   |0018: goto 002f // +0017
+186a0a: 6e10 b53d 0200                         |0019: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+186a10: 0c00                                   |001c: move-result-object v0
+186a12: 6201 6a19                              |001d: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_REVIEW_UI:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@196a
+186a16: 3210 0a00                              |001f: if-eq v0, v1, 0029 // +000a
+186a1a: 6e10 b53d 0200                         |0021: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+186a20: 0c00                                   |0024: move-result-object v0
+186a22: 6201 6619                              |0025: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_PREVIEW:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1966
+186a26: 3310 0b00                              |0027: if-ne v0, v1, 0032 // +000b
+186a2a: 6200 6c19                              |0029: sget-object v0, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_UNKNOWN:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@196c
+186a2e: 6e20 db3d 0200                         |002b: invoke-virtual {v2, v0}, Lcom/mediatek/camera/common/mode/video/VideoMode;.updateVideoState:(Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;)V // method@3ddb
+186a34: 2804                                   |002e: goto 0032 // +0004
+186a36: 7010 d63d 0200                         |002f: invoke-direct {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.stopRecording:()V // method@3dd6
+186a3c: 0e00                                   |0032: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=929
+        0x0008 line=930
+        0x0010 line=931
+        0x0019 line=933
+        0x0021 line=934
+        0x0029 line=935
+        0x002f line=932
+      locals        :
+        0x0000 - 0x0033 reg=2 this Lcom/mediatek/camera/common/mode/video/VideoMode;
+
+    #38              : (in Lcom/mediatek/camera/common/mode/video/VideoMode;)
+      name          : 'pauseRecording'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 2
+      insns size    : 42 16-bit code units
+
+186d8c:                                        |[186d8c] com.mediatek.camera.common.mode.video.VideoMode.startRecording:()V
+186d9c: 1a00 3573                              |0000: const-string v0, "update 00:00" // string@7335
+186da0: 1a01 a770                              |0002: const-string v1, "startRecording.start" // string@70a7
+186da4: 1a02 f674                              |0004: const-string v2, "videoMode.startRecording" // string@74f6
+186da8: 54a3 8719                              |0006: iget-object v3, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mStartRecordingLock:Ljava/util/concurrent/locks/Lock; // field@1987
+186dac: 7210 336d 0300                         |0008: invoke-interface {v3}, Ljava/util/concurrent/locks/Lock;.lock:()V // method@6d33
+186db2: 6203 7019                              |000b: sget-object v3, Lcom/mediatek/camera/common/mode/video/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1970
+186db6: 1a04 f538                              |000d: const-string v4, "[startRecording] + " // string@38f5
+186dba: 7120 7338 4300                         |000f: invoke-static {v3, v4}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+186dc0: 1214                                   |0012: const/4 v4, #int 1 // #1
+186dc2: 7130 7238 4204                         |0013: invoke-static {v2, v4, v4}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186dc8: 7010 af3d 0a00                         |0016: invoke-direct {v10}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getModeState:()Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState; // method@3daf
+186dce: 0c05                                   |0019: move-result-object v5
+186dd0: 6206 6119                              |001a: sget-object v6, Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState;.STATE_PAUSED:Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState; // field@1961
+186dd4: 3365 1000                              |001c: if-ne v5, v6, 002c // +0010
+186dd8: 1a00 f838                              |001e: const-string v0, "[startRecording] error mode state is paused" // string@38f8
+186ddc: 7120 7538 0300                         |0020: invoke-static {v3, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.e:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3875
+186de2: 54a0 8719                              |0023: iget-object v0, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mStartRecordingLock:Ljava/util/concurrent/locks/Lock; // field@1987
+186de6: 7210 356d 0000                         |0025: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;.unlock:()V // method@6d35
+186dec: 0e00                                   |0028: return-void
+186dee: 0d00                                   |0029: move-exception v0
+186df0: 2900 a600                              |002a: goto/16 00d0 // +00a6
+186df4: 54a5 7319                              |002c: iget-object v5, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraContext:Lcom/mediatek/camera/common/ICameraContext; // field@1973
+186df8: 7210 0d38 0500                         |002e: invoke-interface {v5}, Lcom/mediatek/camera/common/ICameraContext;.getStorageService:()Lcom/mediatek/camera/common/storage/IStorageService; // method@380d
+186dfe: 0c05                                   |0031: move-result-object v5
+186e00: 7210 2440 0500                         |0032: invoke-interface {v5}, Lcom/mediatek/camera/common/storage/IStorageService;.getRecordStorageSpace:()J // method@4024
+186e06: 0b05                                   |0035: move-result-wide v5
+186e08: 1607 0000                              |0036: const-wide/16 v7, #int 0 // #0
+186e0c: 3109 0507                              |0038: cmp-long v9, v5, v7
+186e10: 3c09 0d00                              |003a: if-gtz v9, 0047 // +000d
+186e14: 1a00 fb38                              |003c: const-string v0, "[startRecording] storage is full" // string@38fb
+186e18: 7120 7538 0300                         |003e: invoke-static {v3, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.e:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3875
+186e1e: 54a0 7219                              |0041: iget-object v0, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1972
+186e22: 7220 9f37 4000                         |0043: invoke-interface {v0, v4}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+186e28: 28dd                                   |0046: goto 0023 // -0023
+186e2a: 54a5 7419                              |0047: iget-object v5, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+186e2e: 7210 f43d 0500                         |0049: invoke-interface {v5}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.isReadyForCapture:()Z // method@3df4
+186e34: 0a05                                   |004c: move-result v5
+186e36: 3905 0d00                              |004d: if-nez v5, 005a // +000d
+186e3a: 1a00 fa38                              |004f: const-string v0, "[startRecording] not ready for capture" // string@38fa
+186e3e: 7120 7738 0300                         |0051: invoke-static {v3, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+186e44: 54a0 7219                              |0054: iget-object v0, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1972
+186e48: 7220 9f37 4000                         |0056: invoke-interface {v0, v4}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+186e4e: 28ca                                   |0059: goto 0023 // -0036
+186e50: 6205 6719                              |005a: sget-object v5, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_PRE_RECORDING:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1967
+186e54: 6e20 db3d 5a00                         |005c: invoke-virtual {v10, v5}, Lcom/mediatek/camera/common/mode/video/VideoMode;.updateVideoState:(Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;)V // method@3ddb
+186e5a: 54a5 7419                              |005f: iget-object v5, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+186e5e: 6e20 b33d 4a00                         |0061: invoke-virtual {v10, v4}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getRecordedRestriction:(Z)Ljava/util/List; // method@3db3
+186e64: 0c06                                   |0064: move-result-object v6
+186e66: 1207                                   |0065: const/4 v7, #int 0 // #0
+186e68: 7230 f83d 6507                         |0066: invoke-interface {v5, v6, v7}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.postRecordingRestriction:(Ljava/util/List;Z)V // method@3df8
+186e6e: 6e20 b93d 4a00                         |0069: invoke-virtual {v10, v4}, Lcom/mediatek/camera/common/mode/video/VideoMode;.initRecorder:(Z)Z // method@3db9
+186e74: 0a05                                   |006c: move-result v5
+186e76: 3905 0600                              |006d: if-nez v5, 0073 // +0006
+186e7a: 7010 ba3d 0a00                         |006f: invoke-direct {v10}, Lcom/mediatek/camera/common/mode/video/VideoMode;.initRecorderFail:()V // method@3dba
+186e80: 28b1                                   |0072: goto 0023 // -004f
+186e82: 7010 ce3d 0a00                         |0073: invoke-direct {v10}, Lcom/mediatek/camera/common/mode/video/VideoMode;.prepareStartRecording:()V // method@3dce
+186e88: 7130 7238 4104                         |0076: invoke-static {v1, v4, v4}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186e8e: 54a5 8219                              |0079: iget-object v5, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mRecorder:Lcom/mediatek/camera/common/mode/video/recorder/IRecorder; // field@1982
+186e92: 7210 c23e 0500                         |007b: invoke-interface {v5}, Lcom/mediatek/camera/common/mode/video/recorder/IRecorder;.start:()V // method@3ec2
+186e98: 7130 7238 7104                         |007e: invoke-static {v1, v7, v4}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186e9e: 54a1 9319                              |0081: iget-object v1, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mWaitStopRecording:Landroid/os/ConditionVariable; // field@1993
+186ea2: 6e10 ee04 0100                         |0083: invoke-virtual {v1}, Landroid/os/ConditionVariable;.close:()V // method@04ee
+186ea8: 54a1 7119                              |0086: iget-object v1, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@1971
+186eac: 7220 1938 4100                         |0088: invoke-interface {v1, v4}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+186eb2: 6201 6919                              |008b: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1969
+186eb6: 6e20 db3d 1a00                         |008d: invoke-virtual {v10, v1}, Lcom/mediatek/camera/common/mode/video/VideoMode;.updateVideoState:(Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;)V // method@3ddb
+186ebc: 55a1 7919                              |0090: iget-boolean v1, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mIsParameterExtraCanUse:Z // field@1979
+186ec0: 3901 0900                              |0092: if-nez v1, 009b // +0009
+186ec4: 54a1 9019                              |0094: iget-object v1, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mVideoUi:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI; // field@1990
+186ec8: 6205 091a                              |0096: sget-object v5, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState; // field@1a09
+186ecc: 7220 db3e 5100                         |0098: invoke-interface {v1, v5}, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI;.updateUIState:(Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;)V // method@3edb
+186ed2: 7130 7238 7204                         |009b: invoke-static {v2, v7, v4}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186ed8: 5ca4 7619                              |009e: iput-boolean v4, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCanPauseResumeRecording:Z // field@1976
+186edc: 7130 7238 4004                         |00a0: invoke-static {v0, v4, v4}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186ee2: 54a1 9019                              |00a3: iget-object v1, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mVideoUi:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI; // field@1990
+186ee6: 6202 091a                              |00a5: sget-object v2, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState; // field@1a09
+186eea: 7220 db3e 2100                         |00a7: invoke-interface {v1, v2}, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI;.updateUIState:(Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;)V // method@3edb
+186ef0: 7130 7238 7004                         |00aa: invoke-static {v0, v7, v4}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+186ef6: 54a0 7219                              |00ad: iget-object v0, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1972
+186efa: 1231                                   |00af: const/4 v1, #int 3 // #3
+186efc: 7230 c437 1004                         |00b0: invoke-interface {v0, v1, v4}, Lcom/mediatek/camera/common/IAppUi;.setUIEnabled:(IZ)V // method@37c4
+186f02: 1a00 f638                              |00b3: const-string v0, "[startRecording] - " // string@38f6
+186f06: 7120 7338 0300                         |00b5: invoke-static {v3, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+186f0c: 54a0 8719                              |00b8: iget-object v0, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mStartRecordingLock:Ljava/util/concurrent/locks/Lock; // field@1987
+186f10: 7210 356d 0000                         |00ba: invoke-interface {v0}, Ljava/util/concurrent/locks/Lock;.unlock:()V // method@6d35
+186f16: 0e00                                   |00bd: return-void
+186f18: 0d00                                   |00be: move-exception v0
+186f1a: 7010 d53d 0a00                         |00bf: invoke-direct {v10}, Lcom/mediatek/camera/common/mode/video/VideoMode;.startRecordingFail:()V // method@3dd5
+186f20: 6e10 e46a 0000                         |00c2: invoke-virtual {v0}, Ljava/lang/RuntimeException;.printStackTrace:()V // method@6ae4
+186f26: 54a0 8f19                              |00c5: iget-object v0, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mVideoStatusResponder:Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder; // field@198f
+186f2a: 1a01 1f53                              |00c7: const-string v1, "key_video_status" // string@531f
+186f2e: 1a02 2a67                              |00c9: const-string v2, "preview" // string@672a
+186f32: 6e30 3b3f 1002                         |00cb: invoke-virtual {v0, v1, v2}, Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder;.statusChanged:(Ljava/lang/String;Ljava/lang/String;)V // method@3f3b
+186f38: 2900 55ff                              |00ce: goto/16 0023 // -00ab
+186f3c: 54a1 8719                              |00d0: iget-object v1, v10, Lcom/mediatek/camera/common/mode/video/VideoMode;.mStartRecordingLock:Ljava/util/concurrent/locks/Lock; // field@1987
+186f40: 7210 356d 0100                         |00d2: invoke-interface {v1}, Ljava/util/concurrent/locks/Lock;.unlock:()V // method@6d35
+186f46: 2700                                   |00d5: throw v0
+      catches       : 5
+        0x000b - 0x0023
+          <any> -> 0x0029
+        0x002c - 0x0076
+          <any> -> 0x0029
+        0x0076 - 0x0086
+          Ljava/lang/RuntimeException; -> 0x00be
+          <any> -> 0x0029
+        0x0086 - 0x00b8
+          <any> -> 0x0029
+        0x00bf - 0x00ce
+          <any> -> 0x0029
+      positions     :
+        0x0000 line=641
+        0x000b line=643
+        0x0013 line=644
+        0x0016 line=645
+        0x001e line=646
+        0x0023 line=694
+        0x002c line=649
+        0x003c line=650
+        0x0041 line=651
+        0x0047 line=654
+        0x004f line=655
+        0x0054 line=656
+        0x005a line=659
+        0x005f line=660
+        0x0069 line=661
+        0x006f line=662
+        0x0073 line=665
+        0x0076 line=668
+        0x0079 line=669
+        0x007e line=670
+        0x0081 line=671
+        0x0086 line=681
+        0x008b line=682
+        0x0090 line=683
+        0x0094 line=684
+        0x009b line=686
+        0x009e line=687
+        0x00a0 line=688
+        0x00a3 line=689
+        0x00aa line=690
+        0x00ad line=691
+        0x00b3 line=692
+        0x00b8 line=694
+        0x00bf line=674
+        0x00c2 line=675
+        0x00c5 line=678
+        0x00d0 line=694
+        0x00d5 line=695
+      locals        :
+        0x0000 - 0x00d6 reg=10 this Lcom/mediatek/camera/common/mode/video/VideoMode;
+
+    #45              : (in Lcom/mediatek/camera/common/mode/video/VideoMode;)
+      name          : 'startRecordingFail'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 39 16-bit code units
+
+186fdc:                                        |[186fdc] com.mediatek.camera.common.mode.video.VideoMode.stopRecording:()V
+186fec: 1a00 e270                              |0000: const-string v0, "stopRecording.stop" // string@70e2
+186ff0: 6201 7019                              |0002: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1970
+186ff4: 2202 da0f                              |0004: new-instance v2, Ljava/lang/StringBuilder; // type@0fda
+186ff8: 7010 206b 0200                         |0006: invoke-direct {v2}, Ljava/lang/StringBuilder;.<init>:()V // method@6b20
+186ffe: 1a03 0e39                              |0009: const-string v3, "[stopRecording]+ VideoState = " // string@390e
+187002: 6e20 2b6b 3200                         |000b: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+187008: 5473 8e19                              |000e: iget-object v3, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mVideoState:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@198e
+18700c: 6e20 2a6b 3200                         |0010: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@6b2a
+187012: 6e10 366b 0200                         |0013: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@6b36
+187018: 0c02                                   |0016: move-result-object v2
+18701a: 7120 7338 2100                         |0017: invoke-static {v1, v2}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+187020: 1a02 e170                              |001a: const-string v2, "stopRecording" // string@70e1
+187024: 1213                                   |001c: const/4 v3, #int 1 // #1
+187026: 7130 7238 3203                         |001d: invoke-static {v2, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+18702c: 6e10 b53d 0700                         |0020: invoke-virtual {v7}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+187032: 0c04                                   |0023: move-result-object v4
+187034: 6205 6919                              |0024: sget-object v5, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1969
+187038: 1206                                   |0026: const/4 v6, #int 0 // #0
+18703a: 3254 0a00                              |0027: if-eq v4, v5, 0031 // +000a
+18703e: 6e10 b53d 0700                         |0029: invoke-virtual {v7}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getVideoState:()Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // method@3db5
+187044: 0c04                                   |002c: move-result-object v4
+187046: 6205 6519                              |002d: sget-object v5, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_PAUSED:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@1965
+18704a: 3354 5100                              |002f: if-ne v4, v5, 0080 // +0051
+18704e: 7010 cf3d 0700                         |0031: invoke-direct {v7}, Lcom/mediatek/camera/common/mode/video/VideoMode;.prepareStopRecording:()V // method@3dcf
+187054: 5474 7119                              |0034: iget-object v4, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@1971
+187058: 7220 1938 3400                         |0036: invoke-interface {v4, v3}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+18705e: 5474 7219                              |0039: iget-object v4, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1972
+187062: 7220 a037 6400                         |003b: invoke-interface {v4, v6}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIVisibility:(I)V // method@37a0
+187068: 5474 7219                              |003e: iget-object v4, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1972
+18706c: 7220 a337 6400                         |0040: invoke-interface {v4, v6}, Lcom/mediatek/camera/common/IAppUi;.configCameraSwitcherCustomVisibility:(I)V // method@37a3
+187072: 1a04 0c39                              |0043: const-string v4, "[stopRecording] media recorder stop + " // string@390c
+187076: 7120 7738 4100                         |0045: invoke-static {v1, v4}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+18707c: 7130 7238 3003                         |0048: invoke-static {v0, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+187082: 5474 8219                              |004b: iget-object v4, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mRecorder:Lcom/mediatek/camera/common/mode/video/recorder/IRecorder; // field@1982
+187086: 7210 c33e 0400                         |004d: invoke-interface {v4}, Lcom/mediatek/camera/common/mode/video/recorder/IRecorder;.stop:()V // method@3ec3
+18708c: 7130 7238 6003                         |0050: invoke-static {v0, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+187092: 1a00 0d39                              |0053: const-string v0, "[stopRecording] media recorder stop - " // string@390d
+187096: 7120 7738 0100                         |0055: invoke-static {v1, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+18709c: 1210                                   |0058: const/4 v0, #int 1 // #1
+18709e: 2809                                   |0059: goto 0062 // +0009
+1870a0: 0d00                                   |005a: move-exception v0
+1870a2: 6e10 a83d 0700                         |005b: invoke-virtual {v7}, Lcom/mediatek/camera/common/mode/video/VideoMode;.deleteCurrentFile:()V // method@3da8
+1870a8: 6e10 e46a 0000                         |005e: invoke-virtual {v0}, Ljava/lang/RuntimeException;.printStackTrace:()V // method@6ae4
+1870ae: 1200                                   |0061: const/4 v0, #int 0 // #0
+1870b0: 7020 a93d 0700                         |0062: invoke-direct {v7, v0}, Lcom/mediatek/camera/common/mode/video/VideoMode;.doAfterRecorderStoped:(Z)V // method@3da9
+1870b6: 5470 7119                              |0065: iget-object v0, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@1971
+1870ba: 7220 1938 6000                         |0067: invoke-interface {v0, v6}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+1870c0: 7010 af3d 0700                         |006a: invoke-direct {v7}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getModeState:()Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState; // method@3daf
+1870c6: 0c00                                   |006d: move-result-object v0
+1870c8: 6201 6219                              |006e: sget-object v1, Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState;.STATE_RESUMED:Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState; // field@1962
+1870cc: 3310 1000                              |0070: if-ne v0, v1, 0080 // +0010
+1870d0: 5470 7419                              |0072: iget-object v0, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+1870d4: 6e20 b33d 6700                         |0074: invoke-virtual {v7, v6}, Lcom/mediatek/camera/common/mode/video/VideoMode;.getRecordedRestriction:(Z)Ljava/util/List; // method@3db3
+1870da: 0c01                                   |0077: move-result-object v1
+1870dc: 7230 f83d 1003                         |0078: invoke-interface {v0, v1, v3}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.postRecordingRestriction:(Ljava/util/List;Z)V // method@3df8
+1870e2: 1a00 3167                              |007b: const-string v0, "previewing" // string@6731
+1870e6: 6e20 0e3b 0700                         |007d: invoke-virtual {v7, v0}, Lcom/mediatek/camera/common/mode/CameraModeBase;.updateModeDeviceState:(Ljava/lang/String;)V // method@3b0e
+1870ec: 5470 9319                              |0080: iget-object v0, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mWaitStopRecording:Landroid/os/ConditionVariable; // field@1993
+1870f0: 6e10 ef04 0000                         |0082: invoke-virtual {v0}, Landroid/os/ConditionVariable;.open:()V // method@04ef
+1870f6: 5470 7219                              |0085: iget-object v0, v7, Lcom/mediatek/camera/common/mode/video/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1972
+1870fa: 7220 9f37 3000                         |0087: invoke-interface {v0, v3}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+187100: 7130 7238 6203                         |008a: invoke-static {v2, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+187106: 6200 7019                              |008d: sget-object v0, Lcom/mediatek/camera/common/mode/video/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1970
+18710a: 1a01 0a39                              |008f: const-string v1, "[stopRecording] -" // string@390a
+18710e: 7120 7338 1000                         |0091: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+187114: 0e00                                   |0094: return-void
+      catches       : 1
+        0x0043 - 0x0058
+          Ljava/lang/RuntimeException; -> 0x005a
+      positions     :
+        0x0000 line=699
+        0x001a line=700
+        0x0020 line=701
+        0x0029 line=702
+        0x0031 line=703
+        0x0034 line=705
+        0x0039 line=706
+        0x003e line=707
+        0x0043 line=709
+        0x0048 line=710
+        0x004b line=711
+        0x0050 line=712
+        0x0053 line=713
+        0x005b line=715
+        0x005e line=716
+        0x0062 line=719
+        0x0065 line=720
+        0x006a line=721
+        0x0072 line=722
+        0x007b line=723
+        0x0080 line=726
+        0x0085 line=727
+        0x008a line=728
+        0x008d line=729
+      locals        :
+        0x0000 - 0x0095 reg=7 this Lcom/mediatek/camera/common/mode/video/VideoMode;
+
+    #47              : (in Lcom/mediatek/camera/common/mode/video/VideoMode;)
+      name          : 'updateModeState'
+      type          : '(Lcom/mediatek/camera/common/mode/video/VideoMode$ModeState;)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 52 16-bit code units
+
+187128:                                        |[187128] com.mediatek.camera.common.mode.video.VideoMode.unInit:()V
+187138: 6200 7019                              |0000: sget-object v0, Lcom/mediatek/camera/common/mode/video/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1970
+18713c: 1a01 3339                              |0002: const-string v1, "[unInit]" // string@3933
+187140: 7120 7738 1000                         |0004: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+187146: 6f10 0c3b 0200                         |0007: invoke-super {v2}, Lcom/mediatek/camera/common/mode/CameraModeBase;.unInit:()V // method@3b0c
+18714c: 5420 7419                              |000a: iget-object v0, v2, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraDevice:Lcom/mediatek/camera/common/mode/video/device/IDeviceController; // field@1974
+187150: 1201                                   |000c: const/4 v1, #int 0 // #0
+187152: 7220 f63d 1000                         |000d: invoke-interface {v0, v1}, Lcom/mediatek/camera/common/mode/video/device/IDeviceController;.modePaused:(Z)V // method@3df6
+187158: 6200 6c19                              |0010: sget-object v0, Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;.STATE_UNKNOWN:Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState; // field@196c
+18715c: 6e20 db3d 0200                         |0012: invoke-virtual {v2, v0}, Lcom/mediatek/camera/common/mode/video/VideoMode;.updateVideoState:(Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;)V // method@3ddb
+187162: 1210                                   |0015: const/4 v0, #int 1 // #1
+187164: 5421 7519                              |0016: iget-object v1, v2, Lcom/mediatek/camera/common/mode/video/VideoMode;.mCameraId:Ljava/lang/String; // field@1975
+187168: 7030 cd3d 0201                         |0018: invoke-direct {v2, v0, v1}, Lcom/mediatek/camera/common/mode/video/VideoMode;.prePareAndCloseCamera:(ZLjava/lang/String;)V // method@3dcd
+18716e: 6e10 d03d 0200                         |001b: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/video/VideoMode;.release:()V // method@3dd0
+187174: 0e00                                   |001e: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=227
+        0x0007 line=228
+        0x000a line=229
+        0x0010 line=230
+        0x0016 line=231
+        0x001b line=232
+      locals        :
+        0x0000 - 0x001f reg=2 this Lcom/mediatek/camera/common/mode/video/VideoMode;
+
+    #24              : (in Lcom/mediatek/camera/common/mode/video/VideoMode;)
+      name          : 'updateVideoState'
+      type          : '(Lcom/mediatek/camera/common/mode/video/VideoMode$VideoState;)V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 61 16-bit code units
+
+1d1c6c:                                        |[1d1c6c] com.mediatek.camera.feature.mode.nightvideo.VideoMode.initForHal3:(Z)V
+1d1c7c: 1a00 f474                              |0000: const-string v0, "videoMode.mediaRecorderPrepare" // string@74f4
+1d1c80: 1211                                   |0002: const/4 v1, #int 1 // #1
+1d1c82: 7130 7238 1001                         |0003: invoke-static {v0, v1, v1}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d1c88: 6002 b200                              |0006: sget v2, Landroid/os/Build$VERSION;.SDK_INT:I // field@00b2
+1d1c8c: 1303 1700                              |0008: const/16 v3, #int 23 // #17
+1d1c90: 3432 1700                              |000a: if-lt v2, v3, 0021 // +0017
+1d1c94: 5442 fc1e                              |000c: iget-object v2, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mSurface:Landroid/view/Surface; // field@1efc
+1d1c98: 3902 0800                              |000e: if-nez v2, 0016 // +0008
+1d1c9c: 7100 f603 0000                         |0010: invoke-static {}, Landroid/media/MediaCodec;.createPersistentInputSurface:()Landroid/view/Surface; // method@03f6
+1d1ca2: 0c02                                   |0013: move-result-object v2
+1d1ca4: 5b42 fc1e                              |0014: iput-object v2, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mSurface:Landroid/view/Surface; // field@1efc
+1d1ca8: 5442 f41e                              |0016: iget-object v2, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder; // field@1ef4
+1d1cac: 7210 8949 0200                         |0018: invoke-interface {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder;.getMediaRecorder:()Landroid/media/MediaRecorder; // method@4989
+1d1cb2: 0c02                                   |001b: move-result-object v2
+1d1cb4: 5443 fc1e                              |001c: iget-object v3, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mSurface:Landroid/view/Surface; // field@1efc
+1d1cb8: 6e20 2604 3200                         |001e: invoke-virtual {v2, v3}, Landroid/media/MediaRecorder;.setInputSurface:(Landroid/view/Surface;)V // method@0426
+1d1cbe: 1202                                   |0021: const/4 v2, #int 0 // #0
+1d1cc0: 5443 f41e                              |0022: iget-object v3, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder; // field@1ef4
+1d1cc4: 7210 8c49 0300                         |0024: invoke-interface {v3}, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder;.prepare:()V // method@498c
+1d1cca: 7130 7238 2001                         |0027: invoke-static {v0, v2, v1}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d1cd0: 5440 fc1e                              |002a: iget-object v0, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mSurface:Landroid/view/Surface; // field@1efc
+1d1cd4: 3800 0800                              |002c: if-eqz v0, 0034 // +0008
+1d1cd8: 5441 e61e                              |002e: iget-object v1, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d1cdc: 7230 0b49 0105                         |0030: invoke-interface {v1, v0, v5}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@490b
+1d1ce2: 280c                                   |0033: goto 003f // +000c
+1d1ce4: 5440 e61e                              |0034: iget-object v0, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d1ce8: 5441 f41e                              |0036: iget-object v1, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder; // field@1ef4
+1d1cec: 7210 8a49 0100                         |0038: invoke-interface {v1}, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder;.getSurface:()Landroid/view/Surface; // method@498a
+1d1cf2: 0c01                                   |003b: move-result-object v1
+1d1cf4: 7230 0b49 1005                         |003c: invoke-interface {v0, v1, v5}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@490b
+1d1cfa: 0e00                                   |003f: return-void
+1d1cfc: 0d00                                   |0040: move-exception v0
+1d1cfe: 3905 0800                              |0041: if-nez v5, 0049 // +0008
+1d1d02: 5445 e61e                              |0043: iget-object v5, v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d1d06: 1201                                   |0045: const/4 v1, #int 0 // #0
+1d1d08: 7230 0b49 1502                         |0046: invoke-interface {v5, v1, v2}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@490b
+1d1d0e: 2205 d40f                              |0049: new-instance v5, Ljava/lang/RuntimeException; // type@0fd4
+1d1d12: 7020 e16a 0500                         |004b: invoke-direct {v5, v0}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V // method@6ae1
+1d1d18: 2705                                   |004e: throw v5
+      catches       : 1
+        0x0022 - 0x0027
+          Ljava/lang/RuntimeException; -> 0x0040
+      positions     :
+        0x0000 line=744
+        0x0006 line=745
+        0x000c line=746
+        0x0010 line=747
+        0x0016 line=749
+        0x0022 line=752
+        0x0027 line=759
+        0x002a line=760
+        0x002e line=761
+        0x0034 line=763
+        0x0043 line=755
+        0x0049 line=757
+      locals        :
+        0x0000 - 0x004f reg=4 this Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;
+        0x0000 - 0x004f reg=5 (null) Z
+
+    #27              : (in Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;)
+      name          : 'initRecorderFail'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 28 16-bit code units
+
+1d1f74:                                        |[1d1f74] com.mediatek.camera.feature.mode.nightvideo.VideoMode.pauseForRecorder:()V
+1d1f84: 6e10 d648 0200                         |0000: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d1f8a: 0c00                                   |0003: move-result-object v0
+1d1f8c: 6201 db1e                              |0004: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1edb
+1d1f90: 3210 2900                              |0006: if-eq v0, v1, 002f // +0029
+1d1f94: 6e10 d648 0200                         |0008: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d1f9a: 0c00                                   |000b: move-result-object v0
+1d1f9c: 6201 d71e                              |000c: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_PAUSED:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ed7
+1d1fa0: 3210 2100                              |000e: if-eq v0, v1, 002f // +0021
+1d1fa4: 6e10 d648 0200                         |0010: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d1faa: 0c00                                   |0013: move-result-object v0
+1d1fac: 6201 d91e                              |0014: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_PRE_RECORDING:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ed9
+1d1fb0: 3310 0300                              |0016: if-ne v0, v1, 0019 // +0003
+1d1fb4: 2817                                   |0018: goto 002f // +0017
+1d1fb6: 6e10 d648 0200                         |0019: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d1fbc: 0c00                                   |001c: move-result-object v0
+1d1fbe: 6201 dc1e                              |001d: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_REVIEW_UI:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1edc
+1d1fc2: 3210 0a00                              |001f: if-eq v0, v1, 0029 // +000a
+1d1fc6: 6e10 d648 0200                         |0021: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d1fcc: 0c00                                   |0024: move-result-object v0
+1d1fce: 6201 d81e                              |0025: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_PREVIEW:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ed8
+1d1fd2: 3310 0b00                              |0027: if-ne v0, v1, 0032 // +000b
+1d1fd6: 6200 de1e                              |0029: sget-object v0, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_UNKNOWN:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ede
+1d1fda: 6e20 fc48 0200                         |002b: invoke-virtual {v2, v0}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;)V // method@48fc
+1d1fe0: 2804                                   |002e: goto 0032 // +0004
+1d1fe2: 7010 f748 0200                         |002f: invoke-direct {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.stopRecording:()V // method@48f7
+1d1fe8: 0e00                                   |0032: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=865
+        0x0008 line=866
+        0x0010 line=867
+        0x0019 line=869
+        0x0021 line=870
+        0x0029 line=871
+        0x002f line=868
+      locals        :
+        0x0000 - 0x0033 reg=2 this Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;
+
+    #35              : (in Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;)
+      name          : 'pauseRecording'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 2
+      insns size    : 42 16-bit code units
+
+1d2334:                                        |[1d2334] com.mediatek.camera.feature.mode.nightvideo.VideoMode.startRecording:()V
+1d2344: 1a00 a770                              |0000: const-string v0, "startRecording.start" // string@70a7
+1d2348: 6201 e21e                              |0002: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1ee2
+1d234c: 1a02 f538                              |0004: const-string v2, "[startRecording] + " // string@38f5
+1d2350: 7120 7338 2100                         |0006: invoke-static {v1, v2}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1d2356: 1a02 f674                              |0009: const-string v2, "videoMode.startRecording" // string@74f6
+1d235a: 1213                                   |000b: const/4 v3, #int 1 // #1
+1d235c: 7130 7238 3203                         |000c: invoke-static {v2, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2362: 7010 d048 0900                         |000f: invoke-direct {v9}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getModeState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState; // method@48d0
+1d2368: 0c04                                   |0012: move-result-object v4
+1d236a: 6205 d31e                              |0013: sget-object v5, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState;.STATE_PAUSED:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState; // field@1ed3
+1d236e: 3354 0800                              |0015: if-ne v4, v5, 001d // +0008
+1d2372: 1a00 f838                              |0017: const-string v0, "[startRecording] error mode state is paused" // string@38f8
+1d2376: 7120 7538 0100                         |0019: invoke-static {v1, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.e:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3875
+1d237c: 0e00                                   |001c: return-void
+1d237e: 5494 e51e                              |001d: iget-object v4, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraContext:Lcom/mediatek/camera/common/ICameraContext; // field@1ee5
+1d2382: 7210 0d38 0400                         |001f: invoke-interface {v4}, Lcom/mediatek/camera/common/ICameraContext;.getStorageService:()Lcom/mediatek/camera/common/storage/IStorageService; // method@380d
+1d2388: 0c04                                   |0022: move-result-object v4
+1d238a: 7210 2440 0400                         |0023: invoke-interface {v4}, Lcom/mediatek/camera/common/storage/IStorageService;.getRecordStorageSpace:()J // method@4024
+1d2390: 0b04                                   |0026: move-result-wide v4
+1d2392: 1606 0000                              |0027: const-wide/16 v6, #int 0 // #0
+1d2396: 3108 0406                              |0029: cmp-long v8, v4, v6
+1d239a: 3c08 0d00                              |002b: if-gtz v8, 0038 // +000d
+1d239e: 1a00 fb38                              |002d: const-string v0, "[startRecording] storage is full" // string@38fb
+1d23a2: 7120 7538 0100                         |002f: invoke-static {v1, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.e:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3875
+1d23a8: 5490 e41e                              |0032: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1ee4
+1d23ac: 7220 9f37 3000                         |0034: invoke-interface {v0, v3}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+1d23b2: 0e00                                   |0037: return-void
+1d23b4: 5494 e61e                              |0038: iget-object v4, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d23b8: 7210 0d49 0400                         |003a: invoke-interface {v4}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.isReadyForCapture:()Z // method@490d
+1d23be: 0a04                                   |003d: move-result v4
+1d23c0: 3904 0d00                              |003e: if-nez v4, 004b // +000d
+1d23c4: 1a00 fa38                              |0040: const-string v0, "[startRecording] not ready for capture" // string@38fa
+1d23c8: 7120 7738 0100                         |0042: invoke-static {v1, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1d23ce: 5490 e41e                              |0045: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1ee4
+1d23d2: 7220 9f37 3000                         |0047: invoke-interface {v0, v3}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+1d23d8: 0e00                                   |004a: return-void
+1d23da: 6204 d91e                              |004b: sget-object v4, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_PRE_RECORDING:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ed9
+1d23de: 6e20 fc48 4900                         |004d: invoke-virtual {v9, v4}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;)V // method@48fc
+1d23e4: 5494 e61e                              |0050: iget-object v4, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d23e8: 6e20 d448 3900                         |0052: invoke-virtual {v9, v3}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getRecordedRestriction:(Z)Ljava/util/List; // method@48d4
+1d23ee: 0c05                                   |0055: move-result-object v5
+1d23f0: 1206                                   |0056: const/4 v6, #int 0 // #0
+1d23f2: 7230 1149 5406                         |0057: invoke-interface {v4, v5, v6}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.postRecordingRestriction:(Ljava/util/List;Z)V // method@4911
+1d23f8: 6e20 da48 3900                         |005a: invoke-virtual {v9, v3}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.initRecorder:(Z)Z // method@48da
+1d23fe: 0a04                                   |005d: move-result v4
+1d2400: 3904 0600                              |005e: if-nez v4, 0064 // +0006
+1d2404: 7010 db48 0900                         |0060: invoke-direct {v9}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.initRecorderFail:()V // method@48db
+1d240a: 0e00                                   |0063: return-void
+1d240c: 7010 ef48 0900                         |0064: invoke-direct {v9}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.prepareStartRecording:()V // method@48ef
+1d2412: 7130 7238 3003                         |0067: invoke-static {v0, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2418: 5494 f41e                              |006a: iget-object v4, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder; // field@1ef4
+1d241c: 7210 8f49 0400                         |006c: invoke-interface {v4}, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder;.start:()V // method@498f
+1d2422: 7130 7238 6003                         |006f: invoke-static {v0, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2428: 5490 041f                              |0072: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mWaitStopRecording:Landroid/os/ConditionVariable; // field@1f04
+1d242c: 6e10 ee04 0000                         |0074: invoke-virtual {v0}, Landroid/os/ConditionVariable;.close:()V // method@04ee
+1d2432: 5490 e31e                              |0077: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@1ee3
+1d2436: 7220 1938 3000                         |0079: invoke-interface {v0, v3}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+1d243c: 6200 db1e                              |007c: sget-object v0, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1edb
+1d2440: 6e20 fc48 0900                         |007e: invoke-virtual {v9, v0}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;)V // method@48fc
+1d2446: 5590 eb1e                              |0081: iget-boolean v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mIsParameterExtraCanUse:Z // field@1eeb
+1d244a: 3900 0900                              |0083: if-nez v0, 008c // +0009
+1d244e: 5490 011f                              |0085: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mVideoUi:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI; // field@1f01
+1d2452: 6204 091a                              |0087: sget-object v4, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState; // field@1a09
+1d2456: 7220 db3e 4000                         |0089: invoke-interface {v0, v4}, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI;.updateUIState:(Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;)V // method@3edb
+1d245c: 7130 7238 6203                         |008c: invoke-static {v2, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2462: 5c93 e81e                              |008f: iput-boolean v3, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCanPauseResumeRecording:Z // field@1ee8
+1d2466: 1a00 3573                              |0091: const-string v0, "update 00:00" // string@7335
+1d246a: 7130 7238 3003                         |0093: invoke-static {v0, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2470: 5492 011f                              |0096: iget-object v2, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mVideoUi:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI; // field@1f01
+1d2474: 6204 091a                              |0098: sget-object v4, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState; // field@1a09
+1d2478: 7220 db3e 4200                         |009a: invoke-interface {v2, v4}, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI;.updateUIState:(Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;)V // method@3edb
+1d247e: 7130 7238 6003                         |009d: invoke-static {v0, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2484: 5490 e41e                              |00a0: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1ee4
+1d2488: 1232                                   |00a2: const/4 v2, #int 3 // #3
+1d248a: 7230 c437 2003                         |00a3: invoke-interface {v0, v2, v3}, Lcom/mediatek/camera/common/IAppUi;.setUIEnabled:(IZ)V // method@37c4
+1d2490: 1a00 f638                              |00a6: const-string v0, "[startRecording] - " // string@38f6
+1d2494: 7120 7338 0100                         |00a8: invoke-static {v1, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1d249a: 0e00                                   |00ab: return-void
+1d249c: 0d00                                   |00ac: move-exception v0
+1d249e: 7010 f648 0900                         |00ad: invoke-direct {v9}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.startRecordingFail:()V // method@48f6
+1d24a4: 6e10 e46a 0000                         |00b0: invoke-virtual {v0}, Ljava/lang/RuntimeException;.printStackTrace:()V // method@6ae4
+1d24aa: 5490 001f                              |00b3: iget-object v0, v9, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mVideoStatusResponder:Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder; // field@1f00
+1d24ae: 1a01 1f53                              |00b5: const-string v1, "key_video_status" // string@531f
+1d24b2: 1a02 2a67                              |00b7: const-string v2, "preview" // string@672a
+1d24b6: 6e30 3b3f 1002                         |00b9: invoke-virtual {v0, v1, v2}, Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder;.statusChanged:(Ljava/lang/String;Ljava/lang/String;)V // method@3f3b
+1d24bc: 0e00                                   |00bc: return-void
+      catches       : 1
+        0x0067 - 0x0077
+          Ljava/lang/RuntimeException; -> 0x00ac
+      positions     :
+        0x0000 line=589
+        0x0009 line=590
+        0x000f line=591
+        0x0017 line=592
+        0x001d line=595
+        0x002d line=596
+        0x0032 line=597
+        0x0038 line=600
+        0x0040 line=601
+        0x0045 line=602
+        0x004b line=605
+        0x0050 line=606
+        0x005a line=607
+        0x0060 line=608
+        0x0064 line=611
+        0x0067 line=614
+        0x006a line=615
+        0x006f line=616
+        0x0072 line=617
+        0x0077 line=627
+        0x007c line=628
+        0x0081 line=629
+        0x0085 line=630
+        0x008c line=632
+        0x008f line=633
+        0x0091 line=634
+        0x0096 line=635
+        0x009d line=636
+        0x00a0 line=637
+        0x00a6 line=638
+        0x00ad line=620
+        0x00b0 line=621
+        0x00b3 line=624
+      locals        :
+        0x0000 - 0x00bd reg=9 this Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;
+
+    #42              : (in Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;)
+      name          : 'startRecordingFail'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 39 16-bit code units
+
+1d2530:                                        |[1d2530] com.mediatek.camera.feature.mode.nightvideo.VideoMode.stopRecording:()V
+1d2540: 1a00 e270                              |0000: const-string v0, "stopRecording.stop" // string@70e2
+1d2544: 6201 e21e                              |0002: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1ee2
+1d2548: 2202 da0f                              |0004: new-instance v2, Ljava/lang/StringBuilder; // type@0fda
+1d254c: 7010 206b 0200                         |0006: invoke-direct {v2}, Ljava/lang/StringBuilder;.<init>:()V // method@6b20
+1d2552: 1a03 0e39                              |0009: const-string v3, "[stopRecording]+ VideoState = " // string@390e
+1d2556: 6e20 2b6b 3200                         |000b: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+1d255c: 5473 ff1e                              |000e: iget-object v3, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mVideoState:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1eff
+1d2560: 6e20 2a6b 3200                         |0010: invoke-virtual {v2, v3}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@6b2a
+1d2566: 6e10 366b 0200                         |0013: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@6b36
+1d256c: 0c02                                   |0016: move-result-object v2
+1d256e: 7120 7338 2100                         |0017: invoke-static {v1, v2}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1d2574: 1a02 e170                              |001a: const-string v2, "stopRecording" // string@70e1
+1d2578: 1213                                   |001c: const/4 v3, #int 1 // #1
+1d257a: 7130 7238 3203                         |001d: invoke-static {v2, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d2580: 6e10 d648 0700                         |0020: invoke-virtual {v7}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d2586: 0c04                                   |0023: move-result-object v4
+1d2588: 6205 db1e                              |0024: sget-object v5, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1edb
+1d258c: 1206                                   |0026: const/4 v6, #int 0 // #0
+1d258e: 3254 0a00                              |0027: if-eq v4, v5, 0031 // +000a
+1d2592: 6e10 d648 0700                         |0029: invoke-virtual {v7}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // method@48d6
+1d2598: 0c04                                   |002c: move-result-object v4
+1d259a: 6205 d71e                              |002d: sget-object v5, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_PAUSED:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ed7
+1d259e: 3354 5100                              |002f: if-ne v4, v5, 0080 // +0051
+1d25a2: 7010 f048 0700                         |0031: invoke-direct {v7}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.prepareStopRecording:()V // method@48f0
+1d25a8: 5474 e31e                              |0034: iget-object v4, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@1ee3
+1d25ac: 7220 1938 3400                         |0036: invoke-interface {v4, v3}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+1d25b2: 5474 e41e                              |0039: iget-object v4, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1ee4
+1d25b6: 7220 a037 6400                         |003b: invoke-interface {v4, v6}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIVisibility:(I)V // method@37a0
+1d25bc: 5474 e41e                              |003e: iget-object v4, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1ee4
+1d25c0: 7220 a337 6400                         |0040: invoke-interface {v4, v6}, Lcom/mediatek/camera/common/IAppUi;.configCameraSwitcherCustomVisibility:(I)V // method@37a3
+1d25c6: 1a04 0c39                              |0043: const-string v4, "[stopRecording] media recorder stop + " // string@390c
+1d25ca: 7120 7738 4100                         |0045: invoke-static {v1, v4}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1d25d0: 7130 7238 3003                         |0048: invoke-static {v0, v3, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d25d6: 5474 f41e                              |004b: iget-object v4, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder; // field@1ef4
+1d25da: 7210 9049 0400                         |004d: invoke-interface {v4}, Lcom/mediatek/camera/feature/mode/nightvideo/recorder/IRecorder;.stop:()V // method@4990
+1d25e0: 7130 7238 6003                         |0050: invoke-static {v0, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d25e6: 1a00 0d39                              |0053: const-string v0, "[stopRecording] media recorder stop - " // string@390d
+1d25ea: 7120 7738 0100                         |0055: invoke-static {v1, v0}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1d25f0: 1210                                   |0058: const/4 v0, #int 1 // #1
+1d25f2: 2809                                   |0059: goto 0062 // +0009
+1d25f4: 0d00                                   |005a: move-exception v0
+1d25f6: 6e10 c948 0700                         |005b: invoke-virtual {v7}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.deleteCurrentFile:()V // method@48c9
+1d25fc: 6e10 e46a 0000                         |005e: invoke-virtual {v0}, Ljava/lang/RuntimeException;.printStackTrace:()V // method@6ae4
+1d2602: 1200                                   |0061: const/4 v0, #int 0 // #0
+1d2604: 7020 ca48 0700                         |0062: invoke-direct {v7, v0}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.doAfterRecorderStoped:(Z)V // method@48ca
+1d260a: 5470 e31e                              |0065: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@1ee3
+1d260e: 7220 1938 6000                         |0067: invoke-interface {v0, v6}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+1d2614: 7010 d048 0700                         |006a: invoke-direct {v7}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getModeState:()Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState; // method@48d0
+1d261a: 0c00                                   |006d: move-result-object v0
+1d261c: 6201 d41e                              |006e: sget-object v1, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState;.STATE_RESUMED:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState; // field@1ed4
+1d2620: 3310 1000                              |0070: if-ne v0, v1, 0080 // +0010
+1d2624: 5470 e61e                              |0072: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d2628: 6e20 d448 6700                         |0074: invoke-virtual {v7, v6}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.getRecordedRestriction:(Z)Ljava/util/List; // method@48d4
+1d262e: 0c01                                   |0077: move-result-object v1
+1d2630: 7230 1149 1003                         |0078: invoke-interface {v0, v1, v3}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.postRecordingRestriction:(Ljava/util/List;Z)V // method@4911
+1d2636: 1a00 3167                              |007b: const-string v0, "previewing" // string@6731
+1d263a: 6e20 0e3b 0700                         |007d: invoke-virtual {v7, v0}, Lcom/mediatek/camera/common/mode/CameraModeBase;.updateModeDeviceState:(Ljava/lang/String;)V // method@3b0e
+1d2640: 5470 041f                              |0080: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mWaitStopRecording:Landroid/os/ConditionVariable; // field@1f04
+1d2644: 6e10 ef04 0000                         |0082: invoke-virtual {v0}, Landroid/os/ConditionVariable;.open:()V // method@04ef
+1d264a: 5470 e41e                              |0085: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@1ee4
+1d264e: 7220 9f37 3000                         |0087: invoke-interface {v0, v3}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+1d2654: 7130 7238 6203                         |008a: invoke-static {v2, v6, v3}, Lcom/mediatek/camera/common/debug/CameraSysTrace;.onEventSystrace:(Ljava/lang/String;ZZ)V // method@3872
+1d265a: 6200 e21e                              |008d: sget-object v0, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1ee2
+1d265e: 1a01 0a39                              |008f: const-string v1, "[stopRecording] -" // string@390a
+1d2662: 7120 7338 1000                         |0091: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1d2668: 0e00                                   |0094: return-void
+      catches       : 1
+        0x0043 - 0x0058
+          Ljava/lang/RuntimeException; -> 0x005a
+      positions     :
+        0x0000 line=642
+        0x001a line=643
+        0x0020 line=644
+        0x0029 line=645
+        0x0031 line=646
+        0x0034 line=648
+        0x0039 line=649
+        0x003e line=650
+        0x0043 line=652
+        0x0048 line=653
+        0x004b line=654
+        0x0050 line=655
+        0x0053 line=656
+        0x005b line=658
+        0x005e line=659
+        0x0062 line=662
+        0x0065 line=663
+        0x006a line=664
+        0x0072 line=665
+        0x007b line=666
+        0x0080 line=669
+        0x0085 line=670
+        0x008a line=671
+        0x008d line=672
+      locals        :
+        0x0000 - 0x0095 reg=7 this Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;
+
+    #44              : (in Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;)
+      name          : 'updateModeState'
+      type          : '(Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$ModeState;)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 52 16-bit code units
+
+1d267c:                                        |[1d267c] com.mediatek.camera.feature.mode.nightvideo.VideoMode.unInit:()V
+1d268c: 6200 e21e                              |0000: sget-object v0, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@1ee2
+1d2690: 1a01 3339                              |0002: const-string v1, "[unInit]" // string@3933
+1d2694: 7120 7738 1000                         |0004: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1d269a: 6f10 0c3b 0200                         |0007: invoke-super {v2}, Lcom/mediatek/camera/common/mode/CameraModeBase;.unInit:()V // method@3b0c
+1d26a0: 5420 e61e                              |000a: iget-object v0, v2, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraDevice:Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController; // field@1ee6
+1d26a4: 1201                                   |000c: const/4 v1, #int 0 // #0
+1d26a6: 7220 0f49 1000                         |000d: invoke-interface {v0, v1}, Lcom/mediatek/camera/feature/mode/nightvideo/device/IDeviceController;.modePaused:(Z)V // method@490f
+1d26ac: 6200 de1e                              |0010: sget-object v0, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;.STATE_UNKNOWN:Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState; // field@1ede
+1d26b0: 6e20 fc48 0200                         |0012: invoke-virtual {v2, v0}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;)V // method@48fc
+1d26b6: 1210                                   |0015: const/4 v0, #int 1 // #1
+1d26b8: 5421 e71e                              |0016: iget-object v1, v2, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.mCameraId:Ljava/lang/String; // field@1ee7
+1d26bc: 7030 ee48 0201                         |0018: invoke-direct {v2, v0, v1}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.prePareAndCloseCamera:(ZLjava/lang/String;)V // method@48ee
+1d26c2: 6e10 f148 0200                         |001b: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;.release:()V // method@48f1
+1d26c8: 0e00                                   |001e: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=216
+        0x0007 line=217
+        0x000a line=218
+        0x0010 line=219
+        0x0016 line=220
+        0x001b line=221
+      locals        :
+        0x0000 - 0x001f reg=2 this Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;
+
+    #24              : (in Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode;)
+      name          : 'updateVideoState'
+      type          : '(Lcom/mediatek/camera/feature/mode/nightvideo/VideoMode$VideoState;)V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 61 16-bit code units
+
+1e4a90:                                        |[1e4a90] com.mediatek.camera.feature.mode.vsdof.video.SdofVideoMode.initForHal3:(Z)V
+1e4aa0: 6000 b200                              |0000: sget v0, Landroid/os/Build$VERSION;.SDK_INT:I // field@00b2
+1e4aa4: 1301 1700                              |0002: const/16 v1, #int 23 // #17
+1e4aa8: 3410 1700                              |0004: if-lt v0, v1, 001b // +0017
+1e4aac: 5430 e920                              |0006: iget-object v0, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mSurface:Landroid/view/Surface; // field@20e9
+1e4ab0: 3900 0800                              |0008: if-nez v0, 0010 // +0008
+1e4ab4: 7100 f603 0000                         |000a: invoke-static {}, Landroid/media/MediaCodec;.createPersistentInputSurface:()Landroid/view/Surface; // method@03f6
+1e4aba: 0c00                                   |000d: move-result-object v0
+1e4abc: 5b30 e920                              |000e: iput-object v0, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mSurface:Landroid/view/Surface; // field@20e9
+1e4ac0: 5430 de20                              |0010: iget-object v0, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder; // field@20de
+1e4ac4: 7210 6c4d 0000                         |0012: invoke-interface {v0}, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder;.getMediaRecorder:()Landroid/media/MediaRecorder; // method@4d6c
+1e4aca: 0c00                                   |0015: move-result-object v0
+1e4acc: 5431 e920                              |0016: iget-object v1, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mSurface:Landroid/view/Surface; // field@20e9
+1e4ad0: 6e20 2604 1000                         |0018: invoke-virtual {v0, v1}, Landroid/media/MediaRecorder;.setInputSurface:(Landroid/view/Surface;)V // method@0426
+1e4ad6: 5430 de20                              |001b: iget-object v0, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder; // field@20de
+1e4ada: 7210 6f4d 0000                         |001d: invoke-interface {v0}, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder;.prepare:()V // method@4d6f
+1e4ae0: 5430 e920                              |0020: iget-object v0, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mSurface:Landroid/view/Surface; // field@20e9
+1e4ae4: 3800 0800                              |0022: if-eqz v0, 002a // +0008
+1e4ae8: 5431 d320                              |0024: iget-object v1, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mISdofDeviceController:Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController; // field@20d3
+1e4aec: 7230 e94c 0104                         |0026: invoke-interface {v1, v0, v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@4ce9
+1e4af2: 280c                                   |0029: goto 0035 // +000c
+1e4af4: 5430 d320                              |002a: iget-object v0, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mISdofDeviceController:Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController; // field@20d3
+1e4af8: 5431 de20                              |002c: iget-object v1, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder; // field@20de
+1e4afc: 7210 6d4d 0100                         |002e: invoke-interface {v1}, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder;.getSurface:()Landroid/view/Surface; // method@4d6d
+1e4b02: 0c01                                   |0031: move-result-object v1
+1e4b04: 7230 e94c 1004                         |0032: invoke-interface {v0, v1, v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@4ce9
+1e4b0a: 0e00                                   |0035: return-void
+1e4b0c: 0d00                                   |0036: move-exception v0
+1e4b0e: 3904 0900                              |0037: if-nez v4, 0040 // +0009
+1e4b12: 5434 d320                              |0039: iget-object v4, v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mISdofDeviceController:Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController; // field@20d3
+1e4b16: 1201                                   |003b: const/4 v1, #int 0 // #0
+1e4b18: 1202                                   |003c: const/4 v2, #int 0 // #0
+1e4b1a: 7230 e94c 1402                         |003d: invoke-interface {v4, v1, v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController;.configCamera:(Landroid/view/Surface;Z)V // method@4ce9
+1e4b20: 2204 d40f                              |0040: new-instance v4, Ljava/lang/RuntimeException; // type@0fd4
+1e4b24: 7020 e16a 0400                         |0042: invoke-direct {v4, v0}, Ljava/lang/RuntimeException;.<init>:(Ljava/lang/Throwable;)V // method@6ae1
+1e4b2a: 2704                                   |0045: throw v4
+      catches       : 1
+        0x001b - 0x0020
+          Ljava/lang/RuntimeException; -> 0x0036
+      positions     :
+        0x0000 line=712
+        0x0006 line=713
+        0x000a line=714
+        0x0010 line=716
+        0x001b line=719
+        0x0020 line=726
+        0x0024 line=727
+        0x002a line=729
+        0x0039 line=722
+        0x0040 line=724
+      locals        :
+        0x0000 - 0x0046 reg=3 this Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;
+        0x0000 - 0x0046 reg=4 (null) Z
+
+    #29              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;)
+      name          : 'initRecorderFail'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 3
+      insns size    : 28 16-bit code units
+
+1e4d8c:                                        |[1e4d8c] com.mediatek.camera.feature.mode.vsdof.video.SdofVideoMode.pauseForRecorder:()V
+1e4d9c: 6e10 b14c 0200                         |0000: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e4da2: 0c00                                   |0003: move-result-object v0
+1e4da4: 6201 c720                              |0004: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c7
+1e4da8: 3210 2900                              |0006: if-eq v0, v1, 002f // +0029
+1e4dac: 6e10 b14c 0200                         |0008: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e4db2: 0c00                                   |000b: move-result-object v0
+1e4db4: 6201 c320                              |000c: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_PAUSED:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c3
+1e4db8: 3210 2100                              |000e: if-eq v0, v1, 002f // +0021
+1e4dbc: 6e10 b14c 0200                         |0010: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e4dc2: 0c00                                   |0013: move-result-object v0
+1e4dc4: 6201 c520                              |0014: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_PRE_RECORDING:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c5
+1e4dc8: 3310 0300                              |0016: if-ne v0, v1, 0019 // +0003
+1e4dcc: 2817                                   |0018: goto 002f // +0017
+1e4dce: 6e10 b14c 0200                         |0019: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e4dd4: 0c00                                   |001c: move-result-object v0
+1e4dd6: 6201 c820                              |001d: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_REVIEW_UI:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c8
+1e4dda: 3210 0a00                              |001f: if-eq v0, v1, 0029 // +000a
+1e4dde: 6e10 b14c 0200                         |0021: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e4de4: 0c00                                   |0024: move-result-object v0
+1e4de6: 6201 c420                              |0025: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_PREVIEW:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c4
+1e4dea: 3310 0b00                              |0027: if-ne v0, v1, 0032 // +000b
+1e4dee: 6200 ca20                              |0029: sget-object v0, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_UNKNOWN:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20ca
+1e4df2: 6e20 d54c 0200                         |002b: invoke-virtual {v2, v0}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;)V // method@4cd5
+1e4df8: 2804                                   |002e: goto 0032 // +0004
+1e4dfa: 7010 d14c 0200                         |002f: invoke-direct {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.stopRecording:()V // method@4cd1
+1e4e00: 0e00                                   |0032: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=835
+        0x0008 line=836
+        0x0010 line=837
+        0x0019 line=839
+        0x0021 line=840
+        0x0029 line=841
+        0x002f line=838
+      locals        :
+        0x0000 - 0x0033 reg=2 this Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;
+
+    #37              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;)
+      name          : 'pauseRecording'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 4
+      ins           : 1
+      outs          : 2
+      insns size    : 42 16-bit code units
+
+1e5150:                                        |[1e5150] com.mediatek.camera.feature.mode.vsdof.video.SdofVideoMode.startRecording:()V
+1e5160: 6200 cb20                              |0000: sget-object v0, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@20cb
+1e5164: 1a01 f538                              |0002: const-string v1, "[startRecording] + " // string@38f5
+1e5168: 7120 7338 1000                         |0004: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1e516e: 7010 ab4c 0700                         |0007: invoke-direct {v7}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getModeState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState; // method@4cab
+1e5174: 0c01                                   |000a: move-result-object v1
+1e5176: 6202 be20                              |000b: sget-object v2, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState;.STATE_PAUSED:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState; // field@20be
+1e517a: 3321 0800                              |000d: if-ne v1, v2, 0015 // +0008
+1e517e: 1a01 f838                              |000f: const-string v1, "[startRecording] error mode state is paused" // string@38f8
+1e5182: 7120 7538 1000                         |0011: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.e:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3875
+1e5188: 0e00                                   |0014: return-void
+1e518a: 5471 ce20                              |0015: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mCameraContext:Lcom/mediatek/camera/common/ICameraContext; // field@20ce
+1e518e: 7210 0d38 0100                         |0017: invoke-interface {v1}, Lcom/mediatek/camera/common/ICameraContext;.getStorageService:()Lcom/mediatek/camera/common/storage/IStorageService; // method@380d
+1e5194: 0c01                                   |001a: move-result-object v1
+1e5196: 7210 2440 0100                         |001b: invoke-interface {v1}, Lcom/mediatek/camera/common/storage/IStorageService;.getRecordStorageSpace:()J // method@4024
+1e519c: 0b01                                   |001e: move-result-wide v1
+1e519e: 1603 0000                              |001f: const-wide/16 v3, #int 0 // #0
+1e51a2: 1215                                   |0021: const/4 v5, #int 1 // #1
+1e51a4: 3106 0103                              |0022: cmp-long v6, v1, v3
+1e51a8: 3c06 0d00                              |0024: if-gtz v6, 0031 // +000d
+1e51ac: 1a01 fb38                              |0026: const-string v1, "[startRecording] storage is full" // string@38fb
+1e51b0: 7120 7538 1000                         |0028: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.e:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3875
+1e51b6: 5470 cd20                              |002b: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@20cd
+1e51ba: 7220 9f37 5000                         |002d: invoke-interface {v0, v5}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+1e51c0: 0e00                                   |0030: return-void
+1e51c2: 5471 d320                              |0031: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mISdofDeviceController:Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController; // field@20d3
+1e51c6: 7210 ec4c 0100                         |0033: invoke-interface {v1}, Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController;.isReadyForCapture:()Z // method@4cec
+1e51cc: 0a01                                   |0036: move-result v1
+1e51ce: 3901 0d00                              |0037: if-nez v1, 0044 // +000d
+1e51d2: 1a01 fa38                              |0039: const-string v1, "[startRecording] not ready for capture" // string@38fa
+1e51d6: 7120 7738 1000                         |003b: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1e51dc: 5470 cd20                              |003e: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mAppUi:Lcom/mediatek/camera/common/IAppUi; // field@20cd
+1e51e0: 7220 9f37 5000                         |0040: invoke-interface {v0, v5}, Lcom/mediatek/camera/common/IAppUi;.applyAllUIEnabled:(Z)V // method@379f
+1e51e6: 0e00                                   |0043: return-void
+1e51e8: 6201 c520                              |0044: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_PRE_RECORDING:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c5
+1e51ec: 6e20 d54c 1700                         |0046: invoke-virtual {v7, v1}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;)V // method@4cd5
+1e51f2: 5471 d320                              |0049: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mISdofDeviceController:Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController; // field@20d3
+1e51f6: 6e20 af4c 5700                         |004b: invoke-virtual {v7, v5}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getRecordedRestriction:(Z)Ljava/util/List; // method@4caf
+1e51fc: 0c02                                   |004e: move-result-object v2
+1e51fe: 1203                                   |004f: const/4 v3, #int 0 // #0
+1e5200: 7230 ef4c 2103                         |0050: invoke-interface {v1, v2, v3}, Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController;.postRecordingRestriction:(Ljava/util/List;Z)V // method@4cef
+1e5206: 6e20 b54c 5700                         |0053: invoke-virtual {v7, v5}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.initRecorder:(Z)Z // method@4cb5
+1e520c: 0a01                                   |0056: move-result v1
+1e520e: 3901 0600                              |0057: if-nez v1, 005d // +0006
+1e5212: 7010 b64c 0700                         |0059: invoke-direct {v7}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.initRecorderFail:()V // method@4cb6
+1e5218: 0e00                                   |005c: return-void
+1e521a: 7010 c94c 0700                         |005d: invoke-direct {v7}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.prepareStartRecording:()V // method@4cc9
+1e5220: 5471 de20                              |0060: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder; // field@20de
+1e5224: 7210 724d 0100                         |0062: invoke-interface {v1}, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder;.start:()V // method@4d72
+1e522a: 5471 f220                              |0065: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mWaitStopRecording:Landroid/os/ConditionVariable; // field@20f2
+1e522e: 6e10 ee04 0100                         |0067: invoke-virtual {v1}, Landroid/os/ConditionVariable;.close:()V // method@04ee
+1e5234: 5471 cc20                              |006a: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@20cc
+1e5238: 7220 1938 5100                         |006c: invoke-interface {v1, v5}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+1e523e: 5c75 d020                              |006f: iput-boolean v5, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mCanPauseResumeRecording:Z // field@20d0
+1e5242: 6201 c720                              |0071: sget-object v1, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c7
+1e5246: 6e20 d54c 1700                         |0073: invoke-virtual {v7, v1}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.updateVideoState:(Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;)V // method@4cd5
+1e524c: 5571 d420                              |0076: iget-boolean v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mIsParameterExtraCanUse:Z // field@20d4
+1e5250: 3901 0900                              |0078: if-nez v1, 0081 // +0009
+1e5254: 5471 ee20                              |007a: iget-object v1, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mVideoUi:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI; // field@20ee
+1e5258: 6202 091a                              |007c: sget-object v2, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;.STATE_RECORDING:Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState; // field@1a09
+1e525c: 7220 db3e 2100                         |007e: invoke-interface {v1, v2}, Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI;.updateUIState:(Lcom/mediatek/camera/common/mode/video/videoui/IVideoUI$VideoUIState;)V // method@3edb
+1e5262: 1a01 f638                              |0081: const-string v1, "[startRecording] - " // string@38f6
+1e5266: 7120 7338 1000                         |0083: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1e526c: 0e00                                   |0086: return-void
+1e526e: 0d00                                   |0087: move-exception v0
+1e5270: 7010 d04c 0700                         |0088: invoke-direct {v7}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.startRecordingFail:()V // method@4cd0
+1e5276: 6e10 e46a 0000                         |008b: invoke-virtual {v0}, Ljava/lang/RuntimeException;.printStackTrace:()V // method@6ae4
+1e527c: 5470 ed20                              |008e: iget-object v0, v7, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mVideoStatusResponder:Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder; // field@20ed
+1e5280: 1a01 1f53                              |0090: const-string v1, "key_video_status" // string@531f
+1e5284: 1a02 2a67                              |0092: const-string v2, "preview" // string@672a
+1e5288: 6e30 3b3f 1002                         |0094: invoke-virtual {v0, v1, v2}, Lcom/mediatek/camera/common/relation/StatusMonitor$StatusResponder;.statusChanged:(Ljava/lang/String;Ljava/lang/String;)V // method@3f3b
+1e528e: 0e00                                   |0097: return-void
+      catches       : 1
+        0x0060 - 0x006a
+          Ljava/lang/RuntimeException; -> 0x0087
+      positions     :
+        0x0000 line=568
+        0x0007 line=569
+        0x000f line=570
+        0x0015 line=573
+        0x0026 line=574
+        0x002b line=575
+        0x0031 line=578
+        0x0039 line=579
+        0x003e line=580
+        0x0044 line=583
+        0x0049 line=584
+        0x0053 line=585
+        0x0059 line=586
+        0x005d line=589
+        0x0060 line=592
+        0x0065 line=593
+        0x006a line=603
+        0x006f line=604
+        0x0071 line=605
+        0x0076 line=606
+        0x007a line=607
+        0x0081 line=609
+        0x0088 line=596
+        0x008b line=597
+        0x008e line=600
+      locals        :
+        0x0000 - 0x0098 reg=7 this Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;
+
+    #43              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;)
+      name          : 'startRecordingFail'
+      type          : '()V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 34 16-bit code units
+
+1e52f4:                                        |[1e52f4] com.mediatek.camera.feature.mode.vsdof.video.SdofVideoMode.stopRecording:()V
+1e5304: 6200 cb20                              |0000: sget-object v0, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@20cb
+1e5308: 2201 da0f                              |0002: new-instance v1, Ljava/lang/StringBuilder; // type@0fda
+1e530c: 7010 206b 0100                         |0004: invoke-direct {v1}, Ljava/lang/StringBuilder;.<init>:()V // method@6b20
+1e5312: 1a02 0e39                              |0007: const-string v2, "[stopRecording]+ VideoState = " // string@390e
+1e5316: 6e20 2b6b 2100                         |0009: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@6b2b
+1e531c: 5442 ec20                              |000c: iget-object v2, v4, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mVideoState:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20ec
+1e5320: 6e20 2a6b 2100                         |000e: invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;.append:(Ljava/lang/Object;)Ljava/lang/StringBuilder; // method@6b2a
+1e5326: 6e10 366b 0100                         |0011: invoke-virtual {v1}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@6b36
+1e532c: 0c01                                   |0014: move-result-object v1
+1e532e: 7120 7338 1000                         |0015: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1e5334: 6e10 b14c 0400                         |0018: invoke-virtual {v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e533a: 0c01                                   |001b: move-result-object v1
+1e533c: 6202 c720                              |001c: sget-object v2, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_RECORDING:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c7
+1e5340: 3221 0a00                              |001e: if-eq v1, v2, 0028 // +000a
+1e5344: 6e10 b14c 0400                         |0020: invoke-virtual {v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getVideoState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // method@4cb1
+1e534a: 0c01                                   |0023: move-result-object v1
+1e534c: 6202 c320                              |0024: sget-object v2, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;.STATE_PAUSED:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState; // field@20c3
+1e5350: 3321 3e00                              |0026: if-ne v1, v2, 0064 // +003e
+1e5354: 7010 ca4c 0400                         |0028: invoke-direct {v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.prepareStopRecording:()V // method@4cca
+1e535a: 1211                                   |002b: const/4 v1, #int 1 // #1
+1e535c: 1202                                   |002c: const/4 v2, #int 0 // #0
+1e535e: 1a03 0c39                              |002d: const-string v3, "[stopRecording] media recorder stop + " // string@390c
+1e5362: 7120 7738 3000                         |002f: invoke-static {v0, v3}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1e5368: 5443 de20                              |0032: iget-object v3, v4, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mRecorder:Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder; // field@20de
+1e536c: 7210 734d 0300                         |0034: invoke-interface {v3}, Lcom/mediatek/camera/feature/mode/vsdof/video/recorder/ISdofRecorder;.stop:()V // method@4d73
+1e5372: 1a03 0d39                              |0037: const-string v3, "[stopRecording] media recorder stop - " // string@390d
+1e5376: 7120 7738 3000                         |0039: invoke-static {v0, v3}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1e537c: 1210                                   |003c: const/4 v0, #int 1 // #1
+1e537e: 2809                                   |003d: goto 0046 // +0009
+1e5380: 0d00                                   |003e: move-exception v0
+1e5382: 7010 a34c 0400                         |003f: invoke-direct {v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.deleteCurrentFile:()V // method@4ca3
+1e5388: 6e10 e46a 0000                         |0042: invoke-virtual {v0}, Ljava/lang/RuntimeException;.printStackTrace:()V // method@6ae4
+1e538e: 1200                                   |0045: const/4 v0, #int 0 // #0
+1e5390: 7020 a44c 0400                         |0046: invoke-direct {v4, v0}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.doAfterRecorderStoped:(Z)V // method@4ca4
+1e5396: 5440 cc20                              |0049: iget-object v0, v4, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mApp:Lcom/mediatek/camera/common/app/IApp; // field@20cc
+1e539a: 7220 1938 2000                         |004b: invoke-interface {v0, v2}, Lcom/mediatek/camera/common/app/IApp;.enableKeepScreenOn:(Z)V // method@3819
+1e53a0: 7010 ab4c 0400                         |004e: invoke-direct {v4}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getModeState:()Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState; // method@4cab
+1e53a6: 0c00                                   |0051: move-result-object v0
+1e53a8: 6203 bf20                              |0052: sget-object v3, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState;.STATE_RESUMED:Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState; // field@20bf
+1e53ac: 3330 1000                              |0054: if-ne v0, v3, 0064 // +0010
+1e53b0: 5440 d320                              |0056: iget-object v0, v4, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mISdofDeviceController:Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController; // field@20d3
+1e53b4: 6e20 af4c 2400                         |0058: invoke-virtual {v4, v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.getRecordedRestriction:(Z)Ljava/util/List; // method@4caf
+1e53ba: 0c02                                   |005b: move-result-object v2
+1e53bc: 7230 ef4c 2001                         |005c: invoke-interface {v0, v2, v1}, Lcom/mediatek/camera/feature/mode/vsdof/video/device/ISdofVideoDeviceController;.postRecordingRestriction:(Ljava/util/List;Z)V // method@4cef
+1e53c2: 1a00 3167                              |005f: const-string v0, "previewing" // string@6731
+1e53c6: 6e20 0e3b 0400                         |0061: invoke-virtual {v4, v0}, Lcom/mediatek/camera/common/mode/CameraModeBase;.updateModeDeviceState:(Ljava/lang/String;)V // method@3b0e
+1e53cc: 5440 f220                              |0064: iget-object v0, v4, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.mWaitStopRecording:Landroid/os/ConditionVariable; // field@20f2
+1e53d0: 6e10 ef04 0000                         |0066: invoke-virtual {v0}, Landroid/os/ConditionVariable;.open:()V // method@04ef
+1e53d6: 6200 cb20                              |0069: sget-object v0, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@20cb
+1e53da: 1a01 0a39                              |006b: const-string v1, "[stopRecording] -" // string@390a
+1e53de: 7120 7338 1000                         |006d: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.d:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3873
+1e53e4: 0e00                                   |0070: return-void
+      catches       : 1
+        0x002d - 0x003c
+          Ljava/lang/RuntimeException; -> 0x003e
+      positions     :
+        0x0000 line=613
+        0x0018 line=614
+        0x0020 line=615
+        0x0028 line=616
+        0x002d line=619
+        0x0032 line=620
+        0x0037 line=621
+        0x003f line=623
+        0x0042 line=624
+        0x0046 line=628
+        0x0049 line=629
+        0x004e line=630
+        0x0056 line=631
+        0x005f line=633
+        0x0064 line=636
+        0x0069 line=637
+      locals        :
+        0x0000 - 0x0071 reg=4 this Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;
+
+    #45              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;)
+      name          : 'updateModeState'
+      type          : '(Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$ModeState;)V'
+      access        : 0x0002 (PRIVATE)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 52 16-bit code units
+
+1e53f8:                                        |[1e53f8] com.mediatek.camera.feature.mode.vsdof.video.SdofVideoMode.unInit:()V
+1e5408: 6200 cb20                              |0000: sget-object v0, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.TAG:Lcom/mediatek/camera/common/debug/LogUtil$Tag; // field@20cb
+1e540c: 1a01 3339                              |0002: const-string v1, "[unInit]" // string@3933
+1e5410: 7120 7738 1000                         |0004: invoke-static {v0, v1}, Lcom/mediatek/camera/common/debug/LogHelper;.i:(Lcom/mediatek/camera/common/debug/LogUtil$Tag;Ljava/lang/String;)V // method@3877
+1e5416: 6f10 0c3b 0200                         |0007: invoke-super {v2}, Lcom/mediatek/camera/common/mode/CameraModeBase;.unInit:()V // method@3b0c
+1e541c: 6e10 cb4c 0200                         |000a: invoke-virtual {v2}, Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;.release:()V // method@4ccb
+1e5422: 0e00                                   |000d: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=218
+        0x0007 line=219
+        0x000a line=220
+      locals        :
+        0x0000 - 0x000e reg=2 this Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;
+
+    #24              : (in Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode;)
+      name          : 'updateVideoState'
+      type          : '(Lcom/mediatek/camera/feature/mode/vsdof/video/SdofVideoMode$VideoState;)V'
+      access        : 0x0004 (PROTECTED)
+      code          -
+      registers     : 5
+      ins           : 2
+      outs          : 2
+      insns size    : 52 16-bit code units
+
+18ab8c:                                        |[18ab8c] com.mediatek.camera.common.mode.video.intentvideo.IntentVideoMode.unInit:()V
+18ab9c: 6f10 d73d 0100                         |0000: invoke-super {v1}, Lcom/mediatek/camera/common/mode/video/VideoMode;.unInit:()V // method@3dd7
+18aba2: 5410 e119                              |0003: iget-object v0, v1, Lcom/mediatek/camera/common/mode/video/intentvideo/IntentVideoMode;.mReviewUI:Lcom/mediatek/camera/common/mode/IReviewUI; // field@19e1
+18aba6: 3800 0f00                              |0005: if-eqz v0, 0014 // +000f
+18abaa: 7210 3c3b 0000                         |0007: invoke-interface {v0}, Lcom/mediatek/camera/common/mode/IReviewUI;.hideReviewUI:()V // method@3b3c
+18abb0: 5410 d519                              |000a: iget-object v0, v1, Lcom/mediatek/camera/common/mode/video/intentvideo/IntentVideoMode;.mBitmap:Landroid/graphics/Bitmap; // field@19d5
+18abb4: 3800 0800                              |000c: if-eqz v0, 0014 // +0008
+18abb8: 6e10 2b02 0000                         |000e: invoke-virtual {v0}, Landroid/graphics/Bitmap;.recycle:()V // method@022b
+18abbe: 1200                                   |0011: const/4 v0, #int 0 // #0
+18abc0: 5b10 d519                              |0012: iput-object v0, v1, Lcom/mediatek/camera/common/mode/video/intentvideo/IntentVideoMode;.mBitmap:Landroid/graphics/Bitmap; // field@19d5
+18abc4: 6e10 a83d 0100                         |0014: invoke-virtual {v1}, Lcom/mediatek/camera/common/mode/video/VideoMode;.deleteCurrentFile:()V // method@3da8
+18abca: 0e00                                   |0017: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=112
+        0x0003 line=113
+        0x0007 line=114
+        0x000a line=115
+        0x000e line=116
+        0x0012 line=117
+        0x0014 line=120
+      locals        :
+        0x0000 - 0x0018 reg=1 this Lcom/mediatek/camera/common/mode/video/intentvideo/IntentVideoMode;
+
+  source_file_idx   : 5161 (IntentVideoMode.java)
+
+Class #3679            -
+  Class descriptor  : 'Lcom/mediatek/camera/common/widget/TwoStateScaleAnimationButton;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lcom/mediatek/camera/common/widget/ScaleAnimationButton;'
+  Interfaces        -
+  Static fields     -
+  Instance fields   -
+  Direct methods    -
+    #0              : (in Lcom/mediatek/camera/common/widget/TwoStateScaleAnimationButton;)
+      name          : '<init>'
+      type          : '(Landroid/content/Context;Landroid/util/AttributeSet;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 3
+      ins           : 3
+      outs          : 3
+      insns size    : 4 16-bit code units

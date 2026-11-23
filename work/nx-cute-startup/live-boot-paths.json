@@ -1,0 +1,22 @@
+{
+  "bootanim_prop": {
+    "rc": 0,
+    "stdout": "\n",
+    "stderr": ""
+  },
+  "media_files": {
+    "rc": 0,
+    "stdout": "total 12\ndrwxr-xr-x 3 root root 4096 2009-01-01 07:00 .\ndrwxr-xr-x 9 root root 4096 2009-01-01 07:00 ..\ndrwxr-xr-x 6 root root 4096 2009-01-01 07:00 audio\n",
+    "stderr": ""
+  },
+  "bootanim_apex": {
+    "rc": 1,
+    "stdout": "",
+    "stderr": "ls: /apex/com.android.bootanimation: No such file or directory\nls: /apex/com.android.bootanimation/etc: No such file or directory\n"
+  },
+  "lock_disabled": {
+    "rc": 0,
+    "stdout": "false\n",
+    "stderr": ""
+  }
+}

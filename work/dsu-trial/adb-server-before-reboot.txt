@@ -1,0 +1,12 @@
+usb_backend: NATIVE
+mdns_backend: LIBADBMDNS
+version: "37.0.1"
+build: "15733141"
+executable_absolute_path: "/Users/minthanhtut/Library/Android/sdk/platform-tools/adb"
+log_absolute_path: "/var/folders/dv/0707wbnn2pj43py4lz8fx1j80000gn/T//adb.501.log"
+os: "Darwin 27.2.0 (arm64)"
+trace_level: ""
+burst_mode: false
+mdns_enabled: true
+keystore_path: "/Users/minthanhtut/.android/adbkey"
+known_hosts_path: "/Users/minthanhtut/.android/adb_known_hosts.pb"

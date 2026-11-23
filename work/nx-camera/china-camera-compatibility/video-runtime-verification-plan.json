@@ -1,0 +1,42 @@
+{
+  "scope": "Host-only source/resource review; root owns all phone interaction and actual verification.",
+  "visible_controls": {
+    "mode": "Select the visible Video mode label in ordinary mode selector; caller-output video intents disabled. Confirm real current UI hierarchy before tap coordinates.",
+    "start": "id/video_shutter (0x7f0901ad), id/shutter_button (0x7f090169) or custom shutter routed to VideoMode.onShutterButtonClick()Z depending current layout.",
+    "stop": "id/video_stop_shutter (0x7f0901af), visible during recording. Existing shutter while RECORDING/PAUSED posts STOP message1 to VideoHandler.",
+    "timer": "id/recording_time (0x7f090128)",
+    "pause_resume": "id/btn_pause_resume (0x7f09007d), public MediaRecorder.pause/resume; test after basic record+stop.",
+    "snapshot_during_video": "id/btn_vss (0x7f090082), outside initial normal-video validation.",
+    "camera_switch": "id/camera_switcher (0x7f090086) / camera_switcher_custom (0x7f090087), switch while idle only."
+  },
+  "state_evidence": {
+    "source": "VideoMode.onShutterButtonClick()Z and VideoUI.getView()/updateUIState",
+    "start": "Only STATE_PREVIEW + mode STATE_RESUMED starts recording. Controls disabled briefly; original vendor delay default2x100ms remains.",
+    "recording": "Timer/indicator displayed; successful start state becomes STATE_RECORDING.",
+    "stop": "Recorder.stop -> reset/release -> close original PFD -> detached pending URI queued -> MediaSaver worker publishes -> callback URI thumbnail + STATE_PREVIEW.",
+    "error": "Failed init/start/stop must restore idle UI and abort only attached helper-created pending URI; no success thumbnail for null URI."
+  },
+  "likely_first_sdk_issues": [
+    "CamcorderProfileEx private native reflection is concrete remaining migration candidate; separate video_profile_port.py now handles public exact profiles and validated saved quality.",
+    "Video session already uses concrete preview + optional JPEG snapshot + persistent recorder surfaces, so Photo deferred-finalize fix should not be needed in VideoDevice2Controller.",
+    "MediaRecorder initialization uses public APIs except conditional vendor setHdr10; lifecycle module forces SDR H264 MPEG4 30fps and disables HDR10/HEVC-format/60fps selection.",
+    "Profile/HAL actually selected must match front720p30 and rear1080p30 or720p30 supported profiles. Real codec/record-surface negotiation needs runtime proof.",
+    "Prepare-time microphone failure is a real permission or microphone-use issue; preserve genuine runtime grants, never fake permission result."
+  ],
+  "minimum_real_runtime_verification": [
+    "Enter Video rear: stable preview, correct resolution, no error dialog/fatal exception, private cache preview only and no pending MediaStore item before start.",
+    "Start one rear recording; wait5-8seconds; confirm timer advances and NXVideoStore opened-owned-pending log; stop with visible stop control.",
+    "Confirm published-owned-video log once, UI returns idle and thumbnail updates; read file through public URI and validate MP4 container + H264 + expected resolution/duration; playback shows motion and expected orientation/audio.",
+    "Switch to front while idle, repeat5-8second capture; confirm720p30/profile consistency, correct saved image orientation and playable output.",
+    "Perform one short/rapid stop; either valid clip or clean handled failure, no app crash or success notification for invalid URI, and no helper-owned pending orphan.",
+    "Start recording then background/leave app once; expected original auto-stop commits a valid clip or explicit failure abort; next entry stable. Queued successful URI must survive preview re-init.",
+    "Repeat recording after first save, and one pause/resume test; original PFD/cache lifecycle returns to idle. Recheck one front/back Photo save and camera switch."
+  ],
+  "evidence_to_keep": [
+    "Full app log from before launch through stop/publication, not truncated tail.",
+    "Actual UI hierarchy/screenshots during idle/recording/after stop.",
+    "Created URI+display name and container/codec/duration/resolution validation from the app-owned item.",
+    "No fatal exception, no unsupported hidden-api suppression or OS/permission-policy changes."
+  ],
+  "production_status": "Video helper/module frozen. Separate public-profile module was built as a new patch without modifying lifecycle source."
+}

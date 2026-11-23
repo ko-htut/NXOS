@@ -1,0 +1,3 @@
+--------- beginning of main
+11-16 18:22:38.385  1053  5627 I CameraService: Stop camera streaming for com.android.camera2 (PID 2833, UID 10079)
+11-16 18:22:38.510  1053  4241 I CameraService: disconnect: Disconnected client for camera 0 for PID 2833

@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "name": "GSI ARM64",
+      "os_version": "C",
+      "cpu_abi": "arm64-v8a",
+      "details": "arm64-exp-CP11.251209.009.A1-14840729-59a822d9",
+      "spl": "2026-01-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-16-tos.txt",
+      "uri": "https://dl.google.com/developers/android/baklava/images/gsi/aosp_arm64-exp-CP11.251209.009.A1-14840729-59a822d9.zip"
+    },
+    {
+      "name": "GSI X86_64",
+      "os_version": "C",
+      "cpu_abi": "x86_64",
+      "details": "x86_64-exp-CP11.251209.009.A1-14840729-f96f7906",
+      "spl": "2026-01-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-16-tos.txt",
+      "uri": "https://dl.google.com/developers/android/baklava/images/gsi/aosp_x86_64-exp-CP11.251209.009.A1-14840729-f96f7906.zip"
+    },
+    {
+      "name": "GSI+GMS ARM64",
+      "os_version": "C",
+      "cpu_abi": "arm64-v8a",
+      "details": "gms_arm64-exp-CP11.251209.009.A1-14840729-89298580",
+      "spl": "2026-01-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-16-tos.txt",
+      "uri": "https://dl.google.com/developers/android/baklava/images/gsi/gsi_gms_arm64-exp-CP11.251209.009.A1-14840729-89298580.zip"
+    },
+    {
+      "name": "GSI+GMS X86_64",
+      "os_version": "C",
+      "cpu_abi": "x86_64",
+      "details": "gms_x86_64-exp-CP11.251209.009.A1-14840729-37289f85",
+      "spl": "2026-01-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-16-tos.txt",
+      "uri": "https://dl.google.com/developers/android/baklava/images/gsi/gsi_gms_x86_64-exp-CP11.251209.009.A1-14840729-37289f85.zip"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260602_20260602-1937/2026060317185034270.zip",
+  "prior_attempt": "Optional HTTPS scheme upgrade returned403; now checking exact OEM-returned HTTP URL once",
+  "download_query_not_logged": true,
+  "downloaded": false,
+  "http_status": 403,
+  "error_body": "error code: 1010\n"
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "label": "flash auto",
+    "clickable": "true",
+    "resource_id": "com.mediatek.camera:id/flash_icon",
+    "bounds": "[64,137][115,188]"
+  },
+  {
+    "label": "Camera mode",
+    "clickable": "true",
+    "resource_id": "com.mediatek.camera:id/mode",
+    "bounds": "[472,136][523,187]"
+  },
+  {
+    "label": "VideoMode is previewing",
+    "clickable": "true",
+    "resource_id": "com.mediatek.camera:id/shutter_root",
+    "bounds": "[0,879][540,1035]"
+  },
+  {
+    "label": "Photo",
+    "clickable": "true",
+    "resource_id": "com.mediatek.camera:id/shutter_text",
+    "bounds": "[56,879][151,927]"
+  },
+  {
+    "label": "Video",
+    "clickable": "true",
+    "resource_id": "com.mediatek.camera:id/shutter_text",
+    "bounds": "[222,879][317,927]"
+  },
+  {
+    "label": "Has Content",
+    "clickable": "true",
+    "resource_id": "com.mediatek.camera:id/thumbnail",
+    "bounds": "[14,967][76,1029]"
+  },
+  {
+    "label": "touch focus",
+    "clickable": "false",
+    "resource_id": "com.mediatek.camera:id/focus_view",
+    "bounds": "[242,420][540,729]"
+  }
+]

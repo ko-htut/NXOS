@@ -1,0 +1,6 @@
+source_sha256=0822b7c01092d4e7f9e7a7c19eb380434b07dcee489244c28b77f456afa947ad
+rewritten_sha256=720c578d1292c1c0d84952c3f85ac1fae5f28d310f66f1cccbf3b2156df58b18
+counts={annotations=10201, classes=3790, code_units=735781, debug_items=92767, fields=12050, handlers=2147, implementations=23500, instructions=364208, methods=24990, registers=85168, try_blocks=1825}
+canonical_smali_files=3790
+changed_smali_files=14
+changed_paths=[androidx/appcompat/widget/VectorEnabledTintResources.smali, androidx/core/graphics/TypefaceCompatApi21Impl.smali, androidx/core/view/KeyEventDispatcher.smali, androidx/core/view/ViewCompat.smali, androidx/core/view/WindowInsetsCompat$BuilderImpl20.smali, androidx/core/view/WindowInsetsCompat$Impl20.smali, androidx/loader/app/LoaderManagerImpl.smali, androidx/recyclerview/widget/RecyclerView.smali, com/bingcoo/camera/cutefacemode/CuteFaceHandler.smali, com/ft/CameraHolder.smali, com/ft/IBingcooUtil.smali, com/ft/TakePhoto$PhotoPack.smali, com/mediatek/camera/common/debug/LogUtil.smali, kotlinx/coroutines/DebugKt.smali]

@@ -1,0 +1,28 @@
+{
+  "updated_unix": 1794839553.1912692,
+  "requested_target": "CN20260602",
+  "offline_OS_reconstruction_complete": true,
+  "all14_final_OTA_target_hashes_verified": true,
+  "all84_stage_hashes_verified": true,
+  "independent_AVB_and_LP_gate_pass": true,
+  "new_camera_driver_s5k2t7sp_present": true,
+  "original_array_matches_driver": [
+    5200,
+    3880
+  ],
+  "OS_image_writes_started": true,
+  "current_step": "Firmware update and both-lens camera verification COMPLETE on China15 and AOSP17. China Camera app compatibility trial is ongoing.",
+  "preserve_userdata_metadata_NV_lowlevel": true,
+  "plan_sha256": "3c429d80925351f7ecb6d13857d154d47606673ed9d51bffaa6f85419044e2bb",
+  "prepared_images": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/final-images",
+  "guest_shared_storage_backup": "work/nx-camera/cn20260602-update/guest-public-files (not full private-data backup)",
+  "camera_test_completed": true,
+  "native_fastbootd_snapshot_status": "none",
+  "native_snapshot_read_verified": true,
+  "flash_receipt_exists": false,
+  "super_write_complete": true,
+  "remaining_seven_static_written": true,
+  "back_camera_pass_China_and_AOSP": true,
+  "current_mode": "AOSP17 NX Home",
+  "result_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-Result.json"
+}

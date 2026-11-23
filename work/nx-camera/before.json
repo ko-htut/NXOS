@@ -1,0 +1,7 @@
+{
+  "build": "CP3A.260905.010",
+  "boot_id": "9019d879-83f0-4427-a993-cd5b017d2461",
+  "camera_app": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.android.camera2/com.android.camera.CameraActivity",
+  "privacy_switches": "null",
+  "utc": "2026-11-16T11:21:04.049910+00:00"
+}

@@ -1,0 +1,94 @@
+{
+  "device": "BLUEFOX NX1",
+  "android": "17",
+  "installed": "Performing Streamed Install\nSuccess",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 424\nWaitTime: 431\nComplete",
+  "installed_sha256": "f5ca6c655f5970018a016a2f246073fab665ce4c341dfc308c58ae3b23bd8893",
+  "app_foreground": true,
+  "device_identity": {
+    "system_fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+    "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+    "sdk": "37"
+  },
+  "camera0_capabilities": {
+    "facing": "back",
+    "scene_modes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "control_modes": [
+      0,
+      1,
+      2,
+      3
+    ]
+  },
+  "capture_evidence": [
+    "11-23 12:43:26.819  3819  3819 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-23 12:43:26.823  3819  3819 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-23 12:43:26.848  3819  3819 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-23 12:43:26.851  3819  3819 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-23 12:43:32.921  3819  3879 I NXNightScene: NIGHT_PREVIEW_REQUEST camera=0 control=2 scene=5 intent=1 zsl_key_available=true zsl=false",
+    "11-23 12:43:33.520  3819  3879 I NXNightScene: NIGHT_PREVIEW_RESULT {\"camera\":\"0\",\"frame\":60,\"request_control\":2,\"request_scene\":5,\"request_intent\":1,\"request_zsl\":false,\"result_control\":2,\"result_scene\":5,\"result_intent\":1,\"result_zsl\":false,\"exposure_ns\":100005000,\"sensitivity_iso\":1568,\"ae_state\":4}",
+    "11-23 12:43:40.909  3819  3879 I NXNightScene: NIGHT_REQUEST camera=0 template=2 control=2 scene=5 intent=2 zsl_key_available=true zsl=false",
+    "11-23 12:43:42.823  3819  3879 I NXNightScene: NIGHT_RESULT {\"camera\":\"0\",\"frame\":139,\"request_control\":2,\"request_scene\":5,\"request_intent\":2,\"request_zsl\":false,\"result_control\":2,\"result_scene\":5,\"result_intent\":2,\"result_zsl\":false,\"exposure_ns\":100005000,\"sensitivity_iso\":1567}",
+    "11-23 12:43:42.861  3819  3833 I NXCameraSdkCompat: Photo published through normal MediaStore; bytes=5970954"
+  ],
+  "night_scene_verified_for_capture": true,
+  "visible_labels": [
+    "Beauty",
+    "Camera mode",
+    "Has Content",
+    "Night",
+    "Photo",
+    "PhotoMode is previewing",
+    "Video",
+    "continue focus",
+    "flash auto"
+  ],
+  "camera_id": "0",
+  "night_preview": {
+    "labels": [
+      "Beauty",
+      "Camera mode",
+      "Has Content",
+      "Night",
+      "NightMode is previewing",
+      "Photo",
+      "Video",
+      "continue focus"
+    ],
+    "camera_id": "0",
+    "facing": "back"
+  },
+  "demo_watermark": {
+    "present": null,
+    "method": "OCR found neither expected phrase"
+  },
+  "night_photo": {
+    "media_id": 46,
+    "row": "Row: 7 _id=46, mime_type=image/jpeg, _size=5970954, is_pending=0, width=3888, height=5184",
+    "jpeg_bytes": 5970954,
+    "sha256": "a15df7b50953990421f6c7290c446bbb7b6398e342eeac201624557e2f37da60",
+    "decoded": true,
+    "raw_media_retained": false,
+    "demo_watermark_ocr": {
+      "present": null,
+      "method": "OCR found neither expected phrase"
+    }
+  }
+}

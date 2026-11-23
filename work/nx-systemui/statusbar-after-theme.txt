@@ -1,0 +1,12 @@
+  displayId=0
+    mDisabled1=0x1000000
+    mDisabled2=0x0
+  mDisableRecords.size=1
+    [0] userId=0 what1=0x01000000 what2=0x00000000 pkg=com.android.systemui token=android.os.BinderProxy@4baee58
+  mCurrentUserId=0
+  mIcons=
+  mCurrentRequestAddTilePackages=[
+  ]
+  mShowPowerMenuCallbacks=[
+  ]
+  TileRequestTracker:

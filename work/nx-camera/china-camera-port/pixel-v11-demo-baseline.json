@@ -1,0 +1,37 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android": "17",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 193\nWaitTime: 197\nComplete",
+  "installed_sha256": "53b5fdb54bb58bf25cb27324bc625f1467cc71fcbe577ed93bc0998e0cd6587e",
+  "app_foreground": true,
+  "visible_labels": [
+    "Beauty",
+    "Camera mode",
+    "Has Content",
+    "Photo",
+    "PhotoMode is previewing",
+    "Video",
+    "flash auto"
+  ],
+  "camera_id": "0",
+  "beauty_preview": {
+    "labels": [
+      "Beauty",
+      "Camera mode",
+      "CuteFaceMode is previewing",
+      "Has Content",
+      "Photo",
+      "Video"
+    ],
+    "camera_id": "1",
+    "facing": "front"
+  },
+  "demo_watermark": {
+    "present": true,
+    "matched_text": [
+      "Bingcoo Demo",
+      "Non-production version"
+    ],
+    "method": "OCR on in-memory image"
+  }
+}

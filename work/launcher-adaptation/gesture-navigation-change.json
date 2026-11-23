@@ -1,0 +1,36 @@
+{
+  "time_utc": "2026-11-16T07:55:54.283632+00:00",
+  "reason": "User explicitly requested a small gesture navigation bar",
+  "steps": {
+    "identity": {
+      "code": 0,
+      "stdout": "TLF2608A000083\n",
+      "stderr": ""
+    },
+    "SDK": {
+      "code": 0,
+      "stdout": "37\n",
+      "stderr": ""
+    },
+    "enable_gesture_category": {
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "navigation_mode": {
+      "code": 0,
+      "stdout": "2\n",
+      "stderr": ""
+    },
+    "gesture_overlay": {
+      "code": 0,
+      "stdout": "[x] com.android.internal.systemui.navbar.gestural\n",
+      "stderr": ""
+    },
+    "home": {
+      "code": 0,
+      "stdout": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ndev.nx1.home/.MainActivity\n",
+      "stderr": ""
+    }
+  }
+}

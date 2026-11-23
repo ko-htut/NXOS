@@ -1,0 +1,183 @@
+{
+  "schema": "nx1-actual-android17-fcm202404-kernel-config-comparison-v1",
+  "offline_only": true,
+  "kernel_config": {
+    "file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/aosp-readiness/kernel-config.txt",
+    "sha256": "09e345e5289b5de8d35c85ee53beeb3c0e91d586a161a1c5adf648d499343346",
+    "reported_version": "6.6.50",
+    "config_count": 6154
+  },
+  "candidate_matrix_sha256": "cff153e45015e57e115c0f8fa48a777d360db356a4cca5f79c9956dd1dc265d8",
+  "semantics_source": "Pinned android17-release libvintf KernelInfo.cpp lines40-73 and211-229: all matching-version applicable condition fragments must match; expected tristate n matches absent key. This script handles only tristate values present in this specific actual candidate matrix.",
+  "checked_config_instances": 279,
+  "applicable_sections": 7,
+  "mismatch_count": 0,
+  "config_subset_pass": true,
+  "sections": [
+    {
+      "index": 0,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [],
+      "applicable": true,
+      "required_config_count": 259,
+      "mismatches": []
+    },
+    {
+      "index": 1,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_ARM",
+          "required": "y",
+          "actual": "n"
+        }
+      ],
+      "applicable": false,
+      "required_config_count": 3,
+      "mismatches": []
+    },
+    {
+      "index": 2,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_ARM64",
+          "required": "y",
+          "actual": "y"
+        }
+      ],
+      "applicable": true,
+      "required_config_count": 15,
+      "mismatches": []
+    },
+    {
+      "index": 3,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_X86",
+          "required": "y",
+          "actual": "n"
+        }
+      ],
+      "applicable": false,
+      "required_config_count": 8,
+      "mismatches": []
+    },
+    {
+      "index": 4,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_X86_64",
+          "required": "y",
+          "actual": "n"
+        }
+      ],
+      "applicable": false,
+      "required_config_count": 2,
+      "mismatches": []
+    },
+    {
+      "index": 5,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_ACPI",
+          "required": "n",
+          "actual": "n"
+        }
+      ],
+      "applicable": true,
+      "required_config_count": 1,
+      "mismatches": []
+    },
+    {
+      "index": 6,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_OF",
+          "required": "n",
+          "actual": "y"
+        }
+      ],
+      "applicable": false,
+      "required_config_count": 1,
+      "mismatches": []
+    },
+    {
+      "index": 7,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_EXT4_FS",
+          "required": "y",
+          "actual": "y"
+        }
+      ],
+      "applicable": true,
+      "required_config_count": 1,
+      "mismatches": []
+    },
+    {
+      "index": 8,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_F2FS_FS",
+          "required": "y",
+          "actual": "y"
+        }
+      ],
+      "applicable": true,
+      "required_config_count": 1,
+      "mismatches": []
+    },
+    {
+      "index": 9,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_HAVE_ARCH_VMAP_STACK",
+          "required": "y",
+          "actual": "y"
+        },
+        {
+          "key": "CONFIG_KASAN_SW_TAGS",
+          "required": "n",
+          "actual": "n"
+        }
+      ],
+      "applicable": true,
+      "required_config_count": 1,
+      "mismatches": []
+    },
+    {
+      "index": 10,
+      "version": "6.6.0",
+      "level": "202404",
+      "conditions": [
+        {
+          "key": "CONFIG_CC_HAS_AUTO_VAR_INIT_ZERO",
+          "required": "y",
+          "actual": "y"
+        }
+      ],
+      "applicable": true,
+      "required_config_count": 1,
+      "mismatches": []
+    }
+  ],
+  "scope": "Checks only this candidate level202404 kernel version/config entries against retained live kernel config. Not complete checkvintf/HAL/framework/SELinux validation; no guest boot success inferred."
+}

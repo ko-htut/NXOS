@@ -1,0 +1,113 @@
+{
+  "schema": "nx.bcr-watermark-order-and-factory-paths.v1",
+  "scope": "Offline existing native code, original smali, retained logs, and targeted metadata read from the verified CN image. No phone/ADB/emulator/reconnection, source/native edits, rebuilds, check/ID changes, marker creation, or watermark removal.",
+  "source_library": {
+    "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcr.so",
+    "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396"
+  },
+  "concrete_alternative": "The original renderer has a separate factory-environment success path through ExistD even when activation-file validation does not succeed. A genuine companion matched by that path exists in the verified China image and is missing in the recorded AOSP launches.",
+  "watermark_state": [
+    {
+      "source": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRender.smali",
+      "method": "taste(Landroid/content/Context;)V",
+      "lines": [
+        3487,
+        3494,
+        3513,
+        3528,
+        3532
+      ],
+      "behavior": "Call original Smell(empty,empty). If result nonzero, do not load demo texture. If zero, call original ExistD(empty). ExistD result0 also avoids the demo texture; other results load pic/dm.dat into PreviewMng.dmt."
+    },
+    {
+      "source": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/CameraRender.smali",
+      "method": "GLInit(Context,utMail)V",
+      "line": 1200,
+      "behavior": "The observed taste call occurs during GL initialization, after the original render/resource initialization."
+    },
+    {
+      "source": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/roundtrip/classes.dex/original-smali/com/ft/PMcommon$3.smali",
+      "method": "Draw(Object,Object)Object",
+      "lines": [
+        671,
+        673,
+        676,
+        698
+      ],
+      "behavior": "Reads PreviewMng.dmt; if nonnull, binds and draws that texture. This is the actual observed preview watermark state."
+    },
+    {
+      "behavior": "The selected original smali contains one writer to PreviewMng.dmt, in taste. GLPause/GLResume do not re-run taste or clear this field, so the visual texture can persist for the renderer lifetime after a failed initial check. This is distinct from a proven permanent native activation failure cache."
+    }
+  ],
+  "native_factory_path": {
+    "entry": "ExistDir at0xf89c: empty argument uses global0x60028, whose original value is /data/system/Corejava/. Calls helper0xf52c.",
+    "directory_check": "helper0xf52c calls opendir at0xf5b8. Successful open returns0 through0xf604\u20130xf684. EACCES handling0xf624\u20130xf680 also follows result0.",
+    "original_time_condition": "If the directory cannot be opened for another reason, an original short startup-time condition is evaluated at0xf63c\u20130xf680. The helper0xa478 reads SystemClock.elapsedRealtime and converts to seconds. No time value was changed or retry suggested.",
+    "genuine_companion_checks": "Outside that startup condition, helper iterates fixed JPEG companion paths at0xf6a0\u20130xf734. It uses fopen(rb), not dlopen. Finding a genuine file returns0; all missing returns2. The file therefore need not be loadable into the arm64 camera process merely to satisfy this unchanged factory check.",
+    "candidate_path": "/system/lib/libjpg_v_jni.so",
+    "candidate_pointer": "Included in original static path list startingglobal0x60030; this exact path isglobal0x600a8."
+  },
+  "verified_CN_component": {
+    "image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system.img",
+    "source_path": "/system/lib/libjpg_v_jni.so",
+    "bytes": 137448,
+    "EROFS_NID": 37831924,
+    "mode": "0644",
+    "sha256": "3ea104d7be97791ae1700d9038f7505aacf1f1b6c9455d5c7dce1ae776640ec4",
+    "ELF_class": 32,
+    "ELF_machine": 40,
+    "SONAME": "libjpg_jni.so",
+    "DT_NEEDED": [
+      "liblog.so",
+      "libc++.so",
+      "libc.so",
+      "libm.so",
+      "libdl.so"
+    ],
+    "method": "Targeted read of genuine existing image file; bytes inspected in memory for metadata/hash only, no file copied into an OS or app."
+  },
+  "recorded_AOSP_evidence": [
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/device-original-engines-v8/full-scoped-launch-log.txt",
+      "lines": [
+        1278,
+        1280,
+        1302,
+        1303,
+        1304,
+        1320,
+        1323
+      ],
+      "findings": "Primary/fallback activation files absent; factory directory check followed the elapsedRealtime6969-second path; JPEG companion checks including libjpg_v_jni.so returnnull; path-not-found logged."
+    },
+    {
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/device-original-engines-v9/awake-startup-log.txt",
+      "lines": [
+        1296,
+        1298,
+        1318,
+        1319,
+        1320,
+        1336,
+        1339
+      ],
+      "findings": "Same sequence in a later recorded launch, elapsedRealtime7640seconds; genuine factory companion path still missing."
+    }
+  ],
+  "call_order_assessment": {
+    "initializer": "Normal Smell0xfae0\u20130xfae8 and Taste0xeac4\u20130xeacc call0xb9b8 before later identity/path use;0xba5c reads AndroidID,0xba64 establishes shared root,0xba6c reads serial.",
+    "current_logs": "The recorded shared path is fully established and correct; repeated later launch reaches the same missing factory paths. These records do not support an app-context-before-Application race as the main observed cause.",
+    "retry_limit": "Bell(2) in GLPause goes through0xf810\u21920xf378; no initializer or activation-file reload call was identified on that observed branch. It should not be treated as a supported activation retry API.",
+    "unknowns": [
+      "No original China runtime trace was captured for the actual winning branch; the genuine image component makes this a directly supported explanation, not a live China comparison.",
+      "This audit does not establish that an app-private copy or path rewrite is supported or authorized. Original fixed paths and all existing verification/watermark checks remain unchanged.",
+      "A valid activation artifact may independently exist in original userdata, but it is not necessary to assume that explains the no-Demo factory observation."
+    ]
+  },
+  "one_concrete_offline_check": {
+    "check": "Compare the unchanged ExistD fixed path list against targeted verified CN component metadata and existing AOSP path-check logs.",
+    "status": "Performed: the exact genuine CN component exists and the recorded AOSP check cannot find it.",
+    "next_review_boundary": "Review this genuine factory-component dependency before any further activation-key or signing-ID assumptions. Do not create dummy marker paths, modify validator outcomes, or copy files into protected OS locations as part of this offline task."
+  }
+}

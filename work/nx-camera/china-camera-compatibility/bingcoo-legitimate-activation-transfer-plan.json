@@ -1,0 +1,58 @@
+{
+  "schema": "nx.bingcoo-legitimate-activation-transfer-plan.v1",
+  "scope": {
+    "host_only": true,
+    "phone_io": false,
+    "production_changes": false,
+    "rebuilds": false,
+    "license_or_watermark_changes": false,
+    "identifiers_or_key_contents_emitted": false
+  },
+  "current_state": {
+    "source": "Parent real-device reports",
+    "camera": "v9 normal developer-signed SDK port; five original engines loaded and original CuteFace processing works with preserved Demo watermark",
+    "guest_shared_root_candidates": [
+      ".bingcoo_activation.txt",
+      ".ba.txt",
+      ".ser.txt"
+    ],
+    "guest_candidates_present": false,
+    "native_China_userdata_checked": false,
+    "user_observation": "Original China Camera had no Demo watermark"
+  },
+  "evidence": {
+    "library_sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+    "native_file_access": "Original libbcr obtains Environment.getExternalStorageDirectory and fopen(rb) on the three exact root filenames. Observed openedFlag0,errno2 means ENOENT, before a successful file validation can be inferred.",
+    "android_id_binding": {
+      "status": "Proven by child read-only native call/data flow",
+      "reader": "RSASmell -> init0xb9b8 -> helper0xa648 -> Settings.Secure.getString(app ContentResolver, android_id), global0x609f8",
+      "validator": "RSATaste0xf034-0xf064 compares parsed androidId against live global0x609f8; Smell analogous comparison0x103bc-0x10460, success path status0x80",
+      "serial_alternative": "RSATaste unmatched branch0xf0d8-0xf0f8 also compares cached Build.SERIAL0x60a28 with loaded serial0x60a40. Therefore AndroidID mismatch does not establish every genuine activation artifact must fail. Exact accepted license branch requires a genuine artifact and unchanged verifier result."
+    },
+    "signer_scope": {
+      "source": "/Users/minthanhtut/Library/Android/sdk/sources/android-36.1/android/provider/Settings.java:8060",
+      "fact": "Android8+ ANDROID_ID is scoped to app signing key, user, and device; signing key change can change the value. Current APK normal developer signer differs from OEM WaterWorld-8 signer. DSU user/data is separate.",
+      "direct_certificate_binding": "No direct PackageManager/certificate query found in BCR; do not claim direct certificate binding."
+    },
+    "import_contract": "No verified public vendor path, Uri or PFD setter exists in original Java API. Original Smell caller uses two empty strings. Some nonempty text intake exists natively, but the required format and vendor contract are not established; do not invent it.",
+    "storage_limit": "Original target34 Camera attempted privileged AppOps all-files self-grant. Current SDK port removed that unsupported branch. Even if a genuine license is recovered, ordinary app access to a non-media shared-root file must be checked separately; current ENOENT is not proof of EACCES."
+  },
+  "next_read_only_steps_for_parent": [
+    "Preserve current v9/v7 artifacts and verified DSU return state before any stock-China boot. Parent alone decides mode switching and performs all phone I/O.",
+    "In native China userdata, check only the exact three shared-root files first. Record existence, size, hash and build/source provenance; never print or include activation contents or device identifiers in logs.",
+    "If genuine files exist, retain a private byte-exact backup with provenance, without changing source file permissions or content. Confirm whether original stock Camera still has a production preview before attributing absence of Demo to these files.",
+    "Return to the existing AOSP guest with its state intact. Any authorized byte-exact transfer must feed the unchanged original validator through an ordinary storage access path. Do not grant broad file access or alter AndroidID, serial, signing trust, verifier state or watermark.",
+    "If the unchanged validator rejects the recovered genuine artifact, or no licensed stock artifact exists, request the vendor's supported reactivation/export or compatible SDK for the AOSP app identity. Do not declare copying impossible solely from signer mismatch because a native serial alternative exists."
+  ],
+  "explicit_non_actions": [
+    "No synthetic key",
+    "No AndroidID/serial spoofing",
+    "No signer/platform trust broadening",
+    "No validation/status forcing",
+    "No watermark removal",
+    "No private platform library copying",
+    "No native code edits",
+    "No phone I/O",
+    "No build"
+  ]
+}

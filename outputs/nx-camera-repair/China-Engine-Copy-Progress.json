@@ -1,0 +1,57 @@
+{
+  "updated_unix": 1794847213.918856,
+  "request": "Copy original China processing engine into the AOSP Camera app",
+  "status": "paused_by_user",
+  "baseline_working_revision": "photo-video-v7",
+  "baseline_apk_sha256": "a0b751b8ea69530e637f1f29adcffa8210c875045d8e9109efda5cd740b170e3",
+  "libraries": [
+    {
+      "name": "libbcco.so",
+      "bytes": 1150728,
+      "sha256": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715"
+    },
+    {
+      "name": "libbcgbsnap.so",
+      "bytes": 68360,
+      "sha256": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4"
+    },
+    {
+      "name": "libbcr.so",
+      "bytes": 330152,
+      "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396"
+    },
+    {
+      "name": "libcrfaceV4.so",
+      "bytes": 8325288,
+      "sha256": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef"
+    },
+    {
+      "name": "libglf.so",
+      "bytes": 547152,
+      "sha256": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f"
+    },
+    {
+      "name": "libgmgl.so",
+      "bytes": 1340704,
+      "sha256": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf"
+    }
+  ],
+  "next": "Install reviewed v8 candidate with six exact OEM native files; verify actual face/renderer initialization, Beauty JPEG capture, and ordinary Photo/Video regressions",
+  "phone_os_or_security_changes": false,
+  "beauty_runtime_pass": false,
+  "night_oem_processing_pass": false,
+  "direct_loader_result": "Five public engines loaded; optional bcgbsnap rejected for missing private libandroid_runtime.so",
+  "owner_class_initialization": "All five original engine Java owners initialized successfully",
+  "loader_evidence": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/engine-probe-direct-v2",
+  "owner_init_evidence": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/engine-probe-owner-first-v1",
+  "installed_revision": "original-engines-v9",
+  "engine_files_copied_to_camera_apk": 6,
+  "actual_beauty_capture_and_decode_pass": true,
+  "normal_photo_video_v9_runtime_pass": true,
+  "production_activation_ready": false,
+  "result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json",
+  "previous_status": "copied_and_runtime_tested_with_demo_activation_limit",
+  "checkpoint": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX1-PAUSED-STATE.json",
+  "original_China_demo_present": false,
+  "native_China_user_storage_checked": false
+}

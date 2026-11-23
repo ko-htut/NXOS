@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-11-16T07:58:08.152362+00:00",
+  "version": "0.1.1",
+  "apk_sha256": "84e79c51155d2e8effabdfeae008357ec4ed7dc43a350af4af649078fde1eaae",
+  "preserve_existing_layout": true,
+  "install": {
+    "code": 0,
+    "stdout": "Performing Push Install\nSuccess\n",
+    "stderr": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home/build/app/outputs/flutter-apk/app-release.apk: 1 file pushed, 0 skipped. 21.2 MB/s (16461270 bytes in 0.741s)\n"
+  },
+  "default_home": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ndev.nx1.home/.MainActivity\n",
+  "navigation_mode": "2"
+}

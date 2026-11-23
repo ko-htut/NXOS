@@ -1,0 +1,26 @@
+{
+  "time": 1794847114.176995,
+  "apk_sha256": "eeef8df8f8be549d0a664d2c46f3e468624310bcfcba987d069e08fddbedcde9",
+  "native_hashes": {
+    "libbcco.so": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+    "libbcgbsnap.so": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+    "libbcr.so": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+    "libcrfaceV4.so": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+    "libglf.so": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+    "libgmgl.so": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf"
+  },
+  "serial": "TLF2608A000083",
+  "sdk": 37,
+  "probe_cleanup": "Success",
+  "boot_id": "53891d0a-06f3-4064-8b39-82b90442cf4c",
+  "system_fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+  "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "original_aosp_camera_enabled": true,
+  "navigation_mode": "2",
+  "combined_status_enabled": "1",
+  "nx_overlays": [
+    "[x] dev.nx1.overlay.framework.cutout",
+    "[x] dev.nx1.overlay.systemui"
+  ],
+  "active_camera_clients": "[]"
+}

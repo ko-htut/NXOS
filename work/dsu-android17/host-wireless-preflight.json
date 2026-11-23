@@ -1,0 +1,39 @@
+{
+  "time_utc": "2026-11-16T07:01:18.443183+00:00",
+  "target": "192.168.1.162:37841",
+  "connect": {
+    "code": 0,
+    "stdout": "connected to 192.168.1.162:37841\n",
+    "stderr": ""
+  },
+  "serial": {
+    "code": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "build": {
+    "code": 0,
+    "stdout": "T69_S39_BLUEFOX_NX1_20250728\n",
+    "stderr": ""
+  },
+  "boot_completed": {
+    "code": 0,
+    "stdout": "1\n",
+    "stderr": ""
+  },
+  "gsi_status": {
+    "code": 0,
+    "stdout": "installed\ndisabled\n",
+    "stderr": ""
+  },
+  "battery": {
+    "code": 0,
+    "stdout": "Current Battery Service state:\n  AC powered: false\n  USB powered: false\n  Wireless powered: false\n  Dock powered: false\n  Max charging current: 0\n  Max charging voltage: 0\n  Charge counter: 3178000\n  status: 3\n  health: 2\n  present: true\n  level: 100\n  scale: 100\n  voltage: 4311\n  temperature: 310\n  technology: Li-ion\n  Charging state: 0\n  Charging policy: 0\n",
+    "stderr": ""
+  },
+  "data": {
+    "code": 0,
+    "stdout": "Filesystem       1K-blocks     Used Available Use% Mounted on\n/dev/block/dm-52  50326496 12005480  37784148  25% /data/user/0\n",
+    "stderr": ""
+  }
+}

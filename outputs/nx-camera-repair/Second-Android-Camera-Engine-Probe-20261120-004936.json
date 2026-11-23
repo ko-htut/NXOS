@@ -1,0 +1,62 @@
+{
+  "schema": "nx-engine-probe-second-android-v1",
+  "recorded_at": "2026-11-20T00:49:36.363462+07:00",
+  "device": {
+    "model": "Pixel 11 Pro Fold",
+    "android_release": "17",
+    "api_level": 37,
+    "supported_abis": [
+      "arm64-v8a"
+    ],
+    "page_size": 4096
+  },
+  "apk_sha256": "9e8780be60024d7608a59bff071126c540b21899648609e7318a425945065392",
+  "test": "native_library_loading_with_no_camera_processing_or_activation_test",
+  "libraries": {
+    "bcr": {
+      "outcome": "loaded",
+      "probe_phase": "completed",
+      "file_hash_matched": true,
+      "error_class": null,
+      "detail": null
+    },
+    "bcgbsnap": {
+      "outcome": "load failed",
+      "probe_phase": "completed",
+      "file_hash_matched": true,
+      "error_class": "java.lang.UnsatisfiedLinkError",
+      "detail": "dlopen failed: library \"libandroid_runtime.so\" not found: needed by [probe package]/libbcgbsnap.so in namespace clns-9"
+    },
+    "crfaceV4": {
+      "outcome": "loaded",
+      "probe_phase": "completed",
+      "file_hash_matched": true,
+      "error_class": null,
+      "detail": null
+    },
+    "gmgl": {
+      "outcome": "loaded",
+      "probe_phase": "completed",
+      "file_hash_matched": true,
+      "error_class": null,
+      "detail": null
+    },
+    "bcco": {
+      "outcome": "loaded",
+      "probe_phase": "completed",
+      "file_hash_matched": true,
+      "error_class": null,
+      "detail": null
+    },
+    "glf": {
+      "outcome": "loaded",
+      "probe_phase": "completed",
+      "file_hash_matched": true,
+      "error_class": null,
+      "detail": null
+    }
+  },
+  "probe_installed": true,
+  "probe_process_64bit": true,
+  "probe_removed": true
+}

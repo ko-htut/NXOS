@@ -1,0 +1,44 @@
+{
+  "writer_sha256": "c5aa7d1aaa33dd097c2c5ba0e42aafeaffdccc5265be52a1a9445cb792580a3f",
+  "phone_IO": false,
+  "all_subprocesses_mocked": true,
+  "source_modified": false,
+  "tests": [
+    {
+      "case": "super_failed_rc_zero",
+      "rejected": true,
+      "flash_processes": 1,
+      "reason": "Recovery write failed; no retry or reboot: super"
+    },
+    {
+      "case": "last_static_failed_rc_zero",
+      "rejected": true,
+      "flash_processes": 8,
+      "reason": "Recovery write failed; no retry or reboot: vbmeta_a"
+    },
+    {
+      "case": "wrong_binding",
+      "rejected": true,
+      "flash_processes": 0,
+      "reason": "Require exactly the bound NX1 in Fastboot"
+    },
+    {
+      "case": "stale_snapshot",
+      "rejected": true,
+      "flash_processes": 0,
+      "reason": "Snapshot-none proof outside bound recovery session"
+    },
+    {
+      "case": "changed_prefix",
+      "rejected": true,
+      "flash_processes": 0,
+      "reason": "Prepared recovery input changed: super"
+    },
+    {
+      "case": "existing_recovery_receipt",
+      "rejected": true,
+      "flash_processes": 0,
+      "reason": "Recovery execution already attempted; no retry"
+    }
+  ]
+}

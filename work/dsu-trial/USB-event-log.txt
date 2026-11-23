@@ -1,0 +1,188 @@
+--------- beginning of system
+11-16 01:39:02.261  1368  1548 I UsbDeviceManager: Setting USB config to 
+11-16 01:39:02.261  1368  1548 D UsbDeviceManager: setUsbConfig(4) request:1
+11-16 01:39:02.633  1368  2975 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:7
+11-16 01:39:02.633  1368  2975 I UsbDeviceManager: notifyCurrentFunction request:1 status:0
+11-16 12:48:55.202  1368  2723 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:27
+11-16 12:55:13.296  1368  1548 I UsbDeviceManager: Setting USB config to mtp
+11-16 12:55:13.530  1368  2975 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:1001
+11-16 12:55:13.530  1368  2975 I UsbDeviceManager: notifyCurrentFunction request:2 status:0
+11-16 12:55:13.794  1368  2724 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:30
+11-16 12:55:15.519  1368  1548 I UsbDeviceManager: Setting USB config to 
+11-16 12:55:15.525  1368  1548 I UsbDeviceManager: Setting USB config to mtp
+11-16 12:55:15.752  1368  1618 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:1002
+11-16 12:55:15.981  1368  1618 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:1003
+11-16 12:55:15.981  1368  1618 I UsbDeviceManager: notifyCurrentFunction request:4 status:0
+11-16 12:55:16.160  1368  2724 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:33
+11-16 12:55:20.253  1368  1548 I UsbDeviceManager: Setting USB config to 
+11-16 12:55:20.256  1368  1548 I UsbDeviceManager: Setting USB config to mtp
+11-16 12:55:20.483  1368  1618 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:1004
+11-16 12:55:20.719  1368  3683 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:1005
+11-16 12:55:20.719  1368  3683 I UsbDeviceManager: notifyCurrentFunction request:6 status:0
+11-16 12:55:20.911  1368  1618 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:36
+11-16 12:55:24.724  1368  1548 I UsbDeviceManager: Setting USB config to 
+11-16 12:55:24.962  1368  1618 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:4 ,status:0 ,transactionId:37
+11-16 12:55:24.962  1368  1618 I UsbDeviceManager: notifyCurrentFunction request:7 status:0
+11-16 12:56:34.055  1368  1548 I UsbDeviceManager: Setting USB config to 
+11-16 12:56:34.058  1368  7262 E AdbDebuggingManager: Caught an exception opening the socket: java.io.IOException: Connection refused
+11-16 12:56:34.323  1368  2723 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:1 ,status:0 ,transactionId:38
+11-16 12:56:34.323  1368  2723 I UsbDeviceManager: notifyCurrentFunction request:8 status:0
+11-16 12:56:42.115  1368  1617 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:42
+11-16 12:56:45.355  1368  1548 I UsbDeviceManager: Setting USB config to mtp
+11-16 12:56:45.517  1368  7262 W AdbDebuggingManager: Read failed with count -1
+11-16 12:56:45.517  1368  7262 E AdbDebuggingManager: Caught an exception opening the socket: java.io.IOException: Connection refused
+11-16 12:56:45.584  1368  1618 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:5 ,status:0 ,transactionId:1006
+11-16 12:56:45.584  1368  1618 I UsbDeviceManager: notifyCurrentFunction request:9 status:0
+11-16 12:56:45.849  1368  1618 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:45
+11-16 13:05:09.608  1368  2724 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:48
+11-16 13:05:09.975  1368  2715 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:51
+11-16 13:05:44.149  1368  2715 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:54
+11-16 13:05:44.505  1368  1618 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:57
+11-16 13:06:31.383  1368  1544 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:60
+11-16 13:06:38.380  1368  1544 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:63
+11-16 13:06:47.450  1368  1617 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:66
+11-16 13:06:54.369  1368  1544 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:69
+11-16 13:06:59.152  1368  1548 D AdbDebuggingManager: Logging key QAAAAL2mPB9r+wfHpnWGMNsZxFNgZaVilUpulMUUEzH9eNp1MDWlHjsmmzrOX+7GaOygBpu6RpPQAMIEwtAWskrZwWwTf3BdJo1Js8bmL5a7B4Z0qZDgjDQwwZNaLns3smVSB995XbHZAW4JvBSuecGR2hIeqcyCTvgZLcaW2wNxu7xgDzzW1v/nyg1fUMoCEvn3/rblXQXcF4aZRbMToQZZyu/m9Mtu5tYpGKMlAhkELKSss7pc+UzvyQ//ApI6XXKM8A/11S0Ro1mwTCaLP9hkalEUyG/aflizhMRYNu+weijhiLaA8dCU8hA00SVJNgB/+sq1sWwmJNSwT08Q+VMBdNUXbPa4kGPln6IPafAVOcRX5iHibZcHvkpOJZYnBgK1jcAl/ZcoRfqWOEf5jFRdftU3mwv9FyV1+iHAAzbnN2ujqulra8RwbhrbSpDG67C/wX+pEXwsUJPawFXX6DlML67hrK0cGgvLVWxaBa+SteyqBRJn4/ECnQLGDTONVO2I2z4o1QcLcsMXdorzEQmuIHyeNx/zS1DUKwWEOwJSZ9aSa7lutmJUUbdO1pZwr65OK/A9NXxSN8ossjSTreBYstAgm/80uAmIWcoAE9waRcV3dkG0wP+eC5HwgXkmPZQi5zfKQ24FqBADd6zekJDQ9QPeJ87DIWo00PXEfNGhI7LhDy89WQEAAQA= minthanhtut@Mins-MacBook-Pro-2.local, state = 2, alwaysAllow = true, lastConnectionTime = 1794809219151, authWindow = 604800000
+11-16 13:06:59.158  1368  7262 D AdbDebuggingManager: Received public key: QAAAAL2mPB9r+wfHpnWGMNsZxFNgZaVilUpulMUUEzH9eNp1MDWlHjsmmzrOX+7GaOygBpu6RpPQAMIEwtAWskrZwWwTf3BdJo1Js8bmL5a7B4Z0qZDgjDQwwZNaLns3smVSB995XbHZAW4JvBSuecGR2hIeqcyCTvgZLcaW2wNxu7xgDzzW1v/nyg1fUMoCEvn3/rblXQXcF4aZRbMToQZZyu/m9Mtu5tYpGKMlAhkELKSss7pc+UzvyQ//ApI6XXKM8A/11S0Ro1mwTCaLP9hkalEUyG/aflizhMRYNu+weijhiLaA8dCU8hA00SVJNgB/+sq1sWwmJNSwT08Q+VMBdNUXbPa4kGPln6IPafAVOcRX5iHibZcHvkpOJZYnBgK1jcAl/ZcoRfqWOEf5jFRdftU3mwv9FyV1+iHAAzbnN2ujqulra8RwbhrbSpDG67C/wX+pEXwsUJPawFXX6DlML67hrK0cGgvLVWxaBa+SteyqBRJn4/ECnQLGDTONVO2I2z4o1QcLcsMXdorzEQmuIHyeNx/zS1DUKwWEOwJSZ9aSa7lutmJUUbdO1pZwr65OK/A9NXxSN8ossjSTreBYstAgm/80uAmIWcoAE9waRcV3dkG0wP+eC5HwgXkmPZQi5zfKQ24FqBADd6zekJDQ9QPeJ87DIWo00PXEfNGhI7LhDy89WQEAAQA= minthanhtut@Mins-MacBook-Pro-2.local
+11-16 13:06:59.160  1368  1548 D AdbDebuggingManager: Logging key QAAAAL2mPB9r+wfHpnWGMNsZxFNgZaVilUpulMUUEzH9eNp1MDWlHjsmmzrOX+7GaOygBpu6RpPQAMIEwtAWskrZwWwTf3BdJo1Js8bmL5a7B4Z0qZDgjDQwwZNaLns3smVSB995XbHZAW4JvBSuecGR2hIeqcyCTvgZLcaW2wNxu7xgDzzW1v/nyg1fUMoCEvn3/rblXQXcF4aZRbMToQZZyu/m9Mtu5tYpGKMlAhkELKSss7pc+UzvyQ//ApI6XXKM8A/11S0Ro1mwTCaLP9hkalEUyG/aflizhMRYNu+weijhiLaA8dCU8hA00SVJNgB/+sq1sWwmJNSwT08Q+VMBdNUXbPa4kGPln6IPafAVOcRX5iHibZcHvkpOJZYnBgK1jcAl/ZcoRfqWOEf5jFRdftU3mwv9FyV1+iHAAzbnN2ujqulra8RwbhrbSpDG67C/wX+pEXwsUJPawFXX6DlML67hrK0cGgvLVWxaBa+SteyqBRJn4/ECnQLGDTONVO2I2z4o1QcLcsMXdorzEQmuIHyeNx/zS1DUKwWEOwJSZ9aSa7lutmJUUbdO1pZwr65OK/A9NXxSN8ossjSTreBYstAgm/80uAmIWcoAE9waRcV3dkG0wP+eC5HwgXkmPZQi5zfKQ24FqBADd6zekJDQ9QPeJ87DIWo00PXEfNGhI7LhDy89WQEAAQA= minthanhtut@Mins-MacBook-Pro-2.local, state = 1, alwaysAllow = false, lastConnectionTime = 1794809219151, authWindow = 604800000
+11-16 13:07:02.514  1368  1617 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:72
+11-16 13:10:13.745  1368  1618 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:75
+11-16 13:10:15.154  1368  2724 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:78
+11-16 13:10:17.547  1368  1617 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:81
+11-16 13:10:47.757  1368  3047 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:84
+11-16 13:11:08.427  1368  2724 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:87
+11-16 13:11:08.811  1368  1618 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:90
+11-16 13:30:05.003  1368  1618 W UsbDeviceManager: Ignore missing legacy kernel path in bugreport dump: kernel function list:/sys/class/android_usb/android0/functions
+--------- beginning of main
+11-16 13:31:20.139  7338  7877 I adbd    : USB event: FUNCTIONFS_DISABLE
+11-16 13:31:20.140  7338  7878 I adbd    : UsbFfs: connection terminated: read 8 failed with error Cannot send after transport endpoint shutdown
+11-16 13:31:20.141  7338  7338 I adbd    : UsbFfs: offline
+11-16 13:31:20.141  7338  7338 I adbd    : ADB disconnect
+11-16 13:31:20.141  7338  7338 I adbd    : destroying transport UsbFfs
+11-16 13:31:20.141  7338  7338 I adbd    : UsbFfsConnection being destroyed
+11-16 13:31:20.304  7338  7342 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+11-16 13:31:20.309  7338  7342 I adbd    : UsbFfsConnection constructed
+11-16 13:31:20.311  7338  8031 I adbd    : UsbFfs-monitor thread spawned
+11-16 13:31:20.321  7338  8031 I adbd    : USB event: FUNCTIONFS_BIND
+11-16 13:31:23.145  1368  1548 I UsbDeviceManager: Setting USB config to 
+11-16 13:31:23.153  1368  1548 W AdbDebuggingManager: Denying adb confirmation
+11-16 13:31:23.154  7338  7341 I adbd    : adbd_auth: received packet: NO
+11-16 13:31:23.154  7338  7341 I adbd    : adbd_auth: prompting user for adb authentication
+11-16 13:31:23.154  7338  7341 I adbd    : adbd_auth: marking framework writable
+11-16 13:31:23.206  7338  8031 I adbd    : USB event: FUNCTIONFS_UNBIND
+11-16 13:31:23.206  7338  8031 I adbd    : UsbFfs: connection terminated: monitor thread finished
+11-16 13:31:23.207  7338  7338 I adbd    : UsbFfs: already offline
+11-16 13:31:23.207  7338  7338 I adbd    : destroying transport UsbFfs
+11-16 13:31:23.207  7338  7338 I adbd    : UsbFfsConnection being destroyed
+11-16 13:31:23.254  1368  1548 W AdbDebuggingManager: Denying adb confirmation
+11-16 13:31:23.254  7338  7341 I adbd    : adbd_auth: received packet: NO
+11-16 13:31:23.254  7338  7341 I adbd    : adbd_auth: prompting user for adb authentication
+11-16 13:31:23.254  7338  7341 I adbd    : adbd_auth: marking framework writable
+11-16 13:31:23.266  7338  7342 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+11-16 13:31:23.267  7338  7342 I adbd    : UsbFfsConnection constructed
+11-16 13:31:23.268  7338  8037 I adbd    : UsbFfs-monitor thread spawned
+11-16 13:31:23.370  7338  8037 I adbd    : USB event: FUNCTIONFS_BIND
+11-16 13:31:23.371  1368  3683 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:1 ,status:0 ,transactionId:95
+11-16 13:31:23.371  1368  3683 I UsbDeviceManager: notifyCurrentFunction request:10 status:0
+11-16 13:31:25.143  7338  7341 I adbd    : adbd_auth: received packet: OK
+11-16 13:31:25.143  7338  7341 I adbd    : adb client 16 authorized
+11-16 13:31:25.143  7338  7338 W adbd    : transport_from_callback_arg found already destructed transport
+11-16 13:31:25.143  7338  7338 E adbd    : authorization received for deleted transport (16), ignoring
+11-16 13:31:25.144  7338  7341 I adbd    : adbd_auth: prompting user for adb authentication
+11-16 13:31:25.144  7338  7341 I adbd    : adbd_auth: marking framework writable
+11-16 13:31:26.704  7338  7341 I adbd    : adbd_auth: received packet: OK
+11-16 13:31:26.704  7338  7341 I adbd    : adb client 17 authorized
+11-16 13:31:26.704  7338  7338 W adbd    : transport_from_callback_arg found already destructed transport
+11-16 13:31:26.704  7338  7338 E adbd    : authorization received for deleted transport (17), ignoring
+11-16 13:31:26.705  7338  7341 I adbd    : adbd_auth: no prompts to send
+11-16 13:31:27.906  7338  8037 I adbd    : USB event: FUNCTIONFS_ENABLE
+11-16 13:31:27.906  7338  8070 I adbd    : UsbFfs-worker thread spawned
+11-16 13:31:27.913  1368  3683 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:99
+11-16 13:31:28.458  7338  7338 I adbd    : UsbFfs: already offline
+11-16 13:31:28.458  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:31:28.462  7338  7338 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-16 13:31:28.463  7338  7338 I adbd    : adb client authorized
+11-16 13:31:28.649  1368  1548 I UsbDeviceManager: Setting USB config to mtp
+11-16 13:31:28.655  7338  8037 I adbd    : USB event: FUNCTIONFS_DISABLE
+11-16 13:31:28.656  7338  8070 I adbd    : UsbFfs: connection terminated: read 34 failed with error Cannot send after transport endpoint shutdown
+11-16 13:31:28.656  7338  7338 I adbd    : UsbFfs: offline
+11-16 13:31:28.657  7338  7338 I adbd    : destroying transport UsbFfs
+11-16 13:31:28.657  7338  7338 I adbd    : UsbFfsConnection being destroyed
+11-16 13:31:28.826  7338  7342 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+11-16 13:31:28.827  7338  7342 I adbd    : UsbFfsConnection constructed
+11-16 13:31:28.828  7338  8087 I adbd    : UsbFfs-monitor thread spawned
+11-16 13:31:28.836  7338  8087 I adbd    : USB event: FUNCTIONFS_BIND
+11-16 13:31:28.838  1368  2763 I UsbDeviceManager: Usb setCurrentUsbFunctionsCb ,functions:5 ,status:0 ,transactionId:1007
+11-16 13:31:28.838  1368  2763 I UsbDeviceManager: notifyCurrentFunction request:11 status:0
+11-16 13:31:29.063  7338  8087 I adbd    : USB event: FUNCTIONFS_ENABLE
+11-16 13:31:29.063  7338  8088 I adbd    : UsbFfs-worker thread spawned
+11-16 13:31:29.089  1368  3047 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:102
+11-16 13:31:29.463  7338  7338 I adbd    : UsbFfs: already offline
+11-16 13:31:29.463  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:31:29.465  7338  7338 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-16 13:31:29.467  7338  7338 I adbd    : adb client authorized
+11-16 13:32:25.872  7338  8087 I adbd    : USB event: FUNCTIONFS_SUSPEND
+11-16 13:32:48.995  1368  1618 W UsbDeviceManager: Ignore missing legacy kernel path in bugreport dump: kernel function list:/sys/class/android_usb/android0/functions
+11-16 13:33:52.505  7338  8088 I adbd    : UsbFfs: connection terminated: read 122 failed with error Cannot send after transport endpoint shutdown
+11-16 13:33:52.506  7338  7338 I adbd    : UsbFfs: offline
+11-16 13:33:52.506  7338  8087 I adbd    : USB event: FUNCTIONFS_DISABLE
+11-16 13:33:52.506  7338  7338 I adbd    : destroying transport UsbFfs
+11-16 13:33:52.506  7338  7338 I adbd    : UsbFfsConnection being destroyed
+11-16 13:33:52.596  1368  1618 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:106
+11-16 13:33:52.674  7338  7342 I adbd    : opening control endpoint /dev/usb-ffs/adb/ep0
+11-16 13:33:52.677  7338  7342 I adbd    : UsbFfsConnection constructed
+11-16 13:33:52.678  7338  8248 I adbd    : UsbFfs-monitor thread spawned
+11-16 13:33:52.688  7338  8248 I adbd    : USB event: FUNCTIONFS_BIND
+11-16 13:33:52.946  7338  8248 I adbd    : USB event: FUNCTIONFS_ENABLE
+11-16 13:33:52.947  7338  8249 I adbd    : UsbFfs-worker thread spawned
+11-16 13:33:52.963  1368  2724 I UsbDeviceManager: getUsbSpeedCb speed:2 ,transactionId:109
+11-16 13:33:53.202  7338  7338 I adbd    : UsbFfs: already offline
+11-16 13:33:53.202  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:33:54.208  7338  7338 I adbd    : UsbFfs: offline
+11-16 13:33:54.209  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:33:54.211  7338  7338 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-16 13:33:54.213  7338  7338 E adbd    : Invalid base64 key 
+11-16 13:33:54.213  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:33:54.215  7338  7338 I adbd    : prompting user to authorize key
+11-16 13:33:54.215  7338  7338 I adbd    : adbd_auth: sending prompt with id 20
+11-16 13:33:54.215  7338  7338 I adbd    : adbd_auth: prompting user for adb authentication
+11-16 13:33:54.215  7338  7341 I adbd    : adbd_auth: marking framework writable
+11-16 13:35:24.020  1368  1548 W AdbDebuggingManager: Denying adb confirmation
+11-16 13:35:24.021  7338  7341 I adbd    : adbd_auth: received packet: NO
+11-16 13:35:24.021  7338  7341 I adbd    : adbd_auth: no prompts to send
+11-16 13:35:24.709  7338  7338 I adbd    : UsbFfs: offline
+11-16 13:35:24.710  7338  7338 I adbd    : ADB disconnect
+11-16 13:35:24.710  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:35:25.714  7338  7338 I adbd    : UsbFfs: offline
+11-16 13:35:25.715  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:35:25.717  7338  7338 I adbd    : adbd_auth: loading keys from /data/misc/adb/adb_keys
+11-16 13:35:25.719  7338  7338 E adbd    : Invalid base64 key 
+11-16 13:35:25.719  7338  7338 I adbd    : Calling send_auth_request...
+11-16 13:35:25.721  7338  7338 I adbd    : prompting user to authorize key
+11-16 13:35:25.721  7338  7338 I adbd    : adbd_auth: sending prompt with id 21
+11-16 13:35:25.721  7338  7338 I adbd    : adbd_auth: prompting user for adb authentication
+11-16 13:35:25.721  7338  7341 I adbd    : adbd_auth: marking framework writable
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: Cannot read system keys
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: java.io.FileNotFoundException: /adb_keys: open failed: ENOENT (No such file or directory)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at libcore.io.IoBridge.open(IoBridge.java:574)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at java.io.FileInputStream.<init>(FileInputStream.java:179)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.os.FileUtils.readTextFile(FileUtils.java:743)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at com.android.server.adb.AdbDebuggingManager.dump(AdbDebuggingManager.java:1828)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at com.android.server.adb.AdbService.dump(AdbService.java:604)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.os.Binder.doDump(Binder.java:1166)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.os.Binder.dump(Binder.java:1156)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.os.Binder.onTransact(Binder.java:1022)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.debug.IAdbManager$Stub.onTransact(IAdbManager.java:358)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.os.Binder.execTransactInternal(Binder.java:1505)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at android.os.Binder.execTransact(Binder.java:1444)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: Caused by: android.system.ErrnoException: open failed: ENOENT (No such file or directory)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at libcore.io.Linux.open(Native Method)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at libcore.io.ForwardingOs.open(ForwardingOs.java:563)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at libcore.io.BlockGuardOs.open(BlockGuardOs.java:274)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	at libcore.io.IoBridge.open(IoBridge.java:560)
+11-16 13:35:40.175  1368  2975 I AdbDebuggingManager: 	... 10 more
+11-16 13:35:46.417  7338  8248 I adbd    : USB event: FUNCTIONFS_SUSPEND
+11-16 13:36:05.741  7338  7341 I adbd    : adbd_auth: received packet: OK
+11-16 13:36:05.741  7338  7341 I adbd    : adb client 21 authorized
+11-16 13:36:05.741  7338  7341 I adbd    : adbd_auth: no prompts to send
+11-16 13:36:05.741  7338  7338 I adbd    : adb client authorized

@@ -1,0 +1,8 @@
+{
+  "phone_IO": false,
+  "all_checks_pass": false,
+  "flash_ready": false,
+  "live_identity_and_snapshot_gate_checked": false,
+  "scope": "Offline artifact coherence; no claim of live device state or camera success",
+  "error": "Missing final image: system"
+}

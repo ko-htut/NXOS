@@ -1,0 +1,401 @@
+--------- beginning of main
+11-16 23:30:14.401  6882  6882 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10130/pid_6882
+11-16 23:30:14.412  6882  6882 I Zygote  : Process 6882 created for com.mediatek.camera
+11-16 23:30:14.412  6882  6882 I mediatek.camera: Using generational CollectorTypeCC GC.
+11-16 23:30:14.426  6882  6882 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 23:30:14.446  6882  6882 D CompatChangeReporter: Compat change id reported: 242716250; UID 10130; state: ENABLED
+11-16 23:30:14.458  6882  6882 D nativeloader: Configuring clns-9 for other apk /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64:/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/com.mediatek.camera
+--------- beginning of system
+11-16 23:30:14.461  6882  6882 E LoadedApk: Unable to instantiate appComponentFactory
+11-16 23:30:14.461  6882  6882 E LoadedApk: java.lang.ClassNotFoundException: Didn't find class "com.mediatek.camera.Camera" on path: DexPathList[[zip file "/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk"],nativeLibraryDirectories=[/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64, /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk!/lib/arm64-v8a, /system/lib64, /system/system_ext/lib64]]
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.LoadedApk.createAppFactory(LoadedApk.java:299)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1169)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1265)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.LoadedApk.getResourcesInner(LoadedApk.java:1547)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.LoadedApk.getResources(LoadedApk.java:1525)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3876)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3866)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8218)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2775)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.os.Looper.loop(Looper.java:398)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at android.app.ActivityThread.main(ActivityThread.java:9569)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at java.lang.reflect.Method.invoke(Native Method)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-16 23:30:14.461  6882  6882 E LoadedApk: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:918)
+11-16 23:30:14.467  6882  6882 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.mediatek.camera/cache
+11-16 23:30:14.468  6882  6882 V GraphicsEnvironment: Currently set values for:
+11-16 23:30:14.468  6882  6882 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 23:30:14.468  6882  6882 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 23:30:14.468  6882  6882 V GraphicsEnvironment: com.mediatek.camera is not listed in per-application setting
+11-16 23:30:14.469  6882  6882 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 23:30:14.469  6882  6882 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 23:30:14.479  6882  6882 W libc    : Access denied finding property "vendor.APP.CpuBoostFreq.cluster0"
+11-16 23:30:14.479  6882  6882 W libc    : Access denied finding property "vendor.APP.CpuBoostFreq.cluster1"
+11-16 23:30:14.479  6882  6882 W libc    : Access denied finding property "vendor.APP.CpuBoostFreq.duration"
+11-16 23:30:14.480  6882  6882 I CamAp_LogUtil: getPersistLevelFromProperty: -1
+11-16 23:30:14.480  6882  6882 I CamAp_CpuBoost:  set Capture CPU Boost Freqency (kHz) cluster 0/1: 2000000/500000 , duration(ms): 50
+11-16 23:30:14.489  6882  6882 I CamAp_DisableCameraReceiver: [writeToBootCompleteSp] sharedPreference write succeed = true, time is 1794846614489
+11-16 23:30:14.490  6882  6882 I CamAp_DisableCameraReceiver: [isCameraFeatureSupported] is camera feature supported true
+11-16 23:30:14.490  6882  6882 I CamAp_DisableCameraReceiver: [chooseOperation]  elapsedTime: 0
+11-16 23:30:14.492  6882  6882 I CamAp_DisableCameraReceiver: number of camera: 2
+11-16 23:30:14.492  6882  6882 I CamAp_DisableCameraReceiver: [chooseOperation] Camera found
+11-16 23:30:14.493  6882  6882 I CamAp_DisableCameraReceiver: [isLowRam]false
+11-16 23:30:14.494  6882  6898 I CamAp_CameraApiHelper: [createDeviceSpec]+
+11-16 23:30:14.494  6882  6898 I CameraManagerGlobal: Connecting to camera service
+11-16 23:30:14.497  6882  6900 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 23:30:14.498  6882  6900 D vulkan  : searching for layers in '/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64'
+11-16 23:30:14.499  6882  6900 D vulkan  : searching for layers in '/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk!/lib/arm64-v8a'
+11-16 23:30:14.506  6882  6900 D MMUD    : mtk_memory_debug_init com.mediatek.camera 0xb40000768bc7e5d0
+11-16 23:30:14.511  6882  6882 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+11-16 23:30:14.517  6882  6882 I CamAp_QuickActivity: onCreate()
+11-16 23:30:14.518  6882  6882 D CamAp_QuickActivity: [  0.000ms][BEGIN] onCreate
+11-16 23:30:14.518  6882  6882 W libc    : Access denied finding property "vendor.debug.camap.performance"
+11-16 23:30:14.520  6882  6898 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 23:30:14.521  6882  6882 D nativeloader: Load /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64/libbcr.so using class loader ns clns-9 (caller=/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk): ok
+11-16 23:30:14.521  6882  6882 E BRSA    : RSA OnLoad
+11-16 23:30:14.521  6882  6882 E JHL     : Entering JNI_OnLoad ,ׇ�Ps
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH found class : com/bingcoo/BCR
+11-16 23:30:14.521  6882  6882 E mediatek.camera: ----- class 'Lcom/bingcoo/BCR;' cl=0x2010558 -----
+11-16 23:30:14.521  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.521  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.521  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.521  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.521  6882  6882 E mediatek.camera:      0: void com.bingcoo.BCR.<clinit>()
+11-16 23:30:14.521  6882  6882 E mediatek.camera:      1: int com.bingcoo.BCR.Bell(int)
+11-16 23:30:14.521  6882  6882 E mediatek.camera:      2: int com.bingcoo.BCR.ExistD(java.lang.String)
+11-16 23:30:14.521  6882  6882 E mediatek.camera:      3: int com.bingcoo.BCR.Smell(java.lang.String, java.lang.String)
+11-16 23:30:14.521  6882  6882 E mediatek.camera:      4: int com.bingcoo.BCR.Taste(java.lang.String)
+11-16 23:30:14.521  6882  6882 E mediatek.camera: Failed to register native method com.bingcoo.BCR.Save()I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH RegFunc: Save = 0
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH RegFunc: Taste = 1
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH RegFunc: Smell = 1
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH RegFunc: Bell = 1
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH RegFunc: ExistD = 1
+11-16 23:30:14.521  6882  6882 E JHL     : JNILH Reg: 4 / 5
+11-16 23:30:14.523  6882  6898 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 23:30:14.526  6882  6882 D nativeloader: Load /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64/libcrfaceV4.so using class loader ns clns-9 (caller=/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk): ok
+11-16 23:30:14.528  6882  6898 D CamAp_DeviceDescription: [storeCameraCharacKeys] TRACKING_AF_SUPPORT
+11-16 23:30:14.528  6882  6882 D nativeloader: Load /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64/libgmgl.so using class loader ns clns-9 (caller=/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk): ok
+11-16 23:30:14.529  6882  6882 V CLOG    : JNILH found class : com/gm/Monkey
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: CallSys = 1
+11-16 23:30:14.529  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.529  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.Call(Ljava/lang/String;)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: Call = 0
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushInt = 1
+11-16 23:30:14.529  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.529  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.PushFloat(D)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushFloat = 0
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushArrayByte = 1
+11-16 23:30:14.529  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.529  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.PushArrayShort([S)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushArrayShort = 0
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushArrayInt = 1
+11-16 23:30:14.529  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.529  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.PushArrayFloat([F)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushArrayFloat = 0
+11-16 23:30:14.529  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.529  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.PushBMP(Landroid/graphics/Bitmap;)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushBMP = 0
+11-16 23:30:14.529  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.529  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.529  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.529  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.PushString(Ljava/lang/String;)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushString = 0
+11-16 23:30:14.529  6882  6882 D CLOG    : JNILH RegFunc: PushObj = 1
+11-16 23:30:14.530  6882  6882 E mediatek.camera: ----- class 'Lcom/gm/Monkey;' cl=0x2010558 -----
+11-16 23:30:14.530  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.530  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.530  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.530  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      0: void com.gm.Monkey.<clinit>()
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      1: int com.gm.Monkey.CallSys(int, int)
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      2: int com.gm.Monkey.DestroyGM()
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      3: int com.gm.Monkey.InitGM(android.content.res.AssetManager, android.content.Context)
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      4: int com.gm.Monkey.PushArrayByte(byte[])
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      5: int com.gm.Monkey.PushArrayInt(int[])
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      6: int com.gm.Monkey.PushInt(long)
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      7: int com.gm.Monkey.PushObj(java.lang.Object)
+11-16 23:30:14.530  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.530  6882  6882 E mediatek.camera:      0: static com.gm.Monkey$MkHelper com.gm.Monkey.helper
+11-16 23:30:14.530  6882  6882 E mediatek.camera: Failed to register native method com.gm.Monkey.GetResult()[Ljava/lang/Object; in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.530  6882  6882 D CLOG    : JNILH RegFunc: GetResult = 0
+11-16 23:30:14.530  6882  6882 V CLOG    : JNILH Reg: 5 / 12
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]android.control.videoStabilizationMode
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.hdrfeature.hdrMode
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.eismode
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.previeweis
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.hdr10
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.pipDevices
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.postviewsize
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.zsl.mode
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.ispMetaEnable
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.singleYuvNr.mode
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.raw10.convertfmt
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.prerelease
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.imagereaderid
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.initrequest
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.proprietaryRequest
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.aovMode
+11-16 23:30:14.531  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.pipelineConfig
+11-16 23:30:14.532  6882  6882 D libMEOW : meow reload base cfg path: na
+11-16 23:30:14.532  6882  6882 D libMEOW : meow reload overlay cfg path: na
+11-16 23:30:14.534  6882  6882 E QT      : [QT]file does not exist
+11-16 23:30:14.534  6882  6882 D libMEOW : applied 1 plugins for [com.mediatek.camera]:
+11-16 23:30:14.534  6882  6882 D libMEOW :   plugin 1: [libMEOW_gift.so]:
+11-16 23:30:14.535  6882  6882 D nativeloader: Load /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64/libglf.so using class loader ns clns-9 (caller=/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk): ok
+11-16 23:30:14.536  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/GLFunc;' cl=0x2010558 -----
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      0: void com.sc.util.GLFunc.<clinit>()
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      1: java.lang.String com.sc.util.GLFunc.AnalyseShader(java.lang.String)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      2: int com.sc.util.GLFunc.CurveCmd(int, int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      3: int com.sc.util.GLFunc.CurveModify(int, int, int, float[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      4: int com.sc.util.GLFunc.GetPixelSize(int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      5: int com.sc.util.GLFunc.MatrixOperate2(int, float[], int, float[], int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      6: int com.sc.util.GLFunc.MatrixOperate3(int, float[], int, float[], int, float[], int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      7: int com.sc.util.GLFunc.SetParam(java.lang.String, float[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      8: int com.sc.util.GLFunc.TxuClear(int[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      9: int com.sc.util.GLFunc.TxuSubImage2D(byte[], int[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      0: static int[] com.sc.util.GLFunc.pxsize
+11-16 23:30:14.536  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.GLFunc.TxuSubImage2D(Landroid/graphics/Bitmap;[I)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.536  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/GLFunc;' cl=0x2010558 -----
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   objectSize=164 (160 from super)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      0: void com.sc.util.GLFunc.<clinit>()
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      1: java.lang.String com.sc.util.GLFunc.AnalyseShader(java.lang.String)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      2: int com.sc.util.GLFunc.CurveCmd(int, int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      3: int com.sc.util.GLFunc.CurveModify(int, int, int, float[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      4: int com.sc.util.GLFunc.GetPixelSize(int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      5: int com.sc.util.GLFunc.MatrixOperate2(int, float[], int, float[], int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      6: int com.sc.util.GLFunc.MatrixOperate3(int, float[], int, float[], int, float[], int)
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      7: int com.sc.util.GLFunc.SetParam(java.lang.String, float[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      8: int com.sc.util.GLFunc.TxuClear(int[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      9: int com.sc.util.GLFunc.TxuSubImage2D(byte[], int[])
+11-16 23:30:14.536  6882  6882 E mediatek.camera:   fields (1 entries):
+11-16 23:30:14.536  6882  6882 E mediatek.camera:      0: static int[] com.sc.util.GLFunc.pxsize
+11-16 23:30:14.536  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.GLFunc.FixFontImage(Landroid/graphics/Bitmap;[I)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.538  6882  6882 D nativeloader: Load /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/lib/arm64/libbcco.so using class loader ns clns-9 (caller=/data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk): ok
+11-16 23:30:14.539  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2010558 -----
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.BcCoder.SetParamInt(Ljava/lang/String;[I)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.539  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2010558 -----
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.BcCoder.DecodeAB([BLandroid/graphics/Bitmap;[I)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.539  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2010558 -----
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.BcCoder.EncodeBA(Landroid/graphics/Bitmap;[I)[B in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.539  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2010558 -----
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.BcCoder.ExifGetData(III)[B in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.539  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2010558 -----
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.BcCoder.ExifSetData(III[B)I in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.539  6882  6882 E mediatek.camera: ----- class 'Lcom/sc/util/BcCoder;' cl=0x2010558 -----
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   objectSize=160 (160 from super)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   access=0x0000.0001
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:   vtable (0 entries, 11 in super):
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      0: void com.sc.util.BcCoder.<clinit>()
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      1: byte[] com.sc.util.BcCoder.DecodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      2: byte[] com.sc.util.BcCoder.EncodeAA(byte[], int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      3: int com.sc.util.BcCoder.ExifPush(int, byte[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      4: int com.sc.util.BcCoder.ExifSetTag(int, int, java.lang.String)
+11-16 23:30:14.539  6882  6882 E mediatek.camera:      5: int[] com.sc.util.BcCoder.QueryBInt(byte[], java.lang.String, int[])
+11-16 23:30:14.539  6882  6882 E mediatek.camera: Failed to register native method com.sc.util.BcCoder.ExifGetTag(II)Ljava/lang/String; in /data/app/~~RKcPkCtKCLwHLlbirnUqPQ==/com.mediatek.camera-nL6oEL11Ocs9KX3HwysRig==/base.apk
+11-16 23:30:14.539  6882  6882 I NXOemEngines: Original five JNI classes loaded
+11-16 23:30:14.541  6882  6898 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 23:30:14.546  6882  6898 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 23:30:14.551  6882  6898 D CamAp_DeviceDescription: [storeCameraCharacKeys] TRACKING_AF_SUPPORT
+11-16 23:30:14.553  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]android.control.videoStabilizationMode
+11-16 23:30:14.553  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.hdrfeature.hdrMode
+11-16 23:30:14.553  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.eismode
+11-16 23:30:14.553  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.previeweis
+11-16 23:30:14.553  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.hdr10
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.pipDevices
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.postviewsize
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.zsl.mode
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.ispMetaEnable
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.singleYuvNr.mode
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.raw10.convertfmt
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.prerelease
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.imagereaderid
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.initrequest
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.proprietaryRequest
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.aovMode
+11-16 23:30:14.554  6882  6898 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.pipelineConfig
+11-16 23:30:14.555  6882  6882 D CamAp_QuickActivity: [ 37.823ms]  [END] onCreate
+11-16 23:30:14.558  6882  6898 I CamAp_CameraApiHelper: [createDeviceSpec]- context: android.app.ReceiverRestrictedContext@21dff36, default api:API2, deviceDescriptionMap:{0=com.mediatek.camera.common.loader.DeviceDescription@44c4e37, 1=com.mediatek.camera.common.loader.DeviceDescription@9dc3fa4} cameraNum 2
+11-16 23:30:14.559  6882  6898 D CamAp_FeatureLoader: [  0.000ms][BEGIN] Build-in Loading
+11-16 23:30:14.562  6882  6898 W libc    : Access denied finding property "ro.vendor.mtk_heif_capture_support"
+11-16 23:30:14.563  6882  6898 D CamAp_FeatureLoader: [  4.423ms]  [END] Build-in Loading
+11-16 23:30:14.566  6882  6882 I CamAp_QuickActivity: onStart()
+11-16 23:30:14.566  6882  6882 D CamAp_QuickActivity: [  0.000ms][BEGIN] onStart
+11-16 23:30:14.567  6882  6882 D CamAp_QuickActivity: [  1.153ms]  [END] onStart
+11-16 23:30:14.573  6882  6882 I CamAp_QuickActivity: onResume()
+11-16 23:30:14.573  6882  6882 D CamAp_QuickActivity: [  0.000ms][BEGIN] onResume
+11-16 23:30:14.574  6882  6882 D CamAp_CameraUtil: isServiceRun service name = com.mediatek.camera.CameraAppService is run false
+11-16 23:30:14.579  6882  6882 D CamAp_QuickActivity: isKeyguardLocked = true
+11-16 23:30:14.580  6882  6882 D CamAp_QuickActivity: isKeyguardSecure = false
+11-16 23:30:14.580  6882  6882 D CamAp_QuickActivity: onResume() --> postDelayed(mOnResumeTasks,15)
+11-16 23:30:14.587  6882  6882 D CamAp_QuickActivity: [ 13.746ms]  [END] onResume
+11-16 23:30:14.594  6882  6882 W HWUI    : Unknown dataspace 0
+11-16 23:30:14.599  6882  6882 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+11-16 23:30:14.607  6882  6882 I CamAp_QuickActivity: onPause()
+11-16 23:30:14.607  6882  6907 D MMUD    : get_leak_baseline 3246391296
+11-16 23:30:14.607  6882  6882 D CamAp_QuickActivity: [  0.000ms][BEGIN] onPause
+11-16 23:30:14.607  6882  6882 D CamAp_QuickActivity: [  0.481ms]  [END] onPause
+11-16 23:30:14.609  6882  6882 I CamAp_CameraAppService: [onCreate]
+11-16 23:30:14.610  6882  6882 I CamAp_CameraAppService: [onStartCommand]
+11-16 23:30:14.610  6882  6898 D CompatChangeReporter: Compat change id reported: 236825255; UID 10130; state: ENABLED
+11-16 23:30:14.610  6882  6898 I Surface : Creating surface for consumer unnamed-6882-0 with slotExpansion=1 for 64 slots
+11-16 23:30:14.610  6882  6898 I Surface : Creating surface for consumer ImageReader-1x1f21m1-6882-0 with slotExpansion=1 for 64 slots
+11-16 23:30:14.610  6882  6898 E ConsumerBase: [ImageReader-1x1f21m1-6882-0] abandonLocked: ConsumerBase is abandoned!
+11-16 23:30:14.618  6882  6882 D VRI[CameraLauncher]: WindowInsets changed: 540x1110 statusBars:[0,43,0,0] mandatorySystemGestures:[0,43,0,54] 
+11-16 23:30:14.618  6882  6882 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@5a3e588
+11-16 23:30:14.621  6882  6931 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@5a3e588
+11-16 23:30:14.627  6882  6882 I Surface : Creating surface for consumer unnamed-6882-1 with slotExpansion=1 for 64 slots
+11-16 23:30:14.629  6882  6882 I Surface : Creating surface for consumer VRI[CameraLauncher]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 23:30:14.635  6882  6900 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+11-16 23:30:14.677  6882  6882 D VRI[CameraLauncher]: visibilityChanged oldVisibility=true newVisibility=false
+11-16 23:30:14.680  6882  6882 I CamAp_QuickActivity: onStop()
+11-16 23:30:14.680  6882  6882 D CamAp_QuickActivity: [  0.000ms][BEGIN] onStop
+11-16 23:30:14.681  6882  6882 D CamAp_QuickActivity: [  0.817ms]  [END] onStop

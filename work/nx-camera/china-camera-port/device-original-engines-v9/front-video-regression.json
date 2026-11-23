@@ -1,0 +1,16 @@
+{
+  "time": 1794846959.4900851,
+  "lens": "front",
+  "active": "\n[\n(Camera ID: 1, Cost: 100, PID: 7225, Score: 0, State: 2User Id: 0, Client Package Name: com.mediatek.camera, Conflicting Client Devices: {2, })\n]\n",
+  "before": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100\nRow: 1 _id=36, _size=12971606, is_pending=0, width=1280, height=720, duration=11087\nRow: 2 _id=37, _size=2241571, is_pending=0, width=1280, height=720, duration=1652\nRow: 3 _id=43, _size=13128684, is_pending=0, width=1920, height=1080, duration=5171",
+  "recording_timer": [
+    "00:04"
+  ],
+  "stop_control": "video_stop_shutter",
+  "after": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100\nRow: 1 _id=36, _size=12971606, is_pending=0, width=1280, height=720, duration=11087\nRow: 2 _id=37, _size=2241571, is_pending=0, width=1280, height=720, duration=1652\nRow: 3 _id=43, _size=13128684, is_pending=0, width=1920, height=1080, duration=5171\nRow: 4 _id=44, _size=6124406, is_pending=0, width=1280, height=720, duration=5054",
+  "new_ids": [
+    "44"
+  ],
+  "idle_after_stop": true,
+  "pid": "7225"
+}

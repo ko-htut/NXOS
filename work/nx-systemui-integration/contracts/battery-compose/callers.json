@@ -1,0 +1,37 @@
+[
+  {
+    "class": "Lcom/android/systemui/keyguard/ui/composable/elements/StatusBarElementProviderKt;",
+    "method": "SystemStatusIconsContainer",
+    "instruction": "27ce94: 7152 3ca8 59c3                         |019a: invoke-static {v9, v5, v3, v12, v2}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt;.UnifiedBattery:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V // method@a83c"
+  },
+  {
+    "class": "Lcom/android/systemui/shade/ShadeHeaderController$$ExternalSyntheticLambda0;",
+    "method": "invoke",
+    "instruction": "46fcbe: 770a 2aa8 0800                         |0093: invoke-static/range {v8, v9, v10, v11, v12, v13, v14, v15, v16, v17}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt;.BatteryWithEstimate-FU0evQE:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel$Factory;Lkotlin/jvm/functions/Function0;JZLandroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V // method@a82a"
+  },
+  {
+    "class": "Lcom/android/systemui/shade/ui/composable/ShadeHeaderKt;",
+    "method": "BatteryInfo-FHprtrg",
+    "instruction": "48200e: 770a 2aa8 0100                         |020f: invoke-static/range {v1, v2, v3, v4, v5, v6, v7, v8, v9, v10}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt;.BatteryWithEstimate-FU0evQE:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel$Factory;Lkotlin/jvm/functions/Function0;JZLandroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V // method@a82a"
+  },
+  {
+    "class": "Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt$$ExternalSyntheticLambda1;",
+    "method": "invoke",
+    "instruction": "58741c: 770a 2aa8 0000                         |001e: invoke-static/range {v0, v1, v2, v3, v4, v5, v6, v7, v8, v9}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt;.BatteryWithEstimate-FU0evQE:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel$Factory;Lkotlin/jvm/functions/Function0;JZLandroidx/compose/ui/Modifier;ZLandroidx/compose/runtime/Composer;II)V // method@a82a"
+  },
+  {
+    "class": "Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/BatteryWithEstimateKt;",
+    "method": "BatteryWithEstimate-FU0evQE",
+    "instruction": "58770e: 7157 3ca8 18b3                         |016b: invoke-static {v8, v1, v3, v11, v7}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt;.UnifiedBattery:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V // method@a83c"
+  },
+  {
+    "class": "Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt$$ExternalSyntheticLambda5;",
+    "method": "invoke",
+    "instruction": "588186: 7154 3ca8 2053                         |0039: invoke-static {v0, v2, v3, v5, v4}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt;.UnifiedBattery:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V // method@a83c"
+  },
+  {
+    "class": "Lcom/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRootKt;",
+    "method": "SystemStatusIconsContainer",
+    "instruction": "5c59f4: 7153 3ca8 4852                         |0168: invoke-static {v8, v4, v2, v5, v3}, Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt;.UnifiedBattery:(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V // method@a83c"
+  }
+]

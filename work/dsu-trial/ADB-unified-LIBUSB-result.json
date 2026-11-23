@@ -1,0 +1,41 @@
+{
+  "time_utc": "2026-11-16T06:56:14.773618+00:00",
+  "reason": "Avoid two ADB servers contending for phone USB; use LIBUSB on normal5037",
+  "commands": [
+    {
+      "action": "inspect_forwards",
+      "port": "5038",
+      "code": 0,
+      "stdout": "\n",
+      "stderr": ""
+    },
+    {
+      "action": "inspect_forwards",
+      "port": "5037",
+      "code": 0,
+      "stdout": "\n",
+      "stderr": ""
+    },
+    {
+      "action": "stop_server",
+      "port": "5038",
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "action": "stop_server",
+      "port": "5037",
+      "code": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "action": "start_LIBUSB5037",
+      "code": 0,
+      "stdout": "",
+      "stderr": "* daemon not running; starting now at tcp:5037\n* daemon started successfully\n"
+    }
+  ],
+  "status": "usb_backend: NATIVE\nmdns_backend: LIBADBMDNS\nversion: \"37.0.1\"\nbuild: \"15733141\"\nexecutable_absolute_path: \"/Users/minthanhtut/Library/Android/sdk/platform-tools/adb\"\nlog_absolute_path: \"/var/folders/dv/0707wbnn2pj43py4lz8fx1j80000gn/T//adb.501.log\"\nos: \"Darwin 27.2.0 (arm64)\"\ntrace_level: \"\"\nburst_mode: false\nmdns_enabled: true\nkeystore_path: \"/Users/minthanhtut/.android/adbkey\"\nknown_hosts_path: \"/Users/minthanhtut/.android/adb_known_hosts.pb\"\n* daemon not running; starting now at tcp:5037\n* daemon started successfully\n"
+}

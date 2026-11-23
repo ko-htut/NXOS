@@ -1,0 +1,31 @@
+{
+  "captured_unix": 1794838344.555016,
+  "read_only": true,
+  "no_OS_retry_or_reboot": true,
+  "variables": {
+    "serialno": {
+      "rc": 0,
+      "out": "serialno: TLF2608A000083\nFinished. Total time: 0.000s\n"
+    },
+    "is-userspace": {
+      "rc": 0,
+      "out": "is-userspace: no\nFinished. Total time: 0.000s\n"
+    },
+    "product": {
+      "rc": 0,
+      "out": "product: yk313_k69v1_64\nFinished. Total time: 0.000s\n"
+    },
+    "current-slot": {
+      "rc": 0,
+      "out": "current-slot: a\nFinished. Total time: 0.000s\n"
+    },
+    "unlocked": {
+      "rc": 0,
+      "out": "unlocked: yes\nFinished. Total time: 0.000s\n"
+    },
+    "slot-unbootable:a": {
+      "rc": 0,
+      "out": "slot-unbootable:a: no\nFinished. Total time: 0.000s\n"
+    }
+  }
+}

@@ -1,0 +1,57 @@
+Path : /system/priv-app
+Size: 1294  On-disk size: 1294  directory
+NID: 37816238   Links: 49   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+  37816238    2  .
+  37815110    2  ..
+  37839194    2  AgingTest
+  37839198    2  AppBootSetup
+  37839202    2  AvatarPicker
+  37839206    2  BackupRestoreConfirmation
+  37839210    2  BlockedNumberProvider
+  37839214    2  BuiltInPrintService
+  37839218    2  CallLogBackup
+  37839222    2  CellBroadcastLegacyApp
+  37839226    2  CredentialManager
+  37839232    2  DeviceAsWebcam
+  37839236    2  DeviceDiagnostics
+  37839240    2  DocumentsUI
+  37839244    2  DownloadProvider
+  37839248    2  DownloadProviderUi
+  37839252    2  DynamicSystemInstallationService
+  37839256    2  E2eeContactKeysProvider
+  37839260    2  ExternalStorageProvider
+  37839264    2  FusedLocation
+  37839268    2  InputDevices
+  37839272    2  IntentResolver
+  37839276    2  LiveWallpapersPicker
+  37839280    2  LocalTransport
+  37839284    2  ManagedProvisioning
+  37839288    2  MediaProviderLegacy
+  37839292    2  MtkCalendarProvider
+  37839296    2  MtkContactsProvider
+  37839300    2  MtkMmsService
+  37839304    2  MtkTeleService
+  37839308    2  MtkTelecom
+  37839312    2  MtkTelephonyProvider
+  37839316    2  MtpService
+  37839320    2  MusicBspPlus
+  37839324    2  MusicFX
+  37839328    2  NetworkStack
+  37837693    2  ONS
+  37839332    2  PackageInstaller
+  37839336    2  ProxyHandler
+  37839340    2  SharedStorageBackup
+  37838205    2  Shell
+  37839344    2  SoundPicker
+  37839348    2  StatementService
+  37838973    2  Stk1
+  37839352    2  UserDictionaryProvider
+  37839356    2  VpnDialogs
+  37837696    2  WFactoryTest
+  37837700    2  WInspection
+  37837704    2  WtwdCompass

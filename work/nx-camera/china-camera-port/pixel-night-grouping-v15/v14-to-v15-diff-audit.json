@@ -1,0 +1,13 @@
+{
+  "v14_incremental_OEM_classes": [
+    "com/mediatek/camera/feature/mode/night/NightModeEntry.smali"
+  ],
+  "only_changed_non_signature_APK_entry": "classes.dex",
+  "same_helper_DEX_native6_manifest_assets": true,
+  "same_Night_camera0_capability_scene_request_result_implementation": true,
+  "same_explicit_Night_shutter_label_class": true,
+  "same_normal_signer": true,
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

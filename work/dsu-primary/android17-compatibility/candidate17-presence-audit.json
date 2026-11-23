@@ -1,0 +1,157 @@
+{
+  "schema": "nx1-actual-android17-gsi-compatibility-presence-v1",
+  "offline_only": true,
+  "image": {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-android17/system.img",
+    "bytes": 2072014848,
+    "sha256": "e5db44e3365f9e542ee3f6d4caf88ece554a460e2987086b8bf21f6c440a25ec",
+    "ext4_magic_at_1080": "53ef",
+    "block_size": 4096
+  },
+  "publisher_zip_sha256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+  "target_vendor": {
+    "fcm": 202404,
+    "platform_sepolicy_version": "202404",
+    "kernel": "6.6.50-android15-8-g30b37f0490f0-ab12693001-4k",
+    "page_size_bytes": 4096,
+    "evidence": "retained verified China vendor manifest /etc/vintf/manifest.xml and /etc/selinux/plat_sepolicy_vers.txt, and prior live kernel/config capture"
+  },
+  "matrix_attributes": {
+    "version": "9.0",
+    "type": "framework",
+    "level": "202404"
+  },
+  "kernel_sections": [
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 259,
+      "conditional_config_count": 0
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 3,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 15,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 8,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 2,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 1,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 1,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 1,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 1,
+      "conditional_config_count": 1
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 1,
+      "conditional_config_count": 2
+    },
+    {
+      "attributes": {
+        "version": "6.6.0",
+        "level": "202404"
+      },
+      "config_count": 1,
+      "conditional_config_count": 1
+    }
+  ],
+  "files": [
+    {
+      "image_path": "system/etc/vintf/compatibility_matrix.202404.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/candidate17-system-etc-vintf-compatibility_matrix.202404.xml",
+      "bytes": 59653,
+      "sha256": "cff153e45015e57e115c0f8fa48a777d360db356a4cca5f79c9956dd1dc265d8"
+    },
+    {
+      "image_path": "system/etc/vintf/manifest.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/candidate17-system-etc-vintf-manifest.xml",
+      "bytes": 1424,
+      "sha256": "ce58a5b7357660a7b4e168c8f2d8c0871e4b5108601315c45860d73d2986249d"
+    },
+    {
+      "image_path": "system/etc/selinux/mapping/202404.cil",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/candidate17-system-etc-selinux-mapping-202404.cil",
+      "bytes": 167343,
+      "sha256": "af4552504d575dcbf1f710f434106bf1cc6af047d214fe1845f563a20bffcc5e"
+    },
+    {
+      "image_path": "system/etc/selinux/mapping/202404.compat.cil",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/candidate17-system-etc-selinux-mapping-202404.compat.cil",
+      "bytes": 746,
+      "sha256": "08fd45c5c4a009df2757af7c128f396a47280fe37d4fe13d88fc9ce51ad51b2b"
+    },
+    {
+      "image_path": "system/etc/selinux/plat_sepolicy_and_mapping.sha256",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/candidate17-system-etc-selinux-plat_sepolicy_and_mapping.sha256",
+      "bytes": 65,
+      "sha256": "df3522a9b1a43d3ee2810f1b697f272a776623353f768e2d5003d747bd63305e"
+    }
+  ],
+  "presence_gates": {
+    "actual_image_fcm_202404_matrix": true,
+    "platform_selinux_mapping_202404_present": true,
+    "platform_selinux_compat_mapping_202404_present": true,
+    "kernel_6_6_requirement_present": true
+  },
+  "limits": [
+    "Presence is not complete VINTF/HAL compatibility validation. All vendor/odm manifest fragments and framework/device matrices, runtime kernel config and SELinux compilation must still agree.",
+    "Neither full vendor HAL operation nor successful guest boot is established by this artifact inspection.",
+    "No stock kernel replacement or page-size switch is justified by Android version alone."
+  ]
+}

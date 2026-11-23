@@ -1,0 +1,17 @@
+{
+  "build": "CP3A.260905.010",
+  "boot_id": "9019d879-83f0-4427-a993-cd5b017d2461",
+  "systemui_pid": "1796",
+  "home_pid": "5119",
+  "combined_feature": "1",
+  "night": "Night mode: no",
+  "font_scale": "1.0",
+  "navigation_mode": "2",
+  "clock_theme": "{\"clockId\":\"DEFAULT\",\"metadata\":{},\"seedColor\":-13280947}",
+  "home_apk": "package:/data/app/~~_z6uOovu5oVj9nkaQWKc_Q==/dev.nx1.home-d-LULam9eE5kzlWpjXNj4Q==/base.apk",
+  "systemui_apk": "package:/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk",
+  "dsu": "running\ninstalled\ndisabled",
+  "home_sha256": "28f23153dc91df2206a4b7805927a64f99b7f8408c3acb218d8d682531cb6f20",
+  "systemui_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+  "utc": "2026-11-16T11:10:35.800570+00:00"
+}

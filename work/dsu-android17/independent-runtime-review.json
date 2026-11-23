@@ -1,0 +1,53 @@
+{
+  "time_utc": "2026-11-16T07:09:52.550802+00:00",
+  "scope": "Offline review only; no phone I/O or new actions.",
+  "evidence_sha256": {
+    "guest-runtime-diagnostics.json": "ba247dbb4d916f548540f270f97f8c8c030a2e58cd65420251857a5d50dc75cc",
+    "post-camera-stability.json": "1da23fa33d8bb2b510b4ea051e81103b0685ba5adcee4b1e654c8be1d41f7a1c",
+    "camera-smoke-result.json": "7f05dbd553cf93d3b341dcfc063682b138357e0bab101bc49c3af04f4dde5265",
+    "logcat-after-camera.txt": "d1c587cb18b1ca3a0fac3b26d6c4a362dfe3f73c964f4c54df92cf8961e4bef0"
+  },
+  "before": {
+    "boot_id": "7a881530-88d1-4ba2-8bdc-813e0724fe5c",
+    "system_server_pid": "1546",
+    "start_count": "1",
+    "uptime_seconds": 159.91
+  },
+  "after": {
+    "boot_id": "7a881530-88d1-4ba2-8bdc-813e0724fe5c",
+    "system_server_pid": "1546",
+    "start_count": "1",
+    "uptime_seconds": 246.01
+  },
+  "sample_elapsed_uptime_seconds": 86.1,
+  "boot_completed": "1 in both samples",
+  "native_DSU_status": "running / installed / disabled",
+  "SELinux": "Enforcing",
+  "logcat_lines": 25103,
+  "strong_crash_pattern_counts_in_provided_log": {
+    "fatal_exception": 0,
+    "fatal_signal": 0,
+    "tombstone_crash": 0,
+    "watchdog_kill": 0,
+    "anr_event": 0,
+    "app_crash_event": 0,
+    "fatal_log_priority": 0
+  },
+  "supported_claim": "Android17 DSU boot completed, Wi-Fi connected and network ADB operational, camera preview works during this bounded smoke test.",
+  "camera_evidence": {
+    "camera_devices": 1,
+    "preview_surface": "720x540 SurfaceTexture",
+    "preview_frames_produced_in_service_sample": 146,
+    "camera_pipeline_error_events": "none in saved camera service dump",
+    "still_or_video_capture_tested": false,
+    "returned_home_command_succeeded": true
+  },
+  "material_limits": [
+    "1351 SurfaceFlinger 'Failed to get metadata. Mapper error: 7' entries in captured log: a graphics compatibility warning; not a clean driver log.",
+    "Five Wi-Fi HAL 'Unknown iface name: wlan0' errors and 12 null-stats WifiDataStall polls; not evidence of a Wi-Fi service crash, and basic network ADB works, but Wi-Fi quality/full feature coverage remains untested.",
+    "Camera shutdown has two MTK bandwidth-control ioctl errors. Preview success does not establish photo or video capture.",
+    "Launcher logs a handled animation diagnostic exception at return HOME, without FATAL EXCEPTION or observed server restart.",
+    "SIM state is ABSENT,ABSENT; vendor telephony binding/service errors mean calls/mobile data/IMS are not established.",
+    "No long-duration stability, suspend/resume, audio, Bluetooth, cellular, capture, or reboot persistence conclusion."
+  ]
+}

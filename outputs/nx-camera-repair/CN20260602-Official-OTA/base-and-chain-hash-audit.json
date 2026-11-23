@@ -1,0 +1,143 @@
+{
+  "local_base_checks": [
+    {
+      "partition": "boot",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/boot_a.img",
+      "hash_bytes": 67108864,
+      "base_sha256": "25604c695701fa1f58acfbe011ec5c26183ce181c8793749e09548fa372ffd7c",
+      "expected_sha256": "25604c695701fa1f58acfbe011ec5c26183ce181c8793749e09548fa372ffd7c",
+      "matches": true
+    },
+    {
+      "partition": "dtbo",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/dtbo_a.img",
+      "hash_bytes": 8388608,
+      "base_sha256": "888bdfb45283725fb7d70fa7fcb745c24d8736d9e107c755d73d41d99f716fba",
+      "expected_sha256": "888bdfb45283725fb7d70fa7fcb745c24d8736d9e107c755d73d41d99f716fba",
+      "matches": true
+    },
+    {
+      "partition": "init_boot",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/init_boot_a.img",
+      "hash_bytes": 8388608,
+      "base_sha256": "43d27a2b27802e9d002d2419a9a94ade17fe445e09547c9ef80cc53ccc1239b1",
+      "expected_sha256": "43d27a2b27802e9d002d2419a9a94ade17fe445e09547c9ef80cc53ccc1239b1",
+      "matches": true
+    },
+    {
+      "partition": "vbmeta",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/vbmeta_a.img",
+      "hash_bytes": 8192,
+      "base_sha256": "9c59edb0ddc1f9c65d7ba07cdb986bb49e0c887f10cc9a0443b457ef3655443e",
+      "expected_sha256": "9c59edb0ddc1f9c65d7ba07cdb986bb49e0c887f10cc9a0443b457ef3655443e",
+      "matches": true
+    },
+    {
+      "partition": "vbmeta_system",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/vbmeta_system_a.img",
+      "hash_bytes": 4096,
+      "base_sha256": "a852785b85020bbe29b3ae0a934a2f42c240f58337d6056badf20c4ed71812ab",
+      "expected_sha256": "a852785b85020bbe29b3ae0a934a2f42c240f58337d6056badf20c4ed71812ab",
+      "matches": true
+    },
+    {
+      "partition": "vbmeta_vendor",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/vbmeta_vendor_a.img",
+      "hash_bytes": 4096,
+      "base_sha256": "d8ad3ebd289536e2ad3e5a9fb8edd87eb655bd7774ad8e849da587e3d85efa05",
+      "expected_sha256": "d8ad3ebd289536e2ad3e5a9fb8edd87eb655bd7774ad8e849da587e3d85efa05",
+      "matches": true
+    },
+    {
+      "partition": "vendor_boot",
+      "base_file": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/vendor_boot_a.img",
+      "hash_bytes": 67108864,
+      "base_sha256": "6f5dd2eb67a251dca628b18befdedf39a2cb7fec5a08af3d7e0981d9332ae128",
+      "expected_sha256": "6f5dd2eb67a251dca628b18befdedf39a2cb7fec5a08af3d7e0981d9332ae128",
+      "matches": true
+    }
+  ],
+  "chain_checks": [
+    {
+      "from": "CN_20250728_to_20250829_official.zip",
+      "to": "CN_20250829_to_20250919_official.zip",
+      "partition_hash_chain_matches": false,
+      "mismatches": [
+        "gz",
+        "lk",
+        "modem",
+        "preloader",
+        "scp",
+        "spmfw",
+        "sspm",
+        "tee"
+      ],
+      "build_chain_matches": true
+    },
+    {
+      "from": "CN_20250829_to_20250919_official.zip",
+      "to": "CN_20250919_to_20251105_official.zip",
+      "partition_hash_chain_matches": false,
+      "mismatches": [
+        "gz",
+        "lk",
+        "modem",
+        "preloader",
+        "scp",
+        "spmfw",
+        "sspm",
+        "tee"
+      ],
+      "build_chain_matches": true
+    },
+    {
+      "from": "CN_20250919_to_20251105_official.zip",
+      "to": "CN_20251105_to_20260114_official.zip",
+      "partition_hash_chain_matches": false,
+      "mismatches": [
+        "gz",
+        "lk",
+        "modem",
+        "preloader",
+        "scp",
+        "spmfw",
+        "sspm",
+        "tee"
+      ],
+      "build_chain_matches": true
+    },
+    {
+      "from": "CN_20251105_to_20260114_official.zip",
+      "to": "CN_20260114_to_20260325_official.zip",
+      "partition_hash_chain_matches": false,
+      "mismatches": [
+        "gz",
+        "lk",
+        "modem",
+        "preloader",
+        "scp",
+        "spmfw",
+        "sspm",
+        "tee"
+      ],
+      "build_chain_matches": true
+    },
+    {
+      "from": "CN_20260114_to_20260325_official.zip",
+      "to": "CN_20260325_to_20260602_official.zip",
+      "partition_hash_chain_matches": false,
+      "mismatches": [
+        "gz",
+        "lk",
+        "modem",
+        "preloader",
+        "scp",
+        "spmfw",
+        "sspm",
+        "tee"
+      ],
+      "build_chain_matches": true
+    }
+  ],
+  "note": "No phone partitions read or written. Base hashes compare existing offline restored images only, not current live partitions."
+}

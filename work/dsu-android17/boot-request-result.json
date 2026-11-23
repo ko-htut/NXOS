@@ -1,0 +1,21 @@
+{
+  "time_utc": "2026-11-16T07:04:09.435269+00:00",
+  "phone_serial": "TLF2608A000083",
+  "guest": "Android17QPR1CP3A.260905.010",
+  "one_shot": true,
+  "fresh_ready_notification_and_native_installed_disabled_verified": true,
+  "command": [
+    "shell",
+    "am",
+    "startservice",
+    "--user",
+    "0",
+    "-n",
+    "com.android.dynsystem/.DynamicSystemInstallationService",
+    "-a",
+    "com.android.dynsystem.ACTION_REBOOT_TO_DYN_SYSTEM"
+  ],
+  "returncode": 0,
+  "stdout": "Starting service: Intent { act=com.android.dynsystem.ACTION_REBOOT_TO_DYN_SYSTEM cmp=com.android.dynsystem/.DynamicSystemInstallationService }\n",
+  "stderr": ""
+}

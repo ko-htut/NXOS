@@ -1,0 +1,92 @@
+[
+  {
+    "repo": "platform/hardware/interfaces",
+    "commit": "0162af698935100a590b7359581ac8b1b80693e5",
+    "path": "compatibility_matrices/compatibility_matrix.202404.xml",
+    "url": "https://android.googlesource.com/platform/hardware/interfaces/+/0162af698935100a590b7359581ac8b1b80693e5/compatibility_matrices/compatibility_matrix.202404.xml",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/interfaces-compatibility_matrices-compatibility_matrix.202404.xml",
+    "sha256": "ce02e4a009dd4c82dbc82fe96967edfa3d4186e3973348be32c8c62da5e990eb",
+    "bytes": 21346
+  },
+  {
+    "repo": "platform/hardware/interfaces",
+    "commit": "0162af698935100a590b7359581ac8b1b80693e5",
+    "path": "compatibility_matrices/Android.bp",
+    "url": "https://android.googlesource.com/platform/hardware/interfaces/+/0162af698935100a590b7359581ac8b1b80693e5/compatibility_matrices/Android.bp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/interfaces-compatibility_matrices-Android.bp",
+    "sha256": "f70b9dfae474513e87cb0060f216598438b5f23be2951ee3db03390f45752f4b",
+    "bytes": 4663
+  },
+  {
+    "repo": "platform/system/libvintf",
+    "commit": "df89ad736e14ac375f61d50fa543ae7cd746a140",
+    "path": "include/vintf/Level.h",
+    "url": "https://android.googlesource.com/platform/system/libvintf/+/df89ad736e14ac375f61d50fa543ae7cd746a140/include/vintf/Level.h",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/libvintf-include-vintf-Level.h",
+    "sha256": "793c5c46e7ea8955571281dbecaae15572888741cebd754170844bb2ee563db9",
+    "bytes": 2318
+  },
+  {
+    "repo": "platform/build",
+    "commit": "5ce6f787337d0223710bf7d4a16dbe6d2a35f777",
+    "path": "target/product/generic_system.mk",
+    "url": "https://android.googlesource.com/platform/build/+/5ce6f787337d0223710bf7d4a16dbe6d2a35f777/target/product/generic_system.mk",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/build-target-product-generic_system.mk",
+    "sha256": "dde2b17c455668de2f884e96df9bccabaac0233fd0d94c43f2412f0b1cecb179",
+    "bytes": 4315
+  },
+  {
+    "repo": "platform/build",
+    "commit": "5ce6f787337d0223710bf7d4a16dbe6d2a35f777",
+    "path": "target/product/aosp_arm64.mk",
+    "url": "https://android.googlesource.com/platform/build/+/5ce6f787337d0223710bf7d4a16dbe6d2a35f777/target/product/aosp_arm64.mk",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/build-target-product-aosp_arm64.mk",
+    "sha256": "1ff2a8df492a8806a773b2ffc307a2d2ace3f18105070527db0b09717b6ad073",
+    "bytes": 2552
+  },
+  {
+    "repo": "platform/build",
+    "commit": "5ce6f787337d0223710bf7d4a16dbe6d2a35f777",
+    "path": "target/product/gsi_release.mk",
+    "url": "https://android.googlesource.com/platform/build/+/5ce6f787337d0223710bf7d4a16dbe6d2a35f777/target/product/gsi_release.mk",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/build-target-product-gsi_release.mk",
+    "sha256": "303e872423f53fe4d921c648556e2662c3e673fe3cdcd396c58205d3bfbff725",
+    "bytes": 3987
+  },
+  {
+    "repo": "kernel/configs",
+    "commit": "553fd8d034110b4a63834e676533f5cc4c5e0089",
+    "path": "v/android-6.6/Android.bp",
+    "url": "https://android.googlesource.com/kernel/configs/+/553fd8d034110b4a63834e676533f5cc4c5e0089/v/android-6.6/Android.bp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/kernel-configs-v-android-6.6-Android.bp",
+    "sha256": "bdc48b64a79c86bb31b34b4bfa40d61e393e7317292eec68deb2893d29d77e64",
+    "bytes": 867
+  },
+  {
+    "repo": "kernel/configs",
+    "commit": "553fd8d034110b4a63834e676533f5cc4c5e0089",
+    "path": "v/android-6.6/android-base.config",
+    "url": "https://android.googlesource.com/kernel/configs/+/553fd8d034110b4a63834e676533f5cc4c5e0089/v/android-6.6/android-base.config",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/kernel-configs-v-android-6.6-android-base.config",
+    "sha256": "97c6974716e9af832be3c69a2b568ddb5420891e59ef3e8bfea767537d521a60",
+    "bytes": 6284
+  },
+  {
+    "repo": "kernel/configs",
+    "commit": "553fd8d034110b4a63834e676533f5cc4c5e0089",
+    "path": "v/android-6.6/android-base-conditional.xml",
+    "url": "https://android.googlesource.com/kernel/configs/+/553fd8d034110b4a63834e676533f5cc4c5e0089/v/android-6.6/android-base-conditional.xml",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/kernel-configs-v-android-6.6-android-base-conditional.xml",
+    "sha256": "1ced5159f253be12dc723b4522b857e42e53f13d5df3867fecad6ad0bfc0f090",
+    "bytes": 4669
+  },
+  {
+    "repo": "platform/system/libvintf",
+    "commit": "df89ad736e14ac375f61d50fa543ae7cd746a140",
+    "path": "KernelInfo.cpp",
+    "url": "https://android.googlesource.com/platform/system/libvintf/+/df89ad736e14ac375f61d50fa543ae7cd746a140/KernelInfo.cpp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/android17-compatibility/libvintf-KernelInfo.cpp",
+    "sha256": "29be0458d9cb8a772ed946e90279a98f7d4adf7981bddebb29c7b22fcd662143",
+    "bytes": 11489
+  }
+]

@@ -1,0 +1,19 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.nx1.overlay.framework.cutout"
+    android:versionCode="1"
+    android:versionName="1.0">
+    <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
+    <overlay
+        android:targetPackage="android"
+        android:category="dev.nx1.overlay.cutout"
+        android:isStatic="false"
+        android:resourcesMap="@xml/overlays" />
+    <application android:hasCode="false" android:label="@string/app_name">
+        <meta-data
+            android:name="dev.nx1.overlay.stock_cutout_path"
+            android:value="M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z" />
+        <meta-data
+            android:name="dev.nx1.overlay.stock_framework_sha256"
+            android:value="6671da4deb17473ce51bcc2d2dc465de1f395afc1c33797a34b40dd0b7438e72" />
+    </application>
+</manifest>

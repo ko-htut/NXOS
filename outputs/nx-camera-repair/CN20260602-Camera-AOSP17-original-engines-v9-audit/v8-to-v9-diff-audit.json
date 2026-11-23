@@ -1,0 +1,11 @@
+{
+  "changed_class_paths": [
+    "com/bingcoo/camera/beautyfacemode/BeautyFaceModeEntry.smali",
+    "com/bingcoo/camera/cutefacemode/CuteFaceModeEntry.smali"
+  ],
+  "exactly_the_two_reviewed_entries": true,
+  "helper_bytes_unchanged": true,
+  "all_six_native_bytes_unchanged": true,
+  "license_logic_changed": false,
+  "phone_IO": false
+}

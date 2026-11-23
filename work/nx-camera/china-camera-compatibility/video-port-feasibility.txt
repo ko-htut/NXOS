@@ -1,0 +1,36 @@
+Public-SDK normal H.264/MPEG4 video port is feasible, but unchanged OEM Video is not ready to claim safe. Hide Video in the photo-first build unless scoped-storage temporary output and owned MediaStore transaction lifecycle are ported and tested.
+
+Normal Video has real MediaStore pending + PFD + publication APIs, but its false/isStartRecording preview branch still prepares an ordinary shared DCIM .videorecorder.tmp output. The boolean is not an API-level branch.
+
+preview_legacy_temp:
+Normal setting-config callback calls initRecorderForHal3 (0x184f90), which calls initRecorder(false) (0x18672e). False output path is storage getFileDirectory + /.videorecorder.tmp. initRecorder then invokes initForHal3(false), which calls recorder.prepare at 0x18666c; NormalRecorder.prepare invokes MediaRecorder.prepare at 0x18b260. This actually prepares recorder output on the shared DCIM/Camera temp path even before record starts.
+Direct non-media .tmp file creation in shared DCIM is a scoped-storage risk for ordinary target34 app; a public PFD only during recording does not fix the preview branch. Code evidence alone does not establish actual device failure.
+Fix: For SDK>=29 preview-only preparation output, create a private Context.getCacheDir() temp file. Use a stable per-recorder private path and delete only that owned private file after recorder release.
+
+pfd_lifetime_and_open_error:
+PFD is local; no retained ParcelFileDescriptor field or close call in normal VideoHelper/VideoMode/NormalRecorder code. Only FileDescriptor returned. insert is outside FileNotFoundException catch 0x001b..0x0029; PFD null is dereferenced at 0x184210. Caller sleeps300ms and retries getVideoFD if returned raw FD null, potentially inserting a second pending row.
+Descriptor ownership is nondeterministic; MediaRecorder may duplicate FD on prepare, so this audit does not assert it always becomes invalid. Insert/open failures can throw or leave an unfinished owned row; retry is not transaction-idempotent.
+Fix: Retain PFD and owned pendingUri in helper/transaction state; insert exactly once per new recording; validate insert/PFD non-null; catch expected resolver/IO/runtime failures around entire creation; close PFD and delete only the newly inserted owned row on failure. Have caller handle explicit failure instead of blindly reinserting.
+
+missing_failure_cleanup:
+initRecorder catches RuntimeException from init+prepare, releases recorder and returns false. initRecorderFail only restores UI/restrictions. startRecordingFail releases recorder/UI only. stopRecording RuntimeException calls deleteCurrentFile at 0x1870a2. deleteCurrentFile calls File.delete on getVideoTempPath only. No ContentResolver.delete reference in normal VideoMode/VideoHelper/NormalRecorder/MediaSaver.Request methods.
+A failure after pending row creation can leave unfinished owned video in MediaStore. Starting another recording overwrites mUri without recovering old pending state.
+Fix: State machine owns pendingUri/PFD and success flag. On failed init/start/stop, cancellation or abandoned active transaction: recorder.release/reset first, then close original PFD and ContentResolver.delete(owned pendingUri). Never delete caller-supplied intent URI or unrelated media. Publish only after successful stop. Separate successful publication from generic release so next preview init cannot delete just-recorded video.
+
+legacy_path_metadata_and_false_publish_success:
+Success path still queries _data (0x18442a), then gets duration from MediaMetadataRetriever.setDataSource(String). URI query outside catch except field extraction. updateVideoContentValues catches SecurityException from update but still propagates same URI as result; update row count ignored.
+Ordinary owner-media access may permit path read, but publication need not depend on deprecated _data path. Failing publication can appear successful to UI.
+Fix: Get duration using public MediaMetadataRetriever.setDataSource(Context, ownedUri) or own retained descriptor, or omit invalid optional metadata. Update IS_PENDING=0 only after successful stop, check update count and communicate failure. Keep failed publication owned state for retry or explicit cleanup.
+
+codec_and_permission_scope:
+NormalRecorder supports public MediaRecorder path but includes conditional vendor setHdr10(int) at 0x18afcc, profile selection and native-feature conditions. These are outside ordinary H264/MPEG4 compatibility proof.
+
+Fix: Restrict this prototype to validated CamcorderProfile/EncoderProfiles H264 MPEG4 profile, disable conditional vendor HDR10/HEVC/custom encoders, keep genuine CAMERA and RECORD_AUDIO runtime permission checks (audio only if enabled). Do not substitute a granted value for denied permissions.
+
+Minimum validation:
+Enter Video without creating shared DCIM temp/pending row.
+Record at least5seconds back and front, stop, confirm playable H264/MPEG4 and correct duration.
+Rapid stop, forced init/start failure and pause/leave mode leave no owned IS_PENDING=1 orphan row.
+PFD count and cache temp files return to baseline over repeated recording.
+Genuine microphone denial handled without camera crash and without permission bypass.
+Confirm Photo regression, UI mode switching and AOSP camera unaffected.

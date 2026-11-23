@@ -1,0 +1,29 @@
+NX1 saved recovery and update logs
+
+Restored China system build: T69_S39_BLUEFOX_NX1_20250728 (Android 15).
+Android boot explicitly confirmed by user.
+Final restore: 4728 acknowledged and readback-verified transactions; eight required OS ranges.
+Seven boot/AVB partitions fully verified; super allocated range only, unused tail omitted.
+Two misc sectors + entire misc readback verified, then HOME_SCREEN request accepted.
+No preloader/LK/GZ/TEE/modem/NV/GPT/FRP replacement and no bootloader relock.
+
+Latest official China update remains UNRESOLVED. No newer update was installed.
+Two minimal official full-update metadata queries returned only status1010; meaning inconclusive.
+USB ADB/MTP data reads failed; Wireless Debugging pairing information was requested.
+
+Coverage: saved plans, journals, results, inspection records, diagnostics, checksums,
+source/protocol review artifacts and current host ADB log snapshot.
+Android logcat and a live OTA-app error log were NOT captured because ADB access failed.
+This is not a full original-firmware/userdata backup or an exported raw chat transcript.
+Large firmware images, public APKs, compiler source trees and the DEX disassembly are
+retained separately in work/ and excluded from this log ZIP.
+
+Captured: 2026-11-16T12:42:10.839893+07:00
+Files: 202
+ZIP: /Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/outputs/nx1-logs-2026-11-16.zip
+ZIP SHA256: 57765658fe2246fb686d1aa026f0cd33a9346164ba7cd6b0fdc0563b4278460b
+
+Key results:
+/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/outputs/nx1-china-restore-result.json
+/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/outputs/nx1-latest-update-status.json
+/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/outputs/nx1-live-recovery-state.json

@@ -1,0 +1,22 @@
+[
+  {
+    "sensor_id": "0x5025",
+    "name": "gc5025_mipi_raw",
+    "file_offset": "0x22400"
+  },
+  {
+    "sensor_id": "0x5670",
+    "name": "ov5670_mipi_raw",
+    "file_offset": "0x22430"
+  },
+  {
+    "sensor_id": "0x230",
+    "name": "imx230_mipi_raw",
+    "file_offset": "0x22460"
+  },
+  {
+    "sensor_id": "0x2147",
+    "name": "s5k2t7sp_mipi_raw",
+    "file_offset": "0x22490"
+  }
+]

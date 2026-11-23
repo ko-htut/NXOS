@@ -1,0 +1,34 @@
+# NX system pipeline
+
+`build_nx_system.py` turns a raw ext4 AOSP GSI `system.img` into an NX1 super:
+
+| Added to the system image | Purpose |
+|---|---|
+| `/system/media` and `/system/product/media/bootanimation.zip` | Cute NX boot animation |
+| `/system/product/app/NXHome/NXHome.apk` | NX Home as a plain system app (no privapp allowlist needed) |
+| `/system/product/overlay/NX1Cutout.apk`, `NXStatusBar.apk` | NX1 cutout and status-bar RROs |
+| `/system/product/overlay/config/config.xml` | Those RROs enabled by default, also after a factory reset |
+| `/system/priv-app/PackageInstaller/PackageInstaller.apk` | NX Installer (platform key). The stock `oat/` is removed. |
+
+It then rewrites the canonical CN20260602 super: `product_a` is removed, `system_a` becomes the new image, and every
+other China partition stays byte-identical. Every injected file is checked byte-for-byte, along with owner, mode
+and SELinux label. `validate_super.py` checks the super again independently.
+
+```
+python3 -I build_nx_system.py --gsi <new GSI system.img>   # out/system-nx.img, out/super-nx-prefix.sparse.img, out/receipt.json
+python3 -I validate_super.py
+adb reboot bootloader && fastboot flash super out/super-nx-prefix.sparse.img && fastboot reboot
+```
+
+There is no data wipe, and the data-installed updates of the same apps keep working (same signers). On a new GSI,
+update `INPUTS` if newer NX builds exist.
+
+## Flashed 2026-11-23
+
+- super expanded SHA-256 `8d3b01d47ed53f665d1c38efd3b714506218b8c3ed2a1173230f32fe4a03ac6d`; 38/38 OKAY
+- The phone booted in 30 s. The system copies of NX Installer, NX Home and the RROs hash-match the inputs. The
+  installer handlers resolve to NX, Home is NX Home, and both overlays are enabled.
+- `dumpsys` still shows `versionCode=37` for the system PackageInstaller. That is the stale
+  `updated-package` record from packages.xml; the file on `/system` is NX Installer.
+
+Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (the previous NX super).

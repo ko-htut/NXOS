@@ -1,0 +1,546 @@
+{
+  "schema": "nx1-oem-camera-native-DT_NEEDED-v1",
+  "offline_only": true,
+  "phone_io": false,
+  "APK_bundled_or_patched": false,
+  "source_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system.img",
+  "source_image_sha256": "41ba2f0c10a5de5a874b4f8877704564254e77d0bea55c283151f969b9c58d62",
+  "source_matches_June_OTA_target": true,
+  "GSI_public_libraries": [
+    "libEGL.so",
+    "libGLESv1_CM.so",
+    "libGLESv2.so",
+    "libGLESv3.so",
+    "libOpenMAXAL.so",
+    "libOpenSLES.so",
+    "libRS.so",
+    "libaaudio.so",
+    "libamidi.so",
+    "libandroid.so",
+    "libbinder_ndk.so",
+    "libc.so",
+    "libcamera2ndk.so",
+    "libclang_rt.hwasan-aarch64-android.so",
+    "libdl.so",
+    "libicu.so",
+    "libicui18n.so",
+    "libicuuc.so",
+    "libjnigraphics.so",
+    "liblog.so",
+    "libm.so",
+    "libmediandk.so",
+    "libnativehelper.so",
+    "libnativewindow.so",
+    "libneuralnetworks.so",
+    "libstdc++.so",
+    "libsync.so",
+    "libvulkan.so",
+    "libwebviewchromium_plat_support.so",
+    "libz.so"
+  ],
+  "libraries": [
+    {
+      "name": "libbcr.so",
+      "source_path": "/system/lib64/libbcr.so",
+      "local_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcr.so",
+      "bytes": 330152,
+      "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+      "class": 64,
+      "endian": "little",
+      "machine": 183,
+      "elf_type": 3,
+      "DT_NEEDED": [
+        "liblog.so",
+        "libandroid.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so"
+      ],
+      "DT_SONAME": [
+        "libbcr.so"
+      ],
+      "DT_RPATH": [],
+      "DT_RUNPATH": [],
+      "dependencies": [
+        {
+          "soname": "liblog.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libandroid.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libdl.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libm.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libstdc++.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        }
+      ]
+    },
+    {
+      "name": "libbcgbsnap.so",
+      "source_path": "/system/lib64/libbcgbsnap.so",
+      "local_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcgbsnap.so",
+      "bytes": 68360,
+      "sha256": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+      "class": 64,
+      "endian": "little",
+      "machine": 183,
+      "elf_type": 3,
+      "DT_NEEDED": [
+        "libandroid_runtime.so",
+        "libcutils.so",
+        "libutils.so",
+        "libui.so",
+        "libgui.so",
+        "libion.so",
+        "liblog.so",
+        "libEGL.so",
+        "libGLESv2.so",
+        "libc++.so",
+        "libc.so",
+        "libm.so",
+        "libdl.so"
+      ],
+      "DT_SONAME": [
+        "libbcgbsna.so"
+      ],
+      "DT_RPATH": [],
+      "DT_RUNPATH": [],
+      "dependencies": [
+        {
+          "soname": "libandroid_runtime.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libcutils.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libutils.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libui.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libgui.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libion.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "liblog.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libEGL.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libGLESv2.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc++.so",
+          "GSI_system_public": false,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libm.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libdl.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        }
+      ]
+    },
+    {
+      "name": "libcrfaceV4.so",
+      "source_path": "/system/lib64/libcrfaceV4.so",
+      "local_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libcrfaceV4.so",
+      "bytes": 8325288,
+      "sha256": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+      "class": 64,
+      "endian": "little",
+      "machine": 183,
+      "elf_type": 3,
+      "DT_NEEDED": [
+        "liblog.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so",
+        "libdl.so"
+      ],
+      "DT_SONAME": [
+        "libcrfaceV4.so"
+      ],
+      "DT_RPATH": [],
+      "DT_RUNPATH": [],
+      "dependencies": [
+        {
+          "soname": "liblog.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libm.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libstdc++.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libdl.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        }
+      ]
+    },
+    {
+      "name": "libgmgl.so",
+      "source_path": "/system/lib64/libgmgl.so",
+      "local_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libgmgl.so",
+      "bytes": 1340704,
+      "sha256": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf",
+      "class": 64,
+      "endian": "little",
+      "machine": 183,
+      "elf_type": 3,
+      "DT_NEEDED": [
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "libjnigraphics.so",
+        "libdl.so",
+        "libc.so",
+        "libm.so",
+        "libstdc++.so"
+      ],
+      "DT_SONAME": [
+        "libgmgl.so"
+      ],
+      "DT_RPATH": [],
+      "DT_RUNPATH": [],
+      "dependencies": [
+        {
+          "soname": "liblog.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libandroid.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libGLESv2.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libEGL.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libjnigraphics.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libdl.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libm.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libstdc++.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        }
+      ]
+    },
+    {
+      "name": "libbcco.so",
+      "source_path": "/system/lib64/libbcco.so",
+      "local_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcco.so",
+      "bytes": 1150728,
+      "sha256": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+      "class": 64,
+      "endian": "little",
+      "machine": 183,
+      "elf_type": 3,
+      "DT_NEEDED": [
+        "libm.so",
+        "liblog.so",
+        "libandroid.so",
+        "libjnigraphics.so",
+        "libGLESv3.so",
+        "libc.so",
+        "libstdc++.so",
+        "libdl.so"
+      ],
+      "DT_SONAME": [
+        "libbcco.so"
+      ],
+      "DT_RPATH": [],
+      "DT_RUNPATH": [],
+      "dependencies": [
+        {
+          "soname": "libm.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "liblog.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libandroid.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libjnigraphics.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libGLESv3.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libstdc++.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libdl.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        }
+      ]
+    },
+    {
+      "name": "libglf.so",
+      "source_path": "/system/lib64/libglf.so",
+      "local_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libglf.so",
+      "bytes": 547152,
+      "sha256": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+      "class": 64,
+      "endian": "little",
+      "machine": 183,
+      "elf_type": 3,
+      "DT_NEEDED": [
+        "libm.so",
+        "liblog.so",
+        "libandroid.so",
+        "libGLESv2.so",
+        "libEGL.so",
+        "libjnigraphics.so",
+        "libdl.so",
+        "libc.so",
+        "libstdc++.so"
+      ],
+      "DT_SONAME": [
+        "libglf.so"
+      ],
+      "DT_RPATH": [],
+      "DT_RUNPATH": [],
+      "dependencies": [
+        {
+          "soname": "libm.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "liblog.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libandroid.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libGLESv2.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libEGL.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libjnigraphics.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libdl.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libc.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        },
+        {
+          "soname": "libstdc++.so",
+          "GSI_system_public": true,
+          "one_of_six_packaged_feature_libs": false,
+          "GSI_system_lib64_present": true
+        }
+      ]
+    }
+  ],
+  "all_direct_needed_public_or_six": false,
+  "nonpublic_direct_dependencies": [
+    "libandroid_runtime.so",
+    "libc++.so",
+    "libcutils.so",
+    "libgui.so",
+    "libion.so",
+    "libui.so",
+    "libutils.so"
+  ],
+  "limits": [
+    "DT_NEEDED only; dlsym/dlopen/reflection/JNI symbol use and ABI compatibility require separate inspection/runtime tests.",
+    "Direct public dependency membership uses exact GSI system/etc/public.libraries.txt; vendor/odm shared-library exposures are outside this report.",
+    "No native libraries copied into an APK or phone; extracted inert local files only."
+  ],
+  "libbcgbsnap_detail": {
+    "JNI_related_exports": [
+      "methods",
+      "classPathName",
+      "JNI_OnLoad"
+    ],
+    "observed_class_identifier_strings": [
+      "com/bingcoo/GBSnap"
+    ],
+    "undefined_private_GraphicBuffer_symbols": [
+      "_ZN7android13GraphicBuffer4lockEjPPv",
+      "_ZN7android13GraphicBuffer6unlockEv",
+      "_ZN7android13GraphicBufferC1EjjijNSt3__112basic_stringIcNS1_11char_traitsIcEENS1_9allocatorIcEEEE",
+      "_ZNK7android13GraphicBuffer15getNativeBufferEv"
+    ],
+    "interpretation": "This library is not public-NDK-only. Runtime use may be optional; native registration and default-preview reachability need Java/native call-path inspection. No claim of runtime failure based solely on library presence."
+  },
+  "recommendation": "Do not infer the intact APK can be made a portable normal app by simply bundling all six JNI libraries. Five have public-only direct dependencies; libbcgbsnap requires private framework libraries/GraphicBuffer C++ ABI. If a required path uses it, port that path to public APIs or honestly disable the unsupported feature. Do not copy old platform framework libraries wholesale or weaken linker/permission policies."
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "nx1-actual-running-systemui-resource-policy-audit-v1",
+  "apk_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/SystemUI-android17.apk",
+  "apk_bytes": 43590967,
+  "apk_sha256": "8bd6490cb42e3de628805cfdf17854f24ef150dc1e5cb193fc4e98af4901a789",
+  "resources_arsc_sha256": "782849ff1e30813ef151fce8d28574dc69ce81e9e20a9e4de0c424909436b5df",
+  "resources_arsc_bytes": 14831924,
+  "chunk_counts": {
+    "0x2": 1,
+    "0x1": 3,
+    "0x200": 1,
+    "0x202": 21,
+    "0x201": 391
+  },
+  "overlayable_count": 0,
+  "policy_count": 0,
+  "explicit_public_resource_count": 0,
+  "ordinary_selfsigned_user_overlay": "Not eligible under PUBLIC; actual target declares no overlayable resources.",
+  "supported_signature_route": "Matching-target signing meets SIGNATURE policy; verified intentionallypublic AOSP platform developmentkey+certificate match actualtarget. No device installation tested yet.",
+  "signing_evidence": "aosp-development-signing/provenance.json"
+}

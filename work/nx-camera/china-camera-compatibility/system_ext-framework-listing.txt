@@ -1,0 +1,51 @@
+Path : /framework
+Size: 1626  On-disk size: 1626  directory
+NID: 21416107   Links: 3   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+  21416107    2  .
+        40    2  ..
+  21421142    1  CapCtrlInterface.jar
+  21421145    1  CapCtrlInterface.jar.fsv_meta
+  21421184    1  CustomPropInterface.jar
+  21421302    1  CustomPropInterface.jar.fsv_meta
+  21421147    1  DataChannelApi.jar
+  21421150    1  DataChannelApi.jar.fsv_meta
+  21421152    1  OPCommonTelephony.jar
+  21421156    1  OPCommonTelephony.jar.fsv_meta
+  21421158    1  SatelliteClient.jar
+  21421162    1  SatelliteClient.jar.fsv_meta
+  21421164    1  androidx.window.extensions.jar
+  21421171    1  androidx.window.extensions.jar.fsv_meta
+  21421173    1  androidx.window.sidecar.jar
+  21421176    1  androidx.window.sidecar.jar.fsv_meta
+  21421178    1  duraspeed.jar
+  21417160    1  duraspeed.jar.fsv_meta
+  21417162    1  log-handler.jar
+  21417166    1  log-handler.jar.fsv_meta
+  21417168    1  mediatek-carrier-config-manager.jar
+  21417171    1  mediatek-carrier-config-manager.jar.fsv_meta
+  21417173    1  mediatek-common.jar
+  21417177    1  mediatek-common.jar.fsv_meta
+  21417179    1  mediatek-framework.jar
+  21417192    1  mediatek-framework.jar.fsv_meta
+  21417195    1  mediatek-ims-base.jar
+  21417199    1  mediatek-ims-base.jar.fsv_meta
+  21417201    1  mediatek-ims-common.jar
+  21417205    1  mediatek-ims-common.jar.fsv_meta
+  21417207    1  mediatek-ims-extension-plugin.jar
+  21417210    1  mediatek-ims-extension-plugin.jar.fsv_meta
+  21421312    1  mediatek-services.jar
+  21417212    1  mediatek-services.jar.fsv_meta
+  21421323    1  mediatek-telecom-common.jar
+  21421326    1  mediatek-telecom-common.jar.fsv_meta
+  21421328    1  mediatek-telephony-base.jar
+  21421334    1  mediatek-telephony-base.jar.fsv_meta
+  21421336    1  mediatek-telephony-common.jar
+  21421371    1  mediatek-telephony-common.jar.fsv_meta
+  21421374    2  oat
+  21421378    1  verizon.net.sip.jar
+  21421383    1  verizon.net.sip.jar.fsv_meta

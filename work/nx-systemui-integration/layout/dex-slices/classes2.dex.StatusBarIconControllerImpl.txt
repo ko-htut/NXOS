@@ -1,0 +1,789 @@
+Class #12845            -
+  Class descriptor  : 'Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;'
+  Access flags      : 0x0011 (PUBLIC FINAL)
+  Superclass        : 'Ljava/lang/Object;'
+  Interfaces        -
+    #0              : 'Lcom/android/systemui/tuner/TunerService$Tunable;'
+    #1              : 'Lcom/android/systemui/statusbar/policy/ConfigurationController$ConfigurationListener;'
+    #2              : 'Lcom/android/systemui/Dumpable;'
+    #3              : 'Lcom/android/systemui/statusbar/phone/ui/StatusBarIconController;'
+    #4              : 'Lcom/android/systemui/demomode/DemoMode;'
+  Static fields     -
+    #0              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'EXTERNAL_SLOT_SUFFIX'
+      type          : 'Ljava/lang/String;'
+      access        : 0x001c (PROTECTED STATIC FINAL)
+      value         : "__external"
+  Instance fields   -
+    #0              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'mCommandQueueCallbacks'
+      type          : 'Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$1;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #1              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'mContext'
+      type          : 'Landroid/content/Context;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #2              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'mIconGroups'
+      type          : 'Ljava/util/ArrayList;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #3              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'mIconHideList'
+      type          : 'Landroid/util/ArraySet;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #4              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'mStatusBarIconList'
+      type          : 'Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #5              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'mStatusBarPipelineFlags'
+      type          : 'Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;'
+      access        : 0x0011 (PUBLIC FINAL)
+  Direct methods    -
+    #0              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : '<init>'
+      type          : '(Landroid/content/Context;Lcom/android/systemui/statusbar/CommandQueue;Lcom/android/systemui/demomode/DemoModeController;Lcom/android/systemui/tuner/TunerService;Lcom/android/systemui/dump/DumpManager;Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 10
+      ins           : 9
+      outs          : 3
+      insns size    : 134 16-bit code units
+581e70:                                        |[581e70] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.<init>:(Landroid/content/Context;Lcom/android/systemui/statusbar/CommandQueue;Lcom/android/systemui/demomode/DemoModeController;Lcom/android/systemui/tuner/TunerService;Lcom/android/systemui/dump/DumpManager;Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;)V
+581e80: 7010 f3d4 0100                         |0000: invoke-direct {v1}, Ljava/lang/Object;.<init>:()V // method@d4f3
+581e86: 2200 8e51                              |0003: new-instance v0, Ljava/util/ArrayList; // type@518e
+581e8a: 7010 c6d5 0000                         |0005: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@d5c6
+581e90: 5b10 2fb9                              |0008: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+581e94: 2200 7c03                              |000a: new-instance v0, Landroid/util/ArraySet; // type@037c
+581e98: 7010 c30e 0000                         |000c: invoke-direct {v0}, Landroid/util/ArraySet;.<init>:()V // method@0ec3
+581e9e: 5b10 30b9                              |000f: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconHideList:Landroid/util/ArraySet; // field@b930
+581ea2: 2200 ce3e                              |0011: new-instance v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$1; // type@3ece
+581ea6: 7010 f3d4 0000                         |0013: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@d4f3
+581eac: 5b01 2bb9                              |0016: iput-object v1, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$1;.this$0:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl; // field@b92b
+581eb0: 7100 5cd5 0000                         |0018: invoke-static {}, Ljava/lang/invoke/VarHandle;.storeStoreFence:()V // method@d55c
+581eb6: 5b10 2db9                              |001b: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mCommandQueueCallbacks:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$1; // field@b92d
+581eba: 5b17 31b9                              |001d: iput-object v7, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+581ebe: 5b12 2eb9                              |001f: iput-object v2, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mContext:Landroid/content/Context; // field@b92e
+581ec2: 5b18 32b9                              |0021: iput-object v8, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarPipelineFlags:Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags; // field@b932
+581ec6: 6e20 6b86 0300                         |0023: invoke-virtual {v3, v0}, Lcom/android/systemui/statusbar/CommandQueue;.addCallback:(Lcom/android/systemui/statusbar/CommandQueue$Callbacks;)V // method@866b
+581ecc: 1a02 77b9                              |0026: const-string v2, "icon_blacklist" // string@b977
+581ed0: 2410 9d54 0200                         |0028: filled-new-array {v2}, [Ljava/lang/String; // type@549d
+581ed6: 0c02                                   |002b: move-result-object v2
+581ed8: 6e30 1ac0 1502                         |002c: invoke-virtual {v5, v1, v2}, Lcom/android/systemui/tuner/TunerService;.addTunable:(Lcom/android/systemui/tuner/TunerService$Tunable;[Ljava/lang/String;)V // method@c01a
+581ede: 6e20 2727 1400                         |002f: invoke-virtual {v4, v1}, Lcom/android/systemui/demomode/DemoModeController;.addCallback:(Lcom/android/systemui/demomode/DemoMode;)V // method@2727
+581ee4: 1a02 7783                              |0032: const-string v2, "StatusBarIconControllerImpl" // string@8377
+581ee8: 1f06 5b0e                              |0034: check-cast v6, Lcom/android/systemui/dump/DumpManagerImpl; // type@0e5b
+581eec: 6e30 b927 2601                         |0036: invoke-virtual {v6, v2, v1}, Lcom/android/systemui/dump/DumpManagerImpl;.registerDumpable:(Ljava/lang/String;Lcom/android/systemui/Dumpable;)V // method@27b9
+581ef2: 5492 07bb                              |0039: iget-object v2, v9, Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;.bindableIcons:Ljava/util/List; // field@bb07
+581ef6: 7210 6dd6 0200                         |003b: invoke-interface {v2}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@d66d
+581efc: 0c02                                   |003e: move-result-object v2
+581efe: 7210 44d6 0200                         |003f: invoke-interface {v2}, Ljava/util/Iterator;.hasNext:()Z // method@d644
+581f04: 0a03                                   |0042: move-result v3
+581f06: 3803 4200                              |0043: if-eqz v3, 0085 // +0042
+581f0a: 7210 45d6 0200                         |0045: invoke-interface {v2}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@d645
+581f10: 0c03                                   |0048: move-result-object v3
+581f12: 1f03 523f                              |0049: check-cast v3, Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon; // type@3f52
+581f16: 7210 63a8 0300                         |004b: invoke-interface {v3}, Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon;.getShouldBindIcon:()Z // method@a863
+581f1c: 0a04                                   |004e: move-result v4
+581f1e: 3804 f0ff                              |004f: if-eqz v4, 003f // -0010
+581f22: 5414 31b9                              |0051: iget-object v4, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+581f26: 7210 64a8 0300                         |0053: invoke-interface {v3}, Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon;.getSlot:()Ljava/lang/String; // method@a864
+581f2c: 0c05                                   |0056: move-result-object v5
+581f2e: 1206                                   |0057: const/4 v6, #int 0 // #0
+581f30: 6e30 fba6 6405                         |0058: invoke-virtual {v4, v6, v5}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getIconHolder:(ILjava/lang/String;)Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // method@a6fb
+581f36: 0c04                                   |005b: move-result-object v4
+581f38: 3904 2100                              |005c: if-nez v4, 007d // +0021
+581f3c: 2204 263e                              |005e: new-instance v4, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder$BindableIconHolder; // type@3e26
+581f40: 7210 62a8 0300                         |0060: invoke-interface {v3}, Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon;.getInitializer:()Lcom/android/systemui/statusbar/pipeline/icons/shared/model/ModernStatusBarViewCreator; // method@a862
+581f46: 0c05                                   |0063: move-result-object v5
+581f48: 7210 64a8 0300                         |0064: invoke-interface {v3}, Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon;.getSlot:()Ljava/lang/String; // method@a864
+581f4e: 0c06                                   |0067: move-result-object v6
+581f50: 7010 f3d4 0400                         |0068: invoke-direct {v4}, Ljava/lang/Object;.<init>:()V // method@d4f3
+581f56: 5b45 b5b6                              |006b: iput-object v5, v4, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder$BindableIconHolder;.initializer:Lcom/android/systemui/statusbar/pipeline/icons/shared/model/ModernStatusBarViewCreator; // field@b6b5
+581f5a: 5b46 b7b6                              |006d: iput-object v6, v4, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder$BindableIconHolder;.slot:Ljava/lang/String; // field@b6b7
+581f5e: 1215                                   |006f: const/4 v5, #int 1 // #1
+581f60: 5c45 b6b6                              |0070: iput-boolean v5, v4, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder$BindableIconHolder;.isVisible:Z // field@b6b6
+581f64: 7100 5cd5 0000                         |0072: invoke-static {}, Ljava/lang/invoke/VarHandle;.storeStoreFence:()V // method@d55c
+581f6a: 7210 64a8 0300                         |0075: invoke-interface {v3}, Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon;.getSlot:()Ljava/lang/String; // method@a864
+581f70: 0c03                                   |0078: move-result-object v3
+581f72: 6e30 efa6 3104                         |0079: invoke-virtual {v1, v3, v4}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.setIcon:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6ef
+581f78: 28c3                                   |007c: goto 003f // -003d
+581f7a: 1a03 7583                              |007d: const-string v3, "StatusBarIconController" // string@8375
+581f7e: 1a04 fd8f                              |007f: const-string v4, "addBindableIcon called, but icon has already been added. Ignoring" // string@8ffd
+581f82: 7120 fc0e 4300                         |0081: invoke-static {v3, v4}, Landroid/util/Log;.e:(Ljava/lang/String;Ljava/lang/String;)I // method@0efc
+581f88: 28bb                                   |0084: goto 003f // -0045
+581f8a: 0e00                                   |0085: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+  Virtual methods   -
+    #0              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'addIconGroup'
+      type          : '(Lcom/android/systemui/statusbar/phone/ui/IconManager;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 10
+      ins           : 2
+      outs          : 5
+      insns size    : 112 16-bit code units
+581f8c:                                        |[581f8c] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.addIconGroup:(Lcom/android/systemui/statusbar/phone/ui/IconManager;)V
+581f9c: 5480 2fb9                              |0000: iget-object v0, v8, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+581fa0: 6e10 dbd5 0000                         |0002: invoke-virtual {v0}, Ljava/util/ArrayList;.size:()I // method@d5db
+581fa6: 0a01                                   |0005: move-result v1
+581fa8: 1202                                   |0006: const/4 v2, #int 0 // #0
+581faa: 0123                                   |0007: move v3, v2
+581fac: 3513 1800                              |0008: if-ge v3, v1, 0020 // +0018
+581fb0: 6e20 d2d5 3000                         |000a: invoke-virtual {v0, v3}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+581fb6: 0c04                                   |000d: move-result-object v4
+581fb8: d803 0301                              |000e: add-int/lit8 v3, v3, #int 1 // #01
+581fbc: 1f04 c93e                              |0010: check-cast v4, Lcom/android/systemui/statusbar/phone/ui/IconManager; // type@3ec9
+581fc0: 5444 1bb9                              |0012: iget-object v4, v4, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mGroup:Landroid/view/ViewGroup; // field@b91b
+581fc4: 5495 1bb9                              |0014: iget-object v5, v9, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mGroup:Landroid/view/ViewGroup; // field@b91b
+581fc8: 3354 f2ff                              |0016: if-ne v4, v5, 0008 // -000e
+581fcc: 1a04 7583                              |0018: const-string v4, "StatusBarIconController" // string@8375
+581fd0: 1a05 4b14                              |001a: const-string v5, "Adding new IconManager for the same ViewGroup. This could cause unexpected results." // string@144b
+581fd4: 7120 fc0e 5400                         |001c: invoke-static {v4, v5}, Landroid/util/Log;.e:(Ljava/lang/String;Ljava/lang/String;)I // method@0efc
+581fda: 28e9                                   |001f: goto 0008 // -0017
+581fdc: 5b98 18b9                              |0020: iput-object v8, v9, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mController:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl; // field@b918
+581fe0: 5490 17b9                              |0022: iget-object v0, v9, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mContext:Landroid/content/Context; // field@b917
+581fe4: 6e10 a804 0000                         |0024: invoke-virtual {v0}, Landroid/content/Context;.getResources:()Landroid/content/res/Resources; // method@04a8
+581fea: 0c00                                   |0027: move-result-object v0
+581fec: 1401 6b03 0501                         |0028: const v1, #float 2.44307e-38 // #0105036b
+581ff2: 6e20 e905 1000                         |002b: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getDimensionPixelSize:(I)I // method@05e9
+581ff8: 0a00                                   |002e: move-result v0
+581ffa: 5990 1cb9                              |002f: iput v0, v9, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mIconSize:I // field@b91c
+581ffe: 5480 2fb9                              |0031: iget-object v0, v8, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+582002: 6e20 cad5 9000                         |0033: invoke-virtual {v0, v9}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@d5ca
+582008: 5480 31b9                              |0036: iget-object v0, v8, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+58200c: 5401 37b9                              |0038: iget-object v1, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mViewOnlySlots:Ljava/util/List; // field@b937
+582010: 7210 7dd6 0100                         |003a: invoke-interface {v1}, Ljava/util/List;.size:()I // method@d67d
+582016: 0a03                                   |003d: move-result v3
+582018: 3532 3100                              |003e: if-ge v2, v3, 006f // +0031
+58201c: 7220 69d6 2100                         |0040: invoke-interface {v1, v2}, Ljava/util/List;.get:(I)Ljava/lang/Object; // method@d669
+582022: 0c03                                   |0043: move-result-object v3
+582024: 1f03 d13e                              |0044: check-cast v3, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+582028: 6e10 f7a6 0300                         |0046: invoke-virtual {v3}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.getHolderListInViewOrder:()Ljava/util/List; // method@a6f7
+58202e: 0c04                                   |0049: move-result-object v4
+582030: 5433 34b9                              |004a: iget-object v3, v3, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mName:Ljava/lang/String; // field@b934
+582034: 5485 30b9                              |004c: iget-object v5, v8, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconHideList:Landroid/util/ArraySet; // field@b930
+582038: 6e20 cb0e 3500                         |004e: invoke-virtual {v5, v3}, Landroid/util/ArraySet;.contains:(Ljava/lang/Object;)Z // method@0ecb
+58203e: 0a05                                   |0051: move-result v5
+582040: 7210 6dd6 0400                         |0052: invoke-interface {v4}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@d66d
+582046: 0c04                                   |0055: move-result-object v4
+582048: 7210 44d6 0400                         |0056: invoke-interface {v4}, Ljava/util/Iterator;.hasNext:()Z // method@d644
+58204e: 0a06                                   |0059: move-result v6
+582050: 3806 1200                              |005a: if-eqz v6, 006c // +0012
+582054: 7210 45d6 0400                         |005c: invoke-interface {v4}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@d645
+58205a: 0c06                                   |005f: move-result-object v6
+58205c: 1f06 273e                              |0060: check-cast v6, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // type@3e27
+582060: 5267 b9b6                              |0062: iget v7, v6, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+582064: 6e30 fca6 7003                         |0064: invoke-virtual {v0, v7, v3}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getViewIndex:(ILjava/lang/String;)I // method@a6fc
+58206a: 0a07                                   |0067: move-result v7
+58206c: 6e56 daa6 7953                         |0068: invoke-virtual {v9, v7, v3, v5, v6}, Lcom/android/systemui/statusbar/phone/ui/IconManager;.onIconAdded:(ILjava/lang/String;ZLcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6da
+582072: 28eb                                   |006b: goto 0056 // -0015
+582074: d802 0201                              |006c: add-int/lit8 v2, v2, #int 1 // #01
+582078: 28cc                                   |006e: goto 003a // -0034
+58207a: 0e00                                   |006f: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #1              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'demoCommands'
+      type          : '()Ljava/util/List;'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 2
+      ins           : 1
+      outs          : 2
+      insns size    : 11 16-bit code units
+68e338:                                        |[68e338] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.demoCommands:()Ljava/util/List;
+68e348: 2201 8e51                              |0000: new-instance v1, Ljava/util/ArrayList; // type@518e
+68e34c: 7010 c6d5 0100                         |0002: invoke-direct {v1}, Ljava/util/ArrayList;.<init>:()V // method@d5c6
+68e352: 1a00 18f6                              |0005: const-string v0, "status" // string@f618
+68e356: 7220 63d6 0100                         |0007: invoke-interface {v1, v0}, Ljava/util/List;.add:(Ljava/lang/Object;)Z // method@d663
+68e35c: 1101                                   |000a: return-object v1
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #2              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'dispatchDemoCommand'
+      type          : '(Landroid/os/Bundle;Ljava/lang/String;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 7
+      ins           : 3
+      outs          : 3
+      insns size    : 26 16-bit code units
+58207c:                                        |[58207c] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.dispatchDemoCommand:(Landroid/os/Bundle;Ljava/lang/String;)V
+58208c: 5444 2fb9                              |0000: iget-object v4, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+582090: 6e10 dbd5 0400                         |0002: invoke-virtual {v4}, Ljava/util/ArrayList;.size:()I // method@d5db
+582096: 0a00                                   |0005: move-result v0
+582098: 1201                                   |0006: const/4 v1, #int 0 // #0
+58209a: 3501 1200                              |0007: if-ge v1, v0, 0019 // +0012
+58209e: 6e20 d2d5 1400                         |0009: invoke-virtual {v4, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+5820a4: 0c02                                   |000c: move-result-object v2
+5820a6: d801 0101                              |000d: add-int/lit8 v1, v1, #int 1 // #01
+5820aa: 1f02 c93e                              |000f: check-cast v2, Lcom/android/systemui/statusbar/phone/ui/IconManager; // type@3ec9
+5820ae: 5523 1ab9                              |0011: iget-boolean v3, v2, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mDemoable:Z // field@b91a
+5820b2: 3803 f4ff                              |0013: if-eqz v3, 0007 // -000c
+5820b6: 6e30 d5a6 5206                         |0015: invoke-virtual {v2, v5, v6}, Lcom/android/systemui/statusbar/phone/ui/IconManager;.dispatchDemoCommand:(Landroid/os/Bundle;Ljava/lang/String;)V // method@a6d5
+5820bc: 28ef                                   |0018: goto 0007 // -0011
+5820be: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #3              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'dump'
+      type          : '(Ljava/io/PrintWriter;[Ljava/lang/String;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 7
+      ins           : 3
+      outs          : 3
+      insns size    : 91 16-bit code units
+5820c0:                                        |[5820c0] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.dump:(Ljava/io/PrintWriter;[Ljava/lang/String;)V
+5820d0: 1a06 7683                              |0000: const-string v6, "StatusBarIconController state:" // string@8376
+5820d4: 6e20 6bd4 6500                         |0002: invoke-virtual {v5, v6}, Ljava/io/PrintWriter;.println:(Ljava/lang/String;)V // method@d46b
+5820da: 5446 2fb9                              |0005: iget-object v6, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+5820de: 6e10 dbd5 0600                         |0007: invoke-virtual {v6}, Ljava/util/ArrayList;.size:()I // method@d5db
+5820e4: 0a00                                   |000a: move-result v0
+5820e6: 1201                                   |000b: const/4 v1, #int 0 // #0
+5820e8: 0112                                   |000c: move v2, v1
+5820ea: 3502 0e00                              |000d: if-ge v2, v0, 001b // +000e
+5820ee: 6e20 d2d5 2600                         |000f: invoke-virtual {v6, v2}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+5820f4: 0c03                                   |0012: move-result-object v3
+5820f6: d802 0201                              |0013: add-int/lit8 v2, v2, #int 1 // #01
+5820fa: 1f03 c93e                              |0015: check-cast v3, Lcom/android/systemui/statusbar/phone/ui/IconManager; // type@3ec9
+5820fe: 6e10 f7d4 0300                         |0017: invoke-virtual {v3}, Ljava/lang/Object;.getClass:()Ljava/lang/Class; // method@d4f7
+582104: 28f3                                   |001a: goto 000d // -000d
+582106: 5444 31b9                              |001b: iget-object v4, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+58210a: 6e10 f7d4 0400                         |001d: invoke-virtual {v4}, Ljava/lang/Object;.getClass:()Ljava/lang/Class; // method@d4f7
+582110: 1a06 7a83                              |0020: const-string v6, "StatusBarIconList state:" // string@837a
+582114: 6e20 6bd4 6500                         |0022: invoke-virtual {v5, v6}, Ljava/io/PrintWriter;.println:(Ljava/lang/String;)V // method@d46b
+58211a: 5446 36b9                              |0025: iget-object v6, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mSlots:Ljava/util/ArrayList; // field@b936
+58211e: 6e10 dbd5 0600                         |0027: invoke-virtual {v6}, Ljava/util/ArrayList;.size:()I // method@d5db
+582124: 0a06                                   |002a: move-result v6
+582126: 2200 5251                              |002b: new-instance v0, Ljava/lang/StringBuilder; // type@5152
+58212a: 1a02 f100                              |002d: const-string v2, "  icon slots: " // string@00f1
+58212e: 7020 30d5 2000                         |002f: invoke-direct {v0, v2}, Ljava/lang/StringBuilder;.<init>:(Ljava/lang/String;)V // method@d530
+582134: 6e20 35d5 6000                         |0032: invoke-virtual {v0, v6}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@d535
+58213a: 6e10 3dd5 0000                         |0035: invoke-virtual {v0}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@d53d
+582140: 0c00                                   |0038: move-result-object v0
+582142: 6e20 6bd4 0500                         |0039: invoke-virtual {v5, v0}, Ljava/io/PrintWriter;.println:(Ljava/lang/String;)V // method@d46b
+582148: 3561 1e00                              |003c: if-ge v1, v6, 005a // +001e
+58214c: 7110 c0d4 0100                         |003e: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@d4c0
+582152: 0c00                                   |0041: move-result-object v0
+582154: 5442 36b9                              |0042: iget-object v2, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mSlots:Ljava/util/ArrayList; // field@b936
+582158: 6e20 d2d5 1200                         |0044: invoke-virtual {v2, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+58215e: 0c02                                   |0047: move-result-object v2
+582160: 1f02 d13e                              |0048: check-cast v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+582164: 6e10 f9a6 0200                         |004a: invoke-virtual {v2}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.toString:()Ljava/lang/String; // method@a6f9
+58216a: 0c02                                   |004d: move-result-object v2
+58216c: 2420 9a54 2000                         |004e: filled-new-array {v0, v2}, [Ljava/lang/Object; // type@549a
+582172: 0c00                                   |0051: move-result-object v0
+582174: 1a02 7200                              |0052: const-string v2, "    %2d:%s\n" // string@0072
+582178: 6e30 65d4 2500                         |0054: invoke-virtual {v5, v2, v0}, Ljava/io/PrintWriter;.printf:(Ljava/lang/String;[Ljava/lang/Object;)Ljava/io/PrintWriter; // method@d465
+58217e: d801 0101                              |0057: add-int/lit8 v1, v1, #int 1 // #01
+582182: 28e3                                   |0059: goto 003c // -001d
+582184: 0e00                                   |005a: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #4              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'handleSet'
+      type          : '(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 5
+      ins           : 3
+      outs          : 3
+      insns size    : 26 16-bit code units
+582188:                                        |[582188] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.handleSet:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V
+582198: 5420 31b9                              |0000: iget-object v0, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+58219c: 5241 b9b6                              |0002: iget v1, v4, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+5821a0: 6e30 fca6 1003                         |0004: invoke-virtual {v0, v1, v3}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getViewIndex:(ILjava/lang/String;)I // method@a6fc
+5821a6: 0a03                                   |0007: move-result v3
+5821a8: 5422 2fb9                              |0008: iget-object v2, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+5821ac: 2200 cb3e                              |000a: new-instance v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda0; // type@3ecb
+5821b0: 7010 f3d4 0000                         |000c: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@d4f3
+5821b6: 5903 24b9                              |000f: iput v3, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda0;.f$0:I // field@b924
+5821ba: 5b04 25b9                              |0011: iput-object v4, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda0;.f$1:Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // field@b925
+5821be: 7100 5cd5 0000                         |0013: invoke-static {}, Ljava/lang/invoke/VarHandle;.storeStoreFence:()V // method@d55c
+5821c4: 6e20 d1d5 0200                         |0016: invoke-virtual {v2, v0}, Ljava/util/ArrayList;.forEach:(Ljava/util/function/Consumer;)V // method@d5d1
+5821ca: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #5              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'onDemoModeFinished'
+      type          : '()V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 2
+      insns size    : 26 16-bit code units
+5821cc:                                        |[5821cc] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.onDemoModeFinished:()V
+5821dc: 5444 2fb9                              |0000: iget-object v4, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+5821e0: 6e10 dbd5 0400                         |0002: invoke-virtual {v4}, Ljava/util/ArrayList;.size:()I // method@d5db
+5821e6: 0a00                                   |0005: move-result v0
+5821e8: 1201                                   |0006: const/4 v1, #int 0 // #0
+5821ea: 3501 1200                              |0007: if-ge v1, v0, 0019 // +0012
+5821ee: 6e20 d2d5 1400                         |0009: invoke-virtual {v4, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+5821f4: 0c02                                   |000c: move-result-object v2
+5821f6: d801 0101                              |000d: add-int/lit8 v1, v1, #int 1 // #01
+5821fa: 1f02 c93e                              |000f: check-cast v2, Lcom/android/systemui/statusbar/phone/ui/IconManager; // type@3ec9
+5821fe: 5523 1ab9                              |0011: iget-boolean v3, v2, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mDemoable:Z // field@b91a
+582202: 3803 f4ff                              |0013: if-eqz v3, 0007 // -000c
+582206: 6e10 d8a6 0200                         |0015: invoke-virtual {v2}, Lcom/android/systemui/statusbar/phone/ui/IconManager;.onDemoModeFinished:()V // method@a6d8
+58220c: 28ef                                   |0018: goto 0007 // -0011
+58220e: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #6              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'onDemoModeStarted'
+      type          : '()V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 5
+      ins           : 1
+      outs          : 2
+      insns size    : 26 16-bit code units
+582210:                                        |[582210] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.onDemoModeStarted:()V
+582220: 5444 2fb9                              |0000: iget-object v4, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+582224: 6e10 dbd5 0400                         |0002: invoke-virtual {v4}, Ljava/util/ArrayList;.size:()I // method@d5db
+58222a: 0a00                                   |0005: move-result v0
+58222c: 1201                                   |0006: const/4 v1, #int 0 // #0
+58222e: 3501 1200                              |0007: if-ge v1, v0, 0019 // +0012
+582232: 6e20 d2d5 1400                         |0009: invoke-virtual {v4, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+582238: 0c02                                   |000c: move-result-object v2
+58223a: d801 0101                              |000d: add-int/lit8 v1, v1, #int 1 // #01
+58223e: 1f02 c93e                              |000f: check-cast v2, Lcom/android/systemui/statusbar/phone/ui/IconManager; // type@3ec9
+582242: 5523 1ab9                              |0011: iget-boolean v3, v2, Lcom/android/systemui/statusbar/phone/ui/IconManager;.mDemoable:Z // field@b91a
+582246: 3803 f4ff                              |0013: if-eqz v3, 0007 // -000c
+58224a: 6e10 d9a6 0200                         |0015: invoke-virtual {v2}, Lcom/android/systemui/statusbar/phone/ui/IconManager;.onDemoModeStarted:()V // method@a6d9
+582250: 28ef                                   |0018: goto 0007 // -0011
+582252: 0e00                                   |0019: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #7              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'onTuningChanged'
+      type          : '(Ljava/lang/String;Ljava/lang/String;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 8
+      ins           : 3
+      outs          : 3
+      insns size    : 130 16-bit code units
+582254:                                        |[582254] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.onTuningChanged:(Ljava/lang/String;Ljava/lang/String;)V
+582264: 1a00 77b9                              |0000: const-string v0, "icon_blacklist" // string@b977
+582268: 6e20 f5d4 6000                         |0002: invoke-virtual {v0, v6}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@d4f5
+58226e: 0a06                                   |0005: move-result v6
+582270: 3906 0400                              |0006: if-nez v6, 000a // +0004
+582274: 2900 7900                              |0008: goto/16 0081 // +0079
+582278: 5456 30b9                              |000a: iget-object v6, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconHideList:Landroid/util/ArraySet; // field@b930
+58227c: 6e10 ca0e 0600                         |000c: invoke-virtual {v6}, Landroid/util/ArraySet;.clear:()V // method@0eca
+582282: 5456 30b9                              |000f: iget-object v6, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconHideList:Landroid/util/ArraySet; // field@b930
+582286: 5450 2eb9                              |0011: iget-object v0, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mContext:Landroid/content/Context; // field@b92e
+58228a: 7120 dea6 7000                         |0013: invoke-static {v0, v7}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconController;.getIconHideList:(Landroid/content/Context;Ljava/lang/String;)Landroid/util/ArraySet; // method@a6de
+582290: 0c07                                   |0016: move-result-object v7
+582292: 6e20 c80e 7600                         |0017: invoke-virtual {v6, v7}, Landroid/util/ArraySet;.addAll:(Landroid/util/ArraySet;)V // method@0ec8
+582298: 5456 31b9                              |001a: iget-object v6, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+58229c: 5466 37b9                              |001c: iget-object v6, v6, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mViewOnlySlots:Ljava/util/List; // field@b937
+5822a0: 2207 7b03                              |001e: new-instance v7, Landroid/util/ArrayMap; // type@037b
+5822a4: 7010 af0e 0700                         |0020: invoke-direct {v7}, Landroid/util/ArrayMap;.<init>:()V // method@0eaf
+5822aa: 7210 7dd6 0600                         |0023: invoke-interface {v6}, Ljava/util/List;.size:()I // method@d67d
+5822b0: 0a00                                   |0026: move-result v0
+5822b2: d800 00ff                              |0027: add-int/lit8 v0, v0, #int -1 // #ff
+5822b6: 1201                                   |0029: const/4 v1, #int 0 // #0
+5822b8: 3a00 2900                              |002a: if-ltz v0, 0053 // +0029
+5822bc: 7220 69d6 0600                         |002c: invoke-interface {v6, v0}, Ljava/util/List;.get:(I)Ljava/lang/Object; // method@d669
+5822c2: 0c02                                   |002f: move-result-object v2
+5822c4: 1f02 d13e                              |0030: check-cast v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+5822c8: 6e10 f7d4 0200                         |0032: invoke-virtual {v2}, Ljava/lang/Object;.getClass:()Ljava/lang/Class; // method@d4f7
+5822ce: 2203 8e51                              |0035: new-instance v3, Ljava/util/ArrayList; // type@518e
+5822d2: 7010 c6d5 0300                         |0037: invoke-direct {v3}, Ljava/util/ArrayList;.<init>:()V // method@d5c6
+5822d8: 5424 33b9                              |003a: iget-object v4, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mHolder:Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // field@b933
+5822dc: 3804 0500                              |003c: if-eqz v4, 0041 // +0005
+5822e0: 6e20 cad5 4300                         |003e: invoke-virtual {v3, v4}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@d5ca
+5822e6: 5424 35b9                              |0041: iget-object v4, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mSubSlots:Ljava/util/ArrayList; // field@b935
+5822ea: 3804 0500                              |0043: if-eqz v4, 0048 // +0005
+5822ee: 6e20 cbd5 4300                         |0045: invoke-virtual {v3, v4}, Ljava/util/ArrayList;.addAll:(Ljava/util/Collection;)Z // method@d5cb
+5822f4: 6e30 bb0e 2703                         |0048: invoke-virtual {v7, v2, v3}, Landroid/util/ArrayMap;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; // method@0ebb
+5822fa: 5422 34b9                              |004b: iget-object v2, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mName:Ljava/lang/String; // field@b934
+5822fe: 6e30 eda6 2501                         |004d: invoke-virtual {v5, v2, v1}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.removeAllIconsForSlot:(Ljava/lang/String;Z)V // method@a6ed
+582304: d800 00ff                              |0050: add-int/lit8 v0, v0, #int -1 // #ff
+582308: 28d7                                   |0052: goto 0029 // -0029
+58230a: 7210 7dd6 0600                         |0053: invoke-interface {v6}, Ljava/util/List;.size:()I // method@d67d
+582310: 0a00                                   |0056: move-result v0
+582312: 3501 2a00                              |0057: if-ge v1, v0, 0081 // +002a
+582316: 7220 69d6 1600                         |0059: invoke-interface {v6, v1}, Ljava/util/List;.get:(I)Ljava/lang/Object; // method@d669
+58231c: 0c00                                   |005c: move-result-object v0
+58231e: 1f00 d13e                              |005d: check-cast v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+582322: 6e20 b60e 0700                         |005f: invoke-virtual {v7, v0}, Landroid/util/ArrayMap;.get:(Ljava/lang/Object;)Ljava/lang/Object; // method@0eb6
+582328: 0c02                                   |0062: move-result-object v2
+58232a: 1f02 9e51                              |0063: check-cast v2, Ljava/util/List; // type@519e
+58232e: 3902 0300                              |0065: if-nez v2, 0068 // +0003
+582332: 2817                                   |0067: goto 007e // +0017
+582334: 7210 6dd6 0200                         |0068: invoke-interface {v2}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@d66d
+58233a: 0c02                                   |006b: move-result-object v2
+58233c: 7210 44d6 0200                         |006c: invoke-interface {v2}, Ljava/util/Iterator;.hasNext:()Z // method@d644
+582342: 0a03                                   |006f: move-result v3
+582344: 3803 0e00                              |0070: if-eqz v3, 007e // +000e
+582348: 7210 45d6 0200                         |0072: invoke-interface {v2}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@d645
+58234e: 0c03                                   |0075: move-result-object v3
+582350: 1f03 273e                              |0076: check-cast v3, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // type@3e27
+582354: 5404 34b9                              |0078: iget-object v4, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mName:Ljava/lang/String; // field@b934
+582358: 6e30 efa6 4503                         |007a: invoke-virtual {v5, v4, v3}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.setIcon:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6ef
+58235e: 28ef                                   |007d: goto 006c // -0011
+582360: d801 0101                              |007e: add-int/lit8 v1, v1, #int 1 // #01
+582364: 28d3                                   |0080: goto 0053 // -002d
+582366: 0e00                                   |0081: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #8              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'removeAllIconsForSlot'
+      type          : '(Ljava/lang/String;Z)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 8
+      ins           : 3
+      outs          : 3
+      insns size    : 138 16-bit code units
+582368:                                        |[582368] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.removeAllIconsForSlot:(Ljava/lang/String;Z)V
+582378: 3907 2d00                              |0000: if-nez v7, 002d // +002d
+58237c: 5457 32b9                              |0002: iget-object v7, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarPipelineFlags:Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags; // field@b932
+582380: 5470 44b9                              |0004: iget-object v0, v7, Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;.wifiSlot:Ljava/lang/String; // field@b944
+582384: 6e20 f5d4 0600                         |0006: invoke-virtual {v6, v0}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@d4f5
+58238a: 0a00                                   |0009: move-result v0
+58238c: 3900 0a00                              |000a: if-nez v0, 0014 // +000a
+582390: 5477 43b9                              |000c: iget-object v7, v7, Lcom/android/systemui/statusbar/pipeline/StatusBarPipelineFlags;.mobileSlot:Ljava/lang/String; // field@b943
+582394: 6e20 f5d4 7600                         |000e: invoke-virtual {v6, v7}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@d4f5
+58239a: 0a07                                   |0011: move-result v7
+58239c: 3807 1b00                              |0012: if-eqz v7, 002d // +001b
+5823a0: 2205 5251                              |0014: new-instance v5, Ljava/lang/StringBuilder; // type@5152
+5823a4: 1a07 cd1f                              |0016: const-string v7, "Ignoring removal of (" // string@1fcd
+5823a8: 7020 30d5 7500                         |0018: invoke-direct {v5, v7}, Ljava/lang/StringBuilder;.<init>:(Ljava/lang/String;)V // method@d530
+5823ae: 6e20 39d5 6500                         |001b: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@d539
+5823b4: 1a06 2b0c                              |001e: const-string v6, "). It should be controlled elsewhere" // string@0c2b
+5823b8: 6e20 39d5 6500                         |0020: invoke-virtual {v5, v6}, Ljava/lang/StringBuilder;.append:(Ljava/lang/String;)Ljava/lang/StringBuilder; // method@d539
+5823be: 6e10 3dd5 0500                         |0023: invoke-virtual {v5}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@d53d
+5823c4: 0c05                                   |0026: move-result-object v5
+5823c6: 1a06 7583                              |0027: const-string v6, "StatusBarIconController" // string@8375
+5823ca: 7120 fe0e 5600                         |0029: invoke-static {v6, v5}, Landroid/util/Log;.i:(Ljava/lang/String;Ljava/lang/String;)I // method@0efe
+5823d0: 0e00                                   |002c: return-void
+5823d2: 5457 31b9                              |002d: iget-object v7, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+5823d6: 5470 36b9                              |002f: iget-object v0, v7, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mSlots:Ljava/util/ArrayList; // field@b936
+5823da: 6e20 faa6 6700                         |0031: invoke-virtual {v7, v6}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.findOrInsertSlot:(Ljava/lang/String;)I // method@a6fa
+5823e0: 0a01                                   |0034: move-result v1
+5823e2: 6e20 d2d5 1000                         |0035: invoke-virtual {v0, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+5823e8: 0c00                                   |0038: move-result-object v0
+5823ea: 1f00 d13e                              |0039: check-cast v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+5823ee: 5401 33b9                              |003b: iget-object v1, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mHolder:Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // field@b933
+5823f2: 3801 0300                              |003d: if-eqz v1, 0040 // +0003
+5823f6: 280c                                   |003f: goto 004b // +000c
+5823f8: 5401 35b9                              |0040: iget-object v1, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mSubSlots:Ljava/util/ArrayList; // field@b935
+5823fc: 3901 0300                              |0042: if-nez v1, 0045 // +0003
+582400: 2845                                   |0044: goto 0089 // +0045
+582402: 6e10 dbd5 0100                         |0045: invoke-virtual {v1}, Ljava/util/ArrayList;.size:()I // method@d5db
+582408: 0a01                                   |0048: move-result v1
+58240a: 3d01 4000                              |0049: if-lez v1, 0089 // +0040
+58240e: 6e10 f7a6 0000                         |004b: invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.getHolderListInViewOrder:()Ljava/util/List; // method@a6f7
+582414: 0c01                                   |004e: move-result-object v1
+582416: 7210 6dd6 0100                         |004f: invoke-interface {v1}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@d66d
+58241c: 0c01                                   |0052: move-result-object v1
+58241e: 7210 44d6 0100                         |0053: invoke-interface {v1}, Ljava/util/Iterator;.hasNext:()Z // method@d644
+582424: 0a02                                   |0056: move-result v2
+582426: 3802 3200                              |0057: if-eqz v2, 0089 // +0032
+58242a: 7210 45d6 0100                         |0059: invoke-interface {v1}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@d645
+582430: 0c02                                   |005c: move-result-object v2
+582432: 1f02 273e                              |005d: check-cast v2, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // type@3e27
+582436: 5223 b9b6                              |005f: iget v3, v2, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+58243a: 6e30 fca6 3706                         |0061: invoke-virtual {v7, v3, v6}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getViewIndex:(ILjava/lang/String;)I // method@a6fc
+582440: 0a03                                   |0064: move-result v3
+582442: 5222 b9b6                              |0065: iget v2, v2, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+582446: 3902 0600                              |0067: if-nez v2, 006d // +0006
+58244a: 1202                                   |0069: const/4 v2, #int 0 // #0
+58244c: 5b02 33b9                              |006a: iput-object v2, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mHolder:Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // field@b933
+582450: 280d                                   |006c: goto 0079 // +000d
+582452: 6e20 f8a6 2000                         |006d: invoke-virtual {v0, v2}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.getIndexForTag:(I)I // method@a6f8
+582458: 0a02                                   |0070: move-result v2
+58245a: 12f4                                   |0071: const/4 v4, #int -1 // #ff
+58245c: 3242 0700                              |0072: if-eq v2, v4, 0079 // +0007
+582460: 5404 35b9                              |0074: iget-object v4, v0, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mSubSlots:Ljava/util/ArrayList; // field@b935
+582464: 6e20 d6d5 2400                         |0076: invoke-virtual {v4, v2}, Ljava/util/ArrayList;.remove:(I)Ljava/lang/Object; // method@d5d6
+58246a: 5452 2fb9                              |0079: iget-object v2, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+58246e: 2204 cd3e                              |007b: new-instance v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda2; // type@3ecd
+582472: 7010 f3d4 0400                         |007d: invoke-direct {v4}, Ljava/lang/Object;.<init>:()V // method@d4f3
+582478: 5943 2ab9                              |0080: iput v3, v4, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda2;.f$0:I // field@b92a
+58247c: 7100 5cd5 0000                         |0082: invoke-static {}, Ljava/lang/invoke/VarHandle;.storeStoreFence:()V // method@d55c
+582482: 6e20 d1d5 4200                         |0085: invoke-virtual {v2, v4}, Ljava/util/ArrayList;.forEach:(Ljava/util/function/Consumer;)V // method@d5d1
+582488: 28cb                                   |0088: goto 0053 // -0035
+58248a: 0e00                                   |0089: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #9              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'setIcon'
+      type          : '(Ljava/lang/CharSequence;Ljava/lang/String;I)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 12
+      ins           : 4
+      outs          : 7
+      insns size    : 18 16-bit code units
+58248c:                                        |[58248c] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.setIcon:(Ljava/lang/CharSequence;Ljava/lang/String;I)V
+58249c: 5480 2eb9                              |0000: iget-object v0, v8, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mContext:Landroid/content/Context; // field@b92e
+5824a0: 7120 9707 b000                         |0002: invoke-static {v0, v11}, Landroid/graphics/drawable/Icon;.createWithResource:(Landroid/content/Context;I)Landroid/graphics/drawable/Icon; // method@0797
+5824a6: 0c03                                   |0005: move-result-object v3
+5824a8: 6206 1905                              |0006: sget-object v6, Lcom/android/internal/statusbar/StatusBarIcon$Type;.SystemIcon:Lcom/android/internal/statusbar/StatusBarIcon$Type; // field@0519
+5824ac: 6207 1505                              |0008: sget-object v7, Lcom/android/internal/statusbar/StatusBarIcon$Shape;.WRAP_CONTENT:Lcom/android/internal/statusbar/StatusBarIcon$Shape; // field@0515
+5824b0: 1204                                   |000a: const/4 v4, #int 0 // #0
+5824b2: 0781                                   |000b: move-object v1, v8
+5824b4: 0795                                   |000c: move-object v5, v9
+5824b6: 07a2                                   |000d: move-object v2, v10
+5824b8: 7407 f2a6 0100                         |000e: invoke-virtual/range {v1, v2, v3, v4, v5, v6, v7}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.setResourceIconInternal:(Ljava/lang/String;Landroid/graphics/drawable/Icon;Landroid/graphics/drawable/Drawable;Ljava/lang/CharSequence;Lcom/android/internal/statusbar/StatusBarIcon$Type;Lcom/android/internal/statusbar/StatusBarIcon$Shape;)V // method@a6f2
+5824be: 0e00                                   |0011: return-void
+      catches       : (none)
+      positions     :
+        0x0000 line=103
+        0x0002 line=104
+        0x000e line=105
+      locals        :
+        0x0000 - 0x0012 reg=8 this Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;
+        0x0000 - 0x0012 reg=9 (null) Ljava/lang/CharSequence;
+        0x0000 - 0x0012 reg=10 (null) Ljava/lang/String;
+        0x0000 - 0x0012 reg=11 (null) I
+
+    #10              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'setIcon'
+      type          : '(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 8
+      ins           : 3
+      outs          : 3
+      insns size    : 103 16-bit code units
+5824c0:                                        |[5824c0] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.setIcon:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V
+5824d0: 5270 b9b6                              |0000: iget v0, v7, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+5824d4: 5451 31b9                              |0002: iget-object v1, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+5824d8: 6e30 fba6 0106                         |0004: invoke-virtual {v1, v0, v6}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getIconHolder:(ILjava/lang/String;)Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // method@a6fb
+5824de: 0c00                                   |0007: move-result-object v0
+5824e0: 3900 0400                              |0008: if-nez v0, 000c // +0004
+5824e4: 1210                                   |000a: const/4 v0, #int 1 // #1
+5824e6: 2802                                   |000b: goto 000d // +0002
+5824e8: 1200                                   |000c: const/4 v0, #int 0 // #0
+5824ea: 5412 36b9                              |000d: iget-object v2, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mSlots:Ljava/util/ArrayList; // field@b936
+5824ee: 6e20 faa6 6100                         |000f: invoke-virtual {v1, v6}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.findOrInsertSlot:(Ljava/lang/String;)I // method@a6fa
+5824f4: 0a03                                   |0012: move-result v3
+5824f6: 6e20 d2d5 3200                         |0013: invoke-virtual {v2, v3}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+5824fc: 0c02                                   |0016: move-result-object v2
+5824fe: 1f02 d13e                              |0017: check-cast v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+582502: 6e10 f7d4 0200                         |0019: invoke-virtual {v2}, Ljava/lang/Object;.getClass:()Ljava/lang/Class; // method@d4f7
+582508: 5273 b9b6                              |001c: iget v3, v7, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+58250c: 3903 0500                              |001e: if-nez v3, 0023 // +0005
+582510: 5b27 33b9                              |0020: iput-object v7, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mHolder:Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // field@b933
+582514: 281d                                   |0022: goto 003f // +001d
+582516: 5424 35b9                              |0023: iget-object v4, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mSubSlots:Ljava/util/ArrayList; // field@b935
+58251a: 3904 0d00                              |0025: if-nez v4, 0032 // +000d
+58251e: 2203 8e51                              |0027: new-instance v3, Ljava/util/ArrayList; // type@518e
+582522: 7010 c6d5 0300                         |0029: invoke-direct {v3}, Ljava/util/ArrayList;.<init>:()V // method@d5c6
+582528: 5b23 35b9                              |002c: iput-object v3, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mSubSlots:Ljava/util/ArrayList; // field@b935
+58252c: 6e20 cad5 7300                         |002e: invoke-virtual {v3, v7}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@d5ca
+582532: 280e                                   |0031: goto 003f // +000e
+582534: 6e20 f8a6 3200                         |0032: invoke-virtual {v2, v3}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.getIndexForTag:(I)I // method@a6f8
+58253a: 0a03                                   |0035: move-result v3
+58253c: 12f4                                   |0036: const/4 v4, #int -1 // #ff
+58253e: 3243 0300                              |0037: if-eq v3, v4, 003a // +0003
+582542: 2806                                   |0039: goto 003f // +0006
+582544: 5422 35b9                              |003a: iget-object v2, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.mSubSlots:Ljava/util/ArrayList; // field@b935
+582548: 6e20 cad5 7200                         |003c: invoke-virtual {v2, v7}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@d5ca
+58254e: 3800 2400                              |003f: if-eqz v0, 0063 // +0024
+582552: 5270 b9b6                              |0041: iget v0, v7, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+582556: 6e30 fca6 0106                         |0043: invoke-virtual {v1, v0, v6}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getViewIndex:(ILjava/lang/String;)I // method@a6fc
+58255c: 0a00                                   |0046: move-result v0
+58255e: 5451 30b9                              |0047: iget-object v1, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconHideList:Landroid/util/ArraySet; // field@b930
+582562: 6e20 cb0e 6100                         |0049: invoke-virtual {v1, v6}, Landroid/util/ArraySet;.contains:(Ljava/lang/Object;)Z // method@0ecb
+582568: 0a01                                   |004c: move-result v1
+58256a: 5455 2fb9                              |004d: iget-object v5, v5, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mIconGroups:Ljava/util/ArrayList; // field@b92f
+58256e: 2202 cc3e                              |004f: new-instance v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda1; // type@3ecc
+582572: 7010 f3d4 0200                         |0051: invoke-direct {v2}, Ljava/lang/Object;.<init>:()V // method@d4f3
+582578: 5920 26b9                              |0054: iput v0, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda1;.f$0:I // field@b926
+58257c: 5b26 27b9                              |0056: iput-object v6, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda1;.f$1:Ljava/lang/String; // field@b927
+582580: 5c21 28b9                              |0058: iput-boolean v1, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda1;.f$2:Z // field@b928
+582584: 5b27 29b9                              |005a: iput-object v7, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda1;.f$3:Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // field@b929
+582588: 7100 5cd5 0000                         |005c: invoke-static {}, Ljava/lang/invoke/VarHandle;.storeStoreFence:()V // method@d55c
+58258e: 6e20 d1d5 2500                         |005f: invoke-virtual {v5, v2}, Ljava/util/ArrayList;.forEach:(Ljava/util/function/Consumer;)V // method@d5d1
+582594: 0e00                                   |0062: return-void
+582596: 6e30 e9a6 6507                         |0063: invoke-virtual {v5, v6, v7}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.handleSet:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6e9
+58259c: 0e00                                   |0066: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #11              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'setIconVisibility'
+      type          : '(Ljava/lang/String;Z)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 5
+      ins           : 3
+      outs          : 3
+      insns size    : 23 16-bit code units
+5825a0:                                        |[5825a0] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.setIconVisibility:(Ljava/lang/String;Z)V
+5825b0: 1200                                   |0000: const/4 v0, #int 0 // #0
+5825b2: 5421 31b9                              |0001: iget-object v1, v2, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+5825b6: 6e30 fba6 0103                         |0003: invoke-virtual {v1, v0, v3}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getIconHolder:(ILjava/lang/String;)Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // method@a6fb
+5825bc: 0c00                                   |0006: move-result-object v0
+5825be: 3800 0f00                              |0007: if-eqz v0, 0016 // +000f
+5825c2: 6e10 38a5 0000                         |0009: invoke-virtual {v0}, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.isVisible:()Z // method@a538
+5825c8: 0a01                                   |000c: move-result v1
+5825ca: 3341 0300                              |000d: if-ne v1, v4, 0010 // +0003
+5825ce: 2807                                   |000f: goto 0016 // +0007
+5825d0: 6e20 39a5 4000                         |0010: invoke-virtual {v0, v4}, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.setVisible:(Z)V // method@a539
+5825d6: 6e30 e9a6 3200                         |0013: invoke-virtual {v2, v3, v0}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.handleSet:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6e9
+5825dc: 0e00                                   |0016: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #12              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'setNewMobileIconSubIds'
+      type          : '(Ljava/util/List;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 9
+      ins           : 2
+      outs          : 3
+      insns size    : 79 16-bit code units
+5825e0:                                        |[5825e0] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.setNewMobileIconSubIds:(Ljava/util/List;)V
+5825f0: 5470 2eb9                              |0000: iget-object v0, v7, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mContext:Landroid/content/Context; // field@b92e
+5825f4: 1401 c30a 0401                         |0002: const v1, #float 2.42523e-38 // #01040ac3
+5825fa: 6e20 aa04 1000                         |0005: invoke-virtual {v0, v1}, Landroid/content/Context;.getString:(I)Ljava/lang/String; // method@04aa
+582600: 0c00                                   |0008: move-result-object v0
+582602: 5471 31b9                              |0009: iget-object v1, v7, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+582606: 5412 36b9                              |000b: iget-object v2, v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.mSlots:Ljava/util/ArrayList; // field@b936
+58260a: 6e20 faa6 0100                         |000d: invoke-virtual {v1, v0}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.findOrInsertSlot:(Ljava/lang/String;)I // method@a6fa
+582610: 0a01                                   |0010: move-result v1
+582612: 6e20 d2d5 1200                         |0011: invoke-virtual {v2, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+582618: 0c01                                   |0014: move-result-object v1
+58261a: 1f01 d13e                              |0015: check-cast v1, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot; // type@3ed1
+58261e: 1212                                   |0017: const/4 v2, #int 1 // #1
+582620: 6e30 eda6 0702                         |0018: invoke-virtual {v7, v0, v2}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.removeAllIconsForSlot:(Ljava/lang/String;Z)V // method@a6ed
+582626: 2202 8e51                              |001b: new-instance v2, Ljava/util/ArrayList; // type@518e
+58262a: 7020 c8d5 8200                         |001d: invoke-direct {v2, v8}, Ljava/util/ArrayList;.<init>:(Ljava/util/Collection;)V // method@d5c8
+582630: 7110 0bd6 0200                         |0020: invoke-static {v2}, Ljava/util/Collections;.reverse:(Ljava/util/List;)V // method@d60b
+582636: 6e10 dbd5 0200                         |0023: invoke-virtual {v2}, Ljava/util/ArrayList;.size:()I // method@d5db
+58263c: 0a08                                   |0026: move-result v8
+58263e: 1203                                   |0027: const/4 v3, #int 0 // #0
+582640: 3583 2600                              |0028: if-ge v3, v8, 004e // +0026
+582644: 6e20 d2d5 3200                         |002a: invoke-virtual {v2, v3}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+58264a: 0c04                                   |002d: move-result-object v4
+58264c: d803 0301                              |002e: add-int/lit8 v3, v3, #int 1 // #01
+582650: 1f04 3d51                              |0030: check-cast v4, Ljava/lang/Integer; // type@513d
+582654: 6e10 b8d4 0400                         |0032: invoke-virtual {v4}, Ljava/lang/Integer;.intValue:()I // method@d4b8
+58265a: 0a05                                   |0035: move-result v5
+58265c: 6e20 f6a6 5100                         |0036: invoke-virtual {v1, v5}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList$Slot;.getHolderForTag:(I)Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // method@a6f6
+582662: 0c05                                   |0039: move-result-object v5
+582664: 3905 eeff                              |003a: if-nez v5, 0028 // -0012
+582668: 6e10 b8d4 0400                         |003c: invoke-virtual {v4}, Ljava/lang/Integer;.intValue:()I // method@d4b8
+58266e: 0a04                                   |003f: move-result v4
+582670: 2205 273e                              |0040: new-instance v5, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // type@3e27
+582674: 7010 f3d4 0500                         |0042: invoke-direct {v5}, Ljava/lang/Object;.<init>:()V // method@d4f3
+58267a: 1236                                   |0045: const/4 v6, #int 3 // #3
+58267c: 5956 bab6                              |0046: iput v6, v5, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.type:I // field@b6ba
+582680: 5954 b9b6                              |0048: iput v4, v5, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.tag:I // field@b6b9
+582684: 6e30 efa6 0705                         |004a: invoke-virtual {v7, v0, v5}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.setIcon:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6ef
+58268a: 28db                                   |004d: goto 0028 // -0025
+58268c: 0e00                                   |004e: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #13              : (in Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;)
+      name          : 'setResourceIconInternal'
+      type          : '(Ljava/lang/String;Landroid/graphics/drawable/Icon;Landroid/graphics/drawable/Drawable;Ljava/lang/CharSequence;Lcom/android/internal/statusbar/StatusBarIcon$Type;Lcom/android/internal/statusbar/StatusBarIcon$Shape;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 20
+      ins           : 7
+      outs          : 9
+      insns size    : 112 16-bit code units
+582690:                                        |[582690] com.android.systemui.statusbar.phone.ui.StatusBarIconControllerImpl.setResourceIconInternal:(Ljava/lang/String;Landroid/graphics/drawable/Icon;Landroid/graphics/drawable/Drawable;Ljava/lang/CharSequence;Lcom/android/internal/statusbar/StatusBarIcon$Type;Lcom/android/internal/statusbar/StatusBarIcon$Shape;)V
+5826a0: 0800 1000                              |0000: move-object/from16 v0, v16
+5826a4: 6e10 a207 0f00                         |0002: invoke-virtual {v15}, Landroid/graphics/drawable/Icon;.getType:()I // method@07a2
+5826aa: 0a01                                   |0005: move-result v1
+5826ac: 1222                                   |0006: const/4 v2, #int 2 // #2
+5826ae: 1203                                   |0007: const/4 v3, #int 0 // #0
+5826b0: 3321 0400                              |0008: if-ne v1, v2, 000c // +0004
+5826b4: 1211                                   |000a: const/4 v1, #int 1 // #1
+5826b6: 2802                                   |000b: goto 000d // +0002
+5826b8: 0131                                   |000c: move v1, v3
+5826ba: 2202 5251                              |000d: new-instance v2, Ljava/lang/StringBuilder; // type@5152
+5826be: 1a04 0a1c                              |000f: const-string v4, "Expected Icon of TYPE_RESOURCE, but got " // string@1c0a
+5826c2: 7020 30d5 4200                         |0011: invoke-direct {v2, v4}, Ljava/lang/StringBuilder;.<init>:(Ljava/lang/String;)V // method@d530
+5826c8: 6e10 a207 0f00                         |0014: invoke-virtual {v15}, Landroid/graphics/drawable/Icon;.getType:()I // method@07a2
+5826ce: 0a04                                   |0017: move-result v4
+5826d0: 6e20 35d5 4200                         |0018: invoke-virtual {v2, v4}, Ljava/lang/StringBuilder;.append:(I)Ljava/lang/StringBuilder; // method@d535
+5826d6: 6e10 3dd5 0200                         |001b: invoke-virtual {v2}, Ljava/lang/StringBuilder;.toString:()Ljava/lang/String; // method@d53d
+5826dc: 0c02                                   |001e: move-result-object v2
+5826de: 7120 f2d3 1200                         |001f: invoke-static {v2, v1}, Lcom/google/common/base/Preconditions;.checkArgument:(Ljava/lang/Object;Z)V // method@d3f2
+5826e4: 6e10 9f07 0f00                         |0022: invoke-virtual {v15}, Landroid/graphics/drawable/Icon;.getResPackage:()Ljava/lang/String; // method@079f
+5826ea: 0c01                                   |0025: move-result-object v1
+5826ec: 7110 7f0e 0100                         |0026: invoke-static {v1}, Landroid/text/TextUtils;.isEmpty:(Ljava/lang/CharSequence;)Z // method@0e7f
+5826f2: 0a02                                   |0029: move-result v2
+5826f4: 3802 0800                              |002a: if-eqz v2, 0032 // +0008
+5826f8: 54d1 2eb9                              |002c: iget-object v1, v13, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mContext:Landroid/content/Context; // field@b92e
+5826fc: 6e10 a704 0100                         |002e: invoke-virtual {v1}, Landroid/content/Context;.getPackageName:()Ljava/lang/String; // method@04a7
+582702: 0c01                                   |0031: move-result-object v1
+582704: 0716                                   |0032: move-object v6, v1
+582706: 54d1 31b9                              |0033: iget-object v1, v13, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.mStatusBarIconList:Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList; // field@b931
+58270a: 6e30 fba6 310e                         |0035: invoke-virtual {v1, v3, v14}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconList;.getIconHolder:(ILjava/lang/String;)Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // method@a6fb
+582710: 0c01                                   |0038: move-result-object v1
+582712: 3901 1f00                              |0039: if-nez v1, 0058 // +001f
+582716: 2204 4b09                              |003b: new-instance v4, Lcom/android/internal/statusbar/StatusBarIcon; // type@094b
+58271a: 6205 1d01                              |003d: sget-object v5, Landroid/os/UserHandle;.SYSTEM:Landroid/os/UserHandle; // field@011d
+58271e: 1208                                   |003f: const/4 v8, #int 0 // #0
+582720: 1209                                   |0040: const/4 v9, #int 0 // #0
+582722: 07f7                                   |0041: move-object v7, v15
+582724: 080a 1100                              |0042: move-object/from16 v10, v17
+582728: 080b 1200                              |0044: move-object/from16 v11, v18
+58272c: 080c 1300                              |0046: move-object/from16 v12, v19
+582730: 7609 271e 0400                         |0048: invoke-direct/range {v4, v5, v6, v7, v8, v9, v10, v11, v12}, Lcom/android/internal/statusbar/StatusBarIcon;.<init>:(Landroid/os/UserHandle;Ljava/lang/String;Landroid/graphics/drawable/Icon;IILjava/lang/CharSequence;Lcom/android/internal/statusbar/StatusBarIcon$Type;Lcom/android/internal/statusbar/StatusBarIcon$Shape;)V // method@1e27
+582736: 5b40 1e05                              |004b: iput-object v0, v4, Lcom/android/internal/statusbar/StatusBarIcon;.preloadedIcon:Landroid/graphics/drawable/Drawable; // field@051e
+58273a: 2200 273e                              |004d: new-instance v0, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder; // type@3e27
+58273e: 7010 f3d4 0000                         |004f: invoke-direct {v0}, Ljava/lang/Object;.<init>:()V // method@d4f3
+582744: 5b04 b8b6                              |0052: iput-object v4, v0, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.icon:Lcom/android/internal/statusbar/StatusBarIcon; // field@b6b8
+582748: 6e30 efa6 ed00                         |0054: invoke-virtual {v13, v14, v0}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.setIcon:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6ef
+58274e: 0e00                                   |0057: return-void
+582750: 5412 b8b6                              |0058: iget-object v2, v1, Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;.icon:Lcom/android/internal/statusbar/StatusBarIcon; // field@b6b8
+582754: 5b26 1d05                              |005a: iput-object v6, v2, Lcom/android/internal/statusbar/StatusBarIcon;.pkg:Ljava/lang/String; // field@051d
+582758: 5b2f 1b05                              |005c: iput-object v15, v2, Lcom/android/internal/statusbar/StatusBarIcon;.icon:Landroid/graphics/drawable/Icon; // field@051b
+58275c: 080a 1100                              |005e: move-object/from16 v10, v17
+582760: 5b2a 1a05                              |0060: iput-object v10, v2, Lcom/android/internal/statusbar/StatusBarIcon;.contentDescription:Ljava/lang/CharSequence; // field@051a
+582764: 080b 1200                              |0062: move-object/from16 v11, v18
+582768: 5b2b 2005                              |0064: iput-object v11, v2, Lcom/android/internal/statusbar/StatusBarIcon;.type:Lcom/android/internal/statusbar/StatusBarIcon$Type; // field@0520
+58276c: 080c 1300                              |0066: move-object/from16 v12, v19
+582770: 5b2c 1f05                              |0068: iput-object v12, v2, Lcom/android/internal/statusbar/StatusBarIcon;.shape:Lcom/android/internal/statusbar/StatusBarIcon$Shape; // field@051f
+582774: 5b20 1e05                              |006a: iput-object v0, v2, Lcom/android/internal/statusbar/StatusBarIcon;.preloadedIcon:Landroid/graphics/drawable/Drawable; // field@051e
+582778: 6e30 e9a6 ed01                         |006c: invoke-virtual {v13, v14, v1}, Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;.handleSet:(Ljava/lang/String;Lcom/android/systemui/statusbar/phone/StatusBarIconHolder;)V // method@a6e9
+58277e: 0e00                                   |006f: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+  source_file_idx   : 46797 (go/retraceme 730117cc0386cc2d7fc4302a1e4b05da9598a00a6a6040a3eb69aec8b8baa50d)
+

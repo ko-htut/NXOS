@@ -1,0 +1,59 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android": "17",
+  "installed": "Performing Streamed Install\nSuccess",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 226\nWaitTime: 231\nComplete",
+  "installed_sha256": "4c5657a558f2b152d35267c5b00c475ed29f3f539a5c696c9722e4d64ba6ecd7",
+  "app_foreground": true,
+  "visible_labels": [
+    "Beauty",
+    "Camera mode",
+    "Has Content",
+    "Night",
+    "NightMode is previewing",
+    "Photo",
+    "Video",
+    "continue focus"
+  ],
+  "camera_id": "0",
+  "night_preview": {
+    "labels": [
+      "Beauty",
+      "Camera mode",
+      "Has Content",
+      "Night",
+      "NightMode is previewing",
+      "Photo",
+      "Video",
+      "continue focus"
+    ],
+    "camera_id": "0",
+    "facing": "back"
+  },
+  "demo_watermark": {
+    "present": null,
+    "method": "OCR found neither expected phrase"
+  },
+  "error": "(None, 'shutter_btn_custom', 1)",
+  "capture_evidence": [
+    "11-20 02:36:51.213  2389  2389 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:36:51.213  2389  2389 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:36:51.220  2389  2389 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:36:51.220  2389  2389 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:37:00.143  2389  2437 I NXNightScene: NIGHT_REQUEST camera=0 template=2 control=2 scene=5",
+    "11-20 02:37:00.253  2389  2437 I NXNightScene: NIGHT_RESULT {\"camera\":\"0\",\"frame\":205,\"request_control\":2,\"request_scene\":5,\"result_control\":1,\"result_scene\":0,\"result_intent\":1,\"exposure_ns\":20848164,\"sensitivity_iso\":268}",
+    "11-20 02:37:00.552  2389  2403 I NXCameraSdkCompat: Photo published through normal MediaStore; bytes=1334558"
+  ],
+  "observed_night_photo": {
+    "media_id": 17291,
+    "row": "Row: 3 _id=17291, mime_type=image/jpeg, _size=1334558, is_pending=0, width=4000, height=2000",
+    "jpeg_bytes": 1334558,
+    "sha256": "5d7844d3bd4f3452d8e08ee2fad267a9078bc36b53c047f8877df5536554115d",
+    "decoded": true,
+    "raw_media_retained": false,
+    "demo_watermark_ocr": {
+      "present": null,
+      "method": "OCR found neither expected phrase"
+    }
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "staged_sessions": {
+    "rc": 1,
+    "stdout": "",
+    "stderr": ""
+  },
+  "rollback": {
+    "rc": 0,
+    "stdout": "",
+    "stderr": "No shell command implementation."
+  },
+  "data_free": {
+    "rc": 0,
+    "stdout": "Filesystem       Size Used Avail Use% Mounted on\n/dev/block/dm-59 7.9G 676M  6.8G   9% /data/user/0",
+    "stderr": ""
+  },
+  "boot_id": {
+    "rc": 0,
+    "stdout": "7a881530-88d1-4ba2-8bdc-813e0724fe5c",
+    "stderr": ""
+  },
+  "systemui_package": {
+    "rc": 0,
+    "stdout": "package:/system/system_ext/priv-app/SystemUI/SystemUI.apk",
+    "stderr": ""
+  },
+  "shell_rollback_perm": {
+    "rc": 255,
+    "stdout": "Unknown command: check-permission",
+    "stderr": ""
+  },
+  "install_help": [
+    "       [--enable-rollback [0/1/2]]",
+    "       [--staged-ready-timeout TIMEOUT] [--ignore-dexopt-profile]",
+    "      --enable-rollback: enable rollbacks for the upgrade.",
+    "          force a rebootless update even for APEXes that don't support it",
+    "      --staged-ready-timeout: By default, staged sessions wait 60000",
+    "  install-create [-lrtsfdg] [-i PACKAGE] [--user USER_ID|all|current]",
+    "    to push data into the session, and \"install-commit\" to finish.",
+    "  install-commit SESSION_ID",
+    "  install-abandon SESSION_ID"
+  ]
+}

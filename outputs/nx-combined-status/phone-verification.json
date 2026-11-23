@@ -1,0 +1,85 @@
+{
+  "updated_utc": "2026-11-16T10:38:42.648752+00:00",
+  "scope": "Installed combined status icon in current Android17 DSU guest SystemUI; across ordinary app status bars",
+  "serial": "TLF2608A000083",
+  "build": "CP3A.260905.010",
+  "sdk": 37,
+  "artifact_version": "0.2.0",
+  "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX-SystemUI-CP3A-Combined-0.2.0.apk",
+  "apk_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+  "installed_package_path": "/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk",
+  "staged_session_id": 1210493477,
+  "session_applied": true,
+  "current_boot_id": "8f864655-7dc4-4767-a144-b9af8ee0adbd",
+  "installed_in_SystemUI": true,
+  "enabled": true,
+  "systemui_pid": "1846",
+  "live_checks": {
+    "Home_and_Settings_combined_only_no_duplicate_native_wifi_battery": true,
+    "light_dark_actual_tint": true,
+    "native_Quick_Settings_battery_visible": true,
+    "notifications_expand_collapse": true,
+    "native_hot_disable_and_exact_null_tuner_restore": true,
+    "hot_disable_seconds_this_trial": 3.76,
+    "reenabled_after_test": true,
+    "no_observed_SystemUI_restart_or_fatal_exception": true,
+    "notch_window_safe_top_px": 58,
+    "notch_window_bounding_rect_px": [
+      160,
+      20,
+      380,
+      58
+    ],
+    "notch_refresh_required_this_boot": true
+  },
+  "live_signal_sample": {
+    "battery_percent": 100,
+    "charging": true,
+    "wifi_level": 4,
+    "wifi_level_known": true,
+    "internet_validated": true,
+    "sim_present": false,
+    "no_SIM_mark": "x"
+  },
+  "final_native_ownership": {
+    "icon_blacklist": "rotate,headset,wifi,mobile,stacked_mobile",
+    "original_journal": "@NX:null",
+    "owned_journal": "wifi,mobile,stacked_mobile",
+    "compose_battery_ownership": 4
+  },
+  "validation_gates": {
+    "SDK_state_checks": 25,
+    "tuner_planner_checks": 76,
+    "SDK_drawable_render_cases": 24,
+    "exact_CP3A_Compose_ABI_checks": 13,
+    "scoped_packager_guard_tests": 29,
+    "exact_Dex_retarget_only_one_method_reference": true
+  },
+  "preserved": {
+    "night_mode": "Night mode: no",
+    "font_scale": "1.0",
+    "navigation_mode": "2",
+    "NX_Home_preferences": true,
+    "stock_China_OS_modified": false
+  },
+  "limits": [
+    "Real SIM signal, roaming and dual SIM were not exercised; device currently has no SIM.",
+    "Low battery, power saving and charger-warning hardware paths were not live-tested.",
+    "Lock-screen battery call site was preserved by exact DEX audit; live lock-screen trial was not performed.",
+    "Current boot needed a supported framework-cutout overlay disable/enable refresh to publish cutout in WindowManager; automatic recovery in future DSU boots is unproven.",
+    "Changes are in the current temporary DSU guest, not permanent China firmware."
+  ],
+  "evidence_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/field-v02",
+  "screenshots": {
+    "phone-home.png": "2e7a8b86ed124bb4b9bdb9fe6cdd66afb167f8e39b0f33c5670c6e983adbabfe",
+    "phone-settings.png": "0289496f759188bca47b3ed66887af7a443dd83767f8377b2cff67862bdcb792",
+    "phone-settings-dark.png": "4b6731d109e35411cf23882b965ce4ceb12f290d62aedfad9277602d57da2f57",
+    "phone-quick-settings.png": "01b1decea5a16adc53dee289aa40ed38a768b862ec86754c79478c8f4e8c1929",
+    "phone-native-fallback.png": "974261a211e2f82feee319a73061829396004f2a67a1cd53b062d56a8f62017f"
+  },
+  "rollback": {
+    "hot_disable_script": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/restore-native-status-icons.py",
+    "stock_overlays_script": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/restore-stock-status-bar.py",
+    "requires_explicit_target": true
+  }
+}

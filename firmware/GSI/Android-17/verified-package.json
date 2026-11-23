@@ -1,0 +1,34 @@
+{
+  "time_utc": "2026-11-16T06:57:29.003910+00:00",
+  "bytes": 1166864309,
+  "sha256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+  "published_matches": true,
+  "inventory": [
+    {
+      "name": "system.img",
+      "bytes": 2072014848,
+      "compressed": 1166859693,
+      "CRC32": "4cb4e6f1"
+    },
+    {
+      "name": "vbmeta.img",
+      "bytes": 4096,
+      "compressed": 2274,
+      "CRC32": "dc55a13f"
+    },
+    {
+      "name": "build.prop",
+      "bytes": 5650,
+      "compressed": 1876,
+      "CRC32": "be9b6ec0"
+    }
+  ],
+  "build": {
+    "ro.system.build.fingerprint": "Android/generic_system/generic:17/CP3A.260905.010/16176746:user/release-keys",
+    "ro.build.display.id": "CP3A.260905.010",
+    "ro.build.version.sdk": "37",
+    "ro.build.version.release": "17",
+    "ro.build.version.security_patch": "2026-09-05",
+    "ro.product.cpu.abi": "arm64-v8a"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "pid": 60318,
+  "serial": "emulator-5562",
+  "avd": "NX_SystemUI_Test",
+  "argv": [
+    "/Users/minthanhtut/Library/Android/sdk/emulator/emulator",
+    "-avd",
+    "NX_SystemUI_Test",
+    "-port",
+    "5562",
+    "-no-window",
+    "-no-audio",
+    "-no-snapshot",
+    "-no-boot-anim",
+    "-memory",
+    "2048",
+    "-cores",
+    "2",
+    "-gpu",
+    "swiftshader_indirect"
+  ]
+}

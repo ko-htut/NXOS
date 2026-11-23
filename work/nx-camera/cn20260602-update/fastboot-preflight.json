@@ -1,0 +1,103 @@
+{
+  "serial": "TLF2608A000083",
+  "utc": "2026-11-16T13:55:43Z",
+  "read_only": true,
+  "variables": {
+    "product": {
+      "rc": 0,
+      "text": "product: yk313_k69v1_64\nFinished. Total time: 0.000s\n"
+    },
+    "serialno": {
+      "rc": 0,
+      "text": "serialno: TLF2608A000083\nFinished. Total time: 0.000s\n"
+    },
+    "version-bootloader": {
+      "rc": 0,
+      "text": "version-bootloader: yk313_k69v1_64-7a8d5229012-20260602155916-20260602161027\nFinished. Total time: 0.000s\n"
+    },
+    "unlocked": {
+      "rc": 0,
+      "text": "unlocked: yes\nFinished. Total time: 0.000s\n"
+    },
+    "secure": {
+      "rc": 0,
+      "text": "secure: no\nFinished. Total time: 0.000s\n"
+    },
+    "is-userspace": {
+      "rc": 0,
+      "text": "is-userspace: no\nFinished. Total time: 0.000s\n"
+    },
+    "current-slot": {
+      "rc": 0,
+      "text": "current-slot: a\nFinished. Total time: 0.000s\n"
+    },
+    "slot-count": {
+      "rc": 0,
+      "text": "slot-count: 2\nFinished. Total time: 0.000s\n"
+    },
+    "slot-unbootable:a": {
+      "rc": 0,
+      "text": "slot-unbootable:a: no\nFinished. Total time: 0.000s\n"
+    },
+    "slot-successful:a": {
+      "rc": 0,
+      "text": "slot-successful:a: yes\nFinished. Total time: 0.000s\n"
+    },
+    "slot-retry-count:a": {
+      "rc": 0,
+      "text": "slot-retry-count:a: 1\nFinished. Total time: 0.000s\n"
+    },
+    "snapshot-update-status": {
+      "rc": 0,
+      "text": "getvar:snapshot-update-status                      FAILED (remote: 'GetVar Variable Not found')\nFinished. Total time: 0.001s\n"
+    },
+    "max-download-size": {
+      "rc": 0,
+      "text": "max-download-size: 0x8000000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:super": {
+      "rc": 0,
+      "text": "partition-size:super: 240000000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:boot_a": {
+      "rc": 0,
+      "text": "partition-size:boot_a: 4000000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:vendor_boot_a": {
+      "rc": 0,
+      "text": "partition-size:vendor_boot_a: 4000000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:init_boot_a": {
+      "rc": 0,
+      "text": "partition-size:init_boot_a: 800000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:dtbo_a": {
+      "rc": 0,
+      "text": "partition-size:dtbo_a: 800000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:vbmeta_a": {
+      "rc": 0,
+      "text": "partition-size:vbmeta_a: 800000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:vbmeta_system_a": {
+      "rc": 0,
+      "text": "partition-size:vbmeta_system_a: 800000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:vbmeta_vendor_a": {
+      "rc": 0,
+      "text": "partition-size:vbmeta_vendor_a: 800000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:userdata": {
+      "rc": 0,
+      "text": "partition-size:userdata: bffcf8000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:metadata": {
+      "rc": 0,
+      "text": "partition-size:metadata: 4000000\nFinished. Total time: 0.000s\n"
+    },
+    "partition-size:misc": {
+      "rc": 0,
+      "text": "partition-size:misc: 80000\nFinished. Total time: 0.000s\n"
+    }
+  }
+}

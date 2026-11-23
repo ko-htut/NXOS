@@ -1,0 +1,33 @@
+{
+  "success": false,
+  "source_url": "https://drive.usercontent.google.com/download?id=1m1lX0BDSf1LGqX1qKiyu7ay1TetdDTjf&export=download&confirm=t",
+  "archive_bytes": 2942377679,
+  "archive_directory_sha256": "af2b9c2e35d7137cbaa74f0fd4046ea0ad8a12467dba4e3af2d3b0e6307384a2",
+  "executed_archive_contents": false,
+  "device_access": false,
+  "fetched_ranges": [
+    {
+      "offset": 39022,
+      "bytes": 30,
+      "status": 206,
+      "content_range": "bytes 39022-39051/2942377679",
+      "sha256": "646ebfcb9986d8f491f02302f8ee13d31cefcc99c8d9205ada079d2e64d9f8a9"
+    },
+    {
+      "offset": 39052,
+      "bytes": 47,
+      "status": 206,
+      "content_range": "bytes 39052-39098/2942377679",
+      "sha256": "336a32f48e969c803e2e6eef661f9b5ed21a0e9cbdb7046a48f794e53ad822c7"
+    },
+    {
+      "offset": 39099,
+      "bytes": 4194304,
+      "status": 206,
+      "content_range": "bytes 39099-4233402/2942377679",
+      "sha256": "c981fa35516d393723a9016a3356602677f6f25312be90e1454c9f616d60e9c1"
+    }
+  ],
+  "files": [],
+  "error": "ValueError: Unexpected HTTP status/range: 200 ''"
+}

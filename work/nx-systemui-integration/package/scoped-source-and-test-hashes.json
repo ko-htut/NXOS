@@ -1,0 +1,7 @@
+{
+  "patch_systemui.py": "1719f9c70af29f7698b8167113e7a13b9ad8bc33f3e930d6040691143c9216e9",
+  "patch_systemui_scoped.py": "716362481418001b4fc06023f009ff77882c4fcb17f641101ecff4c7f7ff2924",
+  "self_check_scoped.py": "b4bc8a00afac90b1c3fd71e0efebeb6371f6eaa7d9447a6bb6711f067949436d",
+  "scoped-self-check-result.json": "d2fb5ef5b0b2fe818a1f6803785061ebfa9446bd5418f50ed8ef5b7d0c25331a",
+  "README_SCOPED.md": "37533da82ffa5c23460e40ea9e3353b9434ccbcb1469a21314781509303432f1"
+}

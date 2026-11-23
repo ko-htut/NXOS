@@ -1,0 +1,6 @@
+{
+  "time_utc": "2026-11-16T06:55:09.197516+00:00",
+  "devices": "List of devices attached\nTLF2608A000083         device usb:2-1 product:BLUEFOX_NX1 model:BLUEFOX_NX1 device:BLUEFOX_NX1 transport_id:4\nemulator-5554          device product:sdk_gphone64_arm64 model:sdk_gphone64_arm64 device:emu64a transport_id:1\n\n",
+  "mdns": "List of discovered mdns services\n\n",
+  "host_adb_processes": "2175 /Applications/XAMPP/xamppfiles/sbin/mysqld --defaults-file=/Users/minthanhtut/.local/share/yoyo-mariadb/my.cnf\n11553 /Users/minthanhtut/Library/Android/sdk/platform-tools/adb -P 5038 nodaemon server\n11734 adb -L tcp:5037 fork-server server --reply-fd 4\n"
+}

@@ -1,0 +1,69 @@
+{
+  "captured_at_utc": "2026-11-16T06:07:53.602271+00:00",
+  "model": "BLUEFOX NX1",
+  "serial": "TLF2608A000083",
+  "connection": {
+    "wireless_adb_target": "192.168.1.162:35069",
+    "wireless_shell_identity_verified": true,
+    "USB_adb_verified": true,
+    "USB_transfer_verified_bytes": 8976872,
+    "USB_live_FotaApp_sha256": "7b53f610a8beb7c3149c137e1a229eba6e508a95b9bf4887da568492020abfd3",
+    "emulator_5554_untouched": true
+  },
+  "current_OS": {
+    "build": "T69_S39_BLUEFOX_NX1_20250728",
+    "android": "15",
+    "security_patch": "2025-03-05",
+    "boot_completed": true,
+    "kernel": "6.6.50-android15-8-g30b37f0490f0-ab12693001-4k",
+    "bootloader": "unlocked"
+  },
+  "readiness": {
+    "CPU": "arm64-v8a",
+    "Treble_enabled": true,
+    "dynamic_partitions": true,
+    "virtual_AB": true,
+    "DSU_service_present": true,
+    "gsiservice_present": true,
+    "GSI_status": "normal",
+    "data_free_KiB": 48908020,
+    "data_filesystem": "f2fs",
+    "kernel_configs_enabled": [
+      "CONFIG_BLK_DEV_LOOP",
+      "CONFIG_BLK_DEV_DM",
+      "CONFIG_DM_SNAPSHOT",
+      "CONFIG_DM_VERITY",
+      "CONFIG_DM_VERITY_FEC",
+      "CONFIG_EXT4_FS",
+      "CONFIG_F2FS_FS"
+    ],
+    "ro_vndk_version": "",
+    "ro_vendor_api_level": "202404"
+  },
+  "DSU_loader": {
+    "component": "com.android.settings/.development.DSULoader",
+    "listing_opened": true,
+    "four_ARM64_options_visually_confirmed": true,
+    "listing_closed_with_back": true,
+    "image_selected": false,
+    "OS_image_downloaded": false,
+    "DSU_installed": false,
+    "reboot_sent": false,
+    "permanent_OS_flash": false
+  },
+  "conclusion": "Prerequisites support planning a temporary DSU trial. No guest has been installed or booted, and current China vendor/HAL compatibility remains unverified. Menu filtering alone does not prove compatibility.",
+  "unverified": [
+    "DSU guest boot",
+    "VINTF/HAL runtime compatibility",
+    "cellular/calls/VoLTE",
+    "camera/audio/Bluetooth",
+    "ADB access within guest",
+    "automatic recovery from a hung guest"
+  ],
+  "latest_official_China_objective": {
+    "pending": true,
+    "latest_official_package_verified": false
+  },
+  "evidence_directory": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/aosp-readiness",
+  "new_android_logcat_capture": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/aosp-readiness/android-logcat-2026-11-16.txt"
+}

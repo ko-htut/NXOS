@@ -1,0 +1,34 @@
+{
+  "time_utc": "2026-11-16T07:42:02.271534+00:00",
+  "target": "192.168.1.82:34829",
+  "serial": {
+    "code": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "build": {
+    "code": 0,
+    "stdout": "CP3A.260905.010\n",
+    "stderr": ""
+  },
+  "SDK": {
+    "code": 0,
+    "stdout": "37\n",
+    "stderr": ""
+  },
+  "GSI": {
+    "code": 0,
+    "stdout": "running\ninstalled\ndisabled\n",
+    "stderr": ""
+  },
+  "old_home": {
+    "code": 0,
+    "stdout": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ncom.android.launcher3/.uioverrides.QuickstepLauncher\n",
+    "stderr": ""
+  },
+  "existing_package": {
+    "code": 0,
+    "stdout": "",
+    "stderr": ""
+  }
+}

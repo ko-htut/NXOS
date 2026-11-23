@@ -1,0 +1,40 @@
+Path : /priv-app
+Size: 779  On-disk size: 779  directory
+NID: 21416160   Links: 32   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+  21416160    2  .
+        40    2  ..
+  21431126    2  CallRecorderService
+  21431130    2  CarrierConfig
+  21431134    2  CarrierExpress
+  21431138    2  DataChannelService
+  21431143    2  DuraSpeed
+  21431147    2  GeofenceService
+  21431151    2  ImsService
+  21431155    2  LPPeService
+  21431159    2  MtkCapCtrl
+  21431163    2  MtkContacts
+  21431168    2  MtkDialer
+  21431172    2  MtkEmergencyInfo
+  21431176    2  MtkGallery2
+  21431180    2  MtkGbaService
+  21431184    2  MtkLauncher3QuickStepNew
+  21431189    2  MtkMms
+  21431193    2  MtkSettings
+  21431197    2  MtkSettingsProvider
+  21431201    2  MtkSystemUI
+  21431205    2  MtkTelephonyAssist
+  21431209    2  OP12ImsPco
+  21431213    2  OP15Entitlement
+  21431217    2  Omacp
+  21431221    2  SimProcessor
+  21431225    2  SmartRatSwitch
+  21431229    2  StorageManager
+  21431233    2  VoiceCommand
+  21431238    2  VoiceUnlock
+  21431242    2  WallpaperCropper
+  21431246    2  WapiCertManager

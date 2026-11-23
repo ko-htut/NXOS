@@ -1,0 +1,54 @@
+{
+  "schema": "nx1-aosp17-launcher-customization-scope-v1",
+  "scope": "Feasibility research only. No phone I/O, APK downloads/installs, launcher role changes or UI mutations. Actual installed build inspection belongs to root.",
+  "source_commit": "c612e6ece389f21c40f8cb9cd9a4b44239f00009",
+  "practical_answer": "Launcher home UI can be customized. Simple wallpaper/widgets/icon placement use normal home UI. Deeper built-in controls depend on the exact GSI Launcher3 and its trusted wallpaper/theme-picker build. A different default Home app can offer a distinct home screen without replacing the ROM; changes to system recents/gesture integration require separate privileged integration.",
+  "built_in_source_capabilities": [
+    {
+      "capability": "Notification dots and add new apps to home",
+      "availability": "Present in base AOSP Home settings XML; visibility may still be build-config-dependent",
+      "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/res/xml/launcher_preferences.xml"
+    },
+    {
+      "capability": "Preset app grid",
+      "availability": "GridCustomizationsProxy lists parsed supported profiles and accepts only a matching listed grid name. Not arbitrary rows/columns from generic Settings.",
+      "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/GridCustomizationsProxy.java#221"
+    },
+    {
+      "capability": "Themed/monochrome icons",
+      "availability": "GridCustomizationsProxy changes ThemePreference MONO_THEME_VALUE. Whether picker exposes UI and how unsupported icons look must be checked on actual build.",
+      "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/GridCustomizationsProxy.java#321"
+    },
+    {
+      "capability": "Icon shapes",
+      "availability": "Provider enumerates ShapesProvider options and updates PREF_ICON_SHAPE; source has enable_launcher_icon_shapes feature flag. Not proof active in CP3A build.",
+      "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/GridCustomizationsProxy.java#188"
+    },
+    {
+      "capability": "Home icon labels",
+      "availability": "Recent source provider has label-hidden preference endpoints, but actual build/UI availability unverified.",
+      "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/GridCustomizationsProxy.java#330"
+    }
+  ],
+  "permission_boundary": {
+    "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/LauncherCustomizationProvider.kt#38",
+    "requirements": "BIND_WALLPAPER or applicationId.permission.GRID_CONTROL, or explicit known signer certificate. GRID_CONTROL is signature|knownSigner.",
+    "implication": "Do not assume generic third-party app or adb shell can write Launcher preferences through this provider; prefer supported built-in picker UI. No bypass proposed."
+  },
+  "custom_build": {
+    "scope": "Launcher3 is source-available. A custom normal Home app can redesign workspace/dock/drawer/labels/icons/widgets subject to Android launcher APIs. Replacing the signed system Launcher3 under same applicationId is not an ordinary unsigned APK update.",
+    "source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/AndroidManifest-common.xml"
+  },
+  "not_claimed": [
+    "No promise that current GSI exposes icon packs, arbitrary fonts, free icon sizing, dock removal or search-bar removal as built-in settings.",
+    "No assertion that changing default Home also replaces Quickstep/Recents/SystemUI.",
+    "No theme/launcher APK recommendation, download, install or design choice made."
+  ],
+  "default_home_vs_quickstep": {
+    "home_role": "Normal launcher APK can become ROLE_HOME (desktop/app drawer). The role does not replace configured Recents provider.",
+    "role_doc": "https://developer.android.com/reference/androidx/core/role/RoleManagerCompat#ROLE_HOME",
+    "pinned_launcher_source": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/quickstep/src/com/android/quickstep/OverviewComponentObserver.java#253",
+    "source_finding": "When another launcher is default Home, OverviewComponentObserver uses stock fallback RecentsActivity/FallbackWindow and points home intent to alternate launcher. Keep stock Quickstep package enabled.",
+    "limits": "A custom fully integrated Recents/gesture-transition implementation requires framework/privileged/system integration, not only ordinary APK default-home selection. Actual overlays can change configuration."
+  }
+}

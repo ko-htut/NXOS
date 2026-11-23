@@ -1,0 +1,11 @@
+{
+  "OEM_classes_DEX_identical_to_v15": true,
+  "only_changed_non_signature_APK_entry": "classes2.dex",
+  "only_changed_helper_class": "dev/nx1/cameraport/NxNightScene.smali",
+  "remaining_eleven_helper_classes_identical": true,
+  "same_native6_manifest_assets_normal_signer": true,
+  "preview_Night_behavior_unchanged": true,
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

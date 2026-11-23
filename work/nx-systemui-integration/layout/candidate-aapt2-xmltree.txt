@@ -1,0 +1,23 @@
+N: android=http://schemas.android.com/apk/res/android (line=17)
+  N: systemui=http://schemas.android.com/apk/res-auto (line=17)
+    E: LinearLayout (line=17)
+      A: http://schemas.android.com/apk/res/android:gravity(0x010100af)=0x00000010
+      A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f0a08bc
+      A: http://schemas.android.com/apk/res/android:paddingTop(0x010100d7)=@0x7f070c40
+      A: http://schemas.android.com/apk/res/android:paddingBottom(0x010100d9)=@0x7f070c3d
+      A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=-2
+      A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-2
+      A: http://schemas.android.com/apk/res/android:paddingStart(0x010103b3)=@0x7f070c3f
+      A: http://schemas.android.com/apk/res/android:paddingEnd(0x010103b4)=@0x7f070c3e
+        E: com.android.systemui.statusbar.phone.StatusIconContainer (line=28)
+          A: http://schemas.android.com/apk/res/android:gravity(0x010100af)=0x00000010
+          A: http://schemas.android.com/apk/res/android:orientation(0x010100c4)=0
+          A: http://schemas.android.com/apk/res/android:id(0x010100d0)=@0x7f0a082e
+          A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=0.000000dp
+          A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=-2
+          A: http://schemas.android.com/apk/res/android:layout_weight(0x01010181)=1
+          A: http://schemas.android.com/apk/res/android:paddingEnd(0x010103b4)=@0x7f070bec
+        E: dev.nx1.status.NxStatusView (line=4294967295)
+          A: http://schemas.android.com/apk/res/android:visibility(0x010100dc)=2
+          A: http://schemas.android.com/apk/res/android:layout_width(0x010100f4)=32.000000dp
+          A: http://schemas.android.com/apk/res/android:layout_height(0x010100f5)=32.000000dp

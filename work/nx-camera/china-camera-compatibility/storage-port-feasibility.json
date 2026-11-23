@@ -1,0 +1,439 @@
+{
+  "schema": "nx1-oem-camera-storage-port-feasibility-v1",
+  "offline_only": true,
+  "phone_io": false,
+  "APK_patched": false,
+  "OS_permissions_or_policy_modified": false,
+  "source_dexdump": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/dexdump.txt",
+  "source_dexdump_sha256": "b6e26c6afa8b86ea4c0189973782a0e2ce314d692c5c723c1ea87644919e0a92",
+  "source_dex_sha256": "0822b7c01092d4e7f9e7a7c19eb380434b07dcee489244c28b77f456afa947ad",
+  "OEM_target_sdk": 34,
+  "facts": [
+    "Basic JPEG PhotoMode.saveData passes JPEG bytes and ContentValues with a null filePath to MediaSaver.addSaveRequest.",
+    "MediaSaver.Request.savePhotoRequest already creates a MediaStore Images URI, opens ContentResolver.openOutputStream, writes JPEG bytes and closes it.",
+    "PhotoModeHelper.createContentValues nevertheless supplies legacy _data; it has no relative_path or is_pending strings in this method.",
+    "The ContentResolver.insert call in savePhotoRequest precedes its try range. Only output stream operations are covered by catch(Exception). SaveTask also calls saveRequest outside its monitor catch ranges.",
+    "Storage.getAvailableSpace(String) uses DCIM/Camera mkdirs/isDirectory/canWrite before StatFs; a file-directory permission check is not equivalent to MediaStore ownership access.",
+    "Storage.<clinit> catches ClassNotFoundException/NoSuchMethodException for reflected StorageManagerEx. Missing reflection disables its extended-storage path; default getFileDirectory falls back to Environment public DCIM/Camera. The separate StorageManagerExt.getDefaultPath wrapper is a direct uncaught Mediatek call, but it is not shown as unconditional in the basic default branch.",
+    "VideoHelper contains an existing scoped-style RELATIVE_PATH + IS_PENDING ContentValues builder and file-descriptor output path elsewhere, but also legacy _data/string-path/temp-file branches.",
+    "HEIF surface writes and other modes use absolute paths; this inspection does not establish an unmodified full-app storage path works as a normal scoped-storage user app."
+  ],
+  "inference": {
+    "basic_JPEG_port": "Plausible focused normal-SDK port because its byte writer already uses ContentResolver, but not a permission-only patch or proven working port.",
+    "full_feature_port": "Broader work: default storage availability, JPEG columns/transaction handling, video fallback/temp files, HEIF/DNG/burst and app startup dependencies must each be reviewed/tested.",
+    "no_permission_bypass_needed_for_design": "A new ordinary app design can use CAMERA granted by the real permission dialog and MediaStore items it creates; do not fake permission results or grant WRITE_MEDIA_STORAGE. Remove obsolete/unavailable storage requirements only as part of this honest API migration."
+  },
+  "proposed_normal_SDK_changes": [
+    "Keep real runtime checks for CAMERA (and RECORD_AUDIO only when video is selected); remove obsolete WRITE_EXTERNAL_STORAGE/privileged WRITE_MEDIA_STORAGE requirements from the normal-app port instead of pretending they are granted.",
+    "For normal JPEG, create app-owned MediaStore Images rows with DISPLAY_NAME/MIME_TYPE/RELATIVE_PATH, omit _data, use IS_PENDING during output then publish via update; catch insert/open/write/update as one transaction and delete only the owned pending URI on failure.",
+    "Use a public, app-accessible storage/volume free-space check instead of assuming direct DCIM directory writability proves saving is possible.",
+    "Limit an initial prototype to ordinary JPEG and validated camera controls; leave HEIF/DNG/SD-card and vendor modes disabled or explicitly unimplemented until their own public-API paths are ported, not merely their permission gates changed."
+  ],
+  "methods": [
+    {
+      "method": "com.mediatek.camera.common.mode.photo.HeifHelper.saveData:([BIIILjava/lang/String;)V",
+      "dex_code_item_offset_hex": "0x1792a8",
+      "dexdump_line": 244503,
+      "relevant_disassembly": [
+        "1792c8: 1a01 7a08                              |0008: const-string v1, \".tmp\" // string@087a",
+        "1792e0: 7052 bf3c 8165                         |0014: invoke-direct {v1, v8, v5, v6, v2}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.<init>:(Ljava/lang/String;III)V // method@3cbf",
+        "1792e8: 6e20 c23c 5100                         |0018: invoke-virtual {v1, v5}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.setGridEnabled:(Z)Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder; // method@3cc2",
+        "1792ee: 6e20 c43c 7100                         |001b: invoke-virtual {v1, v7}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.setRotation:(I)Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder; // method@3cc4",
+        "1792f8: 6e20 c33c 5100                         |0020: invoke-virtual {v1, v5}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.setQuality:(I)Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder; // method@3cc3",
+        "1792fe: 7100 386b 0000                         |0023: invoke-static {}, Ljava/lang/System;.currentTimeMillis:()J // method@6b38",
+        "179306: 6e10 c13c 0100                         |0027: invoke-virtual {v1}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.build:()Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter; // method@3cc1",
+        "17930e: 6e10 e63c 0700                         |002b: invoke-virtual {v7}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter;.start:()V // method@3ce6",
+        "179318: 6e30 df3c 1704                         |0030: invoke-virtual {v7, v1, v4}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter;.addYuvBuffer:(I[B)V // method@3cdf",
+        "179322: 6e30 e73c 1702                         |0035: invoke-virtual {v7, v1, v2}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter;.stop:(J)V // method@3ce7",
+        "179340: 7100 386b 0000                         |0044: invoke-static {}, Ljava/lang/System;.currentTimeMillis:()J // method@6b38",
+        "179362: 7020 d769 0400                         |0055: invoke-direct {v4, v0}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7",
+        "17936c: 7020 d769 8500                         |005a: invoke-direct {v5, v8}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7",
+        "179372: 6e20 e269 5400                         |005d: invoke-virtual {v4, v5}, Ljava/io/File;.renameTo:(Ljava/io/File;)Z // method@69e2",
+        "17938a: 6e10 e33c 0700                         |0069: invoke-virtual {v7}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter;.close:()V // method@3ce3"
+      ],
+      "catches": [
+        "catches       : 3",
+        "0x0023 - 0x0033",
+        "Ljava/io/IOException; -> 0x006d",
+        "0x0035 - 0x0060",
+        "Ljava/lang/Exception; -> 0x0061",
+        "0x0062 - 0x006c",
+        "Ljava/io/IOException; -> 0x006d"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.mode.photo.HeifHelper.saveData:()Landroid/net/Uri;",
+      "dex_code_item_offset_hex": "0x179024",
+      "dexdump_line": 244861,
+      "relevant_disassembly": [
+        "179038: 7210 0938 0000                         |0002: invoke-interface {v0}, Lcom/mediatek/camera/common/ICameraContext;.getMediaSaver:()Lcom/mediatek/camera/common/storage/MediaSaver; // method@3809",
+        "179074: 6e20 4f40 2000                         |0020: invoke-virtual {v0, v2}, Lcom/mediatek/camera/common/storage/MediaSaver;.insertDB:(Landroid/content/ContentValues;)Landroid/net/Uri; // method@404f"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.mode.photo.PhotoModeHelper.createContentValues:([BLjava/lang/String;II)Landroid/content/ContentValues;",
+      "dex_code_item_offset_hex": "0x179d78",
+      "dexdump_line": 245759,
+      "relevant_disassembly": [
+        "179d8c: 7010 2001 0000                         |0002: invoke-direct {v0}, Landroid/content/ContentValues;.<init>:()V // method@0120",
+        "179d92: 7100 386b 0000                         |0005: invoke-static {}, Ljava/lang/System;.currentTimeMillis:()J // method@6b38",
+        "179d9e: 6e30 c93b 1302                         |000b: invoke-virtual {v3, v1, v2}, Lcom/mediatek/camera/common/mode/photo/PhotoModeHelper$ImageFileName;.generateTitle:(J)Ljava/lang/String; // method@3bc9",
+        "179dc8: 7110 1441 0800                         |0020: invoke-static {v8}, Lcom/mediatek/camera/common/utils/CameraUtil;.getOrientationFromSdkExif:([B)I // method@4114",
+        "179df8: 7120 9b6a 2100                         |0038: invoke-static {v1, v2}, Ljava/lang/Long;.valueOf:(J)Ljava/lang/Long; // method@6a9b",
+        "179e04: 6e30 2501 6005                         |003e: invoke-virtual {v0, v6, v5}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Long;)V // method@0125",
+        "179e0e: 6e30 2601 5003                         |0043: invoke-virtual {v0, v5, v3}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "179e18: 6e30 2601 3004                         |0048: invoke-virtual {v0, v3, v4}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "179e26: 6e30 2601 3005                         |004f: invoke-virtual {v0, v3, v5}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "179e2c: 7110 8f6a 0a00                         |0052: invoke-static {v10}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "179e38: 6e30 2401 5003                         |0058: invoke-virtual {v0, v5, v3}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124",
+        "179e3e: 7110 8f6a 0b00                         |005b: invoke-static {v11}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "179e4a: 6e30 2401 5003                         |0061: invoke-virtual {v0, v5, v3}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124",
+        "179e50: 7110 8f6a 0800                         |0064: invoke-static {v8}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "179e5c: 6e30 2401 5003                         |006a: invoke-virtual {v0, v5, v3}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124",
+        "179e62: 1a03 be39                              |006d: const-string v3, \"_data\" // string@39be",
+        "179e66: 6e30 2601 3009                         |006f: invoke-virtual {v0, v3, v9}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.mode.video.VideoHelper.getContentValuesNewVideo:()Landroid/content/ContentValues;",
+      "dex_code_item_offset_hex": "0x183c24",
+      "dexdump_line": 255556,
+      "relevant_disassembly": [
+        "183c38: 7010 2001 0000                         |0002: invoke-direct {v0}, Landroid/content/ContentValues;.<init>:()V // method@0120",
+        "183c3e: 7010 4d3d 0400                         |0005: invoke-direct {v4}, Lcom/mediatek/camera/common/mode/video/VideoHelper;.createVideoName:()Ljava/lang/String; // method@3d4d",
+        "183c54: 7210 0d38 0300                         |0010: invoke-interface {v3}, Lcom/mediatek/camera/common/ICameraContext;.getStorageService:()Lcom/mediatek/camera/common/storage/IStorageService; // method@380d",
+        "183c5c: 7210 2340 0300                         |0014: invoke-interface {v3}, Lcom/mediatek/camera/common/storage/IStorageService;.getFileDirectory:()Ljava/lang/String; // method@4023",
+        "183c86: 6e30 2601 3001                         |0029: invoke-virtual {v0, v3, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "183c94: 6e20 493d 1400                         |0030: invoke-virtual {v4, v1}, Lcom/mediatek/camera/common/mode/video/VideoHelper;.convertOutputFormatToMimeType:(I)Ljava/lang/String; // method@3d49",
+        "183ca0: 6e30 2601 3001                         |0036: invoke-virtual {v0, v3, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "183ca6: 1a01 8c68                              |0039: const-string v1, \"relative_path\" // string@688c",
+        "183caa: 6e20 503d 2400                         |003b: invoke-virtual {v4, v2}, Lcom/mediatek/camera/common/mode/video/VideoHelper;.extractRelativePath:(Ljava/lang/String;)Ljava/lang/String; // method@3d50",
+        "183cb2: 6e30 2601 1002                         |003f: invoke-virtual {v0, v1, v2}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "183cc0: 7110 8f6a 0100                         |0046: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "183ccc: 6e30 2401 2001                         |004c: invoke-virtual {v0, v2, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124",
+        "183cda: 7110 8f6a 0100                         |0053: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "183ce6: 6e30 2401 2001                         |0059: invoke-virtual {v0, v2, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124",
+        "183cfe: 7110 8e6a 0200                         |0065: invoke-static {v2}, Ljava/lang/Integer;.toString:(I)Ljava/lang/String; // method@6a8e",
+        "183d1e: 7110 8e6a 0200                         |0075: invoke-static {v2}, Ljava/lang/Integer;.toString:(I)Ljava/lang/String; // method@6a8e",
+        "183d38: 6e30 2601 2001                         |0082: invoke-virtual {v0, v2, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/String;)V // method@0126",
+        "183d40: 7110 8f6a 0100                         |0086: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "183d48: 1a02 6252                              |008a: const-string v2, \"is_pending\" // string@5262",
+        "183d4c: 6e30 2401 2001                         |008c: invoke-virtual {v0, v2, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124",
+        "183d56: 7210 0838 0100                         |0091: invoke-interface {v1}, Lcom/mediatek/camera/common/ICameraContext;.getLocation:()Landroid/location/Location; // method@3808",
+        "183d62: 6e10 c803 0100                         |0097: invoke-virtual {v1}, Landroid/location/Location;.getLatitude:()D // method@03c8",
+        "183d6a: 7120 5b6a 3200                         |009b: invoke-static {v2, v3}, Ljava/lang/Double;.valueOf:(D)Ljava/lang/Double; // method@6a5b",
+        "183d76: 6e30 2301 3002                         |00a1: invoke-virtual {v0, v3, v2}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Double;)V // method@0123",
+        "183d7c: 6e10 c903 0100                         |00a4: invoke-virtual {v1}, Landroid/location/Location;.getLongitude:()D // method@03c9",
+        "183d84: 7120 5b6a 2100                         |00a8: invoke-static {v1, v2}, Ljava/lang/Double;.valueOf:(D)Ljava/lang/Double; // method@6a5b",
+        "183d90: 6e30 2301 2001                         |00ae: invoke-virtual {v0, v2, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Double;)V // method@0123",
+        "183da2: 7130 2541 2103                         |00b7: invoke-static {v1, v2, v3}, Lcom/mediatek/camera/common/utils/CameraUtil;.isColumnExistInDB:(Landroid/app/Activity;Lcom/mediatek/camera/common/utils/CameraUtil$TableList;Ljava/lang/String;)Z // method@4125",
+        "183db2: 7110 8f6a 0100                         |00bf: invoke-static {v1}, Ljava/lang/Integer;.valueOf:(I)Ljava/lang/Integer; // method@6a8f",
+        "183dba: 6e30 2401 3001                         |00c3: invoke-virtual {v0, v3, v1}, Landroid/content/ContentValues;.put:(Ljava/lang/String;Ljava/lang/Integer;)V // method@0124"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.mode.video.VideoHelper.getVideoTempPath:()Ljava/lang/String;",
+      "dex_code_item_offset_hex": "0x1844ac",
+      "dexdump_line": 255840,
+      "relevant_disassembly": [
+        "1844ca: 7210 0d38 0100                         |0007: invoke-interface {v1}, Lcom/mediatek/camera/common/ICameraContext;.getStorageService:()Lcom/mediatek/camera/common/storage/IStorageService; // method@380d",
+        "1844d2: 7210 2340 0100                         |000b: invoke-interface {v1}, Lcom/mediatek/camera/common/storage/IStorageService;.getFileDirectory:()Ljava/lang/String; // method@4023",
+        "1844ea: 1a01 7c08                              |0017: const-string v1, \".videorecorder.tmp\" // string@087c"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.MediaSaver$Request.savePhotoRequest:()V",
+      "dex_code_item_offset_hex": "0x190510",
+      "dexdump_line": 266266,
+      "relevant_disassembly": [
+        "190520: 7100 4440 0000                         |0000: invoke-static {}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$sfgetTAG:()Lcom/mediatek/camera/common/debug/LogUtil$Tag; // method@4044",
+        "190536: 7110 3f40 0000                         |000b: invoke-static {v0}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmStoragePathHelper:(Lcom/mediatek/camera/common/storage/MediaSaver;)Lcom/mediatek/camera/common/utils/StoragePathHelper; // method@403f",
+        "19053e: 6e10 6641 0000                         |000f: invoke-virtual {v0}, Lcom/mediatek/camera/common/utils/StoragePathHelper;.getStorageVolumeName:()Ljava/lang/String; // method@4166",
+        "190546: 7110 dc05 0000                         |0013: invoke-static {v0}, Landroid/provider/MediaStore$Images$Media;.getContentUri:(Ljava/lang/String;)Landroid/net/Uri; // method@05dc",
+        "190552: 7110 3c40 0100                         |0019: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmContentResolver:(Lcom/mediatek/camera/common/storage/MediaSaver;)Landroid/content/ContentResolver; // method@403c",
+        "19055e: 6e30 1701 0102                         |001f: invoke-virtual {v1, v0, v2}, Landroid/content/ContentResolver;.insert:(Landroid/net/Uri;Landroid/content/ContentValues;)Landroid/net/Uri; // method@0117",
+        "19056a: 7110 3c40 0100                         |0025: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmContentResolver:(Lcom/mediatek/camera/common/storage/MediaSaver;)Landroid/content/ContentResolver; // method@403c",
+        "190572: 6e20 1a01 0100                         |0029: invoke-virtual {v1, v0}, Landroid/content/ContentResolver;.openOutputStream:(Landroid/net/Uri;)Ljava/io/OutputStream; // method@011a",
+        "19057e: 6e20 066a 2100                         |002f: invoke-virtual {v1, v2}, Ljava/io/OutputStream;.write:([B)V // method@6a06",
+        "190584: 6e10 056a 0100                         |0032: invoke-virtual {v1}, Ljava/io/OutputStream;.flush:()V // method@6a05",
+        "19058a: 6e10 046a 0100                         |0035: invoke-virtual {v1}, Ljava/io/OutputStream;.close:()V // method@6a04",
+        "190594: 7100 4440 0000                         |003a: invoke-static {}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$sfgetTAG:()Lcom/mediatek/camera/common/debug/LogUtil$Tag; // method@4044",
+        "1905aa: 7100 4440 0000                         |0045: invoke-static {}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$sfgetTAG:()Lcom/mediatek/camera/common/debug/LogUtil$Tag; // method@4044"
+      ],
+      "catches": [
+        "catches       : 1",
+        "0x0023 - 0x0038",
+        "Ljava/lang/Exception; -> 0x0039"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.MediaSaver$Request.saveRequest:()V",
+      "dex_code_item_offset_hex": "0x1905f0",
+      "dexdump_line": 266339,
+      "relevant_disassembly": [
+        "190618: 7120 4240 2000                         |000c: invoke-static {v0, v2}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$msaveDataToStorage:(Lcom/mediatek/camera/common/storage/MediaSaver;Lcom/mediatek/camera/common/storage/MediaSaver$Request;)V // method@4042",
+        "190628: 7010 3340 0200                         |0014: invoke-direct {v2}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.savePhotoRequest:()V // method@4033",
+        "190632: 7120 4340 2000                         |0019: invoke-static {v0, v2}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$mupdateContentValues:(Lcom/mediatek/camera/common/storage/MediaSaver;Lcom/mediatek/camera/common/storage/MediaSaver$Request;)V // method@4043",
+        "19063a: 7020 3540 2200                         |001d: invoke-direct {v2, v2}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.updateVideoContentValues:(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)V // method@4035"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.MediaSaver$SaveTask.doInBackground:([Ljava/lang/Void;)Ljava/lang/Void;",
+      "dex_code_item_offset_hex": "0x19073c",
+      "dexdump_line": 266508,
+      "relevant_disassembly": [
+        "19074c: 7100 4440 0000                         |0000: invoke-static {}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$sfgetTAG:()Lcom/mediatek/camera/common/debug/LogUtil$Tag; // method@4044",
+        "19076c: 7110 3e40 0100                         |0010: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmSaveQueue:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403e",
+        "190774: 7210 616c 0100                         |0014: invoke-interface {v1}, Ljava/util/List;.isEmpty:()Z // method@6c61",
+        "190794: 7110 3e40 0400                         |0024: invoke-static {v4}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmSaveQueue:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403e",
+        "19079c: 7210 616c 0400                         |0028: invoke-interface {v4}, Ljava/util/List;.isEmpty:()Z // method@6c61",
+        "1907ae: 7110 3e40 0400                         |0031: invoke-static {v4}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmSaveQueue:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403e",
+        "1907bc: 7110 3e40 0100                         |0038: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmSaveQueue:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403e",
+        "1907c4: 7210 616c 0100                         |003c: invoke-interface {v1}, Ljava/util/List;.isEmpty:()Z // method@6c61",
+        "1907d4: 7110 3e40 0100                         |0044: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmSaveQueue:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403e",
+        "1907de: 7220 5f6c 2100                         |0049: invoke-interface {v1, v2}, Ljava/util/List;.get:(I)Ljava/lang/Object; // method@6c5f",
+        "1907f2: 7110 3e40 0100                         |0053: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmSaveQueue:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403e",
+        "1907fa: 7220 666c 2100                         |0057: invoke-interface {v1, v2}, Ljava/util/List;.remove:(I)Ljava/lang/Object; // method@6c66",
+        "190806: 7110 3040 0400                         |005d: invoke-static {v4}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.-$$Nest$msaveRequest:(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)V // method@4030",
+        "190810: 7120 4040 0400                         |0062: invoke-static {v4, v0}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fputmSaveTask:(Lcom/mediatek/camera/common/storage/MediaSaver;Lcom/mediatek/camera/common/storage/MediaSaver$SaveTask;)V // method@4040",
+        "19081a: 7110 2a40 0400                         |0067: invoke-static {v4}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.-$$Nest$fgetmMediaSaverListener:(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)Lcom/mediatek/camera/common/storage/MediaSaver$MediaSaverListener; // method@402a",
+        "19082a: 7110 2a40 0400                         |006f: invoke-static {v4}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.-$$Nest$fgetmMediaSaverListener:(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)Lcom/mediatek/camera/common/storage/MediaSaver$MediaSaverListener; // method@402a",
+        "190836: 7110 2b40 0000                         |0075: invoke-static {v0}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.-$$Nest$fgetmUri:(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)Landroid/net/Uri; // method@402b",
+        "19083e: 7220 2740 0400                         |0079: invoke-interface {v4, v0}, Lcom/mediatek/camera/common/storage/MediaSaver$MediaSaverListener;.onFileSaved:(Landroid/net/Uri;)V // method@4027",
+        "190848: 7110 3d40 0400                         |007e: invoke-static {v4}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$fgetmMediaSaverListeners:(Lcom/mediatek/camera/common/storage/MediaSaver;)Ljava/util/List; // method@403d",
+        "190850: 7210 626c 0400                         |0082: invoke-interface {v4}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@6c62",
+        "190858: 7210 3b6c 0400                         |0086: invoke-interface {v4}, Ljava/util/Iterator;.hasNext:()Z // method@6c3b",
+        "190864: 7210 3c6c 0400                         |008c: invoke-interface {v4}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@6c3c",
+        "190874: 7110 2b40 0100                         |0094: invoke-static {v1}, Lcom/mediatek/camera/common/storage/MediaSaver$Request;.-$$Nest$fgetmUri:(Lcom/mediatek/camera/common/storage/MediaSaver$Request;)Landroid/net/Uri; // method@402b",
+        "19087c: 7220 2740 1000                         |0098: invoke-interface {v0, v1}, Lcom/mediatek/camera/common/storage/MediaSaver$MediaSaverListener;.onFileSaved:(Landroid/net/Uri;)V // method@4027",
+        "190890: 7100 4440 0000                         |00a2: invoke-static {}, Lcom/mediatek/camera/common/storage/MediaSaver;.-$$Nest$sfgetTAG:()Lcom/mediatek/camera/common/debug/LogUtil$Tag; // method@4044"
+      ],
+      "catches": [
+        "catches       : 2",
+        "0x0036 - 0x005b",
+        "<any> -> 0x009c",
+        "0x009e - 0x00a1",
+        "<any> -> 0x009c"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.Storage.<clinit>:()V",
+      "dex_code_item_offset_hex": "0x191ed0",
+      "dexdump_line": 267820,
+      "relevant_disassembly": [
+        "191ee8: 6e10 486a 0100                         |0004: invoke-virtual {v1}, Ljava/lang/Class;.getSimpleName:()Ljava/lang/String; // method@6a48",
+        "191ef0: 7020 7c38 1000                         |0008: invoke-direct {v0, v1}, Lcom/mediatek/camera/common/debug/LogUtil$Tag;.<init>:(Ljava/lang/String;)V // method@387c",
+        "191f08: 7110 f204 0200                         |0014: invoke-static {v2}, Landroid/os/Environment;.getExternalStoragePublicDirectory:(Ljava/lang/String;)Ljava/io/File; // method@04f2",
+        "191f10: 6e10 d16a 0200                         |0018: invoke-virtual {v2}, Ljava/lang/Object;.toString:()Ljava/lang/String; // method@6ad1",
+        "191f1e: 1a02 8108                              |001f: const-string v2, \"/Camera\" // string@0881",
+        "191f64: 7100 6040 0000                         |0042: invoke-static {}, Lcom/mediatek/camera/common/storage/Storage;.isMtkFatOnNand:()Z // method@4060",
+        "191f70: 7100 5f40 0000                         |0048: invoke-static {}, Lcom/mediatek/camera/common/storage/Storage;.isGmoROM:()Z // method@405f",
+        "191fbc: 1a00 5440                              |006e: const-string v0, \"com.mediatek.storage.StorageManagerEx\" // string@4054",
+        "191fc0: 7110 326a 0000                         |0070: invoke-static {v0}, Ljava/lang/Class;.forName:(Ljava/lang/String;)Ljava/lang/Class; // method@6a32",
+        "191fd4: 6e30 3d6a 1002                         |007a: invoke-virtual {v0, v1, v2}, Ljava/lang/Class;.getDeclaredMethod:(Ljava/lang/String;[Ljava/lang/Class;)Ljava/lang/reflect/Method; // method@6a3d",
+        "191fe6: 6e20 776b 1000                         |0083: invoke-virtual {v0, v1}, Ljava/lang/reflect/Method;.setAccessible:(Z)V // method@6b77",
+        "191ff2: 1a01 f50d                              |0089: const-string v1, \"ClassNotFoundException: com.mediatek.storage.StorageManagerEx\" // string@0df5"
+      ],
+      "catches": [
+        "catches       : 1",
+        "0x006e - 0x0086",
+        "Ljava/lang/NoSuchMethodException; -> 0x008f",
+        "Ljava/lang/ClassNotFoundException; -> 0x0087"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.Storage.getAvailableSpace:(Ljava/lang/String;)J",
+      "dex_code_item_offset_hex": "0x191ddc",
+      "dexdump_line": 267957,
+      "relevant_disassembly": [
+        "191df0: 6e20 cb6a 5000                         |0002: invoke-virtual {v0, v5}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "191e06: 6e20 cb6a 5000                         |000d: invoke-virtual {v0, v5}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "191e1c: 6e10 5940 0400                         |0018: invoke-virtual {v4}, Lcom/mediatek/camera/common/storage/Storage;.getFileDirectory:()Ljava/lang/String; // method@4059",
+        "191e24: 7020 d769 0500                         |001c: invoke-direct {v5, v0}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7",
+        "191e2a: 6e10 e169 0500                         |001f: invoke-virtual {v5}, Ljava/io/File;.mkdirs:()Z // method@69e1",
+        "191e30: 6e10 df69 0500                         |0022: invoke-virtual {v5}, Ljava/io/File;.isDirectory:()Z // method@69df",
+        "191e3c: 6e10 d969 0500                         |0028: invoke-virtual {v5}, Ljava/io/File;.canWrite:()Z // method@69d9",
+        "191e4e: 6e10 5940 0400                         |0031: invoke-virtual {v4}, Lcom/mediatek/camera/common/storage/Storage;.getFileDirectory:()Ljava/lang/String; // method@4059",
+        "191e56: 7020 8c05 0500                         |0035: invoke-direct {v5, v0}, Landroid/os/StatFs;.<init>:(Ljava/lang/String;)V // method@058c",
+        "191e5c: 6e10 8d05 0500                         |0038: invoke-virtual {v5}, Landroid/os/StatFs;.getAvailableBlocksLong:()J // method@058d",
+        "191e64: 6e10 8e05 0500                         |003c: invoke-virtual {v5}, Landroid/os/StatFs;.getBlockSizeLong:()J // method@058e"
+      ],
+      "catches": [
+        "catches       : 1",
+        "0x002f - 0x0040",
+        "Ljava/lang/IllegalArgumentException; -> 0x0043"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.Storage.isDefaultPathCanUsed:()Z",
+      "dex_code_item_offset_hex": "0x191b10",
+      "dexdump_line": 268071,
+      "relevant_disassembly": [
+        "191b36: 7110 6541 0100                         |000b: invoke-static {v1}, Lcom/mediatek/camera/common/utils/StoragePathHelper;.getStoragePathHelper:(Landroid/content/Context;)Lcom/mediatek/camera/common/utils/StoragePathHelper; // method@4165",
+        "191b4c: 6e10 6441 0100                         |0016: invoke-virtual {v1}, Lcom/mediatek/camera/common/utils/StoragePathHelper;.getMountPoint:()Ljava/lang/String; // method@4164",
+        "191b82: 7120 7d06 2100                         |0031: invoke-static {v1, v2}, Landroid/util/Log;.i:(Ljava/lang/String;Ljava/lang/String;)I // method@067d",
+        "191bb2: 7020 d769 2100                         |0049: invoke-direct {v1, v2}, Ljava/io/File;.<init>:(Ljava/lang/String;)V // method@69d7",
+        "191bb8: 6e10 e169 0100                         |004c: invoke-virtual {v1}, Ljava/io/File;.mkdirs:()Z // method@69e1",
+        "191bbe: 6e10 df69 0100                         |004f: invoke-virtual {v1}, Ljava/io/File;.isDirectory:()Z // method@69df",
+        "191bc6: 6e10 d969 0100                         |0053: invoke-virtual {v1}, Ljava/io/File;.canWrite:()Z // method@69d9",
+        "191be6: 6e10 696a 0100                         |0063: invoke-virtual {v1}, Ljava/lang/Exception;.printStackTrace:()V // method@6a69"
+      ],
+      "catches": [
+        "catches       : 1",
+        "0x0005 - 0x0062",
+        "Ljava/lang/Exception; -> 0x0012"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.Storage.isExtendStorageCanUsed:()Z",
+      "dex_code_item_offset_hex": "0x191c08",
+      "dexdump_line": 268155,
+      "relevant_disassembly": [
+        "191c24: 7010 5d40 0200                         |0006: invoke-direct {v2}, Lcom/mediatek/camera/common/storage/Storage;.isDefaultPathCanUsed:()Z // method@405d"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.storage.Storage.getFileDirectory:()Ljava/lang/String;",
+      "dex_code_item_offset_hex": "0x191d48",
+      "dexdump_line": 268334,
+      "relevant_disassembly": [
+        "191d58: 7010 5e40 0200                         |0000: invoke-direct {v2}, Lcom/mediatek/camera/common/storage/Storage;.isExtendStorageCanUsed:()Z // method@405e"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.utils.StoragePathHelper.getMountPoint:()Ljava/lang/String;",
+      "dex_code_item_offset_hex": "0x19821c",
+      "dexdump_line": 278142,
+      "relevant_disassembly": [
+        "19823c: 7020 063f 1000                         |0008: invoke-direct {v0, v1}, Lcom/mediatek/camera/common/relation/DataStore;.<init>:(Landroid/content/Context;)V // method@3f06",
+        "19824e: 6e10 0a3f 0000                         |0011: invoke-virtual {v0}, Lcom/mediatek/camera/common/relation/DataStore;.getGlobalScope:()Ljava/lang/String; // method@3f0a",
+        "19825a: 6e40 0d3f 1023                         |0017: invoke-virtual {v0, v1, v3, v2}, Lcom/mediatek/camera/common/relation/DataStore;.getValue:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@3f0d",
+        "198262: 6e20 cb6a 0300                         |001b: invoke-virtual {v3, v0}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "198274: 6e10 6341 0400                         |0024: invoke-virtual {v4}, Lcom/mediatek/camera/common/utils/StoragePathHelper;.getExternalStorage:()Ljava/lang/String; // method@4163",
+        "198280: 6e20 cb6a 0200                         |002a: invoke-virtual {v2, v0}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.utils.StoragePathHelper.getStorageVolumeName:()Ljava/lang/String;",
+      "dex_code_item_offset_hex": "0x198294",
+      "dexdump_line": 278190,
+      "relevant_disassembly": [
+        "1982b4: 7020 063f 1000                         |0008: invoke-direct {v0, v1}, Lcom/mediatek/camera/common/relation/DataStore;.<init>:(Landroid/content/Context;)V // method@3f06",
+        "1982c6: 6e10 0a3f 0000                         |0011: invoke-virtual {v0}, Lcom/mediatek/camera/common/relation/DataStore;.getGlobalScope:()Ljava/lang/String; // method@3f0a",
+        "1982d2: 6e40 0d3f 1023                         |0017: invoke-virtual {v0, v1, v3, v2}, Lcom/mediatek/camera/common/relation/DataStore;.getValue:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@3f0d",
+        "1982da: 6e20 cb6a 0300                         |001b: invoke-virtual {v3, v0}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "1982f4: 6e20 3c01 2000                         |0028: invoke-virtual {v0, v2}, Landroid/content/Context;.getSystemService:(Ljava/lang/Class;)Ljava/lang/Object; // method@013c",
+        "198300: 6e10 a105 0000                         |002e: invoke-virtual {v0}, Landroid/os/storage/StorageManager;.getStorageVolumes:()Ljava/util/List; // method@05a1",
+        "198308: 7210 626c 0000                         |0032: invoke-interface {v0}, Ljava/util/List;.iterator:()Ljava/util/Iterator; // method@6c62",
+        "198310: 7210 3b6c 0000                         |0036: invoke-interface {v0}, Ljava/util/Iterator;.hasNext:()Z // method@6c3b",
+        "19831c: 7210 3c6c 0000                         |003c: invoke-interface {v0}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@6c3c",
+        "198328: 6e10 a805 0200                         |0042: invoke-virtual {v2}, Landroid/os/storage/StorageVolume;.getState:()Ljava/lang/String; // method@05a8",
+        "198330: 6e10 ce6a 0300                         |0046: invoke-virtual {v3}, Ljava/lang/Object;.hashCode:()I // method@6ace",
+        "198354: 6e20 cb6a 4300                         |0058: invoke-virtual {v3, v4}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "198368: 6e20 cb6a 4300                         |0062: invoke-virtual {v3, v4}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "198384: 6e10 a605 0200                         |0070: invoke-virtual {v2}, Landroid/os/storage/StorageVolume;.getMediaStoreVolumeName:()Ljava/lang/String; // method@05a6",
+        "198394: 6e20 cb6a 2300                         |0078: invoke-virtual {v3, v2}, Ljava/lang/Object;.equals:(Ljava/lang/Object;)Z // method@6acb",
+        "1983c6: 7120 7d06 0100                         |0091: invoke-static {v1, v0}, Landroid/util/Log;.i:(Ljava/lang/String;Ljava/lang/String;)I // method@067d"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.portability.storage.StorageManagerExt.getDefaultPath:()Ljava/lang/String;",
+      "dex_code_item_offset_hex": "0x23fa80",
+      "dexdump_line": 403550,
+      "relevant_disassembly": [
+        "23fa90: 7100 5766 0000                         |0000: invoke-static {}, Lcom/mediatek/storage/StorageManagerEx;.getDefaultPath:()Ljava/lang/String; // method@6657"
+      ],
+      "catches": [
+        "catches       : (none)"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.mode.photo.heif.HeifCaptureSurface.updatePictureInfo:(IIII)Z",
+      "dex_code_item_offset_hex": "0x17fcc4",
+      "dexdump_line": 595450,
+      "relevant_disassembly": [
+        "17fe0a: 6e30 6e3b 1c02                         |009b: invoke-virtual {v12, v1, v2}, Lcom/mediatek/camera/common/mode/photo/HeifHelper;.getContentValues:(II)Landroid/content/ContentValues; // method@3b6e",
+        "17fe12: 1a01 be39                              |009f: const-string v1, \"_data\" // string@39be",
+        "17fe16: 6e20 2201 1c00                         |00a1: invoke-virtual {v12, v1}, Landroid/content/ContentValues;.getAsString:(Ljava/lang/String;)Ljava/lang/String; // method@0122",
+        "17fe22: 6e20 2101 2c00                         |00a7: invoke-virtual {v12, v2}, Landroid/content/ContentValues;.getAsInteger:(Ljava/lang/String;)Ljava/lang/Integer; // method@0121",
+        "17fe2a: 6e10 866a 0c00                         |00ab: invoke-virtual {v12}, Ljava/lang/Integer;.intValue:()I // method@6a86",
+        "17fe36: 7057 bf3c 12a9                         |00b1: invoke-direct {v2, v1, v9, v10, v7}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.<init>:(Ljava/lang/String;III)V // method@3cbf",
+        "17fe3c: 6e20 c23c 7200                         |00b4: invoke-virtual {v2, v7}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.setGridEnabled:(Z)Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder; // method@3cc2",
+        "17fe42: 6e20 c43c c200                         |00b7: invoke-virtual {v2, v12}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.setRotation:(I)Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder; // method@3cc4",
+        "17fe4c: 6e20 c33c 9200                         |00bc: invoke-virtual {v2, v9}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.setQuality:(I)Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder; // method@3cc3",
+        "17fe52: 6e10 c13c 0200                         |00bf: invoke-virtual {v2}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter$Builder;.build:()Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter; // method@3cc1",
+        "17fe5e: 6e10 e53c 0900                         |00c5: invoke-virtual {v9}, Lcom/mediatek/camera/common/mode/photo/heif/HeifWriter;.getInputSurface:()Landroid/view/Surface; // method@3ce5",
+        "17fea0: 7406 6a38 0100                         |00e6: invoke-virtual/range {v1, v2, v3, v4, v5, v6}, Lcom/mediatek/camera/common/bgservice/ImageReaderManager;.getImageReader:(IIIILjava/lang/String;)Landroid/media/ImageReader; // method@386a",
+        "17feb0: 6e30 eb03 a90c                         |00ee: invoke-virtual {v9, v10, v12}, Landroid/media/ImageReader;.setOnImageAvailableListener:(Landroid/media/ImageReader$OnImageAvailableListener;Landroid/os/Handler;)V // method@03eb"
+      ],
+      "catches": [
+        "catches       : 3",
+        "0x008e - 0x00bf",
+        "<any> -> 0x00d1",
+        "0x00bf - 0x00d0",
+        "Ljava/lang/Exception; -> 0x00d3",
+        "<any> -> 0x00d1",
+        "0x00d4 - 0x00f4",
+        "<any> -> 0x00d1"
+      ]
+    },
+    {
+      "method": "com.mediatek.camera.common.mode.photo.PhotoMode.saveData:([B)V",
+      "dex_code_item_offset_hex": "0x17b158",
+      "dexdump_line": 776075,
+      "relevant_disassembly": [
+        "17b170: 7210 853f 0000                         |0004: invoke-interface {v0}, Lcom/mediatek/camera/common/setting/ISettingManager;.getSettingController:()Lcom/mediatek/camera/common/setting/ISettingManager$SettingController; // method@3f85",
+        "17b17c: 7220 733f 1000                         |000a: invoke-interface {v0, v1}, Lcom/mediatek/camera/common/setting/ISettingManager$SettingController;.queryValue:(Ljava/lang/String;)Ljava/lang/String; // method@3f73",
+        "17b190: 6e20 f86a 0300                         |0014: invoke-virtual {v3, v0}, Ljava/lang/String;.equalsIgnoreCase:(Ljava/lang/String;)Z // method@6af8",
+        "17b1ba: 6e30 dc3a 1302                         |0029: invoke-virtual {v3, v1, v2}, Lcom/mediatek/camera/common/memory/MemoryManagerImpl;.checkOneShotMemoryAction:(J)V // method@3adc",
+        "17b1c6: 7210 0d38 0000                         |002f: invoke-interface {v0}, Lcom/mediatek/camera/common/ICameraContext;.getStorageService:()Lcom/mediatek/camera/common/storage/IStorageService; // method@380d",
+        "17b1ce: 7210 2340 0000                         |0033: invoke-interface {v0}, Lcom/mediatek/camera/common/storage/IStorageService;.getFileDirectory:()Ljava/lang/String; // method@4023",
+        "17b1d6: 7110 1b41 0600                         |0037: invoke-static {v6}, Lcom/mediatek/camera/common/utils/CameraUtil;.getSizeFromSdkExif:([B)Lcom/mediatek/camera/common/utils/Size; // method@411b",
+        "17b1e2: 6e10 5f41 0100                         |003d: invoke-virtual {v1}, Lcom/mediatek/camera/common/utils/Size;.getWidth:()I // method@415f",
+        "17b1ea: 6e10 5e41 0100                         |0041: invoke-virtual {v1}, Lcom/mediatek/camera/common/utils/Size;.getHeight:()I // method@415e",
+        "17b1f2: 6e51 cf3b 6230                         |0045: invoke-virtual {v2, v6, v0, v3, v1}, Lcom/mediatek/camera/common/mode/photo/PhotoModeHelper;.createContentValues:([BLjava/lang/String;II)Landroid/content/ContentValues; // method@3bcf",
+        "17b1fe: 7210 0938 0100                         |004b: invoke-interface {v1}, Lcom/mediatek/camera/common/ICameraContext;.getMediaSaver:()Lcom/mediatek/camera/common/storage/MediaSaver; // method@3809",
+        "17b20c: 6e53 4b40 6120                         |0052: invoke-virtual {v1, v6, v0, v2, v3}, Lcom/mediatek/camera/common/storage/MediaSaver;.addSaveRequest:([BLandroid/content/ContentValues;Ljava/lang/String;Lcom/mediatek/camera/common/storage/MediaSaver$MediaSaverListener;)V // method@404b"
+      ],
+      "catches": [
+        "catches       : 2",
+        "0x0021 - 0x002d",
+        "<any> -> 0x0056",
+        "0x0057 - 0x0058",
+        "<any> -> 0x0056"
+      ]
+    }
+  ],
+  "limits": [
+    "No source APK changes, signing, installation, user-data writes, permissions, appops or OS policy changes performed.",
+    "No runtime storage transaction was exercised by this agent. Android MediaProvider behavior for the current _data values remains to be tested; the static presence of _data is a compatibility risk, not proof of the exact thrown exception.",
+    "This report covers storage only; parent owns permission/startup/PowerHAL/UIEventInfo/native feature dependency review."
+  ]
+}

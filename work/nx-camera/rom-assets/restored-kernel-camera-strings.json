@@ -1,0 +1,16 @@
+{
+  "source": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/boot_a.img",
+  "source_sha256": "25604c695701fa1f58acfbe011ec5c26183ce181c8793749e09548fa372ffd7c",
+  "kernel_bytes": 36178432,
+  "kernel_sha256": "5f3385bc2366449a0e7130b4d30f85e1ad48d4d2463803d91a1cebd625f45eef",
+  "strings": [
+    {
+      "offset": "0x162d8c8",
+      "text": "failed to register sensor id %d: %d"
+    },
+    {
+      "offset": "0x1a809ab",
+      "text": "sensor_id"
+    }
+  ]
+}

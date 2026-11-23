@@ -1,0 +1,11 @@
+{
+  "source_partition": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system_ext.img",
+  "source_partition_SHA256": "e2ed471c768348ee2652403786b36e56e2d16c7186968d3da47e875a28675a84",
+  "source_path": "/app/Camera/Camera.apk",
+  "APK_bytes": 25935544,
+  "APK_SHA256": "578deb3d02a32e6a371da57094ffccbe1d621428623a96a758110719b272b92e",
+  "package": "com.mediatek.camera",
+  "version_name": "1.1.60030",
+  "certificate_SHA256": "0cf05d27cd9903945d5472faf17187e26f57ffcea86c62274c03f1eaf94641b2",
+  "APK_modified": false
+}

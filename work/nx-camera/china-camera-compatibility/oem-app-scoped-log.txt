@@ -1,0 +1,100 @@
+--------- beginning of system
+11-16 21:33:49.195  4957  4957 E LoadedApk: Unable to instantiate appComponentFactory
+11-16 21:33:49.195  4957  4957 E LoadedApk: java.lang.ClassNotFoundException: Didn't find class "com.mediatek.camera.Camera" on path: DexPathList[[zip file "/data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==/base.apk"],nativeLibraryDirectories=[/data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==/lib/arm64, /system/lib64, /system/system_ext/lib64]]
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.LoadedApk.createAppFactory(LoadedApk.java:299)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1169)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1265)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.LoadedApk.getResourcesInner(LoadedApk.java:1547)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.LoadedApk.getResources(LoadedApk.java:1525)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3876)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3866)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8218)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2775)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.os.Looper.loop(Looper.java:398)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at android.app.ActivityThread.main(ActivityThread.java:9569)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at java.lang.reflect.Method.invoke(Native Method)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-16 21:33:49.195  4957  4957 E LoadedApk: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:918)
+11-16 21:33:49.200  4957  4957 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.mediatek.camera/cache
+11-16 21:33:49.219  4957  4971 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 21:33:49.314  4957  4957 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+11-16 21:33:49.894  4957  4957 I ImeTracker: com.mediatek.camera:f265bb66: onRequestHide at ORIGIN_CLIENT reason HIDE_WINDOW_LOST_FOCUS fromUser false userId 0 displayId 0
+11-16 21:33:49.894  4957  4957 D InsetsController: hide(ime())
+11-16 21:33:49.894  4957  4957 I ImeTracker: com.mediatek.camera:f265bb66: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-16 21:34:13.680  4957  4957 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+11-16 21:34:14.176  4957  4957 I ImeTracker: com.mediatek.camera:db98c2b9: onRequestHide at ORIGIN_CLIENT reason HIDE_WINDOW_LOST_FOCUS fromUser false userId 0 displayId 0
+11-16 21:34:14.176  4957  4957 D InsetsController: hide(ime())
+11-16 21:34:14.176  4957  4957 I ImeTracker: com.mediatek.camera:db98c2b9: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-16 21:34:14.260  4957  4957 I ImeTracker: com.mediatek.camera:b8d25640: onRequestHide at ORIGIN_CLIENT reason HIDE_WINDOW_LOST_FOCUS fromUser false userId 0 displayId 0
+11-16 21:34:14.260  4957  4957 D InsetsController: hide(ime())
+11-16 21:34:14.261  4957  4957 I ImeTracker: com.mediatek.camera:b8d25640: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-16 21:34:15.854  4957  4957 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+11-16 21:34:16.223  4957  4957 I ImeTracker: com.mediatek.camera:c7391d0c: onRequestHide at ORIGIN_CLIENT reason HIDE_WINDOW_LOST_FOCUS fromUser false userId 0 displayId 0
+11-16 21:34:16.223  4957  4957 D InsetsController: hide(ime())
+11-16 21:34:16.224  4957  4957 I ImeTracker: com.mediatek.camera:c7391d0c: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+--------- beginning of main
+11-16 21:36:42.086  4957  4957 I CamAp_CameraAppService: [onDestroy]
+11-16 21:36:42.100  4957  4971 D MMUD    : mtk_memory_debug_init com.mediatek.camera 0xb40000768bc7e5d0
+11-16 21:36:42.100  4957  4957 I CamAp_QuickActivity: onCreate()
+11-16 21:36:42.100  4957  4957 D CamAp_QuickActivity: [  0.000ms][BEGIN] onCreate
+11-16 21:36:42.106  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() permission =android.permission.WRITE_EXTERNAL_STORAGE
+11-16 21:36:42.106  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() permission =android.permission.WRITE_MEDIA_STORAGE
+11-16 21:36:42.106  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() listSize =2
+11-16 21:36:42.106  4957  4957 D CamAp_QuickActivity: [  5.709ms]  [END] onCreate
+11-16 21:36:42.111  4957  4957 I CamAp_QuickActivity: onStart()
+11-16 21:36:42.111  4957  4957 D CamAp_QuickActivity: [  0.000ms][BEGIN] onStart
+11-16 21:36:42.112  4957  4957 D CamAp_QuickActivity: [  0.452ms]  [END] onStart
+11-16 21:36:42.114  4957  4957 I CamAp_QuickActivity: onResume()
+11-16 21:36:42.114  4957  4957 D CamAp_QuickActivity: [  0.000ms][BEGIN] onResume
+11-16 21:36:42.115  4957  4957 D CamAp_CameraUtil: isServiceRun service name = com.mediatek.camera.CameraAppService is run false
+11-16 21:36:42.117  4957  4957 D CamAp_QuickActivity: isKeyguardLocked = false
+11-16 21:36:42.117  4957  4957 D CamAp_QuickActivity: onResume --> onPermissionResumeTasks()
+11-16 21:36:42.117  4957  4957 D CamAp_PermissionActivity: ==PermissionActivity=onPermissionResumeTasks===SHOW_LOCATION_CHECK===>false
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() permission =android.permission.WRITE_EXTERNAL_STORAGE
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() permission =android.permission.WRITE_MEDIA_STORAGE
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() listSize =2
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() permission =android.permission.WRITE_EXTERNAL_STORAGE
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() permission =android.permission.WRITE_MEDIA_STORAGE
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: getNeedCheckPermissionList() listSize =2
+11-16 21:36:42.118  4957  4957 D CamAp_PermissionManager: requestCameraAllPermissions(), user check
+11-16 21:36:42.129  4957  4957 D CamAp_QuickActivity: [ 14.568ms]  [END] onResume
+11-16 21:36:42.132  4957  4957 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+11-16 21:36:42.139  4957  4957 I CamAp_CameraAppService: [onCreate]
+11-16 21:36:42.139  4957  4957 I CamAp_CameraAppService: [onStartCommand]
+11-16 21:36:42.139  4957  4990 I Surface : Creating surface for consumer unnamed-4957-4 with slotExpansion=1 for 64 slots
+11-16 21:36:42.140  4957  4990 I Surface : Creating surface for consumer ImageReader-1x1f21m1-4957-1 with slotExpansion=1 for 64 slots
+11-16 21:36:42.140  4957  4990 E ConsumerBase: [ImageReader-1x1f21m1-4957-1] abandonLocked: ConsumerBase is abandoned!
+11-16 21:36:42.141  4957  4957 I CamAp_QuickActivity: onPause()
+11-16 21:36:42.141  4957  4957 D CamAp_QuickActivity: [  0.000ms][BEGIN] onPause
+11-16 21:36:42.141  4957  4957 D CamAp_QuickActivity: onPause --> onPermissionPauseTasks()
+11-16 21:36:42.141  4957  4957 D CamAp_QuickActivity: [  0.314ms]  [END] onPause
+11-16 21:36:42.151  4957  4957 D VRI[CameraLauncher]: WindowInsets changed: 540x1110 statusBars:[0,43,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,43,0,54] 
+11-16 21:36:42.151  4957  4957 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@592f2d
+11-16 21:36:42.151  4957  4992 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@592f2d
+11-16 21:36:42.159  4957  4957 I Surface : Creating surface for consumer unnamed-4957-5 with slotExpansion=1 for 64 slots
+11-16 21:36:42.161  4957  4957 I Surface : Creating surface for consumer VRI[CameraLauncher]#3(BLAST Consumer)3 with slotExpansion=1 for 64 slots
+11-16 21:36:42.162  4957  4957 D VRI[CameraLauncher]: WindowInsets changed: statusBars:null 
+11-16 21:36:42.202  4957  4971 W BLASTBufferQueue: Attempting to clear sync transaction when none are active
+11-16 21:36:42.528  4957  4957 D VRI[CameraLauncher]: WindowInsets changed: statusBars:[0,43,0,0] 
+11-16 21:36:42.543  4957  4957 D CamAp_PermissionActivity: onRequestPermissionsResult(), grantResults = 2
+11-16 21:36:42.593  4957  4957 D VRI[CameraLauncher]: WindowInsets changed: statusBars:null 
+11-16 21:36:42.609  4957  4957 D VRI[CameraLauncher]: WindowInsets changed: statusBars:[0,43,0,0] 
+11-16 21:36:42.676  4957  4957 I ImeTracker: com.mediatek.camera:3c2d6117: onRequestHide at ORIGIN_CLIENT reason HIDE_WINDOW_LOST_FOCUS fromUser false userId 0 displayId 0
+11-16 21:36:42.676  4957  4957 D InsetsController: hide(ime())
+11-16 21:36:42.676  4957  4957 I ImeTracker: com.mediatek.camera:3c2d6117: onCancelled at PHASE_CLIENT_ALREADY_HIDDEN
+11-16 21:36:43.190  4957  4957 D VRI[CameraLauncher]: visibilityChanged oldVisibility=true newVisibility=false
+11-16 21:36:43.216  4957  4957 I CamAp_QuickActivity: onStop()
+11-16 21:36:43.216  4957  4957 D CamAp_QuickActivity: [  0.000ms][BEGIN] onStop
+11-16 21:36:43.217  4957  4957 D CamAp_QuickActivity: [  0.845ms]  [END] onStop
+11-16 21:36:43.218  4957  4957 I CamAp_QuickActivity: onDestroy()
+11-16 21:36:43.219  4957  4957 D CamAp_QuickActivity: [  0.000ms][BEGIN] onDestroy
+11-16 21:36:43.219  4957  4957 D CamAp_QuickActivity: [  0.740ms]  [END] onDestroy
+11-16 21:36:43.220  4957  4957 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): null
+11-16 21:36:43.220  4957  4957 D ViewRootImpl: Skipping stats log for color mode

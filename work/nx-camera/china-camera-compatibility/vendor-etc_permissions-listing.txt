@@ -1,0 +1,54 @@
+Path : /etc/permissions
+Size: 2312  On-disk size: 2312  directory
+NID: 8798871   Links: 2   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 2000  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+   8798871    2  .
+   8796032    2  ..
+   8818730    1  android.hardware.audio.low_latency.xml
+   8818761    1  android.hardware.bluetooth.xml
+   8819456    1  android.hardware.bluetooth_le.prebuilt.xml
+   8819484    1  android.hardware.bluetooth_le.xml
+   8819512    1  android.hardware.camera.xml
+   8819840    1  android.hardware.consumerir.prebuilt.xml
+   8819869    1  android.hardware.consumerir.xml
+   8819898    1  android.hardware.faketouch.xml
+   8818789    1  android.hardware.hardware_keystore.xml
+   8819929    1  android.hardware.keystore.app_attest_key.prebuilt.xml
+   8820608    1  android.hardware.location.gps.xml
+   8820638    1  android.hardware.microphone.xml
+   8820666    1  android.hardware.opengles.aep.prebuilt.xml
+   8820695    1  android.hardware.se.omapi.prebuilt.xml
+   8820736    1  android.hardware.sensor.accelerometer.prebuilt.xml
+   8819557    1  android.hardware.sensor.barometer.prebuilt.xml
+   8820764    1  android.hardware.sensor.compass.prebuilt.xml
+   8820791    1  android.hardware.sensor.gyroscope.prebuilt.xml
+   8820818    1  android.hardware.sensor.light.prebuilt.xml
+   8819584    1  android.hardware.sensor.proximity.prebuilt.xml
+   8819611    1  android.hardware.sensor.stepcounter.prebuilt.xml
+   8819639    1  android.hardware.sensor.stepdetector.prebuilt.xml
+   8819666    1  android.hardware.telephony.gsm.xml
+   8821376    1  android.hardware.telephony.ims.prebuilt.xml
+   8821404    1  android.hardware.touchscreen.multitouch.distinct.xml
+   8821440    1  android.hardware.touchscreen.multitouch.jazzhand.xml
+   8821504    1  android.hardware.touchscreen.multitouch.xml
+   8821538    1  android.hardware.touchscreen.xml
+   8821568    1  android.hardware.usb.accessory.xml
+   8821596    1  android.hardware.usb.host.xml
+   8821632    1  android.hardware.vulkan.compute-0.prebuilt.xml
+   8821661    1  android.hardware.vulkan.level-1.prebuilt.xml
+   8821690    1  android.hardware.vulkan.version-1_3.prebuilt.xml
+   8821720    1  android.hardware.wifi.direct.xml
+   8821888    1  android.hardware.wifi.passpoint.prebuilt.xml
+   8821916    1  android.hardware.wifi.xml
+   8821944    1  android.software.ipsec_tunnels.prebuilt.xml
+   8821478    1  android.software.midi.xml
+   8821973    1  android.software.opengles.deqp.level-2024-03-01.prebuilt.xml
+   8822016    1  android.software.verified_boot.prebuilt.xml
+   8822042    1  android.software.vulkan.deqp.level-2024-03-01.prebuilt.xml
+   8819706    1  com.mediatek.hardware.vow.xml
+   8822073    1  features_com.android.virt.xml
+   8819197    1  handheld_core_hardware.prebuilt.xml

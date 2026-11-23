@@ -1,0 +1,63 @@
+{
+  "launch": {
+    "rc": 0,
+    "out": "Starting: Intent { cmp=dev.nx1.engineprobe/.MainActivity (has extras) }\nStatus: ok\nLaunchState: COLD\nActivity: dev.nx1.engineprobe/.MainActivity\nTotalTime: 480\nWaitTime: 484\nComplete",
+    "err": ""
+  },
+  "probe_result": {
+    "schema": "nx1-oem-engine-load-probe-v1",
+    "selection": "bcr",
+    "mode": "direct",
+    "started_unix_ms": 1794845608562,
+    "build_fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+    "sdk": 37,
+    "target_sdk": 34,
+    "pid": 31990,
+    "uid": 10131,
+    "process_is_64bit": true,
+    "supported_abis": [
+      "arm64-v8a",
+      "armeabi-v7a",
+      "armeabi"
+    ],
+    "native_library_directory": "/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64",
+    "camera_opened": false,
+    "engine_processing_methods_called": false,
+    "explicit_owner_initialization_requested": false,
+    "load_success_is_processing_success": false,
+    "requested_permissions": [],
+    "attempts": [
+      {
+        "library": "bcr",
+        "file_name": "libbcr.so",
+        "source_path": "/system/lib64/libbcr.so",
+        "expected_sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+        "expected_bytes": 330152,
+        "java_owner": "com.bingcoo.BCR",
+        "state": "load_succeeded",
+        "load_succeeded": true,
+        "explicit_system_load_library_called": true,
+        "actual_file_exists": true,
+        "actual_file_bytes": 330152,
+        "actual_file_sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+        "actual_file_matches_verified_source": true,
+        "original_java_owner_resolves": true,
+        "duration_ms": 21
+      }
+    ],
+    "packaged_source_image_sha256": "41ba2f0c10a5de5a874b4f8877704564254e77d0bea55c283151f969b9c58d62",
+    "original_secondary_dex_sha256": "0822b7c01092d4e7f9e7a7c19eb380434b07dcee489244c28b77f456afa947ad",
+    "original_oem_application_started": false,
+    "phase": "completed",
+    "current_library": "none",
+    "elapsed_ms": 132,
+    "load_success_count": 1,
+    "load_failure_count": 0,
+    "completed": true
+  },
+  "pid_after": {
+    "rc": 0,
+    "out": "31990",
+    "err": ""
+  }
+}

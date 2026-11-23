@@ -1,0 +1,43 @@
+BLUEFOX NX1 — CURRENT RECOVERY CHECKPOINT
+November 15, 2026 (Asia/Bangkok)
+
+STATUS: Android remains unbooted. No verified compatible restore package or complete original ROM backup is available.
+
+CONFIRMED TODAY
+1. Exact prior installation serial/product matched in OEM Fastboot.
+2. Original June bootloader remains present and unlocked.
+3. Both A/B slots initially unbootable, unsuccessful, retry count 0.
+4. set_active a returned OKAY but immediate getvars were unchanged. After one reboot-bootloader, A was unbootable:no with retry:5; B remained exhausted.
+5. One reboot-fastboot attempt failed to produce fastbootd or physical recovery ADB; owner observed Orange State bootloop.
+6. One stock normal-preloader inspection succeeded, matching retained chip, private device binding/CID, eMMC geometry and both GPT hashes. Raw virtual A/B merge status NONE.
+7. Bounded diagnostic acquisition did not start: no existing stock DA connection. Its manifest has zero reads and zero completed captures.
+8. One immediate-chain preloader inspection attempt then stopped on actual/requested connection-mode mismatch. No new DA upload or storage write occurred in that attempt. No further automatic retry is active.
+
+CHANGES TODAY
+- Boot-slot A eligibility metadata reset; reboot-bootloader and reboot-fastboot requested.
+- One pinned unmodified stock DA was uploaded to volatile RAM for successful storage-read-only inspection.
+- No firmware image flash, erase, lock, DA patch or authentication bypass.
+
+CURRENT LIMITS
+No completed boot-log, actual June LK or untouched dtbo_b captures. No root cause is proven. The May package passes internal integrity checks; its compatibility with retained June low-level firmware remains unverified. An untouched B boot chain is not a complete original-system fallback because super was replaced.
+
+NEXT DEPENDENCY
+Return the phone to manually accessible OEM Fastboot and retain it there. Obtain an officially matched Global recovery package and tool procedure for the original June 2026 4/64 GB hardware, or a matching original CN restore package for fallback. Do not infer that resetting retries repaired the OS.
+
+RELATED CURRENT OUTPUTS
+nx1-current-fastboot-state.json
+nx1-fastbootd-diagnostic.json
+nx1-bootloader-refresh.json
+nx1-fastbootd-attempt.json
+nx1-recovery-firmware-request.txt
+
+Historical handoff/log copies are under nx1-history/. They describe October 10–11 and do not replace this newer checkpoint.
+
+FINAL MANUAL RETURN CHECK
+Owner reports FASTBOOT mode. Host verified known NX1: False
+No new mode/slot/image commands were sent during this final check.
+
+LATEST OWNER UPDATE
+Owner reports manual Fastboot entry is difficult and phone is again in Orange State bootloop. No further Fastboot-entry request or device protocol attempt is planned pending a matched recovery package. Last final host Fastboot detection was empty.
+Targeted connected Gmail searches found no NX1/BLUEFOX/AIPHOR or exact firmware-build messages.
+Prepared nx1-support-email.txt for manufacturer service@bluefoxphone.com. It has not been sent.

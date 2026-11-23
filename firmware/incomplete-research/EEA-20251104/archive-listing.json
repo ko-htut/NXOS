@@ -1,0 +1,394 @@
+{
+  "archive": "Bluefox_NX1_MT6768_EEA_251104.zip",
+  "bytes": 2942377679,
+  "directory_verified": true,
+  "entries": [
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/",
+      "encrypted": false,
+      "method": 0,
+      "compressed_bytes": 0,
+      "uncompressed_bytes": 0,
+      "crc32": "00000000",
+      "local_offset": 0
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Credits.txt",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 152,
+      "uncompressed_bytes": 302,
+      "crc32": "5522b95f",
+      "local_offset": 60
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Driver/",
+      "encrypted": false,
+      "method": 0,
+      "compressed_bytes": 0,
+      "uncompressed_bytes": 0,
+      "crc32": "00000000",
+      "local_offset": 283
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Driver/Download Mediatek Driver.url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 115,
+      "uncompressed_bytes": 133,
+      "crc32": "b22fd0e0",
+      "local_offset": 350
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/",
+      "encrypted": false,
+      "method": 0,
+      "compressed_bytes": 0,
+      "uncompressed_bytes": 0,
+      "crc32": "00000000",
+      "local_offset": 560
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/APDB_MT6768_S01__W2534",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 38302,
+      "uncompressed_bytes": 217613,
+      "crc32": "4c9aa992",
+      "local_offset": 629
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/boot.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 14553824,
+      "uncompressed_bytes": 67108864,
+      "crc32": "f99b20cc",
+      "local_offset": 39022
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/build.prop",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 4961,
+      "uncompressed_bytes": 17284,
+      "crc32": "31b6a0a9",
+      "local_offset": 14592923
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/dtbo.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 18072,
+      "uncompressed_bytes": 8388608,
+      "crc32": "e73d444d",
+      "local_offset": 14597963
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/firmwarefile.com.url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 108,
+      "uncompressed_bytes": 125,
+      "crc32": "74679f2a",
+      "local_offset": 14616112
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/gz.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 1677534,
+      "uncompressed_bytes": 2719024,
+      "crc32": "265113da",
+      "local_offset": 14616309
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/init_boot.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 2284717,
+      "uncompressed_bytes": 8388608,
+      "crc32": "94e5a915",
+      "local_offset": 16293918
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/lk.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 475982,
+      "uncompressed_bytes": 1196944,
+      "crc32": "136031f0",
+      "local_offset": 18578717
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/logo.bin",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 1627484,
+      "uncompressed_bytes": 1718896,
+      "crc32": "da11f63f",
+      "local_offset": 19054774
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/MDDB.META.ODB_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.XML.GZ",
+      "encrypted": false,
+      "method": 0,
+      "compressed_bytes": 192199,
+      "uncompressed_bytes": 192199,
+      "crc32": "5aedbb12",
+      "local_offset": 20682335
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/MDDB.META_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.EDB",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 272103,
+      "uncompressed_bytes": 272462,
+      "crc32": "2c1a5035",
+      "local_offset": 20874668
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/MDDB_InfoCustomAppSrcP_MT6768_S00_MOLY_LR12A_R3_MP_V387_3_1_ulwtg_n.EDB",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 14809679,
+      "uncompressed_bytes": 14809963,
+      "crc32": "0a7527c2",
+      "local_offset": 21146898
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/modem.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 30006837,
+      "uncompressed_bytes": 49775904,
+      "crc32": "dd575fbd",
+      "local_offset": 35956717
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/MT6768_Android_scatter.txt",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 1600,
+      "uncompressed_bytes": 22797,
+      "crc32": "81d891b2",
+      "local_offset": 65963632
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/preloader_yk313_k69v1_64.bin",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 197889,
+      "uncompressed_bytes": 326600,
+      "crc32": "887e2aa4",
+      "local_offset": 65965327
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/ProjectConfig.mk",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 5766,
+      "uncompressed_bytes": 19975,
+      "crc32": "279ec784",
+      "local_offset": 66163313
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/scp.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 150617,
+      "uncompressed_bytes": 671680,
+      "crc32": "7f7265f9",
+      "local_offset": 66169164
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/spmfw.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 7622,
+      "uncompressed_bytes": 49344,
+      "crc32": "3454b7fb",
+      "local_offset": 66319857
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/sspm.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 480243,
+      "uncompressed_bytes": 503136,
+      "crc32": "47618228",
+      "local_offset": 66327557
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/super.bin",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 4294967295,
+      "uncompressed_bytes": 4294967295,
+      "crc32": "541e374f",
+      "local_offset": 66807877
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/SystemConfig.mk",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 2695,
+      "uncompressed_bytes": 8491,
+      "crc32": "a846aa06",
+      "local_offset": 2758505912
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/tee.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 374632,
+      "uncompressed_bytes": 806720,
+      "crc32": "1a732d6a",
+      "local_offset": 2758508691
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/userdata.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 3918,
+      "uncompressed_bytes": 2380076,
+      "crc32": "01052955",
+      "local_offset": 2758883399
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/vbmeta.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 3485,
+      "uncompressed_bytes": 8192,
+      "crc32": "cdd953b9",
+      "local_offset": 2758887398
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/vbmeta_system.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 1216,
+      "uncompressed_bytes": 4096,
+      "crc32": "ad73d433",
+      "local_offset": 2758890962
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/vbmeta_vendor.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 1218,
+      "uncompressed_bytes": 4096,
+      "crc32": "d87a0aa7",
+      "local_offset": 2758892264
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/vendor_boot-debug.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 20311584,
+      "uncompressed_bytes": 24158208,
+      "crc32": "3101164a",
+      "local_offset": 2758893568
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/vendor_boot.img",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 20160133,
+      "uncompressed_bytes": 67108864,
+      "crc32": "25e7a0a6",
+      "local_offset": 2779205242
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/vmlinux",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 143004373,
+      "uncompressed_bytes": 179132720,
+      "crc32": "ba134f69",
+      "local_offset": 2799365459
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/Firmware/WMT_SOC.cfg",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 112,
+      "uncompressed_bytes": 166,
+      "crc32": "edbad23f",
+      "local_offset": 2942369908
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/How to Flash (Tutorial).url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 141,
+      "uncompressed_bytes": 167,
+      "crc32": "8cddc01d",
+      "local_offset": 2942370100
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/How to Flash (Video).url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 126,
+      "uncompressed_bytes": 143,
+      "crc32": "7d91578d",
+      "local_offset": 2942370328
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/How to Write IMEI.url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 123,
+      "uncompressed_bytes": 140,
+      "crc32": "edaae3f7",
+      "local_offset": 2942370538
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/SN Write Tool/",
+      "encrypted": false,
+      "method": 0,
+      "compressed_bytes": 0,
+      "uncompressed_bytes": 0,
+      "crc32": "00000000",
+      "local_offset": 2942370742
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/SN Write Tool/Download IMEI Writer (Latest).url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 124,
+      "uncompressed_bytes": 141,
+      "crc32": "1d5bf4f7",
+      "local_offset": 2942370816
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/SP Flash Tool/",
+      "encrypted": false,
+      "method": 0,
+      "compressed_bytes": 0,
+      "uncompressed_bytes": 0,
+      "crc32": "00000000",
+      "local_offset": 2942371047
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/SP Flash Tool/Download SP Flash Tool for Linux (Latest).url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 122,
+      "uncompressed_bytes": 139,
+      "crc32": "5176a2bc",
+      "local_offset": 2942371121
+    },
+    {
+      "name": "Bluefox_NX1_MT6768_EEA_251104/SP Flash Tool/Download SP Flash Tool for Windows (Latest).url",
+      "encrypted": false,
+      "method": 8,
+      "compressed_bytes": 124,
+      "uncompressed_bytes": 141,
+      "crc32": "883f916c",
+      "local_offset": 2942371362
+    }
+  ]
+}

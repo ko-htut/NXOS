@@ -1,0 +1,40 @@
+NX1 / AOSP — LATEST RESUME CHECKPOINT
+2026-11-23 | Asia/Bangkok
+Workspace — /Users/minthanhtut/project/os/New AI Room AOSP
+
+Full project scope, timeline, implementation, checks and open items
+outputs/NX1-checkpoint-2026-11-23/project-state.txt
+
+Read-only device snapshot
+outputs/NX1-checkpoint-2026-11-23/live-device.txt
+
+Latest launcher verification
+outputs/NX1-checkpoint-2026-11-23/nx-home-0.8.1-phone-qa.txt
+outputs/NX1-checkpoint-2026-11-23/nx-home-fvm-validation.txt
+
+Evidence inventory and copies of the original recovery logs
+outputs/NX1-checkpoint-2026-11-23/evidence-index.tsv
+outputs/NX1-checkpoint-2026-11-23/early-recovery/
+
+Firmware files and checksum inventory
+firmware/README.txt
+firmware/manifest.json
+firmware/SHA256SUMS.txt
+
+CURRENT AS OF 2026-11-23 15:46 +07
+• BLUEFOX NX1 TLF2608A000083, AOSP 17 CP3A.260905.010 SDK37 DSU guest.
+  China 20260602 vendor. gsi_tool reports running / installed / disabled.
+  Verify the current connection and OS before working on the device.
+• Default Home is NX Home 0.8.1+12. Clock, Wi-Fi and Battery cards move
+  between pages and persist. All three were restored to page 3 after testing.
+  Launcher analyze clean and 29/29 tests passed. Use fvm flutter / fvm dart.
+• SystemUI Combined 0.2.0, cutout and status RROs enabled, nav mode 2.
+  Live cutout [160,20][380,58], top inset 58px, 270dpi, status bar 101px.
+• Camera v17 installed. NX1 rear Night JPEG verified. v17 NX1 Video,
+  Beauty capture and OEM activation remain unverified.
+• Cute lock-screen and launcher reveal were tested earlier. Boot animation
+  asset is prepared and awaits deployment.
+
+The November 20 pause record is archived as
+outputs/NX1-checkpoint-2026-11-23/previous-resume-2026-11-20.txt
+Current camera, launcher and connection facts are in the links above.

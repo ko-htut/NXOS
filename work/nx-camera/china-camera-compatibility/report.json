@@ -1,0 +1,123 @@
+{
+  "scope": "Offline actual CN20260602 APK compatibility analysis only; root owns separate runtime test",
+  "phone_IO": false,
+  "APK_modified": false,
+  "installed_by_this_agent": false,
+  "source_partition": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system_ext.img",
+  "source_partition_SHA256": "e2ed471c768348ee2652403786b36e56e2d16c7186968d3da47e875a28675a84",
+  "source_path": "/app/Camera/Camera.apk",
+  "APK": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-APK/CN20260602-Camera.apk",
+  "APK_bytes": 25935544,
+  "APK_SHA256": "578deb3d02a32e6a371da57094ffccbe1d621428623a96a758110719b272b92e",
+  "ZIP_CRC_pass": true,
+  "package": "com.mediatek.camera",
+  "version_name": "1.1.60030",
+  "version_code": 60030,
+  "min_SDK": 21,
+  "target_SDK": 34,
+  "compile_SDK": 35,
+  "certificate_SHA256": "0cf05d27cd9903945d5472faf17187e26f57ffcea86c62274c03f1eaf94641b2",
+  "certificate_subject": "WaterWorld-8 / WaterWorld",
+  "manifest": {
+    "sharedUserId_present": false,
+    "uses_library_present": false,
+    "uses_native_library_present": false,
+    "usesNonSdkApi": true,
+    "application_class": "com.mediatek.camera.CameraApplication",
+    "appComponentFactory": "Camera",
+    "packaged_JNI_libraries": [],
+    "normal_permissions": [
+      "CAMERA",
+      "RECORD_AUDIO",
+      "ACCESS_COARSE_LOCATION",
+      "ACCESS_FINE_LOCATION",
+      "WRITE_EXTERNAL_STORAGE",
+      "WAKE_LOCK"
+    ],
+    "special_or_signature_permissions_requested": [
+      "WRITE_SECURE_SETTINGS",
+      "ACCESS_MTK_MMHW",
+      "WRITE_MEDIA_STORAGE",
+      "SET_ANIMATION_SCALE",
+      "SYSTEM_CAMERA",
+      "DEVICE_POWER",
+      "MANAGE_APP_OPS_MODES",
+      "MANAGE_EXTERNAL_STORAGE",
+      "BROADCAST_CLOSE_SYSTEM_DIALOGS",
+      "SYSTEM_ALERT_WINDOW",
+      "INTERNAL_SYSTEM_WINDOW",
+      "SYSTEM_OVERLAY_WINDOW",
+      "WRITE_SETTINGS",
+      "CONTROL_DISPLAY_BRIGHTNESS"
+    ]
+  },
+  "external_referenced_classes": [
+    "com.mediatek.powerhalmgr.PowerHalMgr",
+    "com.mediatek.powerhalmgr.PowerHalMgrFactory",
+    "com.mediatek.pq.PictureQuality",
+    "com.mediatek.storage.StorageManagerEx"
+  ],
+  "actual_native_feature_dependencies": [
+    {
+      "name": "libbcr.so",
+      "CN_path": "/system/lib64/libbcr.so",
+      "packaged_in_APK": false,
+      "GSI_system_lib64_and_lib_present": false
+    },
+    {
+      "name": "libbcgbsnap.so",
+      "CN_path": "/system/lib64/libbcgbsnap.so",
+      "packaged_in_APK": false,
+      "GSI_system_lib64_and_lib_present": false
+    },
+    {
+      "name": "libcrfaceV4.so",
+      "CN_path": "/system/lib64/libcrfaceV4.so",
+      "packaged_in_APK": false,
+      "GSI_system_lib64_and_lib_present": false
+    },
+    {
+      "name": "libgmgl.so",
+      "CN_path": "/system/lib64/libgmgl.so",
+      "packaged_in_APK": false,
+      "GSI_system_lib64_and_lib_present": false
+    },
+    {
+      "name": "libbcco.so",
+      "CN_path": "/system/lib64/libbcco.so",
+      "packaged_in_APK": false,
+      "GSI_system_lib64_and_lib_present": false
+    },
+    {
+      "name": "libglf.so",
+      "CN_path": "/system/lib64/libglf.so",
+      "packaged_in_APK": false,
+      "GSI_system_lib64_and_lib_present": false
+    }
+  ],
+  "call_path_findings": [
+    "CameraApplication.onCreate unconditionally calls CpuBoost.getInstance().init(); that init sets resource arrays and system properties, not a PowerHal invocation.",
+    "CpuBoost.boostSysRes later directly calls PowerHalMgrFactory.getInstance/makePowerHalMgr and PowerHalMgr.perfLockAcquire, with no catch in that method. Absence can be fatal on a path that invokes boosting; exact runtime reachability not proved offline.",
+    "PictureQuality portability wrapper is optional: isSupported uses Class.forName(com.mediatek.pq.PictureQuality), catches ClassNotFoundException, returns false and skips calls.",
+    "Six native libraries are loaded by native-feature class initializers; classes can be lazy. Their absence does not by itself prove basic photo startup fails, but those feature paths cannot be assumed functional."
+  ],
+  "GSI_evidence": "gsi-dependency-inventory.json",
+  "runtime_evidence_owned_by_root": "live-aosp-capabilities.json and later install/crash/capture records",
+  "assessment": {
+    "plain_package_install_barrier_found": false,
+    "side_by_side_package_is_distinct_from_AOSP": "com.android.camera2",
+    "fully_compatible_claimed": false,
+    "runtime_launch_or_capture_tested_by_this_agent": false,
+    "recommendation": "A normal reversible side-by-side install and actual preview/capture test is appropriate. Keep existing AOSP Camera until OEM camera passes. Do not alter platform signatures, SELinux, hidden-API policy, or privileged permissions to force compatibility."
+  },
+  "limits": [
+    "No on-device app execution by this agent. Root performs any authorized runtime testing.",
+    "Retained vendor camera HAL is working through normal Camera2 per root, but that does not provide missing GSI Java framework or system JNI feature libraries.",
+    "No automatic assumption that every requested signature permission is essential to basic capture."
+  ],
+  "packaged_binder_classes": [
+    "vendor.mediatek.hardware.camera.uievent.UIEventInfo",
+    "vendor.mediatek.hardware.camera.uievent.IUIEvent"
+  ],
+  "correction": "Full official SDK dexdump confirms UIEventInfo is defined in the APK; an initial custom type/class join misclassified it. Use complete SDK class descriptors as authoritative."
+}

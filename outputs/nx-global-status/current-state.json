@@ -1,0 +1,55 @@
+{
+  "updated_utc": "2026-11-16T10:49:25.556024+00:00",
+  "serial": "TLF2608A000083",
+  "build": "CP3A.260905.010",
+  "scope": "Android17DSUguest/systemwide",
+  "active_packages": [
+    "dev.nx1.overlay.framework.cutout",
+    "dev.nx1.overlay.systemui"
+  ],
+  "native_cutout_bounding_rect_px": [
+    160,
+    20,
+    380,
+    58
+  ],
+  "native_cutout_safe_top_px": 58,
+  "native_status_bar_frame_px": [
+    0,
+    0,
+    540,
+    90
+  ],
+  "statusbar_height_dp": 60,
+  "cute_wifi_states": 8,
+  "wifi_runtime_verified_in_Settings": true,
+  "clock_size_sp": 15,
+  "battery_size_sp": 16,
+  "battery_geometry": "Native composition hides only ordinary-app status-bar battery while fresh NX glyph owns it; native QS/lockscreen battery call sites preserved",
+  "custom_clock_typeface": "Overlay style prepared; actual re-inflated typeface not asserted",
+  "notifications_expand_collapse_test": true,
+  "settings_light_dark_test": true,
+  "night_mode_restored": "Night mode: no",
+  "font_scale_restored": "1.0",
+  "navigation_mode": "2",
+  "SystemUI_APK_modified": true,
+  "stock_China_OS_modified": false,
+  "combined_icon": "v0.2.0 installed and enabled; actual phone verification in ../nx-combined-status/phone-verification.json",
+  "systemui_apk_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+  "window_cutout_source_verified_after_refresh": true,
+  "cutout_refresh_required_this_boot": true,
+  "future_boot_auto_recovery_verified": false,
+  "notch_proof": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/alignment-rro-011/window-after.txt",
+  "SystemUI_PID": "1796",
+  "combined_icon_real_SIM_tested": false,
+  "current_boot_id": "9019d879-83f0-4427-a993-cd5b017d2461",
+  "statusbar_overlay_version": "0.1.1",
+  "statusbar_overlay_sha256": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
+  "statusbar_alignment_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-status-alignment/verification.json",
+  "statusbar_alignment": {
+    "shared_content_down_dp": 4,
+    "shared_content_down_px": 6,
+    "end_content_right_dp": 6,
+    "end_content_right_px": 9
+  }
+}

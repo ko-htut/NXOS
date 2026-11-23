@@ -1,0 +1,521 @@
+{
+  "phone_IO": false,
+  "all_checks_pass": true,
+  "prior_failure_cause_established": false,
+  "scope": "New host representation coverage and active LP bytes; not device readback",
+  "sparse_path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/recovery-sparse/super-required-raw-tail-dontcare.sparse.img",
+  "sparse_sha256": "f815b79fe3a1bc25e3e7ce805d3d993e7cc2f046c17e2dd540d53971acddbdba",
+  "canonical_sha256": "1ca057e65d48a2b281325c9fb3ece988721fc64ed06f2989ed29bfa2300741df",
+  "expanded_size": 9663676416,
+  "RAW_required_bytes": 2433130496,
+  "max_written_offset": 2433130496,
+  "all_writes_below_4GiB": true,
+  "chunk_types": {
+    "DONT_CARE": 1,
+    "RAW": 77
+  },
+  "raw_covered_region_sha256": "430ec833d1ed09eafc16f6a969624595501d0f6743c838410e1a3d745dbb2b70",
+  "chunks": [
+    {
+      "type": "RAW",
+      "start": 0,
+      "bytes": 1048576
+    },
+    {
+      "type": "RAW",
+      "start": 1048576,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 34603008,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 68157440,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 101711872,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 135266304,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 168820736,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 202375168,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 235929600,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 269484032,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 303038464,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 336592896,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 370147328,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 403701760,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 437256192,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 470810624,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 504365056,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 537919488,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 571473920,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 605028352,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 638582784,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 672137216,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 705691648,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 739246080,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 772800512,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 806354944,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 839909376,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 873463808,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 907018240,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 940572672,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 974127104,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1007681536,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1041235968,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1074790400,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1108344832,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1141899264,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1175453696,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1209008128,
+      "bytes": 27549696
+    },
+    {
+      "type": "RAW",
+      "start": 1236557824,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1270112256,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1303666688,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1337221120,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1370775552,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1404329984,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1437884416,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1471438848,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1504993280,
+      "bytes": 19996672
+    },
+    {
+      "type": "RAW",
+      "start": 1524989952,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1558544384,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1592098816,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1625653248,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1659207680,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1692762112,
+      "bytes": 20910080
+    },
+    {
+      "type": "RAW",
+      "start": 1713672192,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1747226624,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1780781056,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1814335488,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1847889920,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1881444352,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1914998784,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1948553216,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 1982107648,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2015662080,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2049216512,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2082770944,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2116325376,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2149879808,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2183434240,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2216988672,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2250543104,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2284097536,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2317651968,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2351206400,
+      "bytes": 33554432
+    },
+    {
+      "type": "RAW",
+      "start": 2384760832,
+      "bytes": 28123136
+    },
+    {
+      "type": "RAW",
+      "start": 2412883968,
+      "bytes": 348160
+    },
+    {
+      "type": "RAW",
+      "start": 2413232128,
+      "bytes": 7196672
+    },
+    {
+      "type": "RAW",
+      "start": 2420428800,
+      "bytes": 12701696
+    },
+    {
+      "type": "DONT_CARE",
+      "start": 2433130496,
+      "bytes": 7230545920
+    }
+  ],
+  "logical_checks": [
+    {
+      "metadata_slot": 0,
+      "name": "odm_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 0,
+      "name": "product",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 0,
+      "name": "system",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 0,
+      "name": "system_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 0,
+      "name": "system_ext",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 0,
+      "name": "vendor",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 0,
+      "name": "vendor_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "odm_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "product",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "system",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "system_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "system_ext",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "vendor",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 1,
+      "name": "vendor_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "odm_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "product",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "system",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "system_dlkm",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "system_ext",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "vendor",
+      "OTA_target_hash_matches": true
+    },
+    {
+      "metadata_slot": 2,
+      "name": "vendor_dlkm",
+      "OTA_target_hash_matches": true
+    }
+  ],
+  "no_FILL_chunks": true,
+  "no_DONT_CARE_in_prefix_or_allocated_extents": true,
+  "unused_tail_physical_zeroing_promised": false,
+  "note": "DONT_CARE preserves/ignores unallocated physical tail bytes. All assigned LP bytes are exact canonical OTA data. No device success inferred."
+}

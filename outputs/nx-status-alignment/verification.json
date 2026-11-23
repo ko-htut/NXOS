@@ -1,0 +1,78 @@
+{
+  "updated_utc": "2026-11-16T10:49:25.556024+00:00",
+  "scope": "Portrait ordinary-app status bar alignment on NX1 Android17 CP3A DSU",
+  "overlay_version": "0.1.1",
+  "overlay_sha256": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
+  "SystemUI_code_version_unchanged": "0.2.0",
+  "SystemUI_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+  "portrait_resources": {
+    "padding_top_dp": 8,
+    "padding_end_dp": 6,
+    "padding_start_dp": 12,
+    "bar_height_dp": 60,
+    "corner_protection_dp": 20
+  },
+  "landscape_resource_overrides_changed": false,
+  "measured_before": {
+    "end_content_px": [
+      444,
+      0,
+      492,
+      90
+    ],
+    "combined_center_px": [
+      468,
+      45
+    ]
+  },
+  "measured_after": {
+    "end_content_px": [
+      453,
+      12,
+      501,
+      90
+    ],
+    "combined_center_px": [
+      477,
+      51
+    ]
+  },
+  "change": {
+    "shared_content_down_dp": 4,
+    "shared_content_down_px": 6,
+    "end_content_right_dp": 6,
+    "end_content_right_px": 9
+  },
+  "checks": {
+    "actual_Home_Settings_light_dark_screenshots": true,
+    "native_QS_battery_visible": true,
+    "WindowManager_cutout_safe_top_px": 58,
+    "WindowManager_notch_rect_px": [
+      160,
+      20,
+      380,
+      58
+    ],
+    "no_observed_SystemUI_restart_after_this_normal_boot": true,
+    "feature_final": 1,
+    "night_final": "Night mode: no",
+    "font_scale_final": "1.0",
+    "navigation_mode_final": "2"
+  },
+  "boot_id": "9019d879-83f0-4427-a993-cd5b017d2461",
+  "SystemUI_pid": "1796",
+  "final_tuner_ownership": {
+    "blacklist": "rotate,headset,wifi,mobile,stacked_mobile",
+    "original_journal": "@NX:null",
+    "owned_journal": "wifi,mobile,stacked_mobile"
+  },
+  "refresh_note": "Hot overlay update, disable-enable and light-dark refresh did not move the retained instance. One normal explicit DSU reboot loaded the correct new geometry; exact cause unproven. Cutout overlay refresh was required again after boot.",
+  "evidence_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/alignment-rro-011",
+  "screenshots": {
+    "phone-home-before.png": "2d97055d6b1848c28d8b0c13d9af2df7d84e01436454854d18023c0740ff56b0",
+    "phone-home.png": "64cdc4140752091d883350c73f2e15effa3fdc0095758691dace00be13b920c6",
+    "phone-settings.png": "51fe857c7746ab60fae979cecdea1aa57b25226cd2abe1eea1443cdded7368f3",
+    "phone-settings-dark.png": "0c856ad40b06393c05f20f0f8c44bb2aaba9182565f2711e116d3589105e3965",
+    "phone-quick-settings.png": "62c5a79d0ebcaf0ae4b55f5b30fbd56d8e5ad71457a924fd09868996c46e9abc"
+  }
+}

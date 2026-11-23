@@ -1,0 +1,32 @@
+[
+  {
+    "file": "google-smali-README.md",
+    "url": "https://raw.githubusercontent.com/google/smali/3.0.9/README.md",
+    "bytes": 3929,
+    "sha256": "24b7a6da2754ba8074844e0aaeb9bc84a980bfdde85b6dca357c589ff5ba65fb"
+  },
+  {
+    "file": "dexlib-maven-metadata.xml",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/maven-metadata.xml",
+    "bytes": 625,
+    "sha256": "8bb361798363974e8e7a6177b9e0fdb023931069aa0ddc3a8c7bdd7edc30db9e"
+  },
+  {
+    "file": "dexlib-3.0.9.pom",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-dexlib2/3.0.9/smali-dexlib2-3.0.9.pom",
+    "bytes": 2026,
+    "sha256": "670272349e5df90a8444c1be6b6bd8b8d3b8becbd79ca43271869641e6c4d79b"
+  },
+  {
+    "file": "baksmali-3.0.9.pom",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali-baksmali/3.0.9/smali-baksmali-3.0.9.pom",
+    "bytes": 2370,
+    "sha256": "cd0967efec005106dc8080c4687ea4cddf6e0e52d7159cbe87657d21f9ab3028"
+  },
+  {
+    "file": "smali-3.0.9.pom",
+    "url": "https://dl.google.com/dl/android/maven2/com/android/tools/smali/smali/3.0.9/smali-3.0.9.pom",
+    "bytes": 3668,
+    "sha256": "5d605b04789cc4477ab3dd64ccf70713111afa067be7bc78df8b2e0fb7c5cd5c"
+  }
+]

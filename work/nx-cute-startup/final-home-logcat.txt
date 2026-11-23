@@ -1,0 +1,18 @@
+--------- beginning of main
+11-16 18:09:08.553  5119  5119 I flutter : [IMPORTANT:flutter/shell/common/shell.cc(528)] [Action Required]: Impeller opt-out deprecated.
+11-16 18:09:08.553  5119  5119 I flutter :     The application opted out of Impeller by either using the
+11-16 18:09:08.553  5119  5119 I flutter :     `--no-enable-impeller` flag or the
+11-16 18:09:08.553  5119  5119 I flutter :     `io.flutter.embedding.android.EnableImpeller` `AndroidManifest.xml` entry.
+11-16 18:09:08.553  5119  5119 I flutter :     These options are going to go away in an upcoming Flutter release. Remove
+11-16 18:09:08.553  5119  5119 I flutter :     the explicit opt-out. If you need to opt-out, please report a bug describing
+11-16 18:09:08.553  5119  5119 I flutter :     the issue.
+11-16 18:09:08.553  5119  5119 I flutter : 
+11-16 18:09:08.553  5119  5119 I flutter :     https://github.com/flutter/flutter/issues/new?template=02_bug.yml
+11-16 18:09:08.553  5119  5119 I flutter : 
+11-16 18:09:14.347  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:09:14.449  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:09:14.656  5119  5119 I NXHomeTheme: userPresent: NX Home reveal
+11-16 18:10:34.327  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:10:34.392  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:10:34.876  5119  5119 I NXHomeTheme: userPresent received
+11-16 18:10:34.986  5119  5119 I NXHomeTheme: userPresent: NX Home reveal

@@ -1,0 +1,50 @@
+{
+  "identity": {
+    "target": "TLF2608A000083",
+    "serial": "TLF2608A000083",
+    "sdk": "35",
+    "fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+    "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+    "captured_unix": 1794838943.966484
+  },
+  "tests": {
+    "back": {
+      "status": "success",
+      "pass": true,
+      "error": null,
+      "requested_lens": "back",
+      "selected_camera_id": "0",
+      "selected_lens_facing": "back",
+      "camera_count": 2,
+      "preview_completed_frames": 24,
+      "preview_sensor_timestamps_strictly_increasing": true,
+      "jpeg_bytes": 401128,
+      "decoded_width": 1080,
+      "decoded_height": 1920,
+      "sample_bitmap_decoded": true,
+      "sample_min_luma": 5,
+      "sample_max_luma": 255,
+      "sample_nonuniform": true,
+      "duration_ms": 2962
+    },
+    "front": {
+      "status": "success",
+      "pass": true,
+      "error": null,
+      "requested_lens": "front",
+      "selected_camera_id": "1",
+      "selected_lens_facing": "front",
+      "camera_count": 2,
+      "preview_completed_frames": 24,
+      "preview_sensor_timestamps_strictly_increasing": true,
+      "jpeg_bytes": 694802,
+      "decoded_width": 1080,
+      "decoded_height": 1920,
+      "sample_bitmap_decoded": true,
+      "sample_min_luma": 16,
+      "sample_max_luma": 116,
+      "sample_nonuniform": true,
+      "duration_ms": 3267
+    }
+  }
+}

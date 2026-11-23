@@ -1,0 +1,13 @@
+NX1 rear camera assessment — 2026-11-16
+
+Rear camera is NOT repaired. Current camera provider registers only FRONT GC5025, camera ID 0. The older restored China ROM also reported only one camera; the user confirms rear did not work there.
+
+Original preflash CN20260602 metadata exposed rear 5200x3880 and front 2592x1944. This proves enumeration, not a tested photo. Current restored CN20250728 kernel/vendor support GC5025, OV5670 and IMX230, but omit S5K2T7SP. Retained EEA20260506 adds S5K2T7SP sensor ID0x2147 with exactly5200x3880 full-array crop data; IMX230 is5344x4016. Named-function ELF relocations prove that association.
+
+Missing matching sensor support in older restored firmware is the leading evidence-based explanation. Physical rear chip ID is not confirmed; calibration/hardware causes are not ruled out. Kernel/proc reads are denied to ordinary shell, and app replacement cannot add a missing kernel sensor driver.
+
+A verified matching CN20260602 or confirmed compatible newer CN kernel/vendor/tuning package is needed before a repair flash can be prepared. The retained EEA package previously bootlooped, so it is not a validated replacement. No full original backup exists. No firmware, root mode, privacy policy, camera permission or camera-app data was changed during this diagnosis. Preview was opened and closed; no shutter/recording command was sent.
+
+Offline binary matrix: work/nx-camera/rom-assets/camera-firmware-comparison.txt and .json
+Original inspection: /Users/minthanhtut/Documents/Codex/2026-10-10/t/outputs/nx1-device-check.txt:199
+Restore provenance: /Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/outputs/nx1-china-restore-result.json

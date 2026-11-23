@@ -1,0 +1,17 @@
+mkdir /system/media
+set_inode_field /system/media mode 040755
+set_inode_field /system/media uid 0
+set_inode_field /system/media gid 0
+ea_set -f selinux.label /system/media security.selinux
+cd /system/media
+write bootanimation.zip bootanimation.zip
+set_inode_field /system/media/bootanimation.zip mode 0100644
+set_inode_field /system/media/bootanimation.zip uid 0
+set_inode_field /system/media/bootanimation.zip gid 0
+ea_set -f selinux.label /system/media/bootanimation.zip security.selinux
+cd /system/product/media
+write bootanimation.zip bootanimation.zip
+set_inode_field /system/product/media/bootanimation.zip mode 0100644
+set_inode_field /system/product/media/bootanimation.zip uid 0
+set_inode_field /system/product/media/bootanimation.zip gid 0
+ea_set -f selinux.label /system/product/media/bootanimation.zip security.selinux

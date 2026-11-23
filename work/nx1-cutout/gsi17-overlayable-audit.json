@@ -1,0 +1,17 @@
+{
+  "schema": "nx1-gsi17-overlayable-chunk-audit-v1",
+  "apk_sha256": "07e8eef9f777195fe91bd60b0e699d869bd2033b5efffe02dd0a89a11fe0dd1c",
+  "resources_arsc_sha256": "45afdd3e50bd3c0a96e9638c776ea5a1d58278b42a5eb7cfea53364de683e40d",
+  "resources_arsc_bytes": 19714764,
+  "chunk_counts": {
+    "0x2": 1,
+    "0x1": 17,
+    "0x200": 8,
+    "0x202": 53,
+    "0x201": 4364,
+    "0x206": 1
+  },
+  "overlayable_chunks": [],
+  "aapt2_dump_overlayable_lines": 0,
+  "outcome": "No RES_TABLE_OVERLAYABLE_TYPE(0x0204) or policy(0x0205) chunks in actual GSI17 framework resource table."
+}

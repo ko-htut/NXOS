@@ -1,0 +1,11 @@
+{
+  "time_utc": "2026-11-16T06:39:55.474581+00:00",
+  "phone_serial": "TLF2608A000083",
+  "transport": "192.168.1.162:35069",
+  "DSU_slot": "dsu",
+  "one_shot": true,
+  "ready_gate_passed": true,
+  "user_offered_physical_flashmode_entry": true,
+  "USB_recovery_limit": "Host USB data connection intermittent; current normal WiFi works. Guest fresh userdata may need setup/debug permission; physical helper has offered flashmode entry.",
+  "action": "com.android.dynsystem.ACTION_REBOOT_TO_DYN_SYSTEM"
+}

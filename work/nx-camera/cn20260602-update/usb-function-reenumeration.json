@@ -1,0 +1,22 @@
+{
+  "before": {
+    "rc": 0,
+    "out": "adb\n",
+    "err": ""
+  },
+  "set_mtp": {
+    "rc": 255,
+    "out": "setCurrentFunctions opId:1\n",
+    "err": ""
+  },
+  "after": {
+    "rc": 1,
+    "out": "",
+    "err": "adb: device offline\n"
+  },
+  "wireless_identity": {
+    "rc": 1,
+    "out": "",
+    "err": "adb: device offline\n"
+  }
+}

@@ -1,0 +1,7 @@
+CN20260602 camera native dependency inspection — offline only
+
+Six extracted ELF64 AArch64 JNI feature libraries are stored locally with SHA256s in native-dependencies.json.
+Five use only direct libraries named in this exact GSI public.libraries.txt.
+libbcgbsnap.so instead requires private libandroid_runtime.so, libcutils.so, libutils.so, libui.so, libgui.so, libion.so, libc++.so. Its undefined symbols include android::GraphicBuffer constructor/lock/unlock/getNativeBuffer, and the library contains class identifier com/bingcoo/GBSnap. JNI_OnLoad execution and default-preview reachability are not proved by this static report.
+
+No APK repackaging, phone copy, install, OS/linker-policy or permission change performed. Public DT_NEEDED membership alone does not prove binary/JNI/runtime compatibility.

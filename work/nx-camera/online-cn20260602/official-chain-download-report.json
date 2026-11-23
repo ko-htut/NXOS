@@ -1,0 +1,83 @@
+{
+  "phone_IO": false,
+  "device_identifiers": false,
+  "registration": false,
+  "aggregate_expected_bytes": 316657504,
+  "stages": [
+    {
+      "source_version": "T69_S39_BLUEFOX_NX1_20250728_20250728-1818",
+      "target_version": "T69_S39_BLUEFOX_NX1_20250829_20250829-1709",
+      "bytes": 92855445,
+      "server_sha256": "3bb888c4fc709bf34bc8eda4a608971c2d2bf445b32ddbfaf3312511e0e52a6c",
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20250728_to_20250829_official.zip",
+      "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20250829_20250829-1709/2025082917435655504.zip",
+      "isFull": 0,
+      "exact_offered_URL_used": true,
+      "http_status": 206,
+      "verified": true,
+      "actual_sha256": "3bb888c4fc709bf34bc8eda4a608971c2d2bf445b32ddbfaf3312511e0e52a6c"
+    },
+    {
+      "source_version": "T69_S39_BLUEFOX_NX1_20250829_20250829-1709",
+      "target_version": "T69_S39_BLUEFOX_NX1_20250919_20250919-1105",
+      "bytes": 16718967,
+      "server_sha256": "72b016653451287f3142b88c638cf02bf251108d4c7bd77cc29d356b1876a83a",
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20250829_to_20250919_official.zip",
+      "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20250919_20250919-1105/2025091917203743748.zip",
+      "isFull": 0,
+      "exact_offered_URL_used": true,
+      "http_status": 206,
+      "verified": true,
+      "actual_sha256": "72b016653451287f3142b88c638cf02bf251108d4c7bd77cc29d356b1876a83a"
+    },
+    {
+      "source_version": "T69_S39_BLUEFOX_NX1_20250919_20250919-1105",
+      "target_version": "T69_S39_BLUEFOX_NX1_20251105_20251105-1239",
+      "bytes": 29635952,
+      "server_sha256": "d170899455fae5a51b9b909e68e3720cb38c72f1794d8a89d3800f7a19ca9dd4",
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20250919_to_20251105_official.zip",
+      "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20251105_20251105-1239/2025110617295314248.zip",
+      "isFull": 0,
+      "exact_offered_URL_used": true,
+      "http_status": 206,
+      "verified": true,
+      "actual_sha256": "d170899455fae5a51b9b909e68e3720cb38c72f1794d8a89d3800f7a19ca9dd4"
+    },
+    {
+      "source_version": "T69_S39_BLUEFOX_NX1_20251105_20251105-1239",
+      "target_version": "T69_S39_BLUEFOX_NX1_20260114_20260114-1101",
+      "bytes": 21476511,
+      "server_sha256": "6558457bccfe6470fa4b824b6be698a3be1893e0d8b4793e401c00afec5ebd4b",
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20251105_to_20260114_official.zip",
+      "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260114_20260114-1101/2026011417465822470.zip",
+      "isFull": 0,
+      "exact_offered_URL_used": true,
+      "http_status": 206,
+      "verified": true,
+      "actual_sha256": "6558457bccfe6470fa4b824b6be698a3be1893e0d8b4793e401c00afec5ebd4b"
+    },
+    {
+      "source_version": "T69_S39_BLUEFOX_NX1_20260114_20260114-1101",
+      "target_version": "T69_S39_BLUEFOX_NX1_20260325_20260325-1616",
+      "bytes": 136927154,
+      "server_sha256": "9969ca71ea2a33e47a9602d1a1380f5b2551cd80bf3e61f4a29b471abd080980",
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20260114_to_20260325_official.zip",
+      "public_url_without_query": "http://cloudflare.mayitek.com/ota/root_data02_2/waterworld8/waterworld_MTK_15.0/BLUEFOX_NX1/zh-CN/other/T69_S39_BLUEFOX_NX1_20260325_20260325-1616/2026032717495847719.zip",
+      "isFull": 0,
+      "exact_offered_URL_used": true,
+      "http_status": 206,
+      "verified": true,
+      "actual_sha256": "9969ca71ea2a33e47a9602d1a1380f5b2551cd80bf3e61f4a29b471abd080980"
+    },
+    {
+      "source_version": "T69_S39_BLUEFOX_NX1_20260325_20260325-1616",
+      "target_version": "T69_S39_BLUEFOX_NX1_20260602_20260602-1937",
+      "bytes": 19043475,
+      "server_sha256": "93438792bae1f9ef6550ae28214ead0043518636b1540d7eef238192eb20ee07",
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/online-cn20260602/CN_20260325_to_20260602_official.zip",
+      "verified": true,
+      "already_downloaded": true
+    }
+  ],
+  "all_verified": true
+}

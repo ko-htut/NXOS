@@ -1,0 +1,8 @@
+{
+  "before": "Row: 0 _id=33, _size=6779805, is_pending=0, width=3888, height=5184\nRow: 1 _id=34, _size=1632004, is_pending=0, width=1920, height=2560",
+  "after": "Row: 0 _id=33, _size=6779805, is_pending=0, width=3888, height=5184\nRow: 1 _id=34, _size=1632004, is_pending=0, width=1920, height=2560\nRow: 2 _id=38, _size=6776428, is_pending=0, width=3888, height=5184",
+  "new_ids": [
+    "38"
+  ],
+  "lens": "back"
+}

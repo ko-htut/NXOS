@@ -1,0 +1,72 @@
+{
+  "schema": "nx.bingcoo-legitimate-activation-audit.v1",
+  "host_only": true,
+  "phone_io": false,
+  "key_contents_emitted": false,
+  "license_or_watermark_modifications": false,
+  "native_library": {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcr.so",
+    "sha256": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396"
+  },
+  "existing_native_contract": {
+    "external_root_API": "JNI Environment.getExternalStorageDirectory().toString() (observed native implementation around0xb2a0\u20130xb590).",
+    "filenames": [
+      {
+        "globalVA": "0x60010",
+        "name": ".bingcoo_activation.txt"
+      },
+      {
+        "globalVA": "0x60018",
+        "name": ".ba.txt"
+      },
+      {
+        "globalVA": "0x60020",
+        "name": ".ser.txt"
+      }
+    ],
+    "open_mode": "rb",
+    "log_semantics": "OPEN RSAFILE prints filename, non-null fopen flag, errno; observed0,2 means ENOENT pathmissing. It does not prove a signature/binding check has run.",
+    "identity_inputs_observed": "Native helper around0xa640 obtains current Application/ContentResolver and Settings.Secure android_id. Build.SERIAL metadata is also present. No identifier value or key material was read/emitted.",
+    "binding_limit": "Read-only identification of those APIs does not establish an existing signed file will validate under AOSP/debug-signing/user changes; preserve original validator and check actual result if genuine device data is recovered."
+  },
+  "verified_June_images_exact_filename_search": [
+    {
+      "partition": "system",
+      "directory_count": 174,
+      "entries": 3604,
+      "exact_candidates": []
+    },
+    {
+      "partition": "system_ext",
+      "directory_count": 250,
+      "entries": 1144,
+      "exact_candidates": []
+    },
+    {
+      "partition": "product",
+      "directory_count": 54,
+      "entries": 333,
+      "exact_candidates": []
+    },
+    {
+      "partition": "vendor",
+      "directory_count": 70,
+      "entries": 2311,
+      "exact_candidates": []
+    }
+  ],
+  "verified_June_config_search_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/cn-bingcoo-license-image-search.json",
+  "host_search": {
+    "roots": [
+      "current workspace work/ and outputs/",
+      "retained2026-11-15 restore workspace",
+      "retained2026-10-10 outputs",
+      "user Downloads filenames"
+    ],
+    "exact_candidates": [],
+    "archives": "Six official OTA member lists and existing NX1 reference/log/UI/v7 kitZIP member lists checked; no exact candidate filename. Original APK183asset names also have no activation/Bingcoo license filename.",
+    "existing_device_backup": "guest-public-backup.json reports13 shared-storage files/232570bytes; no exact activation/.ba/.ser filename. Existing userdata image files in workspace are emulator-only, not this handset originaluserdata."
+  },
+  "factory_properties_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/cn-bingcoo-factory-properties.json",
+  "conclusion": "No genuine existing activation artifact was found in the inspected host/firmware sources. Production activation cannot be inferred from successful JNI loading, FaceInit1 or MonkeyInit0. Existing original checks/watermark must remain, and a recovered genuine artifact must pass them unchanged."
+}

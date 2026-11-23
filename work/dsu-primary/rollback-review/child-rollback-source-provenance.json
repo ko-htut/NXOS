@@ -1,0 +1,23 @@
+{
+  "system_core_android15_commit": "32bd7a7dd5190626302b661d818f1d23d9be7b0b",
+  "sources": [
+    {
+      "file": "first_stage_init.cpp",
+      "url": "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/init/first_stage_init.cpp",
+      "sha256": "fc3715048505b96e82c0868985b158f773dbe46973cbc35b7a21d9a3c7b98b57",
+      "bytes": 21093
+    },
+    {
+      "file": "first_stage_mount.cpp",
+      "url": "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/init/first_stage_mount.cpp",
+      "sha256": "af34ab50c367c5d5d9a006f00ab674135c7e7400b00fdcf152a83c13585a7719",
+      "bytes": 32867
+    },
+    {
+      "file": "libgsi.cpp",
+      "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/libgsi.cpp",
+      "sha256": "a5e115a5ae78948c6d612c986ad397c7c70017b6066779433eb5a0281cbf6276",
+      "bytes": 3864
+    }
+  ]
+}

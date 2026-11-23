@@ -1,0 +1,85 @@
+{
+  "validated_framework_assets": [
+    {
+      "target_package": "android",
+      "resource": "drawable/ic_wifi_signal_0",
+      "target_id": "0x01080635",
+      "file": "work/nx-systemui/assets-legacy/res/drawable/ic_wifi_signal_0.xml",
+      "sha256": "565ef017f8b25c4af16c5954036c8de3ff3782c540cba3df506b5e7359ccd8f4",
+      "strength": 0,
+      "no_internet": false,
+      "active_elements": []
+    },
+    {
+      "target_package": "android",
+      "resource": "drawable/ic_wifi_signal_1",
+      "target_id": "0x01080636",
+      "file": "work/nx-systemui/assets-legacy/res/drawable/ic_wifi_signal_1.xml",
+      "sha256": "2b8987701a013324f966c1f71b0866bddb9b043840c750895d06335416d460e8",
+      "strength": 1,
+      "no_internet": false,
+      "active_elements": [
+        "face"
+      ]
+    },
+    {
+      "target_package": "android",
+      "resource": "drawable/ic_wifi_signal_2",
+      "target_id": "0x01080637",
+      "file": "work/nx-systemui/assets-legacy/res/drawable/ic_wifi_signal_2.xml",
+      "sha256": "33b8347e3b8e6d031e67c082812458885271f13b88606f2300267919fbdf6410",
+      "strength": 2,
+      "no_internet": false,
+      "active_elements": [
+        "face",
+        "inner_arc"
+      ]
+    },
+    {
+      "target_package": "android",
+      "resource": "drawable/ic_wifi_signal_3",
+      "target_id": "0x01080638",
+      "file": "work/nx-systemui/assets-legacy/res/drawable/ic_wifi_signal_3.xml",
+      "sha256": "04da0573d2f60c4db2a8d892ee5671d75993ddfb42a966972814ae4b17c52253",
+      "strength": 3,
+      "no_internet": false,
+      "active_elements": [
+        "face",
+        "inner_arc",
+        "middle_arc"
+      ]
+    },
+    {
+      "target_package": "android",
+      "resource": "drawable/ic_wifi_signal_4",
+      "target_id": "0x01080639",
+      "file": "work/nx-systemui/assets-legacy/res/drawable/ic_wifi_signal_4.xml",
+      "sha256": "8381e39982d97709b90d74d4e6ecfcab2e35757f34703e3d93198337eb54d518",
+      "strength": 4,
+      "no_internet": false,
+      "active_elements": [
+        "face",
+        "inner_arc",
+        "middle_arc",
+        "outer_arc"
+      ]
+    }
+  ],
+  "viewport": "24x24",
+  "intrinsic_dp": "24x24",
+  "state_contract": "Level0 all dim; level1 face/dot; level2 inner arc; level3 middle arc; level4 outer arc. All inactive arcs remain dimly visible. Monochrome source allows real SystemUI tint. No outer frame.",
+  "requested_SystemUI_error_targets_missing_from_exact_resource_dump": [
+    "ic_no_internet_wifi_signal_0",
+    "ic_no_internet_wifi_signal_1",
+    "ic_no_internet_wifi_signal_2",
+    "ic_no_internet_wifi_signal_3",
+    "ic_no_internet_wifi_signal_4"
+  ],
+  "error_assets_created": false,
+  "reason": "Do not invent resource targets based on the retained public-source legacy branch. Existing verified four-level ic_wifi_*_error assets remain available.",
+  "validation": {
+    "XML_parsed": true,
+    "aapt2_compile": "pending"
+  },
+  "phone_IO": false
+}

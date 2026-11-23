@@ -1,0 +1,62 @@
+[
+  {
+    "file": "build.prop",
+    "bytes": 17284,
+    "sha256": "72975aa07baf3d5fbcf189f67630824ef3df156458bf08332862487e1965d170",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "dtbo.img",
+    "bytes": 8388608,
+    "sha256": "691c3d57399ea2850e3c740dfb4dcaacf713941ed88d0a1e0810c0e6f4131ab5",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "lk.img",
+    "bytes": 1196944,
+    "sha256": "d6f6ea08377f5758b8a85c9d1f6325faa09e8d1abcf848efdc25120dec635776",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "MT6768_Android_scatter.txt",
+    "bytes": 22797,
+    "sha256": "8559c3620c2431eff58c7bed1df42d7bc39ed0bb20d35fd86b96a1052147cc54",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "preloader_yk313_k69v1_64.bin",
+    "bytes": 326600,
+    "sha256": "31555e3604adba8fe9f2fbe135af6507d3c09539a540614c4d820cd5cd12e0f3",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "ProjectConfig.mk",
+    "bytes": 19975,
+    "sha256": "e550aa9b1097d0e7a0e17b2fbb5f6059e2bdf0c3027e41a7f28e2b6644e4ad93",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "SystemConfig.mk",
+    "bytes": 8491,
+    "sha256": "6b620d182d558e48054d8777b0b6d10cdcc5d47691966ae3a74885d7d1fb8832",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "vbmeta.img",
+    "bytes": 8192,
+    "sha256": "d49c36dee77ba44abbb1b12078b92b1a6275ec4ffaaa7e5b13fd7986cb97896f",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "vbmeta_system.img",
+    "bytes": 4096,
+    "sha256": "ab6a4e42565e3f97bd15181dc42c6709d4f6daacf6d2a485a0ba11b78d22e531",
+    "zip_entry_crc_verified": true
+  },
+  {
+    "file": "vbmeta_vendor.img",
+    "bytes": 4096,
+    "sha256": "7081b713dda78aef719252499cb22b2f030bccf006c011141f02882c0d90526f",
+    "zip_entry_crc_verified": true
+  }
+]

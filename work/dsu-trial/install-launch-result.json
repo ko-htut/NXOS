@@ -1,0 +1,6 @@
+{
+  "requested_at_utc": "2026-11-16T06:33:06.802803+00:00",
+  "returncode": 0,
+  "stdout": "Starting: Intent { act=android.os.image.action.START_INSTALL dat=file:///... cmp=com.android.dynsystem/.VerificationActivity (has extras) }\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: com.android.dynsystem/.VerificationActivity\nWaitTime: 100\nComplete\n",
+  "stderr": ""
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "repo": "https://android.googlesource.com/platform/system/core",
+    "commit": "32bd7a7dd5190626302b661d818f1d23d9be7b0b",
+    "path": "fastboot/device/commands.cpp",
+    "url": "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/fastboot/device/commands.cpp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/system-core-fastboot-device-commands.cpp",
+    "sha256": "a8f86739fc6c1be9c48aa9b81ac1381461d56e9b773bff5c67cb0e8a64274d54",
+    "length": 35091
+  },
+  {
+    "repo": "https://android.googlesource.com/platform/system/core",
+    "commit": "32bd7a7dd5190626302b661d818f1d23d9be7b0b",
+    "path": "fastboot/device/fastboot_device.cpp",
+    "url": "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/fastboot/device/fastboot_device.cpp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/system-core-fastboot-device-fastboot_device.cpp",
+    "sha256": "9bab1b16b71f3cf304c67c31b540368199732b2e8d42fc9777267d619fdad8e7",
+    "length": 9601
+  },
+  {
+    "repo": "https://android.googlesource.com/platform/system/core",
+    "commit": "32bd7a7dd5190626302b661d818f1d23d9be7b0b",
+    "path": "fastboot/fastboot.cpp",
+    "url": "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/fastboot/fastboot.cpp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/system-core-fastboot-fastboot.cpp",
+    "sha256": "9cd4a040f913cbad10deb764b4eb1d8bd89dbc6b3fd4689d76ff6168d0c1e9b3",
+    "length": 101670
+  },
+  {
+    "repo": "https://android.googlesource.com/platform/system/gsid",
+    "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+    "path": "libgsi.cpp",
+    "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/libgsi.cpp",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/libgsi.cpp",
+    "sha256": "a5e115a5ae78948c6d612c986ad397c7c70017b6066779433eb5a0281cbf6276",
+    "length": 3864
+  },
+  {
+    "repo": "https://android.googlesource.com/platform/system/gsid",
+    "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+    "path": "include/libgsi/libgsi.h",
+    "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/include/libgsi/libgsi.h",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/libgsi.h",
+    "sha256": "5bee82f8e4773494fd5243bb870d9f9f8993336d909df1e013dd5deef5f201a1",
+    "length": 4020
+  },
+  {
+    "repo": "https://android.googlesource.com/platform/system/gsid",
+    "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+    "path": "libgsi_private.h",
+    "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/libgsi_private.h",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/libgsi_private.h",
+    "sha256": "e510808778d5a6e26fd765c2b9d86ffd1affbd8188525c289414bbf26b54eb30",
+    "length": 1010
+  },
+  {
+    "repo": "https://android.googlesource.com/platform/system/gsid",
+    "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+    "path": "file_paths.h",
+    "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/file_paths.h",
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/file_paths.h",
+    "sha256": "e180125dd38ae1909b241fe095086899b72fea00d482ef116eabe676b47b9e1c",
+    "length": 1459
+  }
+]

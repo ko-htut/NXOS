@@ -1,0 +1,8 @@
+{
+  "prepare_layout_candidate.py": "3f57c3e7a4b4b4097ccb9ed6c126a066bee914b79b86344e0fae5da5fe617979",
+  "prepare_status_bar_candidate.py": "18d7287a144dbc3b70b3a9e87e7f94fcdaa79bdbab3227766385e112548e75ea",
+  "status_bar.nx.xml.bin": "559cb8aa898af3b782d0dff8955e4b59046ada5fda58bc1a804edfecc61d6b6b",
+  "status-bar-candidate-audit.json": "ce3d5d04d25f60bd410aaefce7b3f947d71790451d00839d360937881fcaef9d",
+  "status-bar-candidate-aapt2-xmltree.txt": "e6b52f5511470c8579a81f27ec7aacdb8306fd4d3f03cfecdf32659ad6a4c154",
+  "README.md": "b39268126b4baf72f10a985fbadc8724daf23672527abfcac38b46ea828cc1bf"
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "nx.gbsnap-native-contract.v1",
+  "phone_io": false,
+  "production_or_build_changes": false,
+  "library": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcgbsnap.so",
+  "sha256": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+  "evidence_disassembly": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libbcgbsnap-disassembly.txt",
+  "jni": {
+    "Java_class": "com.bingcoo.GBSnap",
+    "JNI_OnLoad_VA": "0x1b00",
+    "GetEnv_version": "JNI_VERSION_1_4",
+    "FindClass": "com/bingcoo/GBSnap",
+    "RegisterNatives_count": 2,
+    "methods": [
+      {
+        "name": "Create",
+        "signature": "([I[B)I",
+        "fn_VA": "0x12c0"
+      },
+      {
+        "name": "Delete",
+        "signature": "([B)I",
+        "fn_VA": "0x1868"
+      }
+    ]
+  },
+  "input_int_array": {
+    "minimum_consumed_length": 7,
+    "original_callsite_length": 8,
+    "index0": "input texture ID",
+    "index1": "0 selects GL_TEXTURE_2D; nonzero selects GL_TEXTURE_EXTERNAL_OES",
+    "index4": "output texture ID",
+    "index5": "0 selects GL_TEXTURE_2D; nonzero selects GL_TEXTURE_EXTERNAL_OES",
+    "index6": "output framebuffer ID",
+    "indices_2_3_7": "not read in inspected Create machine code"
+  },
+  "input_output_byte_array": {
+    "payload": "pixel bytes at array start; Create copies source into input native buffer; Delete copies rendered output back to array start",
+    "metadata": "32-byte trailer, shared with GLFunc.BufferImageInfo",
+    "LE32_array_length_minus4": "width",
+    "LE32_array_length_minus8": "stride field (native Create reads/logs it but copy row length is width*pixelbytes)",
+    "LE32_array_length_minus12": "height",
+    "LE32_array_length_minus16": "low8 bits format; upper bits byteoffset are not honored by native copy path",
+    "native_format_mapping": "format2→3-byte RGB/GraphicBuffer format3; all other values→4-byte/GraphicBuffer format1. This describes machine code and is not broad format support."
+  },
+  "Create_operations": [
+    "Refuses if global native buffer already exists (return-1). Uses singleton global buffers; no per-call handle.",
+    "Gets JNI int[] and byte[]; parses trailing dimensions/format; allocates two android::GraphicBuffer using private constructor, usage0x123.",
+    "Locks input GraphicBuffer with usage0x30, copies width*height*pixelbytes (or per-row to GraphicBuffer stride), unlocks.",
+    "Creates EGLImageKHR for both GraphicBuffer native buffers using EGL_NATIVE_BUFFER_ANDROID0x3140 and EGL_IMAGE_PRESERVED_KHR=true.",
+    "Imports images into provided input/output texture IDs, clamp-to-edge and nearest filtering.",
+    "Attaches provided output texture index4 to provided framebuffer index6 COLOR_ATTACHMENT0, checks FBO_COMPLETE0x8cd5, unbinds FBO0.",
+    "Releases byte[] with mode0 and int[] with JNI_ABORT2; returns0 only if FBO_COMPLETE, otherwise-3. Return0 does not independently verify intended processing."
+  ],
+  "Delete_operations": [
+    "Returns-16 if no current input buffer. Obtains byte[], CPU-locks output GraphicBuffer, copies output back to array start respecting native stride.",
+    "Unlocks output buffer, destroys both EGLImages, clears global pointers, releases byte[] mode0. Caller already glFinish() before Delete in TakePhoto mode2.",
+    "This implementation has weak validation/cleanup on invalid dimensions, array lengths, native lock failure, and global ownership. Do not feed arbitrary/malformed buffers in a probe."
+  ],
+  "private_symbols": [
+    "android::GraphicBuffer::GraphicBuffer(unsigned int,unsigned int,int,unsigned int,std::__1::string)",
+    "android::GraphicBuffer::lock(unsigned int,void**)",
+    "android::GraphicBuffer::unlock()",
+    "android::GraphicBuffer::getNativeBuffer() const"
+  ],
+  "existing_public_snapshot_route": {
+    "encoded_default": 2,
+    "CameraHolder_setStatics_assignment": 0,
+    "source": "com/ft/CameraHolder.smali:378",
+    "only_canonical_assignment_found": true,
+    "TakePhoto_mode0": "utBmp.TextureFromByteArray; real GLES readpixel snapshot path",
+    "TakePhoto_mode1": "texture upload plus GL pixel buffer object snapshot path",
+    "unresolved": "RunEmpty is unconditional GBSnap warmup; parent audits caller necessity. No port behavior has changed."
+  },
+  "public_NDK_bridge_assessment": {
+    "possible_in_principle": true,
+    "implementation_approved": false,
+    "candidate": "App-owned AHardwareBuffer allocate/lock/unlock/release plus EGL_ANDROID_get_native_client_buffer/eglCreateImageKHR/OpenGL ES texture and FBO operations; or existing mode0 readpixel path. No android::GraphicBuffer C++ references or copied private framework libs.",
+    "requirements": [
+      "Validate supported AHardwareBuffer format+usage and EGL extensions on device.",
+      "Honor actual byte-array trailer stride/offset/format, source/output color channel ordering and vertical orientation; RGB24 may require RGBA conversion.",
+      "Serialize EGL context ownership and resources; input/output object lifetime through GL completion and readback.",
+      "Compare actual output against the existing original readpixel route and capture decode; a successful load is insufficient."
+    ],
+    "scope_limit": "This bridge only transports image buffers/snapshot readback; it does not implement beauty face detection/skin processing or establish other five JNI engines initialize successfully."
+  },
+  "no_security_changes": "No linker namespace exemptions, SELinux changes, platform signing, private grants, OS replacement, or phone operations."
+}

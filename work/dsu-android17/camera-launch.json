@@ -1,0 +1,7 @@
+{
+  "time_utc": "2026-11-16T07:07:45.251926+00:00",
+  "returncode": 0,
+  "stdout": "Starting: Intent { act=android.media.action.STILL_IMAGE_CAMERA cmp=com.android.camera2/com.android.camera.CameraActivity }\nWarning: Activity not started, its current task has been brought to the front\nStatus: ok\nLaunchState: HOT\nActivity: com.android.camera2/com.android.camera.CameraActivity\nTotalTime: 169\nWaitTime: 174\nComplete\n",
+  "stderr": "",
+  "purpose": "Preview-only camera smoke test; no shutter or recording command"
+}

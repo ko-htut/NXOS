@@ -1,0 +1,51 @@
+--------- beginning of main
+11-16 23:13:28.308 31990 31990 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10131/pid_31990
+11-16 23:13:28.318 31990 31990 I Zygote  : Process 31990 created for dev.nx1.engineprobe
+11-16 23:13:28.318 31990 31990 I nx1.engineprobe: Late-enabling -Xcheck:jni
+11-16 23:13:28.345 31990 31990 I nx1.engineprobe: Using generational CollectorTypeCC GC.
+11-16 23:13:28.360 31990 31990 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 23:13:28.390 31990 31990 D CompatChangeReporter: Compat change id reported: 242716250; UID 10131; state: ENABLED
+11-16 23:13:28.477 31990 31990 D nativeloader: Configuring clns-9 for other apk /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64:/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.nx1.engineprobe
+--------- beginning of system
+11-16 23:13:28.488 31990 31990 D ActivityThread: Set OS env TMPDIR to /data/user/0/dev.nx1.engineprobe/cache
+11-16 23:13:28.491 31990 31990 V GraphicsEnvironment: Currently set values for:
+11-16 23:13:28.491 31990 31990 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 23:13:28.491 31990 31990 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 23:13:28.491 31990 31990 V GraphicsEnvironment: dev.nx1.engineprobe is not listed in per-application setting
+11-16 23:13:28.491 31990 31990 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 23:13:28.492 31990 31990 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 23:13:28.515 31990 32004 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 23:13:28.517 31990 32004 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64'
+11-16 23:13:28.518 31990 32004 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a'
+11-16 23:13:28.529 31990 32004 D MMUD    : mtk_memory_debug_init dev.nx1.engineprobe 0xb40000768bc7e5d0
+11-16 23:13:28.605 31990 31990 W HWUI    : Unknown dataspace 0
+11-16 23:13:28.630 31990 32009 D MMUD    : get_leak_baseline 3246391296
+11-16 23:13:28.653 31990 31990 D nativeloader: Load /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64/libbcr.so using class loader ns clns-9 (caller=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk): ok
+11-16 23:13:28.653 31990 31990 E BRSA    : RSA OnLoad
+11-16 23:13:28.653 31990 31990 E JHL     : Entering JNI_OnLoad ,�9Us
+11-16 23:13:28.653 31990 31990 E JHL     : JNILH found class : com/bingcoo/BCR
+11-16 23:13:28.653 31990 31990 W nx1.engineprobe: CheckJNI: method to register "Save" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe: ----- class 'Lcom/bingcoo/BCR;' cl=0x2011a88 -----
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:   objectSize=160 (160 from super)
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:      0: void com.bingcoo.BCR.<clinit>()
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:      1: int com.bingcoo.BCR.Bell(int)
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:      2: int com.bingcoo.BCR.ExistD(java.lang.String)
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:      3: int com.bingcoo.BCR.Smell(java.lang.String, java.lang.String)
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe:      4: int com.bingcoo.BCR.Taste(java.lang.String)
+11-16 23:13:28.654 31990 31990 E nx1.engineprobe: Failed to register native method com.bingcoo.BCR.Save()I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:28.654 31990 31990 E JHL     : JNILH RegFunc: Save = 0
+11-16 23:13:28.654 31990 31990 E JHL     : JNILH RegFunc: Taste = 1
+11-16 23:13:28.654 31990 31990 E JHL     : JNILH RegFunc: Smell = 1
+11-16 23:13:28.654 31990 31990 E JHL     : JNILH RegFunc: Bell = 1
+11-16 23:13:28.654 31990 31990 E JHL     : JNILH RegFunc: ExistD = 1
+11-16 23:13:28.654 31990 31990 E JHL     : JNILH Reg: 4 / 5
+11-16 23:13:28.670 31990 31990 D VRI[MainActivity]: WindowInsets changed: 540x1168 statusBars:[0,101,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,101,0,54] 
+11-16 23:13:28.673 31990 31990 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:28.676 31990 32023 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:28.678 31990 31990 I HWUI    : Using FreeType backend (prop=Auto)
+11-16 23:13:28.699 31990 31990 I Surface : Creating surface for consumer unnamed-31990-0 with slotExpansion=1 for 64 slots
+11-16 23:13:28.701 31990 31990 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 23:13:28.717 31990 32004 I GrallocExtra: gralloc_extra_query:is_SW3D 0

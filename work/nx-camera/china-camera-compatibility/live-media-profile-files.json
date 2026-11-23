@@ -1,0 +1,17 @@
+{
+  "/vendor/etc": {
+    "rc": 0,
+    "out": "AbnormalDisplayLog_dynamic.ds\nAudioDump_dynamic.ds\nAudioLog_dynamic.ds\nMBrain_dynamic.ds\nMNL_Config.xml\nNOTICE.xml.gz\nVideoLog_dynamic.ds\na2dp_audio_policy_configuration.xml\na2dp_in_audio_policy_configuration.xml\naconfig_flags.pb\naee-commit\naee-config\naidl\napdb\narmnn_app.config\naudio_device.xml\naudio_effects.xml\naudio_effects_config.xml\naudio_em.xml\naudio_framework_configuration.xml\naudio_param\naudio_policy.conf\naudio_policy_configuration.xml\naudio_policy_configuration_bluetooth_legacy_hal.xml\naudio_policy_volumes.xml\naurisys_config.xml\naurisys_config_rv.xml\nbluetooth_audio_policy_configuration.xml\nbluetooth_offload_audio_policy_configuration.xml\nboringssl_self_test.no_zygote.rc\nboringssl_self_test.zygote32.rc\nboringssl_self_test.zygote64.rc\nboringssl_self_test.zygote64_32.rc\nbuild_flags.json\ncommand.csv\ndefault_volume_tables.xml\ndisplayconfig\necc_list.xml\necc_list_OP01.xml\necc_list_OP02.xml\necc_list_OP09.xml\necc_list_OP12.xml\necc_list_OP17.xml\necc_list_OP18.xml\necc_list_OP236.xml\necc_list_preference.xml\nfactory.ini\nfs_config_dirs\nfs_config_files\nfstab.enableswap\nfstab.mt6768\nfstb.cfg\ngnss\ngralloc\ngroup\ninit\ninit.insmod.mt6768.cfg\nipsec\nle_audio_codec_capabilities.xml\nlinker.config.pb\nmali_platform.config\nmedia_codecs.xml\nmedia_codecs_c2.xml\nmedia_codecs_performance.xml\nmedia_profiles_V1_0.xml\nmkshrc\nmtk_platform_codecs_config.xml\nnnapi_powerhal.json\npartition_permission.sh\npasswd\npermissions\npower_app_cfg.xml\npowercontable.xml\npowerscntbl.xml\npq_flag.xml\npublic.libraries.txt\nr_submix_audio_policy_configuration.xml\nseccomp_policy\nsecurity\nselinux\nsensors\nslp_conf\nsmsdbvisitor.xml\nspecial_pws_channel.xml\ntask_profiles.json\nthrottle.sh\nueventd.rc\nusb_audio_accessory_only_policy_configuration.xml\nusb_audio_policy_configuration.xml\nvendor-apns-conf.xml\nvintf\nvirtual-spn-conf-by-efgid1.xml\nvirtual-spn-conf-by-efpnn.xml\nvirtual-spn-conf-by-efspn.xml\nvirtual-spn-conf-by-imsi.xml\nwfd_source_capability.csv\nwifi",
+    "err": ""
+  },
+  "/odm/etc": {
+    "rc": 0,
+    "out": "build.prop\ngroup\npasswd\nvintf",
+    "err": ""
+  },
+  "/system/etc": {
+    "rc": 0,
+    "out": "NOTICE.xml.gz\naconfig\naconfig_flags.pb\nadvanced-protection-config\napexd\naudio_effects.xml\nboot-image.bprof\nboot-image.prof\nboot-image.prof.fsv_meta\nbpf\nbuild_flags.json\ncgroups.json\nclasspaths\ncompatconfig\ncore.protolog.pb\ndefault-permissions\ndefault_screenshot.png\ndirty-image-objects\ndirty-image-objects.fsv_meta\ndisplayconfig\nevent-log-tags\nfont_fallback.xml\nfonts.xml\nfs_config_dirs\nfs_config_files\nfstab.postinstall\nftrace_synthetic_events.conf\ngps_debug.conf\ngroup\nhal_uuid_map_config.xml\nhosts\ninit\nkernel\nlibnfc-nci.conf\nlinker.config.pb\nllndk.libraries.txt\nmedia_profiles_V1_0.dtd\nmke2fs.conf\nmkshrc\nmotion_predictor_config.xml\nmotion_predictor_model.tflite\nparameter-framework\npasswd\nperfetto\npermissions\npreloaded-classes\npreloaded-classes.fsv_meta\npublic.libraries.txt\nres\nsanitizer.libraries.txt\nseccomp_policy\nsecurity\nselinux\nsysconfig\ntask_profiles.json\ntracing_descriptors.gz\nueventd.rc\nvintf\nxtables.lock",
+    "err": ""
+  }
+}

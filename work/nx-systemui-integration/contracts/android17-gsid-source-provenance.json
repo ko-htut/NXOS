@@ -1,0 +1,24 @@
+{
+  "ref": "https://android.googlesource.com/platform/system/gsid/+/refs/heads/android17-release?format=JSON",
+  "commit": "35a92d40f529b605fad8ff622691e76901044cc8",
+  "sources": [
+    {
+      "url": "https://android.googlesource.com/platform/system/gsid/+/35a92d40f529b605fad8ff622691e76901044cc8/gsi_tool.cpp",
+      "file": "work/nx-systemui-integration/contracts/android17-gsi_tool.cpp",
+      "sha256": "bfcb3558a404922078c79adee4b2e70fd4afefcd13b9e2be3907a7676331a2ba",
+      "bytes": 26140
+    },
+    {
+      "url": "https://android.googlesource.com/platform/system/gsid/+/35a92d40f529b605fad8ff622691e76901044cc8/gsi_service.cpp",
+      "file": "work/nx-systemui-integration/contracts/android17-gsi_service.cpp",
+      "sha256": "b938b9fcffb6166ec7ea0d85de10711dc8de14f1ab57836c5cc561c50c4f94a8",
+      "bytes": 42602
+    },
+    {
+      "url": "https://android.googlesource.com/platform/system/gsid/+/35a92d40f529b605fad8ff622691e76901044cc8/libgsi.cpp",
+      "file": "work/nx-systemui-integration/contracts/android17-libgsi.cpp",
+      "sha256": "c8c957d87f2c3452f8a8dea53ae016bb0a694c18bf32efe41d5f9b84249ae6c8",
+      "bytes": 3937
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "time_utc": "2026-11-16T07:59:45.564200+00:00",
+  "app_drawer_search_and_exact_Settings_launch": true,
+  "Settings_focus": [
+    "mCurrentFocus=Window{1c86c45 u0 com.android.settings/com.android.settings.homepage.SettingsHomepageActivity}"
+  ],
+  "physical_bottom_swipe_returns_NX_Home": true,
+  "Home_focus": [
+    "mCurrentFocus=Window{ced947c u0 dev.nx1.home/dev.nx1.home.MainActivity}"
+  ],
+  "drawer_and_search_reset_on_Home": true,
+  "gesture_mode": "2"
+}

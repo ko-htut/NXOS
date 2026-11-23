@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-11-16T06:50:59.815110+00:00",
+  "default_native_server_stopped": true,
+  "private_5038_backend": "LIBUSB",
+  "same_host_adb_key": true,
+  "phone_reboot_or_firmware_commands": false,
+  "reason": "Native USB transport drops shortly after enum; isolate LIBUSB for hardware test"
+}

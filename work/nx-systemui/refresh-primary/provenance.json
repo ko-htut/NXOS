@@ -1,0 +1,44 @@
+{
+  "commit": "94b4c163b7dfe5ce3607f7bb8456f9573f7de57d",
+  "sources": [
+    {
+      "path": "services/core/java/com/android/server/statusbar/StatusBarShellCommand.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/services/core/java/com/android/server/statusbar/StatusBarShellCommand.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/refresh-primary/services-core-java-com-android-server-statusbar-StatusBarShellCommand.java",
+      "bytes": 11105,
+      "sha256": "94e17f26b31853381a0b50efd8b4feceeee3791d6fc0aa428e54d26ea184be61"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/phone/CentralSurfacesImpl.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/phone/CentralSurfacesImpl.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/refresh-primary/packages-SystemUI-src-com-android-systemui-statusbar-phone-CentralSurfacesImpl.java",
+      "bytes": 125827,
+      "sha256": "33505b30bfb0e30baa9973ac26b590cb35b32b58c4b79596906a3b6c6fc1deac"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/phone/ConfigurationControllerImpl.kt",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/phone/ConfigurationControllerImpl.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/refresh-primary/packages-SystemUI-src-com-android-systemui-statusbar-phone-ConfigurationControllerImpl.kt",
+      "bytes": 8071,
+      "sha256": "452e2e3287c2abe9811997d90752a0556ddd4f04ada5cf73b6360488579dbc3c"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/phone/fragment/CollapsedStatusBarFragment.java",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/commandline/CommandRegistry.kt",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/commandline/CommandRegistry.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/refresh-primary/packages-SystemUI-src-com-android-systemui-statusbar-commandline-CommandRegistry.kt",
+      "bytes": 5711,
+      "sha256": "54a031c8dbd3a42f98f288f49a62485d245743c7994abede67f89588ad675a66"
+    },
+    {
+      "path": "packages/SystemUI/src/com/android/systemui/statusbar/policy/Clock.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/SystemUI/src/com/android/systemui/statusbar/policy/Clock.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/refresh-primary/packages-SystemUI-src-com-android-systemui-statusbar-policy-Clock.java",
+      "bytes": 19794,
+      "sha256": "ead1c6bbafdf2377f48f71119b86cc857235d9ad7d8d29e517db51e22f01bde3"
+    }
+  ]
+}

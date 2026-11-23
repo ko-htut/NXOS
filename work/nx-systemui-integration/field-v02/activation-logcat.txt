@@ -1,0 +1,7 @@
+--------- beginning of main
+11-16 17:33:20.120  1846  3453 D NXStatus: usbPort: UsbPort{id=port0, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=false, supportsPartnerBc12Type=false, supportsPowerProfiles=false
+11-16 17:33:20.131  1846  1846 I NXStatus: battery=100 charging=true wifi=true/4 wifiKnown=true validated=true sim=false/0 simKnown=false
+11-16 17:33:20.131  1846  1846 I NXStatus: Compose ownership=4
+11-16 17:33:26.048  1846  1846 I NXStatus: Compose ownership=0
+11-16 17:33:27.198  1846  1846 I NXStatus: Compose ownership=4
+11-16 17:33:30.113  1846  3453 D NXStatus: usbPort: UsbPort{id=port0, supportedModes=dual, supportedContaminantProtectionModes=0, supportsEnableContaminantPresenceProtection=false, supportsEnableContaminantPresenceDetection=false, supportsComplianceWarnings=false, supportsPartnerBc12Type=false, supportsPowerProfiles=false

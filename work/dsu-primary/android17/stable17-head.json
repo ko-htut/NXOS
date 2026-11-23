@@ -1,0 +1,27 @@
+{
+  "time_utc": "2026-11-16T06:55:43.053140+00:00",
+  "method": "HEAD",
+  "requested_url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+  "final_url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+  "status": 200,
+  "headers": {
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "no-transform",
+    "Content-Disposition": "attachment",
+    "Content-Length": "1166864309",
+    "Content-Security-Policy": "default-src 'none'",
+    "Content-Type": "application/zip",
+    "Etag": "\"6cd9f25\"",
+    "Last-Modified": "Thu, 17 Sep 2026 19:45:14 GMT",
+    "Server": "downloads",
+    "Vary": "Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Identity-Content-Length": "1166864309",
+    "X-Xss-Protection": "0",
+    "Date": "Mon, 16 Nov 2026 06:55:43 GMT",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close"
+  },
+  "image_body_downloaded": false
+}

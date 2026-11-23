@@ -1,0 +1,211 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.media.action.IMAGE_CAPTURE:
+        6a67ace com.mediatek.camera/.CaptureActivity filter 7c380df
+          Action: "android.media.action.IMAGE_CAPTURE"
+          Category: "android.intent.category.DEFAULT"
+      android.media.action.IMAGE_CAPTURE_SECURE:
+        1bf33c9 com.mediatek.camera/.SecureCameraActivity filter 70d337e
+          Action: "android.media.action.IMAGE_CAPTURE_SECURE"
+          Category: "android.intent.category.DEFAULT"
+      android.intent.action.MAIN:
+        5347b93 com.mediatek.camera/.CameraActivity filter d9ae632
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.DEFAULT"
+        bb197d0 com.mediatek.camera/.CameraLauncher filter 6829500
+          Action: "android.intent.action.MAIN"
+          Action: "hx.intent.action.CAMERA"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.LAUNCHER"
+      hx.intent.action.CAMERA:
+        5347b93 com.mediatek.camera/.CameraActivity filter 9c36f83
+          Action: "hx.intent.action.CAMERA"
+        bb197d0 com.mediatek.camera/.CameraLauncher filter 6829500
+          Action: "android.intent.action.MAIN"
+          Action: "hx.intent.action.CAMERA"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.LAUNCHER"
+      android.media.action.STILL_IMAGE_CAMERA:
+        5347b93 com.mediatek.camera/.CameraActivity filter 2065e3d
+          Action: "android.media.action.STILL_IMAGE_CAMERA"
+          Category: "android.intent.category.DEFAULT"
+          Category: "android.intent.category.VOICE"
+      android.media.action.STILL_IMAGE_CAMERA_SECURE:
+        1bf33c9 com.mediatek.camera/.SecureCameraActivity filter cffa139
+          Action: "android.media.action.STILL_IMAGE_CAMERA_SECURE"
+          Category: "android.intent.category.DEFAULT"
+      android.media.action.VIDEO_CAPTURE:
+        7a13def com.mediatek.camera/.VideoCamera filter 9b017f5
+          Action: "android.media.action.VIDEO_CAPTURE"
+          Category: "android.intent.category.DEFAULT"
+      android.media.action.VIDEO_CAMERA:
+        7a13def com.mediatek.camera/.VideoCamera filter afc012c
+          Action: "android.media.action.VIDEO_CAMERA"
+          Category: "android.intent.category.DEFAULT"
+      android.camera.action.IDLE_SLEEP:
+        d090e8 com.mediatek.camera/.IdleSleepActivity filter 3c5098a
+          Action: "android.camera.action.IDLE_SLEEP"
+          Category: "android.intent.category.DEFAULT"
+
+Receiver Resolver Table:
+  Schemes:
+      android_secret_code:
+        33375da com.mediatek.camera/.TelephonySecretCodeReceiver filter 4be0418
+          Action: "android.provider.Telephony.SECRET_CODE"
+          Scheme: "android_secret_code"
+          Authority: "860251": -1
+
+  Non-Data Actions:
+      android.intent.action.BOOT_COMPLETED:
+        37e4385 com.mediatek.camera/.DisableCameraReceiver filter e894bfb
+          Action: "android.intent.action.BOOT_COMPLETED"
+
+Domain verification status:
+
+Permissions:
+  Permission [com.visualsearch.permission.imagedata] (6905ab9):
+    sourcePackage=com.mediatek.camera
+    uid=10129 gids=[] type=0 prot=normal
+    perm=PermissionInfo{854729e com.visualsearch.permission.imagedata}
+    flags=0x0
+
+Permissions:
+  Permission [com.mediatek.permission.QR_CODE_ACTION] (b312efe):
+    sourcePackage=com.mediatek.camera
+    uid=10129 gids=[] type=0 prot=signature|privileged
+    perm=PermissionInfo{f6e254c com.mediatek.permission.QR_CODE_ACTION}
+    flags=0x0
+
+Registered ContentProviders:
+  com.mediatek.camera/androidx.startup.InitializationProvider:
+    Provider{649301 com.mediatek.camera/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [com.mediatek.camera.androidx-startup]:
+    Provider{649301 com.mediatek.camera/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{6b6965f com.mediatek.camera}
+
+Key Set Manager:
+  [com.mediatek.camera]
+      Signing KeySets: 3
+
+Packages:
+  Package [com.mediatek.camera] (7c8b545):
+    appId=10129
+    pccId=-1
+    pkg=Package{c911aaa com.mediatek.camera}
+    codePath=/data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==
+    resourcePath=/data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==
+    legacyNativeLibraryDir=/data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==/lib
+    extractNativeLibs=true
+    primaryCpuAbi=null
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=60030 minSdk=21 targetSdk=34
+    minExtensionVersions=[]
+    versionName=1.1.60030
+    hiddenApiEnforcementPolicy=2
+    usesNonSdkApi=true
+    splits=[base]
+    apkSigningVersion=3
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE RESTORE_ANY_VERSION LARGE_HEAP ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    pageSizeCompat=0
+    scannedAsStoppedSystemApp=false
+    supportsScreens=[medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-11-16 21:31:43
+    lastUpdateTime=2026-11-16 21:31:43
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    appMetadataSource=0
+    signatures=PackageSignatures{964569b version:3, signatures:[865218cf], past signatures:[]}
+    installPermissionsFixed=false
+    pkgFlags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ALLOW_BACKUP KILL_AFTER_RESTORE RESTORE_ANY_VERSION LARGE_HEAP ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_UNRESIZEABLE ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      com.visualsearch.permission.imagedata: prot=normal
+      com.mediatek.permission.QR_CODE_ACTION: prot=signature|privileged
+    requested permissions:
+      android.permission.WRITE_SETTINGS
+      android.permission.ACCESS_FINE_LOCATION
+      android.permission.MANAGE_EXTERNAL_STORAGE
+      android.permission.SYSTEM_ALERT_WINDOW
+      android.permission.SYSTEM_OVERLAY_WINDOW
+      android.permission.INTERNAL_SYSTEM_WINDOW
+      android.permission.RECEIVE_BOOT_COMPLETED
+      android.permission.DEVICE_POWER
+      android.permission.ACCESS_MTK_MMHW
+      android.permission.WRITE_MEDIA_STORAGE
+      android.permission.SET_ANIMATION_SCALE
+      android.content.pm.action.REQUEST_PERMISSIONS
+      mediatek.permission.ACCESS_MTK_MMHW
+      android.permission.READ_EXTERNAL_STORAGE
+      android.permission.SYSTEM_CAMERA
+      android.permission.WRITE_SECURE_SETTINGS
+      android.permission.ACCESS_COARSE_LOCATION
+      android.permission.CONTROL_DISPLAY_BRIGHTNESS
+      android.permission.CAMERA
+      android.permission.BROADCAST_CLOSE_SYSTEM_DIALOGS
+      android.permission.WRITE_EXTERNAL_STORAGE
+      android.permission.MANAGE_APP_OPS_MODES
+      android.permission.RECORD_AUDIO
+      android.permission.WAKE_LOCK
+    install permissions:
+      android.permission.RECEIVE_BOOT_COMPLETED: granted=true
+      android.permission.WAKE_LOCK: granted=true
+    User 0: ceDataInode=7586 deDataInode=7589 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+      installReason=0
+      dataDir=/data/user/0/com.mediatek.camera
+      firstInstallTime=2026-11-16 21:31:43
+      uninstallReason=0
+      overlay paths:
+        /system/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/resource-cache/com.android.systemui-neutral-WBNL.frro
+        /data/resource-cache/com.android.systemui-accent-yWXo.frro
+        /data/resource-cache/com.android.systemui-dynamic-zv8B.frro
+        /data/app/~~6J-WakQBPrO8hUDwJt9pgg==/dev.nx1.overlay.framework.cutout-tOJi-7WexMkknPQPnM_beg==/base.apk
+      legacy overlay paths:
+        /system/product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+        /data/app/~~6J-WakQBPrO8hUDwJt9pgg==/dev.nx1.overlay.framework.cutout-tOJi-7WexMkknPQPnM_beg==/base.apk
+      runtime permissions:
+        android.permission.ACCESS_FINE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|SELECTED_LOCATION_ACCURACY]
+        android.permission.READ_EXTERNAL_STORAGE: granted=false, flags=[ REVOKE_WHEN_REQUESTED|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.ACCESS_COARSE_LOCATION: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.CAMERA: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+        android.permission.WRITE_EXTERNAL_STORAGE: granted=false, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED|RESTRICTION_INSTALLER_EXEMPT]
+        android.permission.RECORD_AUDIO: granted=true, flags=[ USER_SET|USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.android.contacts:
+      com.mediatek.camera
+    com.android.settings.intelligence:
+      com.mediatek.camera
+    com.android.emergency:
+      com.mediatek.camera
+    dev.nx1.home:
+      com.mediatek.camera
+  queryable via interaction:
+    User 0:
+      [com.android.server.telecom,android,com.android.providers.settings,com.android.settings,com.android.localtransport,com.android.location.fused,com.android.dynsystem,com.android.inputdevices,com.android.keychain,com.android.DeviceAsWebcam]:
+        com.mediatek.camera
+      com.android.inputmethod.latin:
+        com.mediatek.camera
+      com.android.permissioncontroller:
+        com.mediatek.camera
+  queryable via uses-library:
+
+Dexopt state:
+  [com.mediatek.camera]
+    path: /data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==/base.apk
+      arm64: [status=verify] [reason=install] [primary-abi]
+        [location is /data/app/~~x7F-ivrKvp8qKzoQ49JroQ==/com.mediatek.camera-bUHsgSJa9vroTB-t6o3WTg==/oat/arm64/base.odex]

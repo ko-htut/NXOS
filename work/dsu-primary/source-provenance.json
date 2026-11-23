@@ -1,0 +1,120 @@
+{
+  "repo": "https://android.googlesource.com/platform/frameworks/base",
+  "ref": "refs/heads/android15-release",
+  "commit": "cc8bb19595c661f5cf42f330457000e643c67d1b",
+  "sources": [
+    {
+      "path": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/DynamicSystemInstallationService.java",
+      "sha256": "54bf10871c3f46085a9295a21f4d280280aa718f65f36e77822addf200337ad7",
+      "length": 28843
+    },
+    {
+      "path": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/InstallationAsyncTask.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/DynamicSystemInstallationService/src/com/android/dynsystem/InstallationAsyncTask.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/InstallationAsyncTask.java",
+      "sha256": "3224b7da422ac5f97b2aeda9635cae6a38f2b44ea7ec8f25a43ec725420ed9cc",
+      "length": 29042
+    },
+    {
+      "path": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/VerificationActivity.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/DynamicSystemInstallationService/src/com/android/dynsystem/VerificationActivity.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/VerificationActivity.java",
+      "sha256": "60e53472abb939578e9d7fabcdfca06a45e1cdb91c444c4815e8148fa02b757f",
+      "length": 4253
+    },
+    {
+      "path": "packages/DynamicSystemInstallationService/AndroidManifest.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/DynamicSystemInstallationService/AndroidManifest.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/AndroidManifest.xml",
+      "sha256": "0ef60473554552863b614cad8ed640d8cbef6906ed3c85af50c12dca772cc1d8",
+      "length": 2463
+    },
+    {
+      "path": "core/java/android/os/image/DynamicSystemClient.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/core/java/android/os/image/DynamicSystemClient.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/DynamicSystemClient.java",
+      "sha256": "e2fb5f865d52e430161ee459ebb26355d1ae59a4cda749981cf8ad5a1c4ed492",
+      "length": 16320
+    },
+    {
+      "path": "services/core/java/com/android/server/DynamicSystemService.java",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/services/core/java/com/android/server/DynamicSystemService.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/DynamicSystemService.java",
+      "sha256": "086464a69e49e2155fcb01ef2f2f9c774478ee2c7a9640eeb718c3f6f5349e2c",
+      "length": 10224
+    },
+    {
+      "path": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/KeyguardManagerProxy.java",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/system/gsid",
+      "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+      "path": "gsi_tool.cpp",
+      "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/gsi_tool.cpp",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/gsi_tool.cpp",
+      "sha256": "ff7ff7ee363da3ed256fcd1b1df94bb72f0f121bf5caa4a2104f4f6297c02c6d",
+      "length": 26302
+    },
+    {
+      "path": "gsid.cpp",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/system/gsid",
+      "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+      "path": "aidl/android/gsi/IGsiService.aidl",
+      "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/aidl/android/gsi/IGsiService.aidl",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/IGsiService.aidl",
+      "sha256": "27e64d36ddb73c5908066c932aa36c2f447ddfff637df9ef3778261d3161b604",
+      "length": 8226
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "cc8bb19595c661f5cf42f330457000e643c67d1b",
+      "path": "packages/Shell/AndroidManifest.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/Shell/AndroidManifest.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/Shell.AndroidManifest.xml",
+      "sha256": "270eb225c4cfbde73a45f13db7b48d710ac7e2875f534299811a0119d1a4283a",
+      "length": 62500
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "cc8bb19595c661f5cf42f330457000e643c67d1b",
+      "path": "core/res/AndroidManifest.xml",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/core/res/AndroidManifest.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/framework.AndroidManifest.xml",
+      "sha256": "c66715acdf5029b617b34263b348e88cc616ac331e3e61a57efd4c73982e02fe",
+      "length": 478281
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/system/gsid",
+      "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+      "path": "gsi_service.cpp",
+      "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/gsi_service.cpp",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/gsi_service.cpp",
+      "sha256": "b938b9fcffb6166ec7ea0d85de10711dc8de14f1ab57836c5cc561c50c4f94a8",
+      "length": 42602
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/system/gsid",
+      "commit": "4f15296cc73edbc1de2bfaa9e92b50ff47d3092c",
+      "path": "gsi_service.h",
+      "url": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/gsi_service.h",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/gsi_service.h",
+      "sha256": "8a759197986901cb9766ed89ab1bcf68d466c78028b1106afba21057fe3be1c4",
+      "length": 5475
+    },
+    {
+      "repo": "https://android.googlesource.com/platform/frameworks/base",
+      "commit": "cc8bb19595c661f5cf42f330457000e643c67d1b",
+      "path": "packages/DynamicSystemInstallationService/src/com/android/dynsystem/EventLogTags.logtags",
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/DynamicSystemInstallationService/src/com/android/dynsystem/EventLogTags.logtags",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-primary/EventLogTags.logtags",
+      "sha256": "057a5bf7680c9fc44c3e302da35d5610c11477af6e36a9c574b604f6d7bbc218",
+      "length": 404
+    }
+  ]
+}

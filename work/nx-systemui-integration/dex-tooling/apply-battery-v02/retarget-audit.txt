@@ -1,0 +1,13 @@
+source_sha256=ac9ae2cc6498ad362afa74adfce374e1287c1005b7b28f39e90352cd7476f006
+output_sha256=4790fd861b2f3d874bb6c028598dc2a86adea65fb308c3c2b2a36ca1f8402fa4
+bridge_sha256=bbe138ed9c6a54d7140f8197848d3c711883a37abb544e27fad4ed5325bd9f54
+counts={annotations=162, classes=17241, code_units=2073560, debug_items=1560, fields=60377, handlers=3042, implementations=44167, instructions=1053421, methods=45558, registers=215674, try_blocks=2841}
+canonical_classes=17241
+changed_classes=[com/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRootKt.smali]
+exact_one_reference_only=true
+old=Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt;->UnifiedBattery(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+new=Ldev/nx1/status/NxComposeBridge;->UnifiedBattery(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V
+registers_opcodes_instruction_lengths_tries_debug_preserved=true
+apk_modified=false
+device_operations=false
+runtime_tested=false

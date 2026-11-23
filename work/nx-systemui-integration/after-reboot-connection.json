@@ -1,0 +1,10 @@
+{
+  "target": "TLF2608A000083",
+  "serial": "TLF2608A000083",
+  "boot_id": "4bed395f-d144-4128-ab38-662a47daed3a",
+  "sdk": "37",
+  "build": "CP3A.260905.010",
+  "boot_completed": "1",
+  "systemui_path": "package:/data/app/~~2OqWL_5ZWRJoHRXH5Q1DPw==/com.android.systemui-xuPrSrQL19BvoqI7Ludalg==/base.apk",
+  "systemui_pid": "1839"
+}

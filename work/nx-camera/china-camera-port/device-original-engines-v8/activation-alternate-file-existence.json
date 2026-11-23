@@ -1,0 +1,29 @@
+{
+  "time": 1794846357.5014951,
+  "files": {
+    ".bingcoo_activation.txt": {
+      "exists": false,
+      "test_result": {
+        "rc": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    ".ba.txt": {
+      "exists": false,
+      "test_result": {
+        "rc": 1,
+        "out": "",
+        "err": ""
+      }
+    },
+    ".ser.txt": {
+      "exists": false,
+      "test_result": {
+        "rc": 1,
+        "out": "",
+        "err": ""
+      }
+    }
+  }
+}

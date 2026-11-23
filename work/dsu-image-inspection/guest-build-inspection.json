@@ -1,0 +1,64 @@
+{
+  "zip_path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-trial/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip",
+  "published_zip_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7",
+  "zip_full_sha_verification_owner": "root",
+  "zip_inventory": [
+    {
+      "name": "system.img",
+      "bytes": 1899589632,
+      "compressed": 888207242,
+      "CRC32": "FED654CD"
+    },
+    {
+      "name": "vbmeta.img",
+      "bytes": 4096,
+      "compressed": 2274,
+      "CRC32": "DC55A13F"
+    },
+    {
+      "name": "build.prop",
+      "bytes": 5044,
+      "compressed": 1687,
+      "CRC32": "934A2AD5"
+    }
+  ],
+  "build_prop_SHA256": "307fc22e3d952d41c0d73b273f4c628ddc4dd8cf446ff63507048f374e2b872c",
+  "selected_properties": {
+    "ro.system.product.cpu.abilist": "arm64-v8a,armeabi-v7a,armeabi",
+    "ro.system.product.cpu.abilist32": "armeabi-v7a,armeabi",
+    "ro.system.product.cpu.abilist64": "arm64-v8a",
+    "ro.system.build.fingerprint": "Android/aosp_arm64/generic_arm64:15/BP1A.250405.005.C1/13151952:user/release-keys",
+    "ro.system.build.id": "BP1A.250405.005.C1",
+    "ro.system.build.type": "user",
+    "ro.system.build.version.release": "15",
+    "ro.system.build.version.release_or_codename": "15",
+    "ro.system.build.version.sdk": "35",
+    "ro.system.build.version.sdk_minor": "0",
+    "ro.build.id": "BP1A.250405.005.C1",
+    "ro.build.version.sdk": "35",
+    "ro.build.version.sdk_minor": "0",
+    "ro.build.version.preview_sdk_fingerprint": "REL",
+    "ro.build.version.release": "15",
+    "ro.build.version.release_or_codename": "15",
+    "ro.build.version.release_or_preview_display": "15",
+    "ro.build.version.security_patch": "2025-04-05",
+    "ro.build.type": "user",
+    "ro.build.flavor": "aosp_arm64-user",
+    "ro.product.cpu.abi": "arm64-v8a"
+  },
+  "phone_IO": false,
+  "system.img": {
+    "bytes": 1899589632,
+    "header_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "tail_hex": "415642660000000100000000000000006f6eb000000000007132c000000000000000098000000000000000000000000000000000000000000000000000000000",
+    "mtime_ns": 1794810651311497244,
+    "ctime_ns": 1794810651311497244
+  },
+  "vbmeta.img": {
+    "bytes": 4096,
+    "header_hex": "41564230000000010000000000000000000002400000000000000680000000020000000000000000000000000000002000000000000000200000000000000200",
+    "tail_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "mtime_ns": 1794810651311953745,
+    "ctime_ns": 1794810651311953745
+  }
+}

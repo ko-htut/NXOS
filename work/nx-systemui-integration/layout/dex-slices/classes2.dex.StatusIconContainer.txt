@@ -1,0 +1,747 @@
+Class #12525            -
+  Class descriptor  : 'Lcom/android/systemui/statusbar/phone/StatusIconContainer;'
+  Access flags      : 0x0001 (PUBLIC)
+  Superclass        : 'Lcom/android/keyguard/AlphaOptimizedLinearLayout;'
+  Interfaces        -
+  Static fields     -
+    #0              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'ADD_ICON_PROPERTIES'
+      type          : 'Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+    #1              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'ANIMATE_ALL_PROPERTIES'
+      type          : 'Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+    #2              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'X_ANIMATION_PROPERTIES'
+      type          : 'Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;'
+      access        : 0x0019 (PUBLIC STATIC FINAL)
+  Instance fields   -
+    #0              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mConfiguration'
+      type          : 'Landroid/content/res/Configuration;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #1              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mDotPadding'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+    #2              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mIconDotFrameWidth'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+    #3              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mIconSpacing'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+    #4              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mIgnoredSlots'
+      type          : 'Ljava/util/Set;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #5              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mLayoutStates'
+      type          : 'Ljava/util/ArrayList;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #6              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mMeasureViews'
+      type          : 'Ljava/util/ArrayList;'
+      access        : 0x0011 (PUBLIC FINAL)
+    #7              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mNeedsUnderflow'
+      type          : 'Z'
+      access        : 0x0001 (PUBLIC)
+    #8              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mShouldRestrictIcons'
+      type          : 'Z'
+      access        : 0x0001 (PUBLIC)
+    #9              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mStaticDotDiameter'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+    #10              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mUnderflowStart'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+    #11              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'mUnderflowWidth'
+      type          : 'I'
+      access        : 0x0001 (PUBLIC)
+  Direct methods    -
+    #0              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : '<clinit>'
+      type          : '()V'
+      access        : 0x10008 (STATIC CONSTRUCTOR)
+      code          -
+      registers     : 7
+      ins           : 0
+      outs          : 2
+      insns size    : 80 16-bit code units
+57b374:                                        |[57b374] com.android.systemui.statusbar.phone.StatusIconContainer.<clinit>:()V
+57b384: 2200 603e                              |0000: new-instance v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1; // type@3e60
+57b388: 1201                                   |0002: const/4 v1, #int 0 // #0
+57b38a: 7020 c6a5 1000                         |0003: invoke-direct {v0, v1}, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;.<init>:(I)V // method@a5c6
+57b390: 2201 493b                              |0006: new-instance v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter; // type@3b49
+57b394: 7010 ae9c 0100                         |0008: invoke-direct {v1}, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.<init>:()V // method@9cae
+57b39a: 1212                                   |000b: const/4 v2, #int 1 // #1
+57b39c: 5c12 d1a9                              |000c: iput-boolean v2, v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.animateAlpha:Z // field@a9d1
+57b3a0: 5b01 d0b7                              |000e: iput-object v1, v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;.mAnimationFilter:Lcom/android/systemui/statusbar/notification/stack/AnimationFilter; // field@b7d0
+57b3a4: 1603 c800                              |0010: const-wide/16 v3, #int 200 // #c8
+57b3a8: 5a03 e2a9                              |0012: iput-wide v3, v0, Lcom/android/systemui/statusbar/notification/stack/AnimationProperties;.duration:J // field@a9e2
+57b3ac: 1605 3200                              |0014: const-wide/16 v5, #int 50 // #32
+57b3b0: 5a05 e1a9                              |0016: iput-wide v5, v0, Lcom/android/systemui/statusbar/notification/stack/AnimationProperties;.delay:J // field@a9e1
+57b3b4: 6900 d5b7                              |0018: sput-object v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.ADD_ICON_PROPERTIES:Lcom/android/systemui/statusbar/phone/StatusIconContainer$1; // field@b7d5
+57b3b8: 2200 603e                              |001a: new-instance v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1; // type@3e60
+57b3bc: 7020 c6a5 2000                         |001c: invoke-direct {v0, v2}, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;.<init>:(I)V // method@a5c6
+57b3c2: 2201 493b                              |001f: new-instance v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter; // type@3b49
+57b3c6: 7010 ae9c 0100                         |0021: invoke-direct {v1}, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.<init>:()V // method@9cae
+57b3cc: 5c12 d5a9                              |0024: iput-boolean v2, v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.animateX:Z // field@a9d5
+57b3d0: 5b01 d0b7                              |0026: iput-object v1, v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;.mAnimationFilter:Lcom/android/systemui/statusbar/notification/stack/AnimationFilter; // field@b7d0
+57b3d4: 5a03 e2a9                              |0028: iput-wide v3, v0, Lcom/android/systemui/statusbar/notification/stack/AnimationProperties;.duration:J // field@a9e2
+57b3d8: 6900 d7b7                              |002a: sput-object v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.X_ANIMATION_PROPERTIES:Lcom/android/systemui/statusbar/phone/StatusIconContainer$1; // field@b7d7
+57b3dc: 2200 603e                              |002c: new-instance v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1; // type@3e60
+57b3e0: 1221                                   |002e: const/4 v1, #int 2 // #2
+57b3e2: 7020 c6a5 1000                         |002f: invoke-direct {v0, v1}, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;.<init>:(I)V // method@a5c6
+57b3e8: 2201 493b                              |0032: new-instance v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter; // type@3b49
+57b3ec: 7010 ae9c 0100                         |0034: invoke-direct {v1}, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.<init>:()V // method@9cae
+57b3f2: 5c12 d5a9                              |0037: iput-boolean v2, v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.animateX:Z // field@a9d5
+57b3f6: 5c12 d6a9                              |0039: iput-boolean v2, v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.animateY:Z // field@a9d6
+57b3fa: 5c12 d1a9                              |003b: iput-boolean v2, v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.animateAlpha:Z // field@a9d1
+57b3fe: 6202 4d01                              |003d: sget-object v2, Landroid/view/View;.SCALE_X:Landroid/util/Property; // field@014d
+57b402: 5415 dba9                              |003f: iget-object v5, v1, Lcom/android/systemui/statusbar/notification/stack/AnimationFilter;.mAnimatedProperties:Landroidx/collection/ArraySet; // field@a9db
+57b406: 6e20 fb16 2500                         |0041: invoke-virtual {v5, v2}, Landroidx/collection/ArraySet;.add:(Ljava/lang/Object;)Z // method@16fb
+57b40c: 6202 4e01                              |0044: sget-object v2, Landroid/view/View;.SCALE_Y:Landroid/util/Property; // field@014e
+57b410: 6e20 fb16 2500                         |0046: invoke-virtual {v5, v2}, Landroidx/collection/ArraySet;.add:(Ljava/lang/Object;)Z // method@16fb
+57b416: 5b01 d0b7                              |0049: iput-object v1, v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer$1;.mAnimationFilter:Lcom/android/systemui/statusbar/notification/stack/AnimationFilter; // field@b7d0
+57b41a: 5a03 e2a9                              |004b: iput-wide v3, v0, Lcom/android/systemui/statusbar/notification/stack/AnimationProperties;.duration:J // field@a9e2
+57b41e: 6900 d6b7                              |004d: sput-object v0, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.ANIMATE_ALL_PROPERTIES:Lcom/android/systemui/statusbar/phone/StatusIconContainer$1; // field@b7d6
+57b422: 0e00                                   |004f: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #1              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : '<init>'
+      type          : '(Landroid/content/Context;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 3
+      insns size    : 5 16-bit code units
+57b424:                                        |[57b424] com.android.systemui.statusbar.phone.StatusIconContainer.<init>:(Landroid/content/Context;)V
+57b434: 1200                                   |0000: const/4 v0, #int 0 // #0
+57b436: 7030 cba5 2100                         |0001: invoke-direct {v1, v2, v0}, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.<init>:(Landroid/content/Context;Landroid/util/AttributeSet;)V // method@a5cb
+57b43c: 0e00                                   |0004: return-void
+      catches       : (none)
+      positions     :
+        0x0001 line=52
+      locals        :
+        0x0000 - 0x0005 reg=1 this Lcom/android/systemui/statusbar/phone/StatusIconContainer;
+        0x0000 - 0x0005 reg=2 (null) Landroid/content/Context;
+
+    #2              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : '<init>'
+      type          : '(Landroid/content/Context;Landroid/util/AttributeSet;)V'
+      access        : 0x10001 (PUBLIC CONSTRUCTOR)
+      code          -
+      registers     : 4
+      ins           : 3
+      outs          : 3
+      insns size    : 52 16-bit code units
+57b440:                                        |[57b440] com.android.systemui.statusbar.phone.StatusIconContainer.<init>:(Landroid/content/Context;Landroid/util/AttributeSet;)V
+57b450: 7030 031f 2103                         |0000: invoke-direct {v1, v2, v3}, Lcom/android/keyguard/AlphaOptimizedLinearLayout;.<init>:(Landroid/content/Context;Landroid/util/AttributeSet;)V // method@1f03
+57b456: 1203                                   |0003: const/4 v3, #int 0 // #0
+57b458: 5913 e2b7                              |0004: iput v3, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowStart:I // field@b7e2
+57b45c: 1213                                   |0006: const/4 v3, #int 1 // #1
+57b45e: 5c13 e0b7                              |0007: iput-boolean v3, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mShouldRestrictIcons:Z // field@b7e0
+57b462: 2200 8e51                              |0009: new-instance v0, Ljava/util/ArrayList; // type@518e
+57b466: 7010 c6d5 0000                         |000b: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@d5c6
+57b46c: 5b10 ddb7                              |000e: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mLayoutStates:Ljava/util/ArrayList; // field@b7dd
+57b470: 2200 8e51                              |0010: new-instance v0, Ljava/util/ArrayList; // type@518e
+57b474: 7010 c6d5 0000                         |0012: invoke-direct {v0}, Ljava/util/ArrayList;.<init>:()V // method@d5c6
+57b47a: 5b10 deb7                              |0015: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mMeasureViews:Ljava/util/ArrayList; // field@b7de
+57b47e: 2200 9951                              |0017: new-instance v0, Ljava/util/HashSet; // type@5199
+57b482: 7010 36d6 0000                         |0019: invoke-direct {v0}, Ljava/util/HashSet;.<init>:()V // method@d636
+57b488: 5b10 dcb7                              |001c: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIgnoredSlots:Ljava/util/Set; // field@b7dc
+57b48c: 2200 1d01                              |001e: new-instance v0, Landroid/content/res/Configuration; // type@011d
+57b490: 6e10 a804 0200                         |0020: invoke-virtual {v2}, Landroid/content/Context;.getResources:()Landroid/content/res/Resources; // method@04a8
+57b496: 0c02                                   |0023: move-result-object v2
+57b498: 6e10 e605 0200                         |0024: invoke-virtual {v2}, Landroid/content/res/Resources;.getConfiguration:()Landroid/content/res/Configuration; // method@05e6
+57b49e: 0c02                                   |0027: move-result-object v2
+57b4a0: 7020 d105 2000                         |0028: invoke-direct {v0, v2}, Landroid/content/res/Configuration;.<init>:(Landroid/content/res/Configuration;)V // method@05d1
+57b4a6: 5b10 d8b7                              |002b: iput-object v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mConfiguration:Landroid/content/res/Configuration; // field@b7d8
+57b4aa: 6e10 d4a5 0100                         |002d: invoke-virtual {v1}, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.reloadDimens$4:()V // method@a5d4
+57b4b0: 6e20 6e15 3100                         |0030: invoke-virtual {v1, v3}, Landroid/widget/LinearLayout;.setWillNotDraw:(Z)V // method@156e
+57b4b6: 0e00                                   |0033: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+  Virtual methods   -
+    #0              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'addIgnoredSlot'
+      type          : '(Ljava/lang/String;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 12 16-bit code units
+57b4b8:                                        |[57b4b8] com.android.systemui.statusbar.phone.StatusIconContainer.addIgnoredSlot:(Ljava/lang/String;)V
+57b4c8: 5410 dcb7                              |0000: iget-object v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIgnoredSlots:Ljava/util/Set; // field@b7dc
+57b4cc: 7220 c8d6 2000                         |0002: invoke-interface {v0, v2}, Ljava/util/Set;.add:(Ljava/lang/Object;)Z // method@d6c8
+57b4d2: 0a02                                   |0005: move-result v2
+57b4d4: 3802 0500                              |0006: if-eqz v2, 000b // +0005
+57b4d8: 6e10 4f15 0100                         |0008: invoke-virtual {v1}, Landroid/widget/LinearLayout;.requestLayout:()V // method@154f
+57b4de: 0e00                                   |000b: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #1              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onConfigurationChanged'
+      type          : '(Landroid/content/res/Configuration;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 4
+      ins           : 2
+      outs          : 2
+      insns size    : 24 16-bit code units
+57b4e0:                                        |[57b4e0] com.android.systemui.statusbar.phone.StatusIconContainer.onConfigurationChanged:(Landroid/content/res/Configuration;)V
+57b4f0: 6f20 3615 3200                         |0000: invoke-super {v2, v3}, Landroid/widget/LinearLayout;.onConfigurationChanged:(Landroid/content/res/Configuration;)V // method@1536
+57b4f6: 5420 d8b7                              |0003: iget-object v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mConfiguration:Landroid/content/res/Configuration; // field@b7d8
+57b4fa: 6e20 d205 0300                         |0005: invoke-virtual {v3, v0}, Landroid/content/res/Configuration;.diff:(Landroid/content/res/Configuration;)I // method@05d2
+57b500: 0a00                                   |0008: move-result v0
+57b502: 5421 d8b7                              |0009: iget-object v1, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mConfiguration:Landroid/content/res/Configuration; // field@b7d8
+57b506: 6e20 d905 3100                         |000b: invoke-virtual {v1, v3}, Landroid/content/res/Configuration;.setTo:(Landroid/content/res/Configuration;)V // method@05d9
+57b50c: 1403 0010 0040                         |000e: const v3, #float 2.00098 // #40001000
+57b512: b503                                   |0011: and-int/2addr v3, v0
+57b514: 3803 0500                              |0012: if-eqz v3, 0017 // +0005
+57b518: 6e10 d4a5 0200                         |0014: invoke-virtual {v2}, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.reloadDimens$4:()V // method@a5d4
+57b51e: 0e00                                   |0017: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #2              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onDraw'
+      type          : '(Landroid/graphics/Canvas;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 2
+      ins           : 2
+      outs          : 2
+      insns size    : 4 16-bit code units
+57b520:                                        |[57b520] com.android.systemui.statusbar.phone.StatusIconContainer.onDraw:(Landroid/graphics/Canvas;)V
+57b530: 6f20 3815 1000                         |0000: invoke-super {v0, v1}, Landroid/widget/LinearLayout;.onDraw:(Landroid/graphics/Canvas;)V // method@1538
+57b536: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #3              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onFinishInflate'
+      type          : '()V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 1
+      ins           : 1
+      outs          : 1
+      insns size    : 4 16-bit code units
+57b538:                                        |[57b538] com.android.systemui.statusbar.phone.StatusIconContainer.onFinishInflate:()V
+57b548: 6f10 3915 0000                         |0000: invoke-super {v0}, Landroid/widget/LinearLayout;.onFinishInflate:()V // method@1539
+57b54e: 0e00                                   |0003: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #4              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onLayout'
+      type          : '(ZIIII)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 15
+      ins           : 6
+      outs          : 5
+      insns size    : 376 16-bit code units
+57b550:                                        |[57b550] com.android.systemui.statusbar.phone.StatusIconContainer.onLayout:(ZIIII)V
+57b560: 6e10 1b15 0900                         |0000: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getHeight:()I // method@151b
+57b566: 0a0a                                   |0003: move-result v10
+57b568: 82aa                                   |0004: int-to-float v10, v10
+57b56a: 150b 0040                              |0005: const/high16 v11, #int 1073741824 // #4000
+57b56e: c9ba                                   |0007: div-float/2addr v10, v11
+57b570: 120c                                   |0008: const/4 v12, #int 0 // #0
+57b572: 01cd                                   |0009: move v13, v12
+57b574: 6e10 1715 0900                         |000a: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getChildCount:()I // method@1517
+57b57a: 0a0e                                   |000d: move-result v14
+57b57c: 35ed 1a00                              |000e: if-ge v13, v14, 0028 // +001a
+57b580: 6e20 1615 d900                         |0010: invoke-virtual {v9, v13}, Landroid/widget/LinearLayout;.getChildAt:(I)Landroid/view/View; // method@1516
+57b586: 0c0e                                   |0013: move-result-object v14
+57b588: 6e10 d710 0e00                         |0014: invoke-virtual {v14}, Landroid/view/View;.getMeasuredWidth:()I // method@10d7
+57b58e: 0a00                                   |0017: move-result v0
+57b590: 6e10 d510 0e00                         |0018: invoke-virtual {v14}, Landroid/view/View;.getMeasuredHeight:()I // method@10d5
+57b596: 0a01                                   |001b: move-result v1
+57b598: 8212                                   |001c: int-to-float v2, v1
+57b59a: c9b2                                   |001d: div-float/2addr v2, v11
+57b59c: a702 0a02                              |001e: sub-float v2, v10, v2
+57b5a0: 8722                                   |0020: float-to-int v2, v2
+57b5a2: b021                                   |0021: add-int/2addr v1, v2
+57b5a4: 6e51 0e11 ce02                         |0022: invoke-virtual {v14, v12, v2, v0, v1}, Landroid/view/View;.layout:(IIII)V // method@110e
+57b5aa: d80d 0d01                              |0025: add-int/lit8 v13, v13, #int 1 // #01
+57b5ae: 28e3                                   |0027: goto 000a // -001d
+57b5b0: 01ca                                   |0028: move v10, v12
+57b5b2: 6e10 1715 0900                         |0029: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getChildCount:()I // method@1517
+57b5b8: 0a0b                                   |002c: move-result v11
+57b5ba: 140d 3b08 0a7f                         |002d: const v13, #float 1.83476e+38 // #7f0a083b
+57b5c0: 35ba 1e00                              |0030: if-ge v10, v11, 004e // +001e
+57b5c4: 6e20 1615 a900                         |0032: invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;.getChildAt:(I)Landroid/view/View; // method@1516
+57b5ca: 0c0b                                   |0035: move-result-object v11
+57b5cc: 6e20 eb10 db00                         |0036: invoke-virtual {v11, v13}, Landroid/view/View;.getTag:(I)Ljava/lang/Object; // method@10eb
+57b5d2: 0c0d                                   |0039: move-result-object v13
+57b5d4: 1f0d 613e                              |003a: check-cast v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57b5d8: 390d 0300                              |003c: if-nez v13, 003f // +0003
+57b5dc: 280d                                   |003e: goto 004b // +000d
+57b5de: 6e20 c99e bd00                         |003f: invoke-virtual {v13, v11}, Lcom/android/systemui/statusbar/notification/stack/ViewState;.initFrom:(Landroid/view/View;)V // method@9ec9
+57b5e4: 150b 803f                              |0042: const/high16 v11, #int 1065353216 // #3f80
+57b5e8: 1a0e 5ff6                              |0044: const-string v14, "statusIconContainer reset" // string@f65f
+57b5ec: 6e30 cf9e ed0b                         |0046: invoke-virtual {v13, v14, v11}, Lcom/android/systemui/statusbar/notification/stack/ViewState;.setAlpha:(Ljava/lang/String;F)V // method@9ecf
+57b5f2: 5cdc a2ac                              |0049: iput-boolean v12, v13, Lcom/android/systemui/statusbar/notification/stack/ViewState;.hidden:Z // field@aca2
+57b5f6: d80a 0a01                              |004b: add-int/lit8 v10, v10, #int 1 // #01
+57b5fa: 28dc                                   |004d: goto 0029 // -0024
+57b5fc: 549a ddb7                              |004e: iget-object v10, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mLayoutStates:Ljava/util/ArrayList; // field@b7dd
+57b600: 6e10 ccd5 0a00                         |0050: invoke-virtual {v10}, Ljava/util/ArrayList;.clear:()V // method@d5cc
+57b606: 6e10 2b15 0900                         |0053: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getWidth:()I // method@152b
+57b60c: 0a0a                                   |0056: move-result v10
+57b60e: 82aa                                   |0057: int-to-float v10, v10
+57b610: 6e10 2215 0900                         |0058: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getPaddingEnd:()I // method@1522
+57b616: 0a0b                                   |005b: move-result v11
+57b618: 82bb                                   |005c: int-to-float v11, v11
+57b61a: a70b 0a0b                              |005d: sub-float v11, v10, v11
+57b61e: 6e10 2515 0900                         |005f: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getPaddingStart:()I // method@1525
+57b624: 0a0e                                   |0062: move-result v14
+57b626: 82ee                                   |0063: int-to-float v14, v14
+57b628: 6e10 1715 0900                         |0064: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getChildCount:()I // method@1517
+57b62e: 0a00                                   |0067: move-result v0
+57b630: d801 00ff                              |0068: add-int/lit8 v1, v0, #int -1 // #ff
+57b634: 1222                                   |006a: const/4 v2, #int 2 // #2
+57b636: 3a01 4c00                              |006b: if-ltz v1, 00b7 // +004c
+57b63a: 6e20 1615 1900                         |006d: invoke-virtual {v9, v1}, Landroid/widget/LinearLayout;.getChildAt:(I)Landroid/view/View; // method@1516
+57b640: 0c03                                   |0070: move-result-object v3
+57b642: 0734                                   |0071: move-object v4, v3
+57b644: 1f04 0b34                              |0072: check-cast v4, Lcom/android/systemui/statusbar/StatusIconDisplayable; // type@340b
+57b648: 6e20 eb10 d300                         |0074: invoke-virtual {v3, v13}, Landroid/view/View;.getTag:(I)Ljava/lang/Object; // method@10eb
+57b64e: 0c05                                   |0077: move-result-object v5
+57b650: 1f05 613e                              |0078: check-cast v5, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57b654: 7210 9b88 0400                         |007a: invoke-interface {v4}, Lcom/android/systemui/statusbar/StatusIconDisplayable;.isIconVisible:()Z // method@889b
+57b65a: 0a06                                   |007d: move-result v6
+57b65c: 3806 3400                              |007e: if-eqz v6, 00b2 // +0034
+57b660: 7210 9a88 0400                         |0080: invoke-interface {v4}, Lcom/android/systemui/statusbar/StatusIconDisplayable;.isIconBlocked:()Z // method@889a
+57b666: 0a06                                   |0083: move-result v6
+57b668: 3906 2e00                              |0084: if-nez v6, 00b2 // +002e
+57b66c: 5496 dcb7                              |0086: iget-object v6, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIgnoredSlots:Ljava/util/Set; // field@b7dc
+57b670: 7210 9888 0400                         |0088: invoke-interface {v4}, Lcom/android/systemui/statusbar/StatusIconDisplayable;.getSlot:()Ljava/lang/String; // method@8898
+57b676: 0c04                                   |008b: move-result-object v4
+57b678: 7220 cbd6 4600                         |008c: invoke-interface {v6, v4}, Ljava/util/Set;.contains:(Ljava/lang/Object;)Z // method@d6cb
+57b67e: 0a04                                   |008f: move-result v4
+57b680: 3804 0300                              |0090: if-eqz v4, 0093 // +0003
+57b684: 2820                                   |0092: goto 00b2 // +0020
+57b686: 6e10 f310 0300                         |0093: invoke-virtual {v3}, Landroid/view/View;.getWidth:()I // method@10f3
+57b68c: 0a02                                   |0096: move-result v2
+57b68e: 6e10 de10 0300                         |0097: invoke-virtual {v3}, Landroid/view/View;.getPaddingStart:()I // method@10de
+57b694: 0a04                                   |009a: move-result v4
+57b696: b024                                   |009b: add-int/2addr v4, v2
+57b698: 6e10 db10 0300                         |009c: invoke-virtual {v3}, Landroid/view/View;.getPaddingEnd:()I // method@10db
+57b69e: 0a02                                   |009f: move-result v2
+57b6a0: b042                                   |00a0: add-int/2addr v2, v4
+57b6a2: 8222                                   |00a1: int-to-float v2, v2
+57b6a4: c72b                                   |00a2: sub-float/2addr v11, v2
+57b6a6: 595c d4b7                              |00a3: iput v12, v5, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.visibleState:I // field@b7d4
+57b6aa: 6e20 d09e b500                         |00a5: invoke-virtual {v5, v11}, Lcom/android/systemui/statusbar/notification/stack/ViewState;.setXTranslation:(F)V // method@9ed0
+57b6b0: 5492 ddb7                              |00a8: iget-object v2, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mLayoutStates:Ljava/util/ArrayList; // field@b7dd
+57b6b4: 6e30 c9d5 c205                         |00aa: invoke-virtual {v2, v12, v5}, Ljava/util/ArrayList;.add:(ILjava/lang/Object;)V // method@d5c9
+57b6ba: 5292 dbb7                              |00ad: iget v2, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconSpacing:I // field@b7db
+57b6be: 8222                                   |00af: int-to-float v2, v2
+57b6c0: c72b                                   |00b0: sub-float/2addr v11, v2
+57b6c2: 2803                                   |00b1: goto 00b4 // +0003
+57b6c4: 5952 d4b7                              |00b2: iput v2, v5, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.visibleState:I // field@b7d4
+57b6c8: d801 01ff                              |00b4: add-int/lit8 v1, v1, #int -1 // #ff
+57b6cc: 28b4                                   |00b6: goto 006a // -004c
+57b6ce: 549b ddb7                              |00b7: iget-object v11, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mLayoutStates:Ljava/util/ArrayList; // field@b7dd
+57b6d2: 6e10 dbd5 0b00                         |00b9: invoke-virtual {v11}, Ljava/util/ArrayList;.size:()I // method@d5db
+57b6d8: 0a0b                                   |00bc: move-result v11
+57b6da: 1271                                   |00bd: const/4 v1, #int 7 // #7
+57b6dc: 361b 0300                              |00be: if-gt v11, v1, 00c1 // +0003
+57b6e0: 2802                                   |00c0: goto 00c2 // +0002
+57b6e2: 1261                                   |00c1: const/4 v1, #int 6 // #6
+57b6e4: 6e10 2215 0900                         |00c2: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getPaddingEnd:()I // method@1522
+57b6ea: 0a03                                   |00c5: move-result v3
+57b6ec: 8233                                   |00c6: int-to-float v3, v3
+57b6ee: a703 0a03                              |00c7: sub-float v3, v10, v3
+57b6f2: 5294 e3b7                              |00c9: iget v4, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowWidth:I // field@b7e3
+57b6f6: 8244                                   |00cb: int-to-float v4, v4
+57b6f8: c743                                   |00cc: sub-float/2addr v3, v4
+57b6fa: 7120 ded4 3e00                         |00cd: invoke-static {v14, v3}, Ljava/lang/Math;.max:(FF)F // method@d4de
+57b700: 0a03                                   |00d0: move-result v3
+57b702: 8733                                   |00d1: float-to-int v3, v3
+57b704: 5993 e2b7                              |00d2: iput v3, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowStart:I // field@b7e2
+57b708: 1213                                   |00d4: const/4 v3, #int 1 // #1
+57b70a: b13b                                   |00d5: sub-int/2addr v11, v3
+57b70c: 01c4                                   |00d6: move v4, v12
+57b70e: 12f5                                   |00d7: const/4 v5, #int -1 // #ff
+57b710: 3a0b 3500                              |00d8: if-ltz v11, 010d // +0035
+57b714: 5496 ddb7                              |00da: iget-object v6, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mLayoutStates:Ljava/util/ArrayList; // field@b7dd
+57b718: 6e20 d2d5 b600                         |00dc: invoke-virtual {v6, v11}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+57b71e: 0c06                                   |00df: move-result-object v6
+57b720: 1f06 613e                              |00e0: check-cast v6, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57b724: 5597 dfb7                              |00e2: iget-boolean v7, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mNeedsUnderflow:Z // field@b7df
+57b728: 3807 0c00                              |00e4: if-eqz v7, 00f0 // +000c
+57b72c: 5267 a8ac                              |00e6: iget v7, v6, Lcom/android/systemui/statusbar/notification/stack/ViewState;.mXTranslation:F // field@aca8
+57b730: 5298 e3b7                              |00e8: iget v8, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowWidth:I // field@b7e3
+57b734: 8288                                   |00ea: int-to-float v8, v8
+57b736: c6e8                                   |00eb: add-float/2addr v8, v14
+57b738: 2e07 0708                              |00ec: cmpg-float v7, v7, v8
+57b73c: 3a07 2000                              |00ee: if-ltz v7, 010e // +0020
+57b740: 5597 e0b7                              |00f0: iget-boolean v7, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mShouldRestrictIcons:Z // field@b7e0
+57b744: 3807 0500                              |00f2: if-eqz v7, 00f7 // +0005
+57b748: 3414 0300                              |00f4: if-lt v4, v1, 00f7 // +0003
+57b74c: 2818                                   |00f6: goto 010e // +0018
+57b74e: 5265 a8ac                              |00f7: iget v5, v6, Lcom/android/systemui/statusbar/notification/stack/ViewState;.mXTranslation:F // field@aca8
+57b752: 5296 e3b7                              |00f9: iget v6, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowWidth:I // field@b7e3
+57b756: 8266                                   |00fb: int-to-float v6, v6
+57b758: c765                                   |00fc: sub-float/2addr v5, v6
+57b75a: 5296 dbb7                              |00fd: iget v6, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconSpacing:I // field@b7db
+57b75e: 8266                                   |00ff: int-to-float v6, v6
+57b760: c765                                   |0100: sub-float/2addr v5, v6
+57b762: 7120 ded4 5e00                         |0101: invoke-static {v14, v5}, Ljava/lang/Math;.max:(FF)F // method@d4de
+57b768: 0a05                                   |0104: move-result v5
+57b76a: 8755                                   |0105: float-to-int v5, v5
+57b76c: 5995 e2b7                              |0106: iput v5, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowStart:I // field@b7e2
+57b770: d804 0401                              |0108: add-int/lit8 v4, v4, #int 1 // #01
+57b774: d80b 0bff                              |010a: add-int/lit8 v11, v11, #int -1 // #ff
+57b778: 28cb                                   |010c: goto 00d7 // -0035
+57b77a: 015b                                   |010d: move v11, v5
+57b77c: 325b 2b00                              |010e: if-eq v11, v5, 0139 // +002b
+57b780: 529e e1b7                              |0110: iget v14, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mStaticDotDiameter:I // field@b7e1
+57b784: 5291 d9b7                              |0112: iget v1, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mDotPadding:I // field@b7d9
+57b788: b01e                                   |0114: add-int/2addr v14, v1
+57b78a: 5291 e2b7                              |0115: iget v1, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowStart:I // field@b7e2
+57b78e: 5294 e3b7                              |0117: iget v4, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowWidth:I // field@b7e3
+57b792: b041                                   |0119: add-int/2addr v1, v4
+57b794: 5294 dab7                              |011a: iget v4, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconDotFrameWidth:I // field@b7da
+57b798: b141                                   |011c: sub-int/2addr v1, v4
+57b79a: 01c4                                   |011d: move v4, v12
+57b79c: 3a0b 1b00                              |011e: if-ltz v11, 0139 // +001b
+57b7a0: 5495 ddb7                              |0120: iget-object v5, v9, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mLayoutStates:Ljava/util/ArrayList; // field@b7dd
+57b7a4: 6e20 d2d5 b500                         |0122: invoke-virtual {v5, v11}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+57b7aa: 0c05                                   |0125: move-result-object v5
+57b7ac: 1f05 613e                              |0126: check-cast v5, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57b7b0: 3534 0c00                              |0128: if-ge v4, v3, 0134 // +000c
+57b7b4: 8216                                   |012a: int-to-float v6, v1
+57b7b6: 6e20 d09e 6500                         |012b: invoke-virtual {v5, v6}, Lcom/android/systemui/statusbar/notification/stack/ViewState;.setXTranslation:(F)V // method@9ed0
+57b7bc: 5953 d4b7                              |012e: iput v3, v5, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.visibleState:I // field@b7d4
+57b7c0: b1e1                                   |0130: sub-int/2addr v1, v14
+57b7c2: d804 0401                              |0131: add-int/lit8 v4, v4, #int 1 // #01
+57b7c6: 2803                                   |0133: goto 0136 // +0003
+57b7c8: 5952 d4b7                              |0134: iput v2, v5, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.visibleState:I // field@b7d4
+57b7cc: d80b 0bff                              |0136: add-int/lit8 v11, v11, #int -1 // #ff
+57b7d0: 28e6                                   |0138: goto 011e // -001a
+57b7d2: 6e10 3015 0900                         |0139: invoke-virtual {v9}, Landroid/widget/LinearLayout;.isLayoutRtl:()Z // method@1530
+57b7d8: 0a0b                                   |013c: move-result v11
+57b7da: 380b 1f00                              |013d: if-eqz v11, 015c // +001f
+57b7de: 01cb                                   |013f: move v11, v12
+57b7e0: 350b 1c00                              |0140: if-ge v11, v0, 015c // +001c
+57b7e4: 6e20 1615 b900                         |0142: invoke-virtual {v9, v11}, Landroid/widget/LinearLayout;.getChildAt:(I)Landroid/view/View; // method@1516
+57b7ea: 0c0e                                   |0145: move-result-object v14
+57b7ec: 6e20 eb10 de00                         |0146: invoke-virtual {v14, v13}, Landroid/view/View;.getTag:(I)Ljava/lang/Object; // method@10eb
+57b7f2: 0c01                                   |0149: move-result-object v1
+57b7f4: 1f01 613e                              |014a: check-cast v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57b7f8: 5212 a8ac                              |014c: iget v2, v1, Lcom/android/systemui/statusbar/notification/stack/ViewState;.mXTranslation:F // field@aca8
+57b7fc: a702 0a02                              |014e: sub-float v2, v10, v2
+57b800: 6e10 f310 0e00                         |0150: invoke-virtual {v14}, Landroid/view/View;.getWidth:()I // method@10f3
+57b806: 0a0e                                   |0153: move-result v14
+57b808: 82ee                                   |0154: int-to-float v14, v14
+57b80a: c7e2                                   |0155: sub-float/2addr v2, v14
+57b80c: 6e20 d09e 2100                         |0156: invoke-virtual {v1, v2}, Lcom/android/systemui/statusbar/notification/stack/ViewState;.setXTranslation:(F)V // method@9ed0
+57b812: d80b 0b01                              |0159: add-int/lit8 v11, v11, #int 1 // #01
+57b816: 28e5                                   |015b: goto 0140 // -001b
+57b818: 01ca                                   |015c: move v10, v12
+57b81a: 6e10 1715 0900                         |015d: invoke-virtual {v9}, Landroid/widget/LinearLayout;.getChildCount:()I // method@1517
+57b820: 0a0b                                   |0160: move-result v11
+57b822: 35ba 1600                              |0161: if-ge v10, v11, 0177 // +0016
+57b826: 6e20 1615 a900                         |0163: invoke-virtual {v9, v10}, Landroid/widget/LinearLayout;.getChildAt:(I)Landroid/view/View; // method@1516
+57b82c: 0c0b                                   |0166: move-result-object v11
+57b82e: 6e20 eb10 db00                         |0167: invoke-virtual {v11, v13}, Landroid/view/View;.getTag:(I)Ljava/lang/Object; // method@10eb
+57b834: 0c0e                                   |016a: move-result-object v14
+57b836: 1f0e 613e                              |016b: check-cast v14, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57b83a: 380e 0700                              |016d: if-eqz v14, 0174 // +0007
+57b83e: 6e20 c8a5 be00                         |016f: invoke-virtual {v14, v11}, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.applyToView:(Landroid/view/View;)V // method@a5c8
+57b844: 5cec d3b7                              |0172: iput-boolean v12, v14, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.qsExpansionTransitioning:Z // field@b7d3
+57b848: d80a 0a01                              |0174: add-int/lit8 v10, v10, #int 1 // #01
+57b84c: 28e7                                   |0176: goto 015d // -0019
+57b84e: 0e00                                   |0177: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #5              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onMeasure'
+      type          : '(II)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 16
+      ins           : 3
+      outs          : 4
+      insns size    : 244 16-bit code units
+57b850:                                        |[57b850] com.android.systemui.statusbar.phone.StatusIconContainer.onMeasure:(II)V
+57b860: 54d0 deb7                              |0000: iget-object v0, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mMeasureViews:Ljava/util/ArrayList; // field@b7de
+57b864: 6e10 ccd5 0000                         |0002: invoke-virtual {v0}, Ljava/util/ArrayList;.clear:()V // method@d5cc
+57b86a: 7110 9f10 0e00                         |0005: invoke-static {v14}, Landroid/view/View$MeasureSpec;.getMode:(I)I // method@109f
+57b870: 0a00                                   |0008: move-result v0
+57b872: 7110 a010 0e00                         |0009: invoke-static {v14}, Landroid/view/View$MeasureSpec;.getSize:(I)I // method@10a0
+57b878: 0a0e                                   |000c: move-result v14
+57b87a: 6e10 1715 0d00                         |000d: invoke-virtual {v13}, Landroid/widget/LinearLayout;.getChildCount:()I // method@1517
+57b880: 0a01                                   |0010: move-result v1
+57b882: 1202                                   |0011: const/4 v2, #int 0 // #0
+57b884: 0123                                   |0012: move v3, v2
+57b886: 3513 2a00                              |0013: if-ge v3, v1, 003d // +002a
+57b88a: 6e20 1615 3d00                         |0015: invoke-virtual {v13, v3}, Landroid/widget/LinearLayout;.getChildAt:(I)Landroid/view/View; // method@1516
+57b890: 0c04                                   |0018: move-result-object v4
+57b892: 1f04 0b34                              |0019: check-cast v4, Lcom/android/systemui/statusbar/StatusIconDisplayable; // type@340b
+57b896: 7210 9b88 0400                         |001b: invoke-interface {v4}, Lcom/android/systemui/statusbar/StatusIconDisplayable;.isIconVisible:()Z // method@889b
+57b89c: 0a05                                   |001e: move-result v5
+57b89e: 3805 1b00                              |001f: if-eqz v5, 003a // +001b
+57b8a2: 7210 9a88 0400                         |0021: invoke-interface {v4}, Lcom/android/systemui/statusbar/StatusIconDisplayable;.isIconBlocked:()Z // method@889a
+57b8a8: 0a05                                   |0024: move-result v5
+57b8aa: 3905 1500                              |0025: if-nez v5, 003a // +0015
+57b8ae: 54d5 dcb7                              |0027: iget-object v5, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIgnoredSlots:Ljava/util/Set; // field@b7dc
+57b8b2: 7210 9888 0400                         |0029: invoke-interface {v4}, Lcom/android/systemui/statusbar/StatusIconDisplayable;.getSlot:()Ljava/lang/String; // method@8898
+57b8b8: 0c06                                   |002c: move-result-object v6
+57b8ba: 7220 cbd6 6500                         |002d: invoke-interface {v5, v6}, Ljava/util/Set;.contains:(Ljava/lang/Object;)Z // method@d6cb
+57b8c0: 0a05                                   |0030: move-result v5
+57b8c2: 3905 0900                              |0031: if-nez v5, 003a // +0009
+57b8c6: 54d5 deb7                              |0033: iget-object v5, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mMeasureViews:Ljava/util/ArrayList; // field@b7de
+57b8ca: 1f04 fa03                              |0035: check-cast v4, Landroid/view/View; // type@03fa
+57b8ce: 6e20 cad5 4500                         |0037: invoke-virtual {v5, v4}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@d5ca
+57b8d4: d803 0301                              |003a: add-int/lit8 v3, v3, #int 1 // #01
+57b8d8: 28d7                                   |003c: goto 0013 // -0029
+57b8da: 54d1 deb7                              |003d: iget-object v1, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mMeasureViews:Ljava/util/ArrayList; // field@b7de
+57b8de: 6e10 dbd5 0100                         |003f: invoke-virtual {v1}, Ljava/util/ArrayList;.size:()I // method@d5db
+57b8e4: 0a01                                   |0042: move-result v1
+57b8e6: 1273                                   |0043: const/4 v3, #int 7 // #7
+57b8e8: 3631 0400                              |0044: if-gt v1, v3, 0048 // +0004
+57b8ec: 0134                                   |0046: move v4, v3
+57b8ee: 2802                                   |0047: goto 0049 // +0002
+57b8f0: 1264                                   |0048: const/4 v4, #int 6 // #6
+57b8f2: 52d5 bf01                              |0049: iget v5, v13, Landroid/widget/LinearLayout;.mPaddingLeft:I // field@01bf
+57b8f6: 52d6 c001                              |004b: iget v6, v13, Landroid/widget/LinearLayout;.mPaddingRight:I // field@01c0
+57b8fa: b065                                   |004d: add-int/2addr v5, v6
+57b8fc: 7120 a110 2e00                         |004e: invoke-static {v14, v2}, Landroid/view/View$MeasureSpec;.makeMeasureSpec:(II)I // method@10a1
+57b902: 0a06                                   |0051: move-result v6
+57b904: 55d7 e0b7                              |0052: iget-boolean v7, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mShouldRestrictIcons:Z // field@b7e0
+57b908: 1218                                   |0054: const/4 v8, #int 1 // #1
+57b90a: 3807 0600                              |0055: if-eqz v7, 005b // +0006
+57b90e: 3731 0400                              |0057: if-le v1, v3, 005b // +0004
+57b912: 0183                                   |0059: move v3, v8
+57b914: 2802                                   |005a: goto 005c // +0002
+57b916: 0123                                   |005b: move v3, v2
+57b918: 5cd3 dfb7                              |005c: iput-boolean v3, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mNeedsUnderflow:Z // field@b7df
+57b91c: 0123                                   |005e: move v3, v2
+57b91e: 0187                                   |005f: move v7, v8
+57b920: 3513 4a00                              |0060: if-ge v3, v1, 00aa // +004a
+57b924: 54d9 deb7                              |0062: iget-object v9, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mMeasureViews:Ljava/util/ArrayList; // field@b7de
+57b928: 910a 0103                              |0064: sub-int v10, v1, v3
+57b92c: b18a                                   |0066: sub-int/2addr v10, v8
+57b92e: 6e20 d2d5 a900                         |0067: invoke-virtual {v9, v10}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+57b934: 0c09                                   |006a: move-result-object v9
+57b936: 1f09 fa03                              |006b: check-cast v9, Landroid/view/View; // type@03fa
+57b93a: 6e40 3315 9df6                         |006d: invoke-virtual {v13, v9, v6, v15}, Landroid/widget/LinearLayout;.measureChild:(Landroid/view/View;II)V // method@1533
+57b940: d80a 01ff                              |0070: add-int/lit8 v10, v1, #int -1 // #ff
+57b944: 33a3 0400                              |0072: if-ne v3, v10, 0076 // +0004
+57b948: 012a                                   |0074: move v10, v2
+57b94a: 2803                                   |0075: goto 0078 // +0003
+57b94c: 52da dbb7                              |0076: iget v10, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconSpacing:I // field@b7db
+57b950: 55db e0b7                              |0078: iget-boolean v11, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mShouldRestrictIcons:Z // field@b7e0
+57b954: 380b 1f00                              |007a: if-eqz v11, 0099 // +001f
+57b958: 3543 1600                              |007c: if-ge v3, v4, 0092 // +0016
+57b95c: 3807 1400                              |007e: if-eqz v7, 0092 // +0014
+57b960: 6e10 d710 0900                         |0080: invoke-virtual {v9}, Landroid/view/View;.getMeasuredWidth:()I // method@10d7
+57b966: 0a0b                                   |0083: move-result v11
+57b968: 6e10 de10 0900                         |0084: invoke-virtual {v9}, Landroid/view/View;.getPaddingStart:()I // method@10de
+57b96e: 0a0c                                   |0087: move-result v12
+57b970: b0bc                                   |0088: add-int/2addr v12, v11
+57b972: 6e10 db10 0900                         |0089: invoke-virtual {v9}, Landroid/view/View;.getPaddingEnd:()I // method@10db
+57b978: 0a09                                   |008c: move-result v9
+57b97a: b0c9                                   |008d: add-int/2addr v9, v12
+57b97c: b0a9                                   |008e: add-int/2addr v9, v10
+57b97e: b059                                   |008f: add-int/2addr v9, v5
+57b980: 0195                                   |0090: move v5, v9
+57b982: 2816                                   |0091: goto 00a7 // +0016
+57b984: 3807 1500                              |0092: if-eqz v7, 00a7 // +0015
+57b988: 52d7 e3b7                              |0094: iget v7, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowWidth:I // field@b7e3
+57b98c: b075                                   |0096: add-int/2addr v5, v7
+57b98e: 0127                                   |0097: move v7, v2
+57b990: 280f                                   |0098: goto 00a7 // +000f
+57b992: 6e10 d710 0900                         |0099: invoke-virtual {v9}, Landroid/view/View;.getMeasuredWidth:()I // method@10d7
+57b998: 0a0b                                   |009c: move-result v11
+57b99a: 6e10 de10 0900                         |009d: invoke-virtual {v9}, Landroid/view/View;.getPaddingStart:()I // method@10de
+57b9a0: 0a0c                                   |00a0: move-result v12
+57b9a2: b0bc                                   |00a1: add-int/2addr v12, v11
+57b9a4: 6e10 db10 0900                         |00a2: invoke-virtual {v9}, Landroid/view/View;.getPaddingEnd:()I // method@10db
+57b9aa: 0a09                                   |00a5: move-result v9
+57b9ac: 28e7                                   |00a6: goto 008d // -0019
+57b9ae: d803 0301                              |00a7: add-int/lit8 v3, v3, #int 1 // #01
+57b9b2: 28b7                                   |00a9: goto 0060 // -0049
+57b9b4: 1501 0040                              |00aa: const/high16 v1, #int 1073741824 // #4000
+57b9b8: 3310 0b00                              |00ac: if-ne v0, v1, 00b7 // +000b
+57b9bc: 55d0 dfb7                              |00ae: iget-boolean v0, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mNeedsUnderflow:Z // field@b7df
+57b9c0: 3900 1100                              |00b0: if-nez v0, 00c1 // +0011
+57b9c4: 37e5 0f00                              |00b2: if-le v5, v14, 00c1 // +000f
+57b9c8: 5cd8 dfb7                              |00b4: iput-boolean v8, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mNeedsUnderflow:Z // field@b7df
+57b9cc: 280b                                   |00b6: goto 00c1 // +000b
+57b9ce: 1503 0080                              |00b7: const/high16 v3, #int -2147483648 // #8000
+57b9d2: 3330 0700                              |00b9: if-ne v0, v3, 00c0 // +0007
+57b9d6: 37e5 0500                              |00bb: if-le v5, v14, 00c0 // +0005
+57b9da: 5cd8 dfb7                              |00bd: iput-boolean v8, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mNeedsUnderflow:Z // field@b7df
+57b9de: 2802                                   |00bf: goto 00c1 // +0002
+57b9e0: 015e                                   |00c0: move v14, v5
+57b9e2: 54d0 deb7                              |00c1: iget-object v0, v13, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mMeasureViews:Ljava/util/ArrayList; // field@b7de
+57b9e6: 7110 9f10 0f00                         |00c3: invoke-static {v15}, Landroid/view/View$MeasureSpec;.getMode:(I)I // method@109f
+57b9ec: 0a03                                   |00c6: move-result v3
+57b9ee: 3313 0700                              |00c7: if-ne v3, v1, 00ce // +0007
+57b9f2: 7110 a010 0f00                         |00c9: invoke-static {v15}, Landroid/view/View$MeasureSpec;.getSize:(I)I // method@10a0
+57b9f8: 0a0f                                   |00cc: move-result v15
+57b9fa: 2823                                   |00cd: goto 00f0 // +0023
+57b9fc: 6e10 dbd5 0000                         |00ce: invoke-virtual {v0}, Ljava/util/ArrayList;.size:()I // method@d5db
+57ba02: 0a0f                                   |00d1: move-result v15
+57ba04: 0121                                   |00d2: move v1, v2
+57ba06: 35f1 1300                              |00d3: if-ge v1, v15, 00e6 // +0013
+57ba0a: 6e20 d2d5 1000                         |00d5: invoke-virtual {v0, v1}, Ljava/util/ArrayList;.get:(I)Ljava/lang/Object; // method@d5d2
+57ba10: 0c03                                   |00d8: move-result-object v3
+57ba12: d801 0101                              |00d9: add-int/lit8 v1, v1, #int 1 // #01
+57ba16: 1f03 fa03                              |00db: check-cast v3, Landroid/view/View; // type@03fa
+57ba1a: 6e10 d510 0300                         |00dd: invoke-virtual {v3}, Landroid/view/View;.getMeasuredHeight:()I // method@10d5
+57ba20: 0a03                                   |00e0: move-result v3
+57ba22: 7120 dfd4 2300                         |00e1: invoke-static {v3, v2}, Ljava/lang/Math;.max:(II)I // method@d4df
+57ba28: 0a02                                   |00e4: move-result v2
+57ba2a: 28ee                                   |00e5: goto 00d3 // -0012
+57ba2c: 6e10 2615 0d00                         |00e6: invoke-virtual {v13}, Landroid/widget/LinearLayout;.getPaddingTop:()I // method@1526
+57ba32: 0a0f                                   |00e9: move-result v15
+57ba34: b02f                                   |00ea: add-int/2addr v15, v2
+57ba36: 6e10 2115 0d00                         |00eb: invoke-virtual {v13}, Landroid/widget/LinearLayout;.getPaddingBottom:()I // method@1521
+57ba3c: 0a00                                   |00ee: move-result v0
+57ba3e: b00f                                   |00ef: add-int/2addr v15, v0
+57ba40: 6e30 6015 ed0f                         |00f0: invoke-virtual {v13, v14, v15}, Landroid/widget/LinearLayout;.setMeasuredDimension:(II)V // method@1560
+57ba46: 0e00                                   |00f3: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #6              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onViewAdded'
+      type          : '(Landroid/view/View;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 3
+      insns size    : 27 16-bit code units
+57ba48:                                        |[57ba48] com.android.systemui.statusbar.phone.StatusIconContainer.onViewAdded:(Landroid/view/View;)V
+57ba58: 6f20 4215 2100                         |0000: invoke-super {v1, v2}, Landroid/widget/LinearLayout;.onViewAdded:(Landroid/view/View;)V // method@1542
+57ba5e: 2201 613e                              |0003: new-instance v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState; // type@3e61
+57ba62: 1200                                   |0005: const/4 v0, #int 0 // #0
+57ba64: 7020 c19e 0100                         |0006: invoke-direct {v1, v0}, Lcom/android/systemui/statusbar/notification/stack/ViewState;.<init>:(Z)V // method@9ec1
+57ba6a: 5910 d4b7                              |0009: iput v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.visibleState:I // field@b7d4
+57ba6e: 5c10 d3b7                              |000b: iput-boolean v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.qsExpansionTransitioning:Z // field@b7d3
+57ba72: 1500 80bf                              |000d: const/high16 v0, #int -1082130432 // #bf80
+57ba76: 5910 d1b7                              |000f: iput v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.distanceToViewEnd:F // field@b7d1
+57ba7a: 1210                                   |0011: const/4 v0, #int 1 // #1
+57ba7c: 5c10 d2b7                              |0012: iput-boolean v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer$StatusIconState;.justAdded:Z // field@b7d2
+57ba80: 1400 3b08 0a7f                         |0014: const v0, #float 1.83476e+38 // #7f0a083b
+57ba86: 6e30 5b11 0201                         |0017: invoke-virtual {v2, v0, v1}, Landroid/view/View;.setTag:(ILjava/lang/Object;)V // method@115b
+57ba8c: 0e00                                   |001a: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #7              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'onViewRemoved'
+      type          : '(Landroid/view/View;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 3
+      insns size    : 11 16-bit code units
+57ba90:                                        |[57ba90] com.android.systemui.statusbar.phone.StatusIconContainer.onViewRemoved:(Landroid/view/View;)V
+57baa0: 6f20 4315 2100                         |0000: invoke-super {v1, v2}, Landroid/widget/LinearLayout;.onViewRemoved:(Landroid/view/View;)V // method@1543
+57baa6: 1401 3b08 0a7f                         |0003: const v1, #float 1.83476e+38 // #7f0a083b
+57baac: 1200                                   |0006: const/4 v0, #int 0 // #0
+57baae: 6e30 5b11 1200                         |0007: invoke-virtual {v2, v1, v0}, Landroid/view/View;.setTag:(ILjava/lang/Object;)V // method@115b
+57bab4: 0e00                                   |000a: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #8              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'reloadDimens$4'
+      type          : '()V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 3
+      ins           : 1
+      outs          : 2
+      insns size    : 59 16-bit code units
+57bab8:                                        |[57bab8] com.android.systemui.statusbar.phone.StatusIconContainer.reloadDimens$4:()V
+57bac8: 6e10 2815 0200                         |0000: invoke-virtual {v2}, Landroid/widget/LinearLayout;.getResources:()Landroid/content/res/Resources; // method@1528
+57bace: 0c00                                   |0003: move-result-object v0
+57bad0: 1401 6b03 0501                         |0004: const v1, #float 2.44307e-38 // #0105036b
+57bad6: 6e20 e905 1000                         |0007: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getDimensionPixelSize:(I)I // method@05e9
+57badc: 0a00                                   |000a: move-result v0
+57bade: 5920 dab7                              |000b: iput v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconDotFrameWidth:I // field@b7da
+57bae2: 6e10 2815 0200                         |000d: invoke-virtual {v2}, Landroid/widget/LinearLayout;.getResources:()Landroid/content/res/Resources; // method@1528
+57bae8: 0c00                                   |0010: move-result-object v0
+57baea: 1401 780a 077f                         |0011: const v1, #float 1.795e+38 // #7f070a78
+57baf0: 6e20 e905 1000                         |0014: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getDimensionPixelSize:(I)I // method@05e9
+57baf6: 0a00                                   |0017: move-result v0
+57baf8: 5920 d9b7                              |0018: iput v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mDotPadding:I // field@b7d9
+57bafc: 6e10 2815 0200                         |001a: invoke-virtual {v2}, Landroid/widget/LinearLayout;.getResources:()Landroid/content/res/Resources; // method@1528
+57bb02: 0c00                                   |001d: move-result-object v0
+57bb04: 1401 560c 077f                         |001e: const v1, #float 1.7951e+38 // #7f070c56
+57bb0a: 6e20 e905 1000                         |0021: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getDimensionPixelSize:(I)I // method@05e9
+57bb10: 0a00                                   |0024: move-result v0
+57bb12: 5920 dbb7                              |0025: iput v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconSpacing:I // field@b7db
+57bb16: 6e10 2815 0200                         |0027: invoke-virtual {v2}, Landroid/widget/LinearLayout;.getResources:()Landroid/content/res/Resources; // method@1528
+57bb1c: 0c00                                   |002a: move-result-object v0
+57bb1e: 1401 770a 077f                         |002b: const v1, #float 1.795e+38 // #7f070a77
+57bb24: 6e20 e905 1000                         |002e: invoke-virtual {v0, v1}, Landroid/content/res/Resources;.getDimensionPixelSize:(I)I // method@05e9
+57bb2a: 0a00                                   |0031: move-result v0
+57bb2c: da00 0002                              |0032: mul-int/lit8 v0, v0, #int 2 // #02
+57bb30: 5920 e1b7                              |0034: iput v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mStaticDotDiameter:I // field@b7e1
+57bb34: 5220 dab7                              |0036: iget v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIconDotFrameWidth:I // field@b7da
+57bb38: 5920 e3b7                              |0038: iput v0, v2, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mUnderflowWidth:I // field@b7e3
+57bb3c: 0e00                                   |003a: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+    #9              : (in Lcom/android/systemui/statusbar/phone/StatusIconContainer;)
+      name          : 'removeIgnoredSlot'
+      type          : '(Ljava/lang/String;)V'
+      access        : 0x0011 (PUBLIC FINAL)
+      code          -
+      registers     : 3
+      ins           : 2
+      outs          : 2
+      insns size    : 12 16-bit code units
+57bb40:                                        |[57bb40] com.android.systemui.statusbar.phone.StatusIconContainer.removeIgnoredSlot:(Ljava/lang/String;)V
+57bb50: 5410 dcb7                              |0000: iget-object v0, v1, Lcom/android/systemui/statusbar/phone/StatusIconContainer;.mIgnoredSlots:Ljava/util/Set; // field@b7dc
+57bb54: 7220 d3d6 2000                         |0002: invoke-interface {v0, v2}, Ljava/util/Set;.remove:(Ljava/lang/Object;)Z // method@d6d3
+57bb5a: 0a02                                   |0005: move-result v2
+57bb5c: 3802 0500                              |0006: if-eqz v2, 000b // +0005
+57bb60: 6e10 4f15 0100                         |0008: invoke-virtual {v1}, Landroid/widget/LinearLayout;.requestLayout:()V // method@154f
+57bb66: 0e00                                   |000b: return-void
+      catches       : (none)
+      positions     :
+      locals        :
+
+  source_file_idx   : 46797 (go/retraceme 730117cc0386cc2d7fc4302a1e4b05da9598a00a6a6040a3eb69aec8b8baa50d)
+

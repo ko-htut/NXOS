@@ -1,0 +1,911 @@
+{
+  "created_at_utc": "2026-11-16T07:11:25.676235+00:00",
+  "scope": "Android15/17 temporaryDSU plans, primary source checks and live diagnostic evidence; large OS payloads excluded",
+  "files": [
+    {
+      "path": "outputs/nx1-android17-dsu-result.json",
+      "bytes": 3494,
+      "SHA256": "a916c48453e122dbface9c479ac56c34144a4b03876b741e78b79833a0a58aad"
+    },
+    {
+      "path": "outputs/nx1-dsu-trial-status.json",
+      "bytes": 3494,
+      "SHA256": "a916c48453e122dbface9c479ac56c34144a4b03876b741e78b79833a0a58aad"
+    },
+    {
+      "path": "work/dsu-android17/ZIP-device-SHA256.json",
+      "bytes": 280,
+      "SHA256": "32568e3b54b6c2f28833d9c6bfe532b060f49790eeed1c56cbec92fc7c2b84f7"
+    },
+    {
+      "path": "work/dsu-android17/ZIP-push-result.json",
+      "bytes": 370,
+      "SHA256": "e3a95b1255a69bad2b2615f717381acefd047ad5fc8217615518363745bb49c0"
+    },
+    {
+      "path": "work/dsu-android17/boot-observer.jsonl",
+      "bytes": 3439,
+      "SHA256": "0f1073482760f3e1056b16128ac49b572a9c07fc737099333a9830312497340a"
+    },
+    {
+      "path": "work/dsu-android17/boot-plan.json",
+      "bytes": 452,
+      "SHA256": "6f1cabf558409d7d4811c7e483d57c78ab0a82881b4974e0f0ee6800168ab3d7"
+    },
+    {
+      "path": "work/dsu-android17/boot-request-result.json",
+      "bytes": 647,
+      "SHA256": "9769e9baae7c02655d5d8951c70defed55ceab11352a3f976bbb21ae37aa82c4"
+    },
+    {
+      "path": "work/dsu-android17/camera-launch.json",
+      "bytes": 523,
+      "SHA256": "06a1ac7edad3877469eff7a67a50533b2df06313bae6fea739c625ea88a5bba6"
+    },
+    {
+      "path": "work/dsu-android17/camera-screen.png",
+      "bytes": 437815,
+      "SHA256": "3bf18458aa84031f2cde83f333b78c59eb205c0f045e4d041c9c1336c6632071"
+    },
+    {
+      "path": "work/dsu-android17/camera-smoke-result.json",
+      "bytes": 160257,
+      "SHA256": "7f05dbd553cf93d3b341dcfc063682b138357e0bab101bc49c3af04f4dde5265"
+    },
+    {
+      "path": "work/dsu-android17/camera-ui.xml",
+      "bytes": 10082,
+      "SHA256": "7abb9aeaed82c039ea602613fb54fdb365372382bfa0f24c3d38d43a3d2940aa"
+    },
+    {
+      "path": "work/dsu-android17/candidate.json",
+      "bytes": 592,
+      "SHA256": "f0fc7a424c266ca5e01516a6805b5de9c7dcfb7cb642d4ed3f55dd3c2fe352f3"
+    },
+    {
+      "path": "work/dsu-android17/download-headers.txt",
+      "bytes": 595,
+      "SHA256": "40bc2074c4c3d4c30046d53894ee0570d565aa925f8b475bdf1df619e65695bd"
+    },
+    {
+      "path": "work/dsu-android17/first-reachable-screen.png",
+      "bytes": 78874,
+      "SHA256": "b95f87590f8137325120cb7892f12fee8bde89879cae6184d619823c7dc24748"
+    },
+    {
+      "path": "work/dsu-android17/guest-build.prop",
+      "bytes": 5650,
+      "SHA256": "6f84089e35e93e4e09db758ac0f0f6d0f2e1842043ed0db6c51831261f3ffe35"
+    },
+    {
+      "path": "work/dsu-android17/guest-home-final.png",
+      "bytes": 503631,
+      "SHA256": "d2e1f3b0cf174ba1ec7d1d601f431ea0e41850077703c4602eb95d979424b318"
+    },
+    {
+      "path": "work/dsu-android17/guest-runtime-diagnostics.json",
+      "bytes": 248071,
+      "SHA256": "ba247dbb4d916f548540f270f97f8c8c030a2e58cd65420251857a5d50dc75cc"
+    },
+    {
+      "path": "work/dsu-android17/guest-wireless-connection.json",
+      "bytes": 467,
+      "SHA256": "555fd3081074cb9cadaca03aebb9242f70c32a0c72f580fd97f4ac5e61fbd225"
+    },
+    {
+      "path": "work/dsu-android17/host-connection-for17.json",
+      "bytes": 1405,
+      "SHA256": "2f89738ca79e7ad4bb5f2f0b56980056b8a955eb9a8178f0755ec76b88b95cfc"
+    },
+    {
+      "path": "work/dsu-android17/host-tls-port-observer.json",
+      "bytes": 993,
+      "SHA256": "2a309e612175a43629e46726fb0d0ab3fbe7bc417ce62e895f2248851649c99f"
+    },
+    {
+      "path": "work/dsu-android17/host-wireless-preflight.json",
+      "bytes": 1193,
+      "SHA256": "7cf5537d0b440763a7e524ee6a7b72d3e48272e7748962e6c29cb748065c1815"
+    },
+    {
+      "path": "work/dsu-android17/independent-runtime-review.json",
+      "bytes": 2660,
+      "SHA256": "995588fa7d18c0c974e31326c6bf8b131cffd79ab8f771ed4a7cc16a17a903f1"
+    },
+    {
+      "path": "work/dsu-android17/inspect_guest.py",
+      "bytes": 3400,
+      "SHA256": "986768b78ed9723f13ad78b1dba59c805a91e4c06b79cd399f1d7b0fcb52eda3"
+    },
+    {
+      "path": "work/dsu-android17/install-complete.json",
+      "bytes": 5397,
+      "SHA256": "762f3a0d4e7834c8370bb73bff6f49e36d9ebff6871067cd9d7353f3911c6964"
+    },
+    {
+      "path": "work/dsu-android17/install-launch-result.json",
+      "bytes": 370,
+      "SHA256": "b310a9154eefc16a158d9bdef35ec6888a8a124145f16dd6b284a66f7d4cbcde"
+    },
+    {
+      "path": "work/dsu-android17/install-monitor.jsonl",
+      "bytes": 10365,
+      "SHA256": "fabd8e6100b9134ed5fd3dd9e3cfe1297fa3af4afe0f4e7d3f8986d94cce5a8e"
+    },
+    {
+      "path": "work/dsu-android17/install-plan.json",
+      "bytes": 955,
+      "SHA256": "90685cfdbacb304332b980089a64b6d6d6c21664795085ff8528f0d12fdf6341"
+    },
+    {
+      "path": "work/dsu-android17/live-17-connection.json",
+      "bytes": 865,
+      "SHA256": "5f70b8317ad5474cfc7bf924c697d149e3de27acab3ecefc5ed719e1462b58da"
+    },
+    {
+      "path": "work/dsu-android17/live-boot-properties.json",
+      "bytes": 1109,
+      "SHA256": "713c3179bd9ad1620b40e64e13b28e43e473934bb157cbf0871e0adff0e191c6"
+    },
+    {
+      "path": "work/dsu-android17/logcat-after-camera.txt",
+      "bytes": 3574290,
+      "SHA256": "d1c587cb18b1ca3a0fac3b26d6c4a362dfe3f73c964f4c54df92cf8961e4bef0"
+    },
+    {
+      "path": "work/dsu-android17/logcat-before-17-install.txt",
+      "bytes": 2931459,
+      "SHA256": "5cef6728176e82b4e7eda86fe52f70695dfeb6592afd02ba2ae134f51265a3f6"
+    },
+    {
+      "path": "work/dsu-android17/logcat-first-reachable-boot.txt",
+      "bytes": 2837528,
+      "SHA256": "f04694f019ce1898b483c916a22108cae94164bd8f1eaf62bee7be52d76ed12a"
+    },
+    {
+      "path": "work/dsu-android17/normal-ADB-connection-and-cleanup.json",
+      "bytes": 695,
+      "SHA256": "20fddcc58ad89c0135ba9f2aaad50a3b792caed1a84b7755dc88c4e8b9bf1530"
+    },
+    {
+      "path": "work/dsu-android17/post-camera-stability.json",
+      "bytes": 810,
+      "SHA256": "1da23fa33d8bb2b510b4ea051e81103b0685ba5adcee4b1e654c8be1d41f7a1c"
+    },
+    {
+      "path": "work/dsu-android17/verified-package.json",
+      "bytes": 902,
+      "SHA256": "cb1a8c20aba4f3261039bb66137e89c5bde17c92427b7f87f62034df384f0f51"
+    },
+    {
+      "path": "work/dsu-image-inspection/android17/guest17-build-and-avb-inspection.json",
+      "bytes": 7911,
+      "SHA256": "701db6daf5c569b5f5911a18b4560739d77fb2d26cf4bf60dd4f1099518402dc"
+    },
+    {
+      "path": "work/dsu-image-inspection/guest-avb-self-signature.json",
+      "bytes": 877,
+      "SHA256": "5fbdb0f32b2af939a0a9cfbe1ae0711a59387a21943878692a9c1643d77c70ee"
+    },
+    {
+      "path": "work/dsu-image-inspection/guest-build-inspection.json",
+      "bytes": 2691,
+      "SHA256": "b18ccfd40d7f84ed2ea6f7dedbbf6ee27f4b11af70a3f9d479ff5541e0d13cc5"
+    },
+    {
+      "path": "work/dsu-image-inspection/guest-build.prop",
+      "bytes": 5044,
+      "SHA256": "307fc22e3d952d41c0d73b273f4c628ddc4dd8cf446ff63507048f374e2b872c"
+    },
+    {
+      "path": "work/dsu-primary/AndroidManifest.xml",
+      "bytes": 2463,
+      "SHA256": "0ef60473554552863b614cad8ed640d8cbef6906ed3c85af50c12dca772cc1d8"
+    },
+    {
+      "path": "work/dsu-primary/DynamicSystemClient.java",
+      "bytes": 16320,
+      "SHA256": "e2fb5f865d52e430161ee459ebb26355d1ae59a4cda749981cf8ad5a1c4ed492"
+    },
+    {
+      "path": "work/dsu-primary/DynamicSystemInstallationService.java",
+      "bytes": 28843,
+      "SHA256": "54bf10871c3f46085a9295a21f4d280280aa718f65f36e77822addf200337ad7"
+    },
+    {
+      "path": "work/dsu-primary/DynamicSystemService.java",
+      "bytes": 10224,
+      "SHA256": "086464a69e49e2155fcb01ef2f2f9c774478ee2c7a9640eeb718c3f6f5349e2c"
+    },
+    {
+      "path": "work/dsu-primary/EventLogTags.logtags",
+      "bytes": 404,
+      "SHA256": "057a5bf7680c9fc44c3e302da35d5610c11477af6e36a9c574b604f6d7bbc218"
+    },
+    {
+      "path": "work/dsu-primary/IGsiService.aidl",
+      "bytes": 8226,
+      "SHA256": "27e64d36ddb73c5908066c932aa36c2f447ddfff637df9ef3778261d3161b604"
+    },
+    {
+      "path": "work/dsu-primary/InstallationAsyncTask.java",
+      "bytes": 29042,
+      "SHA256": "3224b7da422ac5f97b2aeda9635cae6a38f2b44ea7ec8f25a43ec725420ed9cc"
+    },
+    {
+      "path": "work/dsu-primary/Shell.AndroidManifest.xml",
+      "bytes": 62500,
+      "SHA256": "270eb225c4cfbde73a45f13db7b48d710ac7e2875f534299811a0119d1a4283a"
+    },
+    {
+      "path": "work/dsu-primary/StockDynamicSystemInstallationService.dexdump.txt",
+      "bytes": 425005,
+      "SHA256": "4dbf7eb6eb6fa81237dbb5193ca05117f82e712d7387770442574b1cea8c5f9b"
+    },
+    {
+      "path": "work/dsu-primary/VerificationActivity.java",
+      "bytes": 4253,
+      "SHA256": "60e53472abb939578e9d7fabcdfca06a45e1cdb91c444c4815e8148fa02b757f"
+    },
+    {
+      "path": "work/dsu-primary/android17/gsi-src.json",
+      "bytes": 508,
+      "SHA256": "0a1970abfceb6bf3962177881b255e6af9d4f43903aac3ba9aef2c1e5b4a2d09"
+    },
+    {
+      "path": "work/dsu-primary/android17/recommended-stable17.json",
+      "bytes": 2331,
+      "SHA256": "d17370d9969eae27d75288d708e81c17f392a14dc32884730e61092930693b9f"
+    },
+    {
+      "path": "work/dsu-primary/android17/releases.html",
+      "bytes": 1612873,
+      "SHA256": "00b28c415cbe5fee28b3d968a597f14476b6da6eea06d72d6ba89b81b59ec676"
+    },
+    {
+      "path": "work/dsu-primary/android17/stable17-head.json",
+      "bytes": 1087,
+      "SHA256": "93a36693e760c464cbb6cc8a121994e9242499dc1e272fb29c548e2057008e7e"
+    },
+    {
+      "path": "work/dsu-primary/android17/stable17-release-section.html",
+      "bytes": 74813,
+      "SHA256": "9b65b29c9f08c0f60cc78c40ca380b48d23b16ff8594051f49ae49885edf94fd"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-android17-stable-review.json",
+      "bytes": 2769,
+      "SHA256": "2616c62f9f519c845f2c1977b8b5810a3a81ef0bff6baeac019a276083b81b2c"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-cinnamonbun-gsi-dsc.json",
+      "bytes": 1619,
+      "SHA256": "4497c6be7b04a31b5eae4eedd0957d9c83e4d0fa3d7afd5a50a7e03dd811d3a8"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-cinnamonbun-metadata-provenance.json",
+      "bytes": 2335,
+      "SHA256": "ee1df90fa0c9f71a4c516f02473fac3ff8a801d247dc25ec226ee1a492dcea4d"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-dsu-root-provenance.json",
+      "bytes": 947,
+      "SHA256": "62d58d396d2295e4c6d8f4be5081438917849b4aa50c68631882134db73496e4"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-live-google-dsu-root.json",
+      "bytes": 508,
+      "SHA256": "0a1970abfceb6bf3962177881b255e6af9d4f43903aac3ba9aef2c1e5b4a2d09"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-official-gsi-release-page.html",
+      "bytes": 1612873,
+      "SHA256": "9950fe5e6df253803b5bb63d848e74c073efcde697c342808a4d1866e9f36bef"
+    },
+    {
+      "path": "work/dsu-primary/android17-childonly/child-official-release-page-provenance.json",
+      "bytes": 2273,
+      "SHA256": "efb55b650246527237210db6bbd047925ee6ea157bf756cb7acf45362c97b6d4"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/android17-cross-major-review.json",
+      "bytes": 4872,
+      "SHA256": "089176a73d09fb28e480c3dc05e69979994b0e0f120c3c6c524d9ae85c01ad20"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/build-target-product-aosp_arm64.mk",
+      "bytes": 2552,
+      "SHA256": "1ff2a8df492a8806a773b2ffc307a2d2ace3f18105070527db0b09717b6ad073"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/build-target-product-generic_system.mk",
+      "bytes": 4315,
+      "SHA256": "dde2b17c455668de2f884e96df9bccabaac0233fd0d94c43f2412f0b1cecb179"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/build-target-product-gsi_release.mk",
+      "bytes": 3987,
+      "SHA256": "303e872423f53fe4d921c648556e2662c3e673fe3cdcd396c58205d3bfbff725"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-exact-path-listing.stderr.txt",
+      "bytes": 0,
+      "SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-exact-path-listing.txt",
+      "bytes": 2442,
+      "SHA256": "560f8ba23bc9a12454efa45f07203652259194b0d42a00220e7aa4a946396d34"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-kernel-config-comparison.json",
+      "bytes": 4459,
+      "SHA256": "52bde6d429f489f42070be33001888487cf33240903dca3e48ed2691cd015d4c"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-presence-audit.json",
+      "bytes": 5099,
+      "SHA256": "63cfe5c50a73c21b6b8fc896cc7de6226a16f8bb65448ac1f6b2373985bb072c"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-system-etc-selinux-mapping-202404.cil",
+      "bytes": 167343,
+      "SHA256": "af4552504d575dcbf1f710f434106bf1cc6af047d214fe1845f563a20bffcc5e"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-system-etc-selinux-mapping-202404.compat.cil",
+      "bytes": 746,
+      "SHA256": "08fd45c5c4a009df2757af7c128f396a47280fe37d4fe13d88fc9ce51ad51b2b"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-system-etc-selinux-plat_sepolicy_and_mapping.sha256",
+      "bytes": 65,
+      "SHA256": "df3522a9b1a43d3ee2810f1b697f272a776623353f768e2d5003d747bd63305e"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-system-etc-vintf-compatibility_matrix.202404.xml",
+      "bytes": 59653,
+      "SHA256": "cff153e45015e57e115c0f8fa48a777d360db356a4cca5f79c9956dd1dc265d8"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/candidate17-system-etc-vintf-manifest.xml",
+      "bytes": 1424,
+      "SHA256": "ce58a5b7357660a7b4e168c8f2d8c0871e4b5108601315c45860d73d2986249d"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/interfaces-compatibility_matrices-Android.bp",
+      "bytes": 4663,
+      "SHA256": "f70b9dfae474513e87cb0060f216598438b5f23be2951ee3db03390f45752f4b"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/interfaces-compatibility_matrices-compatibility_matrix.202404.xml",
+      "bytes": 21346,
+      "SHA256": "ce02e4a009dd4c82dbc82fe96967edfa3d4186e3973348be32c8c62da5e990eb"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/kernel-configs-v-android-6.6-Android.bp",
+      "bytes": 867,
+      "SHA256": "bdc48b64a79c86bb31b34b4bfa40d61e393e7317292eec68deb2893d29d77e64"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/kernel-configs-v-android-6.6-android-base-conditional.xml",
+      "bytes": 4669,
+      "SHA256": "1ced5159f253be12dc723b4522b857e42e53f13d5df3867fecad6ad0bfc0f090"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/kernel-configs-v-android-6.6-android-base.config",
+      "bytes": 6284,
+      "SHA256": "97c6974716e9af832be3c69a2b568ddb5420891e59ef3e8bfea767537d521a60"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/libvintf-KernelInfo.cpp",
+      "bytes": 11489,
+      "SHA256": "29be0458d9cb8a772ed946e90279a98f7d4adf7981bddebb29c7b22fcd662143"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/libvintf-include-vintf-Level.h",
+      "bytes": 2318,
+      "SHA256": "793c5c46e7ea8955571281dbecaae15572888741cebd754170844bb2ee563db9"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/pinned-source-provenance.json",
+      "bytes": 5433,
+      "SHA256": "164cdf548910204d026d86f6a30e8320388a3bbd45e506396fb3aaef3a366cbf"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/retained-vendor-etc-selinux-plat_sepolicy_vers.txt",
+      "bytes": 7,
+      "SHA256": "eeca818079e5046c4dac8c144e375a211c660816162dff7596765a5b06427050"
+    },
+    {
+      "path": "work/dsu-primary/android17-compatibility/retained-vendor-etc-vintf-manifest.xml",
+      "bytes": 8816,
+      "SHA256": "4c6bd1c53878a76181e198b23259ad26b291d82235acb28b1c6f8d34ab8ee388"
+    },
+    {
+      "path": "work/dsu-primary/bp1a-official-head.json",
+      "bytes": 856,
+      "SHA256": "bbdc13ea650d5af477736bf61478b83493c05e36a6e4992e8b706a8b7e900621"
+    },
+    {
+      "path": "work/dsu-primary/child-baklava-gsi-dsc.json",
+      "bytes": 1627,
+      "SHA256": "410cc47372812734694fdfcd10d92030ac95fad4eda3283619a01162cd7d3319"
+    },
+    {
+      "path": "work/dsu-primary/child-google-gsi-comparison.json",
+      "bytes": 3396,
+      "SHA256": "2750cf3debfc3afb771f09a5cf82c81eb720ff107e17fbaf656ad69aa736e120"
+    },
+    {
+      "path": "work/dsu-primary/child-vic-gsi-dsc.json",
+      "bytes": 1611,
+      "SHA256": "ae0b61eb52f34659ce5545967f748551046c2a497ec6ce4770145dadf288c3db"
+    },
+    {
+      "path": "work/dsu-primary/dsu-command-plan.json",
+      "bytes": 10926,
+      "SHA256": "ff7a299724e1e40471806efd9985bca1950d554d96187b1401eacce50cf7111c"
+    },
+    {
+      "path": "work/dsu-primary/fastboot-gsi-source-provenance.json",
+      "bytes": 3626,
+      "SHA256": "f496b8b6090d9f9337b88bc0a3a317adea6b3f7fe11043331e730342a5107e33"
+    },
+    {
+      "path": "work/dsu-primary/fastbootd-gsi-disable-review.json",
+      "bytes": 3116,
+      "SHA256": "09ad808905b17f751924d974deb5e198811201f33c702d82a150f5b47fb8f977"
+    },
+    {
+      "path": "work/dsu-primary/file_paths.h",
+      "bytes": 1459,
+      "SHA256": "e180125dd38ae1909b241fe095086899b72fea00d482ef116eabe676b47b9e1c"
+    },
+    {
+      "path": "work/dsu-primary/framework.AndroidManifest.xml",
+      "bytes": 478281,
+      "SHA256": "c66715acdf5029b617b34263b348e88cc616ac331e3e61a57efd4c73982e02fe"
+    },
+    {
+      "path": "work/dsu-primary/google-baklava.json",
+      "bytes": 1627,
+      "SHA256": "410cc47372812734694fdfcd10d92030ac95fad4eda3283619a01162cd7d3319"
+    },
+    {
+      "path": "work/dsu-primary/google-root.json",
+      "bytes": 508,
+      "SHA256": "0a1970abfceb6bf3962177881b255e6af9d4f43903aac3ba9aef2c1e5b4a2d09"
+    },
+    {
+      "path": "work/dsu-primary/google-vic.json",
+      "bytes": 1611,
+      "SHA256": "ae0b61eb52f34659ce5545967f748551046c2a497ec6ce4770145dadf288c3db"
+    },
+    {
+      "path": "work/dsu-primary/gsi_service.cpp",
+      "bytes": 42602,
+      "SHA256": "b938b9fcffb6166ec7ea0d85de10711dc8de14f1ab57836c5cc561c50c4f94a8"
+    },
+    {
+      "path": "work/dsu-primary/gsi_service.h",
+      "bytes": 5475,
+      "SHA256": "8a759197986901cb9766ed89ab1bcf68d466c78028b1106afba21057fe3be1c4"
+    },
+    {
+      "path": "work/dsu-primary/gsi_tool.cpp",
+      "bytes": 26302,
+      "SHA256": "ff7ff7ee363da3ed256fcd1b1df94bb72f0f121bf5caa4a2104f4f6297c02c6d"
+    },
+    {
+      "path": "work/dsu-primary/libgsi.cpp",
+      "bytes": 3864,
+      "SHA256": "a5e115a5ae78948c6d612c986ad397c7c70017b6066779433eb5a0281cbf6276"
+    },
+    {
+      "path": "work/dsu-primary/libgsi.h",
+      "bytes": 4020,
+      "SHA256": "5bee82f8e4773494fd5243bb870d9f9f8993336d909df1e013dd5deef5f201a1"
+    },
+    {
+      "path": "work/dsu-primary/libgsi_private.h",
+      "bytes": 1010,
+      "SHA256": "e510808778d5a6e26fd765c2b9d86ffd1affbd8188525c289414bbf26b54eb30"
+    },
+    {
+      "path": "work/dsu-primary/official-candidate-network-evidence.json",
+      "bytes": 6086,
+      "SHA256": "76a2d294f70df97aa6774640749747f5c27e1de69b5295bf628ec69114689f5a"
+    },
+    {
+      "path": "work/dsu-primary/recommended-candidate.json",
+      "bytes": 1887,
+      "SHA256": "b2a4e5a0f3ffeb6b0914589356fab4b1a883e4c9ee9bd4a43d88070a3a423310"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/audit-index.json",
+      "bytes": 1812,
+      "SHA256": "b8e39d7329e5281d62d042a85b2774a1b8e0395ef8c35c4cc04b58ada371a6f9"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/child-first-stage-analysis.json",
+      "bytes": 2613,
+      "SHA256": "99810da19ef20a6684d1091e6c48ecd8c343ad0c268cca1c158ed34835eaf47a"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/child-rollback-first_stage_init.cpp",
+      "bytes": 21093,
+      "SHA256": "fc3715048505b96e82c0868985b158f773dbe46973cbc35b7a21d9a3c7b98b57"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/child-rollback-first_stage_mount.cpp",
+      "bytes": 32867,
+      "SHA256": "af34ab50c367c5d5d9a006f00ab674135c7e7400b00fdcf152a83c13585a7719"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/child-rollback-libgsi.cpp",
+      "bytes": 3864,
+      "SHA256": "a5e115a5ae78948c6d612c986ad397c7c70017b6066779433eb5a0281cbf6276"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/child-rollback-source-provenance.json",
+      "bytes": 961,
+      "SHA256": "b700b587a9f42cdfbb3ca5744b3555d1795aa07fd23585bd09916218c6889ca2"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/fastboot-gsi-source-provenance.json",
+      "bytes": 3626,
+      "SHA256": "f496b8b6090d9f9337b88bc0a3a317adea6b3f7fe11043331e730342a5107e33"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/fastbootd-gsi-disable-review.json",
+      "bytes": 3116,
+      "SHA256": "09ad808905b17f751924d974deb5e198811201f33c702d82a150f5b47fb8f977"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/file_paths.h",
+      "bytes": 1459,
+      "SHA256": "e180125dd38ae1909b241fe095086899b72fea00d482ef116eabe676b47b9e1c"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/libgsi.cpp",
+      "bytes": 3864,
+      "SHA256": "a5e115a5ae78948c6d612c986ad397c7c70017b6066779433eb5a0281cbf6276"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/libgsi.h",
+      "bytes": 4020,
+      "SHA256": "5bee82f8e4773494fd5243bb870d9f9f8993336d909df1e013dd5deef5f201a1"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/libgsi_private.h",
+      "bytes": 1010,
+      "SHA256": "e510808778d5a6e26fd765c2b9d86ffd1affbd8188525c289414bbf26b54eb30"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/rollback-review-summary.json",
+      "bytes": 1596,
+      "SHA256": "34e075ee227314692e5a9d57f78bab7c0c936c1e20a04f5ed77aa2aab9b1159a"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/source-provenance.json",
+      "bytes": 985,
+      "SHA256": "686dedd3661a3fc2996346fa5d3f7a48361574b8208c0576a00ae9f153304f8f"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/system-core-fastboot-device-commands.cpp",
+      "bytes": 35091,
+      "SHA256": "a8f86739fc6c1be9c48aa9b81ac1381461d56e9b773bff5c67cb0e8a64274d54"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/system-core-fastboot-device-fastboot_device.cpp",
+      "bytes": 9601,
+      "SHA256": "9bab1b16b71f3cf304c67c31b540368199732b2e8d42fc9777267d619fdad8e7"
+    },
+    {
+      "path": "work/dsu-primary/rollback-review/system-core-fastboot-fastboot.cpp",
+      "bytes": 101670,
+      "SHA256": "9cd4a040f913cbad10deb764b4eb1d8bd89dbc6b3fd4689d76ff6168d0c1e9b3"
+    },
+    {
+      "path": "work/dsu-primary/source-provenance.json",
+      "bytes": 7485,
+      "SHA256": "7640528cb9967b23fe02e2d81b3ac7be323c7caf1f2c322059d4dde656359e6f"
+    },
+    {
+      "path": "work/dsu-primary/stock-dsu-bytecode-trace.json",
+      "bytes": 61167,
+      "SHA256": "e38300726ef015894ac5aef279ae786cec5d941c8b63821b351f1ea490985df4"
+    },
+    {
+      "path": "work/dsu-primary/system-core-fastboot-device-commands.cpp",
+      "bytes": 35091,
+      "SHA256": "a8f86739fc6c1be9c48aa9b81ac1381461d56e9b773bff5c67cb0e8a64274d54"
+    },
+    {
+      "path": "work/dsu-primary/system-core-fastboot-device-fastboot_device.cpp",
+      "bytes": 9601,
+      "SHA256": "9bab1b16b71f3cf304c67c31b540368199732b2e8d42fc9777267d619fdad8e7"
+    },
+    {
+      "path": "work/dsu-primary/system-core-fastboot-fastboot.cpp",
+      "bytes": 101670,
+      "SHA256": "9cd4a040f913cbad10deb764b4eb1d8bd89dbc6b3fd4689d76ff6168d0c1e9b3"
+    },
+    {
+      "path": "work/dsu-trial/ADB-unified-LIBUSB-result.json",
+      "bytes": 1420,
+      "SHA256": "a21ef5bf03095538fa8a66e6263e954744e8b9489b8b0f521a0a2e9e7a2261b2"
+    },
+    {
+      "path": "work/dsu-trial/LIBUSB-connection-observer.jsonl",
+      "bytes": 2157,
+      "SHA256": "fd1e7183113dd7c5c1746823b17c8322500c581c4a6349d2fae1431d13c3e22e"
+    },
+    {
+      "path": "work/dsu-trial/LIBUSB-private-server-status.txt",
+      "bytes": 475,
+      "SHA256": "997a3c97887f899a66332d1f180d25f215741f8d6fcecd30b554b1e17dc18222"
+    },
+    {
+      "path": "work/dsu-trial/LIBUSB-private-test.json",
+      "bytes": 300,
+      "SHA256": "b9ea0a0fc55552e67f62183520908d5cedca40d4a5295efb70aa3129d0860269"
+    },
+    {
+      "path": "work/dsu-trial/USB-after-user-connected.json",
+      "bytes": 22800,
+      "SHA256": "d64e55a943c3117cc1c6549080cd2b5b0594eab94990aec4a035f0e2a02501ee"
+    },
+    {
+      "path": "work/dsu-trial/USB-auth-diagnostics.json",
+      "bytes": 153998,
+      "SHA256": "0d712cd283d6924ca523ece13b18ebe5033845d2290437fd7808e762711e553e"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorize-screen-02.png",
+      "bytes": 323037,
+      "SHA256": "a603c88ef31ea99590a1ed50a3e10b6245b0fec1e9a4a1d0eeca23f9e07ff988"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorize-screen-02.xml",
+      "bytes": 2270,
+      "SHA256": "1a9d2cd7782a426bcd82d22f7e6bc954b7daab47fc9682f7e505bde2f0bc0c48"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorize-screen-03.png",
+      "bytes": 286376,
+      "SHA256": "68f32a97b177139068db61b1a250aef349cede6cb6660ac8333698bf8860c44b"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorize-screen-03.xml",
+      "bytes": 6790,
+      "SHA256": "ae6bbcd903c8347bbc54a03b8b7c8e318be5c8799250d3b5b6a9672fd92a94fe"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorize-screen.png",
+      "bytes": 330730,
+      "SHA256": "0932b2c04c4c5aed22892028383a68bae96f02bdbce67129701e93c7a8c9d72b"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorize-screen.xml",
+      "bytes": 2270,
+      "SHA256": "1a9d2cd7782a426bcd82d22f7e6bc954b7daab47fc9682f7e505bde2f0bc0c48"
+    },
+    {
+      "path": "work/dsu-trial/USB-authorized-result.json",
+      "bytes": 302,
+      "SHA256": "374cf250c90dafdcf05d5587ac7c463e6ff8ecb11d8fa5c230b99c619b1b2bca"
+    },
+    {
+      "path": "work/dsu-trial/USB-event-log.txt",
+      "bytes": 18710,
+      "SHA256": "8cb5d45c5f4b0f241051a636256c061257b3acf89fbea2be54825bac53e24f9f"
+    },
+    {
+      "path": "work/dsu-trial/USB-reset-after-auth.json",
+      "bytes": 1000,
+      "SHA256": "d7c4e8f153e442bd6c8869f8c4cb7cef0bba25e0ff2bad97c5e5061cd4c6e78a"
+    },
+    {
+      "path": "work/dsu-trial/USB-setFunctions-result.json",
+      "bytes": 357,
+      "SHA256": "756d451088434220065dbc60cc7a0874fd5efce9ee42a55d8b5faf8d5f74cd00"
+    },
+    {
+      "path": "work/dsu-trial/USB-wait-current.json",
+      "bytes": 327,
+      "SHA256": "bcaac07b3c3341e1186c7ead554faac223d284ba477f4e72439acee2611fe3d7"
+    },
+    {
+      "path": "work/dsu-trial/ZIP-device-sha256.json",
+      "bytes": 287,
+      "SHA256": "d5dfc265ee399a467db4d86571920ec7a3080172c55762ce48729acbbe6d72cb"
+    },
+    {
+      "path": "work/dsu-trial/ZIP-push-result.json",
+      "bytes": 464,
+      "SHA256": "573f590fd86469d908ba3628db3c44c18048fccaf6ab11e51e0a9cdbba9f8f44"
+    },
+    {
+      "path": "work/dsu-trial/adb-server-before-reboot.txt",
+      "bytes": 450,
+      "SHA256": "faf14d6a80e1a4208247f2d96d01c7b4142b4aaca5c370d5cfb3c1a6a1c1274e"
+    },
+    {
+      "path": "work/dsu-trial/auto-restart-connection.json",
+      "bytes": 473,
+      "SHA256": "4ec47e17ac82139c788695eeffd0404d4e1a90d07539fa3491e0af89a26502a1"
+    },
+    {
+      "path": "work/dsu-trial/candidate.json",
+      "bytes": 552,
+      "SHA256": "bc18a466daf20cc5528c36141b248243126883af5492fcf4a41e35dcfc620c49"
+    },
+    {
+      "path": "work/dsu-trial/connection-start.json",
+      "bytes": 410,
+      "SHA256": "0f69506f5c96afabe9acdd82b6db61b715db94d4aba5cc00b76993d306068299"
+    },
+    {
+      "path": "work/dsu-trial/download-headers.txt",
+      "bytes": 593,
+      "SHA256": "ba9b00a30a49aaa2a3958947724a9e9264df68826126ff4e259b855db0acd0a1"
+    },
+    {
+      "path": "work/dsu-trial/guest-boot-observer.jsonl",
+      "bytes": 5243,
+      "SHA256": "77f2ab72e4ebdd78bffbe112288fea3afe9678a8cdfa7fb45e39b95a8a9ee50f"
+    },
+    {
+      "path": "work/dsu-trial/guest-boot-plan.json",
+      "bytes": 503,
+      "SHA256": "5267b4f50c7339a339aca7b2d678dfefc79e12cf04d550cf9fefdfe70bd48c3a"
+    },
+    {
+      "path": "work/dsu-trial/guest-boot-request-result.json",
+      "bytes": 250,
+      "SHA256": "81e24e8057f5194e415b07d87425df4beb16f974cfa6a274665b02c4f25ffd42"
+    },
+    {
+      "path": "work/dsu-trial/guest-build.prop",
+      "bytes": 5044,
+      "SHA256": "307fc22e3d952d41c0d73b273f4c628ddc4dd8cf446ff63507048f374e2b872c"
+    },
+    {
+      "path": "work/dsu-trial/guest-live-properties.json",
+      "bytes": 1188,
+      "SHA256": "eb9ce17d59f1ca651484349c407d64a52f5bfdf4dfaeb22f2eee2b218148f437"
+    },
+    {
+      "path": "work/dsu-trial/guest-native-usb.json",
+      "bytes": 88,
+      "SHA256": "f809de8b051c33de4964c1b8a0bce430f9dd3ebd9b3706112781056448bfe525"
+    },
+    {
+      "path": "work/dsu-trial/guest-wait-debugging.jsonl",
+      "bytes": 252,
+      "SHA256": "0e29da812e7fef26e8bf97b738d2cdf4a661a42d035ad62a7f934b90a9bba662"
+    },
+    {
+      "path": "work/dsu-trial/host-USB-log-tail.txt",
+      "bytes": 12854,
+      "SHA256": "551a2bd14f77f7452aaf726c96905aae02cf0ee12e1459abcddef0667197ec0a"
+    },
+    {
+      "path": "work/dsu-trial/install-completion-evidence.json",
+      "bytes": 4546330,
+      "SHA256": "97fb878ae7385f5c6b7bb820e941aadd593225ee8915d28f0627b3c6a27be43c"
+    },
+    {
+      "path": "work/dsu-trial/install-diagnostics-01.json",
+      "bytes": 320331,
+      "SHA256": "dced146692e637c974fb9f52c7adba4d1af40b8ec24be89d616b14445057a61d"
+    },
+    {
+      "path": "work/dsu-trial/install-launch-result.json",
+      "bytes": 371,
+      "SHA256": "c7320c59d0b06c45b7b48c08bfcc4ab762c3bac4adfb07273d4699cf7adf40fe"
+    },
+    {
+      "path": "work/dsu-trial/install-monitor.jsonl",
+      "bytes": 121,
+      "SHA256": "bbed2b2c41f84493f38e7208222046dd046f14985870e133a69e9018eb159643"
+    },
+    {
+      "path": "work/dsu-trial/install-plan.json",
+      "bytes": 964,
+      "SHA256": "9b44921153ff3dd271a75085e99ade3c14db9d4832fffbad477c8114df0267d7"
+    },
+    {
+      "path": "work/dsu-trial/install-screen-01.png",
+      "bytes": 5080,
+      "SHA256": "7301035c43d061213c4e1708dd45e33704b71db99f06c4c81715d1d13ab0dd62"
+    },
+    {
+      "path": "work/dsu-trial/install-screen-02.png",
+      "bytes": 406264,
+      "SHA256": "a5e732773a47372b7cb8e6e9135424a5058a7f98398d6792471828728e927fc1"
+    },
+    {
+      "path": "work/dsu-trial/install-specific-logcat-01.txt",
+      "bytes": 106,
+      "SHA256": "a2e4f1d4484e0465b034a4a864ad12362c4894a38b4e07465ee1b37beb33843e"
+    },
+    {
+      "path": "work/dsu-trial/install-status-01.json",
+      "bytes": 299,
+      "SHA256": "880017a35def1ee17b00803f84a4bc327aab628a044f741732ae2787de109d13"
+    },
+    {
+      "path": "work/dsu-trial/logcat-before-install.txt",
+      "bytes": 4415006,
+      "SHA256": "b91acfc5d3e7eb3dbdbba30a743518a868c7d04678aef6a62d0f709c512cec68"
+    },
+    {
+      "path": "work/dsu-trial/logcat-return-host.txt",
+      "bytes": 2467673,
+      "SHA256": "d3be956a76a9191185b4fc385783ed11197036efe753c00675fc64f58bd24fba"
+    },
+    {
+      "path": "work/dsu-trial/native-USB-before-guest.json",
+      "bytes": 39,
+      "SHA256": "b95e8035896000dd56a63f9fa08b6397d100789a7db33f36e43f9bf06cd84ab6"
+    },
+    {
+      "path": "work/dsu-trial/native-USB-ioreg.json",
+      "bytes": 87,
+      "SHA256": "4940d0d4ff90ef0592f55da288ddf52f68e9416c186568fe083731b5d420747c"
+    },
+    {
+      "path": "work/dsu-trial/notification-install-01.txt",
+      "bytes": 113273,
+      "SHA256": "88990ba197f817d15b05ddb0467db577c0a29f80ce7b81e82e7c37cb1be26af3"
+    },
+    {
+      "path": "work/dsu-trial/phone-usb-before-reboot.txt",
+      "bytes": 23693,
+      "SHA256": "c2f63baa46b3a3820c253ec6279a2397fa151fdc20d5023d7794aae203ebdf05"
+    },
+    {
+      "path": "work/dsu-trial/post-stock-return-connections.json",
+      "bytes": 660,
+      "SHA256": "776eead210c5ec85122024ce3e7e8743c7c7bb3756efb5b9a70b1cb705665444"
+    },
+    {
+      "path": "work/dsu-trial/pre-guest-boot-gate.json",
+      "bytes": 802,
+      "SHA256": "ccb2a93be8491162f3571036b41f58ff3f05e4335922aeeee8d9e6dc96c252e1"
+    },
+    {
+      "path": "work/dsu-trial/preinstall-state.json",
+      "bytes": 21461,
+      "SHA256": "796f5b7568a98bf3f1b8cf0f0e5289db8fadf8de5918fa062022d36d09d6073d"
+    },
+    {
+      "path": "work/dsu-trial/ready-screen.png",
+      "bytes": 304472,
+      "SHA256": "66a85cbc2f1e49cb8be26bab55841867b379c5300fba2d8f1a69090bb5751de7"
+    },
+    {
+      "path": "work/dsu-trial/return-host-live-runtime.json",
+      "bytes": 1175,
+      "SHA256": "03898c2675b52f38a69c5a37d7097684516766f09bf2d369fc90b342c395a27d"
+    },
+    {
+      "path": "work/dsu-trial/return-host-observer.jsonl",
+      "bytes": 1131,
+      "SHA256": "b6966b72a8938a5ba201648d1b0c00dff3d1791a6f20768a1aed562bc0c8e02d"
+    },
+    {
+      "path": "work/dsu-trial/return-host-screen.png",
+      "bytes": 472210,
+      "SHA256": "f5b96159dc1e36a9e13117528b2d9a76abd2bdd550c8e3745c9ebc12be68d920"
+    },
+    {
+      "path": "work/dsu-trial/user-says-ready-connection.json",
+      "bytes": 362,
+      "SHA256": "14e96a741b6c465c83754d5498d32127ce1d5141f91ae1fbeead8ba6124fc32b"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "time_utc": "2026-11-16T07:09:25.054156+00:00",
+  "guest_target": "192.168.1.82:34085",
+  "purpose": "Keep guest available on normal ADB server and close temporary private server",
+  "connect": {
+    "code": 0,
+    "stdout": "connected to 192.168.1.82:34085\n",
+    "stderr": ""
+  },
+  "serial": {
+    "code": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "build": {
+    "code": 0,
+    "stdout": "CP3A.260905.010\n",
+    "stderr": ""
+  },
+  "gsi": {
+    "code": 0,
+    "stdout": "running\ninstalled\ndisabled\n",
+    "stderr": ""
+  },
+  "removed_only_task_UI_XML": {
+    "code": 0,
+    "stderr": ""
+  },
+  "private5038_server_stopped": {
+    "code": 0,
+    "stderr": ""
+  }
+}

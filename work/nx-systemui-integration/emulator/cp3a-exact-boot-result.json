@@ -1,0 +1,17 @@
+{
+  "target": "NX_CP3A_Test/emulator-5564",
+  "attempts": 2,
+  "booted": false,
+  "original_gsi_unchanged_size_mtime": true,
+  "stopped_owned_process_pid": 59755,
+  "attempt1": "Emulator custom-system path could not find encryptionkey init image; corrected via explicit SDK boot/vendor/encryption inputs",
+  "attempt2_root_cause": "SDK kernel/ramdisk expects GPT vbmeta+super partitions, but supplied CP3A GSI is raw ext4",
+  "attempt2_evidence": [
+    "[    0.409239][    T1] init: Failed to read vbmeta partitions.",
+    "[    0.410694][    T1] init: realpath failed: /dev/block/by-name/super: No such file or directory",
+    "[    0.411780][    T1] init: Failed to create devices required for first stage mount",
+    "[    0.412618][    T1] Kernel panic - not syncing: Attempted to kill init! exitcode=0x00007f00"
+  ],
+  "no_apk_install": true,
+  "no_phone_or_existing_emulator_operations": true
+}

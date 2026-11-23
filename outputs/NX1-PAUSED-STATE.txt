@@ -1,0 +1,44 @@
+NX1 WORK PAUSED — EXPLICIT USER REQUEST
+Client date: 2026-11-20 | Asia/Bangkok
+Workspace: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP
+
+Authoritative full checkpoint:
+/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX1-PAUSED-STATE.json
+
+STOP STATE
+The user asked to pause and remember all state. All three active helper agents were interrupted. No phone commands, reconnect attempts, builds, patches or reboots should run until the user explicitly resumes. A date/environment update does not resume this work.
+
+LAST CONFIRMED PHONE / APP
+Serial TLF2608A000083. Last observed AOSP17 CP3A.260905.010, SDK37, existing DSU slot dsu, vendor China CN20260602. This is historical: no ADB device was visible at the latest follow-up, and old Wireless endpoint192.168.1.82:35467 refused connection. Obtain a current endpoint/USB connection and verify actual OS after resume.
+
+China Camera current last-observed version: original-engines-v9, package com.mediatek.camera, normal data app. APK SHA256 eeef8df8f8be549d0a664d2c46f3e468624310bcfcba987d069e08fddbedcde9. Six exact OEM native libraries copied; five load normally. bcgbsnap cannot link a private framework dependency and is dormant. Existing stock SnapMethod0/public readpixels path retains genuine OEM processing.
+
+Factory Beauty/CuteFace tab and original processing work in DEMO mode. Face init state1 observed. Front Beauty JPEG image41 fully decoded. Ordinary rear/front Photo images42/45 and H264+AAC Video43/44 reverified. No fixed30fps guarantee. Night remains unrestored and no standard Night substitute was silently added.
+
+IMPORTANT NEW USER EVIDENCE
+User confirmed ORIGINAL CHINA CAMERA DID NOT SHOW DEMO. Current AOSP shows Bingcoo Demo / Non-production version. Current guest lacks .bingcoo_activation.txt, .ba.txt and .ser.txt. No genuine activation found in inspected firmware/assets/host backups. Native-China user storage has NOT been checked.
+
+BCR licensing actually compares live app-context ANDROID_ID against decoded license androidId; there is also a serial fallback. Do not assume copied license data will pass or fail. Preserve all original checks, watermark and real identifiers. No fabricated key, ID spoofing or acceptance bypass.
+
+NEXT AFTER EXPLICIT RESUME
+1. Reconnect and verify serial/current OS.
+2. Read native-China user-storage exact activation filenames, if accessible/reversible; no flash/format. Keep any genuine bytes private and preserve hashes/provenance.
+3. Test unchanged validator. A genuine signed file may be bound to original app/user identity.
+4. If ordinary SDK storage blocks legitimate file access, a read-only path-port proposal exists in the JSON checkpoint. It has NOT been implemented; verify all xrefs/lifecycle first.
+5. Reverify real engine init and core camera captures after any change, then update logs.
+
+COMPLETED EARLIER — DO NOT REDO
+Official June02 firmware update and rear-camera repair completed, native China15 plus AOSP17 actual camera probes passed. The successful super representation was prefix-only sparse; do not rerun the earlier failed full raw-super write. No new firmware flash is needed for activation investigation.
+
+NX Home0.4.1+7 Cute light theme, icons/widgets, thin gesture navigation2, combined status icon1 and notch/framework+SystemUI overlays retained. Home dock Camera points to com.mediatek.camera/.CameraLauncher; original com.android.camera2 remains enabled. Last device finish was Home, rear Photo selected, no active camera clients. Temporary probe app was uninstalled.
+
+KEY FILES
+Result: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json
+Current tested DEMO bundle: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/NX1-China-Processing-Engine-v9-Demo-Tested.zip
+Stable v7 fallback: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-AOSP17-compat-photo-video-v7.apk
+Firmware proof: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-Result.json
+Binding/activation audits: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility
+Build/patch tools: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port
+UI source: /Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home
+
+Use fvm flutter / fvm dart only for Flutter/Dart. Root owns phone I/O; helpers stay host-only. Never target emulator-5554. Keep the existing normal Camera Port signer. No OS/security/linker policy changes or vendor outreach without scope authorization.

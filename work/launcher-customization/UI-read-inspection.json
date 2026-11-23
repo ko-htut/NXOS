@@ -1,0 +1,8 @@
+{
+  "time_utc": "2026-11-16T07:15:45.909461+00:00",
+  "Home_settings_launch": {
+    "code": 0,
+    "stdout": "Starting: Intent { act=android.intent.action.APPLICATION_PREFERENCES cmp=com.android.launcher3/.settings.SettingsActivity }\nStatus: ok\nLaunchState: WARM\nActivity: com.android.launcher3/.settings.SettingsActivity\nTotalTime: 125\nWaitTime: 129\nComplete\n",
+    "stderr": ""
+  }
+}

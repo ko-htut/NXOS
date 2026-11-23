@@ -1,0 +1,46 @@
+{
+ "gsi": "/Users/minthanhtut/project/os/New AI Room AOSP/work/dsu-android17/system.img",
+ "gsi_sha256": "e5db44e3365f9e542ee3f6d4caf88ece554a460e2987086b8bf21f6c440a25ec",
+ "inputs": {
+  "bootanimation": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/nx-cute-startup/bootanimation.zip",
+   "sha256": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55"
+  },
+  "nx_home": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Home-0.14.0-arm64.apk",
+   "sha256": "b6960dbc6f7927825dd18129f91c26707be00973d859db6ea8fa1580a4e697a3"
+  },
+  "nx_installer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Installer.apk",
+   "sha256": "3cd4b99de02afcd6eddfa4af79674cef27fa5d6dce5bf169935d0303e14d74b3"
+  },
+  "rro_cutout": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
+   "sha256": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024"
+  },
+  "rro_statusbar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
+   "sha256": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c"
+  }
+ },
+ "system_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/system-nx.img",
+ "system_sha256": "fa37f107502ed10c5cd72c94ea242024a627b4cf1dc4adfdf0213152dae158fe",
+ "system_bytes": 2044923904,
+ "injected_files_verified": {
+  "/system/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
+  "/system/product/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
+  "/system/product/app/NXHome/NXHome.apk": "b6960dbc6f7927825dd18129f91c26707be00973d859db6ea8fa1580a4e697a3",
+  "/system/product/overlay/NX1Cutout.apk": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024",
+  "/system/product/overlay/NXStatusBar.apk": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
+  "/system/product/overlay/config/config.xml": "c815c2bfeaf8990bfc7ccbe8c294eba18e9558c96701ba5ec39b03877c4711ac",
+  "/system/priv-app/PackageInstaller/PackageInstaller.apk": "3cd4b99de02afcd6eddfa4af79674cef27fa5d6dce5bf169935d0303e14d74b3"
+ },
+ "super": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/super-nx-prefix.sparse.img",
+ "expanded_bytes": 4478054400,
+ "chunks": 267,
+ "expanded_sha256": "8d3b01d47ed53f665d1c38efd3b714506218b8c3ed2a1173230f32fe4a03ac6d",
+ "system_extent_sectors": [
+  4752208,
+  3993992
+ ]
+}

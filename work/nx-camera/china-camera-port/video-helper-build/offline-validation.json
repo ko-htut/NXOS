@@ -1,0 +1,30 @@
+{
+  "status": "offline_validation_passed_phone_test_owned_by_root",
+  "java_compile": "javac --release8 public android36 SDK; NxSdkCompat and NxVideoStore compiled together",
+  "smali_assembly": "fresh canonical copy + video module assembled with smali3.0.10 API29",
+  "invoke_access_check": "All NxVideoLegacy invoke-direct versus invoke-virtual calls match retained original declaration access",
+  "modified_original_classes": 10,
+  "modified_existing_methods": 19,
+  "disabled_entries": 6,
+  "new_owner_field": 1,
+  "new_adapters": 4,
+  "production_files_frozen_for_parent_v5_build": true,
+  "no_phone_io": true,
+  "artifacts": [
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/video-helper/dev/nx1/cameraport/NxVideoStore.java",
+      "bytes": 15034,
+      "sha256": "0e56566024de932249e3d1c6134eca5a0f658fdb217cf512e4a958a969e1b22e"
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/patches/video_port.py",
+      "bytes": 17636,
+      "sha256": "fa7dcb746dabde90be6470441c867af227d2dd706f51e20b1d2973ae14fad702"
+    },
+    {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/video-helper-build/offline-video-check-v2.dex",
+      "bytes": 4057776,
+      "sha256": "abf5aa88a14dffc8a080a1dcc315655db69d8bcb1b3f751ebd8364eb80bd175b"
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "schema": "nx1-framework-signature-rro-build-audit-v1",
+  "package": "dev.nx1.overlay.framework.cutout",
+  "target_package": "android",
+  "target_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx1-cutout/GSI17Framework-res.apk",
+  "target_apk_sha256": "07e8eef9f777195fe91bd60b0e699d869bd2033b5efffe02dd0a89a11fe0dd1c",
+  "category": "dev.nx1.overlay.cutout",
+  "no_code_no_permissions": true,
+  "runtime_enable_tested": false,
+  "signer_certificate_sha256": "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8",
+  "signer_policy": "SIGNATURE matching the actual framework target; intentionally public AOSP development key",
+  "source_files": {
+    "AndroidManifest.xml": "644bc92e8840a8370f035a202bcb755eb8550a35b913e667cf9d35fc085903af",
+    "build_overlay.py": "0faf5b38dfa337616c137454d35e2ca9ee90320c6827c13da7087960a9bfdb37",
+    "res/values/strings.xml": "680760d5e65cdd8f716700e0ad28c34d060609c38a0277e83d18c6498aa1fad8",
+    "res/values-port/dimens.xml": "cb5c1bb43ed7530dfcb7aa708759d0f507a65705848ea24c5f13cc68850e3396",
+    "res/xml/overlays.xml": "8d74d9a4a8d056898b9aa3b1597704fc3b87e672c42f6e6afd2d2cc9fcc281bf"
+  },
+  "target_resource_map": {
+    "string/config_mainBuiltInDisplayCutout": {
+      "target_resource_id": "0x010402e6",
+      "overlay_value": "@string/nx1_cutout_path"
+    },
+    "string/config_mainBuiltInDisplayCutoutRectApproximation": {
+      "target_resource_id": "0x010402e7",
+      "overlay_value": "@string/nx1_cutout_approximation"
+    },
+    "dimen/status_bar_height_default": {
+      "target_resource_id": "0x01050367",
+      "overlay_value": "@dimen/nx1_status_bar_height_default"
+    },
+    "dimen/status_bar_height_portrait": {
+      "target_resource_id": "0x01050369",
+      "overlay_value": "@dimen/nx1_status_bar_height_portrait"
+    }
+  },
+  "expected_after": {
+    "cutout_path": "M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z",
+    "cutout_approximation": "M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z",
+    "portrait_status_bar_height_default_dp": 60,
+    "portrait_status_bar_height_portrait_dp": 60,
+    "non_portrait_height": "No overlay configuration; retain target resource fallback",
+    "native_geometry_ratio_1": {
+      "bounding_rect_px": [
+        160,
+        20,
+        380,
+        58
+      ],
+      "safe_top_px": 58
+    },
+    "at_240dpi_portrait_statusbar_px": 90
+  },
+  "rollback_package": "dev.nx1.overlay.framework.cutout",
+  "signed_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui/overlays/nx1-framework/out/build-aflo86g8/nx1-framework.apk",
+  "signed_apk_sha256": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024",
+  "signed_apk_bytes": 12700,
+  "host_only": true
+}

@@ -1,0 +1,10 @@
+{
+  "chosen_at": "2026-11-16T06:30:26.396312+00:00",
+  "name": "AOSP ARM64 Android 15 QPR2 stable",
+  "build": "BP1A.250405.005.C1",
+  "url": "https://dl.google.com/developers/android/vic/images/gsi/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip",
+  "published_zip_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7",
+  "source": "https://developer.android.com/topic/generic-system-image/releases",
+  "gms": false,
+  "scope": "temporary DSU install and one-shot boot test; current stock firmware partitions retained"
+}

@@ -1,0 +1,8 @@
+{
+  "started_at": "2026-11-16T06:31:23.076610+00:00",
+  "returncode": 0,
+  "stdout": "",
+  "stderr": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-trial/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip: 1 file pushed, 0 skipped. 16.4 MB/s (888211669 bytes in 51.497s)\n",
+  "remote_path": "/storage/emulated/0/Download/nx1-dsu-aosp15-61d23231.zip",
+  "expected_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7"
+}

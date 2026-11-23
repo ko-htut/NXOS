@@ -1,0 +1,30 @@
+--------- beginning of main
+11-16 23:13:30.843 32107 32107 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10131/pid_32107
+11-16 23:13:30.853 32107 32107 I Zygote  : Process 32107 created for dev.nx1.engineprobe
+11-16 23:13:30.854 32107 32107 I nx1.engineprobe: Late-enabling -Xcheck:jni
+11-16 23:13:30.880 32107 32107 I nx1.engineprobe: Using generational CollectorTypeCC GC.
+11-16 23:13:30.892 32107 32107 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 23:13:30.918 32107 32107 D CompatChangeReporter: Compat change id reported: 242716250; UID 10131; state: ENABLED
+11-16 23:13:31.003 32107 32107 D nativeloader: Configuring clns-9 for other apk /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64:/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.nx1.engineprobe
+--------- beginning of system
+11-16 23:13:31.013 32107 32107 D ActivityThread: Set OS env TMPDIR to /data/user/0/dev.nx1.engineprobe/cache
+11-16 23:13:31.016 32107 32107 V GraphicsEnvironment: Currently set values for:
+11-16 23:13:31.016 32107 32107 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 23:13:31.016 32107 32107 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 23:13:31.016 32107 32107 V GraphicsEnvironment: dev.nx1.engineprobe is not listed in per-application setting
+11-16 23:13:31.017 32107 32107 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 23:13:31.017 32107 32107 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 23:13:31.038 32107 32121 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 23:13:31.040 32107 32121 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64'
+11-16 23:13:31.040 32107 32121 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a'
+11-16 23:13:31.048 32107 32121 D MMUD    : mtk_memory_debug_init dev.nx1.engineprobe 0xb40000768bc7e5d0
+11-16 23:13:31.131 32107 32107 W HWUI    : Unknown dataspace 0
+11-16 23:13:31.149 32107 32126 D MMUD    : get_leak_baseline 3246391296
+11-16 23:13:31.195 32107 32107 D nativeloader: Load /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64/libcrfaceV4.so using class loader ns clns-9 (caller=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk): ok
+11-16 23:13:31.210 32107 32107 D VRI[MainActivity]: WindowInsets changed: 540x1168 statusBars:[0,101,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,101,0,54] 
+11-16 23:13:31.213 32107 32107 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:31.214 32107 32140 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:31.216 32107 32107 I HWUI    : Using FreeType backend (prop=Auto)
+11-16 23:13:31.239 32107 32107 I Surface : Creating surface for consumer unnamed-32107-0 with slotExpansion=1 for 64 slots
+11-16 23:13:31.240 32107 32107 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 23:13:31.255 32107 32121 I GrallocExtra: gralloc_extra_query:is_SW3D 0

@@ -1,0 +1,11 @@
+{
+  "time": 1794843275.6238022,
+  "pid": "19138",
+  "lens": "front",
+  "recording_timer": "00:04",
+  "paused_timer": "00:04",
+  "still_paused_timer": "00:04",
+  "resumed_timer": "00:10",
+  "idle_after_stop": true,
+  "owned_rows": "Row: 0 _id=35, _size=27585639, is_pending=0, width=1920, height=1080, duration=11100, mime_type=video/mp4\nRow: 1 _id=36, _size=12971606, is_pending=0, width=1280, height=720, duration=11087, mime_type=video/mp4"
+}

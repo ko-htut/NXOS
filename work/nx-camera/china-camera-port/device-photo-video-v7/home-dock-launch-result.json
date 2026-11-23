@@ -1,0 +1,19 @@
+{
+  "time": 1794843594.997032,
+  "selected_slot": 3,
+  "dock_target": "com.mediatek.camera/.CameraLauncher",
+  "resumed": [
+    "topResumedActivity=ActivityRecord{231758398 u0 com.mediatek.camera/.CameraLauncher t106}"
+  ],
+  "active_client": "\n[\n(Camera ID: 0, Cost: 100, PID: 19138, Score: 0, State: 2User Id: 0, Client Package Name: com.mediatek.camera, Conflicting Client Devices: {2, })\n]\n",
+  "camera_labels": [
+    "flash auto",
+    "Camera mode",
+    "PhotoMode is previewing",
+    "Photo",
+    "Video",
+    "Has Content"
+  ],
+  "normal_ui_pin": true,
+  "pass": true
+}

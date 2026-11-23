@@ -1,0 +1,8710 @@
+[
+  {
+    "name": "AndroidManifest.xml",
+    "method": 8,
+    "compressed": 6341,
+    "size": 28064,
+    "offset": 0
+  },
+  {
+    "name": "classes.dex",
+    "method": 0,
+    "compressed": 8607248,
+    "size": 8607248,
+    "offset": 6406
+  },
+  {
+    "name": "classes2.dex",
+    "method": 0,
+    "compressed": 9863968,
+    "size": 9863968,
+    "offset": 8613696
+  },
+  {
+    "name": "classes3.dex",
+    "method": 0,
+    "compressed": 2361756,
+    "size": 2361756,
+    "offset": 18477708
+  },
+  {
+    "name": "res/anim/abc_fade_in.xml",
+    "method": 8,
+    "compressed": 217,
+    "size": 388,
+    "offset": 20839508
+  },
+  {
+    "name": "res/anim/abc_fade_out.xml",
+    "method": 8,
+    "compressed": 218,
+    "size": 388,
+    "offset": 20839795
+  },
+  {
+    "name": "res/anim/abc_grow_fade_in_from_bottom.xml",
+    "method": 8,
+    "compressed": 374,
+    "size": 852,
+    "offset": 20840084
+  },
+  {
+    "name": "res/anim/abc_popup_enter.xml",
+    "method": 8,
+    "compressed": 257,
+    "size": 508,
+    "offset": 20840545
+  },
+  {
+    "name": "res/anim/abc_popup_exit.xml",
+    "method": 8,
+    "compressed": 259,
+    "size": 508,
+    "offset": 20840876
+  },
+  {
+    "name": "res/anim/abc_shrink_fade_out_from_bottom.xml",
+    "method": 8,
+    "compressed": 374,
+    "size": 852,
+    "offset": 20841208
+  },
+  {
+    "name": "res/anim/abc_slide_in_bottom.xml",
+    "method": 8,
+    "compressed": 228,
+    "size": 396,
+    "offset": 20841672
+  },
+  {
+    "name": "res/anim/abc_slide_in_top.xml",
+    "method": 8,
+    "compressed": 229,
+    "size": 396,
+    "offset": 20841978
+  },
+  {
+    "name": "res/anim/abc_slide_out_bottom.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 396,
+    "offset": 20842282
+  },
+  {
+    "name": "res/anim/abc_slide_out_top.xml",
+    "method": 8,
+    "compressed": 228,
+    "size": 396,
+    "offset": 20842588
+  },
+  {
+    "name": "res/anim/abc_tooltip_enter.xml",
+    "method": 8,
+    "compressed": 218,
+    "size": 388,
+    "offset": 20842892
+  },
+  {
+    "name": "res/anim/abc_tooltip_exit.xml",
+    "method": 8,
+    "compressed": 219,
+    "size": 388,
+    "offset": 20843186
+  },
+  {
+    "name": "res/anim/btn_checkbox_to_checked_box_inner_merged_animation.xml",
+    "method": 8,
+    "compressed": 638,
+    "size": 2124,
+    "offset": 20843480
+  },
+  {
+    "name": "res/anim/btn_checkbox_to_checked_box_outer_merged_animation.xml",
+    "method": 8,
+    "compressed": 738,
+    "size": 2780,
+    "offset": 20844227
+  },
+  {
+    "name": "res/anim/btn_checkbox_to_checked_icon_null_animation.xml",
+    "method": 8,
+    "compressed": 392,
+    "size": 1196,
+    "offset": 20845074
+  },
+  {
+    "name": "res/anim/btn_checkbox_to_unchecked_box_inner_merged_animation.xml",
+    "method": 8,
+    "compressed": 656,
+    "size": 2360,
+    "offset": 20845568
+  },
+  {
+    "name": "res/anim/btn_checkbox_to_unchecked_check_path_merged_animation.xml",
+    "method": 8,
+    "compressed": 726,
+    "size": 2520,
+    "offset": 20846335
+  },
+  {
+    "name": "res/anim/btn_checkbox_to_unchecked_icon_null_animation.xml",
+    "method": 8,
+    "compressed": 391,
+    "size": 1196,
+    "offset": 20847173
+  },
+  {
+    "name": "res/anim/btn_radio_to_off_mtrl_dot_group_animation.xml",
+    "method": 8,
+    "compressed": 428,
+    "size": 1656,
+    "offset": 20847668
+  },
+  {
+    "name": "res/anim/btn_radio_to_off_mtrl_ring_outer_animation.xml",
+    "method": 8,
+    "compressed": 429,
+    "size": 1656,
+    "offset": 20848196
+  },
+  {
+    "name": "res/anim/btn_radio_to_off_mtrl_ring_outer_path_animation.xml",
+    "method": 8,
+    "compressed": 372,
+    "size": 1028,
+    "offset": 20848726
+  },
+  {
+    "name": "res/anim/btn_radio_to_on_mtrl_dot_group_animation.xml",
+    "method": 8,
+    "compressed": 418,
+    "size": 1656,
+    "offset": 20849204
+  },
+  {
+    "name": "res/anim/btn_radio_to_on_mtrl_ring_outer_animation.xml",
+    "method": 8,
+    "compressed": 425,
+    "size": 1656,
+    "offset": 20849721
+  },
+  {
+    "name": "res/anim/btn_radio_to_on_mtrl_ring_outer_path_animation.xml",
+    "method": 8,
+    "compressed": 378,
+    "size": 1028,
+    "offset": 20850246
+  },
+  {
+    "name": "res/anim/dcloud_page_close_enter.xml",
+    "method": 8,
+    "compressed": 307,
+    "size": 636,
+    "offset": 20850729
+  },
+  {
+    "name": "res/anim/dcloud_page_close_exit.xml",
+    "method": 8,
+    "compressed": 270,
+    "size": 508,
+    "offset": 20851118
+  },
+  {
+    "name": "res/anim/dcloud_page_open_enter.xml",
+    "method": 8,
+    "compressed": 271,
+    "size": 508,
+    "offset": 20851469
+  },
+  {
+    "name": "res/anim/dcloud_page_open_exit.xml",
+    "method": 8,
+    "compressed": 359,
+    "size": 756,
+    "offset": 20851821
+  },
+  {
+    "name": "res/anim/dcloud_pop_in.xml",
+    "method": 8,
+    "compressed": 269,
+    "size": 592,
+    "offset": 20852260
+  },
+  {
+    "name": "res/anim/dcloud_pop_in_out.xml",
+    "method": 8,
+    "compressed": 218,
+    "size": 416,
+    "offset": 20852601
+  },
+  {
+    "name": "res/anim/dcloud_pop_out.xml",
+    "method": 8,
+    "compressed": 219,
+    "size": 420,
+    "offset": 20852895
+  },
+  {
+    "name": "res/anim/dcloud_slide_in_from_right.xml",
+    "method": 8,
+    "compressed": 199,
+    "size": 352,
+    "offset": 20853187
+  },
+  {
+    "name": "res/anim/dcloud_slide_in_from_top.xml",
+    "method": 8,
+    "compressed": 198,
+    "size": 352,
+    "offset": 20853471
+  },
+  {
+    "name": "res/anim/dcloud_slide_out_to_right.xml",
+    "method": 8,
+    "compressed": 201,
+    "size": 352,
+    "offset": 20853752
+  },
+  {
+    "name": "res/anim/dcloud_slide_out_to_top.xml",
+    "method": 8,
+    "compressed": 199,
+    "size": 352,
+    "offset": 20854037
+  },
+  {
+    "name": "res/anim/dcloud_slide_right_in.xml",
+    "method": 8,
+    "compressed": 195,
+    "size": 352,
+    "offset": 20854318
+  },
+  {
+    "name": "res/anim/dcloud_slide_right_out.xml",
+    "method": 8,
+    "compressed": 194,
+    "size": 352,
+    "offset": 20854593
+  },
+  {
+    "name": "res/anim/dcloud_slide_static.xml",
+    "method": 8,
+    "compressed": 193,
+    "size": 352,
+    "offset": 20854868
+  },
+  {
+    "name": "res/anim/fragment_fast_out_extra_slow_in.xml",
+    "method": 8,
+    "compressed": 213,
+    "size": 364,
+    "offset": 20855139
+  },
+  {
+    "name": "res/anim/image_dialog_enter.xml",
+    "method": 8,
+    "compressed": 318,
+    "size": 660,
+    "offset": 20855442
+  },
+  {
+    "name": "res/anim/image_dialog_exit.xml",
+    "method": 8,
+    "compressed": 317,
+    "size": 660,
+    "offset": 20855837
+  },
+  {
+    "name": "res/anim/image_fade_in.xml",
+    "method": 8,
+    "compressed": 217,
+    "size": 388,
+    "offset": 20856230
+  },
+  {
+    "name": "res/anim/image_fade_out.xml",
+    "method": 8,
+    "compressed": 218,
+    "size": 388,
+    "offset": 20856519
+  },
+  {
+    "name": "res/anim/uni_app_uni_prompt_anim_slide_in_bottom.xml",
+    "method": 8,
+    "compressed": 183,
+    "size": 312,
+    "offset": 20856810
+  },
+  {
+    "name": "res/anim/uni_app_uni_prompt_anim_slide_out_top.xml",
+    "method": 8,
+    "compressed": 182,
+    "size": 312,
+    "offset": 20857091
+  },
+  {
+    "name": "res/animator/fragment_close_enter.xml",
+    "method": 8,
+    "compressed": 395,
+    "size": 1128,
+    "offset": 20857369
+  },
+  {
+    "name": "res/animator/fragment_close_exit.xml",
+    "method": 8,
+    "compressed": 393,
+    "size": 1128,
+    "offset": 20857847
+  },
+  {
+    "name": "res/animator/fragment_fade_enter.xml",
+    "method": 8,
+    "compressed": 265,
+    "size": 452,
+    "offset": 20858322
+  },
+  {
+    "name": "res/animator/fragment_fade_exit.xml",
+    "method": 8,
+    "compressed": 266,
+    "size": 452,
+    "offset": 20858669
+  },
+  {
+    "name": "res/animator/fragment_open_enter.xml",
+    "method": 8,
+    "compressed": 387,
+    "size": 1128,
+    "offset": 20859016
+  },
+  {
+    "name": "res/animator/fragment_open_exit.xml",
+    "method": 8,
+    "compressed": 390,
+    "size": 1128,
+    "offset": 20859485
+  },
+  {
+    "name": "res/color/abc_background_cache_hint_selector_material_dark.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 468,
+    "offset": 20859956
+  },
+  {
+    "name": "res/color/abc_background_cache_hint_selector_material_light.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 468,
+    "offset": 20860294
+  },
+  {
+    "name": "res/color/abc_btn_colored_borderless_text_material.xml",
+    "method": 8,
+    "compressed": 243,
+    "size": 500,
+    "offset": 20860633
+  },
+  {
+    "name": "res/color/abc_btn_colored_text_material.xml",
+    "method": 8,
+    "compressed": 241,
+    "size": 500,
+    "offset": 20860976
+  },
+  {
+    "name": "res/color/abc_color_highlight_material.xml",
+    "method": 8,
+    "compressed": 256,
+    "size": 544,
+    "offset": 20861306
+  },
+  {
+    "name": "res/color/abc_hint_foreground_material_dark.xml",
+    "method": 8,
+    "compressed": 258,
+    "size": 564,
+    "offset": 20861650
+  },
+  {
+    "name": "res/color/abc_hint_foreground_material_light.xml",
+    "method": 8,
+    "compressed": 258,
+    "size": 564,
+    "offset": 20862001
+  },
+  {
+    "name": "res/color/abc_primary_text_disable_only_material_dark.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 464,
+    "offset": 20862353
+  },
+  {
+    "name": "res/color/abc_primary_text_disable_only_material_light.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 464,
+    "offset": 20862683
+  },
+  {
+    "name": "res/color/abc_primary_text_material_dark.xml",
+    "method": 8,
+    "compressed": 225,
+    "size": 464,
+    "offset": 20863014
+  },
+  {
+    "name": "res/color/abc_primary_text_material_light.xml",
+    "method": 8,
+    "compressed": 225,
+    "size": 464,
+    "offset": 20863329
+  },
+  {
+    "name": "res/color/abc_search_url_text.xml",
+    "method": 8,
+    "compressed": 253,
+    "size": 588,
+    "offset": 20863645
+  },
+  {
+    "name": "res/color/abc_secondary_text_material_dark.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 464,
+    "offset": 20863977
+  },
+  {
+    "name": "res/color/abc_secondary_text_material_light.xml",
+    "method": 8,
+    "compressed": 225,
+    "size": 464,
+    "offset": 20864295
+  },
+  {
+    "name": "res/color/abc_tint_btn_checkable.xml",
+    "method": 8,
+    "compressed": 272,
+    "size": 624,
+    "offset": 20864613
+  },
+  {
+    "name": "res/color/abc_tint_default.xml",
+    "method": 8,
+    "compressed": 368,
+    "size": 1120,
+    "offset": 20864967
+  },
+  {
+    "name": "res/color/abc_tint_edittext.xml",
+    "method": 8,
+    "compressed": 281,
+    "size": 668,
+    "offset": 20865411
+  },
+  {
+    "name": "res/color/abc_tint_seek_thumb.xml",
+    "method": 8,
+    "compressed": 240,
+    "size": 500,
+    "offset": 20865769
+  },
+  {
+    "name": "res/color/abc_tint_spinner.xml",
+    "method": 8,
+    "compressed": 281,
+    "size": 668,
+    "offset": 20866088
+  },
+  {
+    "name": "res/color/abc_tint_switch_track.xml",
+    "method": 8,
+    "compressed": 281,
+    "size": 664,
+    "offset": 20866445
+  },
+  {
+    "name": "res/color/dcloud_gallery_default_text_color.xml",
+    "method": 8,
+    "compressed": 274,
+    "size": 788,
+    "offset": 20866807
+  },
+  {
+    "name": "res/color/dcloud_slt_about_text_color.xml",
+    "method": 8,
+    "compressed": 232,
+    "size": 464,
+    "offset": 20867174
+  },
+  {
+    "name": "res/color/image_color_backgroud.xml",
+    "method": 8,
+    "compressed": 217,
+    "size": 484,
+    "offset": 20867493
+  },
+  {
+    "name": "res/color/image_color_text.xml",
+    "method": 8,
+    "compressed": 259,
+    "size": 588,
+    "offset": 20867791
+  },
+  {
+    "name": "res/color/switch_thumb_material_dark.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 464,
+    "offset": 20868126
+  },
+  {
+    "name": "res/color/switch_thumb_material_light.xml",
+    "method": 8,
+    "compressed": 225,
+    "size": 464,
+    "offset": 20868438
+  },
+  {
+    "name": "res/color/video_btn_danmaku_control_color.xml",
+    "method": 8,
+    "compressed": 221,
+    "size": 464,
+    "offset": 20868750
+  },
+  {
+    "name": "res/color/weex_video_btn_danmaku_control_color.xml",
+    "method": 8,
+    "compressed": 221,
+    "size": 464,
+    "offset": 20869062
+  },
+  {
+    "name": "res/drawable/abc_action_bar_item_background_material.xml",
+    "method": 8,
+    "compressed": 151,
+    "size": 264,
+    "offset": 20869379
+  },
+  {
+    "name": "res/drawable/abc_btn_borderless_material.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 20869632
+  },
+  {
+    "name": "res/drawable/abc_btn_check_material.xml",
+    "method": 8,
+    "compressed": 229,
+    "size": 464,
+    "offset": 20869976
+  },
+  {
+    "name": "res/drawable/abc_btn_check_material_anim.xml",
+    "method": 8,
+    "compressed": 343,
+    "size": 816,
+    "offset": 20870290
+  },
+  {
+    "name": "res/drawable/abc_btn_colored_material.xml",
+    "method": 8,
+    "compressed": 548,
+    "size": 1716,
+    "offset": 20870723
+  },
+  {
+    "name": "res/drawable/abc_btn_default_mtrl_shape.xml",
+    "method": 8,
+    "compressed": 393,
+    "size": 932,
+    "offset": 20871358
+  },
+  {
+    "name": "res/drawable/abc_btn_radio_material.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 464,
+    "offset": 20871840
+  },
+  {
+    "name": "res/drawable/abc_btn_radio_material_anim.xml",
+    "method": 8,
+    "compressed": 343,
+    "size": 816,
+    "offset": 20872155
+  },
+  {
+    "name": "res/drawable/abc_cab_background_internal_bg.xml",
+    "method": 8,
+    "compressed": 183,
+    "size": 372,
+    "offset": 20872588
+  },
+  {
+    "name": "res/drawable/abc_cab_background_top_material.xml",
+    "method": 8,
+    "compressed": 175,
+    "size": 336,
+    "offset": 20872864
+  },
+  {
+    "name": "res/drawable/abc_control_background_material.xml",
+    "method": 8,
+    "compressed": 174,
+    "size": 304,
+    "offset": 20873133
+  },
+  {
+    "name": "res/drawable/abc_dialog_material_background.xml",
+    "method": 8,
+    "compressed": 321,
+    "size": 716,
+    "offset": 20873401
+  },
+  {
+    "name": "res/drawable/abc_edit_text_material.xml",
+    "method": 8,
+    "compressed": 457,
+    "size": 1172,
+    "offset": 20873815
+  },
+  {
+    "name": "res/drawable/abc_ic_ab_back_material.xml",
+    "method": 8,
+    "compressed": 380,
+    "size": 692,
+    "offset": 20874357
+  },
+  {
+    "name": "res/drawable/abc_ic_arrow_drop_right_black_24dp.xml",
+    "method": 8,
+    "compressed": 490,
+    "size": 1000,
+    "offset": 20874823
+  },
+  {
+    "name": "res/drawable/abc_ic_clear_material.xml",
+    "method": 8,
+    "compressed": 358,
+    "size": 684,
+    "offset": 20875410
+  },
+  {
+    "name": "res/drawable/abc_ic_go_search_api_material.xml",
+    "method": 8,
+    "compressed": 338,
+    "size": 640,
+    "offset": 20875852
+  },
+  {
+    "name": "res/drawable/abc_ic_menu_copy_mtrl_am_alpha.xml",
+    "method": 8,
+    "compressed": 402,
+    "size": 756,
+    "offset": 20876282
+  },
+  {
+    "name": "res/drawable/abc_ic_menu_cut_mtrl_alpha.xml",
+    "method": 8,
+    "compressed": 553,
+    "size": 1096,
+    "offset": 20876777
+  },
+  {
+    "name": "res/drawable/abc_ic_menu_overflow_material.xml",
+    "method": 8,
+    "compressed": 386,
+    "size": 792,
+    "offset": 20877419
+  },
+  {
+    "name": "res/drawable/abc_ic_menu_paste_mtrl_am_alpha.xml",
+    "method": 8,
+    "compressed": 434,
+    "size": 796,
+    "offset": 20877897
+  },
+  {
+    "name": "res/drawable/abc_ic_menu_selectall_mtrl_alpha.xml",
+    "method": 8,
+    "compressed": 472,
+    "size": 920,
+    "offset": 20878425
+  },
+  {
+    "name": "res/drawable/abc_ic_menu_share_mtrl_alpha.xml",
+    "method": 8,
+    "compressed": 514,
+    "size": 980,
+    "offset": 20878992
+  },
+  {
+    "name": "res/drawable/abc_ic_search_api_material.xml",
+    "method": 8,
+    "compressed": 448,
+    "size": 812,
+    "offset": 20879597
+  },
+  {
+    "name": "res/drawable/abc_ic_voice_search_api_material.xml",
+    "method": 8,
+    "compressed": 453,
+    "size": 828,
+    "offset": 20880134
+  },
+  {
+    "name": "res/drawable/abc_item_background_holo_dark.xml",
+    "method": 8,
+    "compressed": 319,
+    "size": 1012,
+    "offset": 20880682
+  },
+  {
+    "name": "res/drawable/abc_item_background_holo_light.xml",
+    "method": 8,
+    "compressed": 320,
+    "size": 1012,
+    "offset": 20881093
+  },
+  {
+    "name": "res/drawable/abc_list_divider_material.xml",
+    "method": 8,
+    "compressed": 245,
+    "size": 516,
+    "offset": 20881506
+  },
+  {
+    "name": "res/drawable/abc_list_selector_background_transition_holo_dark.xml",
+    "method": 8,
+    "compressed": 197,
+    "size": 424,
+    "offset": 20881839
+  },
+  {
+    "name": "res/drawable/abc_list_selector_background_transition_holo_light.xml",
+    "method": 8,
+    "compressed": 197,
+    "size": 424,
+    "offset": 20882148
+  },
+  {
+    "name": "res/drawable/abc_list_selector_holo_dark.xml",
+    "method": 8,
+    "compressed": 337,
+    "size": 1064,
+    "offset": 20882458
+  },
+  {
+    "name": "res/drawable/abc_list_selector_holo_light.xml",
+    "method": 8,
+    "compressed": 337,
+    "size": 1064,
+    "offset": 20882885
+  },
+  {
+    "name": "res/drawable/abc_ratingbar_indicator_material.xml",
+    "method": 8,
+    "compressed": 67,
+    "size": 124,
+    "offset": 20883313
+  },
+  {
+    "name": "res/drawable/abc_ratingbar_material.xml",
+    "method": 8,
+    "compressed": 67,
+    "size": 124,
+    "offset": 20883475
+  },
+  {
+    "name": "res/drawable/abc_ratingbar_small_material.xml",
+    "method": 8,
+    "compressed": 67,
+    "size": 124,
+    "offset": 20883627
+  },
+  {
+    "name": "res/drawable/abc_seekbar_thumb_material.xml",
+    "method": 8,
+    "compressed": 354,
+    "size": 1100,
+    "offset": 20883785
+  },
+  {
+    "name": "res/drawable/abc_seekbar_tick_mark_material.xml",
+    "method": 8,
+    "compressed": 244,
+    "size": 516,
+    "offset": 20884228
+  },
+  {
+    "name": "res/drawable/abc_seekbar_track_material.xml",
+    "method": 8,
+    "compressed": 427,
+    "size": 1408,
+    "offset": 20884565
+  },
+  {
+    "name": "res/drawable/abc_spinner_textfield_background_material.xml",
+    "method": 8,
+    "compressed": 405,
+    "size": 1160,
+    "offset": 20885081
+  },
+  {
+    "name": "res/drawable/abc_star_black_48dp.xml",
+    "method": 8,
+    "compressed": 362,
+    "size": 640,
+    "offset": 20885590
+  },
+  {
+    "name": "res/drawable/abc_star_half_black_48dp.xml",
+    "method": 8,
+    "compressed": 331,
+    "size": 600,
+    "offset": 20886034
+  },
+  {
+    "name": "res/drawable/abc_switch_thumb_material.xml",
+    "method": 8,
+    "compressed": 229,
+    "size": 464,
+    "offset": 20886452
+  },
+  {
+    "name": "res/drawable/abc_tab_indicator_material.xml",
+    "method": 8,
+    "compressed": 233,
+    "size": 468,
+    "offset": 20886769
+  },
+  {
+    "name": "res/drawable/abc_textfield_search_material.xml",
+    "method": 8,
+    "compressed": 291,
+    "size": 756,
+    "offset": 20887091
+  },
+  {
+    "name": "res/drawable/abc_text_cursor_material.xml",
+    "method": 8,
+    "compressed": 240,
+    "size": 516,
+    "offset": 20887474
+  },
+  {
+    "name": "res/drawable/abc_vector_test.xml",
+    "method": 8,
+    "compressed": 334,
+    "size": 612,
+    "offset": 20887801
+  },
+  {
+    "name": "res/drawable/ad_dcloud_main_ad_tag.xml",
+    "method": 8,
+    "compressed": 253,
+    "size": 592,
+    "offset": 20888213
+  },
+  {
+    "name": "res/drawable/ad_dcloud_main_skip_bg.xml",
+    "method": 8,
+    "compressed": 183,
+    "size": 340,
+    "offset": 20888550
+  },
+  {
+    "name": "res/drawable/ad_dcloud_main_skip_shape.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 20888818
+  },
+  {
+    "name": "res/drawable/btn_checkbox_checked_mtrl.xml",
+    "method": 8,
+    "compressed": 841,
+    "size": 2688,
+    "offset": 20889122
+  },
+  {
+    "name": "res/drawable/btn_checkbox_checked_to_unchecked_mtrl_animation.xml",
+    "method": 8,
+    "compressed": 305,
+    "size": 688,
+    "offset": 20890051
+  },
+  {
+    "name": "res/drawable/btn_checkbox_unchecked_mtrl.xml",
+    "method": 8,
+    "compressed": 833,
+    "size": 2660,
+    "offset": 20890467
+  },
+  {
+    "name": "res/drawable/btn_checkbox_unchecked_to_checked_mtrl_animation.xml",
+    "method": 8,
+    "compressed": 302,
+    "size": 688,
+    "offset": 20891390
+  },
+  {
+    "name": "res/drawable/btn_radio_off_mtrl.xml",
+    "method": 8,
+    "compressed": 702,
+    "size": 1728,
+    "offset": 20891803
+  },
+  {
+    "name": "res/drawable/btn_radio_off_to_on_mtrl_animation.xml",
+    "method": 8,
+    "compressed": 300,
+    "size": 680,
+    "offset": 20892586
+  },
+  {
+    "name": "res/drawable/btn_radio_on_mtrl.xml",
+    "method": 8,
+    "compressed": 677,
+    "size": 1656,
+    "offset": 20892983
+  },
+  {
+    "name": "res/drawable/btn_radio_on_to_off_mtrl_animation.xml",
+    "method": 8,
+    "compressed": 300,
+    "size": 680,
+    "offset": 20893740
+  },
+  {
+    "name": "res/drawable/dcloud_about_buttons_bg.xml",
+    "method": 8,
+    "compressed": 288,
+    "size": 756,
+    "offset": 20894137
+  },
+  {
+    "name": "res/drawable/dcloud_about_buttons_button_bg.xml",
+    "method": 8,
+    "compressed": 270,
+    "size": 720,
+    "offset": 20894511
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_bottom_normal.9.png",
+    "method": 0,
+    "compressed": 329,
+    "size": 329,
+    "offset": 20894874
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_bottom_pressed.9.png",
+    "method": 0,
+    "compressed": 338,
+    "size": 338,
+    "offset": 20895289
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_middle_normal.9.png",
+    "method": 0,
+    "compressed": 276,
+    "size": 276,
+    "offset": 20895714
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_middle_pressed.9.png",
+    "method": 0,
+    "compressed": 277,
+    "size": 277,
+    "offset": 20896076
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_single_normal.9.png",
+    "method": 0,
+    "compressed": 371,
+    "size": 371,
+    "offset": 20896441
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_single_pressed.9.png",
+    "method": 0,
+    "compressed": 387,
+    "size": 387,
+    "offset": 20896899
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_top_normal.9.png",
+    "method": 0,
+    "compressed": 380,
+    "size": 380,
+    "offset": 20897371
+  },
+  {
+    "name": "res/drawable/dcloud_ad_actionsheet_top_pressed.9.png",
+    "method": 0,
+    "compressed": 430,
+    "size": 430,
+    "offset": 20897832
+  },
+  {
+    "name": "res/drawable/dcloud_ad_main_ad_tag.xml",
+    "method": 8,
+    "compressed": 253,
+    "size": 592,
+    "offset": 20898346
+  },
+  {
+    "name": "res/drawable/dcloud_ad_main_skip_bg.xml",
+    "method": 8,
+    "compressed": 181,
+    "size": 340,
+    "offset": 20898683
+  },
+  {
+    "name": "res/drawable/dcloud_ad_main_skip_shape.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 20898949
+  },
+  {
+    "name": "res/drawable/dcloud_ad_slt_as_ios7_cancel_bt.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 464,
+    "offset": 20899253
+  },
+  {
+    "name": "res/drawable/dcloud_ad_slt_as_ios7_other_bt_bottom.xml",
+    "method": 8,
+    "compressed": 229,
+    "size": 464,
+    "offset": 20899577
+  },
+  {
+    "name": "res/drawable/dcloud_ad_slt_as_ios7_other_bt_middle.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 464,
+    "offset": 20899906
+  },
+  {
+    "name": "res/drawable/dcloud_ad_slt_as_ios7_other_bt_single.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 464,
+    "offset": 20900236
+  },
+  {
+    "name": "res/drawable/dcloud_ad_slt_as_ios7_other_bt_title.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 464,
+    "offset": 20900566
+  },
+  {
+    "name": "res/drawable/dcloud_ad_slt_as_ios7_other_bt_top.xml",
+    "method": 8,
+    "compressed": 231,
+    "size": 464,
+    "offset": 20900892
+  },
+  {
+    "name": "res/drawable/dcloud_ad_splash_ad_tag.xml",
+    "method": 8,
+    "compressed": 253,
+    "size": 592,
+    "offset": 20901220
+  },
+  {
+    "name": "res/drawable/dcloud_ad_splash_click_btn_bg.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 20901559
+  },
+  {
+    "name": "res/drawable/dcloud_ad_splash_skip_bg.xml",
+    "method": 8,
+    "compressed": 182,
+    "size": 340,
+    "offset": 20901867
+  },
+  {
+    "name": "res/drawable/dcloud_ad_splash_skip_shape.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 20902136
+  },
+  {
+    "name": "res/drawable/dcloud_ad_webview_activity_title_bg.xml",
+    "method": 8,
+    "compressed": 267,
+    "size": 720,
+    "offset": 20902442
+  },
+  {
+    "name": "res/drawable/dcloud_ad_wm_alert_background_shape.xml",
+    "method": 8,
+    "compressed": 212,
+    "size": 448,
+    "offset": 20902807
+  },
+  {
+    "name": "res/drawable/dcloud_ad_wm_btn_clicked_shape.xml",
+    "method": 8,
+    "compressed": 320,
+    "size": 916,
+    "offset": 20903117
+  },
+  {
+    "name": "res/drawable/dcloud_custom_rich_dialog_button_bg_selecter.xml",
+    "method": 8,
+    "compressed": 320,
+    "size": 916,
+    "offset": 20903530
+  },
+  {
+    "name": "res/drawable/dcloud_custom_rich_dialog_button_text_selecter.xml",
+    "method": 8,
+    "compressed": 224,
+    "size": 484,
+    "offset": 20903957
+  },
+  {
+    "name": "res/drawable/dcloud_debug_shape.xml",
+    "method": 8,
+    "compressed": 214,
+    "size": 448,
+    "offset": 20904290
+  },
+  {
+    "name": "res/drawable/dcloud_dialog_loading.xml",
+    "method": 8,
+    "compressed": 250,
+    "size": 592,
+    "offset": 20904585
+  },
+  {
+    "name": "res/drawable/dcloud_dialog_shape.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 20904919
+  },
+  {
+    "name": "res/drawable/dcloud_dialog_shape_bg.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 420,
+    "offset": 20905217
+  },
+  {
+    "name": "res/drawable/dcloud_gallery_action_btn.xml",
+    "method": 8,
+    "compressed": 407,
+    "size": 1636,
+    "offset": 20905528
+  },
+  {
+    "name": "res/drawable/dcloud_gallery_btn_selected.png",
+    "method": 0,
+    "compressed": 443,
+    "size": 443,
+    "offset": 20906023
+  },
+  {
+    "name": "res/drawable/dcloud_gallery_btn_selected_drawable.xml",
+    "method": 8,
+    "compressed": 228,
+    "size": 488,
+    "offset": 20906543
+  },
+  {
+    "name": "res/drawable/dcloud_gallery_btn_unselected.png",
+    "method": 0,
+    "compressed": 165,
+    "size": 165,
+    "offset": 20906870
+  },
+  {
+    "name": "res/drawable/dcloud_gallery_ic_back.png",
+    "method": 0,
+    "compressed": 631,
+    "size": 631,
+    "offset": 20907113
+  },
+  {
+    "name": "res/drawable/dcloud_longding_bg.xml",
+    "method": 8,
+    "compressed": 222,
+    "size": 484,
+    "offset": 20907815
+  },
+  {
+    "name": "res/drawable/dcloud_point_dd524d.xml",
+    "method": 8,
+    "compressed": 211,
+    "size": 412,
+    "offset": 20908118
+  },
+  {
+    "name": "res/drawable/dcloud_point_f32720.xml",
+    "method": 8,
+    "compressed": 212,
+    "size": 412,
+    "offset": 20908411
+  },
+  {
+    "name": "res/drawable/dcloud_shortcut_guide_huawei.gif",
+    "method": 0,
+    "compressed": 70921,
+    "size": 70921,
+    "offset": 20908705
+  },
+  {
+    "name": "res/drawable/dcloud_shortcut_guide_meizu.gif",
+    "method": 0,
+    "compressed": 35976,
+    "size": 35976,
+    "offset": 20979701
+  },
+  {
+    "name": "res/drawable/dcloud_shortcut_guide_xiaomi.gif",
+    "method": 0,
+    "compressed": 52440,
+    "size": 52440,
+    "offset": 21015752
+  },
+  {
+    "name": "res/drawable/dcloud_slt_as_ios7_cancel_bt.xml",
+    "method": 8,
+    "compressed": 229,
+    "size": 464,
+    "offset": 21068268
+  },
+  {
+    "name": "res/drawable/dcloud_slt_as_ios7_other_bt_bottom.xml",
+    "method": 8,
+    "compressed": 231,
+    "size": 464,
+    "offset": 21068588
+  },
+  {
+    "name": "res/drawable/dcloud_slt_as_ios7_other_bt_middle.xml",
+    "method": 8,
+    "compressed": 231,
+    "size": 464,
+    "offset": 21068916
+  },
+  {
+    "name": "res/drawable/dcloud_slt_as_ios7_other_bt_single.xml",
+    "method": 8,
+    "compressed": 229,
+    "size": 464,
+    "offset": 21069244
+  },
+  {
+    "name": "res/drawable/dcloud_slt_as_ios7_other_bt_title.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 464,
+    "offset": 21069570
+  },
+  {
+    "name": "res/drawable/dcloud_slt_as_ios7_other_bt_top.xml",
+    "method": 8,
+    "compressed": 230,
+    "size": 464,
+    "offset": 21069892
+  },
+  {
+    "name": "res/drawable/dcloud_streamapp_about_first_start_short_cut_checkbox.xml",
+    "method": 8,
+    "compressed": 243,
+    "size": 564,
+    "offset": 21070216
+  },
+  {
+    "name": "res/drawable/dcloud_tabbar_badge.xml",
+    "method": 8,
+    "compressed": 291,
+    "size": 664,
+    "offset": 21070575
+  },
+  {
+    "name": "res/drawable/dcloud_tabbar_dot.xml",
+    "method": 8,
+    "compressed": 218,
+    "size": 484,
+    "offset": 21070948
+  },
+  {
+    "name": "res/drawable/dcloud_webview_activity_title_bg.xml",
+    "method": 8,
+    "compressed": 267,
+    "size": 720,
+    "offset": 21071246
+  },
+  {
+    "name": "res/drawable/dcloud_wxpay_circle_white_progress.xml",
+    "method": 8,
+    "compressed": 466,
+    "size": 1016,
+    "offset": 21071608
+  },
+  {
+    "name": "res/drawable/dcloud_wxpay_longding_bg.xml",
+    "method": 8,
+    "compressed": 222,
+    "size": 484,
+    "offset": 21072171
+  },
+  {
+    "name": "res/drawable/image_bg_bottom.xml",
+    "method": 8,
+    "compressed": 225,
+    "size": 420,
+    "offset": 21072480
+  },
+  {
+    "name": "res/drawable/image_bg_edit_check.xml",
+    "method": 8,
+    "compressed": 360,
+    "size": 1068,
+    "offset": 21072783
+  },
+  {
+    "name": "res/drawable/image_bg_top.xml",
+    "method": 8,
+    "compressed": 223,
+    "size": 420,
+    "offset": 21073225
+  },
+  {
+    "name": "res/drawable/image_btn_finish.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 21073523
+  },
+  {
+    "name": "res/drawable/image_btn_undo.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 464,
+    "offset": 21073818
+  },
+  {
+    "name": "res/drawable/image_edit_cursor.xml",
+    "method": 8,
+    "compressed": 217,
+    "size": 444,
+    "offset": 21074122
+  },
+  {
+    "name": "res/drawable/image_edit_trans_background.xml",
+    "method": 8,
+    "compressed": 211,
+    "size": 448,
+    "offset": 21074419
+  },
+  {
+    "name": "res/drawable/notification_action_background.xml",
+    "method": 8,
+    "compressed": 465,
+    "size": 1180,
+    "offset": 21074720
+  },
+  {
+    "name": "res/drawable/notification_bg.xml",
+    "method": 8,
+    "compressed": 252,
+    "size": 532,
+    "offset": 21075278
+  },
+  {
+    "name": "res/drawable/notification_bg_low.xml",
+    "method": 8,
+    "compressed": 252,
+    "size": 532,
+    "offset": 21075608
+  },
+  {
+    "name": "res/drawable/notification_icon_background.xml",
+    "method": 8,
+    "compressed": 182,
+    "size": 372,
+    "offset": 21075942
+  },
+  {
+    "name": "res/drawable/notification_tile_bg.xml",
+    "method": 8,
+    "compressed": 173,
+    "size": 304,
+    "offset": 21076215
+  },
+  {
+    "name": "res/drawable/test_level_drawable.xml",
+    "method": 8,
+    "compressed": 216,
+    "size": 448,
+    "offset": 21076471
+  },
+  {
+    "name": "res/drawable/toast_bg.xml",
+    "method": 8,
+    "compressed": 224,
+    "size": 484,
+    "offset": 21076769
+  },
+  {
+    "name": "res/drawable/tooltip_frame_dark.xml",
+    "method": 8,
+    "compressed": 222,
+    "size": 484,
+    "offset": 21077064
+  },
+  {
+    "name": "res/drawable/tooltip_frame_light.xml",
+    "method": 8,
+    "compressed": 223,
+    "size": 484,
+    "offset": 21077367
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_actionsheet_bg_rounded.xml",
+    "method": 8,
+    "compressed": 244,
+    "size": 500,
+    "offset": 21077672
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_actionsheet_bg_rounded_night.xml",
+    "method": 8,
+    "compressed": 247,
+    "size": 500,
+    "offset": 21078020
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_actionsheet_button_select_total.xml",
+    "method": 8,
+    "compressed": 322,
+    "size": 1048,
+    "offset": 21078377
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_actionsheet_button_select_total_night.xml",
+    "method": 8,
+    "compressed": 323,
+    "size": 1048,
+    "offset": 21078812
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_actionsheet_button_select_total_night_top.xml",
+    "method": 8,
+    "compressed": 406,
+    "size": 1408,
+    "offset": 21079254
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_actionsheet_button_select_total_top.xml",
+    "method": 8,
+    "compressed": 405,
+    "size": 1408,
+    "offset": 21079783
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_circle_white_progress.xml",
+    "method": 8,
+    "compressed": 465,
+    "size": 1016,
+    "offset": 21080305
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_bg_rounded.xml",
+    "method": 8,
+    "compressed": 258,
+    "size": 576,
+    "offset": 21080873
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_bg_rounded_night.xml",
+    "method": 8,
+    "compressed": 262,
+    "size": 576,
+    "offset": 21081230
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_button_select_left.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 21081597
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_button_select_left_night.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 21081958
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_button_select_right.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 21082325
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_button_select_right_night.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 21082687
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_button_select_total.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 21083055
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_dialog_button_select_total_night.xml",
+    "method": 8,
+    "compressed": 254,
+    "size": 588,
+    "offset": 21083417
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_loading_bg.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 484,
+    "offset": 21083785
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_normal_left.xml",
+    "method": 8,
+    "compressed": 282,
+    "size": 632,
+    "offset": 21084103
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_normal_left_night.xml",
+    "method": 8,
+    "compressed": 285,
+    "size": 632,
+    "offset": 21084491
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_normal_right.xml",
+    "method": 8,
+    "compressed": 281,
+    "size": 632,
+    "offset": 21084888
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_normal_right_night.xml",
+    "method": 8,
+    "compressed": 284,
+    "size": 632,
+    "offset": 21085276
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_normal_total.xml",
+    "method": 8,
+    "compressed": 282,
+    "size": 632,
+    "offset": 21085673
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_normal_total_night.xml",
+    "method": 8,
+    "compressed": 285,
+    "size": 632,
+    "offset": 21086062
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_select_left.xml",
+    "method": 8,
+    "compressed": 285,
+    "size": 632,
+    "offset": 21086460
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_select_left_night.xml",
+    "method": 8,
+    "compressed": 282,
+    "size": 632,
+    "offset": 21086851
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_select_right.xml",
+    "method": 8,
+    "compressed": 284,
+    "size": 632,
+    "offset": 21087245
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_select_right_night.xml",
+    "method": 8,
+    "compressed": 282,
+    "size": 632,
+    "offset": 21087636
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_select_total.xml",
+    "method": 8,
+    "compressed": 285,
+    "size": 632,
+    "offset": 21088031
+  },
+  {
+    "name": "res/drawable/uni_app_uni_prompt_shape_btn_bg_select_total_night.xml",
+    "method": 8,
+    "compressed": 282,
+    "size": 632,
+    "offset": 21088423
+  },
+  {
+    "name": "res/drawable/upsdk_cancel_bg.xml",
+    "method": 8,
+    "compressed": 290,
+    "size": 684,
+    "offset": 21088818
+  },
+  {
+    "name": "res/drawable/upsdk_third_download_bg.xml",
+    "method": 8,
+    "compressed": 207,
+    "size": 384,
+    "offset": 21089186
+  },
+  {
+    "name": "res/drawable/upsdk_update_all_button.xml",
+    "method": 8,
+    "compressed": 446,
+    "size": 1532,
+    "offset": 21089479
+  },
+  {
+    "name": "res/drawable/video_layer_battery_progress.xml",
+    "method": 8,
+    "compressed": 326,
+    "size": 928,
+    "offset": 21090011
+  },
+  {
+    "name": "res/drawable/video_layer_seek_progress.xml",
+    "method": 8,
+    "compressed": 423,
+    "size": 1628,
+    "offset": 21090428
+  },
+  {
+    "name": "res/drawable/video_sel_btn_danmaku_control.xml",
+    "method": 8,
+    "compressed": 340,
+    "size": 976,
+    "offset": 21090939
+  },
+  {
+    "name": "res/drawable/video_sel_btn_fullscreen.xml",
+    "method": 8,
+    "compressed": 224,
+    "size": 488,
+    "offset": 21091371
+  },
+  {
+    "name": "res/drawable/video_sel_btn_mute.xml",
+    "method": 8,
+    "compressed": 224,
+    "size": 488,
+    "offset": 21091682
+  },
+  {
+    "name": "res/drawable/video_sel_btn_play.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 488,
+    "offset": 21091987
+  },
+  {
+    "name": "res/drawable/video_sel_item_background.xml",
+    "method": 8,
+    "compressed": 257,
+    "size": 628,
+    "offset": 21092294
+  },
+  {
+    "name": "res/drawable/video_shape_player_lock_bg.xml",
+    "method": 8,
+    "compressed": 182,
+    "size": 372,
+    "offset": 21092639
+  },
+  {
+    "name": "res/drawable/video_shape_seek_ball.xml",
+    "method": 8,
+    "compressed": 242,
+    "size": 516,
+    "offset": 21092910
+  },
+  {
+    "name": "res/drawable/video_shape_video_bg.xml",
+    "method": 8,
+    "compressed": 223,
+    "size": 484,
+    "offset": 21093236
+  },
+  {
+    "name": "res/drawable/video_transition_item_background.xml",
+    "method": 8,
+    "compressed": 197,
+    "size": 424,
+    "offset": 21093542
+  },
+  {
+    "name": "res/drawable/weex_error.png",
+    "method": 0,
+    "compressed": 17345,
+    "size": 17345,
+    "offset": 21093834
+  },
+  {
+    "name": "res/drawable/weex_video_layer_battery_progress.xml",
+    "method": 8,
+    "compressed": 326,
+    "size": 928,
+    "offset": 21111237
+  },
+  {
+    "name": "res/drawable/weex_video_layer_seek_progress.xml",
+    "method": 8,
+    "compressed": 423,
+    "size": 1628,
+    "offset": 21111659
+  },
+  {
+    "name": "res/drawable/weex_video_sel_btn_center_play.xml",
+    "method": 8,
+    "compressed": 224,
+    "size": 488,
+    "offset": 21112175
+  },
+  {
+    "name": "res/drawable/weex_video_sel_btn_danmaku_control.xml",
+    "method": 8,
+    "compressed": 340,
+    "size": 976,
+    "offset": 21112492
+  },
+  {
+    "name": "res/drawable/weex_video_sel_btn_fullscreen.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 488,
+    "offset": 21112929
+  },
+  {
+    "name": "res/drawable/weex_video_sel_btn_mute.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 488,
+    "offset": 21113247
+  },
+  {
+    "name": "res/drawable/weex_video_sel_btn_play.xml",
+    "method": 8,
+    "compressed": 227,
+    "size": 488,
+    "offset": 21113560
+  },
+  {
+    "name": "res/drawable/weex_video_shape_seek_ball.xml",
+    "method": 8,
+    "compressed": 242,
+    "size": 516,
+    "offset": 21113873
+  },
+  {
+    "name": "res/drawable/weex_video_shape_video_bg.xml",
+    "method": 8,
+    "compressed": 223,
+    "size": 484,
+    "offset": 21114204
+  },
+  {
+    "name": "res/drawable-anydpi/dcloud_gallery_permission_add.xml",
+    "method": 8,
+    "compressed": 375,
+    "size": 776,
+    "offset": 21114515
+  },
+  {
+    "name": "res/drawable-anydpi/ic_call_answer.xml",
+    "method": 8,
+    "compressed": 662,
+    "size": 1356,
+    "offset": 21114989
+  },
+  {
+    "name": "res/drawable-anydpi/ic_call_answer_low.xml",
+    "method": 8,
+    "compressed": 641,
+    "size": 1320,
+    "offset": 21115735
+  },
+  {
+    "name": "res/drawable-anydpi/ic_call_answer_video.xml",
+    "method": 8,
+    "compressed": 420,
+    "size": 772,
+    "offset": 21116464
+  },
+  {
+    "name": "res/drawable-anydpi/ic_call_answer_video_low.xml",
+    "method": 8,
+    "compressed": 399,
+    "size": 736,
+    "offset": 21116974
+  },
+  {
+    "name": "res/drawable-anydpi/ic_call_decline.xml",
+    "method": 8,
+    "compressed": 734,
+    "size": 1528,
+    "offset": 21117467
+  },
+  {
+    "name": "res/drawable-anydpi/ic_call_decline_low.xml",
+    "method": 8,
+    "compressed": 709,
+    "size": 1492,
+    "offset": 21118286
+  },
+  {
+    "name": "res/drawable-hdpi/abc_ab_share_pack_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 272,
+    "size": 272,
+    "offset": 21119084
+  },
+  {
+    "name": "res/drawable-hdpi/abc_btn_check_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 227,
+    "size": 227,
+    "offset": 21119440
+  },
+  {
+    "name": "res/drawable-hdpi/abc_btn_check_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 404,
+    "size": 404,
+    "offset": 21119747
+  },
+  {
+    "name": "res/drawable-hdpi/abc_btn_radio_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 464,
+    "size": 464,
+    "offset": 21120232
+  },
+  {
+    "name": "res/drawable-hdpi/abc_btn_radio_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 563,
+    "size": 563,
+    "offset": 21120776
+  },
+  {
+    "name": "res/drawable-hdpi/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "method": 0,
+    "compressed": 1096,
+    "size": 1096,
+    "offset": 21121419
+  },
+  {
+    "name": "res/drawable-hdpi/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "method": 0,
+    "compressed": 1243,
+    "size": 1243,
+    "offset": 21122600
+  },
+  {
+    "name": "res/drawable-hdpi/abc_cab_background_top_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 226,
+    "size": 226,
+    "offset": 21123931
+  },
+  {
+    "name": "res/drawable-hdpi/abc_ic_commit_search_api_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 171,
+    "size": 171,
+    "offset": 21124246
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_divider_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 167,
+    "size": 167,
+    "offset": 21124507
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_focused_holo.9.png",
+    "method": 0,
+    "compressed": 258,
+    "size": 258,
+    "offset": 21124755
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_longpressed_holo.9.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21125090
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_pressed_holo_dark.9.png",
+    "method": 0,
+    "compressed": 208,
+    "size": 208,
+    "offset": 21125384
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_pressed_holo_light.9.png",
+    "method": 0,
+    "compressed": 208,
+    "size": 208,
+    "offset": 21125672
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_selector_disabled_holo_dark.9.png",
+    "method": 0,
+    "compressed": 228,
+    "size": 228,
+    "offset": 21125964
+  },
+  {
+    "name": "res/drawable-hdpi/abc_list_selector_disabled_holo_light.9.png",
+    "method": 0,
+    "compressed": 229,
+    "size": 229,
+    "offset": 21126284
+  },
+  {
+    "name": "res/drawable-hdpi/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 738,
+    "size": 738,
+    "offset": 21126605
+  },
+  {
+    "name": "res/drawable-hdpi/abc_popup_background_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 1098,
+    "size": 1098,
+    "offset": 21127430
+  },
+  {
+    "name": "res/drawable-hdpi/abc_scrubber_control_off_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 201,
+    "size": 201,
+    "offset": 21128614
+  },
+  {
+    "name": "res/drawable-hdpi/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "method": 0,
+    "compressed": 196,
+    "size": 196,
+    "offset": 21128905
+  },
+  {
+    "name": "res/drawable-hdpi/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "method": 0,
+    "compressed": 272,
+    "size": 272,
+    "offset": 21129196
+  },
+  {
+    "name": "res/drawable-hdpi/abc_scrubber_primary_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 205,
+    "size": 205,
+    "offset": 21129560
+  },
+  {
+    "name": "res/drawable-hdpi/abc_scrubber_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 196,
+    "size": 196,
+    "offset": 21129853
+  },
+  {
+    "name": "res/drawable-hdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 345,
+    "size": 345,
+    "offset": 21130132
+  },
+  {
+    "name": "res/drawable-hdpi/abc_switch_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 484,
+    "size": 484,
+    "offset": 21130557
+  },
+  {
+    "name": "res/drawable-hdpi/abc_tab_indicator_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 190,
+    "size": 190,
+    "offset": 21131124
+  },
+  {
+    "name": "res/drawable-hdpi/abc_textfield_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 186,
+    "size": 186,
+    "offset": 21131398
+  },
+  {
+    "name": "res/drawable-hdpi/abc_textfield_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 192,
+    "size": 192,
+    "offset": 21131674
+  },
+  {
+    "name": "res/drawable-hdpi/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 178,
+    "size": 178,
+    "offset": 21131952
+  },
+  {
+    "name": "res/drawable-hdpi/abc_textfield_search_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 178,
+    "size": 178,
+    "offset": 21132226
+  },
+  {
+    "name": "res/drawable-hdpi/abc_text_select_handle_left_mtrl.png",
+    "method": 0,
+    "compressed": 278,
+    "size": 278,
+    "offset": 21132498
+  },
+  {
+    "name": "res/drawable-hdpi/abc_text_select_handle_middle_mtrl.png",
+    "method": 0,
+    "compressed": 396,
+    "size": 396,
+    "offset": 21132862
+  },
+  {
+    "name": "res/drawable-hdpi/abc_text_select_handle_right_mtrl.png",
+    "method": 0,
+    "compressed": 262,
+    "size": 262,
+    "offset": 21133344
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_bus.png",
+    "method": 0,
+    "compressed": 1039,
+    "size": 1039,
+    "offset": 21133694
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_car.png",
+    "method": 0,
+    "compressed": 1112,
+    "size": 1112,
+    "offset": 21134803
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir1.png",
+    "method": 0,
+    "compressed": 702,
+    "size": 702,
+    "offset": 21135984
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir10.png",
+    "method": 0,
+    "compressed": 883,
+    "size": 883,
+    "offset": 21136754
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir11.png",
+    "method": 0,
+    "compressed": 902,
+    "size": 902,
+    "offset": 21137707
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir12.png",
+    "method": 0,
+    "compressed": 865,
+    "size": 865,
+    "offset": 21138678
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir13.png",
+    "method": 0,
+    "compressed": 873,
+    "size": 873,
+    "offset": 21139613
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir14.png",
+    "method": 0,
+    "compressed": 921,
+    "size": 921,
+    "offset": 21140557
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir15.png",
+    "method": 0,
+    "compressed": 849,
+    "size": 849,
+    "offset": 21141549
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir16.png",
+    "method": 0,
+    "compressed": 742,
+    "size": 742,
+    "offset": 21142469
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir2.png",
+    "method": 0,
+    "compressed": 699,
+    "size": 699,
+    "offset": 21143282
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir3.png",
+    "method": 0,
+    "compressed": 712,
+    "size": 712,
+    "offset": 21144051
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir4.png",
+    "method": 0,
+    "compressed": 711,
+    "size": 711,
+    "offset": 21144832
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir5.png",
+    "method": 0,
+    "compressed": 832,
+    "size": 832,
+    "offset": 21145611
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir6.png",
+    "method": 0,
+    "compressed": 832,
+    "size": 832,
+    "offset": 21146512
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir7.png",
+    "method": 0,
+    "compressed": 791,
+    "size": 791,
+    "offset": 21147412
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir8.png",
+    "method": 0,
+    "compressed": 815,
+    "size": 815,
+    "offset": 21148271
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_dir9.png",
+    "method": 0,
+    "compressed": 903,
+    "size": 903,
+    "offset": 21149155
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_end.png",
+    "method": 0,
+    "compressed": 7988,
+    "size": 7988,
+    "offset": 21150127
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_man.png",
+    "method": 0,
+    "compressed": 1234,
+    "size": 1234,
+    "offset": 21158184
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_ride.png",
+    "method": 0,
+    "compressed": 1306,
+    "size": 1306,
+    "offset": 21159486
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_start.png",
+    "method": 0,
+    "compressed": 7334,
+    "size": 7334,
+    "offset": 21160862
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_amap_through.png",
+    "method": 0,
+    "compressed": 3481,
+    "size": 3481,
+    "offset": 21168266
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_assistan_loc.png",
+    "method": 0,
+    "compressed": 408,
+    "size": 408,
+    "offset": 21171821
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_circle_black_progress.xml",
+    "method": 8,
+    "compressed": 466,
+    "size": 1016,
+    "offset": 21172300
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_circle_white_progress.xml",
+    "method": 8,
+    "compressed": 466,
+    "size": 1016,
+    "offset": 21172862
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_gallery_permission_add.png",
+    "method": 0,
+    "compressed": 645,
+    "size": 645,
+    "offset": 21173424
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_left_arrow.png",
+    "method": 0,
+    "compressed": 472,
+    "size": 472,
+    "offset": 21174153
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_map_marker_ic.png",
+    "method": 0,
+    "compressed": 1035,
+    "size": 1035,
+    "offset": 21174696
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_record_border.xml",
+    "method": 8,
+    "compressed": 236,
+    "size": 464,
+    "offset": 21175803
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_record_view_line.png",
+    "method": 0,
+    "compressed": 136,
+    "size": 136,
+    "offset": 21176127
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_right_arrow.png",
+    "method": 0,
+    "compressed": 494,
+    "size": 494,
+    "offset": 21176340
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_shadow_left.png",
+    "method": 0,
+    "compressed": 120,
+    "size": 120,
+    "offset": 21176906
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_snow_black.png",
+    "method": 0,
+    "compressed": 5451,
+    "size": 5451,
+    "offset": 21177096
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_snow_black_progress.xml",
+    "method": 8,
+    "compressed": 201,
+    "size": 352,
+    "offset": 21182619
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_snow_white.png",
+    "method": 0,
+    "compressed": 5509,
+    "size": 5509,
+    "offset": 21182914
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_snow_white_progress.xml",
+    "method": 8,
+    "compressed": 201,
+    "size": 352,
+    "offset": 21188493
+  },
+  {
+    "name": "res/drawable-hdpi/dcloud_traffic_texture_blue.png",
+    "method": 0,
+    "compressed": 323,
+    "size": 323,
+    "offset": 21188788
+  },
+  {
+    "name": "res/drawable-hdpi/icon.png",
+    "method": 0,
+    "compressed": 2790,
+    "size": 2790,
+    "offset": 21189191
+  },
+  {
+    "name": "res/drawable-hdpi/ic_call_answer.png",
+    "method": 0,
+    "compressed": 472,
+    "size": 472,
+    "offset": 21192038
+  },
+  {
+    "name": "res/drawable-hdpi/ic_call_answer_low.png",
+    "method": 0,
+    "compressed": 472,
+    "size": 472,
+    "offset": 21192576
+  },
+  {
+    "name": "res/drawable-hdpi/ic_call_answer_video.png",
+    "method": 0,
+    "compressed": 254,
+    "size": 254,
+    "offset": 21193120
+  },
+  {
+    "name": "res/drawable-hdpi/ic_call_answer_video_low.png",
+    "method": 0,
+    "compressed": 254,
+    "size": 254,
+    "offset": 21193446
+  },
+  {
+    "name": "res/drawable-hdpi/ic_call_decline.png",
+    "method": 0,
+    "compressed": 375,
+    "size": 375,
+    "offset": 21193778
+  },
+  {
+    "name": "res/drawable-hdpi/ic_call_decline_low.png",
+    "method": 0,
+    "compressed": 375,
+    "size": 375,
+    "offset": 21194223
+  },
+  {
+    "name": "res/drawable-hdpi/mz_push_notification_small_icon.png",
+    "method": 0,
+    "compressed": 414,
+    "size": 414,
+    "offset": 21194671
+  },
+  {
+    "name": "res/drawable-hdpi/notification_bg_low_normal.9.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21195170
+  },
+  {
+    "name": "res/drawable-hdpi/notification_bg_low_pressed.9.png",
+    "method": 0,
+    "compressed": 225,
+    "size": 225,
+    "offset": 21195464
+  },
+  {
+    "name": "res/drawable-hdpi/notification_bg_normal.9.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21195773
+  },
+  {
+    "name": "res/drawable-hdpi/notification_bg_normal_pressed.9.png",
+    "method": 0,
+    "compressed": 225,
+    "size": 225,
+    "offset": 21196064
+  },
+  {
+    "name": "res/drawable-hdpi/notification_oversize_large_icon_bg.png",
+    "method": 0,
+    "compressed": 909,
+    "size": 909,
+    "offset": 21196373
+  },
+  {
+    "name": "res/drawable-hdpi/notify_panel_notification_icon_bg.png",
+    "method": 0,
+    "compressed": 107,
+    "size": 107,
+    "offset": 21197369
+  },
+  {
+    "name": "res/drawable-hdpi/push.png",
+    "method": 0,
+    "compressed": 2790,
+    "size": 2790,
+    "offset": 21197563
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_battery.png",
+    "method": 0,
+    "compressed": 119,
+    "size": 119,
+    "offset": 21200410
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_battery_charging.png",
+    "method": 0,
+    "compressed": 265,
+    "size": 265,
+    "offset": 21200599
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_battery_red.png",
+    "method": 0,
+    "compressed": 127,
+    "size": 127,
+    "offset": 21200941
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_brightness.png",
+    "method": 0,
+    "compressed": 380,
+    "size": 380,
+    "offset": 21201143
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_center_pause.png",
+    "method": 0,
+    "compressed": 247,
+    "size": 247,
+    "offset": 21201596
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_center_play.png",
+    "method": 0,
+    "compressed": 393,
+    "size": 393,
+    "offset": 21201919
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_fast_forward.png",
+    "method": 0,
+    "compressed": 329,
+    "size": 329,
+    "offset": 21202385
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_fast_rewind.png",
+    "method": 0,
+    "compressed": 338,
+    "size": 338,
+    "offset": 21202789
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_fullscreen.png",
+    "method": 0,
+    "compressed": 297,
+    "size": 297,
+    "offset": 21203202
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_fullscreen_exit.png",
+    "method": 0,
+    "compressed": 414,
+    "size": 414,
+    "offset": 21203573
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_play_circle.png",
+    "method": 0,
+    "compressed": 778,
+    "size": 778,
+    "offset": 21204066
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_reload.png",
+    "method": 0,
+    "compressed": 1254,
+    "size": 1254,
+    "offset": 21204918
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_return_back.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21206242
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_video_pause.png",
+    "method": 0,
+    "compressed": 195,
+    "size": 195,
+    "offset": 21206528
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_video_play.png",
+    "method": 0,
+    "compressed": 268,
+    "size": 268,
+    "offset": 21206795
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_volume_off.png",
+    "method": 0,
+    "compressed": 619,
+    "size": 619,
+    "offset": 21207136
+  },
+  {
+    "name": "res/drawable-hdpi/video_ic_volume_on.png",
+    "method": 0,
+    "compressed": 518,
+    "size": 518,
+    "offset": 21207827
+  },
+  {
+    "name": "res/drawable-hdpi/video_screen_lock.png",
+    "method": 0,
+    "compressed": 2049,
+    "size": 2049,
+    "offset": 21208418
+  },
+  {
+    "name": "res/drawable-hdpi/video_screen_unlock.png",
+    "method": 0,
+    "compressed": 1907,
+    "size": 1907,
+    "offset": 21210537
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_fullscreen.png",
+    "method": 0,
+    "compressed": 338,
+    "size": 338,
+    "offset": 21212515
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_fullscreen_exit.png",
+    "method": 0,
+    "compressed": 323,
+    "size": 323,
+    "offset": 21212930
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_muteoff.png",
+    "method": 0,
+    "compressed": 592,
+    "size": 592,
+    "offset": 21213335
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_muteon.png",
+    "method": 0,
+    "compressed": 670,
+    "size": 670,
+    "offset": 21214000
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_return_back.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21214742
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_video_pause.png",
+    "method": 0,
+    "compressed": 195,
+    "size": 195,
+    "offset": 21215032
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_video_play.png",
+    "method": 0,
+    "compressed": 268,
+    "size": 268,
+    "offset": 21215307
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_volume_off.png",
+    "method": 0,
+    "compressed": 619,
+    "size": 619,
+    "offset": 21215652
+  },
+  {
+    "name": "res/drawable-hdpi/weex_video_ic_volume_on.png",
+    "method": 0,
+    "compressed": 518,
+    "size": 518,
+    "offset": 21216347
+  },
+  {
+    "name": "res/drawable-ldpi/dcloud_gallery_permission_add.png",
+    "method": 0,
+    "compressed": 471,
+    "size": 471,
+    "offset": 21216942
+  },
+  {
+    "name": "res/drawable-ldpi/ic_call_answer.png",
+    "method": 0,
+    "compressed": 270,
+    "size": 270,
+    "offset": 21217495
+  },
+  {
+    "name": "res/drawable-ldpi/ic_call_answer_low.png",
+    "method": 0,
+    "compressed": 270,
+    "size": 270,
+    "offset": 21217834
+  },
+  {
+    "name": "res/drawable-ldpi/ic_call_answer_video.png",
+    "method": 0,
+    "compressed": 199,
+    "size": 199,
+    "offset": 21218174
+  },
+  {
+    "name": "res/drawable-ldpi/ic_call_answer_video_low.png",
+    "method": 0,
+    "compressed": 199,
+    "size": 199,
+    "offset": 21218447
+  },
+  {
+    "name": "res/drawable-ldpi/ic_call_decline.png",
+    "method": 0,
+    "compressed": 201,
+    "size": 201,
+    "offset": 21218723
+  },
+  {
+    "name": "res/drawable-ldpi/ic_call_decline_low.png",
+    "method": 0,
+    "compressed": 201,
+    "size": 201,
+    "offset": 21218993
+  },
+  {
+    "name": "res/drawable-ldrtl-hdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 345,
+    "size": 345,
+    "offset": 21219265
+  },
+  {
+    "name": "res/drawable-ldrtl-mdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 318,
+    "size": 318,
+    "offset": 21219697
+  },
+  {
+    "name": "res/drawable-ldrtl-xhdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 417,
+    "size": 417,
+    "offset": 21220102
+  },
+  {
+    "name": "res/drawable-ldrtl-xxhdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 525,
+    "size": 525,
+    "offset": 21220605
+  },
+  {
+    "name": "res/drawable-ldrtl-xxxhdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 437,
+    "size": 437,
+    "offset": 21221217
+  },
+  {
+    "name": "res/drawable-mdpi/abc_ab_share_pack_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 267,
+    "size": 267,
+    "offset": 21221745
+  },
+  {
+    "name": "res/drawable-mdpi/abc_btn_check_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 214,
+    "size": 214,
+    "offset": 21222095
+  },
+  {
+    "name": "res/drawable-mdpi/abc_btn_check_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 321,
+    "size": 321,
+    "offset": 21222390
+  },
+  {
+    "name": "res/drawable-mdpi/abc_btn_radio_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 324,
+    "size": 324,
+    "offset": 21222793
+  },
+  {
+    "name": "res/drawable-mdpi/abc_btn_radio_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 356,
+    "size": 356,
+    "offset": 21223200
+  },
+  {
+    "name": "res/drawable-mdpi/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "method": 0,
+    "compressed": 754,
+    "size": 754,
+    "offset": 21223636
+  },
+  {
+    "name": "res/drawable-mdpi/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "method": 0,
+    "compressed": 825,
+    "size": 825,
+    "offset": 21224478
+  },
+  {
+    "name": "res/drawable-mdpi/abc_cab_background_top_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 216,
+    "size": 216,
+    "offset": 21225389
+  },
+  {
+    "name": "res/drawable-mdpi/abc_ic_commit_search_api_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 173,
+    "size": 173,
+    "offset": 21225692
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_divider_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 167,
+    "size": 167,
+    "offset": 21225953
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_focused_holo.9.png",
+    "method": 0,
+    "compressed": 228,
+    "size": 228,
+    "offset": 21226203
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_longpressed_holo.9.png",
+    "method": 0,
+    "compressed": 211,
+    "size": 211,
+    "offset": 21226508
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_pressed_holo_dark.9.png",
+    "method": 0,
+    "compressed": 207,
+    "size": 207,
+    "offset": 21226799
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_pressed_holo_light.9.png",
+    "method": 0,
+    "compressed": 207,
+    "size": 207,
+    "offset": 21227087
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_selector_disabled_holo_dark.9.png",
+    "method": 0,
+    "compressed": 217,
+    "size": 217,
+    "offset": 21227375
+  },
+  {
+    "name": "res/drawable-mdpi/abc_list_selector_disabled_holo_light.9.png",
+    "method": 0,
+    "compressed": 217,
+    "size": 217,
+    "offset": 21227685
+  },
+  {
+    "name": "res/drawable-mdpi/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 541,
+    "size": 541,
+    "offset": 21227993
+  },
+  {
+    "name": "res/drawable-mdpi/abc_popup_background_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 776,
+    "size": 776,
+    "offset": 21228621
+  },
+  {
+    "name": "res/drawable-mdpi/abc_scrubber_control_off_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 159,
+    "size": 159,
+    "offset": 21229484
+  },
+  {
+    "name": "res/drawable-mdpi/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "method": 0,
+    "compressed": 145,
+    "size": 145,
+    "offset": 21229731
+  },
+  {
+    "name": "res/drawable-mdpi/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "method": 0,
+    "compressed": 197,
+    "size": 197,
+    "offset": 21229969
+  },
+  {
+    "name": "res/drawable-mdpi/abc_scrubber_primary_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 203,
+    "size": 203,
+    "offset": 21230261
+  },
+  {
+    "name": "res/drawable-mdpi/abc_scrubber_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 194,
+    "size": 194,
+    "offset": 21230551
+  },
+  {
+    "name": "res/drawable-mdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 327,
+    "size": 327,
+    "offset": 21230830
+  },
+  {
+    "name": "res/drawable-mdpi/abc_switch_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 395,
+    "size": 395,
+    "offset": 21231239
+  },
+  {
+    "name": "res/drawable-mdpi/abc_tab_indicator_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 186,
+    "size": 186,
+    "offset": 21231715
+  },
+  {
+    "name": "res/drawable-mdpi/abc_textfield_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 181,
+    "size": 181,
+    "offset": 21231986
+  },
+  {
+    "name": "res/drawable-mdpi/abc_textfield_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 178,
+    "size": 178,
+    "offset": 21232257
+  },
+  {
+    "name": "res/drawable-mdpi/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 178,
+    "size": 178,
+    "offset": 21232522
+  },
+  {
+    "name": "res/drawable-mdpi/abc_textfield_search_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 178,
+    "size": 178,
+    "offset": 21232798
+  },
+  {
+    "name": "res/drawable-mdpi/abc_text_select_handle_left_mtrl.png",
+    "method": 0,
+    "compressed": 203,
+    "size": 203,
+    "offset": 21233070
+  },
+  {
+    "name": "res/drawable-mdpi/abc_text_select_handle_middle_mtrl.png",
+    "method": 0,
+    "compressed": 310,
+    "size": 310,
+    "offset": 21233359
+  },
+  {
+    "name": "res/drawable-mdpi/abc_text_select_handle_right_mtrl.png",
+    "method": 0,
+    "compressed": 186,
+    "size": 186,
+    "offset": 21233758
+  },
+  {
+    "name": "res/drawable-mdpi/dcloud_gallery_permission_add.png",
+    "method": 0,
+    "compressed": 462,
+    "size": 462,
+    "offset": 21234030
+  },
+  {
+    "name": "res/drawable-mdpi/ic_call_answer.png",
+    "method": 0,
+    "compressed": 317,
+    "size": 317,
+    "offset": 21234574
+  },
+  {
+    "name": "res/drawable-mdpi/ic_call_answer_low.png",
+    "method": 0,
+    "compressed": 317,
+    "size": 317,
+    "offset": 21234957
+  },
+  {
+    "name": "res/drawable-mdpi/ic_call_answer_video.png",
+    "method": 0,
+    "compressed": 206,
+    "size": 206,
+    "offset": 21235345
+  },
+  {
+    "name": "res/drawable-mdpi/ic_call_answer_video_low.png",
+    "method": 0,
+    "compressed": 206,
+    "size": 206,
+    "offset": 21235626
+  },
+  {
+    "name": "res/drawable-mdpi/ic_call_decline.png",
+    "method": 0,
+    "compressed": 264,
+    "size": 264,
+    "offset": 21235910
+  },
+  {
+    "name": "res/drawable-mdpi/ic_call_decline_low.png",
+    "method": 0,
+    "compressed": 264,
+    "size": 264,
+    "offset": 21236244
+  },
+  {
+    "name": "res/drawable-mdpi/notification_bg_low_normal.9.png",
+    "method": 0,
+    "compressed": 215,
+    "size": 215,
+    "offset": 21236580
+  },
+  {
+    "name": "res/drawable-mdpi/notification_bg_low_pressed.9.png",
+    "method": 0,
+    "compressed": 223,
+    "size": 223,
+    "offset": 21236875
+  },
+  {
+    "name": "res/drawable-mdpi/notification_bg_normal.9.png",
+    "method": 0,
+    "compressed": 215,
+    "size": 215,
+    "offset": 21237179
+  },
+  {
+    "name": "res/drawable-mdpi/notification_bg_normal_pressed.9.png",
+    "method": 0,
+    "compressed": 223,
+    "size": 223,
+    "offset": 21237471
+  },
+  {
+    "name": "res/drawable-mdpi/notify_panel_notification_icon_bg.png",
+    "method": 0,
+    "compressed": 98,
+    "size": 98,
+    "offset": 21237779
+  },
+  {
+    "name": "res/drawable-watch/abc_dialog_material_background.xml",
+    "method": 8,
+    "compressed": 183,
+    "size": 372,
+    "offset": 21237962
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_ab_share_pack_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 280,
+    "size": 280,
+    "offset": 21238244
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_btn_check_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 281,
+    "size": 281,
+    "offset": 21238608
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_btn_check_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 432,
+    "size": 432,
+    "offset": 21238973
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_btn_radio_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 651,
+    "size": 651,
+    "offset": 21239488
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_btn_radio_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 785,
+    "size": 785,
+    "offset": 21240223
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "method": 0,
+    "compressed": 1526,
+    "size": 1526,
+    "offset": 21241089
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "method": 0,
+    "compressed": 1731,
+    "size": 1731,
+    "offset": 21242702
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_cab_background_top_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 229,
+    "size": 229,
+    "offset": 21244519
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_ic_commit_search_api_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 228,
+    "size": 228,
+    "offset": 21244837
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_divider_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 167,
+    "size": 167,
+    "offset": 21245156
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_focused_holo.9.png",
+    "method": 0,
+    "compressed": 261,
+    "size": 261,
+    "offset": 21245407
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_longpressed_holo.9.png",
+    "method": 0,
+    "compressed": 214,
+    "size": 214,
+    "offset": 21245745
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_pressed_holo_dark.9.png",
+    "method": 0,
+    "compressed": 209,
+    "size": 209,
+    "offset": 21246042
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_pressed_holo_light.9.png",
+    "method": 0,
+    "compressed": 209,
+    "size": 209,
+    "offset": 21246333
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_selector_disabled_holo_dark.9.png",
+    "method": 0,
+    "compressed": 236,
+    "size": 236,
+    "offset": 21246625
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_list_selector_disabled_holo_light.9.png",
+    "method": 0,
+    "compressed": 235,
+    "size": 235,
+    "offset": 21246952
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 966,
+    "size": 966,
+    "offset": 21247279
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_popup_background_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 1544,
+    "size": 1544,
+    "offset": 21248334
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_scrubber_control_off_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 267,
+    "size": 267,
+    "offset": 21249964
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "method": 0,
+    "compressed": 267,
+    "size": 267,
+    "offset": 21250319
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "method": 0,
+    "compressed": 391,
+    "size": 391,
+    "offset": 21250679
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_scrubber_primary_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 208,
+    "size": 208,
+    "offset": 21251163
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_scrubber_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 198,
+    "size": 198,
+    "offset": 21251460
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 448,
+    "size": 448,
+    "offset": 21251742
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_switch_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 618,
+    "size": 618,
+    "offset": 21252272
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_tab_indicator_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 194,
+    "size": 194,
+    "offset": 21252974
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_textfield_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 189,
+    "size": 189,
+    "offset": 21253254
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_textfield_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 187,
+    "size": 187,
+    "offset": 21253533
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 184,
+    "size": 184,
+    "offset": 21253807
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_textfield_search_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 182,
+    "size": 182,
+    "offset": 21254088
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_text_select_handle_left_mtrl.png",
+    "method": 0,
+    "compressed": 335,
+    "size": 335,
+    "offset": 21254366
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_text_select_handle_middle_mtrl.png",
+    "method": 0,
+    "compressed": 585,
+    "size": 585,
+    "offset": 21254787
+  },
+  {
+    "name": "res/drawable-xhdpi/abc_text_select_handle_right_mtrl.png",
+    "method": 0,
+    "compressed": 318,
+    "size": 318,
+    "offset": 21255461
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_bottom_normal.9.png",
+    "method": 0,
+    "compressed": 329,
+    "size": 329,
+    "offset": 21255866
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_bottom_pressed.9.png",
+    "method": 0,
+    "compressed": 338,
+    "size": 338,
+    "offset": 21256285
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_middle_normal.9.png",
+    "method": 0,
+    "compressed": 276,
+    "size": 276,
+    "offset": 21256714
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_middle_pressed.9.png",
+    "method": 0,
+    "compressed": 277,
+    "size": 277,
+    "offset": 21257080
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_single_normal.9.png",
+    "method": 0,
+    "compressed": 371,
+    "size": 371,
+    "offset": 21257445
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_single_pressed.9.png",
+    "method": 0,
+    "compressed": 387,
+    "size": 387,
+    "offset": 21257903
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_top_normal.9.png",
+    "method": 0,
+    "compressed": 380,
+    "size": 380,
+    "offset": 21258379
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_actionsheet_top_pressed.9.png",
+    "method": 0,
+    "compressed": 430,
+    "size": 430,
+    "offset": 21258844
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_as_bg_ios6.9.png",
+    "method": 0,
+    "compressed": 407,
+    "size": 407,
+    "offset": 21259362
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_as_cancel_bt_bg.9.png",
+    "method": 0,
+    "compressed": 3775,
+    "size": 3775,
+    "offset": 21259843
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_as_other_bt_bg.9.png",
+    "method": 0,
+    "compressed": 3431,
+    "size": 3431,
+    "offset": 21263695
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_gallery_default_check.png",
+    "method": 0,
+    "compressed": 986,
+    "size": 986,
+    "offset": 21267203
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_gallery_default_image.png",
+    "method": 0,
+    "compressed": 691,
+    "size": 691,
+    "offset": 21268270
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_gallery_permission_add.png",
+    "method": 0,
+    "compressed": 922,
+    "size": 922,
+    "offset": 21269043
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_gallery_text_indicator.png",
+    "method": 0,
+    "compressed": 163,
+    "size": 163,
+    "offset": 21270050
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_gallery_video.png",
+    "method": 0,
+    "compressed": 14900,
+    "size": 14900,
+    "offset": 21270295
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_recent.png",
+    "method": 0,
+    "compressed": 5038,
+    "size": 5038,
+    "offset": 21285268
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_about_feedback.png",
+    "method": 0,
+    "compressed": 792,
+    "size": 792,
+    "offset": 21290374
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_about_first_start_short_cut_cheked.png",
+    "method": 0,
+    "compressed": 1653,
+    "size": 1653,
+    "offset": 21291252
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_about_first_start_short_cut_normal.png",
+    "method": 0,
+    "compressed": 1179,
+    "size": 1179,
+    "offset": 21293009
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_about_right_arrow.png",
+    "method": 0,
+    "compressed": 287,
+    "size": 287,
+    "offset": 21294295
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_about_share.png",
+    "method": 0,
+    "compressed": 563,
+    "size": 563,
+    "offset": 21294671
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_about_update.png",
+    "method": 0,
+    "compressed": 780,
+    "size": 780,
+    "offset": 21295315
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_icon.png",
+    "method": 0,
+    "compressed": 2929,
+    "size": 2929,
+    "offset": 21296180
+  },
+  {
+    "name": "res/drawable-xhdpi/dcloud_streamapp_icon_appdefault.png",
+    "method": 0,
+    "compressed": 1744,
+    "size": 1744,
+    "offset": 21299185
+  },
+  {
+    "name": "res/drawable-xhdpi/icon.png",
+    "method": 0,
+    "compressed": 3862,
+    "size": 3862,
+    "offset": 21301016
+  },
+  {
+    "name": "res/drawable-xhdpi/ic_call_answer.png",
+    "method": 0,
+    "compressed": 623,
+    "size": 623,
+    "offset": 21304938
+  },
+  {
+    "name": "res/drawable-xhdpi/ic_call_answer_low.png",
+    "method": 0,
+    "compressed": 623,
+    "size": 623,
+    "offset": 21305631
+  },
+  {
+    "name": "res/drawable-xhdpi/ic_call_answer_video.png",
+    "method": 0,
+    "compressed": 290,
+    "size": 290,
+    "offset": 21306327
+  },
+  {
+    "name": "res/drawable-xhdpi/ic_call_answer_video_low.png",
+    "method": 0,
+    "compressed": 290,
+    "size": 290,
+    "offset": 21306690
+  },
+  {
+    "name": "res/drawable-xhdpi/ic_call_decline.png",
+    "method": 0,
+    "compressed": 452,
+    "size": 452,
+    "offset": 21307058
+  },
+  {
+    "name": "res/drawable-xhdpi/ic_call_decline_low.png",
+    "method": 0,
+    "compressed": 452,
+    "size": 452,
+    "offset": 21307580
+  },
+  {
+    "name": "res/drawable-xhdpi/mz_push_notification_small_icon.png",
+    "method": 0,
+    "compressed": 414,
+    "size": 414,
+    "offset": 21308104
+  },
+  {
+    "name": "res/drawable-xhdpi/notification_bg_low_normal.9.png",
+    "method": 0,
+    "compressed": 221,
+    "size": 221,
+    "offset": 21308602
+  },
+  {
+    "name": "res/drawable-xhdpi/notification_bg_low_pressed.9.png",
+    "method": 0,
+    "compressed": 252,
+    "size": 252,
+    "offset": 21308905
+  },
+  {
+    "name": "res/drawable-xhdpi/notification_bg_normal.9.png",
+    "method": 0,
+    "compressed": 221,
+    "size": 221,
+    "offset": 21309240
+  },
+  {
+    "name": "res/drawable-xhdpi/notification_bg_normal_pressed.9.png",
+    "method": 0,
+    "compressed": 247,
+    "size": 247,
+    "offset": 21309541
+  },
+  {
+    "name": "res/drawable-xhdpi/notify_panel_notification_icon_bg.png",
+    "method": 0,
+    "compressed": 138,
+    "size": 138,
+    "offset": 21309875
+  },
+  {
+    "name": "res/drawable-xhdpi/offline_pin.png",
+    "method": 0,
+    "compressed": 219,
+    "size": 219,
+    "offset": 21310102
+  },
+  {
+    "name": "res/drawable-xhdpi/offline_pin_round.png",
+    "method": 0,
+    "compressed": 503,
+    "size": 503,
+    "offset": 21310387
+  },
+  {
+    "name": "res/drawable-xhdpi/push.png",
+    "method": 0,
+    "compressed": 3862,
+    "size": 3862,
+    "offset": 21310963
+  },
+  {
+    "name": "res/drawable-xhdpi/shortcut_permission_guide_bg.9.png",
+    "method": 0,
+    "compressed": 808,
+    "size": 808,
+    "offset": 21314882
+  },
+  {
+    "name": "res/drawable-xhdpi/shortcut_permission_guide_close.png",
+    "method": 0,
+    "compressed": 514,
+    "size": 514,
+    "offset": 21315776
+  },
+  {
+    "name": "res/drawable-xhdpi/shortcut_permission_guide_play.png",
+    "method": 0,
+    "compressed": 1692,
+    "size": 1692,
+    "offset": 21316374
+  },
+  {
+    "name": "res/drawable-xhdpi/sidebar_shortcut.png",
+    "method": 0,
+    "compressed": 297,
+    "size": 297,
+    "offset": 21318152
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_bg.9.png",
+    "method": 0,
+    "compressed": 5795,
+    "size": 5795,
+    "offset": 21318521
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_close.png",
+    "method": 0,
+    "compressed": 530,
+    "size": 530,
+    "offset": 21324383
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_closebar.png",
+    "method": 0,
+    "compressed": 217,
+    "size": 217,
+    "offset": 21324982
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_custom_menu_item_bg.9.png",
+    "method": 0,
+    "compressed": 5399,
+    "size": 5399,
+    "offset": 21325269
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_custom_menu_item_line.9.png",
+    "method": 0,
+    "compressed": 181,
+    "size": 181,
+    "offset": 21330751
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_custom_menu_item_selected.png",
+    "method": 0,
+    "compressed": 266,
+    "size": 266,
+    "offset": 21331017
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_favorite.png",
+    "method": 0,
+    "compressed": 751,
+    "size": 751,
+    "offset": 21331370
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_home.png",
+    "method": 0,
+    "compressed": 343,
+    "size": 343,
+    "offset": 21332191
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_openbar.png",
+    "method": 0,
+    "compressed": 226,
+    "size": 226,
+    "offset": 21332603
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_refresh.png",
+    "method": 0,
+    "compressed": 674,
+    "size": 674,
+    "offset": 21332898
+  },
+  {
+    "name": "res/drawable-xhdpi/side_bar_share.png",
+    "method": 0,
+    "compressed": 572,
+    "size": 572,
+    "offset": 21333642
+  },
+  {
+    "name": "res/drawable-xhdpi/upsdk_btn_emphasis_normal_layer.9.png",
+    "method": 0,
+    "compressed": 1860,
+    "size": 1860,
+    "offset": 21334284
+  },
+  {
+    "name": "res/drawable-xhdpi/upsdk_cancel_normal.png",
+    "method": 0,
+    "compressed": 381,
+    "size": 381,
+    "offset": 21336232
+  },
+  {
+    "name": "res/drawable-xhdpi/upsdk_cancel_pressed.png",
+    "method": 0,
+    "compressed": 484,
+    "size": 484,
+    "offset": 21336685
+  },
+  {
+    "name": "res/drawable-xhdpi/upsdk_cancel_pressed_bg.png",
+    "method": 0,
+    "compressed": 247,
+    "size": 247,
+    "offset": 21337244
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_ab_share_pack_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 286,
+    "size": 286,
+    "offset": 21337567
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_btn_check_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 307,
+    "size": 307,
+    "offset": 21337938
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_btn_check_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 593,
+    "size": 593,
+    "offset": 21338327
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_btn_radio_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 984,
+    "size": 984,
+    "offset": 21339005
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_btn_radio_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 1208,
+    "size": 1208,
+    "offset": 21340072
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "method": 0,
+    "compressed": 2463,
+    "size": 2463,
+    "offset": 21341364
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "method": 0,
+    "compressed": 2834,
+    "size": 2834,
+    "offset": 21343915
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_cab_background_top_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 237,
+    "size": 237,
+    "offset": 21346838
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_ic_commit_search_api_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 224,
+    "size": 224,
+    "offset": 21347165
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_divider_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 171,
+    "size": 171,
+    "offset": 21347480
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_focused_holo.9.png",
+    "method": 0,
+    "compressed": 257,
+    "size": 257,
+    "offset": 21347735
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_longpressed_holo.9.png",
+    "method": 0,
+    "compressed": 221,
+    "size": 221,
+    "offset": 21348069
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_pressed_holo_dark.9.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21348373
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_pressed_holo_light.9.png",
+    "method": 0,
+    "compressed": 212,
+    "size": 212,
+    "offset": 21348668
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_selector_disabled_holo_dark.9.png",
+    "method": 0,
+    "compressed": 260,
+    "size": 260,
+    "offset": 21348964
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_list_selector_disabled_holo_light.9.png",
+    "method": 0,
+    "compressed": 258,
+    "size": 258,
+    "offset": 21349316
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_menu_hardkey_panel_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 1781,
+    "size": 1781,
+    "offset": 21349670
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_popup_background_mtrl_mult.9.png",
+    "method": 0,
+    "compressed": 2305,
+    "size": 2305,
+    "offset": 21351541
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_scrubber_control_off_mtrl_alpha.png",
+    "method": 0,
+    "compressed": 322,
+    "size": 322,
+    "offset": 21353933
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "method": 0,
+    "compressed": 403,
+    "size": 403,
+    "offset": 21354346
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "method": 0,
+    "compressed": 595,
+    "size": 595,
+    "offset": 21354843
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_scrubber_primary_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 210,
+    "size": 210,
+    "offset": 21355535
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_scrubber_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 207,
+    "size": 207,
+    "offset": 21355834
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 524,
+    "size": 524,
+    "offset": 21356127
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_switch_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 851,
+    "size": 851,
+    "offset": 21356732
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_tab_indicator_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 204,
+    "size": 204,
+    "offset": 21357667
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_textfield_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 199,
+    "size": 199,
+    "offset": 21357956
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_textfield_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 200,
+    "size": 200,
+    "offset": 21358247
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_textfield_search_activated_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 187,
+    "size": 187,
+    "offset": 21358536
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_textfield_search_default_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 186,
+    "size": 186,
+    "offset": 21358823
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_text_select_handle_left_mtrl.png",
+    "method": 0,
+    "compressed": 420,
+    "size": 420,
+    "offset": 21359106
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_text_select_handle_middle_mtrl.png",
+    "method": 0,
+    "compressed": 753,
+    "size": 753,
+    "offset": 21359612
+  },
+  {
+    "name": "res/drawable-xxhdpi/abc_text_select_handle_right_mtrl.png",
+    "method": 0,
+    "compressed": 422,
+    "size": 422,
+    "offset": 21360453
+  },
+  {
+    "name": "res/drawable-xxhdpi/dcloud_assistan_loc.png",
+    "method": 0,
+    "compressed": 589,
+    "size": 589,
+    "offset": 21360962
+  },
+  {
+    "name": "res/drawable-xxhdpi/dcloud_gallery_permission_add.png",
+    "method": 0,
+    "compressed": 1547,
+    "size": 1547,
+    "offset": 21361625
+  },
+  {
+    "name": "res/drawable-xxhdpi/icon.png",
+    "method": 0,
+    "compressed": 6594,
+    "size": 6594,
+    "offset": 21363255
+  },
+  {
+    "name": "res/drawable-xxhdpi/ic_call_answer.png",
+    "method": 0,
+    "compressed": 884,
+    "size": 884,
+    "offset": 21369910
+  },
+  {
+    "name": "res/drawable-xxhdpi/ic_call_answer_low.png",
+    "method": 0,
+    "compressed": 884,
+    "size": 884,
+    "offset": 21370864
+  },
+  {
+    "name": "res/drawable-xxhdpi/ic_call_answer_video.png",
+    "method": 0,
+    "compressed": 384,
+    "size": 384,
+    "offset": 21371820
+  },
+  {
+    "name": "res/drawable-xxhdpi/ic_call_answer_video_low.png",
+    "method": 0,
+    "compressed": 384,
+    "size": 384,
+    "offset": 21372280
+  },
+  {
+    "name": "res/drawable-xxhdpi/ic_call_decline.png",
+    "method": 0,
+    "compressed": 628,
+    "size": 628,
+    "offset": 21372744
+  },
+  {
+    "name": "res/drawable-xxhdpi/ic_call_decline_low.png",
+    "method": 0,
+    "compressed": 628,
+    "size": 628,
+    "offset": 21373444
+  },
+  {
+    "name": "res/drawable-xxhdpi/push.png",
+    "method": 0,
+    "compressed": 6594,
+    "size": 6594,
+    "offset": 21374148
+  },
+  {
+    "name": "res/drawable-xxhdpi/push_small.png",
+    "method": 0,
+    "compressed": 2409,
+    "size": 2409,
+    "offset": 21380802
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_btn_check_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 275,
+    "size": 275,
+    "offset": 21383277
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_btn_check_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 476,
+    "size": 476,
+    "offset": 21383635
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_btn_radio_to_on_mtrl_000.png",
+    "method": 0,
+    "compressed": 785,
+    "size": 785,
+    "offset": 21384196
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_btn_radio_to_on_mtrl_015.png",
+    "method": 0,
+    "compressed": 946,
+    "size": 946,
+    "offset": 21385065
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_btn_switch_to_on_mtrl_00001.9.png",
+    "method": 0,
+    "compressed": 2505,
+    "size": 2505,
+    "offset": 21386094
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_btn_switch_to_on_mtrl_00012.9.png",
+    "method": 0,
+    "compressed": 2816,
+    "size": 2816,
+    "offset": 21388689
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_scrubber_control_to_pressed_mtrl_000.png",
+    "method": 0,
+    "compressed": 415,
+    "size": 415,
+    "offset": 21391596
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_scrubber_control_to_pressed_mtrl_005.png",
+    "method": 0,
+    "compressed": 631,
+    "size": 631,
+    "offset": 21392107
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_spinner_mtrl_am_alpha.9.png",
+    "method": 0,
+    "compressed": 430,
+    "size": 430,
+    "offset": 21392835
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_switch_track_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 813,
+    "size": 813,
+    "offset": 21393350
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_tab_indicator_mtrl_alpha.9.png",
+    "method": 0,
+    "compressed": 202,
+    "size": 202,
+    "offset": 21394249
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_text_select_handle_left_mtrl.png",
+    "method": 0,
+    "compressed": 513,
+    "size": 513,
+    "offset": 21394538
+  },
+  {
+    "name": "res/drawable-xxxhdpi/abc_text_select_handle_right_mtrl.png",
+    "method": 0,
+    "compressed": 513,
+    "size": 513,
+    "offset": 21395141
+  },
+  {
+    "name": "res/drawable-xxxhdpi/dcloud_gallery_permission_add.png",
+    "method": 0,
+    "compressed": 2347,
+    "size": 2347,
+    "offset": 21395745
+  },
+  {
+    "name": "res/drawable-xxxhdpi/icon.png",
+    "method": 0,
+    "compressed": 9512,
+    "size": 9512,
+    "offset": 21398179
+  },
+  {
+    "name": "res/drawable-xxxhdpi/ic_call_answer.png",
+    "method": 0,
+    "compressed": 1171,
+    "size": 1171,
+    "offset": 21407752
+  },
+  {
+    "name": "res/drawable-xxxhdpi/ic_call_answer_low.png",
+    "method": 0,
+    "compressed": 1171,
+    "size": 1171,
+    "offset": 21408995
+  },
+  {
+    "name": "res/drawable-xxxhdpi/ic_call_answer_video.png",
+    "method": 0,
+    "compressed": 465,
+    "size": 465,
+    "offset": 21410239
+  },
+  {
+    "name": "res/drawable-xxxhdpi/ic_call_answer_video_low.png",
+    "method": 0,
+    "compressed": 465,
+    "size": 465,
+    "offset": 21410781
+  },
+  {
+    "name": "res/drawable-xxxhdpi/ic_call_decline.png",
+    "method": 0,
+    "compressed": 823,
+    "size": 823,
+    "offset": 21411325
+  },
+  {
+    "name": "res/drawable-xxxhdpi/ic_call_decline_low.png",
+    "method": 0,
+    "compressed": 823,
+    "size": 823,
+    "offset": 21412219
+  },
+  {
+    "name": "res/drawable-xxxhdpi/mz_push_notification_small_icon.png",
+    "method": 0,
+    "compressed": 1105,
+    "size": 1105,
+    "offset": 21413119
+  },
+  {
+    "name": "res/drawable-xxxhdpi/push.png",
+    "method": 0,
+    "compressed": 9512,
+    "size": 9512,
+    "offset": 21414313
+  },
+  {
+    "name": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_0.xml",
+    "method": 8,
+    "compressed": 185,
+    "size": 316,
+    "offset": 21423884
+  },
+  {
+    "name": "res/interpolator/btn_checkbox_checked_mtrl_animation_interpolator_1.xml",
+    "method": 8,
+    "compressed": 189,
+    "size": 328,
+    "offset": 21424186
+  },
+  {
+    "name": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_0.xml",
+    "method": 8,
+    "compressed": 185,
+    "size": 316,
+    "offset": 21424492
+  },
+  {
+    "name": "res/interpolator/btn_checkbox_unchecked_mtrl_animation_interpolator_1.xml",
+    "method": 8,
+    "compressed": 189,
+    "size": 328,
+    "offset": 21424796
+  },
+  {
+    "name": "res/interpolator/btn_radio_to_off_mtrl_animation_interpolator_0.xml",
+    "method": 8,
+    "compressed": 188,
+    "size": 320,
+    "offset": 21425104
+  },
+  {
+    "name": "res/interpolator/btn_radio_to_on_mtrl_animation_interpolator_0.xml",
+    "method": 8,
+    "compressed": 188,
+    "size": 320,
+    "offset": 21425405
+  },
+  {
+    "name": "res/interpolator/fast_out_slow_in.xml",
+    "method": 8,
+    "compressed": 214,
+    "size": 400,
+    "offset": 21425705
+  },
+  {
+    "name": "res/layout/abc_action_bar_title_item.xml",
+    "method": 8,
+    "compressed": 383,
+    "size": 872,
+    "offset": 21426002
+  },
+  {
+    "name": "res/layout/abc_action_bar_up_container.xml",
+    "method": 8,
+    "compressed": 250,
+    "size": 440,
+    "offset": 21426471
+  },
+  {
+    "name": "res/layout/abc_action_menu_item_layout.xml",
+    "method": 8,
+    "compressed": 394,
+    "size": 768,
+    "offset": 21426809
+  },
+  {
+    "name": "res/layout/abc_action_menu_layout.xml",
+    "method": 8,
+    "compressed": 296,
+    "size": 576,
+    "offset": 21427291
+  },
+  {
+    "name": "res/layout/abc_action_mode_bar.xml",
+    "method": 8,
+    "compressed": 267,
+    "size": 464,
+    "offset": 21427670
+  },
+  {
+    "name": "res/layout/abc_action_mode_close_item_material.xml",
+    "method": 8,
+    "compressed": 430,
+    "size": 840,
+    "offset": 21428017
+  },
+  {
+    "name": "res/layout/abc_activity_chooser_view.xml",
+    "method": 8,
+    "compressed": 595,
+    "size": 1684,
+    "offset": 21428543
+  },
+  {
+    "name": "res/layout/abc_activity_chooser_view_list_item.xml",
+    "method": 8,
+    "compressed": 564,
+    "size": 1304,
+    "offset": 21429224
+  },
+  {
+    "name": "res/layout/abc_alert_dialog_button_bar_material.xml",
+    "method": 8,
+    "compressed": 610,
+    "size": 1584,
+    "offset": 21429884
+  },
+  {
+    "name": "res/layout/abc_alert_dialog_material.xml",
+    "method": 8,
+    "compressed": 834,
+    "size": 2648,
+    "offset": 21430591
+  },
+  {
+    "name": "res/layout/abc_alert_dialog_title_material.xml",
+    "method": 8,
+    "compressed": 639,
+    "size": 1560,
+    "offset": 21431511
+  },
+  {
+    "name": "res/layout/abc_cascading_menu_item_layout.xml",
+    "method": 8,
+    "compressed": 712,
+    "size": 1868,
+    "offset": 21432242
+  },
+  {
+    "name": "res/layout/abc_dialog_title_material.xml",
+    "method": 8,
+    "compressed": 523,
+    "size": 1116,
+    "offset": 21433045
+  },
+  {
+    "name": "res/layout/abc_expanded_menu_layout.xml",
+    "method": 8,
+    "compressed": 233,
+    "size": 388,
+    "offset": 21433654
+  },
+  {
+    "name": "res/layout/abc_list_menu_item_checkbox.xml",
+    "method": 8,
+    "compressed": 282,
+    "size": 528,
+    "offset": 21433972
+  },
+  {
+    "name": "res/layout/abc_list_menu_item_icon.xml",
+    "method": 8,
+    "compressed": 378,
+    "size": 780,
+    "offset": 21434342
+  },
+  {
+    "name": "res/layout/abc_list_menu_item_layout.xml",
+    "method": 8,
+    "compressed": 594,
+    "size": 1396,
+    "offset": 21434804
+  },
+  {
+    "name": "res/layout/abc_list_menu_item_radio.xml",
+    "method": 8,
+    "compressed": 287,
+    "size": 532,
+    "offset": 21435484
+  },
+  {
+    "name": "res/layout/abc_popup_menu_header_item_layout.xml",
+    "method": 8,
+    "compressed": 428,
+    "size": 848,
+    "offset": 21435856
+  },
+  {
+    "name": "res/layout/abc_popup_menu_item_layout.xml",
+    "method": 8,
+    "compressed": 808,
+    "size": 2072,
+    "offset": 21436378
+  },
+  {
+    "name": "res/layout/abc_screen_content_include.xml",
+    "method": 8,
+    "compressed": 296,
+    "size": 548,
+    "offset": 21437273
+  },
+  {
+    "name": "res/layout/abc_screen_simple.xml",
+    "method": 8,
+    "compressed": 392,
+    "size": 832,
+    "offset": 21437656
+  },
+  {
+    "name": "res/layout/abc_screen_simple_overlay_action_mode.xml",
+    "method": 8,
+    "compressed": 373,
+    "size": 792,
+    "offset": 21438126
+  },
+  {
+    "name": "res/layout/abc_screen_toolbar.xml",
+    "method": 8,
+    "compressed": 646,
+    "size": 1560,
+    "offset": 21438597
+  },
+  {
+    "name": "res/layout/abc_search_dropdown_item_icons_2line.xml",
+    "method": 8,
+    "compressed": 668,
+    "size": 1916,
+    "offset": 21439322
+  },
+  {
+    "name": "res/layout/abc_search_view.xml",
+    "method": 8,
+    "compressed": 1099,
+    "size": 3472,
+    "offset": 21440087
+  },
+  {
+    "name": "res/layout/abc_select_dialog_material.xml",
+    "method": 8,
+    "compressed": 538,
+    "size": 1020,
+    "offset": 21441262
+  },
+  {
+    "name": "res/layout/abc_tooltip.xml",
+    "method": 8,
+    "compressed": 498,
+    "size": 1056,
+    "offset": 21441887
+  },
+  {
+    "name": "res/layout/ad_dcloud_main.xml",
+    "method": 8,
+    "compressed": 648,
+    "size": 1640,
+    "offset": 21442457
+  },
+  {
+    "name": "res/layout/ad_dcloud_splash.xml",
+    "method": 8,
+    "compressed": 587,
+    "size": 1616,
+    "offset": 21443180
+  },
+  {
+    "name": "res/layout/custom_dialog.xml",
+    "method": 8,
+    "compressed": 310,
+    "size": 612,
+    "offset": 21443844
+  },
+  {
+    "name": "res/layout/dcloud_activity_main_market.xml",
+    "method": 8,
+    "compressed": 816,
+    "size": 3008,
+    "offset": 21444228
+  },
+  {
+    "name": "res/layout/dcloud_ad_activity_webview.xml",
+    "method": 8,
+    "compressed": 864,
+    "size": 3000,
+    "offset": 21445132
+  },
+  {
+    "name": "res/layout/dcloud_ad_main_container.xml",
+    "method": 8,
+    "compressed": 611,
+    "size": 1612,
+    "offset": 21446083
+  },
+  {
+    "name": "res/layout/dcloud_ad_splash_container.xml",
+    "method": 8,
+    "compressed": 831,
+    "size": 2100,
+    "offset": 21446779
+  },
+  {
+    "name": "res/layout/dcloud_ad_wm_alert_layout.xml",
+    "method": 8,
+    "compressed": 706,
+    "size": 1780,
+    "offset": 21447697
+  },
+  {
+    "name": "res/layout/dcloud_custom_alert_dialog_layout.xml",
+    "method": 8,
+    "compressed": 689,
+    "size": 2288,
+    "offset": 21448489
+  },
+  {
+    "name": "res/layout/dcloud_custom_notification.xml",
+    "method": 8,
+    "compressed": 670,
+    "size": 1876,
+    "offset": 21449272
+  },
+  {
+    "name": "res/layout/dcloud_custom_notification_dark.xml",
+    "method": 8,
+    "compressed": 674,
+    "size": 1968,
+    "offset": 21450029
+  },
+  {
+    "name": "res/layout/dcloud_custom_notification_mi.xml",
+    "method": 8,
+    "compressed": 757,
+    "size": 2172,
+    "offset": 21450795
+  },
+  {
+    "name": "res/layout/dcloud_custom_notification_transparent.xml",
+    "method": 8,
+    "compressed": 704,
+    "size": 1956,
+    "offset": 21451642
+  },
+  {
+    "name": "res/layout/dcloud_custom_notification_white.xml",
+    "method": 8,
+    "compressed": 704,
+    "size": 2048,
+    "offset": 21452445
+  },
+  {
+    "name": "res/layout/dcloud_custom_privacy_dialog_layout.xml",
+    "method": 8,
+    "compressed": 781,
+    "size": 2720,
+    "offset": 21453242
+  },
+  {
+    "name": "res/layout/dcloud_custom_privacy_second_dialog_layout.xml",
+    "method": 8,
+    "compressed": 781,
+    "size": 2720,
+    "offset": 21454119
+  },
+  {
+    "name": "res/layout/dcloud_dialog.xml",
+    "method": 8,
+    "compressed": 929,
+    "size": 3000,
+    "offset": 21455003
+  },
+  {
+    "name": "res/layout/dcloud_dialog_loading.xml",
+    "method": 8,
+    "compressed": 591,
+    "size": 1380,
+    "offset": 21456006
+  },
+  {
+    "name": "res/layout/dcloud_gallery_folders_view_item.xml",
+    "method": 8,
+    "compressed": 780,
+    "size": 2180,
+    "offset": 21456679
+  },
+  {
+    "name": "res/layout/dcloud_gallery_media_view_item.xml",
+    "method": 8,
+    "compressed": 748,
+    "size": 2320,
+    "offset": 21457552
+  },
+  {
+    "name": "res/layout/dcloud_gallery_picker_actionbar.xml",
+    "method": 8,
+    "compressed": 745,
+    "size": 1876,
+    "offset": 21458391
+  },
+  {
+    "name": "res/layout/dcloud_gallery_picker_main.xml",
+    "method": 8,
+    "compressed": 1242,
+    "size": 3864,
+    "offset": 21459228
+  },
+  {
+    "name": "res/layout/dcloud_gallery_preview_actionbar.xml",
+    "method": 8,
+    "compressed": 754,
+    "size": 1884,
+    "offset": 21460557
+  },
+  {
+    "name": "res/layout/dcloud_gallery_preview_bottombar.xml",
+    "method": 8,
+    "compressed": 712,
+    "size": 2180,
+    "offset": 21461404
+  },
+  {
+    "name": "res/layout/dcloud_gallery_preview_fragment_item.xml",
+    "method": 8,
+    "compressed": 382,
+    "size": 816,
+    "offset": 21462209
+  },
+  {
+    "name": "res/layout/dcloud_gallery_preview_main.xml",
+    "method": 8,
+    "compressed": 392,
+    "size": 984,
+    "offset": 21462688
+  },
+  {
+    "name": "res/layout/dcloud_loadingview.xml",
+    "method": 8,
+    "compressed": 539,
+    "size": 1404,
+    "offset": 21463168
+  },
+  {
+    "name": "res/layout/dcloud_main_test_activity.xml",
+    "method": 8,
+    "compressed": 492,
+    "size": 1324,
+    "offset": 21463786
+  },
+  {
+    "name": "res/layout/dcloud_market_fragment_base.xml",
+    "method": 8,
+    "compressed": 272,
+    "size": 496,
+    "offset": 21464364
+  },
+  {
+    "name": "res/layout/dcloud_record_address.xml",
+    "method": 8,
+    "compressed": 955,
+    "size": 3556,
+    "offset": 21464724
+  },
+  {
+    "name": "res/layout/dcloud_record_default.xml",
+    "method": 8,
+    "compressed": 841,
+    "size": 2936,
+    "offset": 21465761
+  },
+  {
+    "name": "res/layout/dcloud_sample_dialog.xml",
+    "method": 8,
+    "compressed": 705,
+    "size": 2260,
+    "offset": 21466684
+  },
+  {
+    "name": "res/layout/dcloud_shortcut_permission_guide_layout.xml",
+    "method": 8,
+    "compressed": 803,
+    "size": 2308,
+    "offset": 21467470
+  },
+  {
+    "name": "res/layout/dcloud_snow_black_progress.xml",
+    "method": 8,
+    "compressed": 329,
+    "size": 656,
+    "offset": 21468373
+  },
+  {
+    "name": "res/layout/dcloud_snow_white_progress.xml",
+    "method": 8,
+    "compressed": 329,
+    "size": 656,
+    "offset": 21468789
+  },
+  {
+    "name": "res/layout/dcloud_streamapp_custom_dialog_layout.xml",
+    "method": 8,
+    "compressed": 802,
+    "size": 2400,
+    "offset": 21469205
+  },
+  {
+    "name": "res/layout/dcloud_tabbar_item.xml",
+    "method": 8,
+    "compressed": 812,
+    "size": 2172,
+    "offset": 21470105
+  },
+  {
+    "name": "res/layout/dcloud_tabbar_mid.xml",
+    "method": 8,
+    "compressed": 819,
+    "size": 2348,
+    "offset": 21470996
+  },
+  {
+    "name": "res/layout/dcloud_weex_debug_progress.xml",
+    "method": 8,
+    "compressed": 558,
+    "size": 1248,
+    "offset": 21471893
+  },
+  {
+    "name": "res/layout/dcloud_wxpay_layout.xml",
+    "method": 8,
+    "compressed": 621,
+    "size": 1600,
+    "offset": 21472538
+  },
+  {
+    "name": "res/layout/dcloud_wxshare_mutli_layout.xml",
+    "method": 8,
+    "compressed": 621,
+    "size": 1600,
+    "offset": 21473239
+  },
+  {
+    "name": "res/layout/getui_notification.xml",
+    "method": 8,
+    "compressed": 1960,
+    "size": 10756,
+    "offset": 21473948
+  },
+  {
+    "name": "res/layout/hms_download_progress.xml",
+    "method": 8,
+    "compressed": 659,
+    "size": 1696,
+    "offset": 21475987
+  },
+  {
+    "name": "res/layout/hwpush_layout2.xml",
+    "method": 8,
+    "compressed": 882,
+    "size": 2512,
+    "offset": 21476728
+  },
+  {
+    "name": "res/layout/image_color_layout.xml",
+    "method": 8,
+    "compressed": 536,
+    "size": 1816,
+    "offset": 21477685
+  },
+  {
+    "name": "res/layout/image_edit_activity.xml",
+    "method": 8,
+    "compressed": 418,
+    "size": 960,
+    "offset": 21478300
+  },
+  {
+    "name": "res/layout/image_edit_clip_layout.xml",
+    "method": 8,
+    "compressed": 901,
+    "size": 2916,
+    "offset": 21478798
+  },
+  {
+    "name": "res/layout/image_edit_opt_layout.xml",
+    "method": 8,
+    "compressed": 1629,
+    "size": 6284,
+    "offset": 21479782
+  },
+  {
+    "name": "res/layout/image_gallery_activity.xml",
+    "method": 8,
+    "compressed": 589,
+    "size": 1732,
+    "offset": 21481493
+  },
+  {
+    "name": "res/layout/image_inc_gallery_request_permission.xml",
+    "method": 8,
+    "compressed": 421,
+    "size": 948,
+    "offset": 21482165
+  },
+  {
+    "name": "res/layout/image_layout_gallery_menu_item.xml",
+    "method": 8,
+    "compressed": 510,
+    "size": 1140,
+    "offset": 21482683
+  },
+  {
+    "name": "res/layout/image_layout_gallery_pop.xml",
+    "method": 8,
+    "compressed": 393,
+    "size": 836,
+    "offset": 21483284
+  },
+  {
+    "name": "res/layout/image_layout_image.xml",
+    "method": 8,
+    "compressed": 385,
+    "size": 836,
+    "offset": 21483762
+  },
+  {
+    "name": "res/layout/image_text_dialog.xml",
+    "method": 8,
+    "compressed": 1012,
+    "size": 2804,
+    "offset": 21484226
+  },
+  {
+    "name": "res/layout/ime_base_split_test_activity.xml",
+    "method": 8,
+    "compressed": 208,
+    "size": 364,
+    "offset": 21485316
+  },
+  {
+    "name": "res/layout/ime_secondary_split_test_activity.xml",
+    "method": 8,
+    "compressed": 415,
+    "size": 876,
+    "offset": 21485613
+  },
+  {
+    "name": "res/layout/notification_action.xml",
+    "method": 8,
+    "compressed": 483,
+    "size": 1052,
+    "offset": 21486122
+  },
+  {
+    "name": "res/layout/notification_action_tombstone.xml",
+    "method": 8,
+    "compressed": 534,
+    "size": 1228,
+    "offset": 21486685
+  },
+  {
+    "name": "res/layout/notification_template_custom_big.xml",
+    "method": 8,
+    "compressed": 788,
+    "size": 2456,
+    "offset": 21487309
+  },
+  {
+    "name": "res/layout/notification_template_icon_group.xml",
+    "method": 8,
+    "compressed": 416,
+    "size": 988,
+    "offset": 21488190
+  },
+  {
+    "name": "res/layout/notification_template_part_chronometer.xml",
+    "method": 8,
+    "compressed": 256,
+    "size": 440,
+    "offset": 21488699
+  },
+  {
+    "name": "res/layout/notification_template_part_time.xml",
+    "method": 8,
+    "compressed": 258,
+    "size": 440,
+    "offset": 21489054
+  },
+  {
+    "name": "res/layout/push_expandable_big_image_notification.xml",
+    "method": 8,
+    "compressed": 1034,
+    "size": 3428,
+    "offset": 21489404
+  },
+  {
+    "name": "res/layout/push_expandable_big_text_notification.xml",
+    "method": 8,
+    "compressed": 1002,
+    "size": 3248,
+    "offset": 21490537
+  },
+  {
+    "name": "res/layout/push_pure_pic_notification.xml",
+    "method": 8,
+    "compressed": 330,
+    "size": 756,
+    "offset": 21491637
+  },
+  {
+    "name": "res/layout/select_dialog_item_material.xml",
+    "method": 8,
+    "compressed": 351,
+    "size": 640,
+    "offset": 21492054
+  },
+  {
+    "name": "res/layout/select_dialog_multichoice_material.xml",
+    "method": 8,
+    "compressed": 443,
+    "size": 864,
+    "offset": 21492493
+  },
+  {
+    "name": "res/layout/select_dialog_singlechoice_material.xml",
+    "method": 8,
+    "compressed": 443,
+    "size": 864,
+    "offset": 21493031
+  },
+  {
+    "name": "res/layout/side_bar_layout.xml",
+    "method": 8,
+    "compressed": 830,
+    "size": 3292,
+    "offset": 21493570
+  },
+  {
+    "name": "res/layout/support_simple_spinner_dropdown_item.xml",
+    "method": 8,
+    "compressed": 268,
+    "size": 464,
+    "offset": 21494476
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_ac_recyclerview_layout.xml",
+    "method": 8,
+    "compressed": 420,
+    "size": 956,
+    "offset": 21494841
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_ac_recyclerview_layout_night.xml",
+    "method": 8,
+    "compressed": 420,
+    "size": 956,
+    "offset": 21495363
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_ac_recyclerview_layout_top.xml",
+    "method": 8,
+    "compressed": 416,
+    "size": 936,
+    "offset": 21495891
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_ac_recyclerview_layout_top_night.xml",
+    "method": 8,
+    "compressed": 416,
+    "size": 936,
+    "offset": 21496413
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_loadingview.xml",
+    "method": 8,
+    "compressed": 532,
+    "size": 1396,
+    "offset": 21496941
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_modal_dialog.xml",
+    "method": 8,
+    "compressed": 896,
+    "size": 2956,
+    "offset": 21497564
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_modal_dialog_night.xml",
+    "method": 8,
+    "compressed": 896,
+    "size": 2956,
+    "offset": 21498552
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_uts_action_sheet.xml",
+    "method": 8,
+    "compressed": 671,
+    "size": 1852,
+    "offset": 21499546
+  },
+  {
+    "name": "res/layout/uni_app_uni_prompt_uts_action_sheet_night.xml",
+    "method": 8,
+    "compressed": 672,
+    "size": 1852,
+    "offset": 21500313
+  },
+  {
+    "name": "res/layout/upsdk_app_dl_progress_dialog.xml",
+    "method": 8,
+    "compressed": 844,
+    "size": 2500,
+    "offset": 21501087
+  },
+  {
+    "name": "res/layout/upsdk_ota_update_view.xml",
+    "method": 8,
+    "compressed": 862,
+    "size": 3664,
+    "offset": 21502020
+  },
+  {
+    "name": "res/layout/video_layout_bottom_bar.xml",
+    "method": 8,
+    "compressed": 991,
+    "size": 3180,
+    "offset": 21502964
+  },
+  {
+    "name": "res/layout/video_layout_player_view.xml",
+    "method": 8,
+    "compressed": 811,
+    "size": 2480,
+    "offset": 21504039
+  },
+  {
+    "name": "res/layout/video_layout_top_bar.xml",
+    "method": 8,
+    "compressed": 697,
+    "size": 1496,
+    "offset": 21504935
+  },
+  {
+    "name": "res/layout/video_layout_touch_gestures.xml",
+    "method": 8,
+    "compressed": 517,
+    "size": 1740,
+    "offset": 21505713
+  },
+  {
+    "name": "res/layout/webview_layout.xml",
+    "method": 8,
+    "compressed": 865,
+    "size": 3000,
+    "offset": 21506318
+  },
+  {
+    "name": "res/layout/weex_recycler_layout.xml",
+    "method": 8,
+    "compressed": 213,
+    "size": 356,
+    "offset": 21507258
+  },
+  {
+    "name": "res/layout/weex_video_layout_bottom_bar.xml",
+    "method": 8,
+    "compressed": 981,
+    "size": 3080,
+    "offset": 21507552
+  },
+  {
+    "name": "res/layout/weex_video_layout_player_view.xml",
+    "method": 8,
+    "compressed": 796,
+    "size": 2328,
+    "offset": 21508622
+  },
+  {
+    "name": "res/layout/weex_video_layout_top_bar.xml",
+    "method": 8,
+    "compressed": 702,
+    "size": 1504,
+    "offset": 21509508
+  },
+  {
+    "name": "res/layout/weex_video_layout_touch_gestures.xml",
+    "method": 8,
+    "compressed": 517,
+    "size": 1740,
+    "offset": 21510296
+  },
+  {
+    "name": "res/layout-watch/abc_alert_dialog_button_bar_material.xml",
+    "method": 8,
+    "compressed": 468,
+    "size": 1208,
+    "offset": 21510906
+  },
+  {
+    "name": "res/layout-watch/abc_alert_dialog_title_material.xml",
+    "method": 8,
+    "compressed": 549,
+    "size": 1352,
+    "offset": 21511477
+  },
+  {
+    "name": "res/menu/image_menu_gallery.xml",
+    "method": 8,
+    "compressed": 226,
+    "size": 472,
+    "offset": 21512124
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_back.png",
+    "method": 0,
+    "compressed": 715,
+    "size": 715,
+    "offset": 21512427
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_cancel.png",
+    "method": 0,
+    "compressed": 537,
+    "size": 537,
+    "offset": 21513219
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_clip.png",
+    "method": 0,
+    "compressed": 284,
+    "size": 284,
+    "offset": 21513833
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_doodle.png",
+    "method": 0,
+    "compressed": 466,
+    "size": 466,
+    "offset": 21514192
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_mosaic.png",
+    "method": 0,
+    "compressed": 441,
+    "size": 441,
+    "offset": 21514738
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_ok.png",
+    "method": 0,
+    "compressed": 520,
+    "size": 520,
+    "offset": 21515257
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_revert.png",
+    "method": 0,
+    "compressed": 458,
+    "size": 458,
+    "offset": 21515852
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_rotate.png",
+    "method": 0,
+    "compressed": 613,
+    "size": 613,
+    "offset": 21516390
+  },
+  {
+    "name": "res/mipmap-xhdpi/dcloud_gallery_edit_text.png",
+    "method": 0,
+    "compressed": 492,
+    "size": 492,
+    "offset": 21517081
+  },
+  {
+    "name": "res/mipmap-xhdpi/image_ic_adjust.png",
+    "method": 0,
+    "compressed": 677,
+    "size": 677,
+    "offset": 21517648
+  },
+  {
+    "name": "res/mipmap-xhdpi/image_ic_delete.png",
+    "method": 0,
+    "compressed": 644,
+    "size": 644,
+    "offset": 21518393
+  },
+  {
+    "name": "res/mipmap-xhdpi/image_ic_undo.png",
+    "method": 0,
+    "compressed": 447,
+    "size": 447,
+    "offset": 21519104
+  },
+  {
+    "name": "res/mipmap-xhdpi/image_ic_undo_disable.png",
+    "method": 0,
+    "compressed": 446,
+    "size": 446,
+    "offset": 21519615
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_back.png",
+    "method": 0,
+    "compressed": 1101,
+    "size": 1101,
+    "offset": 21520134
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_cancel.png",
+    "method": 0,
+    "compressed": 772,
+    "size": 772,
+    "offset": 21521313
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_clip.png",
+    "method": 0,
+    "compressed": 349,
+    "size": 349,
+    "offset": 21522164
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_doodle.png",
+    "method": 0,
+    "compressed": 674,
+    "size": 674,
+    "offset": 21522589
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_mosaic.png",
+    "method": 0,
+    "compressed": 581,
+    "size": 581,
+    "offset": 21523342
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_ok.png",
+    "method": 0,
+    "compressed": 745,
+    "size": 745,
+    "offset": 21524001
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_revert.png",
+    "method": 0,
+    "compressed": 705,
+    "size": 705,
+    "offset": 21524821
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_rotate.png",
+    "method": 0,
+    "compressed": 829,
+    "size": 829,
+    "offset": 21525605
+  },
+  {
+    "name": "res/mipmap-xxhdpi/dcloud_gallery_edit_text.png",
+    "method": 0,
+    "compressed": 677,
+    "size": 677,
+    "offset": 21526513
+  },
+  {
+    "name": "res/mipmap-xxhdpi/image_ic_adjust.png",
+    "method": 0,
+    "compressed": 872,
+    "size": 872,
+    "offset": 21527269
+  },
+  {
+    "name": "res/mipmap-xxhdpi/image_ic_delete.png",
+    "method": 0,
+    "compressed": 874,
+    "size": 874,
+    "offset": 21528208
+  },
+  {
+    "name": "res/mipmap-xxhdpi/image_ic_undo.png",
+    "method": 0,
+    "compressed": 598,
+    "size": 598,
+    "offset": 21529150
+  },
+  {
+    "name": "res/mipmap-xxhdpi/image_ic_undo_disable.png",
+    "method": 0,
+    "compressed": 572,
+    "size": 572,
+    "offset": 21529814
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_back.png",
+    "method": 0,
+    "compressed": 1471,
+    "size": 1471,
+    "offset": 21530460
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_cancel.png",
+    "method": 0,
+    "compressed": 965,
+    "size": 965,
+    "offset": 21532011
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_clip.png",
+    "method": 0,
+    "compressed": 386,
+    "size": 386,
+    "offset": 21533057
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_doodle.png",
+    "method": 0,
+    "compressed": 1042,
+    "size": 1042,
+    "offset": 21533522
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_mosaic.png",
+    "method": 0,
+    "compressed": 723,
+    "size": 723,
+    "offset": 21534646
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_ok.png",
+    "method": 0,
+    "compressed": 978,
+    "size": 978,
+    "offset": 21535451
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_revert.png",
+    "method": 0,
+    "compressed": 873,
+    "size": 873,
+    "offset": 21536506
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_rotate.png",
+    "method": 0,
+    "compressed": 948,
+    "size": 948,
+    "offset": 21537461
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/dcloud_gallery_edit_text.png",
+    "method": 0,
+    "compressed": 834,
+    "size": 834,
+    "offset": 21538488
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/image_ic_adjust.png",
+    "method": 0,
+    "compressed": 1243,
+    "size": 1243,
+    "offset": 21539402
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/image_ic_delete.png",
+    "method": 0,
+    "compressed": 1213,
+    "size": 1213,
+    "offset": 21540715
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/image_ic_undo.png",
+    "method": 0,
+    "compressed": 731,
+    "size": 731,
+    "offset": 21541997
+  },
+  {
+    "name": "res/mipmap-xxxhdpi/image_ic_undo_disable.png",
+    "method": 0,
+    "compressed": 681,
+    "size": 681,
+    "offset": 21542795
+  },
+  {
+    "name": "res/raw/keep.xml",
+    "method": 8,
+    "compressed": 275,
+    "size": 675,
+    "offset": 21543553
+  },
+  {
+    "name": "res/xml/dcloud_file_provider.xml",
+    "method": 8,
+    "compressed": 322,
+    "size": 844,
+    "offset": 21543890
+  },
+  {
+    "name": "res/xml/dcloud_gg_file_provider.xml",
+    "method": 8,
+    "compressed": 265,
+    "size": 732,
+    "offset": 21544290
+  },
+  {
+    "name": "resources.arsc",
+    "method": 0,
+    "compressed": 304532,
+    "size": 304532,
+    "offset": 21544636
+  },
+  {
+    "name": "assets/39285EFA.dex",
+    "method": 0,
+    "compressed": 71500,
+    "size": 71500,
+    "offset": 21849212
+  },
+  {
+    "name": "assets/ae/GNaviConfig.xml",
+    "method": 8,
+    "compressed": 123,
+    "size": 176,
+    "offset": 21920764
+  },
+  {
+    "name": "assets/ae/res.ck",
+    "method": 0,
+    "compressed": 33,
+    "size": 33,
+    "offset": 21920958
+  },
+  {
+    "name": "assets/ae/res.zip",
+    "method": 8,
+    "compressed": 337999,
+    "size": 344198,
+    "offset": 21921037
+  },
+  {
+    "name": "assets/amap_resource1_0_0.png",
+    "method": 0,
+    "compressed": 24691,
+    "size": 24691,
+    "offset": 22259099
+  },
+  {
+    "name": "assets/amap_sdk_lineDashTexture_circle.png",
+    "method": 0,
+    "compressed": 432,
+    "size": 432,
+    "offset": 22283851
+  },
+  {
+    "name": "assets/amap_sdk_lineDashTexture_square.png",
+    "method": 0,
+    "compressed": 171,
+    "size": 171,
+    "offset": 22284356
+  },
+  {
+    "name": "assets/amap_sdk_lineTexture.png",
+    "method": 0,
+    "compressed": 103,
+    "size": 103,
+    "offset": 22284599
+  },
+  {
+    "name": "assets/amap_sdk_shaders/point.glsl",
+    "method": 8,
+    "compressed": 231,
+    "size": 306,
+    "offset": 22284763
+  },
+  {
+    "name": "assets/amap_sdk_shaders/point_2.glsl",
+    "method": 8,
+    "compressed": 236,
+    "size": 311,
+    "offset": 22285074
+  },
+  {
+    "name": "assets/amap_sdk_shaders/texture.glsl",
+    "method": 8,
+    "compressed": 307,
+    "size": 491,
+    "offset": 22285392
+  },
+  {
+    "name": "assets/amap_sdk_shaders/texture_layer.glsl",
+    "method": 8,
+    "compressed": 523,
+    "size": 881,
+    "offset": 22285781
+  },
+  {
+    "name": "assets/amap_sdk_shaders/texture_normal.glsl",
+    "method": 8,
+    "compressed": 909,
+    "size": 2313,
+    "offset": 22286392
+  },
+  {
+    "name": "assets/ap.data",
+    "method": 0,
+    "compressed": 1653,
+    "size": 1653,
+    "offset": 22287390
+  },
+  {
+    "name": "assets/ap1.data",
+    "method": 0,
+    "compressed": 1652,
+    "size": 1652,
+    "offset": 22289089
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/androidPrivacy.json",
+    "method": 8,
+    "compressed": 779,
+    "size": 1722,
+    "offset": 22290788
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/app-config-service.js",
+    "method": 8,
+    "compressed": 5864,
+    "size": 43904,
+    "offset": 22291663
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/app-config.js",
+    "method": 8,
+    "compressed": 718,
+    "size": 1513,
+    "offset": 22297625
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/app-service.js",
+    "method": 8,
+    "compressed": 1198150,
+    "size": 4911476,
+    "offset": 22298433
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/app-view.js",
+    "method": 8,
+    "compressed": 645239,
+    "size": 3959845,
+    "offset": 23496674
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/manifest.json",
+    "method": 8,
+    "compressed": 2609,
+    "size": 7474,
+    "offset": 24142001
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/circle/static/image/circle-shape.png",
+    "method": 0,
+    "compressed": 2122,
+    "size": 2122,
+    "offset": 24144700
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/circle/static/image/float_btn.png",
+    "method": 0,
+    "compressed": 1089,
+    "size": 1089,
+    "offset": 24146926
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/circle/static/image/spicon.png",
+    "method": 0,
+    "compressed": 915,
+    "size": 915,
+    "offset": 24148117
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/circle/static/image/tpicon.png",
+    "method": 0,
+    "compressed": 1377,
+    "size": 1377,
+    "offset": 24149131
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/circleClass/static/image/newcircle.png",
+    "method": 0,
+    "compressed": 3228,
+    "size": 3228,
+    "offset": 24150605
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/common/static/city.json",
+    "method": 8,
+    "compressed": 4320,
+    "size": 30396,
+    "offset": 24153940
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/help/static/help/icon-edit.png",
+    "method": 0,
+    "compressed": 1139,
+    "size": 1139,
+    "offset": 24158366
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/help/static/help/icon-letter.png",
+    "method": 0,
+    "compressed": 1031,
+    "size": 1031,
+    "offset": 24159603
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/help/static/help/icon_notsolved_nor.png",
+    "method": 0,
+    "compressed": 1017,
+    "size": 1017,
+    "offset": 24160735
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/help/static/help/icon_notsolved_sel.png",
+    "method": 0,
+    "compressed": 1029,
+    "size": 1029,
+    "offset": 24161861
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/help/static/help/icon_solved_nor.png",
+    "method": 0,
+    "compressed": 1014,
+    "size": 1014,
+    "offset": 24162997
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/help/static/help/icon_solved_sel.png",
+    "method": 0,
+    "compressed": 1019,
+    "size": 1019,
+    "offset": 24164114
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pages/sticky/static/post.scss",
+    "method": 8,
+    "compressed": 2,
+    "size": 0,
+    "offset": 24165239
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/css/setting.scss",
+    "method": 8,
+    "compressed": 479,
+    "size": 1235,
+    "offset": 24165347
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/back-line.png",
+    "method": 0,
+    "compressed": 480,
+    "size": 480,
+    "offset": 24165933
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/copyGoodsLink.png",
+    "method": 0,
+    "compressed": 10402,
+    "size": 10402,
+    "offset": 24166508
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/draft-line.png",
+    "method": 0,
+    "compressed": 651,
+    "size": 651,
+    "offset": 24177010
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/file-list-2-line.png",
+    "method": 0,
+    "compressed": 357,
+    "size": 357,
+    "offset": 24177759
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/file-text-line.png",
+    "method": 0,
+    "compressed": 387,
+    "size": 387,
+    "offset": 24178217
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/goods-out.png",
+    "method": 0,
+    "compressed": 9614,
+    "size": 9614,
+    "offset": 24178703
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/isradio.png",
+    "method": 0,
+    "compressed": 1420,
+    "size": 1420,
+    "offset": 24188414
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/isradioy.png",
+    "method": 0,
+    "compressed": 1241,
+    "size": 1241,
+    "offset": 24189928
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/list-unordered.png",
+    "method": 0,
+    "compressed": 397,
+    "size": 397,
+    "offset": 24191265
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/certification/confirmed.png",
+    "method": 0,
+    "compressed": 10730,
+    "size": 10730,
+    "offset": 24191761
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/certification/eaxm.png",
+    "method": 0,
+    "compressed": 9807,
+    "size": 9807,
+    "offset": 24202606
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/certification/notconfirmed.png",
+    "method": 0,
+    "compressed": 11707,
+    "size": 11707,
+    "offset": 24212523
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/members/arc.png",
+    "method": 0,
+    "compressed": 5292,
+    "size": 5292,
+    "offset": 24224347
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/members/jb_bj.png",
+    "method": 0,
+    "compressed": 280533,
+    "size": 280533,
+    "offset": 24229740
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/members/timed.png",
+    "method": 0,
+    "compressed": 1929,
+    "size": 1929,
+    "offset": 24510377
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/mine/members/vip1.png",
+    "method": 0,
+    "compressed": 6742,
+    "size": 6742,
+    "offset": 24512409
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/money-cny-box-line.png",
+    "method": 0,
+    "compressed": 409,
+    "size": 409,
+    "offset": 24519254
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/image/qq.png",
+    "method": 0,
+    "compressed": 3863,
+    "size": 3863,
+    "offset": 24519769
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/jc-record/confirm.png",
+    "method": 0,
+    "compressed": 9745,
+    "size": 9745,
+    "offset": 24523719
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/jc-record/play.png",
+    "method": 0,
+    "compressed": 9766,
+    "size": 9766,
+    "offset": 24533561
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/jc-record/recording.png",
+    "method": 0,
+    "compressed": 826,
+    "size": 826,
+    "offset": 24543422
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/jc-record/stop.png",
+    "method": 0,
+    "compressed": 8043,
+    "size": 8043,
+    "offset": 24544346
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/rank/Intersect.png",
+    "method": 0,
+    "compressed": 9335,
+    "size": 9335,
+    "offset": 24552483
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/rank/one.png",
+    "method": 0,
+    "compressed": 4078,
+    "size": 4078,
+    "offset": 24561911
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/rank/three.png",
+    "method": 0,
+    "compressed": 3459,
+    "size": 3459,
+    "offset": 24566078
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/rank/two.png",
+    "method": 0,
+    "compressed": 3387,
+    "size": 3387,
+    "offset": 24569627
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/shili.png",
+    "method": 0,
+    "compressed": 5702,
+    "size": 5702,
+    "offset": 24573103
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesA/static/touxiang.jpg",
+    "method": 8,
+    "compressed": 18253,
+    "size": 34595,
+    "offset": 24578890
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/almost-lottery/almost-lottery__action.png",
+    "method": 0,
+    "compressed": 4234,
+    "size": 4234,
+    "offset": 24597246
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/almost-lottery/almost-lottery__action2x.png",
+    "method": 0,
+    "compressed": 9276,
+    "size": 9276,
+    "offset": 24601598
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/almost-lottery/almost-lottery__action3x.png",
+    "method": 0,
+    "compressed": 17324,
+    "size": 17324,
+    "offset": 24610992
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/almost-lottery/almost-lottery__bg.png",
+    "method": 0,
+    "compressed": 3398,
+    "size": 3398,
+    "offset": 24628436
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/almost-lottery/almost-lottery__bg2x.png",
+    "method": 0,
+    "compressed": 7375,
+    "size": 7375,
+    "offset": 24631946
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/almost-lottery/almost-lottery__bg3x.png",
+    "method": 0,
+    "compressed": 12991,
+    "size": 12991,
+    "offset": 24639435
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/action-bg.png",
+    "method": 0,
+    "compressed": 9588,
+    "size": 9588,
+    "offset": 24652543
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/icon_xxhg.png",
+    "method": 0,
+    "compressed": 3878,
+    "size": 3878,
+    "offset": 24662228
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/icon_xxhg@2x.png",
+    "method": 0,
+    "compressed": 7152,
+    "size": 7152,
+    "offset": 24666206
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/icon_xxhg@3x.png",
+    "method": 0,
+    "compressed": 17315,
+    "size": 17315,
+    "offset": 24673460
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/icon_zhongjiang.png",
+    "method": 0,
+    "compressed": 4196,
+    "size": 4196,
+    "offset": 24690875
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/icon_zhongjiang@2x.png",
+    "method": 0,
+    "compressed": 8407,
+    "size": 8407,
+    "offset": 24695176
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/icon_zhongjiang@3x.png",
+    "method": 0,
+    "compressed": 16887,
+    "size": 16887,
+    "offset": 24703691
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/luckdraw/lottery-bg.png",
+    "method": 0,
+    "compressed": 30172,
+    "size": 30172,
+    "offset": 24720687
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/playbill/goodsPoster/icon_download.png",
+    "method": 0,
+    "compressed": 1173,
+    "size": 1173,
+    "offset": 24750960
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/playbill/goodsPoster/picture.png",
+    "method": 0,
+    "compressed": 2301,
+    "size": 2301,
+    "offset": 24752249
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/playbill/goodsPoster/wecaht.png",
+    "method": 0,
+    "compressed": 2996,
+    "size": 2996,
+    "offset": 24754657
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesB/static/playbill/userPoster/white.png",
+    "method": 0,
+    "compressed": 5214,
+    "size": 5214,
+    "offset": 24757760
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesC/static/logo.png",
+    "method": 0,
+    "compressed": 4023,
+    "size": 4023,
+    "offset": 24763078
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesC/static/playCircle.png",
+    "method": 0,
+    "compressed": 548,
+    "size": 548,
+    "offset": 24767187
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesC/static/uni.png",
+    "method": 0,
+    "compressed": 4162,
+    "size": 4162,
+    "offset": 24767824
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesC/video/slide.js",
+    "method": 8,
+    "compressed": 138539,
+    "size": 532076,
+    "offset": 24772070
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesC/video/slide.js.LICENSE.txt",
+    "method": 8,
+    "compressed": 208,
+    "size": 266,
+    "offset": 24910707
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesP/static/icon/iconfont.css",
+    "method": 8,
+    "compressed": 383,
+    "size": 1181,
+    "offset": 24911025
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesP/static/icon/iconfont.ttf",
+    "method": 8,
+    "compressed": 4414,
+    "size": 6716,
+    "offset": 24911516
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesP/static/icon/iconfont.woff",
+    "method": 8,
+    "compressed": 4606,
+    "size": 4632,
+    "offset": 24916038
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesP/static/icon/iconfont.woff2",
+    "method": 8,
+    "compressed": 3993,
+    "size": 3988,
+    "offset": 24920753
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/borrow.png",
+    "method": 0,
+    "compressed": 1210,
+    "size": 1210,
+    "offset": 24924856
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/car.png",
+    "method": 0,
+    "compressed": 1842,
+    "size": 1842,
+    "offset": 24926166
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/clean.png",
+    "method": 0,
+    "compressed": 1690,
+    "size": 1690,
+    "offset": 24928102
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/find-house.png",
+    "method": 0,
+    "compressed": 742,
+    "size": 742,
+    "offset": 24929890
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/find-job.png",
+    "method": 0,
+    "compressed": 873,
+    "size": 873,
+    "offset": 24930734
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/find-nanny.png",
+    "method": 0,
+    "compressed": 2012,
+    "size": 2012,
+    "offset": 24931709
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/fix.png",
+    "method": 0,
+    "compressed": 1550,
+    "size": 1550,
+    "offset": 24933824
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/header-vip.png",
+    "method": 0,
+    "compressed": 715,
+    "size": 715,
+    "offset": 24935470
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/house.png",
+    "method": 0,
+    "compressed": 1332,
+    "size": 1332,
+    "offset": 24936287
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/move-house.png",
+    "method": 0,
+    "compressed": 778,
+    "size": 778,
+    "offset": 24937716
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/nany.png",
+    "method": 0,
+    "compressed": 2186,
+    "size": 2186,
+    "offset": 24938598
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/nearby.png",
+    "method": 0,
+    "compressed": 1954,
+    "size": 1954,
+    "offset": 24940882
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/piping.png",
+    "method": 0,
+    "compressed": 1238,
+    "size": 1238,
+    "offset": 24942934
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/renting.png",
+    "method": 0,
+    "compressed": 1565,
+    "size": 1565,
+    "offset": 24944270
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/service.png",
+    "method": 0,
+    "compressed": 1201,
+    "size": 1201,
+    "offset": 24945933
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/shop.png",
+    "method": 0,
+    "compressed": 2373,
+    "size": 2373,
+    "offset": 24947233
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/tab-icon.png",
+    "method": 0,
+    "compressed": 476,
+    "size": 476,
+    "offset": 24949701
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesS/static/local-serve/tipsClose.png",
+    "method": 0,
+    "compressed": 2785,
+    "size": 2785,
+    "offset": 24950276
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/avatar-default.png",
+    "method": 0,
+    "compressed": 13271,
+    "size": 13271,
+    "offset": 24953161
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/club.png",
+    "method": 0,
+    "compressed": 1952,
+    "size": 1952,
+    "offset": 24966527
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/icon/iconfont.css",
+    "method": 8,
+    "compressed": 403,
+    "size": 1266,
+    "offset": 24968564
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/icon/iconfont.ttf",
+    "method": 8,
+    "compressed": 4886,
+    "size": 8392,
+    "offset": 24969075
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/icon/iconfont.woff",
+    "method": 8,
+    "compressed": 5054,
+    "size": 5080,
+    "offset": 24974069
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/icon/iconfont.woff2",
+    "method": 8,
+    "compressed": 4485,
+    "size": 4480,
+    "offset": 24979232
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/icon-auth.png",
+    "method": 0,
+    "compressed": 585,
+    "size": 585,
+    "offset": 24983827
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/insure.png",
+    "method": 0,
+    "compressed": 1451,
+    "size": 1451,
+    "offset": 24984501
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/map.png",
+    "method": 0,
+    "compressed": 3652,
+    "size": 3652,
+    "offset": 24986039
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-didian@2x.png",
+    "method": 0,
+    "compressed": 1944,
+    "size": 1944,
+    "offset": 24989776
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-dingshi@2x.png",
+    "method": 0,
+    "compressed": 1875,
+    "size": 1875,
+    "offset": 24991820
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-fanwei@2x.png",
+    "method": 0,
+    "compressed": 2479,
+    "size": 2479,
+    "offset": 24993795
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-gongkai@2x.png",
+    "method": 0,
+    "compressed": 1792,
+    "size": 1792,
+    "offset": 24996375
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-houbu@2x.png",
+    "method": 0,
+    "compressed": 2905,
+    "size": 2905,
+    "offset": 24998268
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-leixing@2x.png",
+    "method": 0,
+    "compressed": 2476,
+    "size": 2476,
+    "offset": 25001273
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-qian@2x.png",
+    "method": 0,
+    "compressed": 2240,
+    "size": 2240,
+    "offset": 25003848
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-renshu@2x.png",
+    "method": 0,
+    "compressed": 2734,
+    "size": 2734,
+    "offset": 25006184
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-shijian@2x.png",
+    "method": 0,
+    "compressed": 1619,
+    "size": 1619,
+    "offset": 25009018
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-tuikuan@2x.png",
+    "method": 0,
+    "compressed": 2957,
+    "size": 2957,
+    "offset": 25010739
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-yhxinxi@2x.png",
+    "method": 0,
+    "compressed": 1849,
+    "size": 1849,
+    "offset": 25013797
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/icon-zhandui2@2x.png",
+    "method": 0,
+    "compressed": 1376,
+    "size": 1376,
+    "offset": 25015745
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/iocn-riqi@2x.png",
+    "method": 0,
+    "compressed": 1214,
+    "size": 1214,
+    "offset": 25017224
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/push/iocn-xiangou@2x.png",
+    "method": 0,
+    "compressed": 2970,
+    "size": 2970,
+    "offset": 25018534
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/pagesZ/static/tabs-bg.png",
+    "method": 0,
+    "compressed": 395,
+    "size": 395,
+    "offset": 25021606
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/A/iconfont.css",
+    "method": 8,
+    "compressed": 2037,
+    "size": 10430,
+    "offset": 25022087
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/A/iconfont.ttf",
+    "method": 8,
+    "compressed": 43783,
+    "size": 69168,
+    "offset": 25024227
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/A/iconfont.woff",
+    "method": 8,
+    "compressed": 43494,
+    "size": 43488,
+    "offset": 25068113
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/A/iconfont.woff2",
+    "method": 8,
+    "compressed": 37591,
+    "size": 37576,
+    "offset": 25111711
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/B/iconfont.css",
+    "method": 8,
+    "compressed": 468,
+    "size": 2103,
+    "offset": 25149407
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/B/iconfont.ttf",
+    "method": 8,
+    "compressed": 28983,
+    "size": 46500,
+    "offset": 25149978
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/B/iconfont.woff",
+    "method": 8,
+    "compressed": 29076,
+    "size": 29072,
+    "offset": 25179064
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/B/iconfont.woff2",
+    "method": 8,
+    "compressed": 24998,
+    "size": 24988,
+    "offset": 25208244
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/C/iconfont.css",
+    "method": 8,
+    "compressed": 662,
+    "size": 2473,
+    "offset": 25233347
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/C/iconfont.ttf",
+    "method": 8,
+    "compressed": 12975,
+    "size": 19392,
+    "offset": 25234112
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/C/iconfont.woff",
+    "method": 8,
+    "compressed": 13014,
+    "size": 13040,
+    "offset": 25247190
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/icon/C/iconfont.woff2",
+    "method": 8,
+    "compressed": 11461,
+    "size": 11456,
+    "offset": 25260308
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/loading.png",
+    "method": 0,
+    "compressed": 3863,
+    "size": 3863,
+    "offset": 25271874
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/new_construction_circle_cover_upload_picture.png",
+    "method": 0,
+    "compressed": 320,
+    "size": 320,
+    "offset": 25275823
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/search-line.png",
+    "method": 0,
+    "compressed": 1934,
+    "size": 1934,
+    "offset": 25276268
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/search.png",
+    "method": 0,
+    "compressed": 1622,
+    "size": 1622,
+    "offset": 25278294
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/slim_share.png",
+    "method": 0,
+    "compressed": 1097,
+    "size": 1097,
+    "offset": 25280002
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/slim_share_w.png",
+    "method": 0,
+    "compressed": 1191,
+    "size": 1191,
+    "offset": 25281189
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/tabs-bg.png",
+    "method": 0,
+    "compressed": 395,
+    "size": 395,
+    "offset": 25282471
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/workorder-o.png",
+    "method": 0,
+    "compressed": 888,
+    "size": 888,
+    "offset": 25282951
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/image/workorder.png",
+    "method": 0,
+    "compressed": 924,
+    "size": 924,
+    "offset": 25283928
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/img/photo.ac4fb10d.svg",
+    "method": 8,
+    "compressed": 673,
+    "size": 1265,
+    "offset": 25284940
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/img/rotate.c2113aba.svg",
+    "method": 8,
+    "compressed": 488,
+    "size": 791,
+    "offset": 25285719
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/static/tabbar/fabu.png",
+    "method": 0,
+    "compressed": 2015,
+    "size": 2015,
+    "offset": 25286314
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/uni_modules/yingbing-video/static/yingbing-video/ybplayer.css",
+    "method": 8,
+    "compressed": 4687,
+    "size": 11611,
+    "offset": 25288415
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/view.css",
+    "method": 8,
+    "compressed": 18755,
+    "size": 60684,
+    "offset": 25293240
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/view.umd.min.js",
+    "method": 8,
+    "compressed": 119579,
+    "size": 402250,
+    "offset": 25312080
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappchooselocation.js",
+    "method": 8,
+    "compressed": 13380,
+    "size": 38423,
+    "offset": 25431751
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniapperror.png",
+    "method": 0,
+    "compressed": 5842,
+    "size": 5842,
+    "offset": 25445233
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappes6.js",
+    "method": 8,
+    "compressed": 17145,
+    "size": 52681,
+    "offset": 25451154
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappopenlocation.js",
+    "method": 8,
+    "compressed": 13261,
+    "size": 28411,
+    "offset": 25468390
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniapppicker.js",
+    "method": 8,
+    "compressed": 6532,
+    "size": 20874,
+    "offset": 25481751
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappquill.js",
+    "method": 8,
+    "compressed": 46949,
+    "size": 216621,
+    "offset": 25488377
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappquillimageresize.js",
+    "method": 8,
+    "compressed": 6843,
+    "size": 24519,
+    "offset": 25535419
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappscan.js",
+    "method": 8,
+    "compressed": 7649,
+    "size": 20451,
+    "offset": 25542366
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappsuccess.png",
+    "method": 0,
+    "compressed": 2021,
+    "size": 2021,
+    "offset": 25550107
+  },
+  {
+    "name": "assets/apps/__UNI__879014D/www/__uniappview.html",
+    "method": 8,
+    "compressed": 431,
+    "size": 811,
+    "offset": 25552209
+  },
+  {
+    "name": "assets/arrow/arrow_line_inner.png",
+    "method": 0,
+    "compressed": 441,
+    "size": 441,
+    "offset": 25552734
+  },
+  {
+    "name": "assets/arrow/arrow_line_outer.png",
+    "method": 0,
+    "compressed": 347,
+    "size": 347,
+    "offset": 25553241
+  },
+  {
+    "name": "assets/arrow/arrow_line_shadow.png",
+    "method": 0,
+    "compressed": 958,
+    "size": 958,
+    "offset": 25553651
+  },
+  {
+    "name": "assets/AZURE.png",
+    "method": 0,
+    "compressed": 1513,
+    "size": 1513,
+    "offset": 25554674
+  },
+  {
+    "name": "assets/BLUE.png",
+    "method": 0,
+    "compressed": 1554,
+    "size": 1554,
+    "offset": 25556233
+  },
+  {
+    "name": "assets/cross/crossing_nigth_bk.data",
+    "method": 8,
+    "compressed": 512,
+    "size": 752,
+    "offset": 25557834
+  },
+  {
+    "name": "assets/CYAN.png",
+    "method": 0,
+    "compressed": 1529,
+    "size": 1529,
+    "offset": 25558427
+  },
+  {
+    "name": "assets/data/dcloud_configs.json",
+    "method": 8,
+    "compressed": 20,
+    "size": 20,
+    "offset": 25560001
+  },
+  {
+    "name": "assets/data/dcloud_control.xml",
+    "method": 8,
+    "compressed": 291,
+    "size": 357,
+    "offset": 25560098
+  },
+  {
+    "name": "assets/data/dcloud_error.html",
+    "method": 8,
+    "compressed": 1384,
+    "size": 2727,
+    "offset": 25560465
+  },
+  {
+    "name": "assets/data/dcloud_properties.xml",
+    "method": 8,
+    "compressed": 695,
+    "size": 3380,
+    "offset": 25561924
+  },
+  {
+    "name": "assets/data/dcloud_url.json",
+    "method": 8,
+    "compressed": 36,
+    "size": 35,
+    "offset": 25562698
+  },
+  {
+    "name": "assets/dexopt/baseline.prof",
+    "method": 0,
+    "compressed": 2027,
+    "size": 2027,
+    "offset": 25562807
+  },
+  {
+    "name": "assets/dexopt/baseline.profm",
+    "method": 0,
+    "compressed": 213,
+    "size": 213,
+    "offset": 25564891
+  },
+  {
+    "name": "assets/eagle_eye_day.png",
+    "method": 0,
+    "compressed": 1994,
+    "size": 1994,
+    "offset": 25565165
+  },
+  {
+    "name": "assets/eagle_eye_night.png",
+    "method": 0,
+    "compressed": 1968,
+    "size": 1968,
+    "offset": 25567214
+  },
+  {
+    "name": "assets/fonts/dcloud_iconfont.ttf",
+    "method": 8,
+    "compressed": 1514,
+    "size": 2372,
+    "offset": 25569240
+  },
+  {
+    "name": "assets/fonts/unincomponents.ttf",
+    "method": 8,
+    "compressed": 2304,
+    "size": 4360,
+    "offset": 25570832
+  },
+  {
+    "name": "assets/GREEN.png",
+    "method": 0,
+    "compressed": 1546,
+    "size": 1546,
+    "offset": 25573213
+  },
+  {
+    "name": "assets/hud.png",
+    "method": 0,
+    "compressed": 2424,
+    "size": 2424,
+    "offset": 25574806
+  },
+  {
+    "name": "assets/icons_assets/icons_1_18_1620803672.data",
+    "method": 0,
+    "compressed": 64305,
+    "size": 64305,
+    "offset": 25577276
+  },
+  {
+    "name": "assets/icons_assets/icons_2_18_1620803665.data",
+    "method": 0,
+    "compressed": 71164,
+    "size": 71164,
+    "offset": 25641657
+  },
+  {
+    "name": "assets/icons_assets/icons_4_18_1624863920.data",
+    "method": 0,
+    "compressed": 39235,
+    "size": 39235,
+    "offset": 25712900
+  },
+  {
+    "name": "assets/icons_assets/icons_50_18_1621241047.data",
+    "method": 0,
+    "compressed": 32049,
+    "size": 32049,
+    "offset": 25752211
+  },
+  {
+    "name": "assets/infowindow_bg.9.png",
+    "method": 0,
+    "compressed": 1239,
+    "size": 1239,
+    "offset": 25784337
+  },
+  {
+    "name": "assets/location_map_gps_3d.png",
+    "method": 0,
+    "compressed": 1890,
+    "size": 1890,
+    "offset": 25785635
+  },
+  {
+    "name": "assets/location_map_gps_locked.png",
+    "method": 0,
+    "compressed": 1301,
+    "size": 1301,
+    "offset": 25787586
+  },
+  {
+    "name": "assets/location_pressed.png",
+    "method": 0,
+    "compressed": 1149,
+    "size": 1149,
+    "offset": 25788953
+  },
+  {
+    "name": "assets/location_selected.png",
+    "method": 0,
+    "compressed": 1135,
+    "size": 1135,
+    "offset": 25790161
+  },
+  {
+    "name": "assets/location_unselected.png",
+    "method": 0,
+    "compressed": 978,
+    "size": 978,
+    "offset": 25791355
+  },
+  {
+    "name": "assets/MAGENTA.png",
+    "method": 0,
+    "compressed": 3151,
+    "size": 3151,
+    "offset": 25792394
+  },
+  {
+    "name": "assets/maps_dav_compass_needle_large.png",
+    "method": 0,
+    "compressed": 2026,
+    "size": 2026,
+    "offset": 25795595
+  },
+  {
+    "name": "assets/map_assets/3d_navi_sky_day.data",
+    "method": 8,
+    "compressed": 266,
+    "size": 384,
+    "offset": 25797694
+  },
+  {
+    "name": "assets/map_assets/3d_sky_day.data",
+    "method": 8,
+    "compressed": 2768,
+    "size": 2962,
+    "offset": 25798044
+  },
+  {
+    "name": "assets/map_assets/3d_sky_night.data",
+    "method": 8,
+    "compressed": 548,
+    "size": 633,
+    "offset": 25800891
+  },
+  {
+    "name": "assets/map_assets/anscii.fnt",
+    "method": 8,
+    "compressed": 1875,
+    "size": 14961,
+    "offset": 25801520
+  },
+  {
+    "name": "assets/map_assets/anscii_0.png",
+    "method": 0,
+    "compressed": 4473,
+    "size": 4473,
+    "offset": 25803469
+  },
+  {
+    "name": "assets/map_assets/bktile.data",
+    "method": 8,
+    "compressed": 79,
+    "size": 1124,
+    "offset": 25808005
+  },
+  {
+    "name": "assets/map_assets/bktile_n.data",
+    "method": 8,
+    "compressed": 75,
+    "size": 1124,
+    "offset": 25808159
+  },
+  {
+    "name": "assets/map_assets/config_1_21_1680057984.data",
+    "method": 0,
+    "compressed": 2336,
+    "size": 2336,
+    "offset": 25808311
+  },
+  {
+    "name": "assets/map_assets/config_2_21_1680057984.data",
+    "method": 0,
+    "compressed": 365,
+    "size": 365,
+    "offset": 25810724
+  },
+  {
+    "name": "assets/map_assets/dash.data",
+    "method": 8,
+    "compressed": 156,
+    "size": 241,
+    "offset": 25811165
+  },
+  {
+    "name": "assets/map_assets/dash_cd.data",
+    "method": 8,
+    "compressed": 627,
+    "size": 1034,
+    "offset": 25811394
+  },
+  {
+    "name": "assets/map_assets/dash_tq.data",
+    "method": 8,
+    "compressed": 198,
+    "size": 249,
+    "offset": 25812097
+  },
+  {
+    "name": "assets/map_assets/icons_10_21_1680057953.data",
+    "method": 0,
+    "compressed": 51929,
+    "size": 51929,
+    "offset": 25812371
+  },
+  {
+    "name": "assets/map_assets/icons_11_21_1680057953.data",
+    "method": 0,
+    "compressed": 45449,
+    "size": 45449,
+    "offset": 25864377
+  },
+  {
+    "name": "assets/map_assets/icons_1_21_1680057953.data",
+    "method": 0,
+    "compressed": 56614,
+    "size": 56614,
+    "offset": 25909901
+  },
+  {
+    "name": "assets/map_assets/icons_201_21_1680057953.data",
+    "method": 0,
+    "compressed": 67916,
+    "size": 67916,
+    "offset": 25966590
+  },
+  {
+    "name": "assets/map_assets/icons_25_21_1680057953.data",
+    "method": 0,
+    "compressed": 11943,
+    "size": 11943,
+    "offset": 26034584
+  },
+  {
+    "name": "assets/map_assets/icons_2_21_1680057953.data",
+    "method": 0,
+    "compressed": 48194,
+    "size": 48194,
+    "offset": 26046603
+  },
+  {
+    "name": "assets/map_assets/icons_3_21_1680057953.data",
+    "method": 0,
+    "compressed": 52150,
+    "size": 52150,
+    "offset": 26094874
+  },
+  {
+    "name": "assets/map_assets/icons_40_21_1680057953.data",
+    "method": 0,
+    "compressed": 59013,
+    "size": 59013,
+    "offset": 26147098
+  },
+  {
+    "name": "assets/map_assets/icons_4_21_1680057953.data",
+    "method": 0,
+    "compressed": 51947,
+    "size": 51947,
+    "offset": 26206189
+  },
+  {
+    "name": "assets/map_assets/icons_50_21_1680057953.data",
+    "method": 0,
+    "compressed": 42192,
+    "size": 42192,
+    "offset": 26258211
+  },
+  {
+    "name": "assets/map_assets/icons_5_21_1680057953.data",
+    "method": 0,
+    "compressed": 141678,
+    "size": 141678,
+    "offset": 26300480
+  },
+  {
+    "name": "assets/map_assets/icons_60_21_1680057953.data",
+    "method": 0,
+    "compressed": 45424,
+    "size": 45424,
+    "offset": 26442234
+  },
+  {
+    "name": "assets/map_assets/icons_65_21_1680057953.data",
+    "method": 0,
+    "compressed": 55630,
+    "size": 55630,
+    "offset": 26487736
+  },
+  {
+    "name": "assets/map_assets/icons_6_21_1680057953.data",
+    "method": 0,
+    "compressed": 37023,
+    "size": 37023,
+    "offset": 26543442
+  },
+  {
+    "name": "assets/map_assets/icons_74_21_1680057953.data",
+    "method": 0,
+    "compressed": 10166,
+    "size": 10166,
+    "offset": 26580539
+  },
+  {
+    "name": "assets/map_assets/icons_9_21_1684757273.data",
+    "method": 8,
+    "compressed": 177659,
+    "size": 177737,
+    "offset": 26590782
+  },
+  {
+    "name": "assets/map_assets/laneprofile_1_21_1681099982.data",
+    "method": 0,
+    "compressed": 2789,
+    "size": 2789,
+    "offset": 26768531
+  },
+  {
+    "name": "assets/map_assets/laneprofile_low_1_21_1680057984.data",
+    "method": 0,
+    "compressed": 2788,
+    "size": 2788,
+    "offset": 26771401
+  },
+  {
+    "name": "assets/map_assets/laneprofile_mid_1_21_1680057984.data",
+    "method": 0,
+    "compressed": 2788,
+    "size": 2788,
+    "offset": 26774276
+  },
+  {
+    "name": "assets/map_assets/lineround.data",
+    "method": 8,
+    "compressed": 462,
+    "size": 21911,
+    "offset": 26777148
+  },
+  {
+    "name": "assets/map_assets/mapprofile_1_21_1680057984.data",
+    "method": 0,
+    "compressed": 3143,
+    "size": 3143,
+    "offset": 26777688
+  },
+  {
+    "name": "assets/map_assets/mapprofile_2_21_1680057984.data",
+    "method": 0,
+    "compressed": 2874,
+    "size": 2874,
+    "offset": 26780911
+  },
+  {
+    "name": "assets/map_assets/search_scenic_icon.data",
+    "method": 8,
+    "compressed": 11049,
+    "size": 11843,
+    "offset": 26783866
+  },
+  {
+    "name": "assets/map_assets/styleiconslist.data",
+    "method": 8,
+    "compressed": 316,
+    "size": 1662,
+    "offset": 26795002
+  },
+  {
+    "name": "assets/map_assets/style_0_21_1681133945.data",
+    "method": 8,
+    "compressed": 20462,
+    "size": 20545,
+    "offset": 26795401
+  },
+  {
+    "name": "assets/map_assets/style_100_s_21_1670999202.data",
+    "method": 8,
+    "compressed": 33586,
+    "size": 35341,
+    "offset": 26815953
+  },
+  {
+    "name": "assets/map_assets/style_16_s_21_1678776309.data",
+    "method": 8,
+    "compressed": 2314,
+    "size": 2414,
+    "offset": 26849633
+  },
+  {
+    "name": "assets/map_assets/style_17_s_21_1655347084.data",
+    "method": 0,
+    "compressed": 152,
+    "size": 152,
+    "offset": 26852040
+  },
+  {
+    "name": "assets/map_assets/style_18_s_21_1678776921.data",
+    "method": 8,
+    "compressed": 30458,
+    "size": 31994,
+    "offset": 26852272
+  },
+  {
+    "name": "assets/map_assets/style_19_s_21_1678776357.data",
+    "method": 8,
+    "compressed": 2299,
+    "size": 2437,
+    "offset": 26882823
+  },
+  {
+    "name": "assets/map_assets/style_1_d_21_1680092748.data",
+    "method": 8,
+    "compressed": 23587,
+    "size": 23887,
+    "offset": 26885215
+  },
+  {
+    "name": "assets/map_assets/style_1_sh_21_1680057953.data",
+    "method": 0,
+    "compressed": 548,
+    "size": 548,
+    "offset": 26908894
+  },
+  {
+    "name": "assets/map_assets/style_1_sh_l_21_1680057953.data",
+    "method": 0,
+    "compressed": 540,
+    "size": 540,
+    "offset": 26909520
+  },
+  {
+    "name": "assets/map_assets/style_1_sh_m_21_1680057953.data",
+    "method": 0,
+    "compressed": 447,
+    "size": 447,
+    "offset": 26910140
+  },
+  {
+    "name": "assets/map_assets/style_1_sl_21_1680092748.data",
+    "method": 8,
+    "compressed": 69410,
+    "size": 71268,
+    "offset": 26910667
+  },
+  {
+    "name": "assets/map_assets/style_1_s_21_1680092748.data",
+    "method": 8,
+    "compressed": 69429,
+    "size": 71274,
+    "offset": 26980170
+  },
+  {
+    "name": "assets/map_assets/style_29_s_21_1679988739.data",
+    "method": 8,
+    "compressed": 10979,
+    "size": 11199,
+    "offset": 27049691
+  },
+  {
+    "name": "assets/map_assets/style_2_d_21_1680589176.data",
+    "method": 8,
+    "compressed": 22349,
+    "size": 22634,
+    "offset": 27060763
+  },
+  {
+    "name": "assets/map_assets/style_2_sh_21_1680057953.data",
+    "method": 0,
+    "compressed": 675,
+    "size": 675,
+    "offset": 27083204
+  },
+  {
+    "name": "assets/map_assets/style_2_sh_l_21_1680057953.data",
+    "method": 0,
+    "compressed": 667,
+    "size": 667,
+    "offset": 27083959
+  },
+  {
+    "name": "assets/map_assets/style_2_sh_m_21_1680057953.data",
+    "method": 0,
+    "compressed": 432,
+    "size": 432,
+    "offset": 27084707
+  },
+  {
+    "name": "assets/map_assets/style_2_sl_21_1680589176.data",
+    "method": 8,
+    "compressed": 64794,
+    "size": 67093,
+    "offset": 27085220
+  },
+  {
+    "name": "assets/map_assets/style_2_s_21_1680589176.data",
+    "method": 8,
+    "compressed": 64822,
+    "size": 67102,
+    "offset": 27150107
+  },
+  {
+    "name": "assets/map_assets/style_35_sh_21_1680057953.data",
+    "method": 0,
+    "compressed": 468,
+    "size": 468,
+    "offset": 27215021
+  },
+  {
+    "name": "assets/map_assets/style_35_sl_21_1681131121.data",
+    "method": 8,
+    "compressed": 25720,
+    "size": 26542,
+    "offset": 27215568
+  },
+  {
+    "name": "assets/map_assets/style_35_s_21_1681131121.data",
+    "method": 8,
+    "compressed": 25654,
+    "size": 26484,
+    "offset": 27241382
+  },
+  {
+    "name": "assets/map_assets/style_36_sh_21_1680057953.data",
+    "method": 0,
+    "compressed": 384,
+    "size": 384,
+    "offset": 27267129
+  },
+  {
+    "name": "assets/map_assets/style_36_sl_21_1678777060.data",
+    "method": 8,
+    "compressed": 21911,
+    "size": 22226,
+    "offset": 27267592
+  },
+  {
+    "name": "assets/map_assets/style_36_s_21_1678777060.data",
+    "method": 8,
+    "compressed": 21891,
+    "size": 22218,
+    "offset": 27289597
+  },
+  {
+    "name": "assets/map_assets/style_38_s_21_1678777083.data",
+    "method": 8,
+    "compressed": 29268,
+    "size": 30386,
+    "offset": 27311581
+  },
+  {
+    "name": "assets/map_assets/style_39_s_21_1678777105.data",
+    "method": 8,
+    "compressed": 24519,
+    "size": 25201,
+    "offset": 27340942
+  },
+  {
+    "name": "assets/map_assets/style_3_s_21_1678710524.data",
+    "method": 8,
+    "compressed": 28549,
+    "size": 29968,
+    "offset": 27365554
+  },
+  {
+    "name": "assets/map_assets/style_4_s_21_1678776087.data",
+    "method": 8,
+    "compressed": 30376,
+    "size": 31443,
+    "offset": 27394195
+  },
+  {
+    "name": "assets/map_assets/style_50_s_21_1675145929.data",
+    "method": 8,
+    "compressed": 7841,
+    "size": 7926,
+    "offset": 27424663
+  },
+  {
+    "name": "assets/map_assets/style_5_s_21_1678776244.data",
+    "method": 8,
+    "compressed": 25465,
+    "size": 26029,
+    "offset": 27432597
+  },
+  {
+    "name": "assets/map_assets/style_6_s_21_1678776860.data",
+    "method": 8,
+    "compressed": 44848,
+    "size": 48736,
+    "offset": 27458154
+  },
+  {
+    "name": "assets/map_assets/style_8_s_21_1678776272.data",
+    "method": 8,
+    "compressed": 29353,
+    "size": 30323,
+    "offset": 27503094
+  },
+  {
+    "name": "assets/map_assets/tmc3d_allinone.data",
+    "method": 8,
+    "compressed": 1759,
+    "size": 21943,
+    "offset": 27532539
+  },
+  {
+    "name": "assets/map_assets/tmc3d_blind_allinone.data",
+    "method": 8,
+    "compressed": 1762,
+    "size": 21943,
+    "offset": 27534381
+  },
+  {
+    "name": "assets/map_assets/tmc3d_l_allinone.data",
+    "method": 8,
+    "compressed": 1755,
+    "size": 21943,
+    "offset": 27536232
+  },
+  {
+    "name": "assets/map_assets/tmc3d_n_allinone.data",
+    "method": 8,
+    "compressed": 1113,
+    "size": 21919,
+    "offset": 27538072
+  },
+  {
+    "name": "assets/map_assets/tmc3d_n_l_allinone.data",
+    "method": 8,
+    "compressed": 1480,
+    "size": 21943,
+    "offset": 27539270
+  },
+  {
+    "name": "assets/map_assets/tmc_allinone.data",
+    "method": 8,
+    "compressed": 611,
+    "size": 21919,
+    "offset": 27540837
+  },
+  {
+    "name": "assets/map_assets/tmc_blind_allinone.data",
+    "method": 8,
+    "compressed": 590,
+    "size": 21919,
+    "offset": 27541529
+  },
+  {
+    "name": "assets/map_assets/tmc_l_allinone.data",
+    "method": 8,
+    "compressed": 602,
+    "size": 21919,
+    "offset": 27542206
+  },
+  {
+    "name": "assets/map_assets/tmc_n_allinone.data",
+    "method": 8,
+    "compressed": 590,
+    "size": 21919,
+    "offset": 27542891
+  },
+  {
+    "name": "assets/map_assets/tmc_n_l_allinone.data",
+    "method": 8,
+    "compressed": 582,
+    "size": 21919,
+    "offset": 27543564
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/1015_1.png",
+    "method": 0,
+    "compressed": 1094,
+    "size": 1094,
+    "offset": 27544231
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/1015_2.png",
+    "method": 0,
+    "compressed": 108,
+    "size": 108,
+    "offset": 27545394
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/1016_1.png",
+    "method": 0,
+    "compressed": 370,
+    "size": 370,
+    "offset": 27545568
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/1016_2.png",
+    "method": 0,
+    "compressed": 297,
+    "size": 297,
+    "offset": 27546006
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/crossing_day_bk.data",
+    "method": 8,
+    "compressed": 2318,
+    "size": 4951,
+    "offset": 27546369
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/crossing_nigth_bk.data",
+    "method": 8,
+    "compressed": 2108,
+    "size": 4387,
+    "offset": 27548779
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/cross_bk_grass_day.png",
+    "method": 0,
+    "compressed": 83899,
+    "size": 83899,
+    "offset": 27550981
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/cross_bk_grass_night.png",
+    "method": 0,
+    "compressed": 60533,
+    "size": 60533,
+    "offset": 27634959
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/cross_sky_day.png",
+    "method": 0,
+    "compressed": 20699,
+    "size": 20699,
+    "offset": 27695573
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/cross_sky_night.png",
+    "method": 0,
+    "compressed": 17123,
+    "size": 17123,
+    "offset": 27716347
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/d_yellow_day.png",
+    "method": 0,
+    "compressed": 15480,
+    "size": 15480,
+    "offset": 27733547
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/d_yellow_night.png",
+    "method": 0,
+    "compressed": 15480,
+    "size": 15480,
+    "offset": 27749100
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/exit_label_bk_main_day.png",
+    "method": 0,
+    "compressed": 175,
+    "size": 175,
+    "offset": 27764656
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/exit_label_bk_secondary_day.png",
+    "method": 0,
+    "compressed": 179,
+    "size": 179,
+    "offset": 27764915
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/grass_day.png",
+    "method": 0,
+    "compressed": 82,
+    "size": 82,
+    "offset": 27765183
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/grass_night.png",
+    "method": 0,
+    "compressed": 82,
+    "size": 82,
+    "offset": 27765334
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/icons_42_18_1617197042.data",
+    "method": 0,
+    "compressed": 72958,
+    "size": 72958,
+    "offset": 27765490
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/roadbk_main_day.png",
+    "method": 0,
+    "compressed": 99,
+    "size": 99,
+    "offset": 27838534
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/roadbk_main_night.png",
+    "method": 0,
+    "compressed": 82,
+    "size": 82,
+    "offset": 27838711
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/road_bottom_day.png",
+    "method": 0,
+    "compressed": 1523,
+    "size": 1523,
+    "offset": 27838870
+  },
+  {
+    "name": "assets/map_assets/VM3DRes/road_bottom_night.png",
+    "method": 0,
+    "compressed": 1523,
+    "size": 1523,
+    "offset": 27840471
+  },
+  {
+    "name": "assets/map_custom/custom_bktile.data",
+    "method": 8,
+    "compressed": 98,
+    "size": 109,
+    "offset": 27842071
+  },
+  {
+    "name": "assets/map_custom/icons-for_custom_5_14.data",
+    "method": 8,
+    "compressed": 532,
+    "size": 2628,
+    "offset": 27842251
+  },
+  {
+    "name": "assets/map_custom/particle/fog.png",
+    "method": 0,
+    "compressed": 79020,
+    "size": 79020,
+    "offset": 27842873
+  },
+  {
+    "name": "assets/map_custom/particle/haze.png",
+    "method": 0,
+    "compressed": 260,
+    "size": 260,
+    "offset": 27921960
+  },
+  {
+    "name": "assets/map_custom/particle/rain.png",
+    "method": 0,
+    "compressed": 477,
+    "size": 477,
+    "offset": 27922288
+  },
+  {
+    "name": "assets/map_custom/particle/snow.png",
+    "method": 0,
+    "compressed": 683,
+    "size": 683,
+    "offset": 27922833
+  },
+  {
+    "name": "assets/map_custom/particle/sun_0.png",
+    "method": 0,
+    "compressed": 1116,
+    "size": 1116,
+    "offset": 27923583
+  },
+  {
+    "name": "assets/map_custom/particle/sun_1.png",
+    "method": 0,
+    "compressed": 1078,
+    "size": 1078,
+    "offset": 27924768
+  },
+  {
+    "name": "assets/map_custom/skybox/back.png",
+    "method": 0,
+    "compressed": 15030,
+    "size": 15030,
+    "offset": 27925914
+  },
+  {
+    "name": "assets/map_custom/skybox/bottom.png",
+    "method": 0,
+    "compressed": 152,
+    "size": 152,
+    "offset": 27941010
+  },
+  {
+    "name": "assets/map_custom/skybox/front.png",
+    "method": 0,
+    "compressed": 12293,
+    "size": 12293,
+    "offset": 27941228
+  },
+  {
+    "name": "assets/map_custom/skybox/left.png",
+    "method": 0,
+    "compressed": 30944,
+    "size": 30944,
+    "offset": 27953585
+  },
+  {
+    "name": "assets/map_custom/skybox/right.png",
+    "method": 0,
+    "compressed": 32381,
+    "size": 32381,
+    "offset": 27984592
+  },
+  {
+    "name": "assets/map_custom/skybox/top.png",
+    "method": 0,
+    "compressed": 10073,
+    "size": 10073,
+    "offset": 28017037
+  },
+  {
+    "name": "assets/map_custom/style-for-custom_0_18_1641525834.data",
+    "method": 8,
+    "compressed": 20664,
+    "size": 20743,
+    "offset": 28027173
+  },
+  {
+    "name": "assets/map_custom/terrain/terrainStyle.data",
+    "method": 0,
+    "compressed": 6755,
+    "size": 6755,
+    "offset": 28047938
+  },
+  {
+    "name": "assets/map_indoor_select.png",
+    "method": 0,
+    "compressed": 683,
+    "size": 683,
+    "offset": 28054767
+  },
+  {
+    "name": "assets/marker_default.png",
+    "method": 0,
+    "compressed": 1519,
+    "size": 1519,
+    "offset": 28055511
+  },
+  {
+    "name": "assets/marker_gps_no_sharing.png",
+    "method": 0,
+    "compressed": 1063,
+    "size": 1063,
+    "offset": 28057087
+  },
+  {
+    "name": "assets/offlinemapv4.png",
+    "method": 0,
+    "compressed": 14172,
+    "size": 14172,
+    "offset": 28058215
+  },
+  {
+    "name": "assets/ORANGE.png",
+    "method": 0,
+    "compressed": 1526,
+    "size": 1526,
+    "offset": 28072440
+  },
+  {
+    "name": "assets/RED.png",
+    "method": 0,
+    "compressed": 1523,
+    "size": 1523,
+    "offset": 28074014
+  },
+  {
+    "name": "assets/res/dcloud_beep.ogg",
+    "method": 0,
+    "compressed": 5176,
+    "size": 5176,
+    "offset": 28075583
+  },
+  {
+    "name": "assets/res/dcloud_prograss_snow1.png",
+    "method": 0,
+    "compressed": 6924,
+    "size": 6924,
+    "offset": 28080816
+  },
+  {
+    "name": "assets/res/HBuilder.png",
+    "method": 0,
+    "compressed": 7457,
+    "size": 7457,
+    "offset": 28087808
+  },
+  {
+    "name": "assets/res/point.png",
+    "method": 0,
+    "compressed": 1783,
+    "size": 1783,
+    "offset": 28095321
+  },
+  {
+    "name": "assets/ROSE.png",
+    "method": 0,
+    "compressed": 1537,
+    "size": 1537,
+    "offset": 28097155
+  },
+  {
+    "name": "assets/supplierconfig.json",
+    "method": 8,
+    "compressed": 81,
+    "size": 136,
+    "offset": 28098737
+  },
+  {
+    "name": "assets/terrainDefault.png",
+    "method": 0,
+    "compressed": 4568,
+    "size": 4568,
+    "offset": 28098890
+  },
+  {
+    "name": "assets/tracelinetexture.png",
+    "method": 0,
+    "compressed": 334,
+    "size": 334,
+    "offset": 28103516
+  },
+  {
+    "name": "assets/uni-jsframework-vue3.js",
+    "method": 8,
+    "compressed": 282781,
+    "size": 733763,
+    "offset": 28103910
+  },
+  {
+    "name": "assets/uni-jsframework.js",
+    "method": 8,
+    "compressed": 253794,
+    "size": 729731,
+    "offset": 28386767
+  },
+  {
+    "name": "assets/uni-uts/uni-prompt/uni_app_toast_error.png",
+    "method": 0,
+    "compressed": 5842,
+    "size": 5842,
+    "offset": 28640632
+  },
+  {
+    "name": "assets/uni-uts/uni-prompt/uni_app_toast_success.png",
+    "method": 0,
+    "compressed": 2021,
+    "size": 2021,
+    "offset": 28646554
+  },
+  {
+    "name": "assets/VIOLET.png",
+    "method": 0,
+    "compressed": 1529,
+    "size": 1529,
+    "offset": 28648657
+  },
+  {
+    "name": "assets/YELLOW.png",
+    "method": 0,
+    "compressed": 1507,
+    "size": 1507,
+    "offset": 28650233
+  },
+  {
+    "name": "assets/zoomin_pressed.png",
+    "method": 0,
+    "compressed": 339,
+    "size": 339,
+    "offset": 28651787
+  },
+  {
+    "name": "assets/zoomin_selected.png",
+    "method": 0,
+    "compressed": 339,
+    "size": 339,
+    "offset": 28652183
+  },
+  {
+    "name": "assets/zoomin_unselected.png",
+    "method": 0,
+    "compressed": 305,
+    "size": 305,
+    "offset": 28652579
+  },
+  {
+    "name": "assets/zoomout_pressed.png",
+    "method": 0,
+    "compressed": 301,
+    "size": 301,
+    "offset": 28652945
+  },
+  {
+    "name": "assets/zoomout_selected.png",
+    "method": 0,
+    "compressed": 297,
+    "size": 297,
+    "offset": 28653305
+  },
+  {
+    "name": "assets/zoomout_unselected.png",
+    "method": 0,
+    "compressed": 252,
+    "size": 252,
+    "offset": 28653661
+  },
+  {
+    "name": "lib/arm64-v8a/lib39285EFA.so",
+    "method": 8,
+    "compressed": 61969,
+    "size": 154192,
+    "offset": 28653972
+  },
+  {
+    "name": "lib/arm64-v8a/libAMapSDK_MAP_v10_0_700.so",
+    "method": 8,
+    "compressed": 7674222,
+    "size": 19998824,
+    "offset": 28716015
+  },
+  {
+    "name": "lib/arm64-v8a/libbreakpad-core.so",
+    "method": 8,
+    "compressed": 111741,
+    "size": 305208,
+    "offset": 36390324
+  },
+  {
+    "name": "lib/arm64-v8a/libc++_shared.so",
+    "method": 8,
+    "compressed": 301901,
+    "size": 991912,
+    "offset": 36502144
+  },
+  {
+    "name": "lib/arm64-v8a/libdcblur.so",
+    "method": 8,
+    "compressed": 3780,
+    "size": 10008,
+    "offset": 36804121
+  },
+  {
+    "name": "lib/arm64-v8a/libgifimage.so",
+    "method": 8,
+    "compressed": 86392,
+    "size": 252560,
+    "offset": 36807973
+  },
+  {
+    "name": "lib/arm64-v8a/libijkffmpeg.so",
+    "method": 8,
+    "compressed": 2493075,
+    "size": 5873904,
+    "offset": 36894439
+  },
+  {
+    "name": "lib/arm64-v8a/libijkplayer.so",
+    "method": 8,
+    "compressed": 185706,
+    "size": 438568,
+    "offset": 39387589
+  },
+  {
+    "name": "lib/arm64-v8a/libijksdl.so",
+    "method": 8,
+    "compressed": 193960,
+    "size": 477016,
+    "offset": 39573370
+  },
+  {
+    "name": "lib/arm64-v8a/libimagepipeline.so",
+    "method": 8,
+    "compressed": 3203,
+    "size": 10328,
+    "offset": 39767402
+  },
+  {
+    "name": "lib/arm64-v8a/liblamemp3.so",
+    "method": 8,
+    "compressed": 116556,
+    "size": 251816,
+    "offset": 39770684
+  },
+  {
+    "name": "lib/arm64-v8a/libnative-filters.so",
+    "method": 8,
+    "compressed": 14345,
+    "size": 30776,
+    "offset": 39887313
+  },
+  {
+    "name": "lib/arm64-v8a/libnative-imagetranscoder.so",
+    "method": 8,
+    "compressed": 182104,
+    "size": 448616,
+    "offset": 39901738
+  },
+  {
+    "name": "lib/arm64-v8a/libpl_droidsonroids_gif.so",
+    "method": 8,
+    "compressed": 18777,
+    "size": 41024,
+    "offset": 40083930
+  },
+  {
+    "name": "lib/arm64-v8a/libstatic-webp.so",
+    "method": 8,
+    "compressed": 234498,
+    "size": 580416,
+    "offset": 40102793
+  },
+  {
+    "name": "lib/arm64-v8a/libweexcore.so",
+    "method": 8,
+    "compressed": 577753,
+    "size": 1808688,
+    "offset": 40337368
+  },
+  {
+    "name": "lib/arm64-v8a/libweexjsb.so",
+    "method": 8,
+    "compressed": 1529,
+    "size": 4672,
+    "offset": 40915195
+  },
+  {
+    "name": "lib/arm64-v8a/libweexjss.so",
+    "method": 8,
+    "compressed": 4740208,
+    "size": 13547976,
+    "offset": 40916797
+  },
+  {
+    "name": "lib/arm64-v8a/libweexjst.so",
+    "method": 8,
+    "compressed": 1529,
+    "size": 4672,
+    "offset": 45657078
+  },
+  {
+    "name": "lib/arm64-v8a/libzxprotect.so",
+    "method": 8,
+    "compressed": 84030,
+    "size": 221104,
+    "offset": 45658680
+  },
+  {
+    "name": "lib/armeabi-v7a/lib39285EFA.so",
+    "method": 8,
+    "compressed": 42866,
+    "size": 83840,
+    "offset": 45742785
+  },
+  {
+    "name": "lib/armeabi-v7a/libAMapSDK_MAP_v10_0_700.so",
+    "method": 8,
+    "compressed": 6704716,
+    "size": 13411708,
+    "offset": 45785727
+  },
+  {
+    "name": "lib/armeabi-v7a/libbreakpad-core.so",
+    "method": 8,
+    "compressed": 87365,
+    "size": 194188,
+    "offset": 52490532
+  },
+  {
+    "name": "lib/armeabi-v7a/libc++_shared.so",
+    "method": 8,
+    "compressed": 231281,
+    "size": 600852,
+    "offset": 52577978
+  },
+  {
+    "name": "lib/armeabi-v7a/libdcblur.so",
+    "method": 8,
+    "compressed": 7627,
+    "size": 13932,
+    "offset": 52809337
+  },
+  {
+    "name": "lib/armeabi-v7a/libgifimage.so",
+    "method": 8,
+    "compressed": 60242,
+    "size": 128948,
+    "offset": 52817038
+  },
+  {
+    "name": "lib/armeabi-v7a/libijkffmpeg.so",
+    "method": 8,
+    "compressed": 2352716,
+    "size": 4820308,
+    "offset": 52877356
+  },
+  {
+    "name": "lib/armeabi-v7a/libijkplayer.so",
+    "method": 8,
+    "compressed": 153917,
+    "size": 281276,
+    "offset": 55230149
+  },
+  {
+    "name": "lib/armeabi-v7a/libijksdl.so",
+    "method": 8,
+    "compressed": 97323,
+    "size": 214528,
+    "offset": 55384143
+  },
+  {
+    "name": "lib/armeabi-v7a/libimagepipeline.so",
+    "method": 8,
+    "compressed": 3095,
+    "size": 9900,
+    "offset": 55481540
+  },
+  {
+    "name": "lib/armeabi-v7a/liblamemp3.so",
+    "method": 8,
+    "compressed": 103628,
+    "size": 186016,
+    "offset": 55484716
+  },
+  {
+    "name": "lib/armeabi-v7a/libnative-filters.so",
+    "method": 8,
+    "compressed": 7896,
+    "size": 13960,
+    "offset": 55588419
+  },
+  {
+    "name": "lib/armeabi-v7a/libnative-imagetranscoder.so",
+    "method": 8,
+    "compressed": 127821,
+    "size": 251516,
+    "offset": 55596397
+  },
+  {
+    "name": "lib/armeabi-v7a/libpl_droidsonroids_gif.so",
+    "method": 8,
+    "compressed": 17144,
+    "size": 30172,
+    "offset": 55724308
+  },
+  {
+    "name": "lib/armeabi-v7a/libstatic-webp.so",
+    "method": 8,
+    "compressed": 208428,
+    "size": 432144,
+    "offset": 55741540
+  },
+  {
+    "name": "lib/armeabi-v7a/libweexcore.so",
+    "method": 8,
+    "compressed": 457094,
+    "size": 1194616,
+    "offset": 55950047
+  },
+  {
+    "name": "lib/armeabi-v7a/libweexjsb.so",
+    "method": 8,
+    "compressed": 1483,
+    "size": 3344,
+    "offset": 56407217
+  },
+  {
+    "name": "lib/armeabi-v7a/libweexjss.so",
+    "method": 8,
+    "compressed": 4259898,
+    "size": 9033336,
+    "offset": 56408775
+  },
+  {
+    "name": "lib/armeabi-v7a/libweexjst.so",
+    "method": 8,
+    "compressed": 1483,
+    "size": 3344,
+    "offset": 60668748
+  },
+  {
+    "name": "lib/armeabi-v7a/libzxprotect.so",
+    "method": 8,
+    "compressed": 78195,
+    "size": 187816,
+    "offset": 60670306
+  },
+  {
+    "name": "lib/x86/lib39285EFA.so",
+    "method": 8,
+    "compressed": 54201,
+    "size": 120744,
+    "offset": 60748578
+  },
+  {
+    "name": "lib/x86/libAMapSDK_MAP_v9_5_0.so",
+    "method": 8,
+    "compressed": 2136,
+    "size": 7488,
+    "offset": 60802847
+  },
+  {
+    "name": "lib/x86/libbreakpad-core.so",
+    "method": 8,
+    "compressed": 123752,
+    "size": 308880,
+    "offset": 60805061
+  },
+  {
+    "name": "lib/x86/libc++_shared.so",
+    "method": 8,
+    "compressed": 337700,
+    "size": 983744,
+    "offset": 60928886
+  },
+  {
+    "name": "lib/x86/libdcblur.so",
+    "method": 8,
+    "compressed": 3807,
+    "size": 9692,
+    "offset": 61266656
+  },
+  {
+    "name": "lib/x86/libgifimage.so",
+    "method": 8,
+    "compressed": 93564,
+    "size": 239552,
+    "offset": 61270529
+  },
+  {
+    "name": "lib/x86/libijkffmpeg.so",
+    "method": 8,
+    "compressed": 2709482,
+    "size": 6769608,
+    "offset": 61364161
+  },
+  {
+    "name": "lib/x86/libijkplayer.so",
+    "method": 8,
+    "compressed": 202987,
+    "size": 474172,
+    "offset": 64073712
+  },
+  {
+    "name": "lib/x86/libijksdl.so",
+    "method": 8,
+    "compressed": 218524,
+    "size": 621180,
+    "offset": 64276768
+  },
+  {
+    "name": "lib/x86/libimagepipeline.so",
+    "method": 8,
+    "compressed": 3196,
+    "size": 9848,
+    "offset": 64495358
+  },
+  {
+    "name": "lib/x86/liblamemp3.so",
+    "method": 8,
+    "compressed": 116548,
+    "size": 263744,
+    "offset": 64498627
+  },
+  {
+    "name": "lib/x86/libnative-filters.so",
+    "method": 8,
+    "compressed": 8920,
+    "size": 22100,
+    "offset": 64615242
+  },
+  {
+    "name": "lib/x86/libnative-imagetranscoder.so",
+    "method": 8,
+    "compressed": 190423,
+    "size": 530088,
+    "offset": 64624236
+  },
+  {
+    "name": "lib/x86/libpl_droidsonroids_gif.so",
+    "method": 8,
+    "compressed": 19357,
+    "size": 40892,
+    "offset": 64814741
+  },
+  {
+    "name": "lib/x86/libstatic-webp.so",
+    "method": 8,
+    "compressed": 280799,
+    "size": 743448,
+    "offset": 64834178
+  },
+  {
+    "name": "lib/x86/libweexcore.so",
+    "method": 8,
+    "compressed": 624524,
+    "size": 1789232,
+    "offset": 65115048
+  },
+  {
+    "name": "lib/x86/libweexjsb.so",
+    "method": 8,
+    "compressed": 1505,
+    "size": 3408,
+    "offset": 65739640
+  },
+  {
+    "name": "lib/x86/libweexjss.so",
+    "method": 8,
+    "compressed": 5177747,
+    "size": 13640472,
+    "offset": 65741212
+  },
+  {
+    "name": "lib/x86/libweexjst.so",
+    "method": 8,
+    "compressed": 1505,
+    "size": 3408,
+    "offset": 70919026
+  },
+  {
+    "name": "lib/x86/libzxprotect.so",
+    "method": 8,
+    "compressed": 74655,
+    "size": 288600,
+    "offset": 70920598
+  },
+  {
+    "name": "androidsupportmultidexversion.txt",
+    "method": 0,
+    "compressed": 53,
+    "size": 53,
+    "offset": 70995322
+  },
+  {
+    "name": "build.properties",
+    "method": 8,
+    "compressed": 131,
+    "size": 172,
+    "offset": 70995441
+  },
+  {
+    "name": "dc/squareup/okhttp3/internal/publicsuffix/publicsuffixes.gz",
+    "method": 0,
+    "compressed": 34000,
+    "size": 34000,
+    "offset": 70995634
+  },
+  {
+    "name": "DebugProbesKt.bin",
+    "method": 8,
+    "compressed": 782,
+    "size": 1738,
+    "offset": 71029724
+  },
+  {
+    "name": "io/dcloud/all.js",
+    "method": 8,
+    "compressed": 37211,
+    "size": 166199,
+    "offset": 71030569
+  },
+  {
+    "name": "io/dcloud/uni-app-service.js",
+    "method": 8,
+    "compressed": 4079,
+    "size": 12722,
+    "offset": 71067842
+  },
+  {
+    "name": "io/dcloud/weexUniJs.js",
+    "method": 8,
+    "compressed": 36963,
+    "size": 162531,
+    "offset": 71071995
+  },
+  {
+    "name": "kotlin/annotation/annotation.kotlin_builtins",
+    "method": 8,
+    "compressed": 559,
+    "size": 926,
+    "offset": 71109026
+  },
+  {
+    "name": "kotlin/collections/collections.kotlin_builtins",
+    "method": 8,
+    "compressed": 1521,
+    "size": 3685,
+    "offset": 71109675
+  },
+  {
+    "name": "kotlin/coroutines/coroutines.kotlin_builtins",
+    "method": 8,
+    "compressed": 157,
+    "size": 200,
+    "offset": 71111288
+  },
+  {
+    "name": "kotlin/internal/internal.kotlin_builtins",
+    "method": 8,
+    "compressed": 394,
+    "size": 646,
+    "offset": 71111535
+  },
+  {
+    "name": "kotlin/kotlin.kotlin_builtins",
+    "method": 8,
+    "compressed": 5004,
+    "size": 17783,
+    "offset": 71112015
+  },
+  {
+    "name": "kotlin/ranges/ranges.kotlin_builtins",
+    "method": 8,
+    "compressed": 1264,
+    "size": 3305,
+    "offset": 71117094
+  },
+  {
+    "name": "kotlin/reflect/reflect.kotlin_builtins",
+    "method": 8,
+    "compressed": 1265,
+    "size": 2395,
+    "offset": 71118440
+  },
+  {
+    "name": "kotlin-tooling-metadata.json",
+    "method": 8,
+    "compressed": 280,
+    "size": 629,
+    "offset": 71119789
+  },
+  {
+    "name": "META-INF/androidx.activity_activity-ktx.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120143
+  },
+  {
+    "name": "META-INF/androidx.activity_activity.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120226
+  },
+  {
+    "name": "META-INF/androidx.annotation_annotation-experimental.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120306
+  },
+  {
+    "name": "META-INF/androidx.appcompat_appcompat-resources.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120402
+  },
+  {
+    "name": "META-INF/androidx.appcompat_appcompat.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120494
+  },
+  {
+    "name": "META-INF/androidx.arch.core_core-runtime.version",
+    "method": 8,
+    "compressed": 61,
+    "size": 67,
+    "offset": 71120578
+  },
+  {
+    "name": "META-INF/androidx.core_core-ktx.version",
+    "method": 0,
+    "compressed": 7,
+    "size": 7,
+    "offset": 71120733
+  },
+  {
+    "name": "META-INF/androidx.core_core.version",
+    "method": 0,
+    "compressed": 7,
+    "size": 7,
+    "offset": 71120811
+  },
+  {
+    "name": "META-INF/androidx.cursoradapter_cursoradapter.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120883
+  },
+  {
+    "name": "META-INF/androidx.customview_customview.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71120974
+  },
+  {
+    "name": "META-INF/androidx.drawerlayout_drawerlayout.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71121058
+  },
+  {
+    "name": "META-INF/androidx.emoji2_emoji2-views-helper.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71121146
+  },
+  {
+    "name": "META-INF/androidx.emoji2_emoji2.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71121234
+  },
+  {
+    "name": "META-INF/androidx.fragment_fragment.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71121310
+  },
+  {
+    "name": "META-INF/androidx.interpolator_interpolator.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71121390
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-livedata-core.version",
+    "method": 8,
+    "compressed": 67,
+    "size": 78,
+    "offset": 71121478
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-livedata.version",
+    "method": 8,
+    "compressed": 62,
+    "size": 73,
+    "offset": 71121650
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-process.version",
+    "method": 8,
+    "compressed": 60,
+    "size": 72,
+    "offset": 71121812
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-runtime-ktx.version",
+    "method": 8,
+    "compressed": 65,
+    "size": 76,
+    "offset": 71121971
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-runtime.version",
+    "method": 8,
+    "compressed": 61,
+    "size": 72,
+    "offset": 71122139
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-viewmodel-ktx.version",
+    "method": 8,
+    "compressed": 67,
+    "size": 78,
+    "offset": 71122299
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-viewmodel-savedstate.version",
+    "method": 8,
+    "compressed": 74,
+    "size": 85,
+    "offset": 71122471
+  },
+  {
+    "name": "META-INF/androidx.lifecycle_lifecycle-viewmodel.version",
+    "method": 8,
+    "compressed": 63,
+    "size": 74,
+    "offset": 71122657
+  },
+  {
+    "name": "META-INF/androidx.loader_loader.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71122821
+  },
+  {
+    "name": "META-INF/androidx.localbroadcastmanager_localbroadcastmanager.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71122898
+  },
+  {
+    "name": "META-INF/androidx.profileinstaller_profileinstaller.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123006
+  },
+  {
+    "name": "META-INF/androidx.recyclerview_recyclerview.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123102
+  },
+  {
+    "name": "META-INF/androidx.savedstate_savedstate-ktx.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123190
+  },
+  {
+    "name": "META-INF/androidx.savedstate_savedstate.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123278
+  },
+  {
+    "name": "META-INF/androidx.startup_startup-runtime.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123362
+  },
+  {
+    "name": "META-INF/androidx.tracing_tracing.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123450
+  },
+  {
+    "name": "META-INF/androidx.vectordrawable_vectordrawable-animated.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123530
+  },
+  {
+    "name": "META-INF/androidx.vectordrawable_vectordrawable.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123630
+  },
+  {
+    "name": "META-INF/androidx.versionedparcelable_versionedparcelable.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123722
+  },
+  {
+    "name": "META-INF/androidx.viewpager_viewpager.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123826
+  },
+  {
+    "name": "META-INF/androidx.webkit_webkit.version",
+    "method": 0,
+    "compressed": 6,
+    "size": 6,
+    "offset": 71123910
+  },
+  {
+    "name": "META-INF/com/android/build/gradle/app-metadata.properties",
+    "method": 8,
+    "compressed": 52,
+    "size": 56,
+    "offset": 71123986
+  },
+  {
+    "name": "META-INF/kotlinx_coroutines_android.version",
+    "method": 0,
+    "compressed": 5,
+    "size": 5,
+    "offset": 71124141
+  },
+  {
+    "name": "META-INF/kotlinx_coroutines_core.version",
+    "method": 0,
+    "compressed": 5,
+    "size": 5,
+    "offset": 71124221
+  },
+  {
+    "name": "META-INF/services/javax.ws.rs.ext.MessageBodyReader",
+    "method": 8,
+    "compressed": 50,
+    "size": 51,
+    "offset": 71124297
+  },
+  {
+    "name": "META-INF/services/javax.ws.rs.ext.MessageBodyWriter",
+    "method": 8,
+    "compressed": 50,
+    "size": 51,
+    "offset": 71124444
+  },
+  {
+    "name": "META-INF/services/javax.ws.rs.ext.Providers",
+    "method": 8,
+    "compressed": 50,
+    "size": 51,
+    "offset": 71124591
+  },
+  {
+    "name": "META-INF/services/kotlin.reflect.jvm.internal.impl.builtins.BuiltInsLoader",
+    "method": 8,
+    "compressed": 72,
+    "size": 90,
+    "offset": 71124730
+  },
+  {
+    "name": "META-INF/services/kotlin.reflect.jvm.internal.impl.resolve.ExternalOverridabilityCondition",
+    "method": 8,
+    "compressed": 99,
+    "size": 235,
+    "offset": 71124922
+  },
+  {
+    "name": "META-INF/services/kotlinx.coroutines.CoroutineExceptionHandler",
+    "method": 8,
+    "compressed": 50,
+    "size": 54,
+    "offset": 71125157
+  },
+  {
+    "name": "META-INF/services/kotlinx.coroutines.internal.MainDispatcherFactory",
+    "method": 8,
+    "compressed": 49,
+    "size": 52,
+    "offset": 71125315
+  },
+  {
+    "name": "META-INF/services/org.glassfish.jersey.internal.spi.AutoDiscoverable",
+    "method": 8,
+    "compressed": 58,
+    "size": 59,
+    "offset": 71125477
+  },
+  {
+    "name": "META-INF/version-control-info.textproto",
+    "method": 8,
+    "compressed": 48,
+    "size": 46,
+    "offset": 71125649
+  },
+  {
+    "name": "okhttp3/internal/publicsuffix/publicsuffixes.gz",
+    "method": 0,
+    "compressed": 34000,
+    "size": 34000,
+    "offset": 71125782
+  },
+  {
+    "name": "META-INF/__UNI__8.SF",
+    "method": 8,
+    "compressed": 52970,
+    "size": 147525,
+    "offset": 71159860
+  },
+  {
+    "name": "META-INF/__UNI__8.RSA",
+    "method": 8,
+    "compressed": 1170,
+    "size": 1586,
+    "offset": 71212880
+  },
+  {
+    "name": "META-INF/MANIFEST.MF",
+    "method": 8,
+    "compressed": 50055,
+    "size": 147398,
+    "offset": 71214101
+  }
+]

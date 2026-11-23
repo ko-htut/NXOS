@@ -1,0 +1,59 @@
+{
+  "completed_at": "2026-11-16T00:45:56.982646+07:00",
+  "device": "BLUEFOX NX1 / BF001 4GB/64GB",
+  "result": "China OS restored; Android boot explicitly confirmed by user",
+  "user_confirmation": "android တက်လာပြီ",
+  "boot_verification": [
+    "User observed Android USB-use screen",
+    "Mac observed BLUEFOX NX1 Android USB 0e8d:2008",
+    "User explicitly confirmed Android started"
+  ],
+  "source": {
+    "archive": "bluefox_nx1_cn.7z",
+    "archive_sha256": "7d2947e35cab81852b0f20e30b157bd5b9570a4f6cd5117c59be10c0d7b4af16",
+    "profile": "verified_cn_slot_b_to_target_a",
+    "source_signed_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250725:user/release-keys",
+    "live_runtime_fingerprint_read": false,
+    "is_original_device_backup": false,
+    "kernel": "6.6.50-android15-8-g30b37f0490f0-ab12693001-4k",
+    "kernel_matches_original_reported_version": true,
+    "derived_super_sha256": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+    "system_build_display_id": "T69_S39_BLUEFOX_NX1_20250728",
+    "OTA_version": "T69_S39_BLUEFOX_NX1_20250728_20250728-1818",
+    "system_build_properties_source_sha256": "e26a76bff516aa2e5a904ab26d882a8a5d67c15c9de33397cf316d8b667decae",
+    "signed_AVB_annotation_date_differs_from_system_build_properties": true
+  },
+  "verification": {
+    "eight_OS_required_ranges_verified": true,
+    "transactions_verified": 4728,
+    "required_OS_bytes_verified": 2478452736,
+    "seven_boot_AVB_images_full_partition_SHA_verified": true,
+    "super_coverage_bytes": 2302291968,
+    "super_full_partition_SHA_verified": false,
+    "super_unallocated_tail_omitted": true,
+    "misc_two_sectors_and_entire_misc_readback_verified": true,
+    "BCB_boot_fastboot_cleared": true,
+    "slot_A_activated_before_boot": true
+  },
+  "host_actions": {
+    "bootloader_relocked": false,
+    "lowlevel_preloader_LK_GZ_TEE_modem_NV_GPT_FRP_written": false,
+    "userdata_format_command_sent": false,
+    "email_sent": false
+  },
+  "receipts": {
+    "OS_restore": {
+      "path": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/restore-cn/direct-da/prepared-cn-da-a2lpvop1/result.json",
+      "sha256": "e1a69763e2887c24dedb1ae5146f73f7976754bc11cb8b3693140637bed2eb90"
+    },
+    "misc_finalization": {
+      "path": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/restore-cn/direct-da/prepared-misc-finalize-o_52j5w7/result.json",
+      "sha256": "5620e7057b5fa5d53253e3da2d3c69ebf9fd6f9c8c39a7bab76a911356c9864d"
+    },
+    "HOME_SCREEN_request": {
+      "path": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/restore-cn/direct-da/prepared-normal-reset-upbtyv19/result.json",
+      "sha256": "50682451eee0a24ae07dcd96304b7e927a2a77624f38955f3e1385b0bf363e8d"
+    }
+  },
+  "initial_interruptions": "Physical USB replug interrupted initial write; read-only prefix verified before new full identical rewrite. Host progress-output bug then stopped at a verified boundary; fixed and31chunks reverified before final successful full rewrite."
+}

@@ -1,0 +1,36 @@
+{
+  "dex": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/integration/out/dex/classes.dex",
+  "sha256": "bbe138ed9c6a54d7140f8197848d3c711883a37abb544e27fad4ed5325bd9f54",
+  "bytes": 40300,
+  "compile_only_stub_files": [
+    "androidx/compose/runtime/Composer.java",
+    "androidx/compose/ui/Modifier.java",
+    "kotlin/jvm/functions/Function0.java",
+    "com/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel.java",
+    "com/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt.java"
+  ],
+  "class_files": [
+    "dev/nx1/status/NxComposeBridge.class",
+    "dev/nx1/status/NxComposeState.class",
+    "dev/nx1/status/NxStatusDrawable$Palette.class",
+    "dev/nx1/status/NxStatusDrawable.class",
+    "dev/nx1/status/NxStatusState.class",
+    "dev/nx1/status/NxStatusView$1.class",
+    "dev/nx1/status/NxStatusView$2.class",
+    "dev/nx1/status/NxStatusView$3.class",
+    "dev/nx1/status/NxStatusView$Reading.class",
+    "dev/nx1/status/NxStatusView.class",
+    "dev/nx1/status/NxTunerPlan$Plan.class",
+    "dev/nx1/status/NxTunerPlan.class"
+  ],
+  "sources": {
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxComposeState.java": "6814896608f0128582d40452c40bc505bccb3dc5e864a829c5d8e9f22a4b6fac",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxStatusDrawable.java": "73443c311e6d5901d6dcfe6b8b35c614ac7b42d8369d019ccc421f634eabb053",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxStatusState.java": "2b6a5537a51b2f81a9bdc6ccc3bddcd015897599003b6f6a903363089c38257d",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxStatusView.java": "902cc50b185ae7592d8ad31313bb30ecd0314e53b8582d5e01e9a35d3ef6ab8e",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxTunerPlan.java": "30ec230e2c8fc0e93c80c51ac860b7530ab25e2a2750bf25a7935b04d6ed75b9",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/integration/src/dev/nx1/status/NxComposeBridge.java": "b4a4ed790d8dc28398de4ad7492a1a7ee83080af622b46b0a8003fd06e2419e4"
+  },
+  "stubs_packaged": false,
+  "runtime_validated": false
+}

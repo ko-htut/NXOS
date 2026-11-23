@@ -1,0 +1,43 @@
+{
+  "package": "dev.nx1.cameradiag",
+  "version": "1.0",
+  "version_code": 1,
+  "min_sdk": 23,
+  "target_sdk": 35,
+  "compile_sdk": 35,
+  "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/NX1-Camera-Diagnostic.apk",
+  "apk_bytes": 20883,
+  "apk_sha256": "e41a332de445a469a100e46c459d76fa8120b1fa4b07e5e473733e4e79589918",
+  "source_sha256": "12932367c8b1ef82b84386055911ad8135c2cb2e10000ce1ff36ca3673fe4913",
+  "manifest_sha256": "57213781402065ef512d872c6f8896134b43533ae3583466f12fe454a73a2934",
+  "builder_sha256": "c6bd0389611155fc05097ed1b185df4afcdbe98886de604591f7b803c30418d3",
+  "permissions": [
+    "package: dev.nx1.cameradiag",
+    "uses-permission: name='android.permission.CAMERA'"
+  ],
+  "signing_verification": [
+    "Verifies",
+    "Verified using v1 scheme (JAR signing): true",
+    "Verified using v2 scheme (APK Signature Scheme v2): true",
+    "Verified using v3 scheme (APK Signature Scheme v3): true",
+    "Verified using v3.1 scheme (APK Signature Scheme v3.1): false",
+    "Verified using v4 scheme (APK Signature Scheme v4): false",
+    "Verified for SourceStamp: false",
+    "Number of signers: 1",
+    "Signer #1 certificate DN: CN=NX Camera Diagnostic, O=Local Development, C=TH",
+    "Signer #1 certificate SHA-256 digest: 19f7d31e6779d240f0ec75b3e58828cb0940f17893f0f8f122c782efee825121",
+    "Signer #1 certificate SHA-1 digest: 044f99ca1bd258cc4bbc631d00645b579ab9af9a",
+    "Signer #1 certificate MD5 digest: bd86a0b0337d11a30bbd39cb9a161772",
+    "Signer #1 key algorithm: RSA",
+    "Signer #1 key size (bits): 2048",
+    "Signer #1 public key SHA-256 digest: 815b5910de82a1922d8f893202ac2e1e6ca949de96df5041097a0b9b7421e86c",
+    "Signer #1 public key SHA-1 digest: af2ab2e57b1e21d767a089787e85e6ba24c006e3",
+    "Signer #1 public key MD5 digest: dc3af796b857bc650115b4a8da22520a"
+  ],
+  "phone_IO": false,
+  "phone_tested": false,
+  "jpeg_file_write": false,
+  "media_store_write": false,
+  "network_permission": false,
+  "result_file": "files/result.json (app-private diagnostic JSON only)"
+}

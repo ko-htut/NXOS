@@ -1,0 +1,6 @@
+{
+  "bool/config_maskMainBuiltInDisplayCutout": "false",
+  "bool/config_fillMainBuiltInDisplayCutout": "false",
+  "string/config_mainBuiltInDisplayCutout": "M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z",
+  "string/config_mainBuiltInDisplayCutoutRectApproximation": "@17040102 -> M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z"
+}

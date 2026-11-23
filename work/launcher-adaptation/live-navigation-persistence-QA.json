@@ -1,0 +1,10 @@
+{
+  "edge_back_gesture_returns_to_home": true,
+  "system_Recents_focus": [
+    "mCurrentFocus=Window{591651f u0 com.android.launcher3/com.android.quickstep.RecentsActivity}"
+  ],
+  "cold_relaunch_retains_layout": true,
+  "six_favourites_retained": true,
+  "launcher_default": "priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true\ndev.nx1.home/.MainActivity\n",
+  "navigation_mode": "2"
+}

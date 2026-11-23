@@ -1,0 +1,42 @@
+{
+  "samples": [
+    {
+      "elapsed_s": 0.15,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 0.69,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 1.19,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 1.72,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 2.23,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 2.73,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 3.24,
+      "blacklist": "rotate,headset,wifi,mobile,stacked_mobile"
+    },
+    {
+      "elapsed_s": 3.76,
+      "blacklist": "null"
+    }
+  ],
+  "journals_after_disable": {
+    "nx_status_tuner_original": "null",
+    "nx_status_tuner_owned": "null"
+  },
+  "reenabled_blacklist": "rotate,headset,wifi,mobile,stacked_mobile",
+  "pid_before_and_after": "1846"
+}

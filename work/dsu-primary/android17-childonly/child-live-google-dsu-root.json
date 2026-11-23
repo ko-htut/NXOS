@@ -1,0 +1,10 @@
+{
+    "include": [
+        "https://dl.google.com/developers/android/rvc/images/gsi/gsi-dsc.json",
+        "https://dl.google.com/developers/android/sc/images/gsi/gsi-dsc.json",
+        "https://dl.google.com/developers/android/tm/images/gsi/gsi-dsc.json",
+        "https://dl.google.com/developers/android/udc/images/gsi/gsi-dsc.json",
+        "https://dl.google.com/developers/android/vic/images/gsi/gsi-dsc.json",
+        "https://dl.google.com/developers/android/baklava/images/gsi/gsi-dsc.json"
+    ]
+}

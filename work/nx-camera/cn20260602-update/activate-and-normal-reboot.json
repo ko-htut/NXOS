@@ -1,0 +1,29 @@
+{
+  "time": 1794838840.018803,
+  "eight_OS_writes_verified": true,
+  "identity": {
+    "serialno": "TLF2608A000083",
+    "product": "yk313_k69v1_64",
+    "version-bootloader": "yk313_k69v1_64-7a8d5229012-20260602155916-20260602161027",
+    "unlocked": "yes",
+    "secure": "no",
+    "is-userspace": "no",
+    "current-slot": "a",
+    "slot-count": "2"
+  },
+  "slot_before": {
+    "current-slot": "a",
+    "slot-unbootable:a": "no",
+    "slot-successful:a": "yes",
+    "slot-retry-count:a": "1"
+  },
+  "set_active_a": "Setting current slot to 'a'                        OKAY [  0.001s]\nFinished. Total time: 0.002s\n",
+  "slot_after_cached": {
+    "current-slot": "a",
+    "slot-unbootable:a": "no",
+    "slot-successful:a": "yes",
+    "slot-retry-count:a": "1"
+  },
+  "slot_note": "OEM immediate getvar slot values may be cached; actual Android boot still must be verified.",
+  "normal_reboot": "Rebooting                                          OKAY [  0.000s]\nFinished. Total time: 0.000s\n"
+}

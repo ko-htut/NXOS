@@ -1,0 +1,12 @@
+Storage-only conclusion: basic JPEG has a usable public MediaStore byte-output core, but this OEM APK is not ready through a permission-only change.
+
+Key evidence:
+- PhotoMode.saveData @0x17b158 -> PhotoModeHelper.createContentValues @0x179d78 adds _data @0x179e62 -> MediaSaver Request.savePhotoRequest @0x190510.
+- savePhotoRequest inserts URI @0x19055e outside its catch, opens output stream @0x190572 and writes bytes @0x19057e.
+- Storage.getAvailableSpace(String) @0x191ddc gates on DCIM mkdir/isDirectory/canWrite, returning -4 on failure before StatFs.
+- StorageManagerEx reflection in Storage.<clinit> @0x191ed0 catches missing class/method; default storage path can fall back.
+- VideoHelper.getContentValuesNewVideo @0x183c24 already uses relative_path and is_pending; other legacy absolute-path and HEIF branches remain.
+
+A legitimate photo-only port should use real CAMERA permission, remove unneeded legacy/privileged storage requirements, use owned MediaStore rows without _data, add full transaction/error cleanup and a public free-space check. This is focused API porting, not faking granted permissions. Full OEM feature parity is substantially broader.
+
+No APK, phone, grant, appops, or policy changes made. See JSON and storage-dex-evidence.txt for exact method ranges/catches.

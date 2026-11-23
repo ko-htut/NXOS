@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-16T09:40:13.386904+00:00",
+  "before": "running\ninstalled\ndisabled",
+  "purpose": "Reversible explicit single-boot enable/disable preflight; no reboot, staging, wipe or sticky activation",
+  "enable": {
+    "rc": 0,
+    "stdout": "Live image install successfully enabled.",
+    "stderr": ""
+  },
+  "after_enable": "running\ninstalled\nenabled",
+  "disable": {
+    "rc": 0,
+    "stdout": "Live image install successfully disabled.",
+    "stderr": ""
+  },
+  "after_restore": "running\ninstalled\ndisabled"
+}

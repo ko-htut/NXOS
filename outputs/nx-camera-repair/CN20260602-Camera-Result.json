@@ -1,0 +1,149 @@
+{
+  "schema": "nx1-cn20260602-update-camera-verification-v1",
+  "completed_utc": "2026-11-16T14:32:33Z",
+  "phone_serial": "TLF2608A000083",
+  "result": "CN20260602 OS installed; rear and front cameras capture successfully on China Android15 and existing AOSP17 DSU",
+  "target_stock_build": "T69_S39_BLUEFOX_NX1_20260602",
+  "stock_system_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "stock_vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "current_guest_fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+  "current_guest_vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "physical_camera_arrays": {
+    "back": [
+      5200,
+      3880
+    ],
+    "front": [
+      2592,
+      1944
+    ]
+  },
+  "verification": {
+    "china": {
+      "identity": {
+        "target": "TLF2608A000083",
+        "serial": "TLF2608A000083",
+        "sdk": "35",
+        "fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+        "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+        "captured_unix": 1794838943.966484
+      },
+      "tests": {
+        "back": {
+          "status": "success",
+          "pass": true,
+          "error": null,
+          "requested_lens": "back",
+          "selected_camera_id": "0",
+          "selected_lens_facing": "back",
+          "camera_count": 2,
+          "preview_completed_frames": 24,
+          "preview_sensor_timestamps_strictly_increasing": true,
+          "jpeg_bytes": 401128,
+          "decoded_width": 1080,
+          "decoded_height": 1920,
+          "sample_bitmap_decoded": true,
+          "sample_min_luma": 5,
+          "sample_max_luma": 255,
+          "sample_nonuniform": true,
+          "duration_ms": 2962
+        },
+        "front": {
+          "status": "success",
+          "pass": true,
+          "error": null,
+          "requested_lens": "front",
+          "selected_camera_id": "1",
+          "selected_lens_facing": "front",
+          "camera_count": 2,
+          "preview_completed_frames": 24,
+          "preview_sensor_timestamps_strictly_increasing": true,
+          "jpeg_bytes": 694802,
+          "decoded_width": 1080,
+          "decoded_height": 1920,
+          "sample_bitmap_decoded": true,
+          "sample_min_luma": 16,
+          "sample_max_luma": 116,
+          "sample_nonuniform": true,
+          "duration_ms": 3267
+        }
+      }
+    },
+    "aosp": {
+      "identity": {
+        "target": "TLF2608A000083",
+        "serial": "TLF2608A000083",
+        "sdk": "37",
+        "fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+        "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+        "captured_unix": 1794839047.6012852
+      },
+      "tests": {
+        "back": {
+          "status": "success",
+          "pass": true,
+          "error": null,
+          "requested_lens": "back",
+          "selected_camera_id": "0",
+          "selected_lens_facing": "back",
+          "camera_count": 2,
+          "preview_completed_frames": 24,
+          "preview_sensor_timestamps_strictly_increasing": true,
+          "jpeg_bytes": 550334,
+          "decoded_width": 1080,
+          "decoded_height": 1920,
+          "sample_bitmap_decoded": true,
+          "sample_min_luma": 8,
+          "sample_max_luma": 255,
+          "sample_nonuniform": true,
+          "duration_ms": 3154
+        },
+        "front": {
+          "status": "success",
+          "pass": true,
+          "error": null,
+          "requested_lens": "front",
+          "selected_camera_id": "1",
+          "selected_lens_facing": "front",
+          "camera_count": 2,
+          "preview_completed_frames": 24,
+          "preview_sensor_timestamps_strictly_increasing": true,
+          "jpeg_bytes": 715002,
+          "decoded_width": 1080,
+          "decoded_height": 1920,
+          "sample_bitmap_decoded": true,
+          "sample_min_luma": 18,
+          "sample_max_luma": 102,
+          "sample_nonuniform": true,
+          "duration_ms": 2953
+        }
+      }
+    }
+  },
+  "JPEG_test_note": "One in-memory 1920x1080 JPEG per lens per OS, decoded1080x1920 with orientation. No test photographs saved to phone/gallery or exported. All four tests had24previewframes, strictlyincreasingsensortimestamps, validnonuniformdecodedbitmaps. Fullresolution/video/flashnot tested.",
+  "update_method": "All14 OS partitions reconstructed through six OEM OTA stages; eachstagehash/AVB/filesystemtree verified; eightphysicalOSimagesflashed throughboundOEMFastboot. Originallow-levelJune firmware retained.",
+  "initial_failure": {
+    "reason_reported": "sparse image write failure atfinalsuperchunk19/19",
+    "cause_confirmed": false,
+    "response": "Stoppedwithoutreboot; prepared/reviewedrequired-prefix-onlysparseimage, thenall8OSwritescompletedOKAY. Requiredbytesidentical; unusedtailomitted."
+  },
+  "deployment_super": {
+    "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-update/recovery-sparse/super-required-prefix-only.sparse.img",
+    "sha256": "6ad813ab05080eb88eeb1c0cbe07b768df18a4882b95961656ff60f17b84fdbf",
+    "encoded_write_span_bytes": 2433130496,
+    "physical_super_bytes": 9663676416,
+    "raw_full_size_reference_is_not_selected_deployment_file": true
+  },
+  "preservation": {
+    "userdata_erase_or_format_sent": false,
+    "metadata_erase_or_format_sent": false,
+    "NV_GPT_FRP_lowlevel_writes_sent": false,
+    "bootloader_relocked": false,
+    "DSU_reinstalled_or_wiped": false,
+    "existing_NX_Home_041_default_role_preserved": true,
+    "existing_combined_status_enabled": true,
+    "existing_notch_RRO_reapplied_after_guest_boot": true
+  },
+  "current_mode": "AOSP17DSU singleboot running/installed/disabled (subsequentordinaryrebootreturnsupdatedChina)",
+  "remaining_current_user_request": "Evaluate/useChinaCameraAPKwithinAOSP17; independentfromalreadycompletedhardwarecamera/updateobjective."
+}

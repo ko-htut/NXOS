@@ -1,0 +1,24 @@
+{
+  "url": "https://dl.google.com/developers/android/vic/images/gsi/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip",
+  "status": 200,
+  "headers": {
+    "Accept-Ranges": "bytes",
+    "Cache-Control": "no-transform",
+    "Content-Disposition": "attachment",
+    "Content-Length": "888211669",
+    "Content-Security-Policy": "default-src 'none'",
+    "Content-Type": "application/zip",
+    "Etag": "\"427cd62\"",
+    "Last-Modified": "Mon, 14 Apr 2025 18:00:00 GMT",
+    "Server": "downloads",
+    "Vary": "Accept-Encoding",
+    "X-Content-Type-Options": "nosniff",
+    "X-Frame-Options": "SAMEORIGIN",
+    "X-Identity-Content-Length": "888211669",
+    "X-Xss-Protection": "0",
+    "Date": "Mon, 16 Nov 2026 06:30:40 GMT",
+    "Alt-Svc": "h3=\":443\"; ma=2592000,h3-29=\":443\"; ma=2592000",
+    "Connection": "close"
+  },
+  "image_bytes_read": 0
+}

@@ -1,0 +1,40 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android_release": "17",
+  "sdk": 37,
+  "camera_port": "original-engines-v9",
+  "apk_sha256": "eeef8df8f8be549d0a664d2c46f3e468624310bcfcba987d069e08fddbedcde9",
+  "installed_apk_hash_verified": true,
+  "camera_package": "com.mediatek.camera",
+  "install_pass": true,
+  "beauty_mode_reached": false,
+  "test_image_captured": false,
+  "demo_visibility": "unknown because preview never opened",
+  "first_launch_crash": {
+    "pid": 19833,
+    "device_log_time": "11-20 00:51:51.778",
+    "error": "java.lang.NoSuchMethodError: No direct method <init>()V in class Landroid/os/IThermalEventListener$Stub; or its super classes (declaration of 'android.os.IThermalEventListener$Stub' appears in /system/framework/framework.jar!2)",
+    "first_frames": [
+      "at com.mediatek.camera.common.thermal.ThermalThrottleFromService$SkinThermalEventListener.<init>(ThermalThrottleFromService.java:113)",
+      "at com.mediatek.camera.common.thermal.ThermalThrottleFromService.<init>(ThermalThrottleFromService.java:99)",
+      "at com.mediatek.camera.common.CameraContext.create(CameraContext.java:117)",
+      "at com.mediatek.camera.common.mode.ModeManager.create(ModeManager.java:126)"
+    ]
+  },
+  "retry_launcher_receipt": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: com.mediatek.camera/.CameraActivity\nWaitTime: 1131\nComplete",
+  "retry_crash": {
+    "pid": 20947,
+    "device_log_time": "11-20 00:53:23.161",
+    "error": "java.lang.NoSuchMethodError: No direct method <init>()V in class Landroid/os/IThermalEventListener$Stub; or its super classes (declaration of 'android.os.IThermalEventListener$Stub' appears in /system/framework/framework.jar!2)",
+    "first_frames": [
+      "at com.mediatek.camera.common.thermal.ThermalThrottleFromService$SkinThermalEventListener.<init>(ThermalThrottleFromService.java:113)",
+      "at com.mediatek.camera.common.thermal.ThermalThrottleFromService.<init>(ThermalThrottleFromService.java:99)",
+      "at com.mediatek.camera.common.CameraContext.create(CameraContext.java:117)",
+      "at com.mediatek.camera.common.mode.ModeManager.create(ModeManager.java:126)"
+    ]
+  },
+  "same_crash_reproduced": true,
+  "v9_test_install_removed": true,
+  "default_camera_after_cleanup": "com.google.android.GoogleCamera/com.android.camera.CameraImageActivity",
+  "recorded_at": "2026-11-20T00:53:27.495340+07:00"
+}

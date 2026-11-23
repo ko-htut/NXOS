@@ -1,0 +1,43 @@
+{
+  "time": 1794844791.0679748,
+  "top_resumed": [
+    "topResumedActivity=ActivityRecord{212362991 u0 com.mediatek.camera/.CameraLauncher t106}"
+  ],
+  "labels": [
+    {
+      "label": "flash auto",
+      "resource_id": "com.mediatek.camera:id/flash_icon",
+      "bounds": "[64,137][115,188]"
+    },
+    {
+      "label": "Camera mode",
+      "resource_id": "com.mediatek.camera:id/mode",
+      "bounds": "[472,136][523,187]"
+    },
+    {
+      "label": "VideoMode is previewing",
+      "resource_id": "com.mediatek.camera:id/shutter_root",
+      "bounds": "[0,879][540,1035]"
+    },
+    {
+      "label": "Photo",
+      "resource_id": "com.mediatek.camera:id/shutter_text",
+      "bounds": "[56,879][151,927]"
+    },
+    {
+      "label": "Video",
+      "resource_id": "com.mediatek.camera:id/shutter_text",
+      "bounds": "[222,879][317,927]"
+    },
+    {
+      "label": "Has Content",
+      "resource_id": "com.mediatek.camera:id/thumbnail",
+      "bounds": "[14,967][76,1029]"
+    },
+    {
+      "label": "continue focus",
+      "resource_id": "com.mediatek.camera:id/focus_view",
+      "bounds": "[116,359][425,668]"
+    }
+  ]
+}

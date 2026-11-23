@@ -1,0 +1,42 @@
+{
+  "time": 1794846738.454093,
+  "active": "\n[\n(Camera ID: 1, Cost: 100, PID: 7225, Score: 0, State: 2User Id: 0, Client Package Name: com.mediatek.camera, Conflicting Client Devices: {2, })\n]\n",
+  "ui": [
+    {
+      "label": "Camera mode",
+      "id": "com.mediatek.camera:id/mode",
+      "bounds": "[472,136][523,187]"
+    },
+    {
+      "label": "CuteFaceMode is previewing",
+      "id": "com.mediatek.camera:id/shutter_root",
+      "bounds": "[0,879][540,1035]"
+    },
+    {
+      "label": "Video",
+      "id": "com.mediatek.camera:id/shutter_text",
+      "bounds": "[32,879][127,927]"
+    },
+    {
+      "label": "Photo",
+      "id": "com.mediatek.camera:id/shutter_text",
+      "bounds": "[127,879][222,927]"
+    },
+    {
+      "label": "Beauty",
+      "id": "com.mediatek.camera:id/shutter_text",
+      "bounds": "[222,879][317,927]"
+    },
+    {
+      "label": "Has Content",
+      "id": "com.mediatek.camera:id/thumbnail",
+      "bounds": "[14,967][76,1029]"
+    }
+  ],
+  "before": "Row: 0 _id=33, _size=6779805, is_pending=0, width=3888, height=5184\nRow: 1 _id=34, _size=1632004, is_pending=0, width=1920, height=2560\nRow: 2 _id=38, _size=6776428, is_pending=0, width=3888, height=5184\nRow: 3 _id=39, _size=1733298, is_pending=0, width=1920, height=2560",
+  "after": "Row: 0 _id=33, _size=6779805, is_pending=0, width=3888, height=5184\nRow: 1 _id=34, _size=1632004, is_pending=0, width=1920, height=2560\nRow: 2 _id=38, _size=6776428, is_pending=0, width=3888, height=5184\nRow: 3 _id=39, _size=1733298, is_pending=0, width=1920, height=2560\nRow: 4 _id=41, _size=899657, is_pending=0, width=1920, height=2560",
+  "new_ids": [
+    "41"
+  ],
+  "license_status": "Demo watermark preserved; not claimed production activation"
+}

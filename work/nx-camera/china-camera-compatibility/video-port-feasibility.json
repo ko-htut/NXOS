@@ -1,0 +1,126 @@
+{
+  "scope": "Offline analysis of original CN20260602 Camera 1.1.60030 normal VideoMode only; no phone I/O or APK mutation. Port source reviewed only to establish Video currently remains visible.",
+  "input": {
+    "apk": "outputs/nx-camera-repair/CN20260602-Camera-APK/CN20260602-Camera.apk",
+    "classes_dex_sha256": "0822b7c01092d4e7f9e7a7c19eb380434b07dcee489244c28b77f456afa947ad",
+    "target_sdk": 34,
+    "runtime_target": "AOSP17 SDK37"
+  },
+  "verdict": "Public-SDK normal H.264/MPEG4 video port is feasible, but unchanged OEM Video is not ready to claim safe. Hide Video in the photo-first build unless scoped-storage temporary output and owned MediaStore transaction lifecycle are ported and tested.",
+  "verified_working_api_design": [
+    {
+      "stage": "Actual-record output choice",
+      "method": "VideoMode.modifyRecorderSpec(spec, isStartRecording)",
+      "dex_code_item": "0x185d10",
+      "evidence": "Boolean true calls getVideoFD at 0x185dec and sets spec.outFileDes. Boolean false selects getVideoTempPath at 0x185e26. No SDK_INT check controls this branch."
+    },
+    {
+      "stage": "Pending video creation",
+      "method": "VideoHelper.getContentValuesNewVideo / getVideoFD",
+      "dex_code_items": [
+        "0x183c24",
+        "0x1841a4"
+      ],
+      "evidence": "DISPLAY_NAME, MIME_TYPE, RELATIVE_PATH (0x183ca6), width/height/resolution, IS_PENDING=1 (0x183d48). No _data in this builder. ContentResolver.insert (0x1841dc), openFileDescriptor(uri,\"w\") (0x1841fe), getFileDescriptor (0x184210)."
+    },
+    {
+      "stage": "Recorder output",
+      "method": "NormalRecorder.init",
+      "dex_code_item": "0x18ae8c",
+      "evidence": "Non-null spec.outFileDes selects public MediaRecorder.setOutputFile(FileDescriptor) at 0x18b062; otherwise non-null spec.outFilePath selects public String overload at 0x18b09a."
+    },
+    {
+      "stage": "Successful completion",
+      "method": "VideoMode.stopRecording -> doAfterRecorderStoped(true) -> addFileToMediaStore -> MediaSaver.Request.updateVideoContentValues",
+      "dex_code_items": [
+        "0x186fdc",
+        "0x1862b4",
+        "0x186234",
+        "0x190644"
+      ],
+      "evidence": "Recorder.stop success passes true; MediaSaver updates IS_PENDING=0 via ContentResolver.update at 0x1906e6. Thus a genuine owner-URI publication path already exists."
+    }
+  ],
+  "gaps": [
+    {
+      "id": "preview_legacy_temp",
+      "method_offsets": [
+        "VideoMode$6.onConfig 0x184f28",
+        "VideoMode.initRecorderForHal3 0x18671c",
+        "VideoMode.initRecorder 0x1857a8",
+        "VideoMode.initForHal3 0x186614",
+        "VideoHelper.getVideoTempPath 0x1844ac",
+        "NormalRecorder.prepare 0x18b24c"
+      ],
+      "evidence": "Normal setting-config callback calls initRecorderForHal3 (0x184f90), which calls initRecorder(false) (0x18672e). False output path is storage getFileDirectory + /.videorecorder.tmp. initRecorder then invokes initForHal3(false), which calls recorder.prepare at 0x18666c; NormalRecorder.prepare invokes MediaRecorder.prepare at 0x18b260. This actually prepares recorder output on the shared DCIM/Camera temp path even before record starts.",
+      "implication": "Direct non-media .tmp file creation in shared DCIM is a scoped-storage risk for ordinary target34 app; a public PFD only during recording does not fix the preview branch. Code evidence alone does not establish actual device failure.",
+      "safe_change": "For SDK>=29 preview-only preparation output, create a private Context.getCacheDir() temp file. Use a stable per-recorder private path and delete only that owned private file after recorder release."
+    },
+    {
+      "id": "pfd_lifetime_and_open_error",
+      "method_offsets": [
+        "VideoHelper.getVideoFD 0x1841a4",
+        "VideoMode.modifyRecorderSpec 0x185d10"
+      ],
+      "evidence": "PFD is local; no retained ParcelFileDescriptor field or close call in normal VideoHelper/VideoMode/NormalRecorder code. Only FileDescriptor returned. insert is outside FileNotFoundException catch 0x001b..0x0029; PFD null is dereferenced at 0x184210. Caller sleeps300ms and retries getVideoFD if returned raw FD null, potentially inserting a second pending row.",
+      "implication": "Descriptor ownership is nondeterministic; MediaRecorder may duplicate FD on prepare, so this audit does not assert it always becomes invalid. Insert/open failures can throw or leave an unfinished owned row; retry is not transaction-idempotent.",
+      "safe_change": "Retain PFD and owned pendingUri in helper/transaction state; insert exactly once per new recording; validate insert/PFD non-null; catch expected resolver/IO/runtime failures around entire creation; close PFD and delete only the newly inserted owned row on failure. Have caller handle explicit failure instead of blindly reinserting."
+    },
+    {
+      "id": "missing_failure_cleanup",
+      "method_offsets": [
+        "VideoMode.initRecorder 0x1857a8",
+        "VideoMode.initRecorderFail 0x1866d4",
+        "VideoMode.startRecordingFail 0x186f7c",
+        "VideoMode.stopRecording 0x186fdc",
+        "VideoMode.deleteCurrentFile 0x18627c",
+        "VideoMode.releaseRecorder 0x186c9c"
+      ],
+      "evidence": "initRecorder catches RuntimeException from init+prepare, releases recorder and returns false. initRecorderFail only restores UI/restrictions. startRecordingFail releases recorder/UI only. stopRecording RuntimeException calls deleteCurrentFile at 0x1870a2. deleteCurrentFile calls File.delete on getVideoTempPath only. No ContentResolver.delete reference in normal VideoMode/VideoHelper/NormalRecorder/MediaSaver.Request methods.",
+      "implication": "A failure after pending row creation can leave unfinished owned video in MediaStore. Starting another recording overwrites mUri without recovering old pending state.",
+      "safe_change": "State machine owns pendingUri/PFD and success flag. On failed init/start/stop, cancellation or abandoned active transaction: recorder.release/reset first, then close original PFD and ContentResolver.delete(owned pendingUri). Never delete caller-supplied intent URI or unrelated media. Publish only after successful stop. Separate successful publication from generic release so next preview init cannot delete just-recorded video."
+    },
+    {
+      "id": "legacy_path_metadata_and_false_publish_success",
+      "method_offsets": [
+        "VideoMode.addFileToMediaStore 0x186234",
+        "VideoHelper.getVideoFilePath 0x184460",
+        "VideoHelper.getPath 0x1843ec",
+        "MediaSaver.Request.updateVideoContentValues 0x190644",
+        "MediaSaver.getDuration 0x190b54"
+      ],
+      "evidence": "Success path still queries _data (0x18442a), then gets duration from MediaMetadataRetriever.setDataSource(String). URI query outside catch except field extraction. updateVideoContentValues catches SecurityException from update but still propagates same URI as result; update row count ignored.",
+      "implication": "Ordinary owner-media access may permit path read, but publication need not depend on deprecated _data path. Failing publication can appear successful to UI.",
+      "safe_change": "Get duration using public MediaMetadataRetriever.setDataSource(Context, ownedUri) or own retained descriptor, or omit invalid optional metadata. Update IS_PENDING=0 only after successful stop, check update count and communicate failure. Keep failed publication owned state for retry or explicit cleanup."
+    },
+    {
+      "id": "codec_and_permission_scope",
+      "method_offsets": [
+        "NormalRecorder.init 0x18ae8c",
+        "VideoMode.modifyRecorderSpec 0x185d10"
+      ],
+      "evidence": "NormalRecorder supports public MediaRecorder path but includes conditional vendor setHdr10(int) at 0x18afcc, profile selection and native-feature conditions. These are outside ordinary H264/MPEG4 compatibility proof.",
+      "safe_change": "Restrict this prototype to validated CamcorderProfile/EncoderProfiles H264 MPEG4 profile, disable conditional vendor HDR10/HEVC/custom encoders, keep genuine CAMERA and RECORD_AUDIO runtime permission checks (audio only if enabled). Do not substitute a granted value for denied permissions."
+    }
+  ],
+  "recommended_minimum_changes": [
+    "Change preview-only output to private cache file.",
+    "Add explicit app-owned pending-video transaction holding Uri and PFD.",
+    "Make begin/open failure idempotent and rollback owned row.",
+    "Wire abort for init/start/stop failure, cancellation and teardown; wire commit only successful stop.",
+    "Remove publication dependence on _data and check publish update result.",
+    "Gate profile selection to standard H264/MPEG4; disable unsupported vendor conditional paths."
+  ],
+  "validation_required": [
+    "Enter Video without creating shared DCIM temp/pending row.",
+    "Record at least5seconds back and front, stop, confirm playable H264/MPEG4 and correct duration.",
+    "Rapid stop, forced init/start failure and pause/leave mode leave no owned IS_PENDING=1 orphan row.",
+    "PFD count and cache temp files return to baseline over repeated recording.",
+    "Genuine microphone denial handled without camera crash and without permission bypass.",
+    "Confirm Photo regression, UI mode switching and AOSP camera unaffected."
+  ],
+  "artifacts": {
+    "dex_evidence": "video-port-dex-evidence.txt"
+  },
+  "mutations": "Created inert analysis report/evidence only. No APK patch, signing, phone access or settings changes."
+}

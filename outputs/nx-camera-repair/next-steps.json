@@ -1,0 +1,21 @@
+{
+  "status": "Ready for matching-firmware acquisition; repair not executable with verified retained artifacts",
+  "recommended_order": [
+    "Obtain original CN T69_S39_BLUEFOX_NX1_20260602 or manufacturer-confirmed compatible newer China package for BF001 4GB/64GB yk313_k69v1_64 with S5K2T7SP support.",
+    "Verify exact model/variant, hashes, AVB chain, kernel and module compatibility, partition sizes and a recovery route before preparing any phone write. Do not combine July6.6.50 and EEA6.6.82 modules by assumption.",
+    "Review concrete matched firmware operation and any data/DSU consequences before applying it; test both front and rear after repair, then verify the current UI."
+  ],
+  "new_readonly_findings": {
+    "retained_US_kernel": "6.6.82, byte-identical to previous failing May EEA kernel",
+    "retained_Nov_EEA": "Incomplete boot/vendor, prefix matches May family; no verified6.6.50+S5K2T7SP stack",
+    "retained_original_B": "Only partial zero-filled captures; no recoverable verified June2026 boot chain",
+    "exact_original_package": "Not found in retained files or current public searches"
+  },
+  "ui_restore_kit": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/ui-restore-kit",
+  "full_phone_backup": false,
+  "phone_firmware_changed_this_turn": false,
+  "external_message_sent": false,
+  "local_firmware_request": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera/matching-firmware-request.txt",
+  "candidate_evidence": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/retained-firmware-candidate-matrix.json",
+  "slot_B_evidence": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/original-b/original-b-evidence.json"
+}

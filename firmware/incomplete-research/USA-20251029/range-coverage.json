@@ -1,0 +1,22 @@
+{
+  "provisional_only": true,
+  "full_archive_authenticated": false,
+  "bytes_present": [
+    {
+      "offset": 0,
+      "bytes": 79691776,
+      "sha256": "c4a0f025c39c01a051f153c0ff91d10fc6d91cf5e617dfc5b8d18c0cd7fd4980"
+    },
+    {
+      "offset": 2343502480,
+      "bytes": 2097164,
+      "sha256": "e3ffb3b5db4bdc363238ac7b5a850856b83ee38261e104cf0b2530196a6811e0"
+    }
+  ],
+  "next_header": {
+    "offset": 2345599606,
+    "bytes": 38,
+    "crc32": "83fab5ab",
+    "first_byte": 23
+  }
+}

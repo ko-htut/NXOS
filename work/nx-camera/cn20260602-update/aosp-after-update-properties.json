@@ -1,0 +1,8 @@
+{
+  "ro.build.fingerprint": "Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys",
+  "ro.vendor.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "ro.build.version.sdk": "37",
+  "sys.boot_completed": "1",
+  "gsi_status": "running\ninstalled\ndisabled",
+  "boot_id": "53891d0a-06f3-4064-8b39-82b90442cf4c"
+}

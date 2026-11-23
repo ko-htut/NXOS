@@ -1,0 +1,29 @@
+{
+  "recommendation": "Google AOSP ARM64 Android 15 QPR2 BP1A.250405.005.C1 for the first temporary DSU trial; not GMS",
+  "official_download_url": "https://dl.google.com/developers/android/vic/images/gsi/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip",
+  "published_zip_sha256": "61d232315ad773bd4820c76c175efe6a61cd8a9a257508db588032be213e15f7",
+  "checksum_source": "https://developer.android.com/topic/generic-system-image/releases?hl=en",
+  "expected_zip_bytes_from_HEAD": 888211669,
+  "android_major": 15,
+  "SDK": 35,
+  "SPL_from_official_DSU_metadata_and_actual_image": "2025-04-05",
+  "actual_system_img_bytes": 1899589632,
+  "actual_image_AVB_self_signature_verified": true,
+  "actual_image_fingerprint": "Android/aosp_arm64/generic_arm64:15/BP1A.250405.005.C1/13151952:user/release-keys",
+  "host_system_SDK": 35,
+  "host_system_SPL": "2025-03-05",
+  "CP11_alternative": "Android 16 QPR3 Beta 2.1, less close to the Android 15 host",
+  "CP11_primary_release_source": "https://developer.android.com/about/versions/16/qpr3/release-notes",
+  "release_page_date_conflict": "The BP1A HTML April 2024 text conflicts with its April 2025 DSU metadata. Actual trusted ZIP build.prop and system AVB property both establish 2025-04-05.",
+  "scope": "Candidate source, format and SPL verified offline; NX1 boot/hardware compatibility still unproven.",
+  "DSU_caveats": [
+    "Temporary guest only; retain China kernel/vendor and one-shot semantics.",
+    "Do not flash the ZIP vbmeta.img permanently for this trial.",
+    "Successful DSU installation on an unlocked device is not proof of hardware compatibility or key trust.",
+    "No fallback factory reset of China userdata is authorized by a guest boot failure."
+  ],
+  "root_owns_full_ZIP_SHA256_verification": true,
+  "child_full_filesystem_rehash": false,
+  "child_phone_IO": false,
+  "child_bulk_image_download": false
+}

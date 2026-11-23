@@ -1,0 +1,2 @@
+-rw-r--r-- 1 root root 257 2009-01-01 07:00 /vendor/etc/init/camerahalserver.rc
+ls: /odm/etc/init/*cam*: No such file or directory

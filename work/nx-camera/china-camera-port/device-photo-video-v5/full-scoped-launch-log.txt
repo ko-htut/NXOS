@@ -1,0 +1,813 @@
+--------- beginning of main
+11-16 22:20:26.739 15909 15909 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10130/pid_15909
+11-16 22:20:26.749 15909 15909 I Zygote  : Process 15909 created for com.mediatek.camera
+11-16 22:20:26.750 15909 15909 I mediatek.camera: Using generational CollectorTypeCC GC.
+11-16 22:20:26.760 15909 15909 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 22:20:26.779 15909 15909 D CompatChangeReporter: Compat change id reported: 242716250; UID 10130; state: ENABLED
+11-16 22:20:26.790 15909 15909 D nativeloader: Configuring clns-9 for other apk /data/app/~~V_s0kzgCpSsndKLjTXBJvg==/com.mediatek.camera-qYr3YfI690hdolqzJMYhpQ==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~V_s0kzgCpSsndKLjTXBJvg==/com.mediatek.camera-qYr3YfI690hdolqzJMYhpQ==/lib/arm64, permitted_path=/data:/mnt/expand:/data/user/0/com.mediatek.camera
+--------- beginning of system
+11-16 22:20:26.792 15909 15909 E LoadedApk: Unable to instantiate appComponentFactory
+11-16 22:20:26.792 15909 15909 E LoadedApk: java.lang.ClassNotFoundException: Didn't find class "com.mediatek.camera.Camera" on path: DexPathList[[zip file "/data/app/~~V_s0kzgCpSsndKLjTXBJvg==/com.mediatek.camera-qYr3YfI690hdolqzJMYhpQ==/base.apk"],nativeLibraryDirectories=[/data/app/~~V_s0kzgCpSsndKLjTXBJvg==/com.mediatek.camera-qYr3YfI690hdolqzJMYhpQ==/lib/arm64, /system/lib64, /system/system_ext/lib64]]
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at dalvik.system.BaseDexClassLoader.findClass(BaseDexClassLoader.java:248)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:644)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at java.lang.ClassLoader.loadClass(ClassLoader.java:580)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.LoadedApk.createAppFactory(LoadedApk.java:299)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.LoadedApk.createOrUpdateClassLoaderLocked(LoadedApk.java:1169)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.LoadedApk.getClassLoader(LoadedApk.java:1265)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.LoadedApk.getResourcesInner(LoadedApk.java:1547)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.LoadedApk.getResources(LoadedApk.java:1525)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3876)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.ContextImpl.createAppContext(ContextImpl.java:3866)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.ActivityThread.handleBindApplication(ActivityThread.java:8218)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.ActivityThread.-$$Nest$mhandleBindApplication(ActivityThread.java:0)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2775)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.os.Looper.loop(Looper.java:398)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at android.app.ActivityThread.main(ActivityThread.java:9569)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at java.lang.reflect.Method.invoke(Native Method)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-16 22:20:26.792 15909 15909 E LoadedApk: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:918)
+11-16 22:20:26.796 15909 15909 D ActivityThread: Set OS env TMPDIR to /data/user/0/com.mediatek.camera/cache
+11-16 22:20:26.798 15909 15909 V GraphicsEnvironment: Currently set values for:
+11-16 22:20:26.798 15909 15909 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 22:20:26.798 15909 15909 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 22:20:26.798 15909 15909 V GraphicsEnvironment: com.mediatek.camera is not listed in per-application setting
+11-16 22:20:26.798 15909 15909 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 22:20:26.799 15909 15909 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 22:20:26.804 15909 15909 W libc    : Access denied finding property "vendor.APP.CpuBoostFreq.cluster0"
+11-16 22:20:26.804 15909 15909 W libc    : Access denied finding property "vendor.APP.CpuBoostFreq.cluster1"
+11-16 22:20:26.804 15909 15909 W libc    : Access denied finding property "vendor.APP.CpuBoostFreq.duration"
+11-16 22:20:26.804 15909 15909 I CamAp_LogUtil: getPersistLevelFromProperty: -1
+11-16 22:20:26.804 15909 15909 I CamAp_CpuBoost:  set Capture CPU Boost Freqency (kHz) cluster 0/1: 2000000/500000 , duration(ms): 50
+11-16 22:20:26.815 15909 15909 I CamAp_DisableCameraReceiver: [writeToBootCompleteSp] sharedPreference write succeed = true, time is 1794842426815
+11-16 22:20:26.816 15909 15909 I CamAp_DisableCameraReceiver: [isCameraFeatureSupported] is camera feature supported true
+11-16 22:20:26.816 15909 15909 I CamAp_DisableCameraReceiver: [chooseOperation]  elapsedTime: 0
+11-16 22:20:26.817 15909 15909 I CamAp_DisableCameraReceiver: number of camera: 2
+11-16 22:20:26.817 15909 15909 I CamAp_DisableCameraReceiver: [chooseOperation] Camera found
+11-16 22:20:26.818 15909 15909 I CamAp_DisableCameraReceiver: [isLowRam]false
+11-16 22:20:26.818 15909 15923 I CamAp_CameraApiHelper: [createDeviceSpec]+
+11-16 22:20:26.818 15909 15923 I CameraManagerGlobal: Connecting to camera service
+11-16 22:20:26.821 15909 15924 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 22:20:26.826 15909 15909 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+11-16 22:20:26.829 15909 15909 I CamAp_QuickActivity: onCreate()
+11-16 22:20:26.829 15909 15924 D MMUD    : mtk_memory_debug_init com.mediatek.camera 0xb40000768bc7e5d0
+11-16 22:20:26.830 15909 15909 D CamAp_QuickActivity: [  0.000ms][BEGIN] onCreate
+11-16 22:20:26.830 15909 15909 W libc    : Access denied finding property "vendor.debug.camap.performance"
+11-16 22:20:26.836 15909 15923 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 22:20:26.840 15909 15909 D CamAp_QuickActivity: [ 10.766ms]  [END] onCreate
+11-16 22:20:26.840 15909 15923 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 22:20:26.845 15909 15923 D CamAp_DeviceDescription: [storeCameraCharacKeys] TRACKING_AF_SUPPORT
+11-16 22:20:26.847 15909 15909 I CamAp_QuickActivity: onStart()
+11-16 22:20:26.847 15909 15909 D CamAp_QuickActivity: [  0.000ms][BEGIN] onStart
+11-16 22:20:26.847 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]android.control.videoStabilizationMode
+11-16 22:20:26.847 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.hdrfeature.hdrMode
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.eismode
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.previeweis
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.hdr10
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.pipDevices
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.postviewsize
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.zsl.mode
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.ispMetaEnable
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.singleYuvNr.mode
+11-16 22:20:26.848 15909 15909 D CamAp_QuickActivity: [  0.476ms]  [END] onStart
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.raw10.convertfmt
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.prerelease
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.imagereaderid
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.initrequest
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.proprietaryRequest
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.aovMode
+11-16 22:20:26.848 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.pipelineConfig
+11-16 22:20:26.851 15909 15909 I CamAp_QuickActivity: onResume()
+11-16 22:20:26.851 15909 15909 D CamAp_QuickActivity: [  0.000ms][BEGIN] onResume
+11-16 22:20:26.852 15909 15909 D CamAp_CameraUtil: isServiceRun service name = com.mediatek.camera.CameraAppService is run false
+11-16 22:20:26.856 15909 15909 D CamAp_QuickActivity: isKeyguardLocked = false
+11-16 22:20:26.856 15909 15909 D CamAp_QuickActivity: onResume --> onPermissionResumeTasks()
+11-16 22:20:26.856 15909 15909 D CamAp_PermissionActivity: ==PermissionActivity=onPermissionResumeTasks===SHOW_LOCATION_CHECK===>false
+11-16 22:20:26.856 15909 15909 D CamAp_PermissionActivity: onPermissionResumeTasks isLocationChecked=0
+11-16 22:20:26.856 15909 15909 D CamAp_PermissionManager: getNeedCheckPermissionList() listSize =0
+11-16 22:20:26.856 15909 15909 D CamAp_PermissionManager: checkCameraLocationPermissions(), all on
+11-16 22:20:26.857 15909 15923 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 22:20:26.861 15909 15923 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 22:20:26.866 15909 15909 D CamAp_CameraUtil: [launchCamera]+
+11-16 22:20:26.866 15909 15923 D CamAp_DeviceDescription: [storeCameraCharacKeys] TRACKING_AF_SUPPORT
+11-16 22:20:26.867 15909 15909 D CamAp_FeatureLoader: [updateCurrentModeKey] current mode key:com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.867 15909 15909 D CamAp_FeatureLoader: [  0.000ms][BEGIN] Build-in Loading
+11-16 22:20:26.867 15909 15909 I CamAp_CameraApiHelper: [createDeviceSpec]+
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]android.control.videoStabilizationMode
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.hdrfeature.hdrMode
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.eismode
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.previeweis
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.hdr10
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.pipDevices
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.postviewsize
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.zsl.mode
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.ispMetaEnable
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.singleYuvNr.mode
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.raw10.convertfmt
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.prerelease
+11-16 22:20:26.868 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.imagereaderid
+11-16 22:20:26.869 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.initrequest
+11-16 22:20:26.869 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.proprietaryRequest
+11-16 22:20:26.869 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.aovMode
+11-16 22:20:26.869 15909 15923 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.pipelineConfig
+11-16 22:20:26.873 15909 15909 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 22:20:26.874 15909 15923 I CamAp_CameraApiHelper: [createDeviceSpec]- context: android.app.ReceiverRestrictedContext@4d3877d, default api:API2, deviceDescriptionMap:{0=com.mediatek.camera.common.loader.DeviceDescription@906f672, 1=com.mediatek.camera.common.loader.DeviceDescription@539dac3} cameraNum 2
+11-16 22:20:26.874 15909 15923 D CamAp_FeatureLoader: [  0.000ms][BEGIN] Build-in Loading
+11-16 22:20:26.875 15909 15923 W libc    : Access denied finding property "ro.vendor.mtk_heif_capture_support"
+11-16 22:20:26.876 15909 15923 D CamAp_FeatureLoader: [  1.640ms]  [END] Build-in Loading
+11-16 22:20:26.876 15909 15909 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 22:20:26.880 15909 15909 D CamAp_DeviceDescription: [storeCameraCharacKeys] TRACKING_AF_SUPPORT
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]android.control.videoStabilizationMode
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.hdrfeature.hdrMode
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.eismode
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.previeweis
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.hdr10
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.pipDevices
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.postviewsize
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.zsl.mode
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.ispMetaEnable
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.singleYuvNr.mode
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.raw10.convertfmt
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.prerelease
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.imagereaderid
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.initrequest
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.proprietaryRequest
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.aovMode
+11-16 22:20:26.882 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.pipelineConfig
+11-16 22:20:26.892 15909 15909 V MandatoryStreamCombination: Device does not support preview stabilization
+11-16 22:20:26.897 15909 15909 V MandatoryStreamCombination: Device is not able to output 10-bit!
+11-16 22:20:26.902 15909 15909 D CamAp_DeviceDescription: [storeCameraCharacKeys] TRACKING_AF_SUPPORT
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]android.control.videoStabilizationMode
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.hdrfeature.hdrMode
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.eismode
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.eisfeature.previeweis
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.hdr10
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.streamingfeature.pipDevices
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.postviewsize
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.zsl.mode
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.ispMetaEnable
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.singleYuvNr.mode
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.control.capture.raw10.convertfmt
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.prerelease
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.bgservicefeature.imagereaderid
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.initrequest
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.configure.setting.proprietaryRequest
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.aovMode
+11-16 22:20:26.904 15909 15909 I CamAp_DeviceDescription: [requestKey.getName()]com.mediatek.aovservicefeature.pipelineConfig
+11-16 22:20:26.908 15909 15909 I CamAp_CameraApiHelper: [createDeviceSpec]- context: com.mediatek.camera.CameraActivity@fce8712, default api:API2, deviceDescriptionMap:{0=com.mediatek.camera.common.loader.DeviceDescription@1bbf40, 1=com.mediatek.camera.common.loader.DeviceDescription@b961e79} cameraNum 2
+11-16 22:20:26.908 15909 15909 D CamAp_FeatureLoader: [ 41.456ms]  [END] Build-in Loading
+11-16 22:20:26.908 15909 15909 D CamAp_CamDeviceMgrFac: getCameraDeviceManager,context = com.mediatek.camera.CameraActivity@fce8712,api = API2
+11-16 22:20:26.908 15909 15909 D CamAp_CamDeviceMgrFac: getApi2DeviceManager: com.mediatek.camera.common.device.v2.Camera2DeviceManagerImpl@6ca07be
+11-16 22:20:26.908 15909 15909 I CamAp_DeviceMgr2: [openCamera] cameraId = 0
+11-16 22:20:26.910 15909 15909 D CamAp_DeviceMgr2: [checkPreconditions] mProxyCreatorMap size = 0
+11-16 22:20:26.911 15909 15909 I CamAp_CameraUtil: [launchCamera]- id:0, api:API2
+11-16 22:20:26.912 15909 15909 D CamAp_CameraActivity: [  0.000ms][BEGIN] onCreate
+11-16 22:20:26.912 15909 15941 D CamAp_DeviceMgr2: handle open camera msg +
+11-16 22:20:26.918 15909 15909 D CamAp_CameraActivity: [  6.500ms] [MARK] onCreate [ 6.500ms] - CameraAppUI initialized.
+11-16 22:20:26.918 15909 15909 I CamAp_CameraActivity: new WeakCameraActivity
+11-16 22:20:26.931 15909 15930 D MMUD    : get_leak_baseline 3246391296
+11-16 22:20:26.937 15909 15942 I CamAp_API2-De-Respond-0: [onOpened] camera = android.hardware.camera2.impl.CameraDeviceImpl@db23ec9
+11-16 22:20:26.938 15909 15942 D CamAp_AtomAccessor: [AtomAccessor]
+11-16 22:20:26.938 15909 15941 D CamAp_DeviceMgr2: handle open camera msg -
+11-16 22:20:26.939 15909 15909 D CamAp_CameraUtil: CHECK_IS_TABLE = false, smallestScreenWidthDp = 320
+11-16 22:20:26.941 15909 15909 D CamAp_ShutterButtonManager: shutterButtonManager setVisibility=VISIBLE,mVisibilityLocked=false
+11-16 22:20:26.943 15909 15909 E CamAp_ThumbnailViewManager: ClassNotFoundException: com.mediatek.storage.StorageManagerEx
+11-16 22:20:26.943 15909 15909 D CamAp_ThumbnailViewManager: [getView]...
+11-16 22:20:26.944 15909 15909 I CamAp_PreviewManager: enabledValue = 0 appVersion 3 sw3dValue = 0
+11-16 22:20:26.945 15909 15909 D CamAp_QuickSwitcherManager: [updateQuickItems]
+11-16 22:20:26.945 15909 15909 D CamAp_QuickSwitcherManager: [updateQuickItems] currentModeEntry=null
+11-16 22:20:26.946 15909 15909 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:20:26.946 15909 15909 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:20:26.956 15909 15909 D CamAp_CameraAppUI: onItemClick:mOrientation0
+11-16 22:20:26.957 15909 15909 D CamAp_CameraAppUI: [layoutSettingUI], preview size contain navigation:Point(540, 1069)
+11-16 22:20:26.957 15909 15909 D CamAp_CameraAppUI: [layoutSettingUI], navigationBarHeight:41
+11-16 22:20:26.957 15909 15909 D CamAp_CameraActivity: [ 45.495ms] [MARK] onCreate [38.996ms] - CameraAppUI.onCreate done.
+11-16 22:20:26.957 15909 15909 D CamAp_AtomAccessor: [AtomAccessor]
+11-16 22:20:26.957 15909 15909 D CamAp_ModeManager: [create]+
+11-16 22:20:26.958 15909 15909 I longliang: longliang_camera StoragePathHelper.java init StoragePathHelper
+11-16 22:20:26.959 15909 15909 D CamAp_Storage: isMtkFatOnNand() return false
+11-16 22:20:26.959 15909 15909 D CamAp_Storage: isGmoRom() return false
+11-16 22:20:26.959 15909 15909 I CamAp_Storage: CAPTURE_LOW_STORAGE_THRESHOLD = 52428800
+11-16 22:20:26.959 15909 15909 E CamAp_Storage: ClassNotFoundException: com.mediatek.storage.StorageManagerEx
+11-16 22:20:26.961 15909 15909 W libc    : Access denied finding property "vendor.debug.camera.bgservice.mode"
+11-16 22:20:26.961 15909 15909 D CamAp_CameraApplication: CameraApplication getBGServiceKeeper
+11-16 22:20:26.962 15909 15909 D CamAp_BGServiceKeeper: getBGService ...
+11-16 22:20:26.964 15909 15909 W CamAp_BGServiceKeeper: VF double check getService HIDL
+11-16 22:20:26.964 15909 15909 W HidlServiceManagement: hwservicemanager is not supported on the device.
+11-16 22:20:26.964 15909 15909 I HidlServiceManagement: Trying to get transport of vendor.mediatek.hardware.camera.bgservice@1.0::IBGService/internal/0 without hwservicemanager
+11-16 22:20:26.964 15909 15909 W System.err: java.util.NoSuchElementException
+11-16 22:20:26.964 15909 15909 W System.err: 	at android.os.HwBinder.getService(Native Method)
+11-16 22:20:26.965 15909 15909 W System.err: 	at vendor.mediatek.hardware.camera.bgservice.V1_0.IBGService$-CC.getService(IBGService.java:57)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.portability.BGServiceHIDL.getService(BGServiceHIDL.java:73)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.common.bgservice.BGServiceKeeper.getBGService(BGServiceKeeper.java:117)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.common.bgservice.BGServiceKeeper.<init>(BGServiceKeeper.java:80)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.CameraApplication.getBGServiceKeeper(CameraApplication.java:75)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.common.CameraContext.create(CameraContext.java:132)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.common.mode.ModeManager.create(ModeManager.java:126)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.CameraActivity.onCreateTasks(CameraActivity.java:300)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.PermissionActivity.onPermissionResumeTasks(PermissionActivity.java:182)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.mediatek.camera.QuickActivity.onResume(QuickActivity.java:244)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1733)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.Activity.performResume(Activity.java:9487)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.ActivityThread.performResumeActivity(ActivityThread.java:5978)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.ActivityThread.handleResumeActivity(ActivityThread.java:6021)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.servertransaction.ResumeActivityItem.execute(ResumeActivityItem.java:73)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.servertransaction.ActivityTransactionItem.execute(ActivityTransactionItem.java:64)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.servertransaction.TransactionExecutor.executeLifecycleItem(TransactionExecutor.java:169)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:101)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3046)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.os.Looper.loop(Looper.java:398)
+11-16 22:20:26.965 15909 15909 W System.err: 	at android.app.ActivityThread.main(ActivityThread.java:9569)
+11-16 22:20:26.965 15909 15909 W System.err: 	at java.lang.reflect.Method.invoke(Native Method)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:575)
+11-16 22:20:26.965 15909 15909 W System.err: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:918)
+11-16 22:20:26.965 15909 15909 E CamAp_BGServiceKeeper: BGConnection NoSuchElementException ...
+11-16 22:20:26.965 15909 15909 I CamAp_ModeManager: [getDefaultModeKey]extraCaptureMode = null
+11-16 22:20:26.965 15909 15909 I CamAp_ModeManager: [create], default mode:com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.965 15909 15909 D CamAp_FeatureProvider: [getInstance],key = com.mediatek.camera.common.mode.photo.PhotoModeEntry,entry = com.mediatek.camera.common.mode.photo.PhotoModeEntry@b516971
+11-16 22:20:26.965 15909 15909 D CamAp_FeatureProvider: [updateCurrentModeKey] current mode key:com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.965 15909 15909 I CamAp_ModeManager: [createMode] entryKey:com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.966 15909 15909 D CamAp_FeatureProvider: [updateDeviceUsage] mode key:com.mediatek.camera.common.mode.photo.PhotoMode, device type:normal
+11-16 22:20:26.966 15909 15958 D CamAp_PhotoMode: [init]+
+11-16 22:20:26.966 15909 15958 D CamAp_CameraAppUI: applyAllUIEnabled + enabled false
+11-16 22:20:26.966 15909 15909 D CamAp_ModeManager: [onBuildInLoadDone]+ api:API2, current api:API2,camId:0
+11-16 22:20:26.966 15909 15958 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:20:26.966 15909 15909 D CamAp_AINREntry: [isSupport] videoainr
+11-16 22:20:26.966 15909 15909 D CamAp_VideoModeEntry: [isSupport] : true
+11-16 22:20:26.966 15909 15909 I CamAp_IntentPhotoModeEntry: [isSupport] : false action = null
+11-16 22:20:26.966 15909 15909 I CamAp_VsdofQualityEntry: [isSupport] false, no logical camera id
+11-16 22:20:26.966 15909 15909 I CamAp_ShutterSpeedHelper: [isShutterSpeedSupported] shutterSpeedRange [100000, 400000000]
+11-16 22:20:26.966 15909 15909 D CamAp_ISZEntry: [isSupport] = false
+11-16 22:20:26.966 15909 15909 I CamAp_PhotoModeEntry: [isSupport] : true
+11-16 22:20:26.967 15909 15958 I CamAp_PhotoMode: getCameraIdByFacing cameraFacing=null
+11-16 22:20:26.967 15909 15909 D CamAp_AFBCEntry: [isSupport] enable = 0
+11-16 22:20:26.967 15909 15958 I CamAp_PhotoMode: getCameraIdByFacing cameraFacing=null
+11-16 22:20:26.967 15909 15958 D CamAp_PhotoMode: [init] mCameraId 0
+11-16 22:20:26.967 15909 15958 D CamAp_PhotoDevice2Controller: [PhotoDevice2Controller]
+11-16 22:20:26.967 15909 15909 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:20:26.967 15909 15958 D CamAp_BGServiceKeeper: getBGService ...
+11-16 22:20:26.967 15909 15909 I CamAp_LightSpotEntry: [isSupport] false, no logical camera id
+11-16 22:20:26.967 15909 15909 D CamAp_ModeProvider: registerMode mode name Normal type Video
+11-16 22:20:26.968 15909 15909 D CamAp_ShutterButtonManager: registerShutterButton type=Video
+11-16 22:20:26.969 15909 15958 W CamAp_BGServiceKeeper: VF double check getService HIDL
+11-16 22:20:26.969 15909 15958 I HidlServiceManagement: Trying to get transport of vendor.mediatek.hardware.camera.bgservice@1.0::IBGService/internal/0 without hwservicemanager
+11-16 22:20:26.969 15909 15958 W System.err: java.util.NoSuchElementException
+11-16 22:20:26.969 15909 15958 W System.err: 	at android.os.HwBinder.getService(Native Method)
+11-16 22:20:26.969 15909 15958 W System.err: 	at vendor.mediatek.hardware.camera.bgservice.V1_0.IBGService$-CC.getService(IBGService.java:57)
+11-16 22:20:26.969 15909 15958 W System.err: 	at com.mediatek.camera.portability.BGServiceHIDL.getService(BGServiceHIDL.java:73)
+11-16 22:20:26.969 15909 15958 W System.err: 	at com.mediatek.camera.common.bgservice.BGServiceKeeper.getBGService(BGServiceKeeper.java:117)
+11-16 22:20:26.969 15909 15958 W System.err: 	at com.mediatek.camera.common.mode.photo.device.PhotoDevice2Controller.<init>(PhotoDevice2Controller.java:205)
+11-16 22:20:26.969 15909 15958 W System.err: 	at com.mediatek.camera.common.mode.photo.device.DeviceControllerFactory.createDeviceController(DeviceControllerFactory.java:66)
+11-16 22:20:26.969 15909 15958 W System.err: 	at com.mediatek.camera.common.mode.photo.PhotoMode.init(PhotoMode.java:145)
+11-16 22:20:26.969 15909 15958 W System.err: 	at com.mediatek.camera.common.mode.ModeManager$ModeHandler.handleMessage(ModeManager.java:434)
+11-16 22:20:26.969 15909 15958 W System.err: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 22:20:26.969 15909 15958 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 22:20:26.969 15909 15958 W System.err: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 22:20:26.969 15909 15958 W System.err: 	at android.os.Looper.loop(Looper.java:398)
+11-16 22:20:26.969 15909 15958 W System.err: 	at android.os.HandlerThread.run(HandlerThread.java:140)
+11-16 22:20:26.969 15909 15958 E CamAp_BGServiceKeeper: BGConnection NoSuchElementException ...
+11-16 22:20:26.969 15909 15958 D CamAp_PhotoDevice2Controller: mBGServiceKeeper = com.mediatek.camera.common.bgservice.BGServiceKeeper@b7f62cf, isThirdPartyIntent = false, mIsBGServiceEnabled = false, mBGServicePrereleaseKey = null, mBGServiceImagereaderIdKey = null
+11-16 22:20:26.969 15909 15909 D CamAp_ModeProvider: registerMode mode name Normal type Picture
+11-16 22:20:26.970 15909 15958 W libc    : Access denied finding property "vendor.mtkcamapp.heif.mode"
+11-16 22:20:26.970 15909 15909 D CamAp_ShutterButtonManager: registerShutterButton type=Picture
+11-16 22:20:26.970 15909 15909 D CamAp_ModePickerManager: registerModeProvider 
+11-16 22:20:26.970 15909 15909 D CamAp_ShutterButtonManager: shutterButtonManager register: type=Picture ,className=com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.970 15909 15958 D CamAp_CaptureSurface: [CaptureSurface]Construct
+11-16 22:20:26.970 15909 15958 D CamAp_CaptureSurface: [CaptureSurface]Construct
+11-16 22:20:26.970 15909 15958 D CamAp_CaptureSurface: [setFormat], mFormatTag: thumbnail
+11-16 22:20:26.970 15909 15958 D CamAp_CamDeviceMgrFac: getCameraDeviceManager,context = com.mediatek.camera.CameraApplication@f8b0ee4,api = API2
+11-16 22:20:26.971 15909 15958 D CamAp_CamDeviceMgrFac: getApi2DeviceManager: com.mediatek.camera.common.device.v2.Camera2DeviceManagerImpl@6ca07be
+11-16 22:20:26.971 15909 15958 I CamAp_SettingManager-0: [init]+
+11-16 22:20:26.971 15909 15958 I CamAp_SettingManager-0: [init]-
+11-16 22:20:26.971 15909 15958 D CamAp_SettingManager-0: [bindMode] modeKey:com.mediatek.camera.common.mode.photo.PhotoMode, modeType:PHOTO
+11-16 22:20:26.971 15909 15958 I CamAp_PhotoDevice2Controller: [openCamera] cameraId : 0,sync = false
+11-16 22:20:26.971 15909 15958 I CamAp_PhotoDevice2Controller: [canOpenCamera] new id: 0 current camera :null isSameCamera = false current state : CAMERA_UNKNOWN isStateReady = true can open : true
+11-16 22:20:26.971 15909 15958 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_OPENING old =CAMERA_UNKNOWN
+11-16 22:20:26.971 15909 15958 I CamAp_DeviceMgr2: [openCamera] cameraId = 0
+11-16 22:20:26.972 15909 15958 D CamAp_DeviceMgr2: [checkPreconditions] mProxyCreatorMap size = 1
+11-16 22:20:26.972 15909 15958 D CamAp_SettingManager-0: [createSettingsByStage]+, stage:1, mInitialized:true
+11-16 22:20:26.972 15909 15941 D CamAp_DeviceMgr2: handle open camera msg +
+11-16 22:20:26.972 15909 15941 D CamAp_DeviceMgr2: handle open camera msg -
+11-16 22:20:26.972 15909 15958 D CamAp_ISZEntry: [isSupport] = false
+11-16 22:20:26.972 15909 15958 D CamAp_AINREntry: [isSupport] videoainr
+11-16 22:20:26.972 15909 15958 D CamAp_AFBCEntry: [isSupport] enable = 0
+11-16 22:20:26.972 15909 15958 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:20:26.973 15909 15958 I CamAp_VsdofQualityEntry: [isSupport] false, no logical camera id
+11-16 22:20:26.973 15909 15958 I CamAp_ShutterSpeedHelper: [isShutterSpeedSupported] shutterSpeedRange [100000, 400000000]
+11-16 22:20:26.973 15909 15958 I CamAp_LightSpotEntry: [isSupport] false, no logical camera id
+11-16 22:20:26.973 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:createSettingsByStage1252603910, mInControlling:false
+11-16 22:20:26.973 15909 15909 D CamAp_ShutterView_Picture: setType Picture
+11-16 22:20:26.973 15909 15909 D CamAp_ShutterView_Picture: setName Photo
+11-16 22:20:26.973 15909 15958 D CamAp_PictureSize: [onModeOpened] modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.973 15909 15958 D CamAp_WhiteBalance: [init]
+11-16 22:20:26.973 15909 15909 D CamAp_ShutterButtonManager: shutterButtonManager register: type=Video ,className=com.mediatek.camera.common.mode.video.VideoModeEntry
+11-16 22:20:26.974 15909 15958 D CamAp_ZSD: [init], value:on
+11-16 22:20:26.974 15909 15909 D CamAp_ShutterView_Video: setType Video
+11-16 22:20:26.974 15909 15909 D CamAp_ShutterView_Video: setName Video
+11-16 22:20:26.974 15909 15958 D CamAp_Hdr: init
+11-16 22:20:26.974 15909 15909 D CamAp_CameraAppUI: updateCurrentMode1 mode = com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.974 15909 15909 D CamAp_ModeProvider: getMode className = com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.974 15909 15909 D CamAp_CameraAppUI: updateCurrentMode2 mode = com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.974 15909 15909 D CamAp_ModeProvider: getModeSupportTypes modeName Normal deviceId 0
+11-16 22:20:26.975 15909 15909 D CamAp_ModeProvider: find one type = Video
+11-16 22:20:26.975 15909 15958 D CamAp_Hdr: onModeOpened, modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.975 15909 15909 D CamAp_ModeProvider: find one type = Picture
+11-16 22:20:26.975 15909 15958 D CamAp_FaceDetection: [init]
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: longliang updateModeSupportType currentType=Picture
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: updateModeSupportType types=[Ljava.lang.String;@5464b6
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: updateModeSupportType types=[Ljava.lang.String;@5464b6
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: updateModeSupportType types=[Ljava.lang.String;@5464b6
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: updateModeSupportType types=[Ljava.lang.String;@5464b6
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: currentType = Picture targetType = Picture
+11-16 22:20:26.977 15909 15909 W CamAp_ShutterRootLayout: doShutterAnimation whichShutter=0
+11-16 22:20:26.977 15909 15909 D CamAp_ShutterButtonManager: longliang updateModeSupportType item.mShutterType=Picture
+11-16 22:20:26.977 15909 15909 D CamAp_ModeManager: [onBuildInLoadDone]- modes:2
+11-16 22:20:26.977 15909 15909 D CamAp_ModeManager: [onBuildInLoadDone]+ api:API2, current api:API2,camId:1
+11-16 22:20:26.977 15909 15909 D CamAp_AINREntry: [isSupport] videoainr
+11-16 22:20:26.977 15909 15909 D CamAp_VideoModeEntry: [isSupport] : true
+11-16 22:20:26.977 15909 15958 D CamAp_FaceDetection: [onModeOpened] modeKey = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.977 15909 15909 I CamAp_IntentPhotoModeEntry: [isSupport] : false action = null
+11-16 22:20:26.977 15909 15909 I CamAp_VsdofQualityEntry: [isSupport] false, no logical camera id
+11-16 22:20:26.978 15909 15909 I CamAp_ShutterSpeedHelper: [isShutterSpeedSupported] shutterSpeedRange [100000, 400000000]
+11-16 22:20:26.978 15909 15909 D CamAp_ISZEntry: [isSupport] = false
+11-16 22:20:26.978 15909 15909 I CamAp_PhotoModeEntry: [isSupport] : true
+11-16 22:20:26.978 15909 15958 D CamAp_SceneMode: [init]
+11-16 22:20:26.978 15909 15909 D CamAp_AFBCEntry: [isSupport] enable = 0
+11-16 22:20:26.978 15909 15909 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:20:26.978 15909 15909 I CamAp_LightSpotEntry: [isSupport] false, no logical camera id
+11-16 22:20:26.978 15909 15909 D CamAp_ModeProvider: registerMode mode name Normal type Video
+11-16 22:20:26.978 15909 15909 D CamAp_ModeProvider: registerMode mode name Normal type Picture
+11-16 22:20:26.978 15909 15909 D CamAp_ModePickerManager: registerModeProvider 
+11-16 22:20:26.978 15909 15909 D CamAp_CameraAppUI: updateCurrentMode1 mode = com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.978 15909 15909 D CamAp_ModeProvider: getMode className = com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:26.978 15909 15909 D CamAp_ModeManager: [onBuildInLoadDone]- modes:2
+11-16 22:20:26.978 15909 15909 D CamAp_ModeManager: [create]-
+11-16 22:20:26.978 15909 15909 D CamAp_CameraActivity: [ 66.770ms] [MARK] onCreate [21.275ms] - ModeManager.create done.
+11-16 22:20:26.978 15909 15909 D CamAp_CameraActivity: [ 66.897ms]  [END] onCreate
+11-16 22:20:26.979 15909 15909 D CamAp_CameraActivity: ==CameraActivity====onCreateTasks===PermissionActivity.SHOW_LOCATION_CHECK===>false
+11-16 22:20:26.979 15909 15909 D CamAp_CameraActivity: [  0.000ms][BEGIN] onResume
+11-16 22:20:26.979 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:createSettingsByStage1252603910
+11-16 22:20:26.979 15909 15958 D CamAp_SettingManager-0: [createSettingsByStage]-
+11-16 22:20:26.983 15909 15909 D PictureQuality: [isSupported], return:false
+11-16 22:20:26.983 15909 15909 I CamAp_ModeManager: [resume]
+11-16 22:20:26.984 15909 15958 I CamAp_CameraUtil: [getAvailableSessionKeys] key :com.mediatek.configure.setting.initrequest
+11-16 22:20:26.985 15909 15909 D CamAp_OnScreenHintManager: hideScreenHint type = TYPE_ALWAYS_BOTTOM string = null
+11-16 22:20:26.985 15909 15958 D CamAp_MemoryManagerImpl: mMiniMemFreeMb = 72
+11-16 22:20:26.985 15909 15958 D CamAp_MemoryManagerImpl: MemoryManagerImpl, mDvmSlowdownThreshold: 214748368, mDvmStopThreshold: 53687092, mSystemSlowdownThreshold: 100, mSystemStopThreshold: 50
+11-16 22:20:26.986 15909 15958 D CamAp_PhotoMode: [init]- 
+11-16 22:20:26.986 15909 15958 I CamAp_PhotoDevice2Controller: [onOpened]  camera2proxy = com.mediatek.camera.common.device.v2.Camera2Proxy@d6eb90 preview surface = null  mCameraState = CAMERA_OPENINGcamera2Proxy id = 0 mCameraId = 0
+11-16 22:20:26.986 15909 15958 D CamAp_SettingManager-0: [updateModeDeviceStateToSetting] mode:PhotoMode,state:opened
+11-16 22:20:26.986 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:updateModeDeviceState252603910, mInControlling:false
+11-16 22:20:26.986 15909 15958 D CamAp_Hdr: [updateModeDeviceState] mCurrentMode = com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.986 15909 15958 D CamAp_HdrRequestConfigure: [updateModeDeviceState] mCurrentModeDeviceState opened
+11-16 22:20:26.986 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:updateModeDeviceState252603910
+11-16 22:20:26.986 15909 15958 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_OPENED old =CAMERA_OPENING
+11-16 22:20:26.986 15909 15909 D CamAp_PermissionManager: getNeedCheckPermissionList() listSize =0
+11-16 22:20:26.986 15909 15958 D CamAp_ThumbnailHelper: [setCameraCharacteristics], mIsSupport = true
+11-16 22:20:26.986 15909 15909 D CamAp_PermissionManager: checkCameraLocationPermissions(), all on
+11-16 22:20:26.986 15909 15958 D CamAp_ThumbnailHelper: [setCameraCharacteristics], mKeyRequestSize = CaptureRequest.Key(com.mediatek.control.capture.postviewsize)
+11-16 22:20:26.986 15909 15958 D CamAp_SettingManager-0: [setCameraCharacteristics]+, mInitialized:true
+11-16 22:20:26.986 15909 15909 D CamAp_LocationProvider: startReceivingLocationUpdates ++++
+11-16 22:20:26.986 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:setCameraCharacteristics252603910, mInControlling:false
+11-16 22:20:26.987 15909 15958 D CamAp_ZSDCaptureRequestConfig: [setCameraCharacteristics] isLowRamDevice = false zsdOldValue = on
+11-16 22:20:26.987 15909 15958 D CamAp_ZSD: [initializeValue], platformSupportedValues:[off, on], defaultValue:on
+11-16 22:20:26.988 15909 15958 W libc    : Access denied finding property "vendor.debug.camera.set.jpeg.size"
+11-16 22:20:26.988 15909 15958 D CamAp_PictureSize: [onValueInitialized], supportedPictureSize:[5184x3888, 5960x3350, 4096x3072, 4032x3024, 4096x2304, 3264x2448, 2560x1920, 1920x1440, 1920x1088, 1920x1080, 1440x1088, 1280x960, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 960x540, 720x720, 640x480, 640x360, 480x320, 352x288, 320x240]
+11-16 22:20:26.988 15909 15958 D wangyancamera: sizeToStr(size) >4 = [5184x3888, 3264x2448]
+11-16 22:20:26.988 15909 15958 D CamAp_PictureSize: [onValueInitialized], after filter, supportedPictureSize = [5184x3888, 3264x2448]
+11-16 22:20:26.989 15909 15958 D CamAp_PictureSize: [onValueInitialized], HX_DEF_MASTER_CAM_PICTURE_SIZE=, HX_DEF_FRONT_CAM_PICTURE_SIZE=
+11-16 22:20:26.989 15909 15958 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:20:26.991 15909 15958 D CamAp_FaceCaptureRequestConfig: [setCameraCharacteristics] mIsRequestConfigSupported = true, mIsVendorFace3ASupported = true
+11-16 22:20:26.991 15909 15958 D CamAp_TpiCaptureRequestConfig: mKeyTpiSupportValue = null mKeyTpiRequestValue null
+11-16 22:20:26.991 15909 15958 W CamAp_TpiCaptureRequestConfig: [getSupportedList] mKeyTpiSupportValue null
+11-16 22:20:26.991 15909 15958 D CamAp_WhiteBalance: [initializeValue], platformSupportedValues:[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:20:26.991 15909 15909 E CamAp_LocationProvider: provider does not exist provider "network" does not exist
+11-16 22:20:26.991 15909 15958 I CamAp_HdrRequestConfigure: initHdrVendorKey init vendor key from device spec mCameraId: 0
+11-16 22:20:26.992 15909 15958 D CamAp_Hdr: [resetRestriction] hdr
+11-16 22:20:26.992 15909 15958 D CamAp_SettingManager-0: [postRestriction], key_hdr:off post relation.
+11-16 22:20:26.992 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction252603910, mInControlling:false
+11-16 22:20:26.992 15909 15958 D CamAp_SceneMode: [overrideValues], headerKey:key_hdr, currentValue:null, supportValues:null
+11-16 22:20:26.992 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction252603910
+11-16 22:20:26.992 15909 15958 D CamAp_HdrRequestConfigure: [setCameraCharacteristics], mIsHdrSupported = false
+11-16 22:20:26.992 15909 15958 D CamAp_SceneModeCaptureRequestConfig: available asd modes key isn't existed
+11-16 22:20:26.993 15909 15958 D CamAp_SceneModeCaptureRequestConfig: asd request key isn't existed
+11-16 22:20:26.993 15909 15958 D CamAp_SceneModeCaptureRequestConfig: asd result key isn't existed
+11-16 22:20:26.993 15909 15958 D CamAp_SceneMode: [initializeValue], platformSupportedValues:[face-portrait, action, portrait, landscape, night, night-portrait, theatre, beach, snow, sunset, steadyphoto, fireworks, sports, party, candlelight, barcode, hdr, off]default value:off
+11-16 22:20:26.993 15909 15958 D CamAp_SceneMode: [initializeValue], value:off
+11-16 22:20:26.995 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:setCameraCharacteristics252603910
+11-16 22:20:26.995 15909 15958 D CamAp_SettingManager-0: [setCameraCharacteristics]-
+11-16 22:20:26.995 15909 15958 I CamAp_PhotoDevice2Controller: [updatePreviewSize] :5184x3888
+11-16 22:20:26.995 15909 15909 D CamAp_LocationProvider: startReceivingLocationUpdates----
+11-16 22:20:26.996 15909 15909 D CamAp_ThermalThrottle: [resume]...
+11-16 22:20:26.992 15909 15909 W mediatek.camera: type=1400 audit(0.0:21386): avc:  denied  { read } for  name="cl_cam_status" dev="proc" ino=4026533252 scontext=u:r:untrusted_app_34:s0:c130,c256,c512,c768 tcontext=u:object_r:proc:s0 tclass=file permissive=0 app=com.mediatek.camera
+11-16 22:20:26.997 15909 15909 I System.out: java.io.FileNotFoundException: /proc/driver/cl_cam_status: open failed: EACCES (Permission denied)
+11-16 22:20:26.997 15909 15909 I CamAp_ThermalThrottle: Camera Thermal status :0
+11-16 22:20:26.997 15909 15909 D CamAp_FeatureProvider: [updateCurrentModeKey] current mode key:com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:26.997 15909 15958 D CamAp_CameraUtil: ratio mapping panel size: (720, 540)
+11-16 22:20:26.997 15909 15958 I CamAp_CameraUtil: findBestMatchPanelSize size: 720 X 540
+11-16 22:20:26.997 15909 15958 D CamAp_PhotoDevice2Controller: [getTargetPreviewSize] 720 X 540
+11-16 22:20:26.997 15909 15958 I CamAp_PhotoDevice2Controller: [updatePictureSize] :5184x3888
+11-16 22:20:26.997 15909 15958 D CamAp_PhotoDevice2Controller: mIsJpegRCapture: false
+11-16 22:20:26.997 15909 15909 D CamAp_CameraActivity: [ 18.184ms] [MARK] onResume [18.184ms] - ModeManager resume done.
+11-16 22:20:26.997 15909 15958 W libc    : Access denied finding property "vendor.mtkcam.jpeg.fixedrotation.enable"
+11-16 22:20:26.997 15909 15958 W libc    : Access denied finding property "vendor.mtkcam.jpeg.rotationdegrees"
+11-16 22:20:26.997 15909 15909 D CamAp_CameraAppUI: onResume orientation = 1
+11-16 22:20:26.997 15909 15958 D CamAp_DebugHelper: [isFixedRotaionSupported] fixed jpeg rotaion is supported: false
+11-16 22:20:26.997 15909 15909 D CamAp_ThumbnailViewManager: [onResume]
+11-16 22:20:26.997 15909 15958 I CamAp_CaptureSurface: [updatePictureInfo] width = 5184,height = 3888,format = 256,maxImage = 5, hasImageReader = false mCaptureType = jpeg
+11-16 22:20:26.998 15909 15958 D CompatChangeReporter: Compat change id reported: 236825255; UID 10130; state: ENABLED
+11-16 22:20:26.998 15909 15958 I Surface : Creating surface for consumer unnamed-15909-0 with slotExpansion=1 for 64 slots
+11-16 22:20:26.998 15909 15958 I Surface : Creating surface for consumer ImageReader-5184x3888f21m5-15909-0 with slotExpansion=1 for 64 slots
+11-16 22:20:26.998 15909 15958 D CamAp_ImageReaderManager: [getImageReader] new ImageReader = android.media.ImageReader@8e730bc width = 5184 height = 3888 format = 256 maxImage = 5 captureType = jpeg
+11-16 22:20:26.998 15909 15958 I CamAp_PhotoDevice2Controller: [setPictureSize] get current captureType = jpeg format = 256
+11-16 22:20:26.998 15909 15958 D CamAp_ThumbnailHelper: [updateThumbnailSize], original, mWidth = 62
+11-16 22:20:26.998 15909 15909 I longliang: longliang_camera ThumbnailViewManager.java onResume
+11-16 22:20:26.999 15909 15958 D CamAp_ThumbnailHelper: [updateThumbnailSize 1], mWidth = 192, mHeight = 144
+11-16 22:20:26.999 15909 15923 D CamAp_ThumbnailViewManager: [doInBackground]begin.
+11-16 22:20:26.999 15909 15909 D CamAp_CameraActivity: [ 20.130ms] [MARK] onResume [ 1.946ms] - CameraAppUI resume done.
+11-16 22:20:26.999 15909 15958 I CamAp_ThumbnailHelper: [isSw3d], mIsSoftwareRendering = false
+11-16 22:20:26.999 15909 15923 D longliang: longliang_camera ThumbnailViewManager.java [doInBackground]begin.
+11-16 22:20:26.999 15909 15909 D CamAp_CameraActivity: [ 20.449ms]  [END] onResume
+11-16 22:20:26.999 15909 15958 I CamAp_CaptureSurface: [updatePictureInfo] width = 192,height = 144,format = 35,maxImage = 5, hasImageReader = false mCaptureType = thumbnail
+11-16 22:20:26.999 15909 15958 I Surface : Creating surface for consumer unnamed-15909-1 with slotExpansion=1 for 64 slots
+11-16 22:20:26.999 15909 15958 I Surface : Creating surface for consumer ImageReader-192x144f23m5-15909-1 with slotExpansion=1 for 64 slots
+11-16 22:20:27.000 15909 15958 D CamAp_ImageReaderManager: [getImageReader] new ImageReader = android.media.ImageReader@8b13845 width = 192 height = 144 format = 35 maxImage = 5 captureType = thumbnail
+11-16 22:20:27.000 15909 15958 D CamAp_PhotoMode: [onPreviewSizeReady] previewSize: 720x540
+11-16 22:20:27.000 15909 15958 D CamAp_PhotoDevice2Controller: mIsJpegRCapture: false
+11-16 22:20:27.000 15909 15958 D CamAp_DebugHelper: [isFixedRotaionSupported] fixed jpeg rotaion is supported: false
+11-16 22:20:27.000 15909 15958 I CamAp_CaptureSurface: [updatePictureInfo] width = 5184,height = 3888,format = 256,maxImage = 5, hasImageReader = true mCaptureType = jpeg
+11-16 22:20:27.000 15909 15958 D CamAp_CaptureSurface: [updatePictureInfo],the info : 5184 x 3888,format = 256,maxImage = 5 is same as before
+11-16 22:20:27.000 15909 15958 I CamAp_PhotoDevice2Controller: [setPictureSize] get current captureType = jpeg format = 256
+11-16 22:20:27.000 15909 15958 D CamAp_ThumbnailHelper: [updateThumbnailSize], original, mWidth = 62
+11-16 22:20:27.000 15909 15923 E CamAp_BitmapCreator: ClassNotFoundException: com.mediatek.storage.StorageManagerEx
+11-16 22:20:27.000 15909 15923 D CamAp_BitmapCreator: getLastBitmapFromDatabase() begin.
+11-16 22:20:27.000 15909 15958 D CamAp_ThumbnailHelper: [updateThumbnailSize 1], mWidth = 192, mHeight = 144
+11-16 22:20:27.000 15909 15958 I CamAp_ThumbnailHelper: [isSw3d], mIsSoftwareRendering = false
+11-16 22:20:27.000 15909 15958 I CamAp_CaptureSurface: [updatePictureInfo] width = 192,height = 144,format = 35,maxImage = 5, hasImageReader = true mCaptureType = thumbnail
+11-16 22:20:27.001 15909 15958 D CamAp_CaptureSurface: [updatePictureInfo],the info : 192 x 144,format = 35,maxImage = 5 is same as before
+11-16 22:20:27.001 15909 15958 D CamAp_PhotoMode: [updatePictureSizeAndPreviewSize] picture size: 5184 X3888,current preview size:0 X 0,new value :720 X 540
+11-16 22:20:27.001 15909 15958 I CamAp_PhotoDevice2Controller: [configureSession] +, isFromOpen :true
+11-16 22:20:27.001 15909 15958 D CamAp_PhotoDevice2Controller: mIsJpegRCapture: false
+11-16 22:20:27.001 15909 15958 D CamAp_ImageReaderManager: [getImageReader] get ImageReader = android.media.ImageReader@8e730bc width = 5184 height = 3888 format = 256 maxImage = 5 captureType = jpeg
+11-16 22:20:27.002 15909 15958 D CamAp_CaptureSurface: [getSurface] captureImageReader = android.media.ImageReader@8e730bc
+11-16 22:20:27.002 15909 15958 D CamAp_ImageReaderManager: [getImageReader] get ImageReader = android.media.ImageReader@8b13845 width = 192 height = 144 format = 35 maxImage = 5 captureType = thumbnail
+11-16 22:20:27.002 15909 15958 D CamAp_CaptureSurface: [getSurface] captureImageReader = android.media.ImageReader@8b13845
+11-16 22:20:27.003 15909 15909 D CamAp_QuickActivity: [151.750ms]  [END] onResume
+11-16 22:20:27.003 15909 15923 D CamAp_BitmapCreator: [isDefaultPathCanUsed] isDefaultPathCanUsed = false
+11-16 22:20:27.003 15909 15923 D CamAp_BitmapCreator: getBucketId directory = /storage/emulated/0/DCIM/Camera
+11-16 22:20:27.003 15909 15941 I CamAp_API2-Handler-0: [createCaptureRequest]+, pending time = 0ms.
+11-16 22:20:27.004 15909 15941 I CamAp_API2-Handler-0: [createCaptureRequest]-, executing time = 1ms.
+11-16 22:20:27.005 15909 15958 D CamAp_SettingManager-0: [configCaptureRequest], mInitialized:true
+11-16 22:20:27.005 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:configCaptureRequest252603910, mInControlling:false
+11-16 22:20:27.005 15909 15958 D CamAp_ZSDCaptureRequestConfig: [configCaptureRequest] zsd on
+11-16 22:20:27.005 15909 15958 D CamAp_FaceDeviceCtrl: [isNeedStart]  overrideState = true, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStart = true
+11-16 22:20:27.005 15909 15958 I CamAp_FaceCaptureRequestConfig: [configCaptureRequest] start face detection, this: com.mediatek.camera.feature.setting.facedetection.FaceCaptureRequestConfig@21d6766,mFaceDetectMode:0
+11-16 22:20:27.005 15909 15958 D CamAp_FaceDeviceCtrl: [isNeedStop]  overrideState = false, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStop = false
+11-16 22:20:27.005 15909 15958 D CamAp_TpiCaptureRequestConfig: [configCaptureRequest], value:null
+11-16 22:20:27.006 15909 15958 D CamAp_WhiteBalanceCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:20:27.006 15909 15958 D CamAp_SceneModeCaptureRequestConfig: [configCaptureRequest], scene mode:off, mDetectedSceneMode:null
+11-16 22:20:27.006 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:configCaptureRequest252603910
+11-16 22:20:27.006 15909 15958 D CamAp_SettingManager-0: [configSessionParams], mInitialized:true
+11-16 22:20:27.006 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:configSessionParams252603910, mInControlling:false
+11-16 22:20:27.006 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:configSessionParams252603910
+11-16 22:20:27.006 15909 15958 D CamAp_PhotoDevice2Controller: configureQuickPreview mQuickPreviewKey:CaptureRequest.Key(com.mediatek.configure.setting.initrequest)
+11-16 22:20:27.006 15909 15958 D CamAp_BGServiceKeeper: supportByBGService captureType = jpeg
+11-16 22:20:27.006 15909 15958 D CamAp_PhotoDevice2Controller: configurePlatformCamera keyPlatformCamera:CaptureRequest.Key(com.mediatek.configure.setting.proprietaryRequest)
+11-16 22:20:27.006 15909 15958 D CamAp_PhotoDevice2Controller: configureP2PreInit keyP2PreInit:null
+11-16 22:20:27.006 15909 15958 D CamAp_CameraAppUI: applyAllUIEnabled + enabled false
+11-16 22:20:27.006 15909 15958 D CamAp_CameraAppUI: applyAllUIEnabled -
+11-16 22:20:27.006 15909 15958 I CamAp_PhotoMode: resume cameraId=0
+11-16 22:20:27.006 15909 15958 D CamAp_ModePickerManager: onPreviewStarted  previewCameraId 0
+11-16 22:20:27.007 15909 15941 I CamAp_API2-Handler-0: [createCaptureSession]+, pending time = 1ms.
+11-16 22:20:27.007 15909 15958 D CamAp_CamDeviceMgrFac: getCameraDeviceManager,context = com.mediatek.camera.CameraApplication@f8b0ee4,api = API2
+11-16 22:20:27.007 15909 15958 D CamAp_CamDeviceMgrFac: getApi2DeviceManager: com.mediatek.camera.common.device.v2.Camera2DeviceManagerImpl@6ca07be
+11-16 22:20:27.007 15909 15958 I CamAp_PhotoDevice2Controller: [openCamera] cameraId : 0,sync = false
+11-16 22:20:27.007 15909 15958 I CamAp_PhotoDevice2Controller: [canOpenCamera] new id: 0 current camera :0 isSameCamera = true current state : CAMERA_OPENED isStateReady = false can open : false
+11-16 22:20:27.007 15909 15941 I CamAp_API2-Handler-0: [createCaptureSession] with mOutputConfigs
+11-16 22:20:27.011 15909 15909 W HWUI    : Unknown dataspace 0
+11-16 22:20:27.017 15909 15909 D InsetsController: Setting requestedVisibleTypes to 498 (was 503)
+11-16 22:20:27.024 15909 15909 I CamAp_CameraAppService: [onCreate]
+11-16 22:20:27.025 15909 15923 D CamAp_BitmapCreator: getLastBitmapFromDatabase() media=null
+11-16 22:20:27.025 15909 15909 I CamAp_CameraAppService: [onStartCommand]
+11-16 22:20:27.025 15909 15909 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:20:27.025 15909 15909 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:20:27.025 15909 15909 D CamAp_PhotoMode: Change mode device state to unknown
+11-16 22:20:27.026 15909 15923 W System.err: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String android.net.Uri.toString()' on a null object reference
+11-16 22:20:27.026 15909 15923 W System.err: 	at com.mediatek.camera.ui.ThumbnailViewManager$LoadBitmapTask.doInBackground(ThumbnailViewManager.java:381)
+11-16 22:20:27.026 15909 15923 W System.err: 	at com.mediatek.camera.ui.ThumbnailViewManager$LoadBitmapTask.doInBackground(ThumbnailViewManager.java:356)
+11-16 22:20:27.026 15909 15923 W System.err: 	at android.os.AsyncTask$3.call(AsyncTask.java:395)
+11-16 22:20:27.026 15909 15923 W System.err: 	at java.util.concurrent.FutureTask.run(FutureTask.java:328)
+11-16 22:20:27.026 15909 15923 W System.err: 	at android.os.AsyncTask$SerialExecutor$1.run(AsyncTask.java:308)
+11-16 22:20:27.026 15909 15923 W System.err: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1100)
+11-16 22:20:27.026 15909 15923 W System.err: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:624)
+11-16 22:20:27.026 15909 15969 I Surface : Creating surface for consumer unnamed-15909-2 with slotExpansion=1 for 64 slots
+11-16 22:20:27.026 15909 15923 W System.err: 	at java.lang.Thread.run(Thread.java:1571)
+11-16 22:20:27.026 15909 15969 I Surface : Creating surface for consumer ImageReader-1x1f21m1-15909-2 with slotExpansion=1 for 64 slots
+11-16 22:20:27.027 15909 15969 E ConsumerBase: [ImageReader-1x1f21m1-15909-2] abandonLocked: ConsumerBase is abandoned!
+11-16 22:20:27.029 15909 15909 D CamAp_PreviewFrameLayout: registerView child = com.mediatek.camera.feature.setting.facedetection.FaceView{44d7efa G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view} priority 10
+11-16 22:20:27.029 15909 15909 D CamAp_PhotoMode: Change mode device state to opened
+11-16 22:20:27.029 15909 15909 I CamAp_PreviewManager: updatePreviewSize: new size (720 , 540 ) current size (0 , 0 )
+11-16 22:20:27.029 15909 15909 I CamAp_TextureViewController: updatePreviewSize: new size (720 , 540 ) current size (0 , 0 ),mIsSurfaceCreated = false listener = com.mediatek.camera.common.mode.photo.PhotoMode$SurfaceChangeListener@10b6cab
+11-16 22:20:27.029 15909 15909 E zhoull  : [updatePreviewSize] mIsNeedattachTextureView1: false
+11-16 22:20:27.030 15909 15909 D CamAp_TextureViewController: [attachTextureView] textureView: com.mediatek.camera.ui.preview.PreviewTextureView{b2086a1 V.ED..... ......I. 0,0-0,0 #7f090114 app:id/preview_surface}
+11-16 22:20:27.030 15909 15909 D CamAp_TextureViewController: [attachTextureView]  mPreviewRoot add container: android.widget.FrameLayout{76490c6 V.E...... ......ID 0,0-0,0 #7f09010f app:id/preview_container}
+11-16 22:20:27.030 15909 15909 D CamAp_CameraAppUI: handleMessage what =  1,isNeedHideShutterView=false
+11-16 22:20:27.030 15909 15909 D CamAp_ThumbnailViewManager: [setEnabled] enabled = false
+11-16 22:20:27.031 15909 15909 D VRI[CameraLauncher]: WindowInsets changed: 540x1110 statusBars:[0,43,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,43,0,54] 
+11-16 22:20:27.032 15909 15909 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@47e93b4
+11-16 22:20:27.033 15909 15909 I HWUI    : Using FreeType backend (prop=Auto)
+11-16 22:20:27.033 15909 15970 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@47e93b4
+11-16 22:20:27.044 15909 15909 I Surface : Creating surface for consumer unnamed-15909-3 with slotExpansion=1 for 64 slots
+11-16 22:20:27.047 15909 15909 I Surface : Creating surface for consumer VRI[CameraLauncher]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 22:20:27.048 15909 15909 D VRI[CameraLauncher]: WindowInsets changed: statusBars:null 
+11-16 22:20:27.049 15909 15909 D CamAp_ShutterRootLayout: onLayout() = truel = 0  t = 821 r = 540 b = 977
+11-16 22:20:27.049 15909 15909 W CamAp_ShutterRootLayout: doShutterAnimation whichShutter=0
+11-16 22:20:27.052 15909 15909 I Surface : Creating surface for consumer unnamed-15909-4 with slotExpansion=1 for 64 slots
+11-16 22:20:27.052 15909 15909 D libMEOW : meow reload base cfg path: na
+11-16 22:20:27.052 15909 15909 D libMEOW : meow reload overlay cfg path: na
+11-16 22:20:27.053 15909 15909 E QT      : [QT]file does not exist
+11-16 22:20:27.054 15909 15909 D libMEOW : applied 1 plugins for [com.mediatek.camera]:
+11-16 22:20:27.054 15909 15909 D libMEOW :   plugin 1: [libMEOW_gift.so]:
+11-16 22:20:27.055 15909 15909 I Surface : Creating surface for consumer SurfaceTexture-0-15909-0 with slotExpansion=0 for 64 slots
+11-16 22:20:27.055 15909 15909 D CamAp_PhotoMode: surfaceChanged, device controller = com.mediatek.camera.common.mode.photo.device.PhotoDevice2Controller@ca75a11,w = 720,h = 540
+11-16 22:20:27.055 15909 15909 D CamAp_TextureViewController: onSurfaceTextureAvailable surface  = android.graphics.SurfaceTexture@ad8b776 width 540 height 720
+11-16 22:20:27.055 15909 15958 D CamAp_PhotoDevice2Controller: [updatePreviewSurface] surfaceHolder = android.graphics.SurfaceTexture@ad8b776 state = CAMERA_OPENED, session :null, mNeedSubSectionInitSetting:true
+11-16 22:20:27.055 15909 15958 I Surface : Creating surface for consumer SurfaceTexture-0-15909-0 with slotExpansion=0 for 64 slots
+11-16 22:20:27.068 15909 15924 I GrallocExtra: gralloc_extra_query:is_SW3D 0
+11-16 22:20:27.098 15909 15909 D CamAp_ThumbnailViewManager: [onPostExecute] + isCancelled()=false
+11-16 22:20:27.098 15909 15909 D longliang: longliang_camera [onPostExecute]isCancelled()=false
+11-16 22:20:27.098 15909 15909 D CamAp_ThumbnailViewManager: [updateThumbnailView]...
+11-16 22:20:27.098 15909 15909 D CamAp_ThumbnailViewManager: [updateThumbnailView] set default thumbnail
+11-16 22:20:27.101 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:20:27.101 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{44d7efa G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:20:27.103 15909 15958 D CamAp_FaceDetection: [onPreviewAreaChanged]
+11-16 22:20:27.103 15909 15909 D CamAp_PreviewFrameLayout: setPreviewSize width = 540 height = 720
+11-16 22:20:27.104 15909 15941 I CamAp_API2-Handler-0: [createCaptureSession]-, executing time = 97ms.
+11-16 22:20:27.104 15909 15909 D CamAp_FaceView: [updatePreviewSize] width = 540, height = 720
+11-16 22:20:27.105 15909 15942 I CamAp_API2-Handler-0: [onConfigured], session = android.hardware.camera2.impl.CameraCaptureSessionImpl@d19f97c
+11-16 22:20:27.105 15909 15942 D CamAp_AtomAccessor: [AtomAccessor]
+11-16 22:20:27.105 15909 15942 I CamAp_API2-Handler-0: [onReady] mCameraCaptureSession = android.hardware.camera2.impl.CameraCaptureSessionImpl@d19f97c,ready session = android.hardware.camera2.impl.CameraCaptureSessionImpl@d19f97c
+11-16 22:20:27.106 15909 15958 I CamAp_PhotoDevice2Controller: [onConfigured],session = com.mediatek.camera.common.device.v2.Camera2CaptureSessionProxy@ffb3205, mNeedFinalizeOutput:true
+11-16 22:20:27.106 15909 15941 I CamAp_API2-Handler-0: [finalize output configurations]+, pending time = 0ms.
+11-16 22:20:27.107 15909 15941 W System.err: java.lang.IllegalArgumentException: Deferred config is not part of this session
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.hardware.camera2.impl.CameraDeviceImpl.finalizeOutputConfigs(CameraDeviceImpl.java:1546)
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.hardware.camera2.impl.CameraCaptureSessionImpl.finalizeOutputConfigurations(CameraCaptureSessionImpl.java:186)
+11-16 22:20:27.108 15909 15941 W System.err: 	at com.mediatek.camera.common.device.v2.Camera2Handler.finalizeOutputConfigurations(Camera2Handler.java:379)
+11-16 22:20:27.108 15909 15941 W System.err: 	at com.mediatek.camera.common.device.v2.Camera2Handler.handleRequestMessage(Camera2Handler.java:264)
+11-16 22:20:27.108 15909 15941 W System.err: 	at com.mediatek.camera.common.device.v2.Camera2Handler.doHandleMessage(Camera2Handler.java:160)
+11-16 22:20:27.108 15909 15941 W System.err: 	at com.mediatek.camera.common.device.v2.Camera2Handler.handleMessage(Camera2Handler.java:145)
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.os.Handler.dispatchMessageImpl(Handler.java:142)
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.os.Handler.dispatchMessage(Handler.java:126)
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.os.Looper.loopOnce(Looper.java:295)
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.os.Looper.loop(Looper.java:398)
+11-16 22:20:27.108 15909 15941 W System.err: 	at android.os.HandlerThread.run(HandlerThread.java:140)
+11-16 22:20:27.108 15909 15941 I CamAp_API2-De-Respond-0: [onError]
+11-16 22:20:27.108 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:20:27.108 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{44d7efa G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:20:27.108 15909 15941 E CamAp_API2-De-Respond-0: [onError] camera = android.hardware.camera2.impl.CameraDeviceImpl@db23ec9 error = 1
+11-16 22:20:27.295 15909 15941 I CamAp_API2-Handler-0: [finalize output configurations]-, executing time = 189ms.
+11-16 22:20:27.295 15909 15958 I CamAp_PhotoDevice2Controller: [repeatingPreview] mSession =com.mediatek.camera.common.device.v2.Camera2CaptureSessionProxy@ffb3205 mCamera =com.mediatek.camera.common.device.v2.Camera2Proxy@d6eb90,needConfigBuiler false
+11-16 22:20:27.295 15909 15941 I CamAp_API2-Handler-0: [setRepeatingRequest]+, pending time = 0ms.
+11-16 22:20:27.296 15909 15941 E CamAp_API2-Handler-0: camera is closed,can not call : setRepeatingRequest
+11-16 22:20:27.296 15909 15941 I CamAp_API2-Handler-0: [setRepeatingRequest]-, executing time = 1ms.
+11-16 22:20:27.296 15909 15958 D CamAp_SettingManager-0: [createSettingsByStage]+, stage:2, mInitialized:true
+11-16 22:20:27.296 15909 15958 D CamAp_ISZEntry: [isSupport] = false
+11-16 22:20:27.296 15909 15958 D CamAp_AINREntry: [isSupport] videoainr
+11-16 22:20:27.296 15909 15958 D CamAp_AFBCEntry: [isSupport] enable = 0
+11-16 22:20:27.297 15909 15958 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:20:27.297 15909 15958 I CamAp_VsdofQualityEntry: [isSupport] false, no logical camera id
+11-16 22:20:27.297 15909 15958 I CamAp_ShutterSpeedHelper: [isShutterSpeedSupported] shutterSpeedRange [100000, 400000000]
+11-16 22:20:27.297 15909 15958 I CamAp_LightSpotEntry: [isSupport] false, no logical camera id
+11-16 22:20:27.297 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:createSettingsByStage2252603910, mInControlling:false
+11-16 22:20:27.297 15909 15958 D CamAp_ZoomViewCtrl: [init]
+11-16 22:20:27.298 15909 15958 D CamAp_Zoom-0: [init] zoom: com.mediatek.camera.feature.setting.zoom.Zoom@11c17fe, Gesture: com.mediatek.camera.feature.setting.zoom.Zoom$ZoomGestureImpl@4b9cb5f
+11-16 22:20:27.298 15909 15958 D CamAp_CameraSound: [init]
+11-16 22:20:27.298 15909 15958 D CamAp_CameraSound: [initValues] mValue=on
+11-16 22:20:27.298 15909 15958 D CamAp_CameraSoundSettingsView: longliang mEntryValues:[on, off]
+11-16 22:20:27.298 15909 15958 D CamAp_CameraSoundSettingsView: longliang mEntryValues:[on, off]
+11-16 22:20:27.300 15909 15958 D CamAp_SelfTimer: parseIntent() mIsVoiceInteractionRoot = false, mIsOpenOnly = false, mExtraTimer = 3
+11-16 22:20:27.300 15909 15958 D CamAp_SelfTimer: onModeOpened modeKey com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:27.300 15909 15958 D CamAp_NoiseReduction: [init] com.mediatek.camera.feature.setting.noisereduction.NoiseReduction@c26fc62
+11-16 22:20:27.300 15909 15958 D CamAp_TouchShutter: [init]
+11-16 22:20:27.300 15909 15958 D CamAp_TouchShutter: [initValues] mValue=off
+11-16 22:20:27.300 15909 15958 D CamAp_TouchShutterSettingsView: longliang mEntryValues:[on, off]
+11-16 22:20:27.301 15909 15958 D CamAp_TouchShutterSettingsView: longliang mEntryValues:[on, off]
+11-16 22:20:27.301 15909 15958 D CamAp_VolumeKey: [init]
+11-16 22:20:27.301 15909 15958 D CamAp_VolumeKey: [initValues] mValue=Shutter
+11-16 22:20:27.301 15909 15958 D CamAp_VolumeKeySettingsView: longliang mEntryValues:[Shutter, Zoom, Volume]
+11-16 22:20:27.301 15909 15909 D CamAp_FlashViewController: view handleMessage: 0
+11-16 22:20:27.301 15909 15958 D CamAp_Mirror: [init]
+11-16 22:20:27.301 15909 15958 D CamAp_Mirror: [initValues] mValue=off
+11-16 22:20:27.301 15909 15958 D CamAp_MirrorSettingView: longliang mEntryValues:[on, off]
+11-16 22:20:27.301 15909 15958 D CamAp_CameraSwitcher: <getCameraIdList> id is 0
+11-16 22:20:27.301 15909 15958 D CamAp_CameraSwitcher: <getCameraIdList> id is 1
+11-16 22:20:27.301 15909 15958 D CamAp_CameraSwitcher: [getCamerasFacing], cameraId is 0
+11-16 22:20:27.301 15909 15958 D CamAp_CameraSwitcher: [getCamerasFacing], cameraId is 1
+11-16 22:20:27.304 15909 15958 D CamAp_CameraSwitcher: onModeOpened modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:20:27.304 15909 15958 D CamAp_RestoreSettings: [init] cameraId=0
+11-16 22:20:27.304 15909 15958 D CamAp_VideoQuality: onModeOpened modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:20:27.304 15909 15958 D CamAp_Line: [init] mFlagGridOnly=true
+11-16 22:20:27.305 15909 15958 D CamAp_Line: [initValues] mValue=0
+11-16 22:20:27.305 15909 15958 D CamAp_Location: [init]
+11-16 22:20:27.305 15909 15958 D CamAp_Location: [initValues] mValue=on
+11-16 22:20:27.305 15909 15958 D CamAp_LocationSettingsView: longliang mEntryValues:[on, off]
+11-16 22:20:27.305 15909 15958 D CamAp_LocationSettingsView: longliang mEntryValues:[on, off]
+11-16 22:20:27.305 15909 15958 D CamAp_PreviewMode: [onModeOpened] modeKey com.mediatek.camera.common.mode.photo.PhotoMode
+11-16 22:20:27.305 15909 15958 D CamAp_Focus-0: [init]+
+11-16 22:20:27.306 15909 15958 D CamAp_Focus-0: [setDisplayOrientation] : mDisplayOrientation = 90, cameraId = 0,mMirror = false
+11-16 22:20:27.306 15909 15958 D CamAp_FocusViewController: [FocusViewController]
+11-16 22:20:27.306 15909 15958 D CamAp_Focus-0: [init]-
+11-16 22:20:27.307 15909 15958 D CamAp_Focus-0: [onModeOpened] modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:20:27.307 15909 15958 D CamAp_Exposure-0: [init] + 
+11-16 22:20:27.311 15909 15958 D CamAp_Exposure-0: [init] - mCompensationOrientation -1
+11-16 22:20:27.311 15909 15958 D CamAp_Exposure-0: [onModeOpened] modeKey com.mediatek.camera.common.mode.photo.PhotoMode,modeType PHOTO
+11-16 22:20:27.311 15909 15958 D CamAp_Zoom-0: [getCaptureRequestConfigure]mZoomConfig: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@b4dca36
+11-16 22:20:27.311 15909 15909 D CamAp_ExposureViewController: ExposureViewController current EV = null
+11-16 22:20:27.312 15909 15958 D CamAp_PreviewMode: [getCaptureRequestConfigure] PreviewMode only support vsdof mode.
+11-16 22:20:27.312 15909 15958 W libc    : Access denied finding property "vendor.mtk.camera.external.flash.customized"
+11-16 22:20:27.313 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:createSettingsByStage2252603910
+11-16 22:20:27.313 15909 15958 D CamAp_SettingManager-0: [createSettingsByStage]-
+11-16 22:20:27.313 15909 15958 D CamAp_SettingManager-0: [setCameraCharacteristics]+, mInitialized:true
+11-16 22:20:27.313 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:setCameraCharacteristics252603910, mInControlling:false
+11-16 22:20:27.313 15909 15958 D CamAp_ZSDCaptureRequestConfig: [setCameraCharacteristics] isLowRamDevice = false zsdOldValue = on
+11-16 22:20:27.313 15909 15958 D CamAp_ZSD: [initializeValue], platformSupportedValues:[off, on], defaultValue:on
+11-16 22:20:27.314 15909 15958 W libc    : Access denied finding property "vendor.debug.camera.set.jpeg.size"
+11-16 22:20:27.314 15909 15958 D CamAp_PictureSize: [onValueInitialized], supportedPictureSize:[5184x3888, 5960x3350, 4096x3072, 4032x3024, 4096x2304, 3264x2448, 2560x1920, 1920x1440, 1920x1088, 1920x1080, 1440x1088, 1280x960, 1600x720, 1560x720, 1520x720, 1440x720, 1280x720, 1080x720, 960x720, 960x540, 720x720, 640x480, 640x360, 480x320, 352x288, 320x240]
+11-16 22:20:27.315 15909 15958 D wangyancamera: sizeToStr(size) >4 = [5184x3888, 3264x2448]
+11-16 22:20:27.315 15909 15958 D CamAp_PictureSize: [onValueInitialized], after filter, supportedPictureSize = [5184x3888, 3264x2448]
+11-16 22:20:27.315 15909 15958 D CamAp_PictureSize: [onValueInitialized], HX_DEF_MASTER_CAM_PICTURE_SIZE=, HX_DEF_FRONT_CAM_PICTURE_SIZE=
+11-16 22:20:27.315 15909 15958 D CamAp_ISOCaptureRequestConfig: mKeyIsoRequestValue = CaptureRequest.Key(com.mediatek.3afeature.aeIsoSpeed)
+11-16 22:20:27.315 15909 15958 D CamAp_ISOCaptureRequestConfig: [getSupportedList] ISO range (100, 2400)
+11-16 22:20:27.315 15909 15958 D CamAp_ISOCaptureRequestConfig: [getSupportedList] values = [0, 100, 200, 400, 800, 1600]
+11-16 22:20:27.315 15909 15958 D CamAp_FaceCaptureRequestConfig: [isFaceDetectionSupported] faceNum = 15
+11-16 22:20:27.316 15909 15958 D CamAp_FaceCaptureRequestConfig: [setCameraCharacteristics] mIsRequestConfigSupported = true, mIsVendorFace3ASupported = true
+11-16 22:20:27.316 15909 15958 D CamAp_TpiCaptureRequestConfig: mKeyTpiSupportValue = null mKeyTpiRequestValue null
+11-16 22:20:27.316 15909 15958 W CamAp_TpiCaptureRequestConfig: [getSupportedList] mKeyTpiSupportValue null
+11-16 22:20:27.316 15909 15958 D CamAp_WhiteBalance: [initializeValue], platformSupportedValues:[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:20:27.316 15909 15958 I CamAp_HdrRequestConfigure: initHdrVendorKey init vendor key from device spec mCameraId: 0
+11-16 22:20:27.316 15909 15958 D CamAp_Hdr: [resetRestriction] hdr
+11-16 22:20:27.316 15909 15958 D CamAp_SettingManager-0: [postRestriction], key_hdr:off post relation.
+11-16 22:20:27.316 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction252603910, mInControlling:false
+11-16 22:20:27.316 15909 15958 D CamAp_Flash: [overrideValues] headerKey = key_hdr ,currentValue = null,supportValues = null
+11-16 22:20:27.316 15909 15958 D CamAp_SceneMode: [overrideValues], headerKey:key_hdr, currentValue:null, supportValues:null
+11-16 22:20:27.316 15909 15958 D CamAp_Exposure-0: [overrideValues] + headerKey = key_hdr ,currentValue = null,supportValues null
+11-16 22:20:27.316 15909 15958 D CamAp_Focus-0: [overrideValues] + headerKey = key_hdr,currentValue = null,supportValues null
+11-16 22:20:27.316 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction252603910
+11-16 22:20:27.316 15909 15958 D CamAp_HdrRequestConfigure: [setCameraCharacteristics], mIsHdrSupported = false
+11-16 22:20:27.317 15909 15958 D CamAp_SceneModeCaptureRequestConfig: available asd modes key isn't existed
+11-16 22:20:27.317 15909 15958 D CamAp_SceneModeCaptureRequestConfig: asd request key isn't existed
+11-16 22:20:27.317 15909 15958 D CamAp_SceneModeCaptureRequestConfig: asd result key isn't existed
+11-16 22:20:27.317 15909 15958 D CamAp_SceneMode: [initializeValue], platformSupportedValues:[face-portrait, action, portrait, landscape, night, night-portrait, theatre, beach, snow, sunset, steadyphoto, fireworks, sports, party, candlelight, barcode, hdr, off]default value:off
+11-16 22:20:27.317 15909 15958 D CamAp_SceneMode: [initializeValue], value:off
+11-16 22:20:27.317 15909 15958 D CamAp_ZoomCaptureRequestConfig: [setCameraCharacteristics] MaxZoom: 4.0
+11-16 22:20:27.317 15909 15958 D CamAp_FocusCaptureRequestConfigure: [initPlatformSupportedValues] availableAfModes = [0, 1, 2, 3, 4],mSupportedFocusModeList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:20:27.317 15909 15958 D CamAp_FocusCaptureRequestConfigure: [getAppSupportedFocusModes] availableAfModes = [0, 1, 2, 3, 4],appSupportedFocusModeList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:20:27.317 15909 15958 D CamAp_FocusCaptureRequestConfigure: [getAppSupportedFocusModes] availableAfModes = [0, 1, 2, 3, 4],appSupportedFocusModeList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:20:27.317 15909 15958 D CamAp_FocusCaptureRequestConfigure: [getSettingEntryValues] supportedList = [infinity, auto, macro, continuous-video, continuous-picture]
+11-16 22:20:27.317 15909 15958 D CamAp_AntiFlicker: [initializeValue], platformSupportedValues:[off, 50hz, 60hz, auto]default value:auto
+11-16 22:20:27.318 15909 15909 D CamAp_ExposureViewController: ExposureViewController mExposureView EV = com.mediatek.camera.feature.setting.exposure.ExposureView{db9c958 V.E...... ......I. 0,0-0,0 #7f0900ae app:id/exposure_view}
+11-16 22:20:27.318 15909 15958 W CamAp_NoiseReductionCaptureRequestConfig: [setCameraCharacteristics] mNoiseReductionKey or mNoiseReductionAvailableModes is null
+11-16 22:20:27.318 15909 15958 D CamAp_ExposureCaptureRequestConfigure: [setCameraCharacteristics] mIsFlashAvailable true
+11-16 22:20:27.318 15909 15958 I CamAp_ExposureCaptureRequestConfigure: [initFlashVendorKey] mIsFlashCustomizedSupported false,sIsCustomizedFlash true,mKeyFlashCustomizedResult = CaptureResult.Key(com.mediatek.flashfeature.customizedResult),mKeyFlashCustomizedColorResult = CaptureResult.Key(com.mediatek.3afeature.awbCct),mKeyFlashCalibrationState = CaptureResult.Key(com.mediatek.flashfeature.calibration.state)
+11-16 22:20:27.318 15909 15958 D CamAp_ExposureCaptureRequestConfigure: [initFlow] normal flow
+11-16 22:20:27.318 15909 15958 D CamAp_ExposureCaptureRequestConfigure: [buildExposureCompensation]+ exposure compensation range (-4, 4),with step 0.5
+11-16 22:20:27.318 15909 15958 D CamAp_ExposureCaptureRequestConfigure: [buildExposureCompensation] - values  = [-2, -1, 0, 1, 2]
+11-16 22:20:27.318 15909 15958 D CamAp_FlashRequestConfigure: [isExternalFlashSupported] isSupported = false
+11-16 22:20:27.318 15909 15909 D CamAp_FocusView: [onLayout] set ExpandView to left
+11-16 22:20:27.318 15909 15958 D CamAp_FlashRequestConfigure: [setCameraCharacteristics], mIsPanelFlashSupported = false,mIsFlashSupported true
+11-16 22:20:27.318 15909 15909 W View    : requestLayout() improperly called by android.widget.RelativeLayout{1de9b96 V.E...... ......ID 0,0-257,257} during layout: running second layout pass
+11-16 22:20:27.318 15909 15909 W View    : requestLayout() improperly called by android.widget.RelativeLayout{b342317 I.E...... ......ID 198,17-244,240 #7f0900ac app:id/expand_view} during layout: running second layout pass
+11-16 22:20:27.319 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:20:27.319 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{44d7efa G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:20:27.319 15909 15958 D CamAp_SettingManager-0: [postRestriction], key_focus:continuous-picture post relation.
+11-16 22:20:27.319 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction252603910, mInControlling:false
+11-16 22:20:27.319 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction252603910
+11-16 22:20:27.320 15909 15958 D CamAp_SettingManager-0: [postRestriction], key_flash:auto post relation.
+11-16 22:20:27.320 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:postRestriction252603910, mInControlling:false
+11-16 22:20:27.320 15909 15958 I CamAp_Hdr: [overrideValues] headerKey = key_flash, currentValue = off,supportValues = [off, on, auto]
+11-16 22:20:27.320 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:postRestriction252603910
+11-16 22:20:27.320 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:setCameraCharacteristics252603910
+11-16 22:20:27.320 15909 15958 D CamAp_SettingManager-0: [setCameraCharacteristics]-
+11-16 22:20:27.320 15909 15958 D CamAp_P2DoneInfo: [setCameraCharacteristics], mIsSupport = true
+11-16 22:20:27.320 15909 15958 D CamAp_SettingManager-0: [configCaptureRequest], mInitialized:true
+11-16 22:20:27.320 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:configCaptureRequest252603910, mInControlling:false
+11-16 22:20:27.320 15909 15909 D CamAp_ExposureView: [initExposureView] sDeProgress 100,max = 200
+11-16 22:20:27.320 15909 15958 D CamAp_ZSDCaptureRequestConfig: [configCaptureRequest] zsd on
+11-16 22:20:27.320 15909 15958 D CamAp_AISCaptureRequestConfig: [configCaptureRequest], value:off, ais override value:null
+11-16 22:20:27.320 15909 15958 D CamAp_AISCaptureRequestConfig: [configCaptureRequest], mode[0]:255
+11-16 22:20:27.320 15909 15958 D CamAp_ISOCaptureRequestConfig: [configCaptureRequest], value:0
+11-16 22:20:27.320 15909 15958 D CamAp_MirrorCaptureRequestConfig: [configCaptureRequest] cameraId is 0, mirror on, return.
+11-16 22:20:27.321 15909 15958 D CamAp_FaceDeviceCtrl: [isNeedStart]  overrideState = true, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStart = true
+11-16 22:20:27.321 15909 15958 I CamAp_FaceCaptureRequestConfig: [configCaptureRequest] start face detection, this: com.mediatek.camera.feature.setting.facedetection.FaceCaptureRequestConfig@21d6766,mFaceDetectMode:0
+11-16 22:20:27.321 15909 15958 D CamAp_FaceDeviceCtrl: [isNeedStop]  overrideState = false, mIsPreviewStarted = true, mIsFaceDetectionSupported = true, needStop = false
+11-16 22:20:27.321 15909 15958 D CamAp_TpiCaptureRequestConfig: [configCaptureRequest], value:null
+11-16 22:20:27.321 15909 15958 D CamAp_WhiteBalanceCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:20:27.321 15909 15958 D CamAp_SceneModeCaptureRequestConfig: [configCaptureRequest], scene mode:off, mDetectedSceneMode:null
+11-16 22:20:27.321 15909 15958 D CamAp_Zoom-0: [onGetOverrideValue] mOverrideValue = on
+11-16 22:20:27.321 15909 15958 D CamAp_ZoomCaptureRequestConfig: [configCaptureRequest] this: com.mediatek.camera.feature.setting.zoom.ZoomCaptureRequestConfig@b4dca36, mCurZoomRatio = 1.0, mDistanceRatio = 0.0 mZoomRatioSupported = true mSensorRect = Rect(0, 0 - 5184, 3880)
+11-16 22:20:27.321 15909 15958 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] before mExpectedFocusMode = 0,mCurrentFocusMode 4
+11-16 22:20:27.321 15909 15958 D CamAp_FocusCaptureRequestConfigure: [configCaptureRequest] mCurrentFocusMode = 4
+11-16 22:20:27.321 15909 15958 D CamAp_AntiFlickerCaptureRequestConfig: [configCaptureRequest], value:auto
+11-16 22:20:27.322 15909 15958 D CamAp_ExposureCaptureRequestConfigure: [configCaptureRequest, shutterValue null
+11-16 22:20:27.322 15909 15958 D CamAp_Exposure-0: [getCurrentFlashValue] flashValue auto
+11-16 22:20:27.322 15909 15958 D CamAp_ExposureCaptureRequestConfigure: [addBaselineCaptureKeysToRequest] mAEMode = 2,mAeLock false,exposureCompensationIndex 0
+11-16 22:20:27.322 15909 15958 I CamAp_FlashRequestConfigure: [configCaptureRequest], mFlashMode = 0
+11-16 22:20:27.322 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:configCaptureRequest252603910
+11-16 22:20:27.322 15909 15958 D CamAp_SettingManager-0: [addViewEntry], mInitialized:true
+11-16 22:20:27.322 15909 15958 D CamAp_SettingAccessManager: [activeAccess], access:addViewEntry252603910, mInControlling:false
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.zsd.ZSDSettingView@6cdd9b3
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.picturesize.PictureSizeSettingView@16c6b70
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.iso.ISOSettingView@c860ee9
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.selftimer.SelfTimerSettingView@ed5876e
+11-16 22:20:27.323 15909 15958 D CamAp_SelfTimer: [addViewEntry] getValue() :0
+11-16 22:20:27.323 15909 15958 D CamAp_Mirror: [addViewEntry]
+11-16 22:20:27.323 15909 15958 D CamAp_PreviewMode: [addViewEntry] PreviewMode only support vsdof mode.
+11-16 22:20:27.323 15909 15958 D CamAp_TouchShutter: [addViewEntry]
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.touchshutter.TouchShutterSettingsView@d425e0f
+11-16 22:20:27.323 15909 15958 D CamAp_Location: [addViewEntry]
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.location.LocationSettingsView@c84ce9c
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.tpi.TpiSettingView@427b0a5
+11-16 22:20:27.323 15909 15958 D CamAp_WhiteBalance: [addViewEntry] entryValue:[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:20:27.323 15909 15958 D CamAp_Hdr: [addViewEntry]
+11-16 22:20:27.323 15909 15958 D CamAp_SceneMode: [addViewEntry], not support
+11-16 22:20:27.323 15909 15958 D CamAp_Focus-0: [addViewEntry]
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.antiflicker.AntiFlickerSettingView@156ac7a
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.line.LineSettingView@ad0cc2b
+11-16 22:20:27.323 15909 15958 D CamAp_CameraSound: [addViewEntry]
+11-16 22:20:27.323 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.camerasound.CameraSoundSettingsView@d5e3888
+11-16 22:20:27.324 15909 15958 D CamAp_RestoreSettings: [addViewEntry]
+11-16 22:20:27.324 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.restoresettings.RestoreSettingsView@787b221
+11-16 22:20:27.324 15909 15958 D CamAp_VolumeKey: [addViewEntry]
+11-16 22:20:27.324 15909 15958 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.volumekey.VolumeKeySettingsView@3931646
+11-16 22:20:27.324 15909 15958 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.eis.EISSettingView@68e0007
+11-16 22:20:27.324 15909 15958 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.videoquality.VideoQualitySettingView@ae25534
+11-16 22:20:27.324 15909 15958 W CamAp_SettingFragment: [removeSettingView], view:com.mediatek.camera.feature.setting.microphone.MicroPhoneSettingView@28c4f5d
+11-16 22:20:27.324 15909 15958 D CamAp_SettingAccessManager: [recycleAccess], access:addViewEntry252603910
+11-16 22:20:27.324 15909 15958 D CamAp_SettingManager-0: [refreshViewEntry], mInitialized:true
+11-16 22:20:27.324 15909 15958 I CamAp_PhotoDevice2Controller: [repeatingPreview] mSession =com.mediatek.camera.common.device.v2.Camera2CaptureSessionProxy@ffb3205 mCamera =com.mediatek.camera.common.device.v2.Camera2Proxy@d6eb90,needConfigBuiler false
+11-16 22:20:27.326 15909 15941 I CamAp_API2-Handler-0: [setRepeatingRequest]+, pending time = 2ms.
+11-16 22:20:27.326 15909 15941 E CamAp_API2-Handler-0: camera is closed,can not call : setRepeatingRequest
+11-16 22:20:27.326 15909 15941 I CamAp_API2-Handler-0: [setRepeatingRequest]-, executing time = 0ms.
+11-16 22:20:27.326 15909 15958 I CamAp_PhotoDevice2Controller: [onError] camera2proxy = com.mediatek.camera.common.device.v2.Camera2Proxy@d6eb90 error = 1
+11-16 22:20:27.327 15909 15958 I CamAp_PhotoDevice2Controller: Camera open failed, mRetryOpenCamera...false
+11-16 22:20:27.327 15909 15958 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_UNKNOWN old =CAMERA_OPENED
+11-16 22:20:27.327 15909 15958 D CamAp_CameraUtil: [showErrorAndFinish]
+11-16 22:20:27.327 15909 15958 D CamAp_PhotoDevice2Controller: [updateCameraState] new state = CAMERA_UNKNOWN old =CAMERA_UNKNOWN
+11-16 22:20:27.327 15909 15958 D CamAp_Focus-0: [setPreviewRect] 
+11-16 22:20:27.335 15909 15909 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.ais.AISSettingView@4da50d2
+11-16 22:20:27.336 15909 15909 W CamAp_SettingFragment: [addSettingView], view:com.mediatek.camera.feature.setting.whitebalance.WhiteBalanceSettingView@ee990a0
+11-16 22:20:27.336 15909 15909 D CamAp_IndicatorViewManager: [registerToIndicatorView] priority = 8
+11-16 22:20:27.337 15909 15909 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:20:27.337 15909 15909 D CamAp_QuickSwitcherManager: [registerToQuickSwitcher] priority = 10
+11-16 22:20:27.337 15909 15909 D CamAp_HdrViewController: updateHdrEntryView, value: off
+11-16 22:20:27.339 15909 15909 D CamAp_PreviewFrameLayout: registerView child = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{739cf6 V.ED..... ......I. 0,0-0,0 #7f0900f7 app:id/multi_focus_indicator} priority 20
+11-16 22:20:27.339 15909 15909 D CamAp_FocusViewController: [addMultiZoneAfView] mMultiZoneAfView = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{739cf6 V.ED..... ......I. 0,0-0,0 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:20:27.339 15909 15909 D CamAp_FocusViewController: [addFocusView] unknown orientation
+11-16 22:20:27.340 15909 15909 D CamAp_FlashViewController: view handleMessage: 1
+11-16 22:20:27.340 15909 15909 D CamAp_QuickSwitcherManager: [registerToQuickSwitcher] priority = 30
+11-16 22:20:27.340 15909 15909 D CamAp_FlashViewController: [updateFlashView] currentValue = auto
+11-16 22:20:27.341 15909 15909 D CamAp_FlashViewController: view handleMessage: 4
+11-16 22:20:27.341 15909 15909 D CamAp_FlashViewController: [updateFlashView] currentValue = auto
+11-16 22:20:27.341 15909 15909 D CamAp_QuickSwitcherManager: [updateQuickItems]
+11-16 22:20:27.341 15909 15909 D CamAp_QuickSwitcherManager: [updateQuickItems] currentModeEntry=com.mediatek.camera.common.mode.photo.PhotoModeEntry
+11-16 22:20:27.341 15909 15909 D CamAp_QuickSwitcherManager: [updateQuickItems] add flash_icon.
+11-16 22:20:27.341 15909 15909 D CamAp_CameraUtil: displayRotation=0,orientation=-1
+11-16 22:20:27.342 15909 15909 D CamAp_SettingAccessManager: [activeAccess], access:refreshViewEntry69519821, mInControlling:false
+11-16 22:20:27.342 15909 15909 D CamAp_ZSDSettingView: longliang mEntryValues:[off, on]
+11-16 22:20:27.342 15909 15909 D CamAp_ZSDSettingView: [setChecked] mChecked=true
+11-16 22:20:27.342 15909 15909 D CamAp_PictureSizeSettingView: longliang mEntryValues:[5184x3888, 3264x2448]
+11-16 22:20:27.342 15909 15909 D CamAp_AISSettingView: longliang mEntryValues:[off, on]
+11-16 22:20:27.342 15909 15909 D CamAp_AISSettingView: longliang mEntryValues:[off, on]
+11-16 22:20:27.342 15909 15909 D CamAp_ISOSettingView: longliang mEntryValues:[0, 100, 200, 400, 800, 1600]
+11-16 22:20:27.342 15909 15909 D CamAp_SelfTimerSettingView: longliang mEntryValues:[0, 2, 10]
+11-16 22:20:27.343 15909 15909 D CamAp_PreviewMode: [refreshViewEntry] PreviewMode only support vsdof mode.
+11-16 22:20:27.343 15909 15909 D CamAp_WhiteBalanceSettingView: setEntryValues mOriginalEntryValues=[auto, incandescent, daylight, fluorescent, cloudy-daylight, twilight, shade, warm-fluorescent, tungsten],entryValues=[off, auto, incandescent, fluorescent, warm-fluorescent, daylight, cloudy-daylight, twilight, shade]
+11-16 22:20:27.343 15909 15909 D CamAp_WhiteBalanceIndicatorView: [updateIndicator], scene:auto
+11-16 22:20:27.343 15909 15909 D CamAp_WhiteBalanceIndicatorView: [updateIndicator], index:0
+11-16 22:20:27.343 15909 15909 D CamAp_Hdr: refreshViewEntry, entry num = 0
+11-16 22:20:27.343 15909 15909 D CamAp_SceneMode: [refreshViewEntry], entry values:[face-portrait, action, portrait, landscape, night, night-portrait, theatre, beach, snow, sunset, steadyphoto, fireworks, sports, party, candlelight, barcode, off], value:off
+11-16 22:20:27.343 15909 15909 D CamAp_AntiFlickerSettingView: [setEntryValues] mOriginalEntryValues=[auto, off, 50hz, 60hz],entryValues=[off, 50hz, 60hz, auto]
+11-16 22:20:27.343 15909 15909 D CamAp_SettingAccessManager: [recycleAccess], access:refreshViewEntry69519821
+11-16 22:20:27.361 15909 15909 D CamAp_FocusView: [onLayout] set ExpandView to right
+11-16 22:20:27.361 15909 15909 W View    : requestLayout() improperly called by android.widget.RelativeLayout{1de9b96 V.E...... ......I. 0,0-257,257} during layout: running second layout pass
+11-16 22:20:27.361 15909 15909 W View    : requestLayout() improperly called by android.widget.RelativeLayout{b342317 I.E...... ......ID 12,17-58,240 #7f0900ac app:id/expand_view} during layout: running second layout pass
+11-16 22:20:27.361 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 10
+11-16 22:20:27.361 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.facedetection.FaceView{44d7efa G.ED..... ......I. 0,0-0,0 #7f0900b3 app:id/face_view}
+11-16 22:20:27.361 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] While loop priority = 20
+11-16 22:20:27.361 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] for loop view = com.mediatek.camera.feature.setting.focus.MultiZoneAfView{739cf6 V.ED..... ......ID 0,0-540,720 #7f0900f7 app:id/multi_focus_indicator}
+11-16 22:20:27.361 15909 15909 D CamAp_PreviewFrameLayout: [dispatchDraw] currentPriority = 20
+11-16 22:20:27.362 15909 15909 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@88deb2c
+11-16 22:20:27.363 15909 15970 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@88deb2c
+11-16 22:20:27.370 15909 15909 I Surface : Creating surface for consumer unnamed-15909-5 with slotExpansion=1 for 64 slots
+11-16 22:20:27.370 15909 15909 I Surface : Creating surface for consumer VRI[CameraLauncher]#1(BLAST Consumer)1 with slotExpansion=1 for 64 slots
+11-16 22:20:27.380 15909 15909 D CamAp_FlashViewController: view handleMessage: 4
+11-16 22:20:27.380 15909 15909 D CamAp_FlashViewController: [updateFlashView] currentValue = auto
+11-16 22:20:27.392 15909 16028 W InteractionJankMonitor: Initializing without READ_DEVICE_CONFIG permission. enabled=false, interval=1, missedFrameThreshold=3, frameTimeThreshold=64, package=com.mediatek.camera
+11-16 22:20:27.400 15909 15909 D VRI[CameraLauncher]: WindowInsets changed: statusBars:[0,43,0,0] 
+11-16 22:20:27.530 15909 15909 D VRI[CameraLauncher]: WindowInsets changed: statusBars:null

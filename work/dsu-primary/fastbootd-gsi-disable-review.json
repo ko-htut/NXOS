@@ -1,0 +1,90 @@
+{
+  "schema": "nx1-android15-fastbootd-gsi-disable-review-v1",
+  "offline_only": true,
+  "finding": "Supported by AOSP Android15 userspace fastbootd. Not proven for OEM bootloader fastboot. Host sends raw command and does not auto-switch modes.",
+  "bound_sequence_for_root_review_only": [
+    [
+      "fastboot",
+      "-s",
+      "<verified_serial>",
+      "getvar",
+      "product"
+    ],
+    [
+      "fastboot",
+      "-s",
+      "<verified_serial>",
+      "getvar",
+      "is-userspace"
+    ],
+    [
+      "fastboot",
+      "-s",
+      "<verified_serial>",
+      "gsi",
+      "status"
+    ],
+    [
+      "fastboot",
+      "-s",
+      "<verified_serial>",
+      "gsi",
+      "disable"
+    ],
+    [
+      "fastboot",
+      "-s",
+      "<verified_serial>",
+      "reboot"
+    ]
+  ],
+  "gates": [
+    "root sole phone-I/O owner",
+    "actual connected target serial/product match NX1",
+    "is-userspace=yes",
+    "root explicitly selects fallback after normal one-shot restart failed",
+    "no -w, erase, format, flash, wipe-super or gsi wipe flags"
+  ],
+  "handler": {
+    "file": "system-core-fastboot-device-commands.cpp",
+    "lines": [
+      651,
+      693
+    ],
+    "behavior": [
+      "requires exactly two args",
+      "AutoMountMetadata must succeed",
+      "requires IsGsiInstalled",
+      "disable blocked only if physical device locked AND active DSU name ends .lock",
+      "disable calls android::gsi::DisableGsi",
+      "returns OKAY Success only on success"
+    ]
+  },
+  "disable_effect": {
+    "source": "libgsi.cpp",
+    "lines": [
+      116,
+      117
+    ],
+    "operation": "android::base::WriteStringToFile(kInstallStatusDisabled,kDsuInstallStatusFile)",
+    "value": "disabled",
+    "file": "/metadata/gsi/dsu/install_status",
+    "effects": "Changes DSU eligibility marker; retains DSU images/userdata. No partition erase, filesystem format or firmware flash in this call. Metadata must mount successfully."
+  },
+  "host": {
+    "file": "system-core-fastboot-fastboot.cpp",
+    "lines": [
+      2574,
+      2581
+    ],
+    "operation": "joins gsi subargs with colon and calls fb->RawCommand; no automatic fastbootd transition"
+  },
+  "mode": "AOSP command is registered in FastbootDevice userspace daemon. Ordinary OEM LK bootloader has independent command implementation, no support inferred.",
+  "one_shot_source": "libgsi.cpp ShouldBootIntoGsi logic marks install_status disabled and syncs when one_shot_boot exists, before allowing current GSI attempt; next true kernel boot should therefore skip DSU. Framework/process restart may not re-run this. Does not prove current observed reboot type or exact failure.",
+  "primary_urls": [
+    "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/fastboot/device/commands.cpp#651",
+    "https://android.googlesource.com/platform/system/core/+/32bd7a7dd5190626302b661d818f1d23d9be7b0b/fastboot/fastboot.cpp#2574",
+    "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/libgsi.cpp#116"
+  ],
+  "source_manifest": "fastboot-gsi-source-provenance.json"
+}

@@ -1,0 +1,222 @@
+{
+  "schema": "nx1-cn20260602-derived-active-a-super-v1",
+  "phone_IO": false,
+  "artifact_kind": "June official OTA-derived OS-only profile; not a factory archive",
+  "builder_sha256": "036a4df35533272362c126713ca27dc0a2ae7d7c937ce9856102bdb962b4df4b",
+  "geometry_source_sha256": "888b1e981314f88e971979ea1d578bd83238d0fe59ded19c396130e8fe030ed9",
+  "geometry_preserved_bytes_sha256": "a797e50acc7aed7027d6de98620698281edbe05974b2b81f58504a608a410bf8",
+  "OTA_sha256": "93438792bae1f9ef6550ae28214ead0043518636b1540d7eef238192eb20ee07",
+  "input_target_images": {
+    "system": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system.img",
+      "size": 1235509248,
+      "sha256": "41ba2f0c10a5de5a874b4f8877704564254e77d0bea55c283151f969b9c58d62"
+    },
+    "vendor": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vendor.img",
+      "size": 288432128,
+      "sha256": "0d4049e76693e82996b598287fd1e7463e6c7b7dc4c7caad6b2aab8321e0dbc9"
+    },
+    "product": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/product.img",
+      "size": 188682240,
+      "sha256": "5f9319671236fc8a4cc2fd18c008de375b972588ccc07c538fd033a2dfa793b3"
+    },
+    "system_ext": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system_ext.img",
+      "size": 699211776,
+      "sha256": "e2ed471c768348ee2652403786b36e56e2d16c7186968d3da47e875a28675a84"
+    },
+    "odm_dlkm": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/odm_dlkm.img",
+      "size": 348160,
+      "sha256": "3399f82f09c06975727446e8e640ffac33df13571a247e63511c1ba8b284c074"
+    },
+    "system_dlkm": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system_dlkm.img",
+      "size": 7196672,
+      "sha256": "75ac5061c435a4d61c472b8696d4844680858b7c109d3c4fdebfa05939dcdbea"
+    },
+    "vendor_dlkm": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vendor_dlkm.img",
+      "size": 12701696,
+      "sha256": "137b01cc7d57c8bc65664cfc02ae06bbc917911042981c0e8d1750b664d8ae18"
+    },
+    "boot": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/boot.img",
+      "size": 67108864,
+      "sha256": "0450354f70d8bd7862a1006d605a6e6ff9758696dc22137d8c3ff3aab44a38de"
+    },
+    "vendor_boot": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vendor_boot.img",
+      "size": 67108864,
+      "sha256": "9c271baa8f6d995815e0ef40c8292bc45f4d12fb0e4a7fb02336b49f9e8f117d"
+    },
+    "init_boot": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/init_boot.img",
+      "size": 8388608,
+      "sha256": "b27750f505a3e02711140ac23a5e5b3c0a2a8d0029e58af66cdcc90a764bf3f4"
+    },
+    "dtbo": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/dtbo.img",
+      "size": 8388608,
+      "sha256": "86f480607a7041a750e192fb99aadb18ff26b44681180debb8c95ac86cbce2c9"
+    },
+    "vbmeta_system": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vbmeta_system.img",
+      "size": 4096,
+      "sha256": "03bddb22872a8b5fb3a85162b359365494c67cdffd6d77635e52eaf61be7a5c5"
+    },
+    "vbmeta_vendor": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vbmeta_vendor.img",
+      "size": 4096,
+      "sha256": "174c820b13615a8ea5e7357d90caabd7f79ce4d8a24abec24941a158fa716939"
+    },
+    "vbmeta": {
+      "path": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vbmeta.img",
+      "size": 8192,
+      "sha256": "51352b6f3ac00e63a9464f82631b5ed05881632bf598d395d9bd1eb25848ce80"
+    }
+  },
+  "maps": {
+    "system_a": {
+      "bytes": 1235509248,
+      "physical_offset": 1048576,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "vendor_a": {
+      "bytes": 288432128,
+      "physical_offset": 1236557824,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "product_a": {
+      "bytes": 188682240,
+      "physical_offset": 1524989952,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "system_ext_a": {
+      "bytes": 699211776,
+      "physical_offset": 1713672192,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "odm_dlkm_a": {
+      "bytes": 348160,
+      "physical_offset": 2412883968,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "system_dlkm_a": {
+      "bytes": 7196672,
+      "physical_offset": 2413232128,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "vendor_dlkm_a": {
+      "bytes": 12701696,
+      "physical_offset": 2420428800,
+      "group": "main_a",
+      "attributes": 1
+    },
+    "system_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    },
+    "vendor_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    },
+    "product_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    },
+    "system_ext_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    },
+    "odm_dlkm_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    },
+    "system_dlkm_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    },
+    "vendor_dlkm_b": {
+      "bytes": 0,
+      "group": "main_b",
+      "attributes": 1
+    }
+  },
+  "all_six_LP_metadata_blocks_identical": true,
+  "metadata_sha256": "cdc44b2c17f7ad7df6668ef4a537059b720da593c1071172b686cc330bd974c7",
+  "super_bytes": 9663676416,
+  "active_logical_bytes": 2432081920,
+  "unused_physical_space_initialized_to_zero": true,
+  "static_images": {
+    "boot_a": {
+      "file": "boot_a.img",
+      "bytes": 67108864,
+      "unpadded_OTA_bytes": 67108864,
+      "unpadded_OTA_sha256": "0450354f70d8bd7862a1006d605a6e6ff9758696dc22137d8c3ff3aab44a38de",
+      "sha256": "0450354f70d8bd7862a1006d605a6e6ff9758696dc22137d8c3ff3aab44a38de"
+    },
+    "vendor_boot_a": {
+      "file": "vendor_boot_a.img",
+      "bytes": 67108864,
+      "unpadded_OTA_bytes": 67108864,
+      "unpadded_OTA_sha256": "9c271baa8f6d995815e0ef40c8292bc45f4d12fb0e4a7fb02336b49f9e8f117d",
+      "sha256": "9c271baa8f6d995815e0ef40c8292bc45f4d12fb0e4a7fb02336b49f9e8f117d"
+    },
+    "init_boot_a": {
+      "file": "init_boot_a.img",
+      "bytes": 8388608,
+      "unpadded_OTA_bytes": 8388608,
+      "unpadded_OTA_sha256": "b27750f505a3e02711140ac23a5e5b3c0a2a8d0029e58af66cdcc90a764bf3f4",
+      "sha256": "b27750f505a3e02711140ac23a5e5b3c0a2a8d0029e58af66cdcc90a764bf3f4"
+    },
+    "dtbo_a": {
+      "file": "dtbo_a.img",
+      "bytes": 8388608,
+      "unpadded_OTA_bytes": 8388608,
+      "unpadded_OTA_sha256": "86f480607a7041a750e192fb99aadb18ff26b44681180debb8c95ac86cbce2c9",
+      "sha256": "86f480607a7041a750e192fb99aadb18ff26b44681180debb8c95ac86cbce2c9"
+    },
+    "vbmeta_system_a": {
+      "file": "vbmeta_system_a.img",
+      "bytes": 8388608,
+      "unpadded_OTA_bytes": 4096,
+      "unpadded_OTA_sha256": "03bddb22872a8b5fb3a85162b359365494c67cdffd6d77635e52eaf61be7a5c5",
+      "sha256": "a2ece208d87bfb906bce3c79d6e3b9d728f4c3d64e9a55ec757afd276b313773"
+    },
+    "vbmeta_vendor_a": {
+      "file": "vbmeta_vendor_a.img",
+      "bytes": 8388608,
+      "unpadded_OTA_bytes": 4096,
+      "unpadded_OTA_sha256": "174c820b13615a8ea5e7357d90caabd7f79ce4d8a24abec24941a158fa716939",
+      "sha256": "5170c220377322820da978408ccedfd5916ca3f4ed6373efcf7c4411332a6b78"
+    },
+    "vbmeta_a": {
+      "file": "vbmeta_a.img",
+      "bytes": 8388608,
+      "unpadded_OTA_bytes": 8192,
+      "unpadded_OTA_sha256": "51352b6f3ac00e63a9464f82631b5ed05881632bf598d395d9bd1eb25848ce80",
+      "sha256": "77b58a500f7f2cca480efaed22bda9e748a8ed7882ede6a19c1456b149a13317"
+    }
+  },
+  "no_donor_unused_super_payload_copied": true,
+  "source_images_modified": false,
+  "no_lowlevel_or_user_partitions_in_artifact": true,
+  "independent_review_sha256": "c731dcaf33e8c3a0efeb917bbe24b946c94b94ea2158a9bd87fecd8f5e6e960c",
+  "derived_super_sha256": "1ca057e65d48a2b281325c9fb3ece988721fc64ed06f2989ed29bfa2300741df",
+  "offline_artifact_gate_pass": true
+}

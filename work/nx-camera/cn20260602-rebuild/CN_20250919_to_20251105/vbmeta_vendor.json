@@ -1,0 +1,23 @@
+{
+  "name": "vbmeta_vendor",
+  "stage": "CN_20250919_to_20251105_official.zip",
+  "source_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20250829_to_20250919/vbmeta_vendor.img",
+  "source_info": {
+    "size": 4096,
+    "sha256": "9ff3fc1f7e745c8fdefc38951f01f784053ac15d9fd3d8a3575bcceae29e8444"
+  },
+  "target_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20250919_to_20251105/vbmeta_vendor.img",
+  "target_info": {
+    "size": 4096,
+    "sha256": "d4aa23ee44601870633db5fa9993eab9f9f91519ecf00ac977e0b998f12d33d4"
+  },
+  "target_hash_verified": true,
+  "operations": {
+    "BROTLI_BSDIFF": 1
+  },
+  "source_extent_hash_checks": 1,
+  "data_blob_hash_checks": 1,
+  "verity": null,
+  "fec": null,
+  "phone_io": false
+}

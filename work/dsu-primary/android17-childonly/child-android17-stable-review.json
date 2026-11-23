@@ -1,0 +1,51 @@
+{
+  "schema": "child-android17-stable-primary-review-v1",
+  "checked_utc": "2026-11-16T06:57:13.328845+00:00",
+  "release_page": "https://developer.android.com/topic/generic-system-image/releases",
+  "stable_arm64_no_gms": {
+    "build": "CP3A.260905.010",
+    "classification": "Android17 QPR1, explicitly stable release in official release index",
+    "release_date": "2026-09-17",
+    "published_spl_precision": "September2026 only; exact day not asserted",
+    "published_sha256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+    "official_url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+    "size_bytes_parent_measured": 1166864309,
+    "size_independently_measured_here": false
+  },
+  "initial_stable_alternative": {
+    "build": "CP2A.260605.012",
+    "classification": "Android17 initial stable release",
+    "release_date": "2026-06-18",
+    "published_spl_precision": "June2026 only; exact day not asserted",
+    "published_sha256": "8e545e1e1e977c3b43b4e54a3af463f3e7d1c3177b120e772138334e15f48f75",
+    "official_url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP2A.260605.012-15430684-8e545e1e.zip"
+  },
+  "dsu_catalog_findings": {
+    "root_source": "https://dl.google.com/developers/android/gsi/gsi-src.json",
+    "root_android17_include_present": false,
+    "direct_cinnamonbun_dsc": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/gsi-dsc.json",
+    "direct_feed_build": "DP11.261030.003",
+    "direct_feed_os_version_string": "D",
+    "direct_feed_spl": "2026-10-05",
+    "stable_cp3a_present": false,
+    "conclusion": "Current feed does not establish stable17 candidate; use explicit stable release record and package hash instead."
+  },
+  "generic_prerequisites": {
+    "source": "https://developer.android.com/topic/generic-system-image",
+    "requirements": [
+      "Unlocked bootloader",
+      "Full Treble compliance",
+      "Device originally launched Android9/API28 or newer",
+      "ARM64 ABI match",
+      "Full VNDK cross-version support for newer GSI per generic guide"
+    ],
+    "android17_specific_numeric_kernel_floor_in_reviewed_release_notes": null,
+    "nx1_or_cn20250728_validation_claim_found": false,
+    "note": "These are documented generic prerequisites, not observed device checks by this child."
+  },
+  "known_issue": {
+    "source": "https://developer.android.com/about/versions/17/qpr1/gsi-release-notes",
+    "finding": "Google lists GSI power-cycle/reboot failures on some devices; successful DSU installation does not establish boot reliability. Generic release instructions do not establish DSU-specific recovery."
+  },
+  "no_payload_or_device_actions": true
+}

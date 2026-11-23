@@ -1,0 +1,8 @@
+{
+  "module": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/patches/video_profile_port.py",
+  "sha256": "f1fbb0716a62d883afc35423f601254e394f68d7f42d63388dad5cda74670dc6",
+  "py_compile_passed": true,
+  "fresh_smali_assembly_passed": true,
+  "invoke_access_errors": 0,
+  "mutation_scope": "New module and isolated validation tree only; no main apply_photo_port.py or production tree edits."
+}

@@ -1,0 +1,610 @@
+
+/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libcrfaceV4.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+000000000007fbf0 <Java_com_colorreco_libface_CRFaceV4_nativeInit>:
+   7fbf0: 12800000     	mov	w0, #-0x1               // =-1
+   7fbf4: d65f03c0     	ret
+
+000000000007fbf8 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2>:
+   7fbf8: d103c3ff     	sub	sp, sp, #0xf0
+   7fbfc: f90053f9     	str	x25, [sp, #0xa0]
+   7fc00: a90b5ff8     	stp	x24, x23, [sp, #0xb0]
+   7fc04: a90c57f6     	stp	x22, x21, [sp, #0xc0]
+   7fc08: a90d4ff4     	stp	x20, x19, [sp, #0xd0]
+   7fc0c: a90e7bfd     	stp	x29, x30, [sp, #0xe0]
+   7fc10: 910383fd     	add	x29, sp, #0xe0
+   7fc14: d53bd048     	mrs	x8, TPIDR_EL0
+   7fc18: f9401508     	ldr	x8, [x8, #0x28]
+   7fc1c: aa0003f3     	mov	x19, x0
+   7fc20: aa0303f4     	mov	x20, x3
+   7fc24: aa0203f6     	mov	x22, x2
+   7fc28: f81b83a8     	stur	x8, [x29, #-0x48]
+   7fc2c: f9400268     	ldr	x8, [x19]
+   7fc30: aa1403e1     	mov	x1, x20
+   7fc34: aa1f03e2     	mov	x2, xzr
+   7fc38: f942a508     	ldr	x8, [x8, #0x548]
+   7fc3c: d63f0100     	blr	x8
+   7fc40: aa0003f5     	mov	x21, x0
+   7fc44: 97fffab3     	bl	0x7e710 <FaceAlignInit_ColorReco@plt>
+   7fc48: 2a0003f8     	mov	w24, w0
+   7fc4c: 7100071f     	cmp	w24, #0x1
+   7fc50: 54000dc1     	b.ne	0x7fe08 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x210>
+   7fc54: b4000ed6     	cbz	x22, 0x7fe2c <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x234>
+   7fc58: f9400268     	ldr	x8, [x19]
+   7fc5c: 900007c1     	adrp	x1, 0x177000 <_Unwind_Backtrace+0xbcc>
+   7fc60: 91378021     	add	x1, x1, #0xde0
+   7fc64: aa1303e0     	mov	x0, x19
+   7fc68: f9401908     	ldr	x8, [x8, #0x30]
+   7fc6c: d63f0100     	blr	x8
+   7fc70: aa0003e8     	mov	x8, x0
+   7fc74: b4000d88     	cbz	x8, 0x7fe24 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x22c>
+   7fc78: f9400269     	ldr	x9, [x19]
+   7fc7c: 900007c2     	adrp	x2, 0x177000 <_Unwind_Backtrace+0xbcc>
+   7fc80: 900007c3     	adrp	x3, 0x177000 <_Unwind_Backtrace+0xbcc>
+   7fc84: 9137e042     	add	x2, x2, #0xdf8
+   7fc88: f9408529     	ldr	x9, [x9, #0x108]
+   7fc8c: 91381c63     	add	x3, x3, #0xe07
+   7fc90: aa1303e0     	mov	x0, x19
+   7fc94: aa0803e1     	mov	x1, x8
+   7fc98: d63f0120     	blr	x9
+   7fc9c: aa0003e8     	mov	x8, x0
+   7fca0: b4000c28     	cbz	x8, 0x7fe24 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x22c>
+   7fca4: aa1303e0     	mov	x0, x19
+   7fca8: aa1603e1     	mov	x1, x22
+   7fcac: aa0803e2     	mov	x2, x8
+   7fcb0: 97fff640     	bl	0x7d5b0 <_ZN7_JNIEnv16CallObjectMethodEP8_jobjectP10_jmethodIDz@plt>
+   7fcb4: aa0003f6     	mov	x22, x0
+   7fcb8: b4000d76     	cbz	x22, 0x7fe64 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x26c>
+   7fcbc: f9400268     	ldr	x8, [x19]
+   7fcc0: aa1303e0     	mov	x0, x19
+   7fcc4: aa1603e1     	mov	x1, x22
+   7fcc8: aa1f03e2     	mov	x2, xzr
+   7fccc: f942a508     	ldr	x8, [x8, #0x548]
+   7fcd0: d63f0100     	blr	x8
+   7fcd4: aa0003f7     	mov	x23, x0
+   7fcd8: 910063e0     	add	x0, sp, #0x18
+   7fcdc: 9100a3e2     	add	x2, sp, #0x28
+   7fce0: aa1703e1     	mov	x1, x23
+   7fce4: 94036d39     	bl	0x15b1c8 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x47628>
+   7fce8: 910023e0     	add	x0, sp, #0x8
+   7fcec: 910063e1     	add	x1, sp, #0x18
+   7fcf0: 321e07e3     	orr	w3, wzr, #0xc
+   7fcf4: aa1f03e2     	mov	x2, xzr
+   7fcf8: 94036c27     	bl	0x15ad94 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x471f4>
+   7fcfc: 900007c2     	adrp	x2, 0x177000 <_Unwind_Backtrace+0xbcc>
+   7fd00: 91387042     	add	x2, x2, #0xe1c
+   7fd04: 910023e0     	add	x0, sp, #0x8
+   7fd08: 52800263     	mov	w3, #0x13               // =19
+   7fd0c: aa1f03e1     	mov	x1, xzr
+   7fd10: 94037724     	bl	0x15d9a0 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x49e00>
+   7fd14: 90000d39     	adrp	x25, 0x223000
+   7fd18: f9400008     	ldr	x8, [x0]
+   7fd1c: f9467339     	ldr	x25, [x25, #0xce0]
+   7fd20: 910043e1     	add	x1, sp, #0x10
+   7fd24: f9000be8     	str	x8, [sp, #0x10]
+   7fd28: 91006329     	add	x9, x25, #0x18
+   7fd2c: f9000009     	str	x9, [x0]
+   7fd30: 9100a3e0     	add	x0, sp, #0x28
+   7fd34: 97fff987     	bl	0x7e350 <_ZN3MD5C1ERKSs@plt>
+   7fd38: f9400be8     	ldr	x8, [sp, #0x10]
+   7fd3c: d1006100     	sub	x0, x8, #0x18
+   7fd40: eb19001f     	cmp	x0, x25
+   7fd44: 54000941     	b.ne	0x7fe6c <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x274>
+   7fd48: f94007e8     	ldr	x8, [sp, #0x8]
+   7fd4c: d1006100     	sub	x0, x8, #0x18
+   7fd50: eb19001f     	cmp	x0, x25
+   7fd54: 540009e1     	b.ne	0x7fe90 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x298>
+   7fd58: 910043e8     	add	x8, sp, #0x10
+   7fd5c: 9100a3e0     	add	x0, sp, #0x28
+   7fd60: 97fff180     	bl	0x7c360 <_ZN3MD55toStrEv@plt>
+   7fd64: 900007c1     	adrp	x1, 0x177000 <_Unwind_Backtrace+0xbcc>
+   7fd68: 9138c021     	add	x1, x1, #0xe30
+   7fd6c: 910043e0     	add	x0, sp, #0x10
+   7fd70: 940374a0     	bl	0x15cff0 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x49450>
+   7fd74: f9400be8     	ldr	x8, [sp, #0x10]
+   7fd78: 2a0003f8     	mov	w24, w0
+   7fd7c: d1006100     	sub	x0, x8, #0x18
+   7fd80: eb19001f     	cmp	x0, x25
+   7fd84: 54000981     	b.ne	0x7feb4 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x2bc>
+   7fd88: 90000d29     	adrp	x9, 0x223000
+   7fd8c: f9473d29     	ldr	x9, [x9, #0xe78]
+   7fd90: 7100031f     	cmp	w24, #0x0
+   7fd94: 1a9f07e8     	cset	w8, ne
+   7fd98: aa1303e0     	mov	x0, x19
+   7fd9c: 39000128     	strb	w8, [x9]
+   7fda0: f9400268     	ldr	x8, [x19]
+   7fda4: 12800009     	mov	w9, #-0x1               // =-1
+   7fda8: aa1403e1     	mov	x1, x20
+   7fdac: aa1503e2     	mov	x2, x21
+   7fdb0: f942a908     	ldr	x8, [x8, #0x550]
+   7fdb4: 5a891538     	cneg	w24, w9, eq
+   7fdb8: d63f0100     	blr	x8
+   7fdbc: f9400268     	ldr	x8, [x19]
+   7fdc0: aa1303e0     	mov	x0, x19
+   7fdc4: aa1603e1     	mov	x1, x22
+   7fdc8: aa1703e2     	mov	x2, x23
+   7fdcc: f942a908     	ldr	x8, [x8, #0x550]
+   7fdd0: d63f0100     	blr	x8
+   7fdd4: f9400fe8     	ldr	x8, [sp, #0x18]
+   7fdd8: d1006100     	sub	x0, x8, #0x18
+   7fddc: eb19001f     	cmp	x0, x25
+   7fde0: 54000280     	b.eq	0x7fe30 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x238>
+   7fde4: 90000d29     	adrp	x9, 0x223000
+   7fde8: f942ed29     	ldr	x9, [x9, #0x5d8]
+   7fdec: d1002108     	sub	x8, x8, #0x8
+   7fdf0: b4000749     	cbz	x9, 0x7fed8 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x2e0>
+   7fdf4: 885ffd09     	ldaxr	w9, [x8]
+   7fdf8: 5100052a     	sub	w10, w9, #0x1
+   7fdfc: 880bfd0a     	stlxr	w11, w10, [x8]
+   7fe00: 35ffffab     	cbnz	w11, 0x7fdf4 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x1fc>
+   7fe04: 14000038     	b	0x7fee4 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x2ec>
+   7fe08: f9400268     	ldr	x8, [x19]
+   7fe0c: aa1303e0     	mov	x0, x19
+   7fe10: aa1403e1     	mov	x1, x20
+   7fe14: aa1503e2     	mov	x2, x21
+   7fe18: f942a908     	ldr	x8, [x8, #0x550]
+   7fe1c: d63f0100     	blr	x8
+   7fe20: 14000004     	b	0x7fe30 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x238>
+   7fe24: 128000b8     	mov	w24, #-0x6              // =-6
+   7fe28: 14000002     	b	0x7fe30 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x238>
+   7fe2c: 321d77f8     	orr	w24, wzr, #0xfffffff9
+   7fe30: d53bd048     	mrs	x8, TPIDR_EL0
+   7fe34: f9401508     	ldr	x8, [x8, #0x28]
+   7fe38: f85b83a9     	ldur	x9, [x29, #-0x48]
+   7fe3c: eb09011f     	cmp	x8, x9
+   7fe40: 540008c1     	b.ne	0x7ff58 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x360>
+   7fe44: 2a1803e0     	mov	w0, w24
+   7fe48: a94e7bfd     	ldp	x29, x30, [sp, #0xe0]
+   7fe4c: a94d4ff4     	ldp	x20, x19, [sp, #0xd0]
+   7fe50: a94c57f6     	ldp	x22, x21, [sp, #0xc0]
+   7fe54: a94b5ff8     	ldp	x24, x23, [sp, #0xb0]
+   7fe58: f94053f9     	ldr	x25, [sp, #0xa0]
+   7fe5c: 9103c3ff     	add	sp, sp, #0xf0
+   7fe60: d65f03c0     	ret
+   7fe64: 321d73f8     	orr	w24, wzr, #0xfffffff8
+   7fe68: 17fffff2     	b	0x7fe30 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x238>
+   7fe6c: 90000d29     	adrp	x9, 0x223000
+   7fe70: f942ed29     	ldr	x9, [x9, #0x5d8]
+   7fe74: d1002108     	sub	x8, x8, #0x8
+   7fe78: b4000409     	cbz	x9, 0x7fef8 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x300>
+   7fe7c: 885ffd09     	ldaxr	w9, [x8]
+   7fe80: 5100052a     	sub	w10, w9, #0x1
+   7fe84: 880bfd0a     	stlxr	w11, w10, [x8]
+   7fe88: 35ffffab     	cbnz	w11, 0x7fe7c <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x284>
+   7fe8c: 1400001e     	b	0x7ff04 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x30c>
+   7fe90: 90000d29     	adrp	x9, 0x223000
+   7fe94: f942ed29     	ldr	x9, [x9, #0x5d8]
+   7fe98: d1002108     	sub	x8, x8, #0x8
+   7fe9c: b40003e9     	cbz	x9, 0x7ff18 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x320>
+   7fea0: 885ffd09     	ldaxr	w9, [x8]
+   7fea4: 5100052a     	sub	w10, w9, #0x1
+   7fea8: 880bfd0a     	stlxr	w11, w10, [x8]
+   7feac: 35ffffab     	cbnz	w11, 0x7fea0 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x2a8>
+   7feb0: 1400001d     	b	0x7ff24 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x32c>
+   7feb4: 90000d29     	adrp	x9, 0x223000
+   7feb8: f942ed29     	ldr	x9, [x9, #0x5d8]
+   7febc: d1002108     	sub	x8, x8, #0x8
+   7fec0: b40003c9     	cbz	x9, 0x7ff38 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x340>
+   7fec4: 885ffd09     	ldaxr	w9, [x8]
+   7fec8: 5100052a     	sub	w10, w9, #0x1
+   7fecc: 880bfd0a     	stlxr	w11, w10, [x8]
+   7fed0: 35ffffab     	cbnz	w11, 0x7fec4 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x2cc>
+   7fed4: 1400001c     	b	0x7ff44 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x34c>
+   7fed8: b9400109     	ldr	w9, [x8]
+   7fedc: 5100052a     	sub	w10, w9, #0x1
+   7fee0: b900010a     	str	w10, [x8]
+   7fee4: 7100013f     	cmp	w9, #0x0
+   7fee8: 54fffa4c     	b.gt	0x7fe30 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x238>
+   7feec: 9100a3e1     	add	x1, sp, #0x28
+   7fef0: 94037ab1     	bl	0x15e9b4 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x4ae14>
+   7fef4: 17ffffcf     	b	0x7fe30 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x238>
+   7fef8: b9400109     	ldr	w9, [x8]
+   7fefc: 5100052a     	sub	w10, w9, #0x1
+   7ff00: b900010a     	str	w10, [x8]
+   7ff04: 7100013f     	cmp	w9, #0x0
+   7ff08: 54fff20c     	b.gt	0x7fd48 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x150>
+   7ff0c: 910083e1     	add	x1, sp, #0x20
+   7ff10: 94037aa9     	bl	0x15e9b4 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x4ae14>
+   7ff14: 17ffff8d     	b	0x7fd48 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x150>
+   7ff18: b9400109     	ldr	w9, [x8]
+   7ff1c: 5100052a     	sub	w10, w9, #0x1
+   7ff20: b900010a     	str	w10, [x8]
+   7ff24: 7100013f     	cmp	w9, #0x0
+   7ff28: 54fff18c     	b.gt	0x7fd58 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x160>
+   7ff2c: 910083e1     	add	x1, sp, #0x20
+   7ff30: 94037aa1     	bl	0x15e9b4 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x4ae14>
+   7ff34: 17ffff89     	b	0x7fd58 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x160>
+   7ff38: b9400109     	ldr	w9, [x8]
+   7ff3c: 5100052a     	sub	w10, w9, #0x1
+   7ff40: b900010a     	str	w10, [x8]
+   7ff44: 7100013f     	cmp	w9, #0x0
+   7ff48: 54fff20c     	b.gt	0x7fd88 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x190>
+   7ff4c: 910023e1     	add	x1, sp, #0x8
+   7ff50: 94037a99     	bl	0x15e9b4 <_ZNK10__cxxabiv121__vmi_class_type_info11__do_upcastEPKNS_17__class_type_infoEPKvRNS1_15__upcast_resultE+0x4ae14>
+   7ff54: 17ffff8d     	b	0x7fd88 <Java_com_colorreco_libface_CRFaceV4_nativeInitV2+0x190>
+   7ff58: 97fffa4a     	bl	0x7e880 <__stack_chk_fail@plt>
+
+000000000007ff5c <_ZN7_JNIEnv16CallObjectMethodEP8_jobjectP10_jmethodIDz>:
+   7ff5c: d104c3ff     	sub	sp, sp, #0x130
+   7ff60: a9114ffc     	stp	x28, x19, [sp, #0x110]
+   7ff64: a9127bfd     	stp	x29, x30, [sp, #0x120]
+   7ff68: 910483fd     	add	x29, sp, #0x120
+   7ff6c: ad039fe6     	stp	q6, q7, [sp, #0x70]
+   7ff70: ad0297e4     	stp	q4, q5, [sp, #0x50]
+   7ff74: ad018fe2     	stp	q2, q3, [sp, #0x30]
+   7ff78: ad0087e0     	stp	q0, q1, [sp, #0x10]
+   7ff7c: a9391fa6     	stp	x6, x7, [x29, #-0x70]
+   7ff80: a93817a4     	stp	x4, x5, [x29, #-0x80]
+   7ff84: f81783a3     	stur	x3, [x29, #-0x88]
+   7ff88: d53bd053     	mrs	x19, TPIDR_EL0
+   7ff8c: f9401669     	ldr	x9, [x19, #0x28]
+   7ff90: 910043eb     	add	x11, sp, #0x10
+   7ff94: d10223ac     	sub	x12, x29, #0x88
+   7ff98: 321963e8     	orr	w8, wzr, #0xffffff80
+   7ff9c: 128004ea     	mov	w10, #-0x28             // =-40
+   7ffa0: f90007e9     	str	x9, [sp, #0x8]
+   7ffa4: 910043a9     	add	x9, x29, #0x10
+   7ffa8: 9102016b     	add	x11, x11, #0x80
+   7ffac: 9100a18c     	add	x12, x12, #0x28
+   7ffb0: 293c23aa     	stp	w10, w8, [x29, #-0x20]
+   7ffb4: a93d2fac     	stp	x12, x11, [x29, #-0x30]
+   7ffb8: f81c83a9     	stur	x9, [x29, #-0x38]
+   7ffbc: f9400008     	ldr	x8, [x0]
+   7ffc0: d100e3a9     	sub	x9, x29, #0x38
+   7ffc4: ad400121     	ldp	q1, q0, [x9]
+   7ffc8: d10183a3     	sub	x3, x29, #0x60
+   7ffcc: f9408d08     	ldr	x8, [x8, #0x118]
+   7ffd0: ad3d03a1     	stp	q1, q0, [x29, #-0x60]
+   7ffd4: d63f0100     	blr	x8
+   7ffd8: f9401668     	ldr	x8, [x19, #0x28]
+   7ffdc: f94007e9     	ldr	x9, [sp, #0x8]
+   7ffe0: eb09011f     	cmp	x8, x9
+   7ffe4: 540000a1     	b.ne	0x7fff8 <_ZN7_JNIEnv16CallObjectMethodEP8_jobjectP10_jmethodIDz+0x9c>
+   7ffe8: a9527bfd     	ldp	x29, x30, [sp, #0x120]
+   7ffec: a9514ffc     	ldp	x28, x19, [sp, #0x110]
+   7fff0: 9104c3ff     	add	sp, sp, #0x130
+   7fff4: d65f03c0     	ret
+   7fff8: 97fffa22     	bl	0x7e880 <__stack_chk_fail@plt>
+
+
+/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libcrfaceV4.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+00000000000843e0 <_ZN12FileBufferCR5freadEPviiP7__sFILE>:
+   84440: d110c3ff     	sub	sp, sp, #0x430
+   84444: d10183ff     	sub	sp, sp, #0x60
+   84448: a90053f3     	stp	x19, x20, [sp]
+   8444c: f0000cf4     	adrp	x20, 0x223000
+   84450: f9002bfe     	str	x30, [sp, #0x50]
+   84454: a90263f7     	stp	x23, x24, [sp, #0x20]
+   84458: 9000d1f8     	adrp	x24, 0x1ac0000 <InputDataV3+0x707ec0>
+   8445c: f9436a83     	ldr	x3, [x20, #0x6d0]
+   84460: a90473fb     	stp	x27, x28, [sp, #0x40]
+   84464: a9015bf5     	stp	x21, x22, [sp, #0x10]
+   84468: a9036bf9     	stp	x25, x26, [sp, #0x30]
+   8446c: b94e9301     	ldr	w1, [x24, #0xe90]
+   84470: 913a431c     	add	x28, x24, #0xe90
+   84474: f9400063     	ldr	x3, [x3]
+   84478: 5280001b     	mov	w27, #0x0               // =0
+   8447c: f90247e3     	str	x3, [sp, #0x488]
+   84480: 35000201     	cbnz	w1, 0x844c0 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0xe0>
+   84484: f9436a94     	ldr	x20, [x20, #0x6d0]
+   84488: 2a1b03e0     	mov	w0, w27
+   8448c: f94247e2     	ldr	x2, [sp, #0x488]
+   84490: f9400281     	ldr	x1, [x20]
+   84494: eb01005f     	cmp	x2, x1
+   84498: 540023e1     	b.ne	0x84914 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x534>
+   8449c: a94053f3     	ldp	x19, x20, [sp]
+   844a0: a9415bf5     	ldp	x21, x22, [sp, #0x10]
+   844a4: a94263f7     	ldp	x23, x24, [sp, #0x20]
+   844a8: a9436bf9     	ldp	x25, x26, [sp, #0x30]
+   844ac: a94473fb     	ldp	x27, x28, [sp, #0x40]
+   844b0: f9402bfe     	ldr	x30, [sp, #0x50]
+   844b4: 910183ff     	add	sp, sp, #0x60
+   844b8: 9110c3ff     	add	sp, sp, #0x430
+   844bc: d65f03c0     	ret
+   844c0: f0000ce1     	adrp	x1, 0x223000
+   844c4: 9101e3f3     	add	x19, sp, #0x78
+   844c8: 5297a382     	mov	w2, #0xbd1c             // =48412
+   844cc: f90037e0     	str	x0, [sp, #0x68]
+   844d0: 72a00ba2     	movk	w2, #0x5d, lsl #16
+   844d4: aa1303e0     	mov	x0, x19
+   844d8: f9417c21     	ldr	x1, [x1, #0x2f8]
+   844dc: 900007b6     	adrp	x22, 0x178000
+   844e0: b9000a7b     	str	w27, [x19, #0x8]
+   844e4: f000d215     	adrp	x21, 0x1ac7000 <tmpBox+0x6c88>
+   844e8: b9000e7b     	str	w27, [x19, #0xc]
+   844ec: f000d63a     	adrp	x26, 0x1b4b000 <tmpBox+0x8ac88>
+   844f0: f900027f     	str	xzr, [x19]
+   844f4: 97ffe867     	bl	0x7e690 <_ZN12FileBufferCR9setbufferEPci@plt>
+   844f8: 900007a2     	adrp	x2, 0x178000
+   844fc: 9134a2c1     	add	x1, x22, #0xd28
+   84500: 9134e042     	add	x2, x2, #0xd38
+   84504: 52800060     	mov	w0, #0x3                // =3
+   84508: f000d659     	adrp	x25, 0x1b4f000 <tmpBox+0x8ec88>
+   8450c: 100020b7     	adr	x23, 0x84920 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x540>
+   84510: 97ffe2d0     	bl	0x7d050 <__android_log_print@plt>
+   84514: f94037e4     	ldr	x4, [sp, #0x68]
+   84518: 900007a1     	adrp	x1, 0x178000
+   8451c: 91354021     	add	x1, x1, #0xd50
+   84520: 910223e0     	add	x0, sp, #0x88
+   84524: aa0403e2     	mov	x2, x4
+   84528: 97ffdfee     	bl	0x7c4e0 <sprintf@plt>
+   8452c: 2a1b03e1     	mov	w1, w27
+   84530: d28ea602     	mov	x2, #0x7530             // =30000
+   84534: 91004380     	add	x0, x28, #0x10
+   84538: 97ffe4f2     	bl	0x7d900 <memset@plt>
+   8453c: d28a6002     	mov	x2, #0x5300             // =21248
+   84540: 911242a0     	add	x0, x21, #0x490
+   84544: 2a1b03e1     	mov	w1, w27
+   84548: f2a000e2     	movk	x2, #0x7, lsl #16
+   8454c: 913d0000     	add	x0, x0, #0xf40
+   84550: b000d5db     	adrp	x27, 0x1b3d000 <tmpBox+0x7cc88>
+   84554: 910e437b     	add	x27, x27, #0x390
+   84558: 97ffe4ea     	bl	0x7d900 <memset@plt>
+   8455c: 910d0361     	add	x1, x27, #0x340
+   84560: 52801102     	mov	w2, #0x88               // =136
+   84564: 52800083     	mov	w3, #0x4                // =4
+   84568: d2800004     	mov	x4, #0x0                // =0
+   8456c: aa1303e0     	mov	x0, x19
+   84570: 97ffe1b8     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   84574: 91158361     	add	x1, x27, #0x560
+   84578: 52872c02     	mov	w2, #0x3960             // =14688
+   8457c: 52800083     	mov	w3, #0x4                // =4
+   84580: d2800004     	mov	x4, #0x0                // =0
+   84584: aa1303e0     	mov	x0, x19
+   84588: 97ffe1b2     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   8458c: 91024343     	add	x3, x26, #0x90
+   84590: 5283a982     	mov	w2, #0x1d4c             // =7500
+   84594: 9137807b     	add	x27, x3, #0xde0
+   84598: d2800004     	mov	x4, #0x0                // =0
+   8459c: aa1b03e1     	mov	x1, x27
+   845a0: 52800043     	mov	w3, #0x2                // =2
+   845a4: aa1303e0     	mov	x0, x19
+   845a8: 97ffe1aa     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   845ac: 91124321     	add	x1, x25, #0x490
+   845b0: 52800043     	mov	w3, #0x2                // =2
+   845b4: 9112003c     	add	x28, x1, #0x480
+   845b8: d2800004     	mov	x4, #0x0                // =0
+   845bc: aa1c03e1     	mov	x1, x28
+   845c0: aa1303e0     	mov	x0, x19
+   845c4: 5283a982     	mov	w2, #0x1d4c             // =7500
+   845c8: 97ffe1a2     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   845cc: 3dc002e4     	ldr	q4, [x23]
+   845d0: d000d667     	adrp	x7, 0x1b52000 <tmpBox+0x91c88>
+   845d4: b000d6a6     	adrp	x6, 0x1b59000 <tmpBox+0x98c88>
+   845d8: 911e40e5     	add	x5, x7, #0x790
+   845dc: 913a40c4     	add	x4, x6, #0xe90
+   845e0: 91400f68     	add	x8, x27, #0x3, lsl #12  // =0x3000
+   845e4: aa1b03e3     	mov	x3, x27
+   845e8: 913080a5     	add	x5, x5, #0xc20
+   845ec: aa1c03e1     	mov	x1, x28
+   845f0: 91294084     	add	x4, x4, #0xa50
+   845f4: 912a4108     	add	x8, x8, #0xa90
+   845f8: 3cc10461     	ldr	q1, [x3], #0x10
+   845fc: aa0503e2     	mov	x2, x5
+   84600: 3cc10420     	ldr	q0, [x1], #0x10
+   84604: aa0403e0     	mov	x0, x4
+   84608: 910080a5     	add	x5, x5, #0x20
+   8460c: 91008084     	add	x4, x4, #0x20
+   84610: 0f10a423     	sshll	v3.4s, v1.4h, #0x0
+   84614: eb08007f     	cmp	x3, x8
+   84618: 0f10a402     	sshll	v2.4s, v0.4h, #0x0
+   8461c: 4f10a421     	sshll2	v1.4s, v1.8h, #0x0
+   84620: 4f10a400     	sshll2	v0.4s, v0.8h, #0x0
+   84624: 4e21d863     	scvtf	v3.4s, v3.4s
+   84628: 4e21d842     	scvtf	v2.4s, v2.4s
+   8462c: 4e21d821     	scvtf	v1.4s, v1.4s
+   84630: 4e21d800     	scvtf	v0.4s, v0.4s
+   84634: 6e24fc63     	fdiv	v3.4s, v3.4s, v4.4s
+   84638: 6e24fc42     	fdiv	v2.4s, v2.4s, v4.4s
+   8463c: 6e24fc21     	fdiv	v1.4s, v1.4s, v4.4s
+   84640: 6e24fc00     	fdiv	v0.4s, v0.4s, v4.4s
+   84644: 3c810443     	str	q3, [x2], #0x10
+   84648: 3c810402     	str	q2, [x0], #0x10
+   8464c: 3d800041     	str	q1, [x2]
+   84650: 3d800000     	str	q0, [x0]
+   84654: 54fffd21     	b.ne	0x845f8 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x218>
+   84658: 91124320     	add	x0, x25, #0x490
+   8465c: 91024341     	add	x1, x26, #0x90
+   84660: 91378021     	add	x1, x1, #0xde0
+   84664: 91120000     	add	x0, x0, #0x480
+   84668: 91400c21     	add	x1, x1, #0x3, lsl #12   // =0x3000
+   8466c: 91400c00     	add	x0, x0, #0x3, lsl #12   // =0x3000
+   84670: 911e40e7     	add	x7, x7, #0x790
+   84674: 913a40c5     	add	x5, x6, #0xe90
+   84678: 913080e6     	add	x6, x7, #0xc20
+   8467c: 912940a5     	add	x5, x5, #0xa50
+   84680: 79d5242c     	ldrsh	w12, [x1, #0xa92]
+   84684: 5296ee82     	mov	w2, #0xb774             // =46964
+   84688: 79d5240b     	ldrsh	w11, [x0, #0xa92]
+   8468c: 91401cc6     	add	x6, x6, #0x7, lsl #12   // =0x7000
+   84690: 79d5282a     	ldrsh	w10, [x1, #0xa94]
+   84694: 91401ca5     	add	x5, x5, #0x7, lsl #12   // =0x7000
+   84698: 79d52809     	ldrsh	w9, [x0, #0xa94]
+   8469c: 72a00022     	movk	w2, #0x1, lsl #16
+   846a0: 79d52c28     	ldrsh	w8, [x1, #0xa96]
+   846a4: 79d52c07     	ldrsh	w7, [x0, #0xa96]
+   846a8: 79d52023     	ldrsh	w3, [x1, #0xa90]
+   846ac: b000d6e1     	adrp	x1, 0x1b61000 <tmpBox+0xa0c88>
+   846b0: 79d52004     	ldrsh	w4, [x0, #0xa90]
+   846b4: 91164021     	add	x1, x1, #0x590
+   846b8: 1e220186     	scvtf	s6, w12
+   846bc: 91220021     	add	x1, x1, #0x880
+   846c0: 1e220165     	scvtf	s5, w11
+   846c4: aa1303e0     	mov	x0, x19
+   846c8: 1e220144     	scvtf	s4, w10
+   846cc: 1e220123     	scvtf	s3, w9
+   846d0: 1e220102     	scvtf	s2, w8
+   846d4: 1e2200e1     	scvtf	s1, w7
+   846d8: 1e220070     	scvtf	s16, w3
+   846dc: 52800043     	mov	w3, #0x2                // =2
+   846e0: 1e220087     	scvtf	s7, w4
+   846e4: d2800004     	mov	x4, #0x0                // =0
+   846e8: 1c001240     	ldr	s0, 0x84930 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x550>
+   846ec: 1e201842     	fdiv	s2, s2, s0
+   846f0: 1e201a10     	fdiv	s16, s16, s0
+   846f4: 1e2018e7     	fdiv	s7, s7, s0
+   846f8: bd052cc2     	str	s2, [x6, #0x52c]
+   846fc: 1e2018c6     	fdiv	s6, s6, s0
+   84700: bd0520d0     	str	s16, [x6, #0x520]
+   84704: 1e2018a5     	fdiv	s5, s5, s0
+   84708: bd0520a7     	str	s7, [x5, #0x520]
+   8470c: 1e201884     	fdiv	s4, s4, s0
+   84710: bd0524c6     	str	s6, [x6, #0x524]
+   84714: 1e201863     	fdiv	s3, s3, s0
+   84718: bd0524a5     	str	s5, [x5, #0x524]
+   8471c: 1e201820     	fdiv	s0, s1, s0
+   84720: bd0528c4     	str	s4, [x6, #0x528]
+   84724: bd0528a3     	str	s3, [x5, #0x528]
+   84728: bd052ca0     	str	s0, [x5, #0x52c]
+   8472c: 97ffe149     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   84730: 9000d8a1     	adrp	x1, 0x1b98000 <tmpBox+0xd7c88>
+   84734: 5296ee82     	mov	w2, #0xb774             // =46964
+   84738: 91264021     	add	x1, x1, #0x990
+   8473c: 72a00022     	movk	w2, #0x1, lsl #16
+   84740: 910dc021     	add	x1, x1, #0x370
+   84744: 52800043     	mov	w3, #0x2                // =2
+   84748: d2800004     	mov	x4, #0x0                // =0
+   8474c: aa1303e0     	mov	x0, x19
+   84750: 97ffe140     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   84754: d000da41     	adrp	x1, 0x1bce000 <tmpBox+0x10dc88>
+   84758: 32141fe2     	mov	w2, #0xff000            // =1044480
+   8475c: 91324021     	add	x1, x1, #0xc90
+   84760: 52800043     	mov	w3, #0x2                // =2
+   84764: 913d8039     	add	x25, x1, #0xf60
+   84768: aa1303e0     	mov	x0, x19
+   8476c: aa1903e1     	mov	x1, x25
+   84770: d2800004     	mov	x4, #0x0                // =0
+   84774: 97ffe137     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   84778: 10000e40     	adr	x0, 0x84940 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x560>
+   8477c: 9000ea42     	adrp	x2, 0x1dcc000 <tmpBox+0x30bc88>
+   84780: 91324042     	add	x2, x2, #0xc90
+   84784: aa1903e1     	mov	x1, x25
+   84788: 3dc00002     	ldr	q2, [x0]
+   8478c: 913d8042     	add	x2, x2, #0xf60
+   84790: 9147fb23     	add	x3, x25, #0x1fe, lsl #12 // =0x1fe000
+   84794: 3cc10420     	ldr	q0, [x1], #0x10
+   84798: aa0203e0     	mov	x0, x2
+   8479c: 91008042     	add	x2, x2, #0x20
+   847a0: 0f10a401     	sshll	v1.4s, v0.4h, #0x0
+   847a4: eb03003f     	cmp	x1, x3
+   847a8: 4f10a400     	sshll2	v0.4s, v0.8h, #0x0
+   847ac: 4e21d821     	scvtf	v1.4s, v1.4s
+   847b0: 4e21d800     	scvtf	v0.4s, v0.4s
+   847b4: 6e22fc21     	fdiv	v1.4s, v1.4s, v2.4s
+   847b8: 6e22fc00     	fdiv	v0.4s, v0.4s, v2.4s
+   847bc: 3c810401     	str	q1, [x0], #0x10
+   847c0: 3d800000     	str	q0, [x0]
+   847c4: 54fffe81     	b.ne	0x84794 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x3b4>
+   847c8: 90010a21     	adrp	x1, 0x21c8000 <tmpBox+0x707c88>
+   847cc: 529f9002     	mov	w2, #0xfc80             // =64640
+   847d0: 91324021     	add	x1, x1, #0xc90
+   847d4: 72a00142     	movk	w2, #0xa, lsl #16
+   847d8: 913d8039     	add	x25, x1, #0xf60
+   847dc: 52800043     	mov	w3, #0x2                // =2
+   847e0: aa1903e1     	mov	x1, x25
+   847e4: d2800004     	mov	x4, #0x0                // =0
+   847e8: aa1303e0     	mov	x0, x19
+   847ec: 97ffe119     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   847f0: 90011521     	adrp	x1, 0x2328000 <tmpBox+0x867c88>
+   847f4: 529f9002     	mov	w2, #0xfc80             // =64640
+   847f8: 911e4021     	add	x1, x1, #0x790
+   847fc: 72a00142     	movk	w2, #0xa, lsl #16
+   84800: 91358021     	add	x1, x1, #0xd60
+   84804: 52800043     	mov	w3, #0x2                // =2
+   84808: aa1303e0     	mov	x0, x19
+   8480c: d2800004     	mov	x4, #0x0                // =0
+   84810: 97ffe110     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   84814: 3dc002e2     	ldr	q2, [x23]
+   84818: 90012022     	adrp	x2, 0x2488000 <tmpBox+0x9c7c88>
+   8481c: 91457f23     	add	x3, x25, #0x15f, lsl #12 // =0x15f000
+   84820: 910a4042     	add	x2, x2, #0x290
+   84824: aa1903e1     	mov	x1, x25
+   84828: 912d8042     	add	x2, x2, #0xb60
+   8482c: 91240063     	add	x3, x3, #0x900
+   84830: 3cc10420     	ldr	q0, [x1], #0x10
+   84834: aa0203e0     	mov	x0, x2
+   84838: 91008042     	add	x2, x2, #0x20
+   8483c: 0f10a401     	sshll	v1.4s, v0.4h, #0x0
+   84840: eb03003f     	cmp	x1, x3
+   84844: 4f10a400     	sshll2	v0.4s, v0.8h, #0x0
+   84848: 4e21d821     	scvtf	v1.4s, v1.4s
+   8484c: 4e21d800     	scvtf	v0.4s, v0.4s
+   84850: 6e22fc21     	fdiv	v1.4s, v1.4s, v2.4s
+   84854: 6e22fc00     	fdiv	v0.4s, v0.4s, v2.4s
+   84858: 3c810401     	str	q1, [x0], #0x10
+   8485c: 3d800000     	str	q0, [x0]
+   84860: 54fffe81     	b.ne	0x84830 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x450>
+   84864: f0013601     	adrp	x1, 0x2747000 <tmpBox+0xc86c88>
+   84868: 52800042     	mov	w2, #0x2                // =2
+   8486c: 91224021     	add	x1, x1, #0x890
+   84870: 5283a983     	mov	w3, #0x1d4c             // =7500
+   84874: 911d8021     	add	x1, x1, #0x760
+   84878: d2800004     	mov	x4, #0x0                // =0
+   8487c: aa1303e0     	mov	x0, x19
+   84880: 5280003b     	mov	w27, #0x1               // =1
+   84884: 97ffe0f3     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   84888: d0013621     	adrp	x1, 0x274a000 <tmpBox+0xc89c88>
+   8488c: 5296ee82     	mov	w2, #0xb774             // =46964
+   84890: 912e4021     	add	x1, x1, #0xb90
+   84894: 72a00022     	movk	w2, #0x1, lsl #16
+   84898: 913c0021     	add	x1, x1, #0xf00
+   8489c: 52800083     	mov	w3, #0x4                // =4
+   848a0: d2800004     	mov	x4, #0x0                // =0
+   848a4: aa1303e0     	mov	x0, x19
+   848a8: 97ffe0ea     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   848ac: 913a4301     	add	x1, x24, #0xe90
+   848b0: 52813882     	mov	w2, #0x9c4              // =2500
+   848b4: 91004021     	add	x1, x1, #0x10
+   848b8: 52800083     	mov	w3, #0x4                // =4
+   848bc: d2800004     	mov	x4, #0x0                // =0
+   848c0: aa1303e0     	mov	x0, x19
+   848c4: 97ffe0e3     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   848c8: 911242a1     	add	x1, x21, #0x490
+   848cc: 52938802     	mov	w2, #0x9c40             // =40000
+   848d0: 913d0021     	add	x1, x1, #0xf40
+   848d4: 52800083     	mov	w3, #0x4                // =4
+   848d8: d2800004     	mov	x4, #0x0                // =0
+   848dc: aa1303e0     	mov	x0, x19
+   848e0: 97ffe0dc     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   848e4: 9101d3e1     	add	x1, sp, #0x74
+   848e8: 2a1b03e2     	mov	w2, w27
+   848ec: aa1303e0     	mov	x0, x19
+   848f0: 52800083     	mov	w3, #0x4                // =4
+   848f4: d2800004     	mov	x4, #0x0                // =0
+   848f8: 97ffe0d6     	bl	0x7cc50 <_ZN12FileBufferCR5freadEPviiP7__sFILE@plt>
+   848fc: 900007a2     	adrp	x2, 0x178000
+   84900: 9134a2c1     	add	x1, x22, #0xd28
+   84904: 9135a042     	add	x2, x2, #0xd68
+   84908: 52800060     	mov	w0, #0x3                // =3
+   8490c: 97ffe1d1     	bl	0x7d050 <__android_log_print@plt>
+   84910: 17fffedd     	b	0x84484 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0xa4>
+   84914: 97ffe7db     	bl	0x7e880 <__stack_chk_fail@plt>
+   84918: d503201f     	nop
+   8491c: d503201f     	nop
+
+
+/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility/native-dependencies/libcrfaceV4.so:	file format elf64-littleaarch64
+
+Disassembly of section .text:
+
+0000000000085a00 <FaceAlignInit_ColorReco>:
+   85a00: d10043ff     	sub	sp, sp, #0x10
+   85a04: f0000781     	adrp	x1, 0x178000
+   85a08: f0000782     	adrp	x2, 0x178000
+   85a0c: 9134a021     	add	x1, x1, #0xd28
+   85a10: 91360042     	add	x2, x2, #0xd80
+   85a14: a9007bf3     	stp	x19, x30, [sp]
+   85a18: aa0003f3     	mov	x19, x0
+   85a1c: 52800060     	mov	w0, #0x3                // =3
+   85a20: 97ffdd8c     	bl	0x7d050 <__android_log_print@plt>
+   85a24: aa1303e0     	mov	x0, x19
+   85a28: 97fffa86     	bl	0x84440 <_ZN12FileBufferCR5freadEPviiP7__sFILE+0x60>
+   85a2c: 53001c00     	uxtb	w0, w0
+   85a30: a9407bf3     	ldp	x19, x30, [sp]
+   85a34: 910043ff     	add	sp, sp, #0x10
+   85a38: d65f03c0     	ret

@@ -1,0 +1,40 @@
+{
+  "images": [
+    {
+      "name": "GSI ARM64",
+      "os_version": "B",
+      "cpu_abi": "arm64-v8a",
+      "details": "arm64-exp-BP1A.250405.005.C1-13151952-61d23231",
+      "spl": "2025-04-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-15-tos.txt",
+      "uri": "https://dl.google.com/developers/android/vic/images/gsi/aosp_arm64-exp-BP1A.250405.005.C1-13151952-61d23231.zip"
+    },
+    {
+      "name": "GSI X86_64",
+      "os_version": "B",
+      "cpu_abi": "x86_64",
+      "details": "x86_64-exp-BP1A.250405.005.C1-13151952-12978bf9",
+      "spl": "2025-04-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-15-tos.txt",
+      "uri": "https://dl.google.com/developers/android/vic/images/gsi/aosp_x86_64-exp-BP1A.250405.005.C1-13151952-12978bf9.zip"
+    },
+    {
+      "name": "GSI+GMS ARM64",
+      "os_version": "B",
+      "cpu_abi": "arm64-v8a",
+      "details": "gms_arm64-exp-BP1A.250405.005.C1-13151952-48d6db2a",
+      "spl": "2025-04-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-15-tos.txt",
+      "uri": "https://dl.google.com/developers/android/vic/images/gsi/gsi_gms_arm64-exp-BP1A.250405.005.C1-13151952-48d6db2a.zip"
+    },
+    {
+      "name": "GSI+GMS X86_64",
+      "os_version": "B",
+      "cpu_abi": "x86_64",
+      "details": "gms_x86_64-exp-BP1A.250405.005.C1-13151952-a080bdd6",
+      "spl": "2025-04-05",
+      "tos": "https://dl.google.com/developers/android/gsi/gsi-15-tos.txt",
+      "uri": "https://dl.google.com/developers/android/vic/images/gsi/gsi_gms_x86_64-exp-BP1A.250405.005.C1-13151952-a080bdd6.zip"
+    }
+  ]
+}

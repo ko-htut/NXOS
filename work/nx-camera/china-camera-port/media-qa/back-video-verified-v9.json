@@ -1,0 +1,48 @@
+{
+  "time": 1794847095.175092,
+  "kind": "video",
+  "lens": "back",
+  "owned_media_id": 43,
+  "published": true,
+  "row": "Row: 0 _id=43, mime_type=video/mp4, _size=13128684, is_pending=0, width=1920, height=1080",
+  "bytes": 13128684,
+  "sha256": "18de023ddf1b359b62c415063db4f4fe6a04cac4047bcb09a9700cf527538b2d",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "h264",
+        "codec_type": "video",
+        "width": 1920,
+        "height": 1080,
+        "r_frame_rate": "90000/1",
+        "duration": "4.987800",
+        "nb_read_frames": "81",
+        "side_data_list": [
+          {}
+        ]
+      },
+      {
+        "codec_name": "aac",
+        "codec_type": "audio",
+        "sample_rate": "48000",
+        "channels": 1,
+        "r_frame_rate": "0/0",
+        "duration": "5.120000",
+        "nb_read_frames": "240"
+      }
+    ],
+    "format": {
+      "duration": "5.171400",
+      "size": "13128684"
+    }
+  },
+  "decoded_sample_extrema": [
+    147,
+    253
+  ],
+  "decoded_sample_stddev": 22.036330326471596,
+  "media_retained_on_host": false,
+  "pass": true
+}

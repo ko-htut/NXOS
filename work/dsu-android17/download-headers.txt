@@ -1,0 +1,21 @@
+HTTP/1.1 200 OK
+Accept-Ranges: bytes
+Cache-Control: no-transform
+Cache-Control: public
+Cache-Control: max-age=86400
+Content-Disposition: attachment
+Content-Length: 1166864309
+Content-Security-Policy: default-src 'none'
+Content-Type: application/zip
+Etag: "6cd9f25"
+Last-Modified: Thu, 17 Sep 2026 19:45:14 GMT
+Server: downloads
+Vary: Accept-Encoding
+Vary: Origin
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Identity-Content-Length: 1166864309
+X-Xss-Protection: 0
+Date: Mon, 16 Nov 2026 06:56:03 GMT
+Alt-Svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+

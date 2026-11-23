@@ -1,0 +1,41 @@
+{
+  "scope": "Public primary forum/author sources for newer full China NX1 firmware; no device I/O or messaging",
+  "exact_requested_full_package_found": false,
+  "sources": [
+    {
+      "url": "https://4pda.to/forum/index.php?showtopic=1108431&st=720",
+      "post": 730,
+      "author": "badcodelab",
+      "date": "2026-04-13",
+      "finding": "Author says retained public MEGA China package is older; links China firmware post139140085 and says several OTA updates are needed for cameras to work normally. Observation is firsthand community report, not a verification for this phone.",
+      "access": "Search index text available; direct pageHTTP403"
+    },
+    {
+      "url": "https://4pda.to/forum/index.php?showtopic=1108431&st=100",
+      "post": 105,
+      "linked_post_id": 139140085,
+      "author": "badcodelab",
+      "date": "2025-09-15",
+      "finding": "Referenced China firmware is T69_S39_BLUEFOX_NX1_20250829. Author says folder installation instructions likely erase data and had not tested it on a personal device at that time. No evidence this is CN20260602.",
+      "access": "Search index text available; page and direct normalPythonGETHTTP403, so cloudsharehref not extracted"
+    },
+    {
+      "url": "https://amachi.me/posts/nx1evox.html",
+      "finding": "Author guide explicitly uses official USA20251029 base; not a newer China firmware source. Official base link points to bluefoxforum.com/single/988."
+    }
+  ],
+  "camera_batch_context": {
+    "url": "https://4pda.to/forum/index.php?showtopic=1108431&st=100",
+    "post": 107,
+    "date": "2025-09-15",
+    "finding": "User quotes manufacturer Reddit message saying new upgraded camera batch ready20September2025. Corroborates variant risk, not proof of this phone sensor."
+  },
+  "queries": [
+    "T69_S39_BLUEFOX_NX1_20250829 download",
+    "T69_S39_BLUEFOX_NX1_20250829 drive",
+    "T69_S39_BLUEFOX_NX1 excluding4PDA",
+    "NX1 20260602 CN",
+    "蓝狐NX1 固件 网盘"
+  ],
+  "result": "No verified newer full China package mirror found. Existing official OTA chain from cn_ota_search is more concrete and should take precedence."
+}

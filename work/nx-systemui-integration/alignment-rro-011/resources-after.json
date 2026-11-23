@@ -1,0 +1,7 @@
+{
+  "status_bar_padding_top": "8.0dip",
+  "status_bar_padding_start": "12.0dip",
+  "status_bar_padding_end": "6.0dip",
+  "status_bar_height": "@17105766 -> 60.0dip",
+  "status_bar_padding_without_rounded_corners": "@2131167858 -> 20.0dip"
+}

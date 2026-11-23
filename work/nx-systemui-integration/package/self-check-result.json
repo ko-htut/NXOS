@@ -1,0 +1,21 @@
+{
+  "checks_passed": 14,
+  "checks": [
+    "exact_final_layout_accepts",
+    "fixed_height_prototype_rejected",
+    "original_without_custom_view_rejected",
+    "hidden_style_index_rejected",
+    "original_node_mutation_rejected",
+    "placeholder_detected_not_runtime_view",
+    "dex_checksum_rejected",
+    "truncated_dex_rejected",
+    "only_direct_signature_metadata_stripped",
+    "wrong_base_hash_rejected",
+    "missing_xml_view_rejected_by_default",
+    "original_class_collision_rejected",
+    "output_cannot_replace_base",
+    "negative_builds_publish_no_apk"
+  ],
+  "device_operations": false,
+  "packager_sha256": "1719f9c70af29f7698b8167113e7a13b9ad8bc33f3e930d6040691143c9216e9"
+}

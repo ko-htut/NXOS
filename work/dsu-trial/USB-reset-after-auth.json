@@ -1,0 +1,48 @@
+{
+  "time": "2026-11-16T06:36:53.089909+00:00",
+  "USB_reset_returncode": 0,
+  "stdout": "",
+  "stderr": "",
+  "checks": [
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": "",
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    }
+  ]
+}

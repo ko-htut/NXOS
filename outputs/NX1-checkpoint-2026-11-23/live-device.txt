@@ -1,0 +1,172 @@
+--- Captured Asia/Bangkok ---
+2026-11-23T15:46:04+07:00
+
+--- Authorized ADB transport ---
+192.168.1.82:43581 device
+
+--- getprop ro.serialno ---
+TLF2608A000083
+
+--- getprop ro.build.version.release ---
+17
+
+--- getprop ro.build.version.sdk ---
+37
+
+--- getprop ro.build.id ---
+CP3A.260905.010
+
+--- getprop ro.build.fingerprint ---
+Android/aosp_arm64/generic_arm64:17/CP3A.260905.010/16176746:user/release-keys
+
+--- getprop ro.vendor.build.fingerprint ---
+BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys
+
+--- getprop ro.build.version.security_patch ---
+2026-09-05
+
+--- getprop sys.boot_completed ---
+1
+
+--- getprop gsm.sim.state ---
+ABSENT,ABSENT
+
+--- getprop ro.boot.verifiedbootstate ---
+orange
+
+--- getprop ro.boot.flash.locked ---
+0
+
+--- am get-current-user ---
+0
+
+--- getenforce ---
+Enforcing
+
+--- gsi_tool status ---
+running
+installed
+disabled
+
+--- wm size ---
+Physical size: 540x1168
+
+--- wm density ---
+Physical density: 270
+
+--- HOME package ---
+priority=0 preferredOrder=0 match=0x108000 specificIndex=-1 isDefault=true
+dev.nx1.home/.MainActivity
+
+--- HOME role ---
+        name=android.app.role.HOME
+        fallback_enabled=true
+        holders=dev.nx1.home
+      }
+
+--- Relevant settings ---
+secure navigation_mode=2
+secure nx_combined_status_enabled=1
+
+--- NX overlays ---
+[x] dev.nx1.overlay.framework.cutout
+[x] dev.nx1.overlay.systemui
+
+--- Display geometry ---
+mCurrentFocus=Window{b68d654 u0 NotificationShade}
+mDisplayCutout=DisplayCutout{insets=Rect(0, 58 - 0, 0) waterfall=Insets{left=0, top=0, right=0, bottom=0} boundingRect={Bounds=[Rect(0, 0 - 0, 0), Rect(160, 20 - 380, 58), Rect(0, 0 - 0, 0), Rect(0, 0 - 0, 0)]} cutoutPathParserInfo={CutoutPathParserInfo{displayWidth=540 displayHeight=1168 physicalDisplayWidth=540 physicalDisplayHeight=1168 density={1.6875} cutoutSpec={M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z} rotation={0} scale={1.0} physicalPixelDisplaySizeRatio={1.0}}} sideOverrides={}}
+InsetsSource id=d0c90000 type=statusBars frame=[0,0][540,101] visible=true flags= sideHint=TOP
+mSource=InsetsSource id=d0c90000 type=statusBars frame=[0,0][540,101] visible=true flags= sideHint=TOP
+
+--- dev.nx1.home ---
+package:/data/app/~~T0HJ4-1a8AUBgw7YnK0O6w==/dev.nx1.home-TIAqOo5R0JLqWsbqBsP0gQ==/base.apk
+codePath=/data/app/~~T0HJ4-1a8AUBgw7YnK0O6w==/dev.nx1.home-TIAqOo5R0JLqWsbqBsP0gQ==
+versionCode=12 minSdk=26 targetSdk=36
+versionName=0.8.1
+lastUpdateTime=2026-11-23 14:57:56
+User 0: ceDataInode=3251 deDataInode=1756 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+User 0:
+d210814a12b4b195328738fd0ba4c318fe47a5493dd831fd113af89cf6d34cca  /data/app/~~T0HJ4-1a8AUBgw7YnK0O6w==/dev.nx1.home-TIAqOo5R0JLqWsbqBsP0gQ==/base.apk
+
+--- com.android.systemui ---
+package:/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk
+codePath=/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==
+versionCode=37 minSdk=37 targetSdk=37
+versionName=17
+lastUpdateTime=2026-11-16 17:31:44
+User 0: ceDataInode=2432 deDataInode=910 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+codePath=/system/system_ext/priv-app/SystemUI
+lastUpdateTime=1970-01-01 06:59:59
+User 0: ceDataInode=0 deDataInode=0 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+User 0:
+8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f  /data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk
+
+--- com.mediatek.camera ---
+package:/data/app/~~xBWqqH_MNNX5RKOciaAV4A==/com.mediatek.camera-mYnsGOZ3Dn-i5pi7YDzDGQ==/base.apk
+codePath=/data/app/~~xBWqqH_MNNX5RKOciaAV4A==/com.mediatek.camera-mYnsGOZ3Dn-i5pi7YDzDGQ==
+versionCode=60030 minSdk=21 targetSdk=34
+versionName=1.1.60030
+lastUpdateTime=2026-11-23 12:42:29
+User 0: ceDataInode=8338 deDataInode=8341 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+User 0:
+f5ca6c655f5970018a016a2f246073fab665ce4c341dfc308c58ae3b23bd8893  /data/app/~~xBWqqH_MNNX5RKOciaAV4A==/com.mediatek.camera-mYnsGOZ3Dn-i5pi7YDzDGQ==/base.apk
+
+--- com.android.camera2 ---
+package:/system/product/app/Camera2/Camera2.apk
+codePath=/system/product/app/Camera2
+versionCode=20002000 minSdk=37 targetSdk=1000
+versionName=2.0.002
+lastUpdateTime=2026-11-16 14:05:02
+User 0: ceDataInode=2137 deDataInode=1126 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=false notLaunched=false enabled=0 instant=false virtual=false quarantined=false
+User 0:
+24632b0e1a1c22741177583b0dfd4a3fa71ff9b1d1b72af60a3d7cf373c7e61f  /system/product/app/Camera2/Camera2.apk
+
+--- dev.nx1.overlay.framework.cutout ---
+package:/data/app/~~6J-WakQBPrO8hUDwJt9pgg==/dev.nx1.overlay.framework.cutout-tOJi-7WexMkknPQPnM_beg==/base.apk
+codePath=/data/app/~~6J-WakQBPrO8hUDwJt9pgg==/dev.nx1.overlay.framework.cutout-tOJi-7WexMkknPQPnM_beg==
+versionCode=1 minSdk=29 targetSdk=36
+versionName=1.0
+lastUpdateTime=2026-11-16 15:59:14
+User 0: ceDataInode=2660 deDataInode=2502 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false
+User 0:
+82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024  /data/app/~~6J-WakQBPrO8hUDwJt9pgg==/dev.nx1.overlay.framework.cutout-tOJi-7WexMkknPQPnM_beg==/base.apk
+
+--- dev.nx1.overlay.systemui ---
+package:/data/app/~~6HXc22GdoR6LbdtbvDwDUw==/dev.nx1.overlay.systemui-nU17qg47WLRcHQoYewO_yg==/base.apk
+codePath=/data/app/~~6HXc22GdoR6LbdtbvDwDUw==/dev.nx1.overlay.systemui-nU17qg47WLRcHQoYewO_yg==
+versionCode=2 minSdk=29 targetSdk=37
+versionName=0.1.1
+lastUpdateTime=2026-11-16 17:43:33
+User 0: ceDataInode=3380 deDataInode=3503 pccCeDataInode=0 pccDeDataInode=0 installed=true hidden=false suspended=false appLockEnabled=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false quarantined=false
+User 0:
+60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c  /data/app/~~6HXc22GdoR6LbdtbvDwDUw==/dev.nx1.overlay.systemui-nU17qg47WLRcHQoYewO_yg==/base.apk
+
+--- NX Home recent process exit records ---
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-11-23 15:14:15.621
+  package: dev.nx1.home
+    Historical Process Exit for uid=10125
+        ApplicationExitInfo #0:
+          timestamp=2026-11-23 14:58:45.153 pid=14028 realUid=10125 packageUid=10125 definingUid=10125 user=0
+          process=dev.nx1.home reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 state=empty trace=null
+          description=stop dev.nx1.home due to from pid 14389
+          anrInfo=null
+        ApplicationExitInfo #1:
+          timestamp=2026-11-23 14:57:56.597 pid=13180 realUid=10125 packageUid=10125 definingUid=10125 user=0
+          process=dev.nx1.home reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=325 pss=0.00 rss=308MB state=empty trace=null
+          description=stop dev.nx1.home due to killDueToPackageUpdate
+          anrInfo=null
+        ApplicationExitInfo #2:
+          timestamp=2026-11-23 14:46:45.831 pid=12677 realUid=10125 packageUid=10125 definingUid=10125 user=0
+          process=dev.nx1.home reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=297MB state=empty trace=null
+          description=stop dev.nx1.home due to killDueToPackageUpdate
+          anrInfo=null
+        ApplicationExitInfo #3:
+          timestamp=2026-11-23 14:44:15.603 pid=9655 realUid=10125 packageUid=10125 definingUid=10125 user=0
+          process=dev.nx1.home reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=262MB state=empty trace=null
+          description=stop dev.nx1.home due to killDueToPackageUpdate
+          anrInfo=null

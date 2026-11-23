@@ -1,0 +1,26 @@
+{
+  "source_apk_sha256": "8bd6490cb42e3de628805cfdf17854f24ef150dc1e5cb193fc4e98af4901a789",
+  "source_resources_arsc_sha256": "782849ff1e30813ef151fce8d28574dc69ce81e9e20a9e4de0c424909436b5df",
+  "source_xml_sha256": "cf7ab2debda569be456297755857eedc93adfae4ebdcc429f4af52e55fc16c7a",
+  "candidate_xml_sha256": "559cb8aa898af3b782d0dff8955e4b59046ada5fda58bc1a804edfecc61d6b6b",
+  "candidate_xml_bytes": 4064,
+  "entry": "res/layout/status_bar.xml",
+  "new_class": "dev.nx1.status.NxStatusView",
+  "new_id_allocated": false,
+  "bounds_dp": [
+    32,
+    32
+  ],
+  "initial_visibility": "gone",
+  "target_parent_id": "0x7f0a0835",
+  "target_parent": "com.android.keyguard.AlphaOptimizedLinearLayout",
+  "position": "after system_icons include, before end-side-content closing node",
+  "legacy_system_icons_include_height_unchanged": true,
+  "all_original_non_string_pool_chunks_byte_identical": true,
+  "original_resource_map_byte_identical": true,
+  "original_string_indices_preserved": true,
+  "resources_arsc_modified": false,
+  "original_apk_modified": false,
+  "runtime_inflation_tested": false,
+  "landscape_32dp_height_fit_unverified": true
+}

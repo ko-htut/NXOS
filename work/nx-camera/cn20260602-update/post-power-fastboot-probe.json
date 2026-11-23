@@ -1,0 +1,17 @@
+{
+  "time": 1794837964.770174,
+  "vars": {
+    "serialno": {
+      "rc": 0,
+      "out": "serialno: TLF2608A000083\nFinished. Total time: 0.001s\n"
+    },
+    "is-userspace": {
+      "rc": 0,
+      "out": "is-userspace: yes\nFinished. Total time: 0.001s\n"
+    },
+    "product": {
+      "rc": 0,
+      "out": "product: BLUEFOX_NX1\nFinished. Total time: 0.001s\n"
+    }
+  }
+}

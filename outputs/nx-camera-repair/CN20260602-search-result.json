@@ -1,0 +1,16 @@
+{
+  "date": "2026-11-16",
+  "request": "Find CN20260602 firmware online without waiting for seller",
+  "result": "Exact OEM-offered incremental OTA and all six offered stages downloaded and verified",
+  "target": "2025_20260602",
+  "target_matches_original_device_record": true,
+  "deliverable": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Official-OTA",
+  "total_download_bytes": 316657504,
+  "all_OEM_SHA256_and_ZIP_CRC_checks_pass": true,
+  "full_factory_firmware_found": false,
+  "phone_IO": false,
+  "installation_tested": false,
+  "camera_fixed": false,
+  "source_preconditions": "Build metadata chain matches; OS partition source hash chain matches. Eight low-level groups have mismatches, cause not verified. Live phone hashes not checked.",
+  "next_technical_step": "Offline reconstruct camera-relevant boot/vendor/vendor_dlkm using matching retained source images and verify target hashes before designing any device update. Preserve current DSU UI/data."
+}

@@ -1,0 +1,36 @@
+{
+  "time": 1794843465.561535,
+  "kind": "photo",
+  "lens": "back",
+  "owned_media_id": 38,
+  "published": true,
+  "row": "Row: 0 _id=38, mime_type=image/jpeg, _size=6776428, is_pending=0, width=3888, height=5184",
+  "bytes": 6776428,
+  "sha256": "b605b6395fb8d8f7a4d4bb2efd7c3c3ccf280d3c9f5f8602a1099ee59f642c15",
+  "probe": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "mjpeg",
+        "codec_type": "video",
+        "width": 3888,
+        "height": 5184,
+        "r_frame_rate": "25/1",
+        "duration": "0.040000",
+        "nb_read_frames": "1"
+      }
+    ],
+    "format": {
+      "duration": "0.040000",
+      "size": "6776428"
+    }
+  },
+  "decoded_sample_extrema": [
+    39,
+    133
+  ],
+  "decoded_sample_stddev": 18.78567351390422,
+  "media_retained_on_host": false,
+  "pass": true
+}

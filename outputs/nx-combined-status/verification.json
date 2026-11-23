@@ -1,0 +1,32 @@
+{
+  "updated_utc": "2026-11-16T10:38:42.648752+00:00",
+  "scope": "Installed combined status icon in current Android17 DSU guest SystemUI; across ordinary app status bars",
+  "installed_in_SystemUI": true,
+  "systemui_integration_required": false,
+  "native_compilation": {
+    "android_api": 37,
+    "state_checks_passed": 25,
+    "tuner_planner_checks_passed": 76
+  },
+  "meaning": {
+    "ring": "Battery level, with unknown/charging/low states",
+    "inner_arcs": "Actual measured Wi-Fi strength, with validation/unknown distinctions in native component",
+    "four_dots": "Selected cellular subscription strength; not number of SIM cards"
+  },
+  "preview_files": {
+    "nx-combined-status-preview.png": "197c6e21f4e3a3761cabe379bb65c056ccaccaa65dbb2de50d88def0b87351f5",
+    "nx-combined-normal.svg": "ffc6a4e661255502208a00841d97083d5386c968f42b4e815d5f42c3888f6a7c",
+    "nx-combined-unknown-battery.svg": "18d1ac08bc7bf708115a3c7a4f0ea4476a513cca1a6446f193626d73dedeb947",
+    "nx-combined-charging.svg": "dfb4de89c11e4240aae021dded9c60e7b8ab4d70d70a5da4f2617d0ac0ba6201",
+    "nx-combined-status-preview.svg": "536e74e3bd341d28a47d6a8a80a997b73edba146dbb2b07db3f771e6ea17da2d",
+    "nx-combined-no-sim.svg": "18d14739d2b664c63745f027c499ea6aecd7ad70d953c4cb37a235588a411cc2",
+    "nx-combined-low-battery.svg": "828ae70b86a30553dbd228b5814ef3dd0401559f0af073afd284dad36c01bbfd",
+    "nx-combined-dark.svg": "36d3b56cdf02f8b41ccf9c20eacf060a974d33a62b78ba1e4f9a09d87dad887f"
+  },
+  "integration_notes": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/system_ui/nx_status/INTEGRATION.md",
+  "integration_status": "v0.2.0 applied and enabled on exact CP3A phone; field-verified Home/Settings light/dark, native QS and hot-disable",
+  "phone_verification": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-combined-status/phone-verification.json",
+  "artifact_sha256": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+  "signal_test_limit": "No SIM installed; real cellular strength remains untested",
+  "latest_alignment_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-status-alignment/verification.json"
+}

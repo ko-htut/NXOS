@@ -1,0 +1,2662 @@
+
+== Service global info: ==
+
+Number of camera devices: 1
+Number of normal camera devices: 1
+Number of public camera devices visible to API1: 1
+    Device 0 maps to "0"
+Active Camera Clients:
+[
+(Camera ID: 0, Cost: 100, PID: 2833, Score: -2, State: 2User Id: 0, Client Package Name: com.android.camera2, Conflicting Client Devices: {})
+]
+Allowed user IDs: 0
+Active Client listener PIDs: 1485, 1796, 2833
+
+== Camera service events log (most recent at top): ==
+  11-16 18:21:30 : CONNECT device 0 client for package com.android.camera2 (PID 2833)
+  11-16 18:20:09 : DISCONNECT device 0 client for package com.android.camera2 (PID 2833)
+  11-16 18:20:08 : CONNECT device 0 client for package com.android.camera2 (PID 2833)
+  11-16 17:52:42 : DISCONNECT device 0 client for package com.android.camera2 (PID 2833)
+  11-16 17:52:31 : CONNECT device 0 client for package com.android.camera2 (PID 2833)
+  11-16 17:47:50 : USER_SWITCH previous allowed user IDs: <None>, current allowed user IDs: 0
+  11-16 17:47:45 : ADD device 0, reason: (Device added)
+
+== Camera device 0 dynamic info: ==
+  11-16 18:21:35 : Device 0 is open. Client instance dump:
+    Client priority score: -2 state: 2
+    Client PID: 2833
+    Client package: com.android.camera2
+  CameraDeviceClient[0] (0xb400007187e1c210) dump:
+    Current client UID 10079
+    State:
+      Request ID counter: 1
+      No input stream configured.
+      Current output stream/surface IDs:
+        Stream 1 Surface 0
+        Stream 0 Surface 0
+    Latest received frame:
+      Dumping camera metadata array: 94 / 94 entries, 464 / 464 bytes of extra data.
+        Version: 1, Flags: 00000000
+        android.colorCorrection.mode (00000): byte[1]
+          [FAST ]
+        android.colorCorrection.transform (00001): rational[9]
+          [(794 / 512) (-223 / 512) ]
+          [(-59 / 512) (-236 / 512) ]
+          [(851 / 512) (-103 / 512) ]
+          [(-58 / 512) (-366 / 512) ]
+          [(936 / 512) ]
+        android.colorCorrection.gains (00002): float[4]
+          [1.00000000 1.01757812 1.01757812 2.26953125 ]
+        android.colorCorrection.aberrationMode (00003): byte[1]
+          [OFF ]
+        android.control.aeAntibandingMode (10000): byte[1]
+          [AUTO ]
+        android.control.aeExposureCompensation (10001): int32[1]
+          [0 ]
+        android.control.aeLock (10002): byte[1]
+          [OFF ]
+        android.control.aeMode (10003): byte[1]
+          [ON ]
+        android.control.aeRegions (10004): int32[5]
+          [0 0 0 0 ]
+          [0 ]
+        android.control.aeTargetFpsRange (10005): int32[2]
+          [5 30 ]
+        android.control.aePrecaptureTrigger (10006): byte[1]
+          [IDLE ]
+        android.control.afMode (10007): byte[1]
+          [CONTINUOUS_PICTURE ]
+        android.control.afRegions (10008): int32[5]
+          [0 0 0 0 ]
+          [0 ]
+        android.control.afTrigger (10009): byte[1]
+          [IDLE ]
+        android.control.awbLock (1000a): byte[1]
+          [OFF ]
+        android.control.awbMode (1000b): byte[1]
+          [AUTO ]
+        android.control.captureIntent (1000d): byte[1]
+          [PREVIEW ]
+        android.control.effectMode (1000e): byte[1]
+          [OFF ]
+        android.control.mode (1000f): byte[1]
+          [USE_SCENE_MODE ]
+        android.control.sceneMode (10010): byte[1]
+          [FACE_PRIORITY ]
+        android.control.videoStabilizationMode (10011): byte[1]
+          [OFF ]
+        android.control.aeState (1001f): byte[1]
+          [CONVERGED ]
+        android.control.afState (10020): byte[1]
+          [INACTIVE ]
+        android.control.awbState (10022): byte[1]
+          [CONVERGED ]
+        android.control.enableZsl (10029): byte[1]
+          [FALSE ]
+        android.control.zoomRatio (1002f): float[1]
+          [1.00000000 ]
+        android.control.autoframing (10037): byte[1]
+          [OFF ]
+        android.demosaic.mode (20000): byte[1]
+          [FAST ]
+        android.edge.mode (30000): byte[1]
+          [FAST ]
+        android.edge.strength (30001): byte[1]
+          [5 ]
+        android.flash.mode (40002): byte[1]
+          [OFF ]
+        android.flash.state (40005): byte[1]
+          [UNAVAILABLE ]
+        android.hotPixel.mode (60000): byte[1]
+          [FAST ]
+        android.jpeg.orientation (70003): int32[1]
+          [270 ]
+        android.jpeg.quality (70004): byte[1]
+          [100 ]
+        android.jpeg.thumbnailQuality (70005): byte[1]
+          [100 ]
+        android.jpeg.thumbnailSize (70006): int32[2]
+          [176 128 ]
+        android.lens.aperture (80000): float[1]
+          [2.79999995 ]
+        android.lens.filterDensity (80001): float[1]
+          [0.00000000 ]
+        android.lens.focalLength (80002): float[1]
+          [2.29999995 ]
+        android.lens.focusDistance (80003): float[1]
+          [0.00000000 ]
+        android.lens.opticalStabilizationMode (80004): byte[1]
+          [OFF ]
+        android.lens.focusRange (80008): float[2]
+          [0.10000000 0.00000000 ]
+        android.lens.state (80009): byte[1]
+          [STATIONARY ]
+        android.noiseReduction.mode (a0000): byte[1]
+          [FAST ]
+        android.noiseReduction.strength (a0001): byte[1]
+          [5 ]
+        android.request.frameCount (c0000): int32[1]
+          [91 ]
+        android.request.id (c0001): int32[1]
+          [0 ]
+        android.request.metadataMode (c0003): byte[1]
+          [FULL ]
+        android.request.pipelineDepth (c0009): byte[1]
+          [4 ]
+        android.scaler.cropRegion (d0000): int32[4]
+          [0 0 2592 1944 ]
+        android.sensor.exposureTime (e0000): int64[1]
+          [50001000 ]
+        android.sensor.frameDuration (e0001): int64[1]
+          [50025000 ]
+        android.sensor.sensitivity (e0002): int32[1]
+          [189 ]
+        android.sensor.timestamp (e0010): int64[1]
+          [2045563967000 ]
+        android.sensor.neutralColorPoint (e0012): rational[3]
+          [(512 / 512) (512 / 521) ]
+          [(512 / 1162) ]
+        android.sensor.noiseProfile (e0013): double[8]
+          [0.00050155 0.00000000 0.00050155 0.00000000 ]
+          [0.00050155 0.00000000 0.00050155 0.00000000 ]
+        android.sensor.greenSplit (e0016): float[1]
+          [0.00000000 ]
+        android.sensor.testPatternData (e0017): int32[4]
+          [0 0 0 0 ]
+        android.sensor.testPatternMode (e0018): int32[1]
+          [OFF ]
+        android.sensor.rollingShutterSkew (e001a): int64[1]
+          [32400000 ]
+        android.shading.mode (100000): byte[1]
+          [FAST ]
+        android.shading.strength (100001): byte[1]
+          [10 ]
+        android.statistics.faceDetectMode (110000): byte[1]
+          [SIMPLE ]
+        android.statistics.histogramMode (110001): byte[1]
+          [OFF ]
+        android.statistics.sharpnessMapMode (110002): byte[1]
+          [OFF ]
+        android.statistics.hotPixelMapMode (110003): byte[1]
+          [OFF ]
+        android.statistics.sceneFlicker (11000e): byte[1]
+          [50HZ ]
+        android.statistics.lensShadingMapMode (110010): byte[1]
+          [OFF ]
+        android.tonemap.curveBlue (130000): float[4]
+          [0.00000000 0.00000000 1.00000000 1.00000000 ]
+        android.tonemap.curveGreen (130001): float[4]
+          [0.00000000 0.00000000 1.00000000 1.00000000 ]
+        android.tonemap.curveRed (130002): float[4]
+          [0.00000000 0.00000000 1.00000000 1.00000000 ]
+        android.tonemap.mode (130003): byte[1]
+          [FAST ]
+        android.blackLevel.lock (160000): byte[1]
+          [OFF ]
+        com.mediatek.nrfeature.3dnrmode (80010000): int32[1]
+          [1 ]
+        com.mediatek.stereofeature.stereowarning (80020003): int32[1]
+          [0 ]
+        com.mediatek.hdrfeature.hdrDetectionResult (80030002): int32[1]
+          [-1 ]
+        com.mediatek.3afeature.aeroi (80060000): int32[7]
+          [0 0 0 0 ]
+          [0 0 0 ]
+        com.mediatek.3afeature.afroi (80060001): int32[7]
+          [0 1 1063 739 ]
+          [1528 1204 4 ]
+        com.mediatek.3afeature.awbroi (80060002): int32[7]
+          [0 0 0 0 ]
+          [0 0 0 ]
+        com.mediatek.3afeature.aeAvailableMetering (80060004): byte[3]
+          [0 1 2 ]
+        com.mediatek.3afeature.aeAverageBrightness (80060006): int32[1]
+          [52 ]
+        com.mediatek.3afeature.awbAvailableRange (8006000b): int32[2]
+          [2000 9000 ]
+        com.mediatek.3afeature.aeSensorGain (8006000f): int32[1]
+          [0 ]
+        com.mediatek.3afeature.aeIspGain (80060010): int32[1]
+          [0 ]
+        com.mediatek.3afeature.aeLuxIndex (80060011): int32[1]
+          [0 ]
+        com.mediatek.3afeature.adrcGain (80060012): int32[1]
+          [1094 ]
+        com.mediatek.streamingfeature.recordState (80080000): int32[1]
+          [0 ]
+        com.mediatek.flashfeature.calibration.result (800e0002): int32[1]
+          [0 ]
+        com.mediatek.flashfeature.calibration.state (800e0003): int32[1]
+          [0 ]
+        android.control.zoomMethod (1003c): byte[1]
+          [AUTO ]
+        android.flash.strengthLevel (40006): int32[1]
+          [262150 ]
+        android.control.autoframingState (10039): byte[1]
+          [INACTIVE ]
+        android.info.deviceType (150006): byte[1]
+          [BUILT_IN ]
+  Device dump:
+    Device status: ACTIVE
+    Stream configuration:
+    Operation mode: NORMAL (0) 
+      No input stream.
+    Stream[0]: Output
+      Consumer name: ImageReader-2560x1920f23m15-2833-2
+    Stream[0]: Surface Id: 0
+      State: 4
+      Dims: 2560 x 1920, format 0x23, dataspace 0x8c20000
+      Max size: 0
+      Combined usage: 0x20033, max HAL buffers: 12
+      Dynamic Range Profile: 0x1
+      Color Space: -1
+      Stream use case: 0
+      Timestamp base: 0
+      Frames produced: 0, last timestamp: 0 ns
+      Total buffers: 27, currently dequeued: 0, currently cached: 0
+    Stream[1]: Output
+      Consumer name: SurfaceTexture-0-2833-1
+    Stream[1]: Surface Id: 0
+      State: 4
+      Dims: 720 x 540, format 0x11, dataspace 0x8c20000
+      Max size: 0
+      Combined usage: 0x20133, max HAL buffers: 12
+      Dynamic Range Profile: 0x1
+      Color Space: -1
+      Stream use case: 0
+      Timestamp base: 0
+      Frames produced: 92, last timestamp: 2045563967000 ns
+      Total buffers: 15, currently dequeued: 5, currently cached: 0
+      DequeueBuffer latency histogram: (97) samples
+        5     10     15     20     25     30     35     40     45    inf (max ms)
+     100.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00   0.00 (%)
+    Camera3 Buffer Manager:
+      Total stream sets: 0
+    In-flight requests:
+      Frame 92 |  Timestamp: 2045613967000, metadata arrived: false, buffers left: 1
+      Frame 93 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+      Frame 94 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+      Frame 95 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+      Frame 96 |  Timestamp: 0, metadata arrived: false, buffers left: 1
+    ProcessCaptureRequest latency histogram: (96) samples
+       40     80    120    160    200    240    280    320    360    inf (max ms)
+     2.08   96.88   0.00   1.04   0.00   0.00   0.00   0.00   0.00   0.00 (%)
+    Last request sent:
+      Output Stream Ids:
+         1
+    Logical request settings:
+      Dumping camera metadata array: 61 / 61 entries, 248 / 248 bytes of extra data.
+        Version: 1, Flags: 00000001
+        android.colorCorrection.mode (00000): byte[1]
+          [FAST ]
+        android.colorCorrection.transform (00001): rational[9]
+          [(1 / 1) (0 / 1) ]
+          [(0 / 1) (0 / 1) ]
+          [(1 / 1) (0 / 1) ]
+          [(0 / 1) (0 / 1) ]
+          [(1 / 1) ]
+        android.colorCorrection.gains (00002): float[4]
+          [1.00000000 1.00000000 1.00000000 1.00000000 ]
+        android.colorCorrection.aberrationMode (00003): byte[1]
+          [OFF ]
+        android.control.aeAntibandingMode (10000): byte[1]
+          [AUTO ]
+        android.control.aeExposureCompensation (10001): int32[1]
+          [0 ]
+        android.control.aeLock (10002): byte[1]
+          [OFF ]
+        android.control.aeMode (10003): byte[1]
+          [ON ]
+        android.control.aeRegions (10004): int32[5]
+          [0 0 0 0 ]
+          [0 ]
+        android.control.aeTargetFpsRange (10005): int32[2]
+          [5 30 ]
+        android.control.aePrecaptureTrigger (10006): byte[1]
+          [IDLE ]
+        android.control.afMode (10007): byte[1]
+          [CONTINUOUS_PICTURE ]
+        android.control.afRegions (10008): int32[5]
+          [0 0 0 0 ]
+          [0 ]
+        android.control.afTrigger (10009): byte[1]
+          [IDLE ]
+        android.control.awbLock (1000a): byte[1]
+          [OFF ]
+        android.control.awbMode (1000b): byte[1]
+          [AUTO ]
+        android.control.captureIntent (1000d): byte[1]
+          [PREVIEW ]
+        android.control.effectMode (1000e): byte[1]
+          [OFF ]
+        android.control.mode (1000f): byte[1]
+          [USE_SCENE_MODE ]
+        android.control.sceneMode (10010): byte[1]
+          [FACE_PRIORITY ]
+        android.control.videoStabilizationMode (10011): byte[1]
+          [OFF ]
+        android.control.enableZsl (10029): byte[1]
+          [FALSE ]
+        android.control.zoomRatio (1002f): float[1]
+          [1.00000000 ]
+        android.control.autoframing (10037): byte[1]
+          [OFF ]
+        android.demosaic.mode (20000): byte[1]
+          [FAST ]
+        android.edge.mode (30000): byte[1]
+          [FAST ]
+        android.edge.strength (30001): byte[1]
+          [5 ]
+        android.flash.mode (40002): byte[1]
+          [OFF ]
+        android.hotPixel.mode (60000): byte[1]
+          [FAST ]
+        android.jpeg.orientation (70003): int32[1]
+          [270 ]
+        android.jpeg.quality (70004): byte[1]
+          [100 ]
+        android.jpeg.thumbnailQuality (70005): byte[1]
+          [100 ]
+        android.jpeg.thumbnailSize (70006): int32[2]
+          [176 128 ]
+        android.lens.aperture (80000): float[1]
+          [2.79999995 ]
+        android.lens.filterDensity (80001): float[1]
+          [0.00000000 ]
+        android.lens.focalLength (80002): float[1]
+          [2.29999995 ]
+        android.lens.focusDistance (80003): float[1]
+          [0.00000000 ]
+        android.lens.opticalStabilizationMode (80004): byte[1]
+          [OFF ]
+        android.noiseReduction.mode (a0000): byte[1]
+          [FAST ]
+        android.noiseReduction.strength (a0001): byte[1]
+          [5 ]
+        android.request.id (c0001): int32[1]
+          [0 ]
+        android.request.metadataMode (c0003): byte[1]
+          [FULL ]
+        android.scaler.cropRegion (d0000): int32[4]
+          [0 0 2592 1944 ]
+        android.sensor.exposureTime (e0000): int64[1]
+          [10000000 ]
+        android.sensor.frameDuration (e0001): int64[1]
+          [33333333 ]
+        android.sensor.sensitivity (e0002): int32[1]
+          [100 ]
+        android.sensor.testPatternData (e0017): int32[4]
+          [0 0 0 0 ]
+        android.sensor.testPatternMode (e0018): int32[1]
+          [OFF ]
+        android.shading.mode (100000): byte[1]
+          [FAST ]
+        android.shading.strength (100001): byte[1]
+          [10 ]
+        android.statistics.faceDetectMode (110000): byte[1]
+          [SIMPLE ]
+        android.statistics.histogramMode (110001): byte[1]
+          [OFF ]
+        android.statistics.sharpnessMapMode (110002): byte[1]
+          [OFF ]
+        android.statistics.hotPixelMapMode (110003): byte[1]
+          [OFF ]
+        android.statistics.lensShadingMapMode (110010): byte[1]
+          [OFF ]
+        android.tonemap.curveBlue (130000): float[4]
+          [0.00000000 0.00000000 1.00000000 1.00000000 ]
+        android.tonemap.curveGreen (130001): float[4]
+          [0.00000000 0.00000000 1.00000000 1.00000000 ]
+        android.tonemap.curveRed (130002): float[4]
+          [0.00000000 0.00000000 1.00000000 1.00000000 ]
+        android.tonemap.mode (130003): byte[1]
+          [FAST ]
+        android.blackLevel.lock (160000): byte[1]
+          [OFF ]
+        com.mediatek.nrfeature.3dnrmode (80010000): int32[1]
+          [1 ]
+     Tag monitoring disabled (enable with -m <name1,..,nameN>)
+     HAL device dump:
+== Camera Provider HAL android.hardware.camera.provider.ICameraProvider/internal/0-0 (v2.0, remote) static info: 1 devices: ==
+## Reporting + (11-16 18:21:35.411)
+## Camera Hal Service (camerahalserver pid:1073 64BIT) eng-build ## fd:205 options(#0) =
+  ICameraProviderCallback 0xb400007790cb4da0
+## Camera device manager (since 11-16 17:47:44.668) ##
+  Physical Devices: # 1
+    [00] -> orientation(wanted/setup)=( 90/270) FRONT hasFlashUnit:0 SENSOR_DRVNAME_GC5025_MIPI_RAW [PhysEnumDevice:0xb400007720cadf70]
+  Virtual Devices: # 1
+    [device@1.1/internal/0] -> 00 torchModeStatus:NOT_AVAILABLE hasFlashUnit:0 [VirtEnumDevice:0xb400007760cc0b10 IVirtualDevice:0xb400007770c9b0c0]
+  Open Devices: # 1 (multi-opened maximum: # 1)
+    [device@1.1/internal/0] -> 1.1 (since 11-16 18:21:30.274)
+
+################################################################################
+## 11-16 17:52:31.019 (1)
+## NSCam::v3::pipeline::model::IPipelineModelManager
+## IPipelineModelManager: has # 1 IPipelineModel
+
+## IPipelineModel [00]
+{.openId=0, .sensorId={0 }, .sensorRawType={0 }}
+{.mLogLevel=0, .mHalDeviceAdapter=0xb400007710ca1d50}
+{.mUserName=device@1.1/internal/0, .mCallback=0xb400007650ca73d8, .mvOpenFutures#=0, .mSession=0xb4000075c0ca89b0}
+
+== Current ConfigInfo2 ==
+    .mStreamingFeatureSetting={ .additionalHalP1OutputBufferNum={ .imgo=0 .rrzo=2 .lcso=2 .rsso=0 .scaledYuv=0 } .supportedScenarioFeatures=0x400c00181020 .disableInitRequest=0 .bForceIMGOPool=0 .RRZ=1.000000 .LMV=1 .RSS=(0/0) .PQ=0 .CZ=1 .DRE=0 .HFG=0 .DSDN=1 .EIS=0 .3DNR=67 .FSC=0x0(maxMargin=0) .HDR10=(0/0) .EISInfo(mode=0,factor=100,videoConfig=0,tsq=0,extra=0,preview=0) .batch[0](0) .p1Config[0](hdrhal=0x0,hdrsensor=0x0,aeTarget=0,expNum=0,fusNum=0) }
+    .mCaptureFeatureSetting={ .additionalHalP1OutputBufferNum={ .imgo=6 .rrzo=6 .lcso=6 .rsso=0 .scaledYuv=0 } .maxAppRaw16OutputBufferNum=2 .maxAppJpegStreamNum=6 .supportedScenarioFeatures=0x1000100f5 }
+    .mPipelineNodesNeed={ P1Node[0] P2StreamNode P2CaptureNode FDNode }
+    .mPipelineTopology={ .root={ 0x1 }, .edges={(0x1 -> 0x15)(0x1 -> 0x14)(0x15 -> 0x16)(0x14 -> 0x16)}
+    .mvSensorSetting= [0]: { .sensorMode=0 .sensorFps=30 .sensorSize=2592x1944 }
+    .mvP1HwSetting= [0]: { .imgoAlloc={ format:0x2201 2592x1944 } .imgoDefaultRequest={ format:0x2201 2592x1944 } .imgoSeamlessRequest={ format:0 0x0 } .rrzoDefaultRequest={ format:0x2205 1440x1072 } .rssoSize=288x512 .pixelMode=1 .usingCamSV=0 }
+    .mvP1DmaNeed={ IMGO RRZO LCSO }
+    .mIsZSLMode=0
+    .mUniKey=182130413
+
+== Current PipelineContext (0xb4000075f0cbce50) ==
+
+== error state (most recent at bottom) ==
+  [no events yet]
+
+== warning state (most recent at bottom) ==
+  [no events yet]
+
+== debug state (most recent at bottom) ==
+  [no events yet]
+
+
+
+################################################################################
+## 11-16 18:21:30.275 (1)
+## NSCam::v3::IAppStreamManager
+## App Stream Manager  [0]
+
+ *Stream Configuration*
+  operationMode:0
+  0 2560x1920 OUT ImgFormat:0x11(NV21) BufPlanes(strides/sizeInBytes):[ 2560/4915200 2560/2461440 ] startOffset:0 bufStep:0 t:0/r:0 maxBuffers:12 d/s:0x08c20000(V0_JFIF|STANDARD_BT601_625|TRANSFER_SMPTE_170M|RANGE_FULL) s0:d0:App:YCrCb_420_SP:0|SW_READ_OFTEN AllocImgFormat:0x11(NV21) AllocBufPlanes(strides/sizeInBytes):[ 2560/4915200 2560/2461440 ] Real:0x11(YCrCb_420_SP) Request:0x23(YCbCr_420_888) Override:0x23(YCbCr_420_888) Hal-Client-usage:0x3(0|SW_READ_OFTEN) Hal-usage:0x20033(0|SW_READ_OFTEN|SW_WRITE_OFTEN|HW_CAMERA_WRITE) HalStream::(consumer/producer)Usage:0/0x20033 0xb4000077b0c9f710 phy:-1
+  0x1  720x540  OUT ImgFormat:0x11(NV21) BufPlanes(strides/sizeInBytes):[ 768/414720 768/207360 ] startOffset:0 bufStep:0 t:0/r:0 maxBuffers:12 d/s:0x00000000(UNKNOWN) s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE AllocImgFormat:0x11(NV21) AllocBufPlanes(strides/sizeInBytes):[ 768/414720 768/207360 ] Real:0x11(YCrCb_420_SP) Request:0x22(IMPLEMENTATION_DEFINED) Override:0x11(YCrCb_420_SP) Hal-Client-usage:0x100(0|HW_TEXTURE) Hal-usage:0x20033(0|SW_READ_OFTEN|SW_WRITE_OFTEN|HW_CAMERA_WRITE) HalStream::(consumer/producer)Usage:0/0x20033 0xb4000077b0caf4d0 phy:-1
+
+ *In-flight requests*
+  requestNo:92 11-16 18:21:35.171 : shutter:2045613967000
+       IN Meta  - REPEAT
+      OUT Meta  - return#:0 valid#:1 error#:0
+          streamId:100000024 valid 
+      OUT Image - return#:0 valid#:0 error#:0
+          streamId:01 buffer 0xb400007750ca8310, bufferId:03 in-flight 
+  requestNo:93 11-16 18:21:35.220 :
+       IN Meta  - REPEAT
+      OUT Meta  - return#:0 valid#:0 error#:0
+      OUT Image - return#:0 valid#:0 error#:0
+          streamId:01 buffer 0xb400007750caa150, bufferId:07 in-flight 
+  requestNo:94 11-16 18:21:35.270 :
+       IN Meta  - REPEAT
+      OUT Meta  - return#:0 valid#:0 error#:0
+      OUT Image - return#:0 valid#:0 error#:0
+          streamId:01 buffer 0xb400007750ca6630, bufferId:04 in-flight 
+  requestNo:95 11-16 18:21:35.321 :
+       IN Meta  - REPEAT
+      OUT Meta  - return#:0 valid#:0 error#:0
+      OUT Image - return#:0 valid#:0 error#:0
+          streamId:01 buffer 0xb400007750ca2b10, bufferId:05 in-flight 
+  requestNo:96 11-16 18:21:35.371 :
+       IN Meta  - REPEAT
+      OUT Meta  - return#:0 valid#:0 error#:0
+      OUT Image - return#:0 valid#:0 error#:0
+          streamId:01 buffer 0xb400007750ca8e10, bufferId:06 in-flight 
+ 
+ 
+ *Pending callback results*
+ *Pending callback results*
+
+ *Pending callback results*
+
+
+
+################################################################################
+## 11-16 18:21:30.444 (1)
+## NSCam::NSCamFeature::NSFeaturePipe::FeaturePipeDebugee
+[FPipeStatus] fpipe.root mSignal(0x00000000)
+[FPipeStatus] fpipe.root extThreadDependency=0 mStatusCB=0x0 status=0
+[FPipeStatus] fpipe.p2amdp queue(0/1) size(0)
+[FPipeStatus] fpipe.p2amdp mSignal(0x00000008)
+[FPipeStatus] fpipe.p2amdp extThreadDependency=0 mStatusCB=0x0 status=0
+[FPipeStatus] fpipe.g_p2a queue(0/1) size(0)
+[FPipeStatus] fpipe.g_p2a mSignal(0x00000008)
+[FPipeStatus] fpipe.g_p2a extThreadDependency=1 mStatusCB=0x0 status=0
+[FPipeStatus] fpipe.helper queue(0/1) size(0)
+[FPipeStatus] fpipe.helper mSignal(0x00000008)
+[FPipeStatus] fpipe.helper extThreadDependency=0 mStatusCB=0x0 status=0
+
+################################################################################
+## 11-16 18:21:30.448 (1)
+## NSCam::NSCamFeature::NSFeaturePipe::NSCapture::CaptureFeaturePipe
+== RawPlugin Dump ==
+  [Interface Capability]
+    .mSensorId     : 0
+    .mIBufferFull  : { Format:[BAYER10 BAYER10_UNPAK BAYER12_UNPAK BAYER10_MIPI] Size:[Full] Capability:(0) }
+    .mOBufferFull  : { Format:[BAYER10 BAYER10_UNPAK BAYER12_UNPAK BAYER10_MIPI] Size:[Full] Capability:(0) }
+    .mIMetadataDynamic: { }
+    .mIMetadataApp : { }
+    .mIMetadataHal : { }
+    .mOMetadataApp : { }
+    .mOMetadataHal : { }
+  [Provider 1 Property]
+    .mName         : MTK Remosaic
+    .mFeatures     : 0x0000000000000004
+    .mPriority     : 0
+    .mInitPhase    : 1
+    .mInPlace      : 1
+
+== MultiFramePlugin Dump ==
+  [Interface Capability]
+    .mSensorId     : 0
+    .mRequestIndex : 0
+    .mRequestCount : 0
+    .mIBufferFull  : { Format:[NV12 YV12 YUY2 NV21 I420 I422 BAYER10 BAYER10_UNPAK BAYER12 BAYER12_UNPAK RAW16 MTK_YUV_P010 MTK_YUV_P012] Size:[Full Specified] Capability:(0) }
+    .mIBufferSpecified: { Format:[NV12 YV12 YUY2 NV21 I420 I422 MTK_YUV_P010 MTK_YUV_P012 Y8] Size:[Specified Unknown] Capability:(0) }
+    .mIBufferResized: { Format:[FG_BAYER10] Size:[Resized] Capability:(0) }
+    .mIBufferLCS   : { Capability:(0) }
+    .mIBufferLCESHO: { Capability:(0) }
+    .mIBufferDCES  : { Capability:(0) }
+    .mOBufferFull  : { Format:[NV12 YV12 YUY2 NV21 I420 I422 Y8 BAYER12 BAYER10 BAYER16_APPLY_LSC BAYER12_UNPAK BAYER10_UNPAK RAW16 MTK_YUV_P010] Size:[Full] Capability:(0) }
+    .mOBufferThumbnail: { Format:[NV12 YV12 YUY2 NV21] Size:[Unknown] Capability:(0) }
+    .mIMetadataDynamic: { }
+    .mIMetadataApp : { }
+    .mIMetadataHal : { }
+    .mOMetadataApp : { }
+    .mOMetadataHal : { }
+    .mFrontDummy   : 0
+    .mPostDummy    : 0
+  [Provider 1 Property]
+    .mName         : MTK MFNR
+    .mFeatures     : 0x0000000000000001
+    .mZsdBufferMaxNum: 6
+    .mNeedRrzoBuffer: 1
+    .mThumbnailDelay: 0
+    .mThumbnailTiming: 1
+    .mFaceData     : 0
+    .mPriority     : 255
+    .mInitPhase    : 1
+    .mBoost        : 1
+  [Provider 2 Property]
+    .mName         : THIRD PARTY HDR
+    .mFeatures     : 0x0000000100000000
+    .mZsdBufferMaxNum: 3
+    .mNeedRrzoBuffer: 1
+    .mThumbnailDelay: 0
+    .mThumbnailTiming: 1
+    .mFaceData     : 0
+    .mPriority     : 255
+    .mInitPhase    : 1
+    .mBoost        : 0
+  [Provider 3 Property]
+    .mName         : THIRD_PARTY_RawHDR
+    .mFeatures     : 0x0000100000000000
+    .mZsdBufferMaxNum: 3
+    .mNeedRrzoBuffer: 1
+    .mThumbnailDelay: 0
+    .mThumbnailTiming: 1
+    .mFaceData     : 1
+    .mPriority     : 255
+    .mInitPhase    : 1
+    .mBoost        : 0
+  [Provider 4 Property]
+    .mName         : THIRD PARTY ZSDHDR
+    .mFeatures     : 0x0001000000000000
+    .mZsdBufferMaxNum: 7
+    .mNeedRrzoBuffer: 1
+    .mThumbnailDelay: 0
+    .mThumbnailTiming: 1
+    .mFaceData     : 0
+    .mPriority     : 255
+    .mInitPhase    : 1
+    .mBoost        : 1
+  [Provider 5 Property]
+    .mName         : TP_DC_HDR
+    .mFeatures     : 0x0000010000000000
+    .mZsdBufferMaxNum: 2
+    .mNeedRrzoBuffer: 1
+    .mThumbnailDelay: 0
+    .mThumbnailTiming: 1
+    .mFaceData     : 1
+    .mPriority     : 255
+    .mInitPhase    : 1
+    .mBoost        : 0
+
+== YuvPlugin Dump ==
+  [Interface Capability]
+    .mSensorId     : 0
+    .mIsMultiCamVSDoFMode: 0
+    .mMainFrame    : 0
+    .mIsPhysical   : 0
+    .mIsDualMode   : 0
+    .mIsBayerBayer : 0
+    .mIsBayerMono  : 0
+    .mIsMasterIndex: 0
+    .mIBufferFull  : { Format:[NV12 YV12 YUY2 NV21 I420 YUV_P010 MTK_YUV_P010 YUV_P010] Size:[Full] Capability:(0) }
+    .mIBufferClean : { Format:[NV12 YV12 YUY2 NV21 I420 YUV_P010 MTK_YUV_P010 YUV_P010] Size:[Full] Capability:(0) }
+    .mIBufferResized: { Format:[NV12 YV12 YUY2 NV21 I420 I422 MTK_YUV_P010 MTK_YUV_P012 Y8] Size:[Specified Unknown] Capability:(0) }
+    .mIBufferDepth : { Format:[Y8] Size:[Specified] Capability:(0) }
+    .mIBufferDCES  : { Capability:(0) }
+    .mIBufferLCS   : { Capability:(0) }
+    .mIBufferLCESHO: { Capability:(0) }
+    .mOBufferFull  : { Format:[NV12 YV12 YUY2 NV21 I420 YUV_P010 MTK_YUV_P010 YUV_P010] Size:[Full] Capability:(0) }
+    .mIMetadataDynamic: { }
+    .mIMetadataDynamic2: { }
+    .mIMetadataApp : { }
+    .mIMetadataHal : { }
+    .mIMetadataHal2: { }
+    .mOMetadataApp : { }
+    .mOMetadataHal : { }
+  [Provider 1 Property]
+    .mName         : MTK NR
+    .mFeatures     : 0x0000000000000010
+    .mInPlace      : 1
+    .mFaceData     : 0
+    .mInitPhase    : 1
+    .mPriority     : 4
+    .mPosition     : 0
+    .mMultiFrame   : 0
+  [Provider 2 Property]
+    .mName         : MTK_FB
+    .mFeatures     : 0x0000000000000020
+    .mInPlace      : 1
+    .mFaceData     : 2
+    .mInitPhase    : 1
+    .mPriority     : 0
+    .mPosition     : 0
+    .mMultiFrame   : 0
+  [Provider 3 Property]
+    .mName         : MTK_YHDR
+    .mFeatures     : 0x0000000000400000
+    .mInPlace      : 0
+    .mFaceData     : 2
+    .mInitPhase    : 1
+    .mPriority     : 3
+    .mPosition     : 0
+    .mMultiFrame   : 1
+  [Provider 4 Property]
+    .mName         : MTK ABF
+    .mFeatures     : 0x0000000000000008
+    .mInPlace      : 1
+    .mFaceData     : 0
+    .mInitPhase    : 1
+    .mPriority     : 255
+    .mPosition     : 1
+    .mMultiFrame   : 0
+  [Provider 5 Property]
+    .mName         : THIRD_PARTY_FB
+    .mFeatures     : 0x0000000800000000
+    .mInPlace      : 1
+    .mFaceData     : 2
+    .mInitPhase    : 1
+    .mPriority     : 0
+    .mPosition     : 1
+    .mMultiFrame   : 0
+
+== Running Request Dump ==
+
+################################################################################
+## 11-16 17:47:44.666 (0)
+## NSCam::ULog
+Dump time: 11-16 18:21:35.416767
+R AppRequest:96(AppRequest:96) in M[CameraDevice:187001] 46 ms, M[DefaultPipelineModel:207002] 45 ms
+R AppRequest:92(AppRequest:92) in M[CameraDevice:187001] 246 ms, M[DefaultPipelineModel:207002] 244 ms
+R AppRequest:93(AppRequest:93) in M[CameraDevice:187001] 196 ms, M[DefaultPipelineModel:207002] 195 ms
+R AppRequest:94(AppRequest:94) in M[CameraDevice:187001] 146 ms, M[DefaultPipelineModel:207002] 146 ms
+R AppRequest:95(AppRequest:95) in M[CameraDevice:187001] 96 ms, M[DefaultPipelineModel:207002] 95 ms
+R PipelineFrame:96(AppRequest:96) in M[P1Node:401001] 42 ms
+R PipelineFrame:92(AppRequest:92) in M[P2StreamingNode:404001] 14 ms
+R PipelineFrame:93(AppRequest:93) in M[P1Node:401001] 194 ms
+R PipelineFrame:94(AppRequest:94) in M[P1Node:401001] 144 ms
+R PipelineFrame:95(AppRequest:95) in M[P1Node:401001] 93 ms
+R S_P2Request:93(AppRequest:92) in M[P2_StreamingProcessor:804001] 13 ms
+R StreamingFeatureRequest:93(AppRequest:92) in M[StreamingFeaturePipe:804002] 11 ms, M[S_P2A:1004002] 11 ms
+Flushed!
+
+################################################################################
+## 11-16 17:47:47.615 (0)
+## NSCam::v3::IStreamInfoPluginManager
+Registered Plugin(s):
+{ .pluginId=P1STT .options=1 .variantData<1> } [libmtkcam_streaminfo_plugin-p1stt.so 1:0x4725828f40e7f6ab]
+
+################################################################################
+## 11-16 17:52:31.019 (0)
+## NSCam::IIonDeviceProvider
+## Use shared ion device fd by default?(N), max fd limit:(soft/hard)=(32768/524288)
+## Shared ion device fd=-1 (usercount=0)
+
+################################################################################
+## 11-16 17:52:31.163 (0)
+## NSCam::IImageBufferHeapManager
+  11-16 17:52:31.165 cost(us):  209 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_0 heap-id:[ 26 ] buf{stride/size/pa/va}:[ (1536 24576 fada8000 78a406b000) ] ion{fd/handle/size/pa/va}:[ (26/0 24576 fada8000 78a406b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):125
+      #lock:1 usage:0x60033
+      11-16 17:52:31.166 4121  TSF_RingBuf_0
+  11-16 17:52:31.166 cost(us):  121 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_1 heap-id:[ 27 ] buf{stride/size/pa/va}:[ (1536 24576 fada0000 78a4065000) ] ion{fd/handle/size/pa/va}:[ (27/0 24576 fada0000 78a4065000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):76
+      #lock:1 usage:0x60033
+      11-16 17:52:31.166 4121  TSF_RingBuf_1
+  11-16 17:52:31.166 cost(us):  115 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_2 heap-id:[ 28 ] buf{stride/size/pa/va}:[ (1536 24576 fad98000 78a405f000) ] ion{fd/handle/size/pa/va}:[ (28/0 24576 fad98000 78a405f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):72
+      #lock:1 usage:0x60033
+      11-16 17:52:31.166 4121  TSF_RingBuf_2
+  11-16 17:52:31.166 cost(us):  120 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_RingBuf_3 heap-id:[ 29 ] buf{stride/size/pa/va}:[ (1536 24576 fad90000 78a4059000) ] ion{fd/handle/size/pa/va}:[ (29/0 24576 fad90000 78a4059000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):76
+      #lock:1 usage:0x60033
+      11-16 17:52:31.166 4121  TSF_RingBuf_3
+  11-16 17:52:31.630 cost(us):  195 #strong:2-1   496768x1    BLOB(0x21) IonHeap 3dnr_HAL heap-id:[ 137 ] buf{stride/size/pa/va}:[ (496768 496768 00000000 784bb86000) ] ion{fd/handle/size/pa/va}:[ (137/0 496768 00000000 784bb86000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):147
+      #lock:1 usage:0xff
+      11-16 17:52:31.630 4169  TnrWorkBuf
+  11-16 18:21:30.288 cost(us): 1084 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap CT_0 heap-id:[ 16 ] buf{stride/size/pa/va}:[ (1536 24576 fc5b8000 78a4242000) ] ion{fd/handle/size/pa/va}:[ (16/0 24576 fc5b8000 78a4242000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):903
+      #lock:1 usage:0x60033
+      11-16 18:21:30.290 5623  CT_0
+  11-16 18:21:30.290 cost(us):  146 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap CT_1 heap-id:[ 17 ] buf{stride/size/pa/va}:[ (1536 24576 fc5b0000 78a4175000) ] ion{fd/handle/size/pa/va}:[ (17/0 24576 fc5b0000 78a4175000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):64
+      #lock:1 usage:0x60033
+      11-16 18:21:30.290 5623  CT_1
+  11-16 18:21:30.290 cost(us):  114 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap CT_2 heap-id:[ 18 ] buf{stride/size/pa/va}:[ (1536 24576 fc5a8000 78a40d4000) ] ion{fd/handle/size/pa/va}:[ (18/0 24576 fc5a8000 78a40d4000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):49
+      #lock:1 usage:0x60033
+      11-16 18:21:30.290 5623  CT_2
+  11-16 18:21:30.290 cost(us):  412 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap CT_3 heap-id:[ 19 ] buf{stride/size/pa/va}:[ (1536 24576 fc5a0000 78a40ce000) ] ion{fd/handle/size/pa/va}:[ (19/0 24576 fc5a0000 78a40ce000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):40
+      #lock:1 usage:0x60033
+      11-16 18:21:30.291 5623  CT_3
+  11-16 18:21:30.291 cost(us):  401 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap RingBuf_0 heap-id:[ 20 ] buf{stride/size/pa/va}:[ (1536 24576 fc598000 78a40b1000) ] ion{fd/handle/size/pa/va}:[ (20/0 24576 fc598000 78a40b1000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):304
+      #lock:1 usage:0x60033
+      11-16 18:21:30.291 5623  RingBuf_0
+  11-16 18:21:30.291 cost(us):  203 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap RingBuf_1 heap-id:[ 21 ] buf{stride/size/pa/va}:[ (1536 24576 fc590000 78a40ab000) ] ion{fd/handle/size/pa/va}:[ (21/0 24576 fc590000 78a40ab000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):126
+      #lock:1 usage:0x60033
+      11-16 18:21:30.291 5623  RingBuf_1
+  11-16 18:21:30.291 cost(us):  182 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap RingBuf_2 heap-id:[ 22 ] buf{stride/size/pa/va}:[ (1536 24576 fc588000 78a4084000) ] ion{fd/handle/size/pa/va}:[ (22/0 24576 fc588000 78a4084000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):115
+      #lock:1 usage:0x60033
+      11-16 18:21:30.292 5623  RingBuf_2
+  11-16 18:21:30.292 cost(us):  171 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_0 heap-id:[ 23 ] buf{stride/size/pa/va}:[ (1536 24576 fc580000 78a407e000) ] ion{fd/handle/size/pa/va}:[ (23/0 24576 fc580000 78a407e000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):102
+      #lock:1 usage:0x60033
+      11-16 18:21:30.292 5623  P2_0
+  11-16 18:21:30.292 cost(us):  336 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_1 heap-id:[ 24 ] buf{stride/size/pa/va}:[ (1536 24576 fc578000 78a4053000) ] ion{fd/handle/size/pa/va}:[ (24/0 24576 fc578000 78a4053000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):129
+      #lock:1 usage:0x60033
+      11-16 18:21:30.292 5623  P2_1
+  11-16 18:21:30.292 cost(us):  563 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap P2_2 heap-id:[ 25 ] buf{stride/size/pa/va}:[ (1536 24576 fc570000 78a404d000) ] ion{fd/handle/size/pa/va}:[ (25/0 24576 fc570000 78a404d000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):207
+      #lock:1 usage:0x60033
+      11-16 18:21:30.293 5623  P2_2
+  11-16 18:21:30.298 cost(us):  186 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_in heap-id:[ 30 ] buf{stride/size/pa/va}:[ (1536 24576 fd1b0000 78a403b000) ] ion{fd/handle/size/pa/va}:[ (30/0 24576 fd1b0000 78a403b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):105
+      #lock:1 usage:0x60033
+      11-16 18:21:30.298 5623  TSF_in
+  11-16 18:21:30.298 cost(us):   84 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_in heap-id:[ 31 ] buf{stride/size/pa/va}:[ (1536 24576 fd1b8000 78a400f000) ] ion{fd/handle/size/pa/va}:[ (31/0 24576 fd1b8000 78a400f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):51
+      #lock:1 usage:0x60033
+      11-16 18:21:30.298 5623  TSF_in
+  11-16 18:21:30.298 cost(us):   77 #strong:2-1     1536x16   STA_BYTE(0x2400) IonHeap TSF_out heap-id:[ 32 ] buf{stride/size/pa/va}:[ (1536 24576 fd1c0000 78a4009000) ] ion{fd/handle/size/pa/va}:[ (32/0 24576 fd1c0000 78a4009000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):47
+      #lock:1 usage:0x60033
+      11-16 18:21:30.299 5623  TSF_out
+  11-16 18:21:30.418 cost(us):  184 #strong:3-1      640x480  YUY2(0x14) IonHeap Hal:Image:FD heap-id:[ 34 ] buf{stride/size/pa/va}:[ (1280 614400 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (34/0 614400 fd100000 75af5a9000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):151
+  11-16 18:21:30.419 cost(us):  196 #strong:3-1      640x480  YUY2(0x14) IonHeap Hal:Image:FD heap-id:[ 35 ] buf{stride/size/pa/va}:[ (1280 614400 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (35/0 614400 fcb00000 75a68aa000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):164
+  11-16 18:21:30.419 cost(us):   76 #strong:7-1      640x480  YUY2(0x14) IonHeap Hal:Image:FD heap-id:[ 41 ] buf{stride/size/pa/va}:[ (1280 614400 fd400000 75a677c000) ] ion{fd/handle/size/pa/va}:[ (41/0 614400 fd400000 75a677c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):59
+      #lock:1 usage:0x60003
+      11-16 18:21:35.420 5665  FDNode
+  11-16 18:21:30.419 cost(us):   50 #strong:3-1      640x480  YUY2(0x14) IonHeap Hal:Image:FD heap-id:[ 43 ] buf{stride/size/pa/va}:[ (1280 614400 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (43/0 614400 fd200000 75a4313000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):38
+  11-16 18:21:30.419 cost(us):  114 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 42 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (42/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):69
+  11-16 18:21:30.419 cost(us):   48 #strong:3-1      640x480  YUY2(0x14) IonHeap Hal:Image:FD heap-id:[ 44 ] buf{stride/size/pa/va}:[ (1280 614400 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (44/0 614400 fc900000 759c2b6000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):34
+  11-16 18:21:30.419 cost(us):   46 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 45 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (45/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):33
+  11-16 18:21:30.419 cost(us):  166 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 47 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (47/0 294912 f4080000 788e46e000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):149
+  11-16 18:21:30.419 cost(us):  208 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 46 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (46/0 2898688 f9e00000 75a7453000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):84
+  11-16 18:21:30.419 cost(us):  102 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 48 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (48/0 2898688 f9a00000 75a718f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):65
+  11-16 18:21:30.419 cost(us):   87 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 49 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (49/0 2898688 f9600000 75a6ecb000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):53
+  11-16 18:21:30.419 cost(us):   86 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 50 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (50/0 2898688 f9200000 75a69d8000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):51
+  11-16 18:21:30.419 cost(us):  351 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 51 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (51/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):332
+  11-16 18:21:30.419 cost(us):   85 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 52 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (52/0 2898688 f8e00000 759c8d4000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):53
+  11-16 18:21:30.420 cost(us):   51 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 53 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (53/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):44
+  11-16 18:21:30.420 cost(us):   24 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 54 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (54/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):18
+  11-16 18:21:30.420 cost(us):   23 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 56 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (56/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):17
+  11-16 18:21:30.420 cost(us):   90 #strong:7-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 55 ] buf{stride/size/pa/va}:[ (2704 2898688 f8a00000 759c610000) ] ion{fd/handle/size/pa/va}:[ (55/0 2898688 f8a00000 759c610000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):55
+      #lock:1 usage:0x20033
+      11-16 18:21:35.322 5626  P1Node
+  11-16 18:21:30.420 cost(us):   21 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 57 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (57/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):15
+  11-16 18:21:30.420 cost(us):   21 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 58 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (58/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):15
+  11-16 18:21:30.420 cost(us):   21 #strong:2-1  6298560x1    BLOB(0x21) IonHeap Hal:Image:P1:Fullraw_main1 heap-id:[ 60 ] buf{stride/size/pa/va}:[ (6298560 6298560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (60/0 6298560 00000000 00000000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):16
+  11-16 18:21:30.420 cost(us):   74 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 61 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (61/0 294912 fb380000 788b003000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):55
+  11-16 18:21:30.420 cost(us):   80 #strong:7-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 59 ] buf{stride/size/pa/va}:[ (2704 2898688 f8600000 759c34c000) ] ion{fd/handle/size/pa/va}:[ (59/0 2898688 f8600000 759c34c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):47
+      #lock:1 usage:0x20033
+      11-16 18:21:35.372 5626  P1Node
+  11-16 18:21:30.420 cost(us):   41 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 62 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (62/0 294912 fb180000 788838b000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):31
+  11-16 18:21:30.420 cost(us):   77 #strong:7-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 63 ] buf{stride/size/pa/va}:[ (2704 2898688 f8200000 759bff2000) ] ion{fd/handle/size/pa/va}:[ (63/0 2898688 f8200000 759bff2000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):45
+      #lock:1 usage:0x20033
+      11-16 18:21:35.420 5626  P1Node
+  11-16 18:21:30.420 cost(us):   39 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 64 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (64/0 294912 fcd00000 787d20f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+  11-16 18:21:30.420 cost(us):   39 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 65 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (65/0 294912 fd500000 78741ea000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+  11-16 18:21:30.420 cost(us):   85 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 66 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (66/0 2898688 f7e00000 759bc96000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):50
+  11-16 18:21:30.420 cost(us):   38 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 67 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (67/0 294912 fd380000 7873e07000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):28
+  11-16 18:21:30.420 cost(us):   38 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 68 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (68/0 294912 fca80000 787133f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):30
+  11-16 18:21:30.420 cost(us):   85 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 69 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (69/0 2898688 f7600000 757e484000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):48
+  11-16 18:21:30.420 cost(us):   28 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 70 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (70/0 294912 fc780000 787108c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):20
+  11-16 18:21:30.420 cost(us):   22 #strong:3-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 71 ] buf{stride/size/pa/va}:[ (294912 294912 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (71/0 294912 fc700000 786ef6f000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):16
+  11-16 18:21:30.420 cost(us):   22 #strong:8-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 72 ] buf{stride/size/pa/va}:[ (294912 294912 fc680000 786ece7000) ] ion{fd/handle/size/pa/va}:[ (72/0 294912 fc680000 786ece7000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):16
+      #lock:1 usage:0x20033
+      11-16 18:21:35.322 5626  P1Node
+  11-16 18:21:30.420 cost(us):   21 #strong:8-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 74 ] buf{stride/size/pa/va}:[ (294912 294912 fc600000 786ea00000) ] ion{fd/handle/size/pa/va}:[ (74/0 294912 fc600000 786ea00000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):16
+      #lock:1 usage:0x20033
+      11-16 18:21:35.373 5626  P1Node
+  11-16 18:21:30.420 cost(us):   80 #strong:3-1     1440x1072 FG_BAYER10(0x2205) IonHeap Hal:Image:P1:Resizeraw_main1 heap-id:[ 73 ] buf{stride/size/pa/va}:[ (2704 2898688 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (73/0 2898688 f7000000 757e1c0000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):46
+  11-16 18:21:30.420 cost(us):   22 #strong:8-1   294912x1    BLOB(0x21) IonHeap Hal:Image:STT_main1 heap-id:[ 75 ] buf{stride/size/pa/va}:[ (294912 294912 fc500000 7867219000) ] ion{fd/handle/size/pa/va}:[ (75/0 294912 fc500000 7867219000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):16
+      #lock:1 usage:0x20033
+      11-16 18:21:35.420 5626  P1Node
+  11-16 18:21:30.424 cost(us):  562 #strong:10-1    25984x1    BLOB(0x21) IonHeap Stuff:Hal:Image:P1:Fullraw_main1:1_Blob:25984_Slot:3248*8_Fmt:x2201_Img:2592x1_S:3240.0.0 heap-id:[ 77 ] buf{stride/size/pa/va}:[ (25984 25984 f6bf8000 78a3d8e000) ] ion{fd/handle/size/pa/va}:[ (77/0 25984 f6bf8000 78a3d8e000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):515
+      #lock:3 usage:0x60033
+      11-16 18:21:35.420 5626  Hal:Image:P1:Fullraw_main1:Size2592x1:Stride3240.0.0:Sn3
+      11-16 18:21:35.373 5626  Hal:Image:P1:Fullraw_main1:Size2592x1:Stride3240.0.0:Sn2
+      11-16 18:21:35.322 5626  Hal:Image:P1:Fullraw_main1:Size2592x1:Stride3240.0.0:Sn1
+  11-16 18:21:30.425 cost(us):  435 #strong:6-1  1730560x1    BLOB(0x21) IonHeap Stuff:Hal:Image:P1:Resizeraw_main1:1_Blob:1730560_Slot:432640*4_Fmt:x2205_Img:1440x160_S:2704.0.0 heap-id:[ 78 ] buf{stride/size/pa/va}:[ (1730560 1730560 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (78/0 1730560 f6a00000 75a4ab9000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):412
+  11-16 18:21:30.426 cost(us):  222 #strong:6-1  1179648x1    BLOB(0x21) IonHeap Stuff:Hal:Image:STT_main1:1_Blob:1179648_Slot:294912*4_Fmt:x21_Img:294912x1_S:294912.0.0 heap-id:[ 79 ] buf{stride/size/pa/va}:[ (1179648 1179648 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (79/0 1179648 f6800000 75a4999000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):194
+  11-16 18:21:30.425 cost(us): 1224 #strong:2-1   819200x1    BLOB(0x21) IonHeap FDTempBuf heap-id:[ 80 ] buf{stride/size/pa/va}:[ (819200 819200 f6700000 75aa88a000) ] ion{fd/handle/size/pa/va}:[ (80/0 819200 f6700000 75aa88a000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):1175
+      #lock:1 usage:0x400ff
+      11-16 18:21:30.427 5656  FDTempBuf
+  11-16 18:21:30.427 cost(us):  109 #strong:2-1    15616x1    BLOB(0x21) IonHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (15616 15616 f73f8000 78a4276000) ] ion{fd/handle/size/pa/va}:[ (82/0 15616 f73f8000 78a4276000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):69
+      #lock:1 usage:0x60033
+      11-16 18:21:30.429 5655  LMVHal_0
+  11-16 18:21:30.429 cost(us):   34 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8000 78a4276000) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8100 78a4276100) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8200 78a4276200) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8300 78a4276300) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8400 78a4276400) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8500 78a4276500) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8600 78a4276600) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8700 78a4276700) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8800 78a4276800) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8900 78a4276900) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8a00 78a4276a00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8b00 78a4276b00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8c00 78a4276c00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):   11 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8d00 78a4276d00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):   16 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8e00 78a4276e00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f8f00 78a4276f00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9000 78a4277000) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9100 78a4277100) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9200 78a4277200) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.430 5655  LMVHal_0
+  11-16 18:21:30.430 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9300 78a4277300) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9400 78a4277400) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9500 78a4277500) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9600 78a4277600) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9700 78a4277700) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9800 78a4277800) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9900 78a4277900) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9a00 78a4277a00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9b00 78a4277b00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9c00 78a4277c00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):   11 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9d00 78a4277d00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9e00 78a4277e00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73f9f00 78a4277f00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa000 78a4278000) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa100 78a4278100) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa200 78a4278200) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):   10 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa300 78a4278300) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa400 78a4278400) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa500 78a4278500) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa600 78a4278600) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    7 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa700 78a4278700) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa800 78a4278800) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fa900 78a4278900) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73faa00 78a4278a00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fab00 78a4278b00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    7 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fac00 78a4278c00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    7 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fad00 78a4278d00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fae00 78a4278e00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.431 5655  LMVHal_0
+  11-16 18:21:30.431 cost(us):   16 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73faf00 78a4278f00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    9 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb000 78a4279000) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb100 78a4279100) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb200 78a4279200) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb300 78a4279300) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    7 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb400 78a4279400) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb500 78a4279500) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb600 78a4279600) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb700 78a4279700) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb800 78a4279800) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fb900 78a4279900) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fba00 78a4279a00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fbb00 78a4279b00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.432 cost(us):    8 #strong:2-1      256x1    BLOB(0x21) DummyHeap LMVHal_0 heap-id:[ 82 ] buf{stride/size/pa/va}:[ (256 256 f73fbc00 78a4279c00) ] 
+      #lock:1 usage:0x60033
+      11-16 18:21:30.432 5655  LMVHal_0
+  11-16 18:21:30.444 cost(us): 1156 #strong:2-1      512x512  STA_BYTE(0x2400) IonHeap rsso_cache heap-id:[ 114 ] buf{stride/size/pa/va}:[ (512 262144 f56c0000 7894117000) ] ion{fd/handle/size/pa/va}:[ (114/0 262144 f56c0000 7894117000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):1031
+      #lock:1 usage:0x60033
+      11-16 18:21:30.445 5657  rsso_cache
+  11-16 18:21:30.445 cost(us): 2877 #strong:2-1     1472x1088 YV12(0x32315659) GrallocHeap fpipe.p2g.fullImg heap-id:[ 117 117 117 ] buf{stride/size/pa/va}:[ (1472 1601536 f5000000 758a94c000) (736 400384 f5187000 758aad3000) (736 400384 f51e8c00 758ab34c00) ] 
+      #lock:1 usage:0x60023
+      11-16 18:21:30.448 5676  fpipe.p2g.fullImg
+  11-16 18:21:30.448 cost(us): 1564 #strong:2-1     1472x1088 YV12(0x32315659) GrallocHeap fpipe.p2g.fullImg heap-id:[ 120 120 120 ] buf{stride/size/pa/va}:[ (1472 1601536 f4c00000 7583ee0000) (736 400384 f4d87000 7584067000) (736 400384 f4de8c00 75840c8c00) ] 
+      #lock:1 usage:0x60023
+      11-16 18:21:30.450 5676  fpipe.p2g.fullImg
+  11-16 18:21:30.450 cost(us): 1163 #strong:2-1     1472x1088 YV12(0x32315659) GrallocHeap fpipe.p2g.fullImg heap-id:[ 123 123 123 ] buf{stride/size/pa/va}:[ (1472 1601536 f4800000 7581b90000) (736 400384 f4987000 7581d17000) (736 400384 f49e8c00 7581d78c00) ] 
+      #lock:1 usage:0x60023
+      11-16 18:21:30.452 5676  fpipe.p2g.fullImg
+  11-16 18:21:30.452 cost(us):  805 #strong:10-1  2359296x1    BLOB(0x21) IonHeap Stuff:Hal:Image:STT_main1:1_Blob:2359296_Slot:294912*8_Fmt:x2401_Img:384x384_S:768.0.0 heap-id:[ 125 ] buf{stride/size/pa/va}:[ (2359296 2359296 00000000 00000000) ] ion{fd/handle/size/pa/va}:[ (125/0 2359296 f4400000 757f84c000) ] offset:[ 0 ] boundary:[ 0 ] contiguousPlanes:N ion-cost(us):764
+dead image buffer heap (outside locking)
+  11-16 18:21:35.220 cost(us):  207 #strong:2-1      720x540  NV21(0x11) IGraphicImageBufferHeap halbuf:b7:s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE heap-id:[ 207 207 ] buf{stride/size/pa/va}:[ (768 414720 00000000 00000000) (768 207360 00000000 00000000) ] 
+  11-16 18:21:35.270 cost(us):  222 #strong:2-1      720x540  NV21(0x11) IGraphicImageBufferHeap halbuf:b4:s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE heap-id:[ 151 151 ] buf{stride/size/pa/va}:[ (768 414720 00000000 00000000) (768 207360 00000000 00000000) ] 
+  11-16 18:21:35.320 cost(us):  224 #strong:2-1      720x540  NV21(0x11) IGraphicImageBufferHeap halbuf:b5:s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE heap-id:[ 154 154 ] buf{stride/size/pa/va}:[ (768 414720 00000000 00000000) (768 207360 00000000 00000000) ] 
+  11-16 18:21:35.370 cost(us):  268 #strong:2-1      720x540  NV21(0x11) IGraphicImageBufferHeap halbuf:b6:s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE heap-id:[ 198 198 ] buf{stride/size/pa/va}:[ (768 414720 00000000 00000000) (768 207360 00000000 00000000) ] 
+
+################################################################################
+## 11-16 17:52:31.202 (0)
+## NSCam::v3::NSPipelineContext::IPipelineContextManager
+
+11-16 18:21:30.418 #strong:4-1 <Default/0> (0xb4000075f0cbce50)
+
+<Default/0> (0xb4000075f0cbce50)
+<Default/0>
+.root={ 0x1 }, .edges={(0x1 -> 0x15)(0x1 -> 0x14)(0x15 -> 0x16)(0x14 -> 0x16)}
+<nodeId=0x1 (P1Node) CONFIGURED(42ms)>
+    In: .AppImage={ } .HalImage={ } .AppMeta={ 0x80000000 } .HalMeta={ 0x100000018 }
+   Out: .AppImage={ } .HalImage={ 0x100000001 0x100000003 0x100000004 } .AppMeta={ 0x100000024 } .HalMeta={ 0x10000001b }
+<nodeId=0x14 (P2CaptureNode) CONFIGURED(2ms)>
+    In: .AppImage={ } .HalImage={ 0x100000001 0x100000003 0x100000004 } .AppMeta={ 0x80000000 0x100000024 } .HalMeta={ 0x10000001b }
+   Out: .AppImage={ 0 0x1 } .HalImage={ } .AppMeta={ 0x100000028 } .HalMeta={ 0x10000001f }
+<nodeId=0x15 (P2StreamNode) CONFIGURED(21ms)>
+    In: .AppImage={ } .HalImage={ 0x100000001 0x100000003 0x100000004 } .AppMeta={ 0x80000000 0x100000024 } .HalMeta={ 0x10000001b }
+   Out: .AppImage={ 0 0x1 } .HalImage={ 0x100000013 } .AppMeta={ 0x100000027 } .HalMeta={ 0x10000001e }
+<nodeId=0x16 (FDNode) CONFIGURED(5ms)>
+    In: .AppImage={ } .HalImage={ 0x100000013 } .AppMeta={ 0x80000000 } .HalMeta={ 0x10000001e }
+   Out: .AppImage={ } .HalImage={ } .AppMeta={ 0x100000029 } .HalMeta={ }
+<image streams>
+    [IMAGE-APP-PROVIDER]0 2560x1920 OUT ImgFormat:0x11(NV21) BufPlanes(strides/sizeInBytes):[ 2560/4915200 2560/2461440 ] startOffset:0 bufStep:0 t:0/r:0 maxBuffers:12 d/s:0x08c20000(V0_JFIF|STANDARD_BT601_625|TRANSFER_SMPTE_170M|RANGE_FULL) s0:d0:App:YCrCb_420_SP:0|SW_READ_OFTEN AllocImgFormat:0x11(NV21) AllocBufPlanes(strides/sizeInBytes):[ 2560/4915200 2560/2461440 ] Real:0x11(YCrCb_420_SP) Request:0x23(YCbCr_420_888) Override:0x23(YCbCr_420_888) Hal-Client-usage:0x3(0|SW_READ_OFTEN) Hal-usage:0x20033(0|SW_READ_OFTEN|SW_WRITE_OFTEN|HW_CAMERA_WRITE) HalStream::(consumer/producer)Usage:0/0x20033 0xb4000077b0c9f710 phy:-1
+    [IMAGE-APP-PROVIDER]0x1  720x540  OUT ImgFormat:0x11(NV21) BufPlanes(strides/sizeInBytes):[ 768/414720 768/207360 ] startOffset:0 bufStep:0 t:0/r:0 maxBuffers:12 d/s:0x00000000(UNKNOWN) s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE AllocImgFormat:0x11(NV21) AllocBufPlanes(strides/sizeInBytes):[ 768/414720 768/207360 ] Real:0x11(YCrCb_420_SP) Request:0x22(IMPLEMENTATION_DEFINED) Override:0x11(YCrCb_420_SP) Hal-Client-usage:0x100(0|HW_TEXTURE) Hal-usage:0x20033(0|SW_READ_OFTEN|SW_WRITE_OFTEN|HW_CAMERA_WRITE) HalStream::(consumer/producer)Usage:0/0x20033 0xb4000077b0caf4d0 phy:-1
+    [IMAGE-HAL-POOL    ]0x100000001 2592x1944 ImgFormat:0x2201(BAYER10) BufPlanes(strides/sizeInBytes):[ 3240/6298560 ] startOffset:0 bufStep:0 t:0 maxBufNum:9 minInitBufNum:0 Hal:Image:P1:Fullraw_main1 AllocImgFormat:0x21(BLOB) AllocBufPlanes(strides/sizeInBytes):[ 6298560/6298560 ] Private{exist?0 id:0}
+    [IMAGE-HAL-POOL    ]0x100000003 1440x1072 ImgFormat:0x2205(FG_BAYER10) BufPlanes(strides/sizeInBytes):[ 2704/2898688 ] startOffset:0 bufStep:0 t:0 maxBufNum:11 minInitBufNum:0 Hal:Image:P1:Resizeraw_main1 AllocImgFormat:0x2205(FG_BAYER10) AllocBufPlanes(strides/sizeInBytes):[ 2704/2898688 ] Private{exist?0 id:0}
+    [IMAGE-HAL-POOL    ]0x100000004 294912x1    ImgFormat:0x21(BLOB) BufPlanes(strides/sizeInBytes):[ 294912/294912 ] startOffset:0 bufStep:0 t:0 maxBufNum:12 minInitBufNum:1 Hal:Image:STT_main1 AllocImgFormat:0x21(BLOB) AllocBufPlanes(strides/sizeInBytes):[ 294912/294912 ] Private{exist?1 id:2}
+    [IMAGE-HAL-POOL    ]0x100000013  640x480  ImgFormat:0x14(YUY2) BufPlanes(strides/sizeInBytes):[ 1280/614400 ] startOffset:0 bufStep:0 t:0 maxBufNum:5 minInitBufNum:1 Hal:Image:FD AllocImgFormat:0x14(YUY2) AllocBufPlanes(strides/sizeInBytes):[ 1280/614400 ] Private{exist?0 id:0}
+<meta streams>
+    [META -APP-USER    ]0x80000000 maxBuffers:0 minInitBufNum:0 Meta:App:Control phy:0
+    [META -HAL-USER    ]0x100000018 maxBuffers:10 minInitBufNum:1 Hal:Meta:Control_main1 phy:-1
+    [META -HAL-USER    ]0x10000001b maxBuffers:10 minInitBufNum:1 Hal:Meta:P1:Dynamic_main1 phy:-1
+    [META -HAL-USER    ]0x10000001e maxBuffers:10 minInitBufNum:1 Hal:Meta:P2:Dynamic phy:-1
+    [META -HAL-USER    ]0x10000001f maxBuffers:10 minInitBufNum:1 Hal:Meta:P2C:Dynamic phy:-1
+    [META -APP-USER    ]0x100000024 maxBuffers:10 minInitBufNum:1 App:Meta:DynamicP1_main1 phy:-1
+    [META -APP-USER    ]0x100000027 maxBuffers:10 minInitBufNum:1 App:Meta:DynamicP2 phy:-1
+    [META -APP-USER    ]0x100000028 maxBuffers:10 minInitBufNum:1 App:Meta:DynamicP2Cap phy:-1
+    [META -APP-USER    ]0x100000029 maxBuffers:10 minInitBufNum:1 App:Meta:FD phy:-1
+<image buffer pool>
+<InFlightList>
+<ReadyList>
+mReadyStreamCounters: 
+mInSelect(0)
+
+mConfigInitFrameCount=0
+mFrameCountQueued=98
+RequestNo:[0,97] (being) queued!
+RequestNo<=-1 (being) flushed! No flush
+
+ *In-flight frames*
+  frame:93(r93) 11-16 18:21:35.221MAIN
+      .root={ 0x1 } .edges={ 0x1->0x15 0x15->0x16 }
+      .iomap(image)
+        <nodeId 0x1>={ ( -> 0x100000003 0x100000004 ) }
+        <nodeId 0x15>={ ( 0x100000003 0x100000004 -> 0x1 0x100000013 ) }
+        <nodeId 0x16>={ ( 0x100000013 -> ) }
+      .iomap(meta)
+        <nodeId 0x1>={ ( 0x80000000 0x100000018 -> 0x10000001b 0x100000024 ) }
+        <nodeId 0x15>={ ( 0x80000000 0x10000001b 0x100000024 -> 0x10000001e 0x100000027 ) }
+        <nodeId 0x16>={ ( 0x80000000 0x10000001e -> 0x100000029 ) }
+      { 11-16 18:21:35.222 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.255 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.267 (X) -> 0x1 }
+      0x80000000(Meta:App:Control) #tags:62 REPEAT
+          Consumer #3
+            { userId:0x1 ACQUIRE }
+            { userId:0x15 }
+            { userId:0x16 }
+      0x100000024(App:Meta:DynamicP1_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x100000027(App:Meta:DynamicP2) #tags:0
+          Producer #1
+            { userId:0x15 }
+      0x100000029(App:Meta:FD) #tags:0
+          Producer #1
+            { userId:0x16 }
+      0x100000018(Hal:Meta:Control_main1) #tags:16
+          Consumer #1
+            { userId:0x1 ACQUIRE }
+      0x10000001b(Hal:Meta:P1:Dynamic_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x10000001e(Hal:Meta:P2:Dynamic) #tags:0
+          Producer #1
+            { userId:0x15 }
+          Consumer #1
+            { userId:0x16 }
+      0x1(s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE) bufferId:07
+          Producer #1
+            { userId:0x15 usage:0x20003 AF:104 }
+      0x100000003(Hal:Image:P1:Resizeraw_main1)
+          Producer #1
+            { userId:0x1 ACQUIRE usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000004(Hal:Image:STT_main1)
+          Producer #1
+            { userId:0x1 ACQUIRE usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000013(Hal:Image:FD) 
+          Producer #1
+            { userId:0x15 usage:0x20003 }
+          Consumer #1
+            { userId:0x16 usage:0x40003 }
+  frame:94(r94) 11-16 18:21:35.271MAIN
+      .root={ 0x1 } .edges={ 0x1->0x15 0x15->0x16 }
+      .iomap(image)
+        <nodeId 0x1>={ ( -> 0x100000003 0x100000004 ) }
+        <nodeId 0x15>={ ( 0x100000003 0x100000004 -> 0x1 0x100000013 ) }
+        <nodeId 0x16>={ ( 0x100000013 -> ) }
+      .iomap(meta)
+        <nodeId 0x1>={ ( 0x80000000 0x100000018 -> 0x10000001b 0x100000024 ) }
+        <nodeId 0x15>={ ( 0x80000000 0x10000001b 0x100000024 -> 0x10000001e 0x100000027 ) }
+        <nodeId 0x16>={ ( 0x80000000 0x10000001e -> 0x100000029 ) }
+      { 11-16 18:21:35.272 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.305 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.318 (X) -> 0x1 }
+      0x80000000(Meta:App:Control) #tags:62 REPEAT
+          Consumer #3
+            { userId:0x1 ACQUIRE }
+            { userId:0x15 }
+            { userId:0x16 }
+      0x100000024(App:Meta:DynamicP1_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x100000027(App:Meta:DynamicP2) #tags:0
+          Producer #1
+            { userId:0x15 }
+      0x100000029(App:Meta:FD) #tags:0
+          Producer #1
+            { userId:0x16 }
+      0x100000018(Hal:Meta:Control_main1) #tags:16
+          Consumer #1
+            { userId:0x1 ACQUIRE }
+      0x10000001b(Hal:Meta:P1:Dynamic_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x10000001e(Hal:Meta:P2:Dynamic) #tags:0
+          Producer #1
+            { userId:0x15 }
+          Consumer #1
+            { userId:0x16 }
+      0x1(s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE) bufferId:04
+          Producer #1
+            { userId:0x15 usage:0x20003 AF:105 }
+      0x100000003(Hal:Image:P1:Resizeraw_main1)
+          Producer #1
+            { userId:0x1 ACQUIRE usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000004(Hal:Image:STT_main1)
+          Producer #1
+            { userId:0x1 ACQUIRE usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000013(Hal:Image:FD) 
+          Producer #1
+            { userId:0x15 usage:0x20003 }
+          Consumer #1
+            { userId:0x16 usage:0x40003 }
+  frame:95(r95) 11-16 18:21:35.322MAIN
+      .root={ 0x1 } .edges={ 0x1->0x15 0x15->0x16 }
+      .iomap(image)
+        <nodeId 0x1>={ ( -> 0x100000003 0x100000004 ) }
+        <nodeId 0x15>={ ( 0x100000003 0x100000004 -> 0x1 0x100000013 ) }
+        <nodeId 0x16>={ ( 0x100000013 -> ) }
+      .iomap(meta)
+        <nodeId 0x1>={ ( 0x80000000 0x100000018 -> 0x10000001b 0x100000024 ) }
+        <nodeId 0x15>={ ( 0x80000000 0x10000001b 0x100000024 -> 0x10000001e 0x100000027 ) }
+        <nodeId 0x16>={ ( 0x80000000 0x10000001e -> 0x100000029 ) }
+      { 11-16 18:21:35.323 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.356 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.368 (X) -> 0x1 }
+      0x80000000(Meta:App:Control) #tags:62 REPEAT
+          Consumer #3
+            { userId:0x1 ACQUIRE }
+            { userId:0x15 }
+            { userId:0x16 }
+      0x100000024(App:Meta:DynamicP1_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x100000027(App:Meta:DynamicP2) #tags:0
+          Producer #1
+            { userId:0x15 }
+      0x100000029(App:Meta:FD) #tags:0
+          Producer #1
+            { userId:0x16 }
+      0x100000018(Hal:Meta:Control_main1) #tags:16
+          Consumer #1
+            { userId:0x1 ACQUIRE }
+      0x10000001b(Hal:Meta:P1:Dynamic_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x10000001e(Hal:Meta:P2:Dynamic) #tags:0
+          Producer #1
+            { userId:0x15 }
+          Consumer #1
+            { userId:0x16 }
+      0x1(s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE) bufferId:05
+          Producer #1
+            { userId:0x15 usage:0x20003 AF:202 }
+      0x100000003(Hal:Image:P1:Resizeraw_main1)
+          Producer #1
+            { userId:0x1 ACQUIRE usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000004(Hal:Image:STT_main1)
+          Producer #1
+            { userId:0x1 ACQUIRE usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000013(Hal:Image:FD) 
+          Producer #1
+            { userId:0x15 usage:0x20003 }
+          Consumer #1
+            { userId:0x16 usage:0x40003 }
+  frame:96(r96) 11-16 18:21:35.372MAIN
+      .root={ 0x1 } .edges={ 0x1->0x15 0x15->0x16 }
+      .iomap(image)
+        <nodeId 0x1>={ ( -> 0x100000003 0x100000004 ) }
+        <nodeId 0x15>={ ( 0x100000003 0x100000004 -> 0x1 0x100000013 ) }
+        <nodeId 0x16>={ ( 0x100000013 -> ) }
+      .iomap(meta)
+        <nodeId 0x1>={ ( 0x80000000 0x100000018 -> 0x10000001b 0x100000024 ) }
+        <nodeId 0x15>={ ( 0x80000000 0x10000001b 0x100000024 -> 0x10000001e 0x100000027 ) }
+        <nodeId 0x16>={ ( 0x80000000 0x10000001e -> 0x100000029 ) }
+      { 11-16 18:21:35.374 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.407 (X) -> 0x1 BUSY }
+      { 11-16 18:21:35.417 (X) -> 0x1 }
+      0x80000000(Meta:App:Control) #tags:62 REPEAT
+          Consumer #3
+            { userId:0x1 ACQUIRE }
+            { userId:0x15 }
+            { userId:0x16 }
+      0x100000024(App:Meta:DynamicP1_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x100000027(App:Meta:DynamicP2) #tags:0
+          Producer #1
+            { userId:0x15 }
+      0x100000029(App:Meta:FD) #tags:0
+          Producer #1
+            { userId:0x16 }
+      0x100000018(Hal:Meta:Control_main1) #tags:16
+          Consumer #1
+            { userId:0x1 ACQUIRE }
+      0x10000001b(Hal:Meta:P1:Dynamic_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x10000001e(Hal:Meta:P2:Dynamic) #tags:0
+          Producer #1
+            { userId:0x15 }
+          Consumer #1
+            { userId:0x16 }
+      0x1(s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE) bufferId:06
+          Producer #1
+            { userId:0x15 usage:0x20003 AF:203 }
+      0x100000003(Hal:Image:P1:Resizeraw_main1) 
+          Producer #1
+            { userId:0x1 usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000004(Hal:Image:STT_main1) 
+          Producer #1
+            { userId:0x1 usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000013(Hal:Image:FD) 
+          Producer #1
+            { userId:0x15 usage:0x20003 }
+          Consumer #1
+            { userId:0x16 usage:0x40003 }
+  frame:97(r97) 11-16 18:21:35.419MAIN
+      .root={ 0x1 } .edges={ 0x1->0x15 0x15->0x16 }
+      .iomap(image)
+        <nodeId 0x1>={ ( -> 0x100000003 0x100000004 ) }
+        <nodeId 0x15>={ ( 0x100000003 0x100000004 -> 0x1 0x100000013 ) }
+        <nodeId 0x16>={ ( 0x100000013 -> ) }
+      .iomap(meta)
+        <nodeId 0x1>={ ( 0x80000000 0x100000018 -> 0x10000001b 0x100000024 ) }
+        <nodeId 0x15>={ ( 0x80000000 0x10000001b 0x100000024 -> 0x10000001e 0x100000027 ) }
+        <nodeId 0x16>={ ( 0x80000000 0x10000001e -> 0x100000029 ) }
+      { 11-16 18:21:35.420 (X) -> 0x1 BUSY }
+      0x80000000(Meta:App:Control) #tags:62 REPEAT
+          Consumer #3
+            { userId:0x1 }
+            { userId:0x15 }
+            { userId:0x16 }
+      0x100000024(App:Meta:DynamicP1_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x100000027(App:Meta:DynamicP2) #tags:0
+          Producer #1
+            { userId:0x15 }
+      0x100000029(App:Meta:FD) #tags:0
+          Producer #1
+            { userId:0x16 }
+      0x100000018(Hal:Meta:Control_main1) #tags:16
+          Consumer #1
+            { userId:0x1 }
+      0x10000001b(Hal:Meta:P1:Dynamic_main1) #tags:0
+          Producer #1
+            { userId:0x1 }
+          Consumer #1
+            { userId:0x15 }
+      0x10000001e(Hal:Meta:P2:Dynamic) #tags:0
+          Producer #1
+            { userId:0x15 }
+          Consumer #1
+            { userId:0x16 }
+      0x1(s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE) bufferId:01
+          Producer #1
+            { userId:0x15 usage:0x20003 AF:106 }
+      0x100000003(Hal:Image:P1:Resizeraw_main1) 
+          Producer #1
+            { userId:0x1 usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000004(Hal:Image:STT_main1) 
+          Producer #1
+            { userId:0x1 usage:0x20003 }
+          Consumer #1
+            { userId:0x15 usage:0x40003 }
+      0x100000013(Hal:Image:FD) 
+          Producer #1
+            { userId:0x15 usage:0x20003 }
+          Consumer #1
+            { userId:0x16 usage:0x40003 }
+
+################################################################################
+## 11-16 17:52:42.398 (0)
+## NSCam::IGenericContainerManager
+The number of container map: #0
+
+################################################################################
+## 11-16 18:21:30.418 (0)
+## NSCam::v3::NSPipelineContext::IFrameBufferManager
+<image streams>
+    [IMAGE-APP-PROVIDER]0 2560x1920 OUT ImgFormat:0x11(NV21) BufPlanes(strides/sizeInBytes):[ 2560/4915200 2560/2461440 ] startOffset:0 bufStep:0 t:0/r:0 maxBuffers:12 d/s:0x08c20000(V0_JFIF|STANDARD_BT601_625|TRANSFER_SMPTE_170M|RANGE_FULL) s0:d0:App:YCrCb_420_SP:0|SW_READ_OFTEN AllocImgFormat:0x11(NV21) AllocBufPlanes(strides/sizeInBytes):[ 2560/4915200 2560/2461440 ] Real:0x11(YCrCb_420_SP) Request:0x23(YCbCr_420_888) Override:0x23(YCbCr_420_888) Hal-Client-usage:0x3(0|SW_READ_OFTEN) Hal-usage:0x20033(0|SW_READ_OFTEN|SW_WRITE_OFTEN|HW_CAMERA_WRITE) HalStream::(consumer/producer)Usage:0/0x20033 0xb4000077b0c9f710 phy:-1
+    [IMAGE-APP-PROVIDER]0x1  720x540  OUT ImgFormat:0x11(NV21) BufPlanes(strides/sizeInBytes):[ 768/414720 768/207360 ] startOffset:0 bufStep:0 t:0/r:0 maxBuffers:12 d/s:0x00000000(UNKNOWN) s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE AllocImgFormat:0x11(NV21) AllocBufPlanes(strides/sizeInBytes):[ 768/414720 768/207360 ] Real:0x11(YCrCb_420_SP) Request:0x22(IMPLEMENTATION_DEFINED) Override:0x11(YCrCb_420_SP) Hal-Client-usage:0x100(0|HW_TEXTURE) Hal-usage:0x20033(0|SW_READ_OFTEN|SW_WRITE_OFTEN|HW_CAMERA_WRITE) HalStream::(consumer/producer)Usage:0/0x20033 0xb4000077b0caf4d0 phy:-1
+    [IMAGE-HAL-POOL    ]0x100000001 2592x1944 ImgFormat:0x2201(BAYER10) BufPlanes(strides/sizeInBytes):[ 3240/6298560 ] startOffset:0 bufStep:0 t:0 maxBufNum:9 minInitBufNum:0 Hal:Image:P1:Fullraw_main1 AllocImgFormat:0x21(BLOB) AllocBufPlanes(strides/sizeInBytes):[ 6298560/6298560 ] Private{exist?0 id:0}
+    [IMAGE-HAL-POOL    ]0x100000003 1440x1072 ImgFormat:0x2205(FG_BAYER10) BufPlanes(strides/sizeInBytes):[ 2704/2898688 ] startOffset:0 bufStep:0 t:0 maxBufNum:11 minInitBufNum:0 Hal:Image:P1:Resizeraw_main1 AllocImgFormat:0x2205(FG_BAYER10) AllocBufPlanes(strides/sizeInBytes):[ 2704/2898688 ] Private{exist?0 id:0}
+    [IMAGE-HAL-POOL    ]0x100000004 294912x1    ImgFormat:0x21(BLOB) BufPlanes(strides/sizeInBytes):[ 294912/294912 ] startOffset:0 bufStep:0 t:0 maxBufNum:12 minInitBufNum:1 Hal:Image:STT_main1 AllocImgFormat:0x21(BLOB) AllocBufPlanes(strides/sizeInBytes):[ 294912/294912 ] Private{exist?1 id:2}
+    [IMAGE-HAL-POOL    ]0x100000013  640x480  ImgFormat:0x14(YUY2) BufPlanes(strides/sizeInBytes):[ 1280/614400 ] startOffset:0 bufStep:0 t:0 maxBufNum:5 minInitBufNum:1 Hal:Image:FD AllocImgFormat:0x14(YUY2) AllocBufPlanes(strides/sizeInBytes):[ 1280/614400 ] Private{exist?0 id:0}
+<meta streams>
+    [META -APP-USER    ]0x80000000 maxBuffers:0 minInitBufNum:0 Meta:App:Control phy:0
+    [META -HAL-USER    ]0x100000018 maxBuffers:10 minInitBufNum:1 Hal:Meta:Control_main1 phy:-1
+    [META -HAL-USER    ]0x10000001b maxBuffers:10 minInitBufNum:1 Hal:Meta:P1:Dynamic_main1 phy:-1
+    [META -HAL-USER    ]0x10000001e maxBuffers:10 minInitBufNum:1 Hal:Meta:P2:Dynamic phy:-1
+    [META -HAL-USER    ]0x10000001f maxBuffers:10 minInitBufNum:1 Hal:Meta:P2C:Dynamic phy:-1
+    [META -APP-USER    ]0x100000024 maxBuffers:10 minInitBufNum:1 App:Meta:DynamicP1_main1 phy:-1
+    [META -APP-USER    ]0x100000027 maxBuffers:10 minInitBufNum:1 App:Meta:DynamicP2 phy:-1
+    [META -APP-USER    ]0x100000028 maxBuffers:10 minInitBufNum:1 App:Meta:DynamicP2Cap phy:-1
+    [META -APP-USER    ]0x100000029 maxBuffers:10 minInitBufNum:1 App:Meta:FD phy:-1
+<image buffer pool>
+<InFlightList>
+<ReadyList>
+mReadyStreamCounters: 
+mInSelect(0)
+
+################################################################################
+## 11-16 17:47:44.666 (-1)
+## debug
+---
+## Reporting done - (11-16 18:21:35.437)
+== Camera HAL device device@1.1/internal/0 (v1.3) static information: ==
+  Resource cost: 100
+  Conflicting devices: None
+  API1 info:
+    Has a flash unit: false
+    Facing: Front
+    Orientation: 270
+  API2 camera characteristics:
+    Dumping camera metadata array: 121 / 121 entries, 11232 / 11232 bytes of extra data.
+      Version: 1, Flags: 00000000
+      android.colorCorrection.availableAberrationModes (00004): byte[1]
+        [0 ]
+      android.control.aeAvailableAntibandingModes (10012): byte[4]
+        [0 1 2 3 ]
+      android.control.aeAvailableModes (10013): byte[3]
+        [0 1 5 ]
+      android.control.aeAvailableTargetFpsRanges (10014): int32[14]
+        [10 10 15 15 ]
+        [15 20 20 20 ]
+        [24 24 15 30 ]
+        [30 30 ]
+      android.control.aeCompensationRange (10015): int32[2]
+        [-4 4 ]
+      android.control.aeCompensationStep (10016): rational[1]
+        [(1 / 2) ]
+      android.control.afAvailableModes (10017): byte[5]
+        [0 1 2 3 4 ]
+      android.control.availableEffects (10018): byte[1]
+        [0 ]
+      android.control.availableSceneModes (10019): byte[17]
+        [1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 ]
+        [17 ]
+      android.control.availableVideoStabilizationModes (1001a): byte[2]
+        [0 1 ]
+      android.control.awbAvailableModes (1001b): byte[9]
+        [0 1 2 3 4 5 6 7 8 ]
+      android.control.maxRegions (1001c): int32[3]
+        [1 0 1 ]
+      android.control.sceneModeOverrides (1001d): byte[51]
+        [0 1 4 1 1 4 1 1 4 1 5 4 1 1 4 1 ]
+        [1 4 1 1 1 1 5 4 1 5 4 1 5 4 1 1 ]
+        [4 0 5 1 1 1 1 1 1 4 1 2 4 1 1 4 ]
+        [0 1 1 ]
+      android.control.aeLockAvailable (10024): byte[1]
+        [TRUE ]
+      android.control.awbLockAvailable (10025): byte[1]
+        [TRUE ]
+      android.control.availableModes (10026): byte[4]
+        [0 1 2 3 ]
+      android.control.zoomRatioRange (1002e): float[2]
+        [1.00000000 4.00000000 ]
+      android.edge.availableEdgeModes (30002): byte[3]
+        [0 1 2 ]
+      android.flash.info.available (50000): byte[1]
+        [FALSE ]
+      android.hotPixel.availableHotPixelModes (60001): byte[3]
+        [0 1 2 ]
+      android.jpeg.availableThumbnailSizes (70007): int32[10]
+        [0 0 144 80 ]
+        [160 96 192 108 ]
+        [192 144 ]
+      android.jpeg.maxSize (70008): int32[1]
+        [7831545 ]
+      android.lens.facing (80005): byte[1]
+        [FRONT ]
+      android.lens.info.availableApertures (90000): float[1]
+        [2.79999995 ]
+      android.lens.info.availableFilterDensities (90001): float[1]
+        [0.00000000 ]
+      android.lens.info.availableFocalLengths (90002): float[1]
+        [2.29999995 ]
+      android.lens.info.availableOpticalStabilization (90003): byte[1]
+        [0 ]
+      android.lens.info.hyperfocalDistance (90004): float[1]
+        [0.33333334 ]
+      android.lens.info.minimumFocusDistance (90005): float[1]
+        [20.00000000 ]
+      android.lens.info.shadingMapSize (90006): int32[2]
+        [17 17 ]
+      android.lens.info.focusDistanceCalibration (90007): byte[1]
+        [UNCALIBRATED ]
+      android.noiseReduction.availableNoiseReductionModes (a0002): byte[4]
+        [0 1 2 3 ]
+      android.request.maxNumOutputStreams (c0006): int32[3]
+        [1 3 1 ]
+      android.request.maxNumInputStreams (c0008): int32[1]
+        [0 ]
+      android.request.pipelineMaxDepth (c000a): byte[1]
+        [8 ]
+      android.request.partialResultCount (c000b): int32[1]
+        [10 ]
+      android.request.availableCapabilities (c000c): byte[5]
+        [BACKWARD_COMPATIBLE MANUAL_SENSOR MANUAL_POST_PROCESSING READ_SENSOR_SETTINGS BURST_CAPTURE ]
+      android.request.availableRequestKeys (c000d): int32[116]
+        [0 (mode) 1 (transform) 2 (gains) 3 (aberrationMode) ]
+        [65536 (aeAntibandingMode) 65537 (aeExposureCompensation) 65538 (aeLock) 65539 (aeMode) ]
+        [65540 (aeRegions) 65541 (aeTargetFpsRange) 65542 (aePrecaptureTrigger) 65543 (afMode) ]
+        [65545 (afTrigger) 65546 (awbLock) 65547 (awbMode) 65549 (captureIntent) ]
+        [65550 (effectMode) 65551 (mode) 65552 (sceneMode) 65553 (videoStabilizationMode) ]
+        [65583 (zoomRatio) 131072 (mode) 196608 (mode) 196609 (strength) ]
+        [262146 (mode) 393216 (mode) 458752 (gpsCoordinates) 458753 (gpsProcessingMethod) ]
+        [458754 (gpsTimestamp) 458755 (orientation) 458756 (quality) 458757 (thumbnailQuality) ]
+        [458758 (thumbnailSize) 524288 (aperture) 524289 (filterDensity) 524290 (focalLength) ]
+        [524291 (focusDistance) 524292 (opticalStabilizationMode) 655360 (mode) 655361 (strength) ]
+        [786433 (id) 786435 (metadataMode) 851968 (cropRegion) 917504 (exposureTime) ]
+        [917505 (frameDuration) 917506 (sensitivity) 917527 (testPatternData) 917528 (testPatternMode) ]
+        [1048576 (mode) 1048577 (strength) 1114112 (faceDetectMode) 1114113 (histogramMode) ]
+        [1114114 (sharpnessMapMode) 1114115 (hotPixelMapMode) 1114128 (lensShadingMapMode) 1245184 (curveBlue) ]
+        [1245185 (curveGreen) 1245186 (curveRed) 1245187 (mode) 1310720 (transmit) ]
+        [1441792 (lock) -2147483639 (forceface3a) -2147221504 (mfbmode) -2147221501 (aismode) ]
+        [-2147418112 (3dnrmode) -2147155967 (capture) -2146631680 (initrequest) -2146762751 (early.notification.trigger) ]
+        [-2146762747 (postviewsize) -2146697215 (prerelease) -2146697214 (imagereaderid) -2147090408 (aishutCapture) ]
+        [-2146762749 (flipmode) -2146566143 (calibration.enable) -2146762739 (hintForRawReprocess) -2146762738 (hintForIspTuning) ]
+        [-2146566138 (customizedTorchDuty) -2147090423 (aePlineIndex) -2147090422 (aeCustomPlineMode) 65544 (afRegions) ]
+        [-2147287040 (hdrMode) -2147287029 (hdrState) -2147287039 (SessionParamhdrMode) -2147024896 (eismode) ]
+        [-2147024893 (previeweis) -2146369536 (abfMode) -2146959360 (recordState) -2146697214 (imagereaderid) ]
+        [-2146631680 (initrequest) -2146631678 (proprietaryRequest) -2146762741 (singleYuvNr) -2146762740 (highQualityYuv) ]
+        [-2146762738 (hintForIspTuning) -2146762737 (hintForIspFrameCount) -2146762736 (hintForIspFrameIndex) -2146762735 (hintForIspFrameTuningIndex) ]
+        [-2147221497 (dozipwithbss) -2146762721 (hidl.jpegyuvtuning) -2146762727 (packedRaw.enable) -2146762726 (processRaw.enable) ]
+        [-2146762725 (raw.bpp) -2146762731 (ispTuningRequest) -2146762734 (ispMetaEnable) -2146959354 (hdr10) ]
+        [-2146959352 (pipDevices) -2147090429 (aeIsoSpeed) -2147090427 (aeMeteringMode) -2147090420 (awbValue) ]
+        [65577 (enableZsl) -2146762742 (zsl.mode) -2146238463 (aovMode) -2146238461 (pipelineConfig) ]
+        [-2146762723 (singleYuvNr.mode) -2146762722 (inSensorZoom.mode) -2146762720 (raw10.convertfmt) 65596 (zoomMethod) ]
+      android.request.availableResultKeys (c000e): int32[131]
+        [0 (mode) 1 (transform) 2 (gains) 3 (aberrationMode) ]
+        [65536 (aeAntibandingMode) 65537 (aeExposureCompensation) 65538 (aeLock) 65539 (aeMode) ]
+        [65540 (aeRegions) 65541 (aeTargetFpsRange) 65542 (aePrecaptureTrigger) 65567 (aeState) ]
+        [65543 (afMode) 65545 (afTrigger) 65568 (afState) 65546 (awbLock) ]
+        [65547 (awbMode) 65549 (captureIntent) 65570 (awbState) 65550 (effectMode) ]
+        [65551 (mode) 65552 (sceneMode) 65553 (videoStabilizationMode) 65583 (zoomRatio) ]
+        [196608 (mode) 262146 (mode) 262149 (state) 393216 (mode) ]
+        [458752 (gpsCoordinates) 458753 (gpsProcessingMethod) 458754 (gpsTimestamp) 458755 (orientation) ]
+        [458756 (quality) 458761 (size) 458757 (thumbnailQuality) 458758 (thumbnailSize) ]
+        [524288 (aperture) 524289 (filterDensity) 524290 (focalLength) 524291 (focusDistance) ]
+        [524296 (focusRange) 524292 (opticalStabilizationMode) 524297 (state) 655360 (mode) ]
+        [786433 (id) 786435 (metadataMode) 786441 (pipelineDepth) 851968 (cropRegion) ]
+        [917504 (exposureTime) 917505 (frameDuration) 917506 (sensitivity) 917520 (timestamp) ]
+        [917521 (temperature) 917522 (neutralColorPoint) 917523 (noiseProfile) 917524 (profileHueSatMap) ]
+        [917525 (profileToneCurve) 917526 (greenSplit) 917527 (testPatternData) 917528 (testPatternMode) ]
+        [1048576 (mode) 1114112 (faceDetectMode) 1114116 (faceIds) 1114117 (faceLandmarks) ]
+        [1114118 (faceRectangles) 1114119 (faceScores) 1114120 (histogram) 1114113 (histogramMode) ]
+        [1114121 (sharpnessMap) 1114114 (sharpnessMapMode) 1114122 (lensShadingCorrectionMap) 1114123 (lensShadingMap) ]
+        [1114126 (sceneFlicker) 1114115 (hotPixelMapMode) 1114127 (hotPixelMap) 1114128 (lensShadingMapMode) ]
+        [1245184 (curveBlue) 1245185 (curveGreen) 1245186 (curveRed) 1245187 (mode) ]
+        [1310720 (transmit) 1441792 (lock) 1507328 (frameNumber) -2147483639 (forceface3a) ]
+        [-2147221501 (aismode) -2147221500 (aisresult) -2147221504 (mfbmode) -2147221503 (mfbresult) ]
+        [-2147418112 (3dnrmode) -2147090432 (aeroi) -2147090431 (afroi) -2147090430 (awbroi) ]
+        [-2147090417 (aeSensorGain) -2147090416 (aeIspGain) -2147090415 (aeLuxIndex) -2147090425 (aeCaptureSelectionShutter) ]
+        [-2147090424 (aeCaptureSelectionISO) -2147090411 (aishutExistMotion) -2147090410 (aishutExposuretime) -2147090409 (aishutISO) ]
+        [-2146762750 (next.ready) -2146566142 (calibration.result) -2146566141 (calibration.state) -2146566139 (customizedResult) ]
+        [-2147090419 (awbCct) -2146762739 (hintForRawReprocess) -2146762738 (hintForIspTuning) 65544 (afRegions) ]
+        [-2147287038 (hdrDetectionResult) -2147287031 (vhdrResult) -2146369535 (abf) -2146959360 (recordState) ]
+        [-2146697214 (imagereaderid) -2146762739 (hintForRawReprocess) -2147221498 (goldenindex) -2146762731 (ispTuningRequest) ]
+        [-2146762730 (ispTuningDataRaw) -2146762729 (ispTuningDataYuv) -2147483637 (additionalresult) -2147090428 (aeAvailableMetering) ]
+        [-2147090426 (aeAverageBrightness) -2147090421 (awbAvailableRange) 65577 (enableZsl) -2146762742 (zsl.mode) ]
+        [-2146238463 (aovMode) -2146238461 (pipelineConfig) -2146762723 (singleYuvNr.mode) -2146762722 (inSensorZoom.mode) ]
+        [-2146762720 (raw10.convertfmt) 65596 (zoomMethod) 1376262 (deviceType) ]
+      android.request.availableCharacteristicsKeys (c000f): int32[114]
+        [4 (availableAberrationModes) 65554 (aeAvailableAntibandingModes) 65555 (aeAvailableModes) 65556 (aeAvailableTargetFpsRanges) ]
+        [65557 (aeCompensationRange) 65558 (aeCompensationStep) 65559 (afAvailableModes) 65560 (availableEffects) ]
+        [65561 (availableSceneModes) 65562 (availableVideoStabilizationModes) 65572 (aeLockAvailable) 65573 (awbLockAvailable) ]
+        [65574 (availableModes) 65563 (awbAvailableModes) 65564 (maxRegions) 65565 (sceneModeOverrides) ]
+        [65582 (zoomRatioRange) 196610 (availableEdgeModes) 327680 (available) 393217 (availableHotPixelModes) ]
+        [458759 (availableThumbnailSizes) 458760 (maxSize) 589824 (availableApertures) 589825 (availableFilterDensities) ]
+        [589826 (availableFocalLengths) 589827 (availableOpticalStabilization) 589828 (hyperfocalDistance) 589829 (minimumFocusDistance) ]
+        [589830 (shadingMapSize) 589831 (focusDistanceCalibration) 524293 (facing) 655362 (availableNoiseReductionModes) ]
+        [786438 (maxNumOutputStreams) 786440 (maxNumInputStreams) 786442 (pipelineMaxDepth) 786443 (partialResultCount) ]
+        [786447 (availableCharacteristicsKeys) 786444 (availableCapabilities) 786445 (availableRequestKeys) 786446 (availableResultKeys) ]
+        [786448 (availableSessionKeys) 851972 (availableMaxDigitalZoom) 851978 (availableStreamConfigurations) 851979 (availableMinFrameDurations) ]
+        [851980 (availableStallDurations) 851981 (croppingType) 983040 (activeArraySize) 983050 (preCorrectionActiveArraySize) ]
+        [983041 (sensitivityRange) 983042 (colorFilterArrangement) 983043 (exposureTimeRange) 983044 (maxFrameDuration) ]
+        [983045 (physicalSize) 983046 (pixelArraySize) 983047 (whiteLevel) 983048 (timestampSource) ]
+        [917507 (referenceIlluminant1) 917508 (referenceIlluminant2) 917509 (calibrationTransform1) 917510 (calibrationTransform2) ]
+        [917511 (colorTransform1) 917512 (colorTransform2) 917513 (forwardMatrix1) 917514 (forwardMatrix2) ]
+        [917515 (baseGainFactor) 917516 (blackLevelPattern) 917517 (maxAnalogSensitivity) 917518 (orientation) ]
+        [917519 (profileHueSatMapDimensions) 917529 (availableTestPatternModes) 1048578 (availableModes) 1179648 (availableFaceDetectModes) ]
+        [1179650 (maxFaceCount) 1179649 (histogramBucketCount) 1179651 (maxHistogramCount) 1179652 (maxSharpnessMapValue) ]
+        [1179653 (sharpnessMapSize) 1179654 (availableHotPixelMapModes) 1179655 (availableLensShadingMapModes) 1245188 (maxCurvePoints) ]
+        [1245189 (availableToneMapModes) 1310721 (availableLeds) 1376256 (supportedHardwareLevel) 1376258 (supportedBufferManagementVersion) ]
+        [1507329 (maxLatency) -2147483638 (availableforceface3a) -2147221502 (availablemfbmodes) -2147221499 (availableaismodes) ]
+        [-2147418111 (available3dnrmodes) -2147155968 (availableCShotModes) -2146762752 (early.notification.support) -2146762748 (availablepostviewmodes) ]
+        [-2146697216 (availableprereleasemodes) -2146566144 (calibration.available) -2146566140 (customization.available) -2146172927 ]
+        [-2146304000 (trackingafAvailableModes) -2147287037 (availableHdrModesPhoto) -2147287036 (availableHdrModesVideo) -2147287034 (availableMStreamHdrModes) ]
+        [-2147287032 (availableStaggerHdrModes) -2146959359 (availableRecordStates) -2146762733 (ispMetaSizeForRaw) -2146762732 (ispMetaSizeForYuv) ]
+        [-2146959353 (cropOuterLinesEnable) -2146828286 (availableMultiCamFeatureSensorManualUpdated) -2146762744 (available.zsl.modes) -2146762743 (default.zsl.mode) ]
+        [-2146238464 (availableAovModes) -2146238462 (availablePipelineConfig) -2146238460 (availableAovImageSize) 8 (availableModes) ]
+        [65598 (aeAvailablePriorityModes) 1376262 (deviceType) ]
+      android.request.availableSessionKeys (c0010): int32[19]
+        [-2146631680 (initrequest) -2146762747 (postviewsize) -2146697215 (prerelease) -2146697214 (imagereaderid) ]
+        [-2146697214 (imagereaderid) -2146631680 (initrequest) -2146631678 (proprietaryRequest) -2146762734 (ispMetaEnable) ]
+        [65553 (videoStabilizationMode) -2147024896 (eismode) -2147024893 (previeweis) -2147287040 (hdrMode) ]
+        [-2146959354 (hdr10) -2146959352 (pipDevices) -2146762742 (zsl.mode) -2146238463 (aovMode) ]
+        [-2146238461 (pipelineConfig) -2146762723 (singleYuvNr.mode) -2146762720 (raw10.convertfmt) ]
+      android.scaler.availableMaxDigitalZoom (d0004): float[1]
+        [4.00000000 ]
+      android.scaler.availableStreamConfigurations (d000a): int32[432]
+        [33 2880 1620 OUTPUT ]
+        [33 2560 1920 OUTPUT ]
+        [33 1920 1440 OUTPUT ]
+        [33 1920 1088 OUTPUT ]
+        [33 1920 1080 OUTPUT ]
+        [33 1600 720 OUTPUT ]
+        [33 1560 720 OUTPUT ]
+        [33 1520 720 OUTPUT ]
+        [33 1440 1088 OUTPUT ]
+        [33 1440 720 OUTPUT ]
+        [33 1280 960 OUTPUT ]
+        [33 1280 720 OUTPUT ]
+        [33 1080 720 OUTPUT ]
+        [33 960 720 OUTPUT ]
+        [33 960 540 OUTPUT ]
+        [33 720 720 OUTPUT ]
+        [33 640 480 OUTPUT ]
+        [33 640 360 OUTPUT ]
+        [33 480 320 OUTPUT ]
+        [33 352 288 OUTPUT ]
+        [33 320 240 OUTPUT ]
+        [35 2880 1620 OUTPUT ]
+        [35 2560 1920 OUTPUT ]
+        [35 2560 1440 OUTPUT ]
+        [35 1920 1440 OUTPUT ]
+        [35 1920 1088 OUTPUT ]
+        [35 1920 1080 OUTPUT ]
+        [35 1600 720 OUTPUT ]
+        [35 1560 720 OUTPUT ]
+        [35 1520 720 OUTPUT ]
+        [35 1440 1088 OUTPUT ]
+        [35 1440 1080 OUTPUT ]
+        [35 1440 720 OUTPUT ]
+        [35 1280 960 OUTPUT ]
+        [35 1280 720 OUTPUT ]
+        [35 1080 720 OUTPUT ]
+        [35 960 720 OUTPUT ]
+        [35 960 540 OUTPUT ]
+        [35 720 720 OUTPUT ]
+        [35 720 540 OUTPUT ]
+        [35 720 480 OUTPUT ]
+        [35 640 480 OUTPUT ]
+        [35 640 360 OUTPUT ]
+        [35 480 320 OUTPUT ]
+        [35 352 288 OUTPUT ]
+        [35 320 240 OUTPUT ]
+        [35 192 144 OUTPUT ]
+        [35 192 108 OUTPUT ]
+        [35 176 144 OUTPUT ]
+        [35 160 96 OUTPUT ]
+        [34 2880 1620 OUTPUT ]
+        [34 2560 1920 OUTPUT ]
+        [34 2560 1440 OUTPUT ]
+        [34 1920 1440 OUTPUT ]
+        [34 1920 1088 OUTPUT ]
+        [34 1920 1080 OUTPUT ]
+        [34 1600 720 OUTPUT ]
+        [34 1560 720 OUTPUT ]
+        [34 1520 720 OUTPUT ]
+        [34 1440 1088 OUTPUT ]
+        [34 1440 1080 OUTPUT ]
+        [34 1440 720 OUTPUT ]
+        [34 1280 960 OUTPUT ]
+        [34 1280 720 OUTPUT ]
+        [34 1080 720 OUTPUT ]
+        [34 960 720 OUTPUT ]
+        [34 960 540 OUTPUT ]
+        [34 720 720 OUTPUT ]
+        [34 720 540 OUTPUT ]
+        [34 720 480 OUTPUT ]
+        [34 640 480 OUTPUT ]
+        [34 640 360 OUTPUT ]
+        [34 480 320 OUTPUT ]
+        [34 352 288 OUTPUT ]
+        [34 320 240 OUTPUT ]
+        [34 192 144 OUTPUT ]
+        [34 192 108 OUTPUT ]
+        [34 176 144 OUTPUT ]
+        [34 160 96 OUTPUT ]
+        [842094169 2880 1620 OUTPUT ]
+        [842094169 2560 1920 OUTPUT ]
+        [842094169 2560 1440 OUTPUT ]
+        [842094169 1920 1440 OUTPUT ]
+        [842094169 1920 1088 OUTPUT ]
+        [842094169 1920 1080 OUTPUT ]
+        [842094169 1600 720 OUTPUT ]
+        [842094169 1560 720 OUTPUT ]
+        [842094169 1520 720 OUTPUT ]
+        [842094169 1440 1088 OUTPUT ]
+        [842094169 1440 1080 OUTPUT ]
+        [842094169 1440 720 OUTPUT ]
+        [842094169 1280 960 OUTPUT ]
+        [842094169 1280 720 OUTPUT ]
+        [842094169 1080 720 OUTPUT ]
+        [842094169 960 720 OUTPUT ]
+        [842094169 960 540 OUTPUT ]
+        [842094169 720 720 OUTPUT ]
+        [842094169 720 540 OUTPUT ]
+        [842094169 720 480 OUTPUT ]
+        [842094169 640 480 OUTPUT ]
+        [842094169 640 360 OUTPUT ]
+        [842094169 480 320 OUTPUT ]
+        [842094169 352 288 OUTPUT ]
+        [842094169 320 240 OUTPUT ]
+        [842094169 192 144 OUTPUT ]
+        [842094169 192 108 OUTPUT ]
+        [842094169 176 144 OUTPUT ]
+        [842094169 160 96 OUTPUT ]
+      android.scaler.availableMinFrameDurations (d000b): int64[432]
+        [33 2880 ]
+        [1620 50000000 ]
+        [33 2560 ]
+        [1920 50000000 ]
+        [33 1920 ]
+        [1440 33333333 ]
+        [33 1920 ]
+        [1088 33333333 ]
+        [33 1920 ]
+        [1080 33333333 ]
+        [33 1600 ]
+        [720 33333333 ]
+        [33 1560 ]
+        [720 33333333 ]
+        [33 1520 ]
+        [720 33333333 ]
+        [33 1440 ]
+        [1088 33333333 ]
+        [33 1440 ]
+        [720 33333333 ]
+        [33 1280 ]
+        [960 33333333 ]
+        [33 1280 ]
+        [720 33333333 ]
+        [33 1080 ]
+        [720 33333333 ]
+        [33 960 ]
+        [720 33333333 ]
+        [33 960 ]
+        [540 33333333 ]
+        [33 720 ]
+        [720 33333333 ]
+        [33 640 ]
+        [480 33333333 ]
+        [33 640 ]
+        [360 33333333 ]
+        [33 480 ]
+        [320 33333333 ]
+        [33 352 ]
+        [288 33333333 ]
+        [33 320 ]
+        [240 33333333 ]
+        [35 2880 ]
+        [1620 50000000 ]
+        [35 2560 ]
+        [1920 50000000 ]
+        [35 2560 ]
+        [1440 33333333 ]
+        [35 1920 ]
+        [1440 33333333 ]
+        [35 1920 ]
+        [1088 33333333 ]
+        [35 1920 ]
+        [1080 33333333 ]
+        [35 1600 ]
+        [720 33333333 ]
+        [35 1560 ]
+        [720 33333333 ]
+        [35 1520 ]
+        [720 33333333 ]
+        [35 1440 ]
+        [1088 33333333 ]
+        [35 1440 ]
+        [1080 33333333 ]
+        [35 1440 ]
+        [720 33333333 ]
+        [35 1280 ]
+        [960 33333333 ]
+        [35 1280 ]
+        [720 33333333 ]
+        [35 1080 ]
+        [720 33333333 ]
+        [35 960 ]
+        [720 33333333 ]
+        [35 960 ]
+        [540 33333333 ]
+        [35 720 ]
+        [720 33333333 ]
+        [35 720 ]
+        [540 33333333 ]
+        [35 720 ]
+        [480 33333333 ]
+        [35 640 ]
+        [480 33333333 ]
+        [35 640 ]
+        [360 33333333 ]
+        [35 480 ]
+        [320 33333333 ]
+        [35 352 ]
+        [288 33333333 ]
+        [35 320 ]
+        [240 33333333 ]
+        [35 192 ]
+        [144 33333333 ]
+        [35 192 ]
+        [108 33333333 ]
+        [35 176 ]
+        [144 33333333 ]
+        [35 160 ]
+        [96 33333333 ]
+        [34 2880 ]
+        [1620 50000000 ]
+        [34 2560 ]
+        [1920 50000000 ]
+        [34 2560 ]
+        [1440 33333333 ]
+        [34 1920 ]
+        [1440 33333333 ]
+        [34 1920 ]
+        [1088 33333333 ]
+        [34 1920 ]
+        [1080 33333333 ]
+        [34 1600 ]
+        [720 33333333 ]
+        [34 1560 ]
+        [720 33333333 ]
+        [34 1520 ]
+        [720 33333333 ]
+        [34 1440 ]
+        [1088 33333333 ]
+        [34 1440 ]
+        [1080 33333333 ]
+        [34 1440 ]
+        [720 33333333 ]
+        [34 1280 ]
+        [960 33333333 ]
+        [34 1280 ]
+        [720 33333333 ]
+        [34 1080 ]
+        [720 33333333 ]
+        [34 960 ]
+        [720 33333333 ]
+        [34 960 ]
+        [540 33333333 ]
+        [34 720 ]
+        [720 33333333 ]
+        [34 720 ]
+        [540 33333333 ]
+        [34 720 ]
+        [480 33333333 ]
+        [34 640 ]
+        [480 33333333 ]
+        [34 640 ]
+        [360 33333333 ]
+        [34 480 ]
+        [320 33333333 ]
+        [34 352 ]
+        [288 33333333 ]
+        [34 320 ]
+        [240 33333333 ]
+        [34 192 ]
+        [144 33333333 ]
+        [34 192 ]
+        [108 33333333 ]
+        [34 176 ]
+        [144 33333333 ]
+        [34 160 ]
+        [96 33333333 ]
+        [842094169 2880 ]
+        [1620 50000000 ]
+        [842094169 2560 ]
+        [1920 50000000 ]
+        [842094169 2560 ]
+        [1440 33333333 ]
+        [842094169 1920 ]
+        [1440 33333333 ]
+        [842094169 1920 ]
+        [1088 33333333 ]
+        [842094169 1920 ]
+        [1080 33333333 ]
+        [842094169 1600 ]
+        [720 33333333 ]
+        [842094169 1560 ]
+        [720 33333333 ]
+        [842094169 1520 ]
+        [720 33333333 ]
+        [842094169 1440 ]
+        [1088 33333333 ]
+        [842094169 1440 ]
+        [1080 33333333 ]
+        [842094169 1440 ]
+        [720 33333333 ]
+        [842094169 1280 ]
+        [960 33333333 ]
+        [842094169 1280 ]
+        [720 33333333 ]
+        [842094169 1080 ]
+        [720 33333333 ]
+        [842094169 960 ]
+        [720 33333333 ]
+        [842094169 960 ]
+        [540 33333333 ]
+        [842094169 720 ]
+        [720 33333333 ]
+        [842094169 720 ]
+        [540 33333333 ]
+        [842094169 720 ]
+        [480 33333333 ]
+        [842094169 640 ]
+        [480 33333333 ]
+        [842094169 640 ]
+        [360 33333333 ]
+        [842094169 480 ]
+        [320 33333333 ]
+        [842094169 352 ]
+        [288 33333333 ]
+        [842094169 320 ]
+        [240 33333333 ]
+        [842094169 192 ]
+        [144 33333333 ]
+        [842094169 192 ]
+        [108 33333333 ]
+        [842094169 176 ]
+        [144 33333333 ]
+        [842094169 160 ]
+        [96 33333333 ]
+      android.scaler.availableStallDurations (d000c): int64[432]
+        [33 2880 ]
+        [1620 33333333 ]
+        [33 2560 ]
+        [1920 33333333 ]
+        [33 1920 ]
+        [1440 33333333 ]
+        [33 1920 ]
+        [1088 33333333 ]
+        [33 1920 ]
+        [1080 33333333 ]
+        [33 1600 ]
+        [720 33333333 ]
+        [33 1560 ]
+        [720 33333333 ]
+        [33 1520 ]
+        [720 33333333 ]
+        [33 1440 ]
+        [1088 33333333 ]
+        [33 1440 ]
+        [720 33333333 ]
+        [33 1280 ]
+        [960 33333333 ]
+        [33 1280 ]
+        [720 33333333 ]
+        [33 1080 ]
+        [720 33333333 ]
+        [33 960 ]
+        [720 33333333 ]
+        [33 960 ]
+        [540 33333333 ]
+        [33 720 ]
+        [720 33333333 ]
+        [33 640 ]
+        [480 33333333 ]
+        [33 640 ]
+        [360 33333333 ]
+        [33 480 ]
+        [320 33333333 ]
+        [33 352 ]
+        [288 33333333 ]
+        [33 320 ]
+        [240 33333333 ]
+        [35 2880 ]
+        [1620 0 ]
+        [35 2560 ]
+        [1920 0 ]
+        [35 2560 ]
+        [1440 0 ]
+        [35 1920 ]
+        [1440 0 ]
+        [35 1920 ]
+        [1088 0 ]
+        [35 1920 ]
+        [1080 0 ]
+        [35 1600 ]
+        [720 0 ]
+        [35 1560 ]
+        [720 0 ]
+        [35 1520 ]
+        [720 0 ]
+        [35 1440 ]
+        [1088 0 ]
+        [35 1440 ]
+        [1080 0 ]
+        [35 1440 ]
+        [720 0 ]
+        [35 1280 ]
+        [960 0 ]
+        [35 1280 ]
+        [720 0 ]
+        [35 1080 ]
+        [720 0 ]
+        [35 960 ]
+        [720 0 ]
+        [35 960 ]
+        [540 0 ]
+        [35 720 ]
+        [720 0 ]
+        [35 720 ]
+        [540 0 ]
+        [35 720 ]
+        [480 0 ]
+        [35 640 ]
+        [480 0 ]
+        [35 640 ]
+        [360 0 ]
+        [35 480 ]
+        [320 0 ]
+        [35 352 ]
+        [288 0 ]
+        [35 320 ]
+        [240 0 ]
+        [35 192 ]
+        [144 0 ]
+        [35 192 ]
+        [108 0 ]
+        [35 176 ]
+        [144 0 ]
+        [35 160 ]
+        [96 0 ]
+        [34 2880 ]
+        [1620 0 ]
+        [34 2560 ]
+        [1920 0 ]
+        [34 2560 ]
+        [1440 0 ]
+        [34 1920 ]
+        [1440 0 ]
+        [34 1920 ]
+        [1088 0 ]
+        [34 1920 ]
+        [1080 0 ]
+        [34 1600 ]
+        [720 0 ]
+        [34 1560 ]
+        [720 0 ]
+        [34 1520 ]
+        [720 0 ]
+        [34 1440 ]
+        [1088 0 ]
+        [34 1440 ]
+        [1080 0 ]
+        [34 1440 ]
+        [720 0 ]
+        [34 1280 ]
+        [960 0 ]
+        [34 1280 ]
+        [720 0 ]
+        [34 1080 ]
+        [720 0 ]
+        [34 960 ]
+        [720 0 ]
+        [34 960 ]
+        [540 0 ]
+        [34 720 ]
+        [720 0 ]
+        [34 720 ]
+        [540 0 ]
+        [34 720 ]
+        [480 0 ]
+        [34 640 ]
+        [480 0 ]
+        [34 640 ]
+        [360 0 ]
+        [34 480 ]
+        [320 0 ]
+        [34 352 ]
+        [288 0 ]
+        [34 320 ]
+        [240 0 ]
+        [34 192 ]
+        [144 0 ]
+        [34 192 ]
+        [108 0 ]
+        [34 176 ]
+        [144 0 ]
+        [34 160 ]
+        [96 0 ]
+        [842094169 2880 ]
+        [1620 0 ]
+        [842094169 2560 ]
+        [1920 0 ]
+        [842094169 2560 ]
+        [1440 0 ]
+        [842094169 1920 ]
+        [1440 0 ]
+        [842094169 1920 ]
+        [1088 0 ]
+        [842094169 1920 ]
+        [1080 0 ]
+        [842094169 1600 ]
+        [720 0 ]
+        [842094169 1560 ]
+        [720 0 ]
+        [842094169 1520 ]
+        [720 0 ]
+        [842094169 1440 ]
+        [1088 0 ]
+        [842094169 1440 ]
+        [1080 0 ]
+        [842094169 1440 ]
+        [720 0 ]
+        [842094169 1280 ]
+        [960 0 ]
+        [842094169 1280 ]
+        [720 0 ]
+        [842094169 1080 ]
+        [720 0 ]
+        [842094169 960 ]
+        [720 0 ]
+        [842094169 960 ]
+        [540 0 ]
+        [842094169 720 ]
+        [720 0 ]
+        [842094169 720 ]
+        [540 0 ]
+        [842094169 720 ]
+        [480 0 ]
+        [842094169 640 ]
+        [480 0 ]
+        [842094169 640 ]
+        [360 0 ]
+        [842094169 480 ]
+        [320 0 ]
+        [842094169 352 ]
+        [288 0 ]
+        [842094169 320 ]
+        [240 0 ]
+        [842094169 192 ]
+        [144 0 ]
+        [842094169 192 ]
+        [108 0 ]
+        [842094169 176 ]
+        [144 0 ]
+        [842094169 160 ]
+        [96 0 ]
+      android.scaler.croppingType (d000d): byte[1]
+        [CENTER_ONLY ]
+      android.sensor.referenceIlluminant1 (e0003): byte[1]
+        [D65 ]
+      android.sensor.referenceIlluminant2 (e0004): byte[1]
+        [17 ]
+      android.sensor.calibrationTransform1 (e0005): rational[9]
+        [(65536 / 65536) (0 / 65536) ]
+        [(0 / 65536) (0 / 65536) ]
+        [(65536 / 65536) (0 / 65536) ]
+        [(0 / 65536) (0 / 65536) ]
+        [(65536 / 65536) ]
+      android.sensor.calibrationTransform2 (e0006): rational[9]
+        [(65536 / 65536) (0 / 65536) ]
+        [(0 / 65536) (0 / 65536) ]
+        [(65536 / 65536) (0 / 65536) ]
+        [(0 / 65536) (0 / 65536) ]
+        [(65536 / 65536) ]
+      android.sensor.colorTransform1 (e0007): rational[9]
+        [(64881 / 65536) (-16829 / 65536) ]
+        [(-7574 / 65536) (-19221 / 65536) ]
+        [(72490 / 65536) (10391 / 65536) ]
+        [(-393 / 65536) (8090 / 65536) ]
+        [(34783 / 65536) ]
+      android.sensor.colorTransform2 (e0008): rational[9]
+        [(141730 / 65536) (-51100 / 65536) ]
+        [(-18752 / 65536) (5540 / 65536) ]
+        [(60760 / 65536) (-450 / 65536) ]
+        [(5336 / 65536) (8195 / 65536) ]
+        [(11160 / 65536) ]
+      android.sensor.forwardMatrix1 (e0009): rational[9]
+        [(41753 / 65536) (18197 / 65536) ]
+        [(3240 / 65536) (11872 / 65536) ]
+        [(65524 / 65536) (-11860 / 65536) ]
+        [(-1751 / 65536) (-10475 / 65536) ]
+        [(66308 / 65536) ]
+      android.sensor.forwardMatrix2 (e000a): rational[9]
+        [(28630 / 65536) (22340 / 65536) ]
+        [(12219 / 65536) (-1525 / 65536) ]
+        [(69547 / 65536) (-2486 / 65536) ]
+        [(-8545 / 65536) (-43187 / 65536) ]
+        [(105814 / 65536) ]
+      android.sensor.baseGainFactor (e000b): rational[1]
+        [(42 / 256) ]
+      android.sensor.blackLevelPattern (e000c): int32[4]
+        [64 64 64 64 ]
+      android.sensor.maxAnalogSensitivity (e000d): int32[1]
+        [800 ]
+      android.sensor.orientation (e000e): int32[1]
+        [270 ]
+      android.sensor.profileHueSatMapDimensions (e000f): int32[3]
+        [1 2 1 ]
+      android.sensor.availableTestPatternModes (e0019): int32[2]
+        [0 5 ]
+      android.sensor.info.activeArraySize (f0000): int32[4]
+        [0 0 2592 1944 ]
+      android.sensor.info.sensitivityRange (f0001): int32[2]
+        [100 8000 ]
+      android.sensor.info.colorFilterArrangement (f0002): byte[1]
+        [BGGR ]
+      android.sensor.info.exposureTimeRange (f0003): int64[2]
+        [100000 160000000 ]
+      android.sensor.info.maxFrameDuration (f0004): int64[1]
+        [200000000 ]
+      android.sensor.info.physicalSize (f0005): float[2]
+        [3.65000010 2.94000006 ]
+      android.sensor.info.pixelArraySize (f0006): int32[2]
+        [2592 1944 ]
+      android.sensor.info.whiteLevel (f0007): int32[1]
+        [1023 ]
+      android.sensor.info.timestampSource (f0008): byte[1]
+        [UNKNOWN ]
+      android.sensor.info.preCorrectionActiveArraySize (f000a): int32[4]
+        [0 0 2592 1944 ]
+      android.shading.availableModes (100002): byte[3]
+        [0 1 2 ]
+      android.statistics.info.availableFaceDetectModes (120000): byte[2]
+        [0 1 ]
+      android.statistics.info.histogramBucketCount (120001): int32[1]
+        [64 ]
+      android.statistics.info.maxFaceCount (120002): int32[1]
+        [15 ]
+      android.statistics.info.maxHistogramCount (120003): int32[1]
+        [1000 ]
+      android.statistics.info.maxSharpnessMapValue (120004): int32[1]
+        [1000 ]
+      android.statistics.info.sharpnessMapSize (120005): int32[2]
+        [64 64 ]
+      android.statistics.info.availableHotPixelMapModes (120006): byte[1]
+        [0 ]
+      android.statistics.info.availableLensShadingMapModes (120007): byte[1]
+        [0 ]
+      android.tonemap.maxCurvePoints (130004): int32[1]
+        [101 ]
+      android.tonemap.availableToneMapModes (130005): byte[3]
+        [0 1 2 ]
+      android.info.supportedHardwareLevel (150000): byte[1]
+        [FULL ]
+      android.sync.maxLatency (170001): int32[1]
+        [PER_FRAME_CONTROL ]
+      com.mediatek.facefeature.availableforceface3a (8000000a): int32[2]
+        [0 1 ]
+      com.mediatek.nrfeature.available3dnrmodes (80010001): int32[2]
+        [0 1 ]
+      com.mediatek.hdrfeature.availableHdrModesPhoto (80030003): int32[2]
+        [0 1 ]
+      com.mediatek.hdrfeature.availableHdrModesVideo (80030004): int32[1]
+        [0 ]
+      com.mediatek.hdrfeature.availableVhdrModes (80030005): int32[1]
+        [0 ]
+      com.mediatek.hdrfeature.availableMStreamHdrModes (80030006): int32[1]
+        [0 ]
+      com.mediatek.hdrfeature.availableStaggerHdrModes (80030008): int32[1]
+        [0 ]
+      com.mediatek.mfnrfeature.availablemfbmodes (80040002): int32[4]
+        [0 1 2 255 ]
+      com.mediatek.mfnrfeature.availableaismodes (80040005): int32[2]
+        [0 1 ]
+      com.mediatek.cshotfeature.availableCShotModes (80050000): int32[2]
+        [0 1 ]
+      com.mediatek.streamingfeature.availableRecordStates (80080001): int32[2]
+        [0 1 ]
+      com.mediatek.streamingfeature.cropOuterLinesEnable (80080007): byte[1]
+        [0 ]
+      com.mediatek.multicamfeature.availableMultiCamFeatureSensorManualUpdated (800a0002): int64[10]
+        [983040 983050 ]
+        [983046 983042 ]
+        [983055 983062 ]
+        [917518 524293 ]
+        [65559 65564 ]
+      com.mediatek.control.capture.early.notification.support (800b0000): int32[2]
+        [0 1 ]
+      com.mediatek.control.capture.availablepostviewmodes (800b0004): int32[2]
+        [0 1 ]
+      com.mediatek.control.capture.available.zsl.modes (800b0008): byte[2]
+        [0 1 ]
+      com.mediatek.control.capture.default.zsl.mode (800b0009): byte[1]
+        [0 ]
+      com.mediatek.control.capture.ispMetaSizeForRaw (800b0013): int32[2]
+        [3840 2160 ]
+      com.mediatek.control.capture.ispMetaSizeForYuv (800b0014): int32[2]
+        [1440 1080 ]
+      com.mediatek.bgservicefeature.availableprereleasemodes (800c0000): int32[2]
+        [0 1 ]
+      com.mediatek.flashfeature.calibration.available (800e0000): int32[1]
+        [0 ]
+      com.mediatek.flashfeature.customization.available (800e0004): byte[1]
+        [0 ]
+      com.mediatek.abffeature.availableabfmode (80110002): int32[2]
+        [0 1 ]
+      com.mediatek.trackingaffeature.trackingafAvailableModes (80120000): int32[1]
+        [0 ]
+      com.mediatek.aovservicefeature.availableAovModes (80130000): int32[2]
+        [0 1 ]
+      com.mediatek.aovservicefeature.availablePipelineConfig (80130002): int32[2]
+        [0 1 ]
+      com.mediatek.aovservicefeature.availableAovImageSize (80130004): int32[4]
+        [640 480 320 240 ]
+      android.flash.singleStrengthMaxLevel (40007): int32[1]
+        [1 ]
+      android.flash.singleStrengthDefaultLevel (40008): int32[1]
+        [1 ]
+      android.flash.torchStrengthMaxLevel (40009): int32[1]
+        [1 ]
+      android.flash.torchStrengthDefaultLevel (4000a): int32[1]
+        [1 ]
+      android.scaler.availableRotateAndCropModes (d0010): byte[1]
+        [0 ]
+      android.control.autoframingAvailable (10038): byte[1]
+        [FALSE ]
+      android.sensor.readoutTimestamp (e0022): byte[1]
+        [HARDWARE ]
+      android.colorCorrection.availableModes (00008): byte[3]
+        [0 1 2 ]
+      android.control.aeAvailablePriorityModes (1003e): byte[1]
+        [0 ]
+      android.info.deviceType (150006): byte[1]
+        [BUILT_IN ]
+      android.info.sessionConfigurationQueryVersion (150004): int32[1]
+        [VANILLA_ICE_CREAM ]
+== Camera HAL device device@1.1/internal/0 (v1.3) dumpState: ==
+## Camera device [0]
+## Camera device [device@1.1/internal/0]
+
+== state transition (most recent at bottom): Camera device ==
+  11-16 17:52:31.288 : -> 1st request - OK
+  11-16 17:52:34.757 : -> constructDefaultRequestSettings (type:0x2) +
+  11-16 17:52:34.757 : -> constructDefaultRequestSettings (type:0x2) -
+  11-16 17:52:42.273 : -> flush +
+  11-16 17:52:42.304 : -> flush - OK
+  11-16 17:52:42.305 : -> close +
+  11-16 17:52:42.451 : -> close - OK
+  11-16 18:20:08.076 : -> open +
+  11-16 18:20:08.077 : -> open - OK
+  11-16 18:20:08.104 : -> configure (operationMode:0) +
+  11-16 18:20:08.222 : -> configure (operationMode:0) - OK
+  11-16 18:20:08.239 : -> constructDefaultRequestSettings (type:0x1) +
+  11-16 18:20:08.239 : -> constructDefaultRequestSettings (type:0x1) -
+  11-16 18:20:08.266 : -> 1st request - OK
+  11-16 18:20:09.053 : -> flush +
+  11-16 18:20:09.139 : -> flush - OK
+  11-16 18:20:09.140 : -> close +
+  11-16 18:20:09.229 : -> close - OK
+  11-16 18:21:30.274 : -> open +
+  11-16 18:21:30.276 : -> open - OK
+  11-16 18:21:30.307 : -> configure (operationMode:0) +
+  11-16 18:21:30.422 : -> configure (operationMode:0) - OK
+  11-16 18:21:30.434 : -> constructDefaultRequestSettings (type:0x1) +
+  11-16 18:21:30.434 : -> constructDefaultRequestSettings (type:0x1) -
+  11-16 18:21:30.466 : -> 1st request - OK
+
+== error state (most recent at bottom): App Stream Manager ==
+  [no events yet]
+
+== warning state (most recent at bottom): App Stream Manager ==
+  11-16 17:52:42.294 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:110 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 17:52:42.295 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:110 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 17:52:42.295 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:110 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-16 17:52:42.295 : W [0-FrameHandler::updateCallback] requestNo:110 Request Error
+  11-16 17:52:42.295 : W [0-FrameHandler::updateCallback] requestNo 110 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 17:52:42.295 : W [0-FrameHandler::updateResult] requestNo:110 is not in FrameQueue; FrameQueue: 111 112 113; ResultQueue: 110
+  11-16 17:52:42.295 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:111 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 17:52:42.296 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:111 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 17:52:42.296 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:111 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-16 17:52:42.296 : W [0-FrameHandler::updateCallback] requestNo:111 Request Error
+  11-16 17:52:42.296 : W [0-FrameHandler::updateCallback] requestNo 111 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 17:52:42.296 : W [0-FrameHandler::updateResult] requestNo:111 is not in FrameQueue; FrameQueue: 112 113; ResultQueue: 111
+  11-16 17:52:42.297 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:112 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 17:52:42.298 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:112 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 17:52:42.298 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:112 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  ...
+  ...
+  11-16 18:20:09.118 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:6 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 18:20:09.118 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:6 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 18:20:09.118 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:6 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-16 18:20:09.118 : W [0-FrameHandler::updateCallback] requestNo:6 Request Error
+  11-16 18:20:09.119 : W [0-FrameHandler::updateCallback] requestNo 6 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 18:20:09.119 : W [0-FrameHandler::updateResult] requestNo:6 is not in FrameQueue; FrameQueue: 7 8 9; ResultQueue: 6
+  11-16 18:20:09.119 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:7 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 18:20:09.120 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:7 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 18:20:09.120 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:7 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-16 18:20:09.120 : W [0-FrameHandler::updateCallback] requestNo:7 Request Error
+  11-16 18:20:09.121 : W [0-FrameHandler::updateCallback] requestNo 7 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 18:20:09.121 : W [0-FrameHandler::updateResult] requestNo:7 is not in FrameQueue; FrameQueue: 8 9; ResultQueue: 7 8
+  11-16 18:20:09.121 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:8 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 18:20:09.121 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:8 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 18:20:09.121 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:8 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-16 18:20:09.121 : W [0-FrameHandler::updateCallback] requestNo:8 Request Error
+  11-16 18:20:09.121 : W [0-FrameHandler::updateCallback] requestNo 8 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 18:20:09.122 : W [0-FrameHandler::updateResult] requestNo:8 is not in FrameQueue; FrameQueue: 9; ResultQueue: 8
+  11-16 18:20:09.122 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:9 streamId:0x100000024 App:Meta:DynamicP1_main1
+  11-16 18:20:09.124 : W [0-FrameHandler::operator()] [Meta Stream Buffer] Error happens... - requestNo:9 streamId:0x100000027 App:Meta:DynamicP2
+  11-16 18:20:09.124 : W [0-FrameHandler::operator()] [Image Stream Buffer] Error happens and all users release - requestNo:9 streamId:0x1 s1:d0:App:YCrCb_420_SP:0|HW_TEXTURE state:IN-FLIGHT->ERROR
+  11-16 18:20:09.124 : W [0-FrameHandler::updateCallback] requestNo:9 Request Error
+  11-16 18:20:09.124 : W [0-FrameHandler::updateCallback] requestNo 9 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 18:20:09.124 : W [0-FrameHandler::updateCallback] requestNo 10 is removed before shutter callbacked, there MUST have error frames or meta be sent for the request
+  11-16 18:20:09.227 : W [0:DeviceSessionPolicy::destroy] not implement yet.
+
+== debug state (most recent at bottom): App Stream Manager ==
+  11-16 18:21:35.202 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(89) > latest(88) 
+  11-16 18:21:35.220 : D [0-AppRequestUtil::createOneRequest] requestNumber[93]:StreamBuffer:0xb400007620caa600 streamId:1 bufferId:7 buffer:0xb400007750caadb0 status:OK acquireFenceOp.hdl:0x0 releaseFenceOp.hdl:0x0 acquireFenceOp.fd:200 releaseFenceOp.fd:-1 appBufferHandleHolder:0xb400007760ced6e8 freeByOthers:0 / 
+  11-16 18:21:35.223 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(89) > latest(88) 
+  11-16 18:21:35.225 : D [0-FrameHandler::updateResult] requestNo 88, real time:0, last partial:1
+  11-16 18:21:35.225 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(89) > latest(88) 
+  11-16 18:21:35.252 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(90) > latest(89) 
+  11-16 18:21:35.270 : D [0-AppRequestUtil::createOneRequest] requestNumber[94]:StreamBuffer:0xb400007620caa600 streamId:1 bufferId:4 buffer:0xb400007750ca8730 status:OK acquireFenceOp.hdl:0x0 releaseFenceOp.hdl:0x0 acquireFenceOp.fd:209 releaseFenceOp.fd:-1 appBufferHandleHolder:0xb400007760ce83e8 freeByOthers:0 / 
+  11-16 18:21:35.272 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(90) > latest(89) 
+  11-16 18:21:35.273 : D [0-FrameHandler::updateResult] requestNo 89, real time:0, last partial:1
+  11-16 18:21:35.274 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(90) > latest(89) 
+  11-16 18:21:35.301 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(91) > latest(90) 
+  11-16 18:21:35.321 : D [0-AppRequestUtil::createOneRequest] requestNumber[95]:StreamBuffer:0xb400007620caa600 streamId:1 bufferId:5 buffer:0xb400007750ca5c90 status:OK acquireFenceOp.hdl:0x0 releaseFenceOp.hdl:0x0 acquireFenceOp.fd:210 releaseFenceOp.fd:-1 appBufferHandleHolder:0xb400007760cea5a8 freeByOthers:0 / 
+  11-16 18:21:35.322 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(91) > latest(90) 
+  11-16 18:21:35.323 : D [0-FrameHandler::updateResult] requestNo 90, real time:0, last partial:1
+  11-16 18:21:35.323 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(91) > latest(90) 
+  11-16 18:21:35.352 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(92) > latest(91) 
+  11-16 18:21:35.371 : D [0-AppRequestUtil::createOneRequest] requestNumber[96]:StreamBuffer:0xb400007620caa600 streamId:1 bufferId:6 buffer:0xb400007750ca7ef0 status:OK acquireFenceOp.hdl:0x0 releaseFenceOp.hdl:0x0 acquireFenceOp.fd:211 releaseFenceOp.fd:-1 appBufferHandleHolder:0xb400007760cdb168 freeByOthers:0 / 
+  11-16 18:21:35.374 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(92) > latest(91) 
+  11-16 18:21:35.375 : D [0-FrameHandler::updateResult] requestNo 91, real time:0, last partial:1
+  11-16 18:21:35.375 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(92) > latest(91) 
+  11-16 18:21:35.401 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(93) > latest(92) 
+  11-16 18:21:35.418 : D [0-AppRequestUtil::createOneRequest] requestNumber[97]:StreamBuffer:0xb400007620caa600 streamId:1 bufferId:1 buffer:0xb400007750ca3090 status:OK acquireFenceOp.hdl:0x0 releaseFenceOp.hdl:0x0 acquireFenceOp.fd:213 releaseFenceOp.fd:-1 appBufferHandleHolder:0xb400007760cda528 freeByOthers:0 / 
+  11-16 18:21:35.419 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(93) > latest(92) 
+  11-16 18:21:35.420 : D [0-FrameHandler::updateResult] requestNo 92, real time:0, last partial:1
+  11-16 18:21:35.420 : V [0-FrameHandler::updateCallback] stop updating frame => requestNo: this(93) > latest(92) 
+
+== CommandHandler (tid:5619) isRunning:1 exitPending:0 ==
+   No pending command
+
+== Vendor tags: ==
+
+  Dumping vendor tag descriptors for vendor with id 8932615658386372252 
+  Dumping configured vendor tag descriptors: 192 entries
+    0x80000000 (gesturemode) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000001 (gestureresult) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000002 (smiledetectmode) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000003 (smiledetectresult) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000004 (asdmode) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000005 (asdresult) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000006 (availablegesturemodes) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000007 (availablesmiledetectmodes) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000008 (availableasdmodes) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80000009 (forceface3a) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x8000000a (availableforceface3a) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x8000000b (additionalresult) with type 1 (int32) defined in section com.mediatek.facefeature
+    0x80010000 (3dnrmode) with type 1 (int32) defined in section com.mediatek.nrfeature
+    0x80010001 (available3dnrmodes) with type 1 (int32) defined in section com.mediatek.nrfeature
+    0x80020000 (doflevel) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020001 (supporteddoflevel) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020002 (resultdoflevel) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020003 (stereowarning) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020004 (depthafon) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020005 (distancemeasureon) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020006 (resultdistance) with type 2 (float) defined in section com.mediatek.stereofeature
+    0x80020007 (touchposition) with type 1 (int32) defined in section com.mediatek.stereofeature
+    0x80020008 (shotmode) with type 0 (byte) defined in section com.mediatek.stereofeature
+    0x80020009 (stereostatus) with type 0 (byte) defined in section com.mediatek.stereofeature
+    0x80030000 (hdrMode) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030001 (SessionParamhdrMode) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030002 (hdrDetectionResult) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030003 (availableHdrModesPhoto) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030004 (availableHdrModesVideo) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030005 (availableVhdrModes) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030006 (availableMStreamHdrModes) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030007 (availableSingleFrameHdr) with type 0 (byte) defined in section com.mediatek.hdrfeature
+    0x80030008 (availableStaggerHdrModes) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80030009 (vhdrResult) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x8003000b (hdrState) with type 1 (int32) defined in section com.mediatek.hdrfeature
+    0x80040000 (mfbmode) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040001 (mfbresult) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040002 (availablemfbmodes) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040003 (aismode) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040004 (aisresult) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040005 (availableaismodes) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040006 (goldenindex) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80040007 (dozipwithbss) with type 1 (int32) defined in section com.mediatek.mfnrfeature
+    0x80050000 (availableCShotModes) with type 1 (int32) defined in section com.mediatek.cshotfeature
+    0x80050001 (capture) with type 1 (int32) defined in section com.mediatek.cshotfeature
+    0x80060000 (aeroi) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060001 (afroi) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060002 (awbroi) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060003 (aeIsoSpeed) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060004 (aeAvailableMetering) with type 0 (byte) defined in section com.mediatek.3afeature
+    0x80060005 (aeMeteringMode) with type 0 (byte) defined in section com.mediatek.3afeature
+    0x80060006 (aeAverageBrightness) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060007 (aeCaptureSelectionShutter) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060008 (aeCaptureSelectionISO) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060009 (aePlineIndex) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x8006000a (aeCustomPlineMode) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x8006000b (awbAvailableRange) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x8006000c (awbValue) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x8006000d (awbCct) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x8006000e (focalLengths35mm) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x8006000f (aeSensorGain) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060010 (aeIspGain) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060011 (aeLuxIndex) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060012 (adrcGain) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060013 (aeMeterFDTarget) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060014 (aeMeterFDLinkTarget) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060015 (aishutExistMotion) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060016 (aishutExposuretime) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060017 (aishutISO) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80060018 (aishutCapture) with type 1 (int32) defined in section com.mediatek.3afeature
+    0x80070000 (eismode) with type 1 (int32) defined in section com.mediatek.eisfeature
+    0x80070001 (isNeedOverrideTimestamp) with type 0 (byte) defined in section com.mediatek.eisfeature
+    0x80070002 (newShutterTimestamp) with type 3 (int64) defined in section com.mediatek.eisfeature
+    0x80070003 (previeweis) with type 1 (int32) defined in section com.mediatek.eisfeature
+    0x80080000 (recordState) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080001 (availableRecordStates) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080002 (hfpsMode) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080003 (availableHfpsModes) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080004 (availableHfpsMaxResolutions) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080005 (availableHfpsEISMaxResolutions) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080006 (hdr10) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080007 (cropOuterLinesEnable) with type 0 (byte) defined in section com.mediatek.streamingfeature
+    0x80080008 (pipDevices) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80080009 (demofb) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x8008000a (demoeis) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x8008000b (demoasd) with type 1 (int32) defined in section com.mediatek.streamingfeature
+    0x80090000 (vsdofCallbackBuffers) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090001 (vsdofDenoiseMode) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090002 (vsdofDenoiseSupportedModule) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090003 (vsdof3rdPartyModule) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090004 (vsdof3rdPartySupportedModule) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090005 (vsdofPreviewEnable) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090006 (vsdofShotMode) with type 0 (byte) defined in section com.mediatek.vsdoffeature
+    0x80090007 (vsdofFeaturePreviewSize) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x80090008 (vsdofFeaturePreviewMode) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x80090009 (availableVsdofFeaturePreviewMode) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x8009000a (vsdofFeatureWarning) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x8009000b (vsdofFeatureCaptureWarningMsg) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x8009000c (vsdofFeatureRecordMode) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x8009000d (vsdofFeatureSupportedDepthMapSizes) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x8009000e (vsdofFeatureRefocusCaptureFlow) with type 1 (int32) defined in section com.mediatek.vsdoffeature
+    0x800a0000 (multiCamFeatureMode) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0001 (availableMultiCamFeatureMode) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0002 (availableMultiCamFeatureSensorManualUpdated) with type 3 (int64) defined in section com.mediatek.multicamfeature
+    0x800a0003 (multiCamAfRoi) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0004 (multiCamAeRoi) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0005 (multiCamAwbRoi) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0006 (multiCamMasterId) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0007 (multiCamFovCropRegion) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0008 (multiCamSensorCropRegion) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a0009 (multiCamZoomRange) with type 2 (float) defined in section com.mediatek.multicamfeature
+    0x800a000a (multiCamZoomValue) with type 2 (float) defined in section com.mediatek.multicamfeature
+    0x800a000b (multiCamZoomSteps) with type 2 (float) defined in section com.mediatek.multicamfeature
+    0x800a000c (multiCamStreamingId) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a000d (multiCamCaptureCount) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800a000e (multiCamConfigScalerCropRegion) with type 1 (int32) defined in section com.mediatek.multicamfeature
+    0x800b0000 (early.notification.support) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0001 (early.notification.trigger) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0002 (next.ready) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0003 (flipmode) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0004 (availablepostviewmodes) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0005 (postviewsize) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0006 (remosaicenable) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0007 (seamless.remosaicenable) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0008 (available.zsl.modes) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b0009 (default.zsl.mode) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b000a (zsl.mode) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b000b (singleYuvNr) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b000c (highQualityYuv) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b000d (hintForRawReprocess) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b000e (hintForIspTuning) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b000f (hintForIspFrameCount) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0010 (hintForIspFrameIndex) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0011 (hintForIspFrameTuningIndex) with type 3 (int64) defined in section com.mediatek.control.capture
+    0x800b0012 (ispMetaEnable) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b0013 (ispMetaSizeForRaw) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0014 (ispMetaSizeForYuv) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0015 (ispTuningRequest) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b0016 (ispTuningDataRaw) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b0017 (ispTuningDataYuv) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b0019 (packedRaw.enable) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b001a (processRaw.enable) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b001b (raw.bpp) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b001c (yuvNoMargin) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b001d (singleYuvNr.mode) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b001e (inSensorZoom.mode) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b001f (hidl.jpegyuvtuning) with type 0 (byte) defined in section com.mediatek.control.capture
+    0x800b0020 (raw10.convertfmt) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0021 (p2RawCropResizeEnableCustomize) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0022 (p2CropRegionCustomize) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800b0023 (p2ResizerSizeCustomize) with type 1 (int32) defined in section com.mediatek.control.capture
+    0x800c0000 (availableprereleasemodes) with type 1 (int32) defined in section com.mediatek.bgservicefeature
+    0x800c0001 (prerelease) with type 1 (int32) defined in section com.mediatek.bgservicefeature
+    0x800c0002 (imagereaderid) with type 1 (int32) defined in section com.mediatek.bgservicefeature
+    0x800d0000 (initrequest) with type 1 (int32) defined in section com.mediatek.configure.setting
+    0x800d0001 (yuvdirectjpeg) with type 1 (int32) defined in section com.mediatek.configure.setting
+    0x800d0002 (proprietaryRequest) with type 1 (int32) defined in section com.mediatek.configure.setting
+    0x800e0000 (calibration.available) with type 1 (int32) defined in section com.mediatek.flashfeature
+    0x800e0001 (calibration.enable) with type 1 (int32) defined in section com.mediatek.flashfeature
+    0x800e0002 (calibration.result) with type 1 (int32) defined in section com.mediatek.flashfeature
+    0x800e0003 (calibration.state) with type 1 (int32) defined in section com.mediatek.flashfeature
+    0x800e0004 (customization.available) with type 0 (byte) defined in section com.mediatek.flashfeature
+    0x800e0005 (customizedResult) with type 0 (byte) defined in section com.mediatek.flashfeature
+    0x800e0006 (customizedTorchDuty) with type 0 (byte) defined in section com.mediatek.flashfeature
+    0x800f0000 (smvrMode) with type 1 (int32) defined in section com.mediatek.smvrfeature
+    0x800f0001 (availableSmvrModes) with type 1 (int32) defined in section com.mediatek.smvrfeature
+    0x800f0002 (smvrResult) with type 1 (int32) defined in section com.mediatek.smvrfeature
+    0x80100000 (module) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100001 (sourcecrop) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100002 (transform) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100003 (videostream) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100004 (warpmapx) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100005 (warpmapy) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100006 (warpmapz) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100007 (outstreamstride) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80100008 (warpoutput) with type 1 (int32) defined in section com.mediatek.singlehwsetting
+    0x80110000 (abfMode) with type 1 (int32) defined in section com.mediatek.abffeature
+    0x80110001 (abf) with type 1 (int32) defined in section com.mediatek.abffeature
+    0x80110002 (availableabfmode) with type 1 (int32) defined in section com.mediatek.abffeature
+    0x80120000 (trackingafAvailableModes) with type 1 (int32) defined in section com.mediatek.trackingaffeature
+    0x80120001 (trackingafMode) with type 1 (int32) defined in section com.mediatek.trackingaffeature
+    0x80120002 (trackingafRegion) with type 1 (int32) defined in section com.mediatek.trackingaffeature
+    0x80120003 (trackingafCancel) with type 1 (int32) defined in section com.mediatek.trackingaffeature
+    0x80120004 (trackingafTarget) with type 1 (int32) defined in section com.mediatek.trackingaffeature
+    0x80120005 (trackingafNoObject) with type 1 (int32) defined in section com.mediatek.trackingaffeature
+    0x80130000 (availableAovModes) with type 1 (int32) defined in section com.mediatek.aovservicefeature
+    0x80130001 (aovMode) with type 1 (int32) defined in section com.mediatek.aovservicefeature
+    0x80130002 (availablePipelineConfig) with type 1 (int32) defined in section com.mediatek.aovservicefeature
+    0x80130003 (pipelineConfig) with type 1 (int32) defined in section com.mediatek.aovservicefeature
+    0x80130004 (availableAovImageSize) with type 1 (int32) defined in section com.mediatek.aovservicefeature
+    0xc0010000 (sensorWbRange) with type 1 (int32) defined in section com.custom.device.capabilities
+    0xc0020000 (sensorWbValue) with type 1 (int32) defined in section com.custom.capture.metadata
+
+== Camera error traces (0): ==
+  No camera traces collected.
+
+**********Dumpsys from previous open session**********
+
+**********End of Dumpsys from previous open session**********

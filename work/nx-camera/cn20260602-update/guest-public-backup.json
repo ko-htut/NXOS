@@ -1,0 +1,7 @@
+{
+  "target": "192.168.1.82:45893",
+  "scope": "Only shell-readable guest shared storage, not full phone/private app data",
+  "rc": 0,
+  "out": "",
+  "err": "/sdcard/: 13 files pulled, 0 skipped. 0.4 MB/s (232570 bytes in 0.617s)\n"
+}

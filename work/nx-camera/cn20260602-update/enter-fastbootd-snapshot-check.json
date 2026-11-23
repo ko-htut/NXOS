@@ -1,0 +1,8 @@
+{
+  "timeout": true,
+  "stdout": "",
+  "stderr": "Rebooting into fastboot                            OKAY [  0.001s]\n< waiting for TLF2608A000083>\n",
+  "purpose": "Read-only snapshot state query through native fastbootd; no image writes or snapshot operations",
+  "start_unix": 1794837409.5401752,
+  "end_unix": 1794837474.5446882
+}

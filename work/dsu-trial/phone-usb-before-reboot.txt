@@ -1,0 +1,288 @@
+USB MANAGER STATE (dumpsys usb):
+{
+  device_manager={
+    handler={
+      current_functions_applied=true
+      screen_locked=false
+      connected=false
+      configured=false
+      host_connected=false
+      source_power=false
+      sink_power=true
+      usb_charging=false
+      hide_usb_notification=false
+      audio_accessory_connected=false
+      kernel_state=DISCONNECTED
+    }
+    USB Event Log=UsbDeviceManager activity
+    USB Event=[
+      11-15 18:39:02:261 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-15 18:39:02:262 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:48:54:063 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5823, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:48:54:105 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:48:55:070 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5824, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:48:55:190 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5825, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:48:55:194 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5826, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:48:55:196 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:13:301 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:13:301 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5889, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:13:748 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5896, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:13:753 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5897, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:13:774 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:13:785 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:15:521 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:15:525 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5898, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:15:531 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:16:147 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5911, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:16:149 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:16:152 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5912, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:16:155 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:20:255 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5913, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:20:256 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:20:262 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:20:882 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5926, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:20:886 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:20:887 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5927, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:20:901 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:21:719 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=5929, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:55:23:270 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:24:724 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:24:738 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:55:30:876 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:56:40:976 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6080, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:41:020 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:56:41:982 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6081, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:42:104 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6082, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:42:110 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6083, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:42:112 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:56:45:357 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:56:45:358 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6084, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:45:801 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6091, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:45:810 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6092, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 05:56:45:822 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 05:56:45:835 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:09:527 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6114, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:09:589 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6115, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:09:594 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6116, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:09:595 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:09:603 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:09:681 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6119, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:09:956 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6124, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:09:959 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:09:959 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6125, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:09:965 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:44:056 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6131, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:44:120 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6132, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:44:124 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:44:126 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6133, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:44:140 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:44:219 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6134, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:44:490 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6141, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:44:493 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:05:44:496 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6142, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:05:44:500 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:31:079 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6146, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:31:348 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6151, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:31:352 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:31:360 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6152, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:31:371 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:38:100 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6153, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:38:365 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6160, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:38:367 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:38:369 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6161, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:38:375 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:47:159 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6164, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:47:424 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6169, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:47:427 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6170, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:47:428 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:47:441 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:54:076 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6173, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:54:344 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6178, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:54:346 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6179, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:06:54:348 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:06:54:363 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:07:02:225 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6182, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:07:02:492 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6189, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:07:02:496 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:07:02:496 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6190, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:07:02:505 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:13:654 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6200, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:13:717 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6201, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:13:720 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:13:722 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6202, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:13:733 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:13:813 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6205, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:15:127 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6213, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:15:129 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:15:134 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6214, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:15:140 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:17:249 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6217, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:17:516 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6222, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:17:520 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:17:525 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6223, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:17:533 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:47:292 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6232, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:47:728 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6239, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:47:733 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:10:47:737 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6240, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:10:47:746 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:11:08:346 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6246, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:11:08:409 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6247, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:11:08:412 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:11:08:417 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6248, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:11:08:424 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:11:08:522 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6251, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:11:08:789 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6256, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:11:08:792 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:11:08:800 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=6257, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:11:08:805 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:31:20:143 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7895, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:23:145 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:31:26:777 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7925, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:26:822 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:31:27:780 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7926, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:27:902 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7927, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:27:907 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7928, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:27:909 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:31:28:652 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:31:28:655 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7929, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:29:056 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7936, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:29:064 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=7937, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:31:29:072 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:31:29:082 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:33:52:508 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8092, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:33:52:569 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8093, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:33:52:572 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:33:52:574 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8094, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:33:52:588 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:33:52:675 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8095, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:33:52:944 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8102, ACTION=change, USB_STATE=CONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:33:52:947 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:33:52:947 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8103, ACTION=change, USB_STATE=CONFIGURED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:33:52:955 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+      11-16 06:36:52:074 USB UEVENT: {SUBSYSTEM=android_usb, SEQNUM=8214, ACTION=change, USB_STATE=DISCONNECTED, DEVPATH=/devices/virtual/android_usb/android0}
+      11-16 06:36:52:079 USB intent: Intent { act=android.hardware.usb.action.USB_STATE flg=0x31000000 (has extras) }
+    ]
+  }
+  host_manager={
+    num_connects=2
+    connections=[
+      {
+        device_address=/dev/bus/usb/001/002
+        mode=0
+        timestamp=1794808524278
+        manufacturer=1452
+        product=6405
+        is_headset={
+          in=false
+          out=false
+        }
+      }
+      {
+        device_address=/dev/bus/usb/001/002
+        mode=-1
+        timestamp=1794808528959
+      }
+    ]
+  }
+  port_manager={
+    is_simulation_active=false
+    usb_ports={
+      port={
+        id=port0
+        supported_modes=dual
+        supports_compliance_warnings=false
+      }
+      status={
+        connected=true
+        current_mode=ufp
+        power_role=sink
+        data_role=device
+        role_combinations=[
+          {
+            power_role=source
+            data_role=host
+          }
+          {
+            power_role=sink
+            data_role=device
+          }
+        ]
+        contaminant_presence_status=not-supported
+        usb_data_status=enabled
+        is_power_transfer_limited=false
+        usb_power_brick_status=unknown
+        compliance_warning_status=[]
+      }
+      can_change_mode=true
+      can_change_power_role=false
+      can_change_data_role=false
+      connected_at_millis=42779391
+      last_connect_duration_millis=0
+    }
+    usb_hal_version=20
+  }
+  alsa_manager={
+    cards_parser=0
+  }
+  settings_manager={
+    user_settings={
+      user_id=0
+      device_attached_activities=[
+        {
+          activity={
+            package_name=com.android.gallery3d
+            class_name=com.android.gallery3d.ingest.IngestActivity
+          }
+          filters={
+            vendor_id=-1
+            product_id=-1
+            class=6
+            subclass=1
+            protocol=1
+            manufacturer_name=null
+            product_name=null
+            serial_number=null
+          }
+        }
+        {
+          activity={
+            package_name=com.android.mtp
+            class_name=com.android.mtp.ReceiverActivity
+          }
+          filters=[
+            {
+              vendor_id=-1
+              product_id=-1
+              class=255
+              subclass=255
+              protocol=0
+              manufacturer_name=null
+              product_name=null
+              serial_number=null
+            }
+            {
+              vendor_id=-1
+              product_id=-1
+              class=6
+              subclass=1
+              protocol=1
+              manufacturer_name=null
+              product_name=null
+              serial_number=null
+            }
+          ]
+        }
+      ]
+    }
+    profile_group_settings={
+      parent_user_id=0
+      USB Event Log=UsbProfileGroupSettingsManager activity
+    }
+  }
+  permissions_manager={
+    user_permissions={
+      user_id=0
+    }
+  }
+}

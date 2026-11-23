@@ -1,0 +1,7 @@
+{
+  "time_utc": "2026-11-16T07:16:25.807660+00:00",
+  "code": 0,
+  "stdout": "Starting: Intent { act=android.intent.action.SET_WALLPAPER cmp=com.android.wallpaper/com.android.customization.picker.CustomizationPickerActivity }\nStatus: ok\nLaunchState: UNKNOWN (0)\nActivity: com.android.wallpaper/.picker.customization.ui.CustomizationPickerActivity\nWaitTime: 158\nComplete\n",
+  "stderr": "",
+  "wallpaper_or_style_applied": false
+}

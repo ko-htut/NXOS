@@ -1,0 +1,6 @@
+<overlay>
+    <item target="string/config_mainBuiltInDisplayCutout" value="@string/nx1_cutout_path" />
+    <item target="string/config_mainBuiltInDisplayCutoutRectApproximation" value="@string/nx1_cutout_approximation" />
+    <item target="dimen/status_bar_height_default" value="@dimen/nx1_status_bar_height_default" />
+    <item target="dimen/status_bar_height_portrait" value="@dimen/nx1_status_bar_height_portrait" />
+</overlay>

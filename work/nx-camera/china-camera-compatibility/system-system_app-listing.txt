@@ -1,0 +1,37 @@
+Path : /system/app
+Size: 743  On-disk size: 743  directory
+NID: 173   Links: 29   Layout: 2   Compression ratio: 100.00%
+Inode size: 32   Xattr size: 16
+Uid: 0   Gid: 0  Access: 0755/rwxr-xr-x
+Timestamp: 2009-01-01 07:00:00.000000000
+
+       NID TYPE  FILENAME
+       173    2  .
+  37815110    2  ..
+  37815324    2  BasicDreams
+  37815328    2  BluetoothMidiService
+  37815332    2  BookmarkProvider
+  37815336    2  CameraExtensionsProxy
+  37815340    2  CaptivePortalLogin
+  37815344    2  CarrierDefaultApp
+  37815348    2  CertInstaller
+  37815352    2  CompanionDeviceManager
+  37815356    2  EasterEgg
+  37815360    2  ExactCalculator
+  37815364    2  ExtShared
+  37815368    2  HTMLViewer
+  37815372    2  KeyChain
+  37815376    2  LanHuSheQu
+  37815380    2  PacProcessor
+  37815384    2  PrintRecommendationService
+  37815388    2  PrintSpooler
+  37815392    2  SchedulePowerOnOff
+  37815396    2  SecureElement
+  37815400    2  SimAppDialog
+  37815404    2  SoundRecorder_Apk
+  37815408    2  Traceur
+  37815412    2  WallpaperBackup
+  37815416    2  XiaoMiWanNengYaoKongQi
+  37815420    2  XunFeiInputMethod
+  37815424    2  YingYongBao
+  37815428    2  via_browser

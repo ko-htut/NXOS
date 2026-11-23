@@ -1,0 +1,3 @@
+Filesystem       Size Used Avail Use% Mounted on
+/dev/block/dm-59 7.9G 974M  6.5G  13% /data/user/0
+/dev/fuse        7.9G 974M  6.5G  13% /storage/emulated

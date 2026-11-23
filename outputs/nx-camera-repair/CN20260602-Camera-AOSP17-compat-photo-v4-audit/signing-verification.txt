@@ -1,0 +1,17 @@
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: CN=NX Camera Port, O=Local Development, C=TH
+Signer #1 certificate SHA-256 digest: 39c483c97b2640d0bd5384735981b822f7744eae5a80f9ef5f5d180d3f0501c0
+Signer #1 certificate SHA-1 digest: 79e9b2c34fb5acec9164df5e931076da51ce97bd
+Signer #1 certificate MD5 digest: cb376d2d322cb441c8ff977c599da716
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 2c03ac31d16057be00c3ce39fe8a32c6577191de63f1d808f88eed668b09cd77
+Signer #1 public key SHA-1 digest: 1ed73bf2ceb8fe1c6924ec6065e8de43d7189d94
+Signer #1 public key MD5 digest: bfeffcaad181fc51fee216721333b090

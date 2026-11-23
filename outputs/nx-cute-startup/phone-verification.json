@@ -1,0 +1,71 @@
+{
+  "updated_utc": "2026-11-16T11:10:35.800570+00:00",
+  "scope": "Cute NX lock wallpaper and native clock color + NX Home arrival after system unlock; boot artwork prepared separately",
+  "phone_build": "CP3A.260905.010",
+  "boot_id": "9019d879-83f0-4427-a993-cd5b017d2461",
+  "home_version": "0.4.1+7",
+  "home_apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX-Home-0.4.1-arm64.apk",
+  "home_apk_sha256": "28f23153dc91df2206a4b7805927a64f99b7f8408c3acb218d8d682531cb6f20",
+  "installed_in_current_DSU": true,
+  "wallpaper": {
+    "lock_only": true,
+    "original_home_id": 3,
+    "current_home_id": 3,
+    "original_inherited_lock_id": -1,
+    "current_lock_id": 6,
+    "asset_sha256": "91fdb40a93cbbe26be470f43452bc2d222c196b3b1b5cf7afdab8d1c6c5f5730",
+    "actual_phone_screenshot": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/phone-lockscreen.png"
+  },
+  "clock": {
+    "native_registry_seed_color": "#FF35594D",
+    "setting": {
+      "clockId": "DEFAULT",
+      "metadata": {},
+      "seedColor": -13280947
+    },
+    "original_setting_saved": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-cute-startup/clock-settings-before.json",
+    "native_font_and_authentication_controller_not_modified": true
+  },
+  "unlock": {
+    "scope": "NX Home arrival, not replacement of SystemUI unlock/auth animation",
+    "duration_ms": 340,
+    "translation_dp": 8,
+    "start_opacity": 0.94,
+    "native_protected_USER_PRESENT_received": true,
+    "foreground_delivery_observed": true,
+    "repeat_and_reduced_motion_regression_passed": true,
+    "video": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/phone-unlock.mp4"
+  },
+  "boot_animation": {
+    "asset_ready": true,
+    "installed_on_phone": false,
+    "zip": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/bootanimation.zip",
+    "sha256": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
+    "reason": "Current user build/shell cannot write supported system/product/OEM/APEX animation locations; no supported in-place DSU system replacement preserving guest data was proved. Normal installer removes previous guest and recreates userdata.",
+    "OS_image_modified": false,
+    "bootloader_logo_or_Orange_State_modified": false
+  },
+  "checks": {
+    "existing_Flutter_tests_passed": 16,
+    "new_unlock_replay_and_reduced_motion_test_passed": 1,
+    "flutter_analyze": "No issues",
+    "release_build_passed": true,
+    "native_permission_added": "normal SET_WALLPAPER only",
+    "home_preferences_preserved": true,
+    "systemui_pid_unchanged": "1796",
+    "systemui_apk_sha256_unchanged": "8e10b1b0a9b5ecca649a724ee90f03765a8468f70fc60393e894342270c2316f",
+    "combined_feature_final": "1",
+    "light_mode_final": "Night mode: no",
+    "gesture_navigation_final": "2",
+    "no_observed_AndroidRuntime_or_Flutter_unhandled_exception": true
+  },
+  "source_sha256": {
+    "nx_home/lib/main.dart": "f9cd5b1e22f3c4c8b1a0af597ad7254e52ce9f2016cdb1e109ea9dbeea12e4d1",
+    "nx_home/lib/launcher_platform.dart": "b2e9756f3cfdd768c8a67e4669d8fb0e758114600f8db9339f01e2b2adf91022",
+    "nx_home/android/app/src/main/kotlin/dev/nx1/home/MainActivity.kt": "830eccc25a61430138ef0ef979ed1d65cdaefab95766fade7f9d4dca7714cc1e",
+    "nx_home/android/app/src/main/AndroidManifest.xml": "decca3b3796bdf31bbcd1637310d466331a1e34c4b41ce7eec5ad572e3384540",
+    "nx_home/pubspec.yaml": "1fc8c0e5120e351f0069b5b547ad142d6a4a00fed01ff6ea20ee65810b519850",
+    "nx_home/test/widget_test.dart": "884f5565cf9f5785afb68cd426e410e0f660fc14ecd700dd7db5820e85792cc8"
+  },
+  "evidence_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-cute-startup"
+}

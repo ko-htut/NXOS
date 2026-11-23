@@ -1,0 +1,358 @@
+[
+  {
+    "line": 13694,
+    "text": [
+      "    resource 0x7f0606bf color/status_bar_clock_color",
+      "      () #ffffffff"
+    ]
+  },
+  {
+    "line": 13696,
+    "text": [
+      "    resource 0x7f0606c0 color/status_bar_icons_hover_color_dark",
+      "      () #38000000"
+    ]
+  },
+  {
+    "line": 13698,
+    "text": [
+      "    resource 0x7f0606c1 color/status_bar_icons_hover_color_light",
+      "      () #38ffffff"
+    ]
+  },
+  {
+    "line": 17715,
+    "text": [
+      "    resource 0x7f070c26 dimen/status_bar_clock_end_padding",
+      "      () 4.000000dp",
+      "      (sw1900dp-90dpi) 8.000000dp",
+      "      (sw1500dp-110dpi) 6.000000dp"
+    ]
+  },
+  {
+    "line": 17719,
+    "text": [
+      "    resource 0x7f070c27 dimen/status_bar_clock_size",
+      "      () 14.000000sp",
+      "      (sw1900dp-90dpi) 28.000000sp",
+      "      (sw1500dp-110dpi) 21.000000sp"
+    ]
+  },
+  {
+    "line": 17723,
+    "text": [
+      "    resource 0x7f070c28 dimen/status_bar_clock_starting_padding",
+      "      () 4.000000dp",
+      "      (sw1900dp-90dpi) 8.000000dp",
+      "      (sw1500dp-110dpi) 6.000000dp"
+    ]
+  },
+  {
+    "line": 17807,
+    "text": [
+      "    resource 0x7f070c43 dimen/status_bar_mobile_container_corner_radius",
+      "      () 9.000000sp",
+      "      (sw1900dp-90dpi) 18.000000sp",
+      "      (sw1500dp-110dpi) 13.500000sp"
+    ]
+  },
+  {
+    "line": 17811,
+    "text": [
+      "    resource 0x7f070c44 dimen/status_bar_mobile_container_corner_radius_updated",
+      "      () 7.000000sp",
+      "      (sw1900dp-90dpi) 14.000000sp",
+      "      (sw1500dp-110dpi) 10.500000sp"
+    ]
+  },
+  {
+    "line": 17815,
+    "text": [
+      "    resource 0x7f070c45 dimen/status_bar_mobile_container_height",
+      "      () 18.000000sp",
+      "      (sw1900dp-90dpi) 36.000000sp",
+      "      (sw1500dp-110dpi) 27.000000sp"
+    ]
+  },
+  {
+    "line": 17819,
+    "text": [
+      "    resource 0x7f070c46 dimen/status_bar_mobile_container_height_updated",
+      "      () 12.000000sp",
+      "      (sw1900dp-90dpi) 23.000000sp",
+      "      (sw1500dp-110dpi) 17.250000sp"
+    ]
+  },
+  {
+    "line": 17823,
+    "text": [
+      "    resource 0x7f070c47 dimen/status_bar_mobile_container_margin_end",
+      "      () 3.000000sp",
+      "      (sw1900dp-90dpi) 6.000000sp",
+      "      (sw1500dp-110dpi) 4.500000sp"
+    ]
+  },
+  {
+    "line": 17827,
+    "text": [
+      "    resource 0x7f070c48 dimen/status_bar_mobile_container_margin_start",
+      "      () 3.000000sp",
+      "      (sw1900dp-90dpi) 6.000000sp",
+      "      (sw1500dp-110dpi) 4.500000sp"
+    ]
+  },
+  {
+    "line": 17831,
+    "text": [
+      "    resource 0x7f070c49 dimen/status_bar_mobile_inout_container_size",
+      "      () 17.000000sp",
+      "      (sw1900dp-90dpi) 34.000000sp",
+      "      (sw1500dp-110dpi) 25.500000sp"
+    ]
+  },
+  {
+    "line": 17835,
+    "text": [
+      "    resource 0x7f070c4a dimen/status_bar_mobile_roam_size",
+      "      () 8.000000sp",
+      "      (sw1900dp-90dpi) 16.000000sp",
+      "      (sw1500dp-110dpi) 12.000000sp"
+    ]
+  },
+  {
+    "line": 17839,
+    "text": [
+      "    resource 0x7f070c4b dimen/status_bar_mobile_roam_size_updated",
+      "      () 10.000000sp",
+      "      (sw1900dp-90dpi) 20.000000sp",
+      "      (sw1500dp-110dpi) 15.000000sp"
+    ]
+  },
+  {
+    "line": 17843,
+    "text": [
+      "    resource 0x7f070c4c dimen/status_bar_mobile_signal_size",
+      "      () 15.000000sp",
+      "      (sw1900dp-90dpi) 30.000000sp",
+      "      (sw1500dp-110dpi) 22.500000sp"
+    ]
+  },
+  {
+    "line": 17847,
+    "text": [
+      "    resource 0x7f070c4d dimen/status_bar_mobile_signal_size_updated",
+      "      () 12.000000sp",
+      "      (sw1900dp-90dpi) 24.000000sp",
+      "      (sw1500dp-110dpi) 18.000000sp"
+    ]
+  },
+  {
+    "line": 17851,
+    "text": [
+      "    resource 0x7f070c4e dimen/status_bar_mobile_type_container_margin_end",
+      "      () 6.000000sp",
+      "      (sw1900dp-90dpi) 12.000000sp",
+      "      (sw1500dp-110dpi) 9.000000sp"
+    ]
+  },
+  {
+    "line": 17855,
+    "text": [
+      "    resource 0x7f070c4f dimen/status_bar_mobile_type_size",
+      "      () 16.000000sp",
+      "      (sw1900dp-90dpi) 32.000000sp",
+      "      (sw1500dp-110dpi) 24.000000sp"
+    ]
+  },
+  {
+    "line": 17859,
+    "text": [
+      "    resource 0x7f070c50 dimen/status_bar_mobile_type_size_updated",
+      "      () 12.000000sp",
+      "      (sw1900dp-90dpi) 24.000000sp",
+      "      (sw1500dp-110dpi) 18.000000sp"
+    ]
+  },
+  {
+    "line": 17880,
+    "text": [
+      "    resource 0x7f070c56 dimen/status_bar_system_icon_spacing",
+      "      () 0.000000sp"
+    ]
+  },
+  {
+    "line": 19337,
+    "text": [
+      "    resource 0x7f08029c drawable/$ic_wifi_connecting__0",
+      "      () (file) res/drawable/$ic_wifi_connecting__0.xml type=XML"
+    ]
+  },
+  {
+    "line": 19339,
+    "text": [
+      "    resource 0x7f08029d drawable/$ic_wifi_connecting__1",
+      "      () (file) res/drawable/$ic_wifi_connecting__1.xml type=XML"
+    ]
+  },
+  {
+    "line": 19341,
+    "text": [
+      "    resource 0x7f08029e drawable/$ic_wifi_connecting__2",
+      "      () (file) res/drawable/$ic_wifi_connecting__2.xml type=XML"
+    ]
+  },
+  {
+    "line": 19343,
+    "text": [
+      "    resource 0x7f08029f drawable/$ic_wifi_connecting__3",
+      "      () (file) res/drawable/$ic_wifi_connecting__3.xml type=XML"
+    ]
+  },
+  {
+    "line": 21532,
+    "text": [
+      "    resource 0x7f080860 drawable/ic_wifi_0",
+      "      () (file) res/drawable/ic_wifi_0.xml type=XML"
+    ]
+  },
+  {
+    "line": 21534,
+    "text": [
+      "    resource 0x7f080861 drawable/ic_wifi_0_error",
+      "      () (file) res/drawable/ic_wifi_0_error.xml type=XML"
+    ]
+  },
+  {
+    "line": 21536,
+    "text": [
+      "    resource 0x7f080862 drawable/ic_wifi_1",
+      "      () (file) res/drawable/ic_wifi_1.xml type=XML"
+    ]
+  },
+  {
+    "line": 21538,
+    "text": [
+      "    resource 0x7f080863 drawable/ic_wifi_1_error",
+      "      () (file) res/drawable/ic_wifi_1_error.xml type=XML"
+    ]
+  },
+  {
+    "line": 21540,
+    "text": [
+      "    resource 0x7f080864 drawable/ic_wifi_2",
+      "      () (file) res/drawable/ic_wifi_2.xml type=XML"
+    ]
+  },
+  {
+    "line": 21542,
+    "text": [
+      "    resource 0x7f080865 drawable/ic_wifi_2_error",
+      "      () (file) res/drawable/ic_wifi_2_error.xml type=XML"
+    ]
+  },
+  {
+    "line": 21544,
+    "text": [
+      "    resource 0x7f080866 drawable/ic_wifi_3",
+      "      () (file) res/drawable/ic_wifi_3.xml type=XML"
+    ]
+  },
+  {
+    "line": 21546,
+    "text": [
+      "    resource 0x7f080867 drawable/ic_wifi_3_error",
+      "      () (file) res/drawable/ic_wifi_3_error.xml type=XML"
+    ]
+  },
+  {
+    "line": 21548,
+    "text": [
+      "    resource 0x7f08086d drawable/ic_wifi_connecting",
+      "      () (file) res/drawable/ic_wifi_connecting.xml type=XML"
+    ]
+  },
+  {
+    "line": 21550,
+    "text": [
+      "    resource 0x7f08086e drawable/ic_wifi_off",
+      "      () (file) res/drawable/ic_wifi_off.xml type=XML"
+    ]
+  },
+  {
+    "line": 28987,
+    "text": [
+      "    resource 0x7f0d02d4 layout/status_bar",
+      "      () (file) res/layout/status_bar.xml type=XML"
+    ]
+  },
+  {
+    "line": 28989,
+    "text": [
+      "    resource 0x7f0d02d5 layout/status_bar_event_chip_compose",
+      "      () (file) res/layout/status_bar_event_chip_compose.xml type=XML"
+    ]
+  },
+  {
+    "line": 28991,
+    "text": [
+      "    resource 0x7f0d02d6 layout/status_bar_expanded",
+      "      () (file) res/layout/status_bar_expanded.xml type=XML"
+    ]
+  },
+  {
+    "line": 28993,
+    "text": [
+      "    resource 0x7f0d02d7 layout/status_bar_expanded_plugin_frame",
+      "      () (file) res/layout/status_bar_expanded_plugin_frame.xml type=XML"
+    ]
+  },
+  {
+    "line": 28995,
+    "text": [
+      "    resource 0x7f0d02d8 layout/status_bar_mobile_signal_group_inner",
+      "      () (file) res/layout/status_bar_mobile_signal_group_inner.xml type=XML"
+    ]
+  },
+  {
+    "line": 28997,
+    "text": [
+      "    resource 0x7f0d02d9 layout/status_bar_mobile_signal_group_new",
+      "      () (file) res/layout/status_bar_mobile_signal_group_new.xml type=XML"
+    ]
+  },
+  {
+    "line": 28999,
+    "text": [
+      "    resource 0x7f0d02db layout/status_bar_notification_row",
+      "      () (file) res/layout/status_bar_notification_row.xml type=XML"
+    ]
+  },
+  {
+    "line": 29001,
+    "text": [
+      "    resource 0x7f0d02dc layout/status_bar_notification_section_header",
+      "      () (file) res/layout/status_bar_notification_section_header.xml type=XML"
+    ]
+  },
+  {
+    "line": 29003,
+    "text": [
+      "    resource 0x7f0d02dd layout/status_bar_notification_shelf",
+      "      () (file) res/layout/status_bar_notification_shelf.xml type=XML"
+    ]
+  },
+  {
+    "line": 29005,
+    "text": [
+      "    resource 0x7f0d02de layout/status_bar_user_chip_container",
+      "      () (file) res/layout/status_bar_user_chip_container.xml type=XML"
+    ]
+  },
+  {
+    "line": 29007,
+    "text": [
+      "    resource 0x7f0d02df layout/status_bar_wifi_group_inner",
+      "      () (file) res/layout/status_bar_wifi_group_inner.xml type=XML"
+    ]
+  }
+]

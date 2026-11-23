@@ -1,0 +1,30 @@
+{
+  "success": true,
+  "started_unix": 1794838704.5340002,
+  "identity": {
+    "serialno": "TLF2608A000083",
+    "product": "yk313_k69v1_64",
+    "version-bootloader": "yk313_k69v1_64-7a8d5229012-20260602155916-20260602161027",
+    "unlocked": "yes",
+    "secure": "no",
+    "is-userspace": "no",
+    "current-slot": "a",
+    "slot-count": "2"
+  },
+  "plan_sha256": "a97f3ee82cd47864924eb7f63ab6aa13732aed54ac6d827486c1e0a112e7bc78",
+  "completed": [
+    "super",
+    "boot_a",
+    "vendor_boot_a",
+    "init_boot_a",
+    "dtbo_a",
+    "vbmeta_system_a",
+    "vbmeta_vendor_a",
+    "vbmeta_a"
+  ],
+  "erase_or_format_sent": false,
+  "lowlevel_NV_GPT_FRP_written": false,
+  "normal_boot_requested": false,
+  "finished_unix": 1794838797.613726,
+  "left_in_OEM_Fastboot": true
+}

@@ -1,0 +1,81 @@
+{
+  "updated_utc": "2026-11-16T11:33:25.026585+00:00",
+  "status": "Rear camera remains unavailable; missing sensor-driver support in older restored firmware is leading hypothesis",
+  "phone_build": "Android17 CP3A.260905.010 DSU",
+  "vendor_build": "BLUEFOX_NX1 Android15 2025_20250728",
+  "original_phone_build": "T69_S39_BLUEFOX_NX1_20260602",
+  "live_camera_count": 1,
+  "live_physical_devices": [
+    {
+      "sensor": "GC5025_MIPI_RAW",
+      "facing": "FRONT",
+      "camera_id": "0"
+    }
+  ],
+  "rear_camera_enumerated": false,
+  "user_confirmed_rear_also_failed_under_restored_China_ROM": true,
+  "historical_preflash_metadata": {
+    "rear_pixel_array": [
+      5200,
+      3880
+    ],
+    "front_pixel_array": [
+      2592,
+      1944
+    ],
+    "rear_preview_or_capture_proof": false,
+    "source": "/Users/minthanhtut/Documents/Codex/2026-10-10/t/outputs/nx1-device-check.txt"
+  },
+  "offline_comparison": {
+    "restored_20250728_drivers": [
+      "GC5025",
+      "OV5670",
+      "IMX230"
+    ],
+    "EEA_20260506_extra_driver": "S5K2T7SP",
+    "extra_sensor_id": "0x2147",
+    "extra_sensor_full_array": [
+      5200,
+      3880
+    ],
+    "IMX230_full_array": [
+      5344,
+      4016
+    ],
+    "named_driver_to_crop_table_association": "ELF relocation chain, not megapixel-name inference",
+    "comparison": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/rom-assets/camera-firmware-comparison.json"
+  },
+  "limits": [
+    "Physical rear chip ID not directly read; kernel/proc vendor diagnostics are denied to current shell.",
+    "No original June2026 full backup was created or found.",
+    "Retained EEA May2026 package previously failed to boot; driver presence is not enough to approve flashing it.",
+    "Calibration or hardware causes are not completely excluded."
+  ],
+  "required_next_artifact": "Verified matching original CN20260602 (or confirmed compatible newer CN) kernel+vendor+camera tuning set for BF001 4GB/64GB yk313_k69v1_64",
+  "phone_changes_this_task": {
+    "camera_preview_opened_and_closed": true,
+    "still_or_video_capture_triggered": false,
+    "camera_app_data_reset": false,
+    "firmware_write": false,
+    "reboot": false,
+    "sensor_privacy_policy_changed": false,
+    "permission_policy_changed": false
+  },
+  "repair_completed": false,
+  "resolved_by_CN20260602_update": {
+    "report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-Result.json",
+    "rear_camera_pass_China15_and_AOSP17": true,
+    "new_vendor_supports_s5k2t7sp": true
+  },
+  "china_camera_aosp_port": {
+    "status": "complete",
+    "result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Camera-AOSP17-Result.json",
+    "photo_video_runtime_pass": true
+  },
+  "current_camera_processing_engine": {
+    "revision": "original-engines-v9",
+    "result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json",
+    "beauty_demo": true,
+    "production_activation": false
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "vbmeta",
+  "stage": "CN_20250728_to_20250829_official.zip",
+  "source_image": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/clean-a-profile/vbmeta_a.img",
+  "source_info": {
+    "size": 8192,
+    "sha256": "9c59edb0ddc1f9c65d7ba07cdb986bb49e0c887f10cc9a0443b457ef3655443e"
+  },
+  "target_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20250728_to_20250829/vbmeta.img",
+  "target_info": {
+    "size": 8192,
+    "sha256": "229c8635fedfe542625c7dec3255ae00b0a3c3118540e8a6f2bea6ea2ede4c0f"
+  },
+  "target_hash_verified": true,
+  "operations": {
+    "BROTLI_BSDIFF": 1
+  },
+  "source_extent_hash_checks": 1,
+  "data_blob_hash_checks": 1,
+  "verity": null,
+  "fec": null,
+  "phone_io": false
+}

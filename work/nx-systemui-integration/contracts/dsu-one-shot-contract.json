@@ -1,0 +1,46 @@
+{
+  "scope": "Offline source/log review; no device action.",
+  "public_android17_gsid_commit": "35a92d40f529b605fad8ff622691e76901044cc8",
+  "source_provenance": "android17-gsid-source-provenance.json",
+  "candidate_explicit_one_shot_command": [
+    "gsi_tool",
+    "enable",
+    "--single-boot",
+    "--dsuslot",
+    "dsu"
+  ],
+  "command_executed_by_reviewer": false,
+  "candidate_runtime_proven_from_running_CP3A_GSI": false,
+  "cli_semantics": {
+    "single_boot": "Enable() initializes one_shot=false; --single-boot sets true. Use the long option to avoid ambiguous short flags.",
+    "bare_enable": "No single-boot option means persistent enable; exclude from this plan.",
+    "enable_does_not_reboot": true
+  },
+  "guards": {
+    "active_slot": "Shell accepted for ordinary non-.lock DSU slots; .lock slots require system/root. This lock is a DSU slot-name policy, not a bootloader-lock inference.",
+    "installed": "GSI must be installed; no installation in progress.",
+    "running_GSI": "EnableGsi has no IsGsiRunning rejection. Source support alone does not prove the exact running binary and SELinux/caller environment."
+  },
+  "fallback": {
+    "one_more_guest_boot": "EnableGsi(true,slot) sets the one-shot marker and resets boot-attempt counter. The next first-stage CanBootIntoGsi writes/syncs disabled BEFORE selecting that guest, so a subsequent full boot should return to stock.",
+    "does_not_auto_reboot_hung_framework": true,
+    "stock_China_firmware_writes": "None implied by gsi_tool enable; do not erase/wipe/install/create partitions.",
+    "native_status_limit": "status running/installed/enabled does not itself display one-shot vs sticky; runtime validation must bind use of explicit --single-boot and inspect supported service/marker evidence without fabricating proof."
+  },
+  "prior_proven_operations": "Saved successes are ACTION_REBOOT_TO_DYN_SYSTEM from stock CN after install, with one_shot=true plans. They are not successful native enable operations from an already-running guest.",
+  "prior_evidence": [
+    {
+      "file": "work/dsu-android17/boot-request-result.json",
+      "sha256": "9769e9baae7c02655d5d8951c70defed55ceab11352a3f976bbb21ae37aa82c4"
+    },
+    {
+      "file": "work/dsu-trial/guest-boot-request-result.json",
+      "sha256": "81e24e8057f5194e415b07d87425df4beb16f974cfa6a274665b02c4f25ffd42"
+    },
+    {
+      "file": "work/dsu-primary/dsu-command-plan.json",
+      "sha256": "ff7a299724e1e40471806efd9985bca1950d554d96187b1401eacce50cf7111c"
+    }
+  ],
+  "staged_activation_implication": "Reboot into a different build is not an equivalent activation test. StagingManager.restoreSessions fails ready sessions on build-fingerprint upgrade; a DSU return to CN changes environment and may not share guest session data. Parent requires exact-CP3A emulator proof and one-shot guest re-entry validation before phone staging/reboot."
+}

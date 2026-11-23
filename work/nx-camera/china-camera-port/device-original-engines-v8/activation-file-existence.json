@@ -1,0 +1,20 @@
+{
+  "time": 1794846158.6317382,
+  "activation_shared_file_stat": {
+    "rc": 1,
+    "out": "",
+    "err": "ls: /sdcard/.bingcoo_activation.txt: No such file or directory"
+  },
+  "factory_face_beauty_flag": {
+    "rc": 0,
+    "out": "",
+    "err": ""
+  },
+  "bingcoo_properties": [],
+  "activation_shared_file_test": {
+    "rc": 1,
+    "out": "",
+    "err": ""
+  },
+  "updated_unix": 1794846262.6998668
+}

@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name" translatable="false">NX1 physical cutout</string>
+    <string name="nx1_cutout_path" translatable="false">M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z</string>
+    <string name="nx1_cutout_approximation" translatable="false">@string/nx1_cutout_path</string>
+</resources>

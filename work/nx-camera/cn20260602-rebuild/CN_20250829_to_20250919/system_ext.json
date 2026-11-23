@@ -1,0 +1,42 @@
+{
+  "name": "system_ext",
+  "stage": "CN_20250829_to_20250919_official.zip",
+  "source_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20250728_to_20250829/system_ext.img",
+  "source_info": {
+    "size": 698503168,
+    "sha256": "57899c9ceb82e3cf82da9371a311d8b24c9874b5498f0a92bc1399dfae8d4b8a"
+  },
+  "target_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20250829_to_20250919/system_ext.img",
+  "target_info": {
+    "size": 698511360,
+    "sha256": "769d56600d398bbfb67d3e3ffc0e077d6247c19761380f91e6795e9eb518e87c"
+  },
+  "target_hash_verified": true,
+  "operations": {
+    "REPLACE_XZ": 24,
+    "SOURCE_COPY": 423,
+    "ZERO": 7,
+    "BROTLI_BSDIFF": 183,
+    "REPLACE_BZ": 1
+  },
+  "source_extent_hash_checks": 606,
+  "data_blob_hash_checks": 208,
+  "verity": {
+    "data_bytes": 685342720,
+    "tree_offset": 685342720,
+    "tree_bytes": 5406720,
+    "algorithm": "sha256",
+    "salt": "96d7a57b947a27da100a916cfc47ee4bc6ef4e7ab5e25ac236aa2c5bc31bf606",
+    "root_digest": "0b8445abd74c8ceae34a68f166a90c95532dd2cca2cf787d6eaf8fda2b939e07"
+  },
+  "fec": {
+    "input_offset": 0,
+    "input_bytes": 690749440,
+    "output_offset": 690749440,
+    "output_bytes": 5464064,
+    "roots": 2,
+    "generated_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20250829_to_20250919/system_ext.fec",
+    "generated_sha256": "eb23db7249aa53cb2e757368cf90ce95b1547ee31c5c5ea829daac444a65ad42"
+  },
+  "phone_io": false
+}

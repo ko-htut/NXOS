@@ -1,0 +1,4 @@
+ls: /proc/driver/camera_info: Permission denied
+ls: /proc/driver/camera_info_main: Permission denied
+ls: /proc/driver/camera_info_sub: Permission denied
+ls: /proc/driver/imgsensor_status_info: Permission denied

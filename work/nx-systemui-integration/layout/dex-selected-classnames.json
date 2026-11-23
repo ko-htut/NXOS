@@ -1,0 +1,274 @@
+[
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/StatusIconContainer;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconController;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/mobile/ui/StackedMobileBindableIcon;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/satellite/ui/DeviceBasedSatelliteBindableIcon;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsModule_Companion_ProvideSystemStatusOrderedIconSlotNamesFactory;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable;"
+  },
+  {
+    "dex": "classes.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/StatusBarIconHolder$BindableIconHolder;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/StatusIconContainer;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconController;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$$ExternalSyntheticLambda2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/phone/ui/StatusBarIconControllerImpl;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/icons/shared/BindableIconsRegistryImpl;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/icons/shared/model/BindableIcon;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/mobile/ui/StackedMobileBindableIcon$initializer$1$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/mobile/ui/StackedMobileBindableIcon$initializer$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/mobile/ui/StackedMobileBindableIcon;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/satellite/ui/DeviceBasedSatelliteBindableIcon$initializer$1$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/satellite/ui/DeviceBasedSatelliteBindableIcon$initializer$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/pipeline/satellite/ui/DeviceBasedSatelliteBindableIcon;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$10;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$11;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$12;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$13;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$14;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$15;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$16;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$17;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$3;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$4;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$5;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$6;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$7;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$8;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable$start$9;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/SystemStatusIconsStartable;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel$onActivated$2$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel$onActivated$2$2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel$onActivated$2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda3;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda4;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda5;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda6;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsLegacyKt$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsLegacyKt$$ExternalSyntheticLambda1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsLegacyKt$$ExternalSyntheticLambda2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsLegacyKt$$ExternalSyntheticLambda3;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsLegacyKt;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/viewmodel/SystemStatusIconsViewModelImpl$$ExternalSyntheticLambda0;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/viewmodel/SystemStatusIconsViewModelImpl$ExternalIconViewModel;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/viewmodel/SystemStatusIconsViewModelImpl$special$$inlined$map$1$2$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/viewmodel/SystemStatusIconsViewModelImpl$special$$inlined$map$1$2;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/viewmodel/SystemStatusIconsViewModelImpl$special$$inlined$map$1;"
+  },
+  {
+    "dex": "classes2.dex",
+    "class": "Lcom/android/systemui/statusbar/systemstatusicons/ui/viewmodel/SystemStatusIconsViewModelImpl;"
+  }
+]

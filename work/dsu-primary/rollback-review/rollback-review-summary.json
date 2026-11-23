@@ -1,0 +1,34 @@
+{
+  "scope": "Primary AOSP source review only; no phone I/O.",
+  "one_shot_consumption": {
+    "source": "https://android.googlesource.com/platform/system/gsid/+/4f15296cc73edbc1de2bfaa9e92b50ff47d3092c/libgsi.cpp#63",
+    "evidence": [
+      "CanBootIntoGsi clears stale booted indicator.",
+      "One-shot writes disabled and fsyncs status before returning true.",
+      "Next full boot sees nonnumeric disabled and returns not enabled."
+    ],
+    "line_ranges": [
+      [
+        63,
+        109
+      ],
+      [
+        48,
+        57
+      ]
+    ]
+  },
+  "return_to_normal_service": {
+    "source": "https://android.googlesource.com/platform/frameworks/base/+/cc8bb19595c661f5cf42f330457000e643c67d1b/packages/DynamicSystemInstallationService/src/com/android/dynsystem/DynamicSystemInstallationService.java#420",
+    "evidence": "If DSU is running and slot not .lock, setEnable(false,false), then PowerManager.reboot(null).",
+    "requires": "Reachable authorized framework/UI, not available merely from bootloader."
+  },
+  "safe_limits": [
+    "Framework/bootanimation restart does not re-run first-stage one-shot gate.",
+    "One-shot rollback does not automatically reboot a hung guest.",
+    "Full ordinary restart or stock recovery Reboot system now is a non-erase retry of first-stage.",
+    "Do not switch active A/B slot: restored baseline only A populated.",
+    "No erase userdata/metadata/super, format or reflash is implied by DSU rollback."
+  ],
+  "uncertainty": "Primary source shows intended AOSP behavior, not proof of exact OEM init/libgsi binary or current boot stage."
+}

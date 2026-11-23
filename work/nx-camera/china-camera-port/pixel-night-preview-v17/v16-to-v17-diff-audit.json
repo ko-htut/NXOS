@@ -1,0 +1,16 @@
+{
+  "v16_incremental_OEM_classes": [
+    "com/mediatek/camera/feature/mode/night/NightDevice2Controller.smali"
+  ],
+  "only_changed_helper_class": "dev/nx1/cameraport/NxNightScene.smali",
+  "remaining_eleven_helper_classes_identical": true,
+  "only_changed_non_signature_APK_entries": [
+    "classes.dex",
+    "classes2.dex"
+  ],
+  "same_native6_manifest_assets_normal_signer": true,
+  "same_v16_still_apply_implementation": true,
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

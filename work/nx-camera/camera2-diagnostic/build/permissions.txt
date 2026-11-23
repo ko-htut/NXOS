@@ -1,0 +1,2 @@
+package: dev.nx1.cameradiag
+uses-permission: name='android.permission.CAMERA'

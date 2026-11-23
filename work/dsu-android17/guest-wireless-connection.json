@@ -1,0 +1,24 @@
+{
+  "time_utc": "2026-11-16T07:06:59.897696+00:00",
+  "target": "192.168.1.82:34085",
+  "connect": {
+    "returncode": 0,
+    "stdout": "connected to 192.168.1.82:34085\n",
+    "stderr": ""
+  },
+  "identity": {
+    "returncode": 0,
+    "stdout": "TLF2608A000083\n",
+    "stderr": ""
+  },
+  "SDK": {
+    "returncode": 0,
+    "stdout": "37\n",
+    "stderr": ""
+  },
+  "gsi": {
+    "returncode": 0,
+    "stdout": "running\ninstalled\ndisabled\n",
+    "stderr": ""
+  }
+}

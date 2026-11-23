@@ -1,0 +1,13 @@
+{
+  "installer_logs": {
+    "code": 0,
+    "out": "--------- beginning of system\n11-16 01:39:07.800  1368  1544 I DynamicSystemService: isInstalled(): false\n",
+    "err": ""
+  },
+  "status": {
+    "code": 0,
+    "out": "normal\n",
+    "err": ""
+  },
+  "time": "2026-11-16T06:33:11.711539+00:00"
+}

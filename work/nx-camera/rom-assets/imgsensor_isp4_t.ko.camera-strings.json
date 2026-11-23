@@ -1,0 +1,598 @@
+[
+  {
+    "offset": "0x18a34",
+    "text": "gc5025_mipi_raw"
+  },
+  {
+    "offset": "0x18a94",
+    "text": "imx230_mipi_raw"
+  },
+  {
+    "offset": "0x1b570",
+    "text": "\"ov5670_mipi_raw gc5025_mipi_raw imx230_mipi_raw\""
+  },
+  {
+    "offset": "0x1b68f",
+    "text": "7gc5025_camera_sensor[%s] GC5025A sensor!"
+  },
+  {
+    "offset": "0x1b6bb",
+    "text": "7gc5025_camera_sensor[%s] CHIPVERSION is valid!"
+  },
+  {
+    "offset": "0x1b6ed",
+    "text": "7IMX230_camera_sensor[%s] image_mirror = %d"
+  },
+  {
+    "offset": "0x1b92a",
+    "text": "7gc5025_camera_sensor[%s] Error ScenarioId setting"
+  },
+  {
+    "offset": "0x1b95e",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_SET_SENSOR_IHDR LE=%d, SE=%d, Gain=%d"
+  },
+  {
+    "offset": "0x1b9a7",
+    "text": "6IMX230_camera_sensor[%s] Error gain setting"
+  },
+  {
+    "offset": "0x1b9d5",
+    "text": "7[imgsensor][%s] %s : sensor_idx %d pinctrl, pin %d, pin_state %d, drive_current %d"
+  },
+  {
+    "offset": "0x1bbfa",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_SET_HDR_SHUTTER LE=%d, SE=%d"
+  },
+  {
+    "offset": "0x1bc4b",
+    "text": "6IMX230_camera_sensor[%s] le:%d, se:%d, ratio:%d"
+  },
+  {
+    "offset": "0x1bc7e",
+    "text": "6IMX230_camera_sensor[%s] Error ScenarioId setting"
+  },
+  {
+    "offset": "0x1bdf1",
+    "text": "get_imgsensor_id"
+  },
+  {
+    "offset": "0x1be03",
+    "text": "7gc5025_camera_sensor[%s] analogic gain 1x, add pregain = %d"
+  },
+  {
+    "offset": "0x1be42",
+    "text": "7gc5025_camera_sensor[%s] scenario_id = %d, framerate = %d"
+  },
+  {
+    "offset": "0x1be7e",
+    "text": "_read_imx230_eeprom"
+  },
+  {
+    "offset": "0x1c0eb",
+    "text": "7IMX230_camera_sensor[%s] Exit! shutter =%d, framelength =%d"
+  },
+  {
+    "offset": "0x1c2d5",
+    "text": "7gc5025_camera_sensor[%s] adb_i2c_read 0x%x = 0x%x"
+  },
+  {
+    "offset": "0x1c30a",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_SET_IMX230_PDFOCUS_AREA Start Pos=%d, Size=%d"
+  },
+  {
+    "offset": "0x1c556",
+    "text": "6IMX230_camera_sensor[%s] PDAF mode :%d"
+  },
+  {
+    "offset": "0x1c580",
+    "text": "7IMX230_camera_sensor[%s] dummyline = %d, dummypixels = %d"
+  },
+  {
+    "offset": "0x1c5bd",
+    "text": "6IMX230_camera_sensor[%s] %s"
+  },
+  {
+    "offset": "0x1c5dc",
+    "text": "6IMX230_camera_sensor[%s] E! currefps:%d"
+  },
+  {
+    "offset": "0x1c633",
+    "text": "gc5025_mipi_raw"
+  },
+  {
+    "offset": "0x1c7c5",
+    "text": "7gc5025_camera_sensor[%s] val0 = 0x%x, val1 = 0x%x, val2 = 0x%x"
+  },
+  {
+    "offset": "0x1c807",
+    "text": "7gc5025_camera_sensor[%s] feature_id = %d"
+  },
+  {
+    "offset": "0x1c833",
+    "text": "7gc5025_camera_sensor[%s] current fps: %d"
+  },
+  {
+    "offset": "0x1c85f",
+    "text": "7gc5025_camera_sensor[%s] SENSOR_FEATURE_GET_CROP_INFO scenarioId: %d"
+  },
+  {
+    "offset": "0x1c8a7",
+    "text": "6IMX230_camera_sensor[%s] [%s] ABS_GAIN_B:%d, bgain_32:%d"
+  },
+  {
+    "offset": "0x1c93c",
+    "text": "imx230_mipi_raw"
+  },
+  {
+    "offset": "0x1ca8c",
+    "text": "7gc5025_camera_sensor[%s] GC5025 sensor double reset off"
+  },
+  {
+    "offset": "0x1cac7",
+    "text": "7gc5025_camera_sensor[%s] reg_num = %d"
+  },
+  {
+    "offset": "0x1caef",
+    "text": "[cam 5025]c2599 get_imgsensor_id 000,i2c write id: 0x%x, sensor id: 0x%x imgsensor_info.sensor_id: 0x%x "
+  },
+  {
+    "offset": "0x1cb5a",
+    "text": "7gc5025_camera_sensor[%s] enable = %d, framerate = %d"
+  },
+  {
+    "offset": "0x1cb92",
+    "text": "7IMX230_camera_sensor[%s] current fps :%d"
+  },
+  {
+    "offset": "0x1cbbe",
+    "text": "6IMX230_camera_sensor[%s] gain = %d , reg_gain = 0x%x"
+  },
+  {
+    "offset": "0x1cbf7",
+    "text": "6IMX230_camera_sensor[%s] exit IMX230MIPIGain2Reg function"
+  },
+  {
+    "offset": "0x1cc34",
+    "text": "6IMX230_camera_sensor[%s] [%s] ABS_GAIN_GB:%d, gbgain_32:%d"
+  },
+  {
+    "offset": "0x1cd6c",
+    "text": "7gc5025_camera_sensor[%s] reg_addr[%d] = 0x%x, reg_value[%d] = 0x%x"
+  },
+  {
+    "offset": "0x1cdb2",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_SET_STREAMING_RESUME, shutter:%llu"
+  },
+  {
+    "offset": "0x1ce00",
+    "text": "6IMX230_camera_sensor[%s] [%s] ABS_GAIN_GR:%d, grgain_32:%d"
+  },
+  {
+    "offset": "0x1cfe9",
+    "text": "ov5670 open mipi  %s %d  i2c write id: 0x%x, sensor id: 0x%x"
+  },
+  {
+    "offset": "0x1d027",
+    "text": "ov5670mipi  %s %d  i2c write id: 0x%x, sensor id: 0x%x"
+  },
+  {
+    "offset": "0x1d05f",
+    "text": "gc5025_gcore_check_version"
+  },
+  {
+    "offset": "0x1d07b",
+    "text": "7gc5025_camera_sensor[%s] DD is invalid!"
+  },
+  {
+    "offset": "0x1d0a6",
+    "text": "7IMX230_camera_sensor[%s] Enter! shutter =%d, framelength =%d"
+  },
+  {
+    "offset": "0x1d0e6",
+    "text": "6IMX230_camera_sensor[%s] enable = %d, framerate = %d"
+  },
+  {
+    "offset": "0x1d2e3",
+    "text": "6IMX230_camera_sensor[%s] E"
+  },
+  {
+    "offset": "0x1d301",
+    "text": "7IMX230_pdafotp[%s] read spc failed!"
+  },
+  {
+    "offset": "0x1d414",
+    "text": "7gc5025_camera_sensor[%s] CHIPVERSION is empty!"
+  },
+  {
+    "offset": "0x1d5bd",
+    "text": "7gc5025_camera_sensor[%s] DD is empty!"
+  },
+  {
+    "offset": "0x1d5e6",
+    "text": "6IMX230_camera_sensor[%s] IMX230,MIPI 4LANE"
+  },
+  {
+    "offset": "0x1d8be",
+    "text": "7gc5025_camera_sensor[%s] GC5025 sensor double reset on"
+  },
+  {
+    "offset": "0x1d8f8",
+    "text": "7gc5025_camera_sensor[%s] check_id[%d] = %x,checkid error!"
+  },
+  {
+    "offset": "0x1d935",
+    "text": "6IMX230_camera_sensor[%s] scenario_id = %d, framerate = %d"
+  },
+  {
+    "offset": "0x1d971",
+    "text": "imx230_awb_gain"
+  },
+  {
+    "offset": "0x1db18",
+    "text": "gc5025_gcore_update_dd"
+  },
+  {
+    "offset": "0x1db30",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_GET_VC_INFO %d"
+  },
+  {
+    "offset": "0x1db6a",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_GET_SENSOR_PDAF_CAPACITY scenarioId:%llu"
+  },
+  {
+    "offset": "0x1dcfe",
+    "text": "gc5025_gcore_update_chipversion"
+  },
+  {
+    "offset": "0x1de11",
+    "text": "7gc5025_camera_sensor[%s] CHIPVERSION is invalid!"
+  },
+  {
+    "offset": "0x1de45",
+    "text": "7gc5025_camera_sensor[%s] SENSOR_SET_SENSOR_IHDR LE = %d, SE = %d, Gain = %d"
+  },
+  {
+    "offset": "0x1de94",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_GET_PDAF_REG_SETTING %d"
+  },
+  {
+    "offset": "0x1ded6",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_SET_STREAMING_SUSPEND"
+  },
+  {
+    "offset": "0x1df17",
+    "text": "7IMX230_pdafotp[%s] exit _read_eeprom size = %d"
+  },
+  {
+    "offset": "0x1e19d",
+    "text": "7gc5025_camera_sensor[%s] E"
+  },
+  {
+    "offset": "0x1e1bb",
+    "text": "7gc5025_camera_sensor[%s] le: 0x%x, se: 0x%x, gain: 0x%x"
+  },
+  {
+    "offset": "0x1e1f6",
+    "text": "6IMX230_camera_sensor[%s] preview 2672*2008@30fps; video 5344*4016@30fps; capture 21M@24fps"
+  },
+  {
+    "offset": "0x1e254",
+    "text": "6IMX230_camera_sensor[%s] le:0x%x, se:0x%x"
+  },
+  {
+    "offset": "0x1e3c6",
+    "text": "7gc5025_camera_sensor[%s] flag_chipversion = 0x%x"
+  },
+  {
+    "offset": "0x1e3fa",
+    "text": "6IMX230_camera_sensor[%s] framerate = %d"
+  },
+  {
+    "offset": "0x1e426",
+    "text": "6IMX230_camera_sensor[%s] GC pre PDAF"
+  },
+  {
+    "offset": "0x1e5cb",
+    "text": "7gc5025_camera_sensor[%s] Read sensor id fail, write id: 0x%x, id: 0x%x"
+  },
+  {
+    "offset": "0x1e615",
+    "text": "7gc5025_camera_sensor[%s] DD is valid!"
+  },
+  {
+    "offset": "0x1e63e",
+    "text": "6IMX230_camera_sensor[%s] i2c write id: 0x%x, sensor id: 0x%x"
+  },
+  {
+    "offset": "0x1e67e",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_GET_SENSOR_HDR_CAPACITY scenarioId:%llu"
+  },
+  {
+    "offset": "0x1e76f",
+    "text": "6[imgsensor][%s] I2C read failed (0x%x)! speed(0=%d) (0x%x)"
+  },
+  {
+    "offset": "0x1e7f0",
+    "text": "gc5025_gcore_enable_otp"
+  },
+  {
+    "offset": "0x1e815",
+    "text": "7gc5025_camera_sensor[%s] enable: %d"
+  },
+  {
+    "offset": "0x1e83c",
+    "text": "6IMX230_camera_sensor[%s] R=0x%x,Gr=0x%x,B=0x%x,Gb=0x%x"
+  },
+  {
+    "offset": "0x1ea01",
+    "text": "7gc5025_camera_sensor[%s] scenario_id = %d"
+  },
+  {
+    "offset": "0x1ea2e",
+    "text": "6IMX230_camera_sensor[%s] [IMX230MIPI]enter IMX230MIPIGain2Reg function"
+  },
+  {
+    "offset": "0x1ea78",
+    "text": "6IMX230_camera_sensor[%s] modes: %d"
+  },
+  {
+    "offset": "0x1ea9e",
+    "text": "6IMX230_camera_sensor[%s] [%s] ABS_GAIN_R:%d, rgain_32:%d"
+  },
+  {
+    "offset": "0x1ec14",
+    "text": "7gc5025_camera_sensor[%s] GC5025, MIPI 2LANE"
+  },
+  {
+    "offset": "0x1ec43",
+    "text": "7gc5025_camera_sensor[%s] Warning: current_fps %d fps is not support, so use cap's setting: %d fps!"
+  },
+  {
+    "offset": "0x1ed6c",
+    "text": "7gc5025_camera_sensor[%s] x = %d, y = %d"
+  },
+  {
+    "offset": "0x1ed96",
+    "text": "cam  5025 i2c write id: 0x%x, sensor id: 0x%x"
+  },
+  {
+    "offset": "0x1ef7d",
+    "text": "7[imgsensor][%s] %s : sensor_idx %d, drive_current %d, set as 4mA"
+  },
+  {
+    "offset": "0x1f08f",
+    "text": "7gc5025_camera_sensor[%s] ihdr enable: %d"
+  },
+  {
+    "offset": "0x1f0bb",
+    "text": "7gc5025_camera_sensor[%s] analogic gain 1.4x, add pregain = %d"
+  },
+  {
+    "offset": "0x1f282",
+    "text": "7gc5025_camera_sensor[%s] Enable OTP!"
+  },
+  {
+    "offset": "0x1f2aa",
+    "text": "7gc5025_camera_sensor[%s] flag_dd = 0x%x"
+  },
+  {
+    "offset": "0x1f2e5",
+    "text": "7gc5025_camera_sensor[%s] error scenario_id = %d, we use preview scenario"
+  },
+  {
+    "offset": "0x1f331",
+    "text": "7IMX230_camera_sensor[%s] hdr enable :%d"
+  },
+  {
+    "offset": "0x1f35c",
+    "text": "6IMX230_camera_sensor[%s] Warning: current_fps %d fps is not support, so use cap's setting: %d fps!"
+  },
+  {
+    "offset": "0x1f3c2",
+    "text": "7IMX230_pdafotp[%s] read imx230 SPC, size = %d"
+  },
+  {
+    "offset": "0x1f3f3",
+    "text": "7IMX230_pdafotp[%s] read imx230 DCC, size = %d"
+  },
+  {
+    "offset": "0x1f423",
+    "text": "read_imx230_DCC"
+  },
+  {
+    "offset": "0x1f4cb",
+    "text": "6[imgsensor][%s] sensor_idx %d, power %d curr_sensor_name %s, enable list %s"
+  },
+  {
+    "offset": "0x1f51a",
+    "text": "6[imgsensor][%s] I2C write failed (0x%x)! speed(0=%d) (0x%x)"
+  },
+  {
+    "offset": "0x1f5ad",
+    "text": "7gc5025_camera_sensor[%s] index = %d, data[0] = %x, data[1] = %x, data[2] = %x, data[3] = %x"
+  },
+  {
+    "offset": "0x1f716",
+    "text": "7gc5025_camera_sensor[%s] i2c write id: 0x%x, sensor id: 0x%x"
+  },
+  {
+    "offset": "0x1f756",
+    "text": "7gc5025_camera_sensor[%s] Disable OTP!"
+  },
+  {
+    "offset": "0x1f77f",
+    "text": "7gc5025_camera_sensor[%s] Exit! shutter = %d, framelength = %d"
+  },
+  {
+    "offset": "0x1f7c0",
+    "text": "6IMX230_camera_sensor[%s] Read sensor id fail, write id: 0x%x, id: 0x%x"
+  },
+  {
+    "offset": "0x1f80a",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_GET_PDAF_DATA"
+  },
+  {
+    "offset": "0x1f843",
+    "text": "6IMX230_camera_sensor[%s] SENSOR_FEATURE_GET_CROP_INFO scenarioId:%d"
+  },
+  {
+    "offset": "0x1f88a",
+    "text": "6IMX230_camera_sensor[%s] le:0x%x, se:0x%x, gain:0x%x"
+  },
+  {
+    "offset": "0x1f91a",
+    "text": "6[imgsensor][%s] Fail to get sensor ID %x"
+  },
+  {
+    "offset": "0x1f9af",
+    "text": "7[imgsensor][%s] [imgsensor][kd_sensorlist]enter kdSetExpGain"
+  },
+  {
+    "offset": "0x1face",
+    "text": "7gc5025_camera_sensor[%s] total_number = %d"
+  },
+  {
+    "offset": "0x1fafc",
+    "text": "7gc5025_camera_sensor[%s] {0x%x, 0x%x}"
+  },
+  {
+    "offset": "0x1fb25",
+    "text": "7gc5025_camera_sensor[%s] framerate = %d"
+  },
+  {
+    "offset": "0x1fb50",
+    "text": "7IMX230_camera_sensor[%s] E"
+  },
+  {
+    "offset": "0x1fb6e",
+    "text": "6IMX230_camera_sensor[%s] streaming_enable(0=Sw Standby,1=streaming): %d"
+  },
+  {
+    "offset": "0x1fbcb",
+    "text": "6IMX230_camera_sensor[%s] scenario_id = %d"
+  },
+  {
+    "offset": "0x1fbf7",
+    "text": "read_imx230_SPC"
+  },
+  {
+    "offset": "0x1fc66",
+    "text": "6[imgsensor][%s] %s : sensor_idx %d fail to set pinctrl, PinIdx %d, Val %d drive current %d"
+  },
+  {
+    "offset": "0x1fdc1",
+    "text": "gc5025_gcore_read_otp_info"
+  },
+  {
+    "offset": "0x1fddd",
+    "text": "6IMX230_camera_sensor[%s] framerate = %d, min framelength should enable %d"
+  },
+  {
+    "offset": "0x1fe2a",
+    "text": "6IMX230_camera_sensor[%s] error scenario_id = %d, we use preview scenario"
+  },
+  {
+    "offset": "0x48dc6",
+    "text": "kdSensorList"
+  },
+  {
+    "offset": "0x48f3a",
+    "text": "__kcfi_typeid_GC5025_MIPI_RAW_SensorInit"
+  },
+  {
+    "offset": "0x48f8c",
+    "text": "__kcfi_typeid_IMX230_MIPI_RAW_SensorInit"
+  },
+  {
+    "offset": "0x492fd",
+    "text": "gc5025_read_otp_group"
+  },
+  {
+    "offset": "0x49313",
+    "text": "gc5025_gcore_initial_otp"
+  },
+  {
+    "offset": "0x4932c",
+    "text": "gc5025_gcore_enable_otp"
+  },
+  {
+    "offset": "0x49344",
+    "text": "gc5025_read_otp"
+  },
+  {
+    "offset": "0x493ad",
+    "text": "gc5025_otp_info"
+  },
+  {
+    "offset": "0x493f5",
+    "text": "GC5025DuringTestPattern"
+  },
+  {
+    "offset": "0x49850",
+    "text": "imx230_get_pdaf_reg_setting"
+  },
+  {
+    "offset": "0x49884",
+    "text": "IMX230MIPI_sensorGainMapping"
+  },
+  {
+    "offset": "0x4a066",
+    "text": "IMX230_DCC_data"
+  },
+  {
+    "offset": "0x4a0ae",
+    "text": "read_imx230_SPC"
+  },
+  {
+    "offset": "0x4a0be",
+    "text": "read_imx230_DCC"
+  },
+  {
+    "offset": "0x4a6f6",
+    "text": "addr_data_pair_preview_imx230"
+  },
+  {
+    "offset": "0x4a714",
+    "text": "addr_data_pair_init_imx230"
+  },
+  {
+    "offset": "0x4a72f",
+    "text": "addr_data_pair_cap_15fps_imx230"
+  },
+  {
+    "offset": "0x4a74f",
+    "text": "addr_data_pair_cap_pdaf_15fps_imx230"
+  },
+  {
+    "offset": "0x4a774",
+    "text": "addr_data_pair_cap_24fps_imx230"
+  },
+  {
+    "offset": "0x4a794",
+    "text": "addr_data_pair_cap_pdaf_24fps_imx230"
+  },
+  {
+    "offset": "0x4a7b9",
+    "text": "addr_data_pair_video_hdr_imx230"
+  },
+  {
+    "offset": "0x4a7d9",
+    "text": "addr_data_pair_hs_video_imx230"
+  },
+  {
+    "offset": "0x4a7f8",
+    "text": "addr_data_pair_video_imx230"
+  },
+  {
+    "offset": "0x4a814",
+    "text": "addr_data_pair_slim_video_imx230"
+  },
+  {
+    "offset": "0x4a835",
+    "text": "addr_data_pair_preview_hdr_es2_imx230"
+  },
+  {
+    "offset": "0x4a85b",
+    "text": "addr_data_pair_cap_es2_imx230"
+  }
+]

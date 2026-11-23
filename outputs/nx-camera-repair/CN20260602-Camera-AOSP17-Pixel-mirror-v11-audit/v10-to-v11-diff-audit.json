@@ -1,0 +1,14 @@
+{
+  "incremental_v10_OEM_classes": [
+    "com/mediatek/camera/feature/setting/mirror/Mirror.smali",
+    "com/mediatek/camera/feature/setting/mirror/MirrorCaptureRequestConfig.smali"
+  ],
+  "same_v10_helper_DEX": true,
+  "same_six_OEM_native_libraries": true,
+  "manifest_bytes_identical": true,
+  "unchanged_original_entries": 1130,
+  "activation_license_Demo_unchanged": true,
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

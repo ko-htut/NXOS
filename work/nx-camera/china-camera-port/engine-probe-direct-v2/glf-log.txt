@@ -1,0 +1,73 @@
+--------- beginning of main
+11-16 23:13:33.899 32286 32286 I libprocessgroup: Created cgroup /sys/fs/cgroup/apps/uid_10131/pid_32286
+11-16 23:13:33.909 32286 32286 I Zygote  : Process 32286 created for dev.nx1.engineprobe
+11-16 23:13:33.909 32286 32286 I nx1.engineprobe: Late-enabling -Xcheck:jni
+11-16 23:13:33.935 32286 32286 I nx1.engineprobe: Using generational CollectorTypeCC GC.
+11-16 23:13:33.947 32286 32286 D nativeloader: Load libframework-connectivity-tiramisu-jni.so using APEX ns com_android_tethering for caller /apex/com.android.tethering/javalib/framework-connectivity-t.jar: ok
+11-16 23:13:33.977 32286 32286 D CompatChangeReporter: Compat change id reported: 242716250; UID 10131; state: ENABLED
+11-16 23:13:34.061 32286 32286 D nativeloader: Configuring clns-9 for other apk /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk. target_sdk_version=34, uses_libraries=, library_path=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64:/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a, permitted_path=/data:/mnt/expand:/data/user/0/dev.nx1.engineprobe
+--------- beginning of system
+11-16 23:13:34.072 32286 32286 D ActivityThread: Set OS env TMPDIR to /data/user/0/dev.nx1.engineprobe/cache
+11-16 23:13:34.075 32286 32286 V GraphicsEnvironment: Currently set values for:
+11-16 23:13:34.075 32286 32286 V GraphicsEnvironment:   angle_gl_driver_selection_pkgs=[]
+11-16 23:13:34.075 32286 32286 V GraphicsEnvironment:   angle_gl_driver_selection_values=[]
+11-16 23:13:34.075 32286 32286 V GraphicsEnvironment: dev.nx1.engineprobe is not listed in per-application setting
+11-16 23:13:34.075 32286 32286 V GraphicsEnvironment: No special selections for ANGLE, returning default driver choice
+11-16 23:13:34.076 32286 32286 V GraphicsEnvironment: Neither updatable production driver nor prerelease driver is supported.
+11-16 23:13:34.096 32286 32300 I DisplayManager: Choreographer implicitly registered for the refresh rate.
+11-16 23:13:34.099 32286 32300 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64'
+11-16 23:13:34.099 32286 32300 D vulkan  : searching for layers in '/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!/lib/arm64-v8a'
+11-16 23:13:34.107 32286 32300 D MMUD    : mtk_memory_debug_init dev.nx1.engineprobe 0xb40000768bc7e5d0
+11-16 23:13:34.194 32286 32286 W HWUI    : Unknown dataspace 0
+11-16 23:13:34.211 32286 32305 D MMUD    : get_leak_baseline 3246391296
+11-16 23:13:34.240 32286 32286 D libMEOW : meow reload base cfg path: na
+11-16 23:13:34.240 32286 32286 D libMEOW : meow reload overlay cfg path: na
+11-16 23:13:34.241 32286 32286 E QT      : [QT]file does not exist
+11-16 23:13:34.242 32286 32286 D libMEOW : applied 1 plugins for [dev.nx1.engineprobe]:
+11-16 23:13:34.242 32286 32286 D libMEOW :   plugin 1: [libMEOW_gift.so]:
+11-16 23:13:34.243 32286 32286 D nativeloader: Load /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/lib/arm64/libglf.so using class loader ns clns-9 (caller=/data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk): ok
+11-16 23:13:34.244 32286 32286 W nx1.engineprobe: CheckJNI: method to register "TxuSubImage2D" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe: ----- class 'Lcom/sc/util/GLFunc;' cl=0x2011a88 -----
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      0: void com.sc.util.GLFunc.<clinit>()
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      1: java.lang.String com.sc.util.GLFunc.AnalyseShader(java.lang.String)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      2: int com.sc.util.GLFunc.CurveCmd(int, int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      3: int com.sc.util.GLFunc.CurveModify(int, int, int, float[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      4: int com.sc.util.GLFunc.GetPixelSize(int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      5: int com.sc.util.GLFunc.MatrixOperate2(int, float[], int, float[], int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      6: int com.sc.util.GLFunc.MatrixOperate3(int, float[], int, float[], int, float[], int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      7: int com.sc.util.GLFunc.SetParam(java.lang.String, float[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      8: int com.sc.util.GLFunc.TxuClear(int[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      9: int com.sc.util.GLFunc.TxuSubImage2D(byte[], int[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      0: static int[] com.sc.util.GLFunc.pxsize
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe: Failed to register native method com.sc.util.GLFunc.TxuSubImage2D(Landroid/graphics/Bitmap;[I)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:34.244 32286 32286 W nx1.engineprobe: CheckJNI: method to register "FixFontImage" not in the given class. This is slow, consider changing your RegisterNatives calls.
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe: ----- class 'Lcom/sc/util/GLFunc;' cl=0x2011a88 -----
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   objectSize=164 (160 from super)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   access=0x0000.0001
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   super='java.lang.Class<java.lang.Object>' (cl=0)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   vtable (0 entries, 11 in super):
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      0: void com.sc.util.GLFunc.<clinit>()
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      1: java.lang.String com.sc.util.GLFunc.AnalyseShader(java.lang.String)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      2: int com.sc.util.GLFunc.CurveCmd(int, int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      3: int com.sc.util.GLFunc.CurveModify(int, int, int, float[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      4: int com.sc.util.GLFunc.GetPixelSize(int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      5: int com.sc.util.GLFunc.MatrixOperate2(int, float[], int, float[], int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      6: int com.sc.util.GLFunc.MatrixOperate3(int, float[], int, float[], int, float[], int)
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      7: int com.sc.util.GLFunc.SetParam(java.lang.String, float[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      8: int com.sc.util.GLFunc.TxuClear(int[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      9: int com.sc.util.GLFunc.TxuSubImage2D(byte[], int[])
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:   fields (1 entries):
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe:      0: static int[] com.sc.util.GLFunc.pxsize
+11-16 23:13:34.244 32286 32286 E nx1.engineprobe: Failed to register native method com.sc.util.GLFunc.FixFontImage(Landroid/graphics/Bitmap;[I)I in /data/app/~~DPYi4dR3sdx7Jj7_AjvAog==/dev.nx1.engineprobe-i5tDGHI0L7TDeVj5KsdDDg==/base.apk!classes2.dex
+11-16 23:13:34.261 32286 32286 D VRI[MainActivity]: WindowInsets changed: 540x1168 statusBars:[0,101,0,0] navigationBars:[0,0,0,41] mandatorySystemGestures:[0,101,0,54] 
+11-16 23:13:34.264 32286 32286 D WindowOnBackDispatcher: setTopOnBackInvokedCallback (unwrapped): android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:34.266 32286 32319 D WindowOnBackDispatcher: setOnBackInvokedCallbackInfo: android.view.ViewRootImpl$$ExternalSyntheticLambda14@5df0162
+11-16 23:13:34.267 32286 32286 I HWUI    : Using FreeType backend (prop=Auto)
+11-16 23:13:34.289 32286 32286 I Surface : Creating surface for consumer unnamed-32286-0 with slotExpansion=1 for 64 slots
+11-16 23:13:34.290 32286 32286 I Surface : Creating surface for consumer VRI[MainActivity]#0(BLAST Consumer)0 with slotExpansion=1 for 64 slots
+11-16 23:13:34.307 32286 32300 I GrallocExtra: gralloc_extra_query:is_SW3D 0

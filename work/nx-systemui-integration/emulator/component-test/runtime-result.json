@@ -1,0 +1,29 @@
+{
+  "target": "emulator-5562",
+  "ordinary_app": "dev.nx1.status.test",
+  "android_sdk": 37,
+  "phone_test": false,
+  "SystemUI_adapter_test": false,
+  "drawable_render_cases": 24,
+  "xml_constructor_and_attach_passed": true,
+  "detach_reattach_passed": true,
+  "host_fail_open_GONE_passed": true,
+  "wait_after_attach_seconds": 16,
+  "app_pid": "3701",
+  "uncaught_crash": false,
+  "build": {
+    "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-systemui-integration/emulator/component-test/build/nx-native-component-test.apk",
+    "source_sha256": {
+      "NxStatusView.java": "f644b91d208a910453903af28c3ab919655302345a48e67c525cac04a3f3dd44",
+      "NxStatusState.java": "2b6a5537a51b2f81a9bdc6ccc3bddcd015897599003b6f6a903363089c38257d",
+      "NxStatusDrawable.java": "73443c311e6d5901d6dcfe6b8b35c614ac7b42d8369d019ccc421f634eabb053"
+    },
+    "apk_sha256": "a67e768f7b61ac4fdfd0c6e2a65554e022a656de492610511aa74a46a93e366f",
+    "render_cases": 24
+  },
+  "source_changed_since_build": {
+    "NxStatusView.java": false,
+    "NxStatusState.java": false,
+    "NxStatusDrawable.java": false
+  }
+}

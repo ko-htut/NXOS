@@ -1,0 +1,529 @@
+
+7-Zip (z) 26.04 (arm64) : Copyright (c) 1999-2026 Igor Pavlov : 2026-10-05
+ 64-bit arm_v:8.5-A locale=C.UTF-8 Threads:18 OPEN_MAX:1048575, ASM
+
+Scanning the drive for archives:
+1 file, 1372000945 bytes (1309 MiB)
+
+Listing archive: /Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/bluefox_nx1_cn.7z
+
+--
+Path = /Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/bluefox_nx1_cn.7z
+Type = 7z
+Physical Size = 1372000945
+Headers Size = 978
+Method = LZMA2:1536m LZMA:20 BCJ2
+Solid = +
+Blocks = 1
+
+----------
+Path = logo.bin
+Size = 9437184
+Packed Size = 1371999967
+Modified = 2025-08-06 12:49:44.0000000
+Attributes = A -rw-rw-r--
+CRC = EDB5D1D5
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = boot_a.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:49:06.0000000
+Attributes = A -rw-rw-r--
+CRC = 07DFAFCC
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = boot_b.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:50:43.0000000
+Attributes = A -rw-rw-r--
+CRC = 20420FBC
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = boot_para.img
+Size = 27262976
+Packed Size = 
+Modified = 2025-08-06 12:49:30.0000000
+Attributes = A -rw-rw-r--
+CRC = D970CC56
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = dtbo_a.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:49:23.0000000
+Attributes = A -rw-rw-r--
+CRC = 573AE428
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = dtbo_b.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:51:03.0000000
+Attributes = A -rw-rw-r--
+CRC = 026B5779
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = expdb.img
+Size = 134217728
+Packed Size = 
+Modified = 2025-08-06 12:47:20.0000000
+Attributes = A -rw-rw-r--
+CRC = 29FF5C4F
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = flashinfo.img
+Size = 16777216
+Packed Size = 
+Modified = 2025-08-06 13:20:51.0000000
+Attributes = A -rw-rw-r--
+CRC = 594E09EC
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = frp.img
+Size = 1048576
+Packed Size = 
+Modified = 2025-08-06 12:47:20.0000000
+Attributes = A -rw-rw-r--
+CRC = 5D4DE621
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = gpt.img
+Size = 17408
+Packed Size = 
+Modified = 2025-08-06 12:46:55.0000000
+Attributes = A -rw-rw-r--
+CRC = A958DF19
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = gpt_backup.img
+Size = 16384
+Packed Size = 
+Modified = 2025-08-06 12:46:55.0000000
+Attributes = A -rw-rw-r--
+CRC = CD5E5B20
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = gz_a.img
+Size = 33554432
+Packed Size = 
+Modified = 2025-08-06 12:48:54.0000000
+Attributes = A -rw-rw-r--
+CRC = 3EE6CF96
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = gz_b.img
+Size = 33554432
+Packed Size = 
+Modified = 2025-08-06 12:50:27.0000000
+Attributes = A -rw-rw-r--
+CRC = C7460197
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = init_boot_a.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:49:21.0000000
+Attributes = A -rw-rw-r--
+CRC = 2DCFD835
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = init_boot_b.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:51:01.0000000
+Attributes = A -rw-rw-r--
+CRC = BA7F99F0
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = lk_a.img
+Size = 2097152
+Packed Size = 
+Modified = 2025-08-06 12:48:54.0000000
+Attributes = A -rw-rw-r--
+CRC = F6F8E9F1
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = lk_b.img
+Size = 2097152
+Packed Size = 
+Modified = 2025-08-06 12:50:28.0000000
+Attributes = A -rw-rw-r--
+CRC = 72DE795F
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = md_udc.img
+Size = 23699456
+Packed Size = 
+Modified = 2025-08-06 12:47:34.0000000
+Attributes = A -rw-rw-r--
+CRC = DC300A00
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = metadata.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:47:46.0000000
+Attributes = A -rw-rw-r--
+CRC = BA03DA0A
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = misc.img
+Size = 524288
+Packed Size = 
+Modified = 2025-08-06 12:46:55.0000000
+Attributes = A -rw-rw-r--
+CRC = 3413573E
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = modem_a.img
+Size = 134217728
+Packed Size = 
+Modified = 2025-08-06 12:48:44.0000000
+Attributes = A -rw-rw-r--
+CRC = BD120ADD
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = modem_b.img
+Size = 134217728
+Packed Size = 
+Modified = 2025-08-06 12:50:16.0000000
+Attributes = A -rw-rw-r--
+CRC = 6535DBC8
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = mrdump.img
+Size = 16777216
+Packed Size = 
+Modified = 2025-08-06 13:20:39.0000000
+Attributes = A -rw-rw-r--
+CRC = A47CA14A
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = nvcfg.img
+Size = 33554432
+Packed Size = 
+Modified = 2025-08-06 12:47:52.0000000
+Attributes = A -rw-rw-r--
+CRC = ACD3153E
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = nvdata.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:48:04.0000000
+Attributes = A -rw-rw-r--
+CRC = 1DB92C49
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = nvram.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:49:43.0000000
+Attributes = A -rw-rw-r--
+CRC = B900B24E
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = otp.img
+Size = 45088768
+Packed Size = 
+Modified = 2025-08-06 13:20:47.0000000
+Attributes = A -rw-rw-r--
+CRC = 37575454
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = para.img
+Size = 524288
+Packed Size = 
+Modified = 2025-08-06 12:46:55.0000000
+Attributes = A -rw-rw-r--
+CRC = 1B0890B2
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = persist.img
+Size = 50331648
+Packed Size = 
+Modified = 2025-08-06 12:48:14.0000000
+Attributes = A -rw-rw-r--
+CRC = 3CD9AD49
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = proinfo.img
+Size = 3145728
+Packed Size = 
+Modified = 2025-08-06 12:49:25.0000000
+Attributes = A -rw-rw-r--
+CRC = B41AD494
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = protect1.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:48:15.0000000
+Attributes = A -rw-rw-r--
+CRC = 31A92AF3
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = protect2.img
+Size = 16113664
+Packed Size = 
+Modified = 2025-08-06 12:48:18.0000000
+Attributes = A -rw-rw-r--
+CRC = 3BD27D00
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = scp_a.img
+Size = 12582912
+Packed Size = 
+Modified = 2025-08-06 12:48:47.0000000
+Attributes = A -rw-rw-r--
+CRC = 53FA8C22
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = scp_b.img
+Size = 12582912
+Packed Size = 
+Modified = 2025-08-06 12:50:19.0000000
+Attributes = A -rw-rw-r--
+CRC = 5FCD2402
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = sec1.img
+Size = 2097152
+Packed Size = 
+Modified = 2025-08-06 12:49:24.0000000
+Attributes = A -rw-rw-r--
+CRC = 8D89877E
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = seccfg.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:48:20.0000000
+Attributes = A -rw-rw-r--
+CRC = 15FEE628
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = spmfw_a.img
+Size = 1048576
+Packed Size = 
+Modified = 2025-08-06 12:48:45.0000000
+Attributes = A -rw-rw-r--
+CRC = 8351C0CB
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = spmfw_b.img
+Size = 1048576
+Packed Size = 
+Modified = 2025-08-06 12:50:16.0000000
+Attributes = A -rw-rw-r--
+CRC = A09E3326
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = sspm_a.img
+Size = 2097152
+Packed Size = 
+Modified = 2025-08-06 12:48:47.0000000
+Attributes = A -rw-rw-r--
+CRC = C0DA4B6A
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = sspm_b.img
+Size = 2097152
+Packed Size = 
+Modified = 2025-08-06 12:50:20.0000000
+Attributes = A -rw-rw-r--
+CRC = 99C0E0E3
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = super.img
+Size = 9663676416
+Packed Size = 
+Modified = 2025-08-06 13:20:36.0000000
+Attributes = A -rw-rw-r--
+CRC = EA0FF297
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = tee_a.img
+Size = 7340032
+Packed Size = 
+Modified = 2025-08-06 12:49:24.0000000
+Attributes = A -rw-rw-r--
+CRC = 303F3190
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = tee_b.img
+Size = 7340032
+Packed Size = 
+Modified = 2025-08-06 12:51:05.0000000
+Attributes = A -rw-rw-r--
+CRC = 9698EF5D
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vbmeta_a.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:47:22.0000000
+Attributes = A -rw-rw-r--
+CRC = CD588648
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vbmeta_b.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:47:26.0000000
+Attributes = A -rw-rw-r--
+CRC = 67C4EB7B
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vbmeta_system_a.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:47:23.0000000
+Attributes = A -rw-rw-r--
+CRC = 600AC221
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vbmeta_system_b.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:47:28.0000000
+Attributes = A -rw-rw-r--
+CRC = B9FF2DD8
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vbmeta_vendor_a.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:47:25.0000000
+Attributes = A -rw-rw-r--
+CRC = E358F42A
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vbmeta_vendor_b.img
+Size = 8388608
+Packed Size = 
+Modified = 2025-08-06 12:47:30.0000000
+Attributes = A -rw-rw-r--
+CRC = 7FC1A73E
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vendor_boot_a.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:49:19.0000000
+Attributes = A -rw-rw-r--
+CRC = B487C167
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+
+Path = vendor_boot_b.img
+Size = 67108864
+Packed Size = 
+Modified = 2025-08-06 12:50:59.0000000
+Attributes = A -rw-rw-r--
+CRC = 96217106
+Encrypted = -
+Method = BCJ2 LZMA2:1536m LZMA:20:lc0:lp2 LZMA:20:lc0:lp2
+Block = 0
+

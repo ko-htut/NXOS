@@ -1,0 +1,65 @@
+{
+  "time_utc": "2026-11-16T06:57:40.533946+00:00",
+  "attempts": [
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    },
+    {
+      "code": 1,
+      "serial": null,
+      "stderr": "adb: device 'TLF2608A000083' not found\n"
+    }
+  ]
+}

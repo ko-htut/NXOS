@@ -1,0 +1,23 @@
+2009-01-01 07:00:00 .....      3363281      3366912  system/etc/selinux/plat_sepolicy.cil
+2009-01-01 07:00:00 .....           65         4096  system/etc/selinux/plat_sepolicy_and_mapping.sha256
+2009-01-01 07:00:00 .....       167343       167936  system/etc/selinux/mapping/202404.cil
+2009-01-01 07:00:00 .....          746         4096  system/etc/selinux/mapping/202404.compat.cil
+2009-01-01 07:00:00 .....        59653        61440  system/etc/vintf/compatibility_matrix.202404.xml
+2009-01-01 07:00:00 .....        60855        61440  system/etc/vintf/compatibility_matrix.202504.xml
+2009-01-01 07:00:00 .....        23111        24576  system/etc/vintf/compatibility_matrix.202604.xml
+2009-01-01 07:00:00 .....       103656       106496  system/etc/vintf/compatibility_matrix.7.xml
+2009-01-01 07:00:00 .....       100159       102400  system/etc/vintf/compatibility_matrix.8.xml
+2009-01-01 07:00:00 .....          695         4096  system/etc/vintf/compatibility_matrix.device.xml
+2009-01-01 07:00:00 D....                            system/etc/vintf/manifest
+2009-01-01 07:00:00 .....         1424         4096  system/etc/vintf/manifest.xml
+2009-01-01 07:00:00 .....          302         4096  system/etc/vintf/manifest/android.frameworks.stats-service.xml
+2009-01-01 07:00:00 .....          305         4096  system/etc/vintf/manifest/android.system.keystore2-service.xml
+2009-01-01 07:00:00 .....          256         4096  system/etc/vintf/manifest/android.system.net.netd-service.xml
+2009-01-01 07:00:00 .....          292         4096  system/etc/vintf/manifest/android.system.suspend-service.xml
+2009-01-01 07:00:00 .....          241         4096  system/etc/vintf/manifest/android.system.vold-service.xml
+2009-01-01 07:00:00 .....          549         4096  system/etc/vintf/manifest/manifest_android.frameworks.cameraservice.service.xml
+2009-01-01 07:00:00 .....          545         4096  system/etc/vintf/manifest/manifest_media_c2_software.xml
+2009-01-01 07:00:00 .....          300         4096  system/etc/vintf/manifest/manifest_services_android.frameworks.devicestate.xml
+2009-01-01 07:00:00 .....          329         4096  system/etc/vintf/manifest/manifest_services_android.frameworks.location.xml
+2009-01-01 07:00:00 .....          298         4096  system/etc/vintf/manifest/manifest_services_android.frameworks.vibrator.xml
+2009-01-01 07:00:00 .....          248         4096  system/etc/vintf/manifest/omapi.xml

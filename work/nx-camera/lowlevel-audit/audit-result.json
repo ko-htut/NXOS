@@ -1,0 +1,2072 @@
+{
+  "scope": "Offline only; no live phone reads, writes, or commands",
+  "archive_source": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/author-cn/bluefox_nx1_cn.7z",
+  "selected_archive_extraction_CRC_pass": true,
+  "source_image_results": [
+    {
+      "name": "gz",
+      "partition_bytes": 33554432,
+      "OTA_old_size": 2715648,
+      "expected_old_hash": "6a721d7360bb96648668e280c1eac1ed0bf9afe7c28fc3d38b34d25a1ebfeb67",
+      "hashes_at_offset": {
+        "0": "f20d9d99a77b35770fb4173e94b27fdf41bfbce93e3a5831aa5deaae69529e2f",
+        "512": "e4868a8ec56c27d7608ae15aa64a9847f35e14b0d6f2a7705e1e2cc78dbe0613",
+        "4096": "5387bc307e9ba7d9c5d71c6cb25fb969c707219a644c95c342714d548a1a20bc"
+      },
+      "matching_offsets": [],
+      "head_hex": "88168858f0072800677a000000000000000000000000000000000000000000000000000000000000ffffffff0000000089168958000200000100000000000000",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "name": "lk",
+      "partition_bytes": 2097152,
+      "OTA_old_size": 1191936,
+      "expected_old_hash": "c13fbe44bb10cb6d254a4cba55fd8964410b6a9c7565bb51f22a4e9f342eff1b",
+      "hashes_at_offset": {
+        "0": "f80d8e3713dcf67c54c3e87ef26cd3cf814561dc295b19c7091f7db864b59e4c",
+        "512": "cb6b9e7a24b3dd555f7a80489358115ad62194cd3f416f3bdba9aa042eb9c4fa",
+        "4096": "2cbfa474b79973711fa168bcd1f231525000f18e757541d0527ee17af8da83f7"
+      },
+      "matching_offsets": [],
+      "head_hex": "88168858f4d80f006c6b000000000000000000000000000000000000000000000000000000000000ffffffffffffffff89168958000200000100000000000000",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "name": "modem",
+      "partition_bytes": 134217728,
+      "OTA_old_size": 49782784,
+      "expected_old_hash": "bc5ebb5ae9706a41d955fdc21c72ec4a203e6570844e8b374e195f4ddf280849",
+      "hashes_at_offset": {
+        "0": "a238dcaed4743fe65f1564e795fdb11d389e612335ebdd0c41330cf6488637e5",
+        "512": "6bbdbdbc9cd6029a0fdba6eea85f94bd7194711d7da15b94664d43b3a9069a64",
+        "4096": "f3af2fc977ff6bab17dbd6d01ad79612748a7b88fa2e2bf5ab425605dfda3eb3"
+      },
+      "matching_offsets": [],
+      "head_hex": "88168858e46b2c016d6431726f6d000000000000000000000000000000000000000000000000000000000000ffffffff89168958000200000100000000000001",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "name": "scp",
+      "partition_bytes": 12582912,
+      "OTA_old_size": 667648,
+      "expected_old_hash": "1f0c024e89c3b1a9e0d29aa15b4188614c24410b17c5a5c61d5c23931dc51252",
+      "hashes_at_offset": {
+        "0": "61ff5619480e2633ca60ab38420ba7a26c7ece4a77bf962959326449b9016764",
+        "512": "54f3876b898033ddbc834e8d86fdbed8189192f9a3a3cbb55e31d71a0fd2064d",
+        "4096": "40c40d46b3cc10edd4de6a450a61c200ad0ac9d10fa753362d7404241fea71e2"
+      },
+      "matching_offsets": [],
+      "head_hex": "881688583804000074696e797379732d6c6f616465722d434d345f41000000000000000000000000ffffffffffffffff89168958000200000100000000000000",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "name": "spmfw",
+      "partition_bytes": 1048576,
+      "OTA_old_size": 49152,
+      "expected_old_hash": "8fed5a0f8ebb901f0925dd1a572e58f322a945a727f83e33255e000255e4c689",
+      "hashes_at_offset": {
+        "0": "2de304a3c1dd310c674254cf44fafed1acfb3f1008c7dd42a586b8ef58bc20d8",
+        "512": "4224331b84e7274c96ad9dacc53558116f8890ee1ee53919d6beb1d52bcb6862",
+        "4096": "24320402467caf6819ef4475adaad04a620e4691476430118046f2bfe0eb4553"
+      },
+      "matching_offsets": [],
+      "head_hex": "8816885817b0000073706d6677000000000000000000000000000000000000000000000000000000ffffffffffffffff89168958000200000100000000000000",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "name": "sspm",
+      "partition_bytes": 2097152,
+      "OTA_old_size": 499712,
+      "expected_old_hash": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31",
+      "hashes_at_offset": {
+        "0": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31",
+        "512": "f31c79ea4cddbed67127e69c640f1ba792861195416c9914364551cb1293be49",
+        "4096": "a65845827465a02d29d673803a7fb19577a6bc6cbd41554b0a050fd0f6c9e73e"
+      },
+      "matching_offsets": [
+        "0"
+      ],
+      "head_hex": "88168858bf9c070074696e797379732d7373706d0000000000000000000000000000000000000000ffffffffffffffff89168958000200000100000000000000",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    },
+    {
+      "name": "tee",
+      "partition_bytes": 7340032,
+      "OTA_old_size": 155648,
+      "expected_old_hash": "52c2a1444cbf02569119787772adad458892062918ddcb015696031ef0f8f7e1",
+      "hashes_at_offset": {
+        "0": "a5721dbd09f18ee370f7b7b3a5a92c1d88de551599f61c2f243fcc6bb06208af",
+        "512": "d5eb6bb6f4e1c79b67aadc20356b04c0b36190240e0eda00f922edbfc74ae021",
+        "4096": "658f5a90ec10843337f9f97efe91cd6b328080fe4e7a7bb863492bc2a2d5ef63"
+      },
+      "matching_offsets": [],
+      "head_hex": "88168858005602006174660000000000000000000000000000000000000000000000000000000000ffffffff0000000089168958000200000100000000000000",
+      "tail64_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "AVB_footer_magic": "\u0000\u0000\u0000\u0000"
+    }
+  ],
+  "source_operation_results": [
+    {
+      "partition": "gz",
+      "all_source_operation_hashes_match": false,
+      "count": 8,
+      "checks": [
+        {
+          "index": 0,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              0,
+              162
+            ]
+          ],
+          "bytes": 663552,
+          "expected_sha256": "8c87b99acfbaa94f8d1e09e56ff10f0bfd4d09c7047e29a89190f601c033fddc",
+          "actual_sha256": "8c87b99acfbaa94f8d1e09e56ff10f0bfd4d09c7047e29a89190f601c033fddc",
+          "matches": true
+        },
+        {
+          "index": 2,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              163,
+              52
+            ]
+          ],
+          "bytes": 212992,
+          "expected_sha256": "711246fa066d4d072a968bfdf7ecf3a830b3c288a56c2fd464db666103957f8c",
+          "actual_sha256": "711246fa066d4d072a968bfdf7ecf3a830b3c288a56c2fd464db666103957f8c",
+          "matches": true
+        },
+        {
+          "index": 4,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              251,
+              173
+            ]
+          ],
+          "bytes": 708608,
+          "expected_sha256": "5379e5d32ae9a5666678f4b1133951dacefb4559bbdd3e038c84052f32c2428c",
+          "actual_sha256": "5379e5d32ae9a5666678f4b1133951dacefb4559bbdd3e038c84052f32c2428c",
+          "matches": true
+        },
+        {
+          "index": 6,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              425,
+              158
+            ]
+          ],
+          "bytes": 647168,
+          "expected_sha256": "fd1ce4ebfcea22339b001473e6bb6bd77b57a8cd050e227c32f0d35c83f3b2d2",
+          "actual_sha256": "fd1ce4ebfcea22339b001473e6bb6bd77b57a8cd050e227c32f0d35c83f3b2d2",
+          "matches": true
+        },
+        {
+          "index": 8,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              589,
+              25
+            ]
+          ],
+          "bytes": 102400,
+          "expected_sha256": "310c95357ae3b56735060d75248d9cb9b39cde08da044548f6d10db73898ec0b",
+          "actual_sha256": "310c95357ae3b56735060d75248d9cb9b39cde08da044548f6d10db73898ec0b",
+          "matches": true
+        },
+        {
+          "index": 10,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              617,
+              24
+            ]
+          ],
+          "bytes": 98304,
+          "expected_sha256": "2f7c5ebc85e88c846aeaf9f01bddea1c6aadddd031df05f8f6188d1ed3195f16",
+          "actual_sha256": "2f7c5ebc85e88c846aeaf9f01bddea1c6aadddd031df05f8f6188d1ed3195f16",
+          "matches": true
+        },
+        {
+          "index": 11,
+          "type": "BROTLI_BSDIFF",
+          "source_extents": [
+            [
+              0,
+              663
+            ]
+          ],
+          "bytes": 2715648,
+          "expected_sha256": "6a721d7360bb96648668e280c1eac1ed0bf9afe7c28fc3d38b34d25a1ebfeb67",
+          "actual_sha256": "f20d9d99a77b35770fb4173e94b27fdf41bfbce93e3a5831aa5deaae69529e2f",
+          "matches": false
+        },
+        {
+          "index": 13,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              657,
+              6
+            ]
+          ],
+          "bytes": 24576,
+          "expected_sha256": "af315d3690a01d8d0a35da2ddf6f19eebb2cb6f18e7c5cd2ab6b62a5ae20f3f5",
+          "actual_sha256": "af315d3690a01d8d0a35da2ddf6f19eebb2cb6f18e7c5cd2ab6b62a5ae20f3f5",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "partition": "lk",
+      "all_source_operation_hashes_match": false,
+      "count": 8,
+      "checks": [
+        {
+          "index": 0,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              0,
+              143
+            ]
+          ],
+          "bytes": 585728,
+          "expected_sha256": "c02da9d9deb803b6b49fcd92f4664cd4f0de96c045a85d193ee0d6e73a9368ee",
+          "actual_sha256": "c02da9d9deb803b6b49fcd92f4664cd4f0de96c045a85d193ee0d6e73a9368ee",
+          "matches": true
+        },
+        {
+          "index": 1,
+          "type": "BROTLI_BSDIFF",
+          "source_extents": [
+            [
+              0,
+              291
+            ]
+          ],
+          "bytes": 1191936,
+          "expected_sha256": "c13fbe44bb10cb6d254a4cba55fd8964410b6a9c7565bb51f22a4e9f342eff1b",
+          "actual_sha256": "f80d8e3713dcf67c54c3e87ef26cd3cf814561dc295b19c7091f7db864b59e4c",
+          "matches": false
+        },
+        {
+          "index": 2,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              144,
+              91
+            ]
+          ],
+          "bytes": 372736,
+          "expected_sha256": "4f38da41f80a4468d4f5fbd65e79b6be95bbe30719d10c55dce848072650b7c2",
+          "actual_sha256": "4f38da41f80a4468d4f5fbd65e79b6be95bbe30719d10c55dce848072650b7c2",
+          "matches": true
+        },
+        {
+          "index": 4,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              238,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "84854d410f3228392ba152a8a573c38c8ee68516668754ba059cb4f6a8a0cfd5",
+          "actual_sha256": "84854d410f3228392ba152a8a573c38c8ee68516668754ba059cb4f6a8a0cfd5",
+          "matches": true
+        },
+        {
+          "index": 6,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              241,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "61006f820fc64f05f0e7b5c01f8c516a7ebc940d712e39db4b825e1ffff5102d",
+          "actual_sha256": "61006f820fc64f05f0e7b5c01f8c516a7ebc940d712e39db4b825e1ffff5102d",
+          "matches": true
+        },
+        {
+          "index": 8,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              247,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "1f80127ed5223a7c7bf7a55c84b9324ab1990159e5cb3897f1b2bcb38cab712e",
+          "actual_sha256": "1f80127ed5223a7c7bf7a55c84b9324ab1990159e5cb3897f1b2bcb38cab712e",
+          "matches": true
+        },
+        {
+          "index": 10,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              250,
+              4
+            ]
+          ],
+          "bytes": 16384,
+          "expected_sha256": "74246a8c3506a1ae2b18875c09557d311684b006c86164f0d99e430d1fabb22d",
+          "actual_sha256": "74246a8c3506a1ae2b18875c09557d311684b006c86164f0d99e430d1fabb22d",
+          "matches": true
+        },
+        {
+          "index": 11,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              255,
+              36
+            ]
+          ],
+          "bytes": 147456,
+          "expected_sha256": "53e118b57e5ddcb91b4b31d7033bd515bd6f6cd1e4f1fb993f61dc7cc34a07c0",
+          "actual_sha256": "53e118b57e5ddcb91b4b31d7033bd515bd6f6cd1e4f1fb993f61dc7cc34a07c0",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "partition": "modem",
+      "all_source_operation_hashes_match": false,
+      "count": 102,
+      "checks": [
+        {
+          "index": 0,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              0,
+              113
+            ]
+          ],
+          "bytes": 462848,
+          "expected_sha256": "ace91c430b0e1a0e20d472eed1d7d7f901972e0f27c99da5adb12fc02ae17816",
+          "actual_sha256": "ace91c430b0e1a0e20d472eed1d7d7f901972e0f27c99da5adb12fc02ae17816",
+          "matches": true
+        },
+        {
+          "index": 2,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              116,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "d1d31bc2e741e9853a6dfccd4191ef68943307c3b923ceca60ac0002cf447742",
+          "actual_sha256": "d1d31bc2e741e9853a6dfccd4191ef68943307c3b923ceca60ac0002cf447742",
+          "matches": true
+        },
+        {
+          "index": 3,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              628,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "6378074dd2e5d78bd94306bf92aef4a56024512edc73cef56b9f4dee30f4b71d",
+          "actual_sha256": "6378074dd2e5d78bd94306bf92aef4a56024512edc73cef56b9f4dee30f4b71d",
+          "matches": true
+        },
+        {
+          "index": 4,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              1140,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "350d6febcac56ea6fb65f1508e5522943c681c5aa941a9164924ed7ae1d009bb",
+          "actual_sha256": "350d6febcac56ea6fb65f1508e5522943c681c5aa941a9164924ed7ae1d009bb",
+          "matches": true
+        },
+        {
+          "index": 5,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              1652,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "e4182550ab95139583b116d84a03cde89a775d814d86a09ef8e5fc163f6f77c4",
+          "actual_sha256": "e4182550ab95139583b116d84a03cde89a775d814d86a09ef8e5fc163f6f77c4",
+          "matches": true
+        },
+        {
+          "index": 6,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              2164,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "9be433828f8691530ce75035d2cabe18cee69e388a752d668e4ec25d5a33f595",
+          "actual_sha256": "9be433828f8691530ce75035d2cabe18cee69e388a752d668e4ec25d5a33f595",
+          "matches": true
+        },
+        {
+          "index": 7,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              2676,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "d263f412584f39cbec282b5f08ab2c2f3f8976c1282e94fb577335706df958d4",
+          "actual_sha256": "d263f412584f39cbec282b5f08ab2c2f3f8976c1282e94fb577335706df958d4",
+          "matches": true
+        },
+        {
+          "index": 8,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              3188,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "27231fe80dcbcdb0235d5afbe9f82a8ee75c2f8f531e86e5d79f609a99951821",
+          "actual_sha256": "27231fe80dcbcdb0235d5afbe9f82a8ee75c2f8f531e86e5d79f609a99951821",
+          "matches": true
+        },
+        {
+          "index": 9,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              3700,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "17de888d2a82e0326058c71460ab7e78569592f62f5613c63b249e6f7f5e76b6",
+          "actual_sha256": "17de888d2a82e0326058c71460ab7e78569592f62f5613c63b249e6f7f5e76b6",
+          "matches": true
+        },
+        {
+          "index": 10,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4212,
+              154
+            ]
+          ],
+          "bytes": 630784,
+          "expected_sha256": "c0b5bf28cdea2897de4620e1f5fa39f06e26eaf5f22487bd4a0233bd7e93e1bf",
+          "actual_sha256": "c0b5bf28cdea2897de4620e1f5fa39f06e26eaf5f22487bd4a0233bd7e93e1bf",
+          "matches": true
+        },
+        {
+          "index": 12,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4368,
+              72
+            ]
+          ],
+          "bytes": 294912,
+          "expected_sha256": "eda3f6872f091c5fde6a7aa76ebacee0e56b71619ee6f7c1c76724dc00b9d612",
+          "actual_sha256": "eda3f6872f091c5fde6a7aa76ebacee0e56b71619ee6f7c1c76724dc00b9d612",
+          "matches": true
+        },
+        {
+          "index": 14,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4444,
+              163
+            ]
+          ],
+          "bytes": 667648,
+          "expected_sha256": "0d411dd745f39b20b5642f2d4217f6eef787657069fa0c434de5f59fd7194134",
+          "actual_sha256": "0d411dd745f39b20b5642f2d4217f6eef787657069fa0c434de5f59fd7194134",
+          "matches": true
+        },
+        {
+          "index": 16,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4608,
+              12
+            ]
+          ],
+          "bytes": 49152,
+          "expected_sha256": "a876beb4b026aa09437562ddd34e3e97275562219e7fb6306753a13d042291c3",
+          "actual_sha256": "a876beb4b026aa09437562ddd34e3e97275562219e7fb6306753a13d042291c3",
+          "matches": true
+        },
+        {
+          "index": 18,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4621,
+              16
+            ]
+          ],
+          "bytes": 65536,
+          "expected_sha256": "f39f2d18faa8657b7d3988b7d501ed92726cfe873a14bb72a3f3857e2289ca5c",
+          "actual_sha256": "f39f2d18faa8657b7d3988b7d501ed92726cfe873a14bb72a3f3857e2289ca5c",
+          "matches": true
+        },
+        {
+          "index": 20,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4638,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "749da8baa1f71e182864404209df55c449ff76abf5478a0c6a79a44c2fb12a0d",
+          "actual_sha256": "749da8baa1f71e182864404209df55c449ff76abf5478a0c6a79a44c2fb12a0d",
+          "matches": true
+        },
+        {
+          "index": 22,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4640,
+              27
+            ]
+          ],
+          "bytes": 110592,
+          "expected_sha256": "f8ee5c8b05a216a012f18c3d9462249fc7625fa30c01ae3dd961a8d480d60b49",
+          "actual_sha256": "f8ee5c8b05a216a012f18c3d9462249fc7625fa30c01ae3dd961a8d480d60b49",
+          "matches": true
+        },
+        {
+          "index": 24,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4668,
+              64
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4731,
+              1
+            ],
+            [
+              4746,
+              47
+            ]
+          ],
+          "bytes": 512000,
+          "expected_sha256": "d4deaa23a26fb3c68f667741b7e866f3f9102b479581b2ccbee97a4c8057bf5d",
+          "actual_sha256": "d4deaa23a26fb3c68f667741b7e866f3f9102b479581b2ccbee97a4c8057bf5d",
+          "matches": true
+        },
+        {
+          "index": 26,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4800,
+              7
+            ]
+          ],
+          "bytes": 28672,
+          "expected_sha256": "db357d8d64797336e515a3314f8d7af3a004cad5e17c0dcd57d46a5b322cd32b",
+          "actual_sha256": "db357d8d64797336e515a3314f8d7af3a004cad5e17c0dcd57d46a5b322cd32b",
+          "matches": true
+        },
+        {
+          "index": 27,
+          "type": "BROTLI_BSDIFF",
+          "source_extents": [
+            [
+              0,
+              12154
+            ]
+          ],
+          "bytes": 49782784,
+          "expected_sha256": "bc5ebb5ae9706a41d955fdc21c72ec4a203e6570844e8b374e195f4ddf280849",
+          "actual_sha256": "a238dcaed4743fe65f1564e795fdb11d389e612335ebdd0c41330cf6488637e5",
+          "matches": false
+        },
+        {
+          "index": 28,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4808,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "49fc7566f343c44ec991d79d75d04675f5ea9bc8bb83dd211ace98d3ce391fd8",
+          "actual_sha256": "49fc7566f343c44ec991d79d75d04675f5ea9bc8bb83dd211ace98d3ce391fd8",
+          "matches": true
+        },
+        {
+          "index": 29,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4810,
+              24
+            ]
+          ],
+          "bytes": 98304,
+          "expected_sha256": "6ac51e28177defe88249a430c78fa59cb295d436b17f2b29cc27aea8b973076d",
+          "actual_sha256": "6ac51e28177defe88249a430c78fa59cb295d436b17f2b29cc27aea8b973076d",
+          "matches": true
+        },
+        {
+          "index": 31,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4877,
+              43
+            ]
+          ],
+          "bytes": 176128,
+          "expected_sha256": "996b1685894a3e29e4ae9f3aba209c0003974604bf8a008b8b653188c9ed4993",
+          "actual_sha256": "996b1685894a3e29e4ae9f3aba209c0003974604bf8a008b8b653188c9ed4993",
+          "matches": true
+        },
+        {
+          "index": 33,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4921,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "0aa32028303975e64c169dc6e9b566677c92f46ab7a8af67c579df5ac8448c96",
+          "actual_sha256": "0aa32028303975e64c169dc6e9b566677c92f46ab7a8af67c579df5ac8448c96",
+          "matches": true
+        },
+        {
+          "index": 35,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              4925,
+              47
+            ]
+          ],
+          "bytes": 192512,
+          "expected_sha256": "182a4de6326d4c9fe6762d4fab7ac49304246325f8ed487463899516cdded59d",
+          "actual_sha256": "182a4de6326d4c9fe6762d4fab7ac49304246325f8ed487463899516cdded59d",
+          "matches": true
+        },
+        {
+          "index": 37,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5066,
+              13
+            ]
+          ],
+          "bytes": 53248,
+          "expected_sha256": "26cd90f4122d68c5ff2be5f642d65adf5d917550a5c1f4aa443ca41a33958684",
+          "actual_sha256": "26cd90f4122d68c5ff2be5f642d65adf5d917550a5c1f4aa443ca41a33958684",
+          "matches": true
+        },
+        {
+          "index": 39,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5081,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "8a1bb347e527e69adf4ad8fe453d32e935aed88edafb394f261f0c562ef76a14",
+          "actual_sha256": "8a1bb347e527e69adf4ad8fe453d32e935aed88edafb394f261f0c562ef76a14",
+          "matches": true
+        },
+        {
+          "index": 41,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5133,
+              100
+            ]
+          ],
+          "bytes": 409600,
+          "expected_sha256": "58bdc907098baf61d52136fedbf59e18ca3ff6a91772540ea7f2fccd710b8cf4",
+          "actual_sha256": "58bdc907098baf61d52136fedbf59e18ca3ff6a91772540ea7f2fccd710b8cf4",
+          "matches": true
+        },
+        {
+          "index": 43,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5234,
+              27
+            ]
+          ],
+          "bytes": 110592,
+          "expected_sha256": "c826f5e3e58f2d0998f3deaa320f54f27fec263e0a094a95b2c61b9fca38d5fa",
+          "actual_sha256": "c826f5e3e58f2d0998f3deaa320f54f27fec263e0a094a95b2c61b9fca38d5fa",
+          "matches": true
+        },
+        {
+          "index": 45,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5262,
+              47
+            ]
+          ],
+          "bytes": 192512,
+          "expected_sha256": "ad4cd8e102408589e12ced66488833c1e8dea29a3930e33d3d7c97f91e588f9a",
+          "actual_sha256": "ad4cd8e102408589e12ced66488833c1e8dea29a3930e33d3d7c97f91e588f9a",
+          "matches": true
+        },
+        {
+          "index": 47,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5310,
+              11
+            ]
+          ],
+          "bytes": 45056,
+          "expected_sha256": "5e50c36dc07948068f958b641d82b974955195e667389f942cf90a25295d0cb9",
+          "actual_sha256": "5e50c36dc07948068f958b641d82b974955195e667389f942cf90a25295d0cb9",
+          "matches": true
+        },
+        {
+          "index": 49,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5322,
+              11
+            ]
+          ],
+          "bytes": 45056,
+          "expected_sha256": "9d4ed9818a6159982e3faa973e99b6f3f25abd8b04159ba12ba406a699932ff2",
+          "actual_sha256": "9d4ed9818a6159982e3faa973e99b6f3f25abd8b04159ba12ba406a699932ff2",
+          "matches": true
+        },
+        {
+          "index": 51,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5334,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "cfefdde574e9de9c35db495a7b4fc83e6720a3247816113f5d719dc13ab73188",
+          "actual_sha256": "cfefdde574e9de9c35db495a7b4fc83e6720a3247816113f5d719dc13ab73188",
+          "matches": true
+        },
+        {
+          "index": 53,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5338,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "f4c7c2c6b4765b739c7f69e7037704000c21af5f7561d14d506b20ff1ae86c6d",
+          "actual_sha256": "f4c7c2c6b4765b739c7f69e7037704000c21af5f7561d14d506b20ff1ae86c6d",
+          "matches": true
+        },
+        {
+          "index": 55,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5342,
+              18
+            ]
+          ],
+          "bytes": 73728,
+          "expected_sha256": "c38153506b172bc78b468f21b8c83bf0c13b7433441b74dd4b11991e4f74a13c",
+          "actual_sha256": "c38153506b172bc78b468f21b8c83bf0c13b7433441b74dd4b11991e4f74a13c",
+          "matches": true
+        },
+        {
+          "index": 57,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5362,
+              15
+            ]
+          ],
+          "bytes": 61440,
+          "expected_sha256": "74717cd9c1b014f9bfa80464f93a88fa6cadbfad3d4143e29b50a5a8a56b6bd6",
+          "actual_sha256": "74717cd9c1b014f9bfa80464f93a88fa6cadbfad3d4143e29b50a5a8a56b6bd6",
+          "matches": true
+        },
+        {
+          "index": 59,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5378,
+              23
+            ]
+          ],
+          "bytes": 94208,
+          "expected_sha256": "8e802c659917c6655f440f585747fc25c67c55a117b0bc8ebfc8bc1f608f38cc",
+          "actual_sha256": "8e802c659917c6655f440f585747fc25c67c55a117b0bc8ebfc8bc1f608f38cc",
+          "matches": true
+        },
+        {
+          "index": 61,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5402,
+              15
+            ]
+          ],
+          "bytes": 61440,
+          "expected_sha256": "9eb378ff359037d65824d29c3bc4b22e2f82ff921df90181bcc4c9097ea07320",
+          "actual_sha256": "9eb378ff359037d65824d29c3bc4b22e2f82ff921df90181bcc4c9097ea07320",
+          "matches": true
+        },
+        {
+          "index": 63,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5418,
+              39
+            ]
+          ],
+          "bytes": 159744,
+          "expected_sha256": "ea1cf8aea8e7fcf40389f0b1e1ff85b3ba66345ca094c34f6d66583be82796c0",
+          "actual_sha256": "ea1cf8aea8e7fcf40389f0b1e1ff85b3ba66345ca094c34f6d66583be82796c0",
+          "matches": true
+        },
+        {
+          "index": 65,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5458,
+              7
+            ]
+          ],
+          "bytes": 28672,
+          "expected_sha256": "ec5e795d183e3ec339032454307e89607a29f5934f0fc54883a5933d9ceecda9",
+          "actual_sha256": "ec5e795d183e3ec339032454307e89607a29f5934f0fc54883a5933d9ceecda9",
+          "matches": true
+        },
+        {
+          "index": 67,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5466,
+              31
+            ]
+          ],
+          "bytes": 126976,
+          "expected_sha256": "1c6752f6f5ccc68eeb9e6583bfad62a0a1ae83026f51c55c2312c0bec0dc7a7e",
+          "actual_sha256": "1c6752f6f5ccc68eeb9e6583bfad62a0a1ae83026f51c55c2312c0bec0dc7a7e",
+          "matches": true
+        },
+        {
+          "index": 69,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5498,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "c3b1ae27f050920a3162b7e21e7216cacff38669381c507cefe16cd46be45fc6",
+          "actual_sha256": "c3b1ae27f050920a3162b7e21e7216cacff38669381c507cefe16cd46be45fc6",
+          "matches": true
+        },
+        {
+          "index": 71,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5502,
+              19
+            ]
+          ],
+          "bytes": 77824,
+          "expected_sha256": "5aad2d661e648cf6bd7eaedacf9427e5790e3ddff092a132f12977c36694edf8",
+          "actual_sha256": "5aad2d661e648cf6bd7eaedacf9427e5790e3ddff092a132f12977c36694edf8",
+          "matches": true
+        },
+        {
+          "index": 73,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5522,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "1674c48b0c1566d999f1057efc93c926602cadb070dd88b5f9e6aa2df2127ae3",
+          "actual_sha256": "1674c48b0c1566d999f1057efc93c926602cadb070dd88b5f9e6aa2df2127ae3",
+          "matches": true
+        },
+        {
+          "index": 75,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5526,
+              6
+            ]
+          ],
+          "bytes": 24576,
+          "expected_sha256": "5da9c24094fcd8cb60bb8a6cc2e585ae454d9ff42ca9675ea8d007aba5a42a8f",
+          "actual_sha256": "5da9c24094fcd8cb60bb8a6cc2e585ae454d9ff42ca9675ea8d007aba5a42a8f",
+          "matches": true
+        },
+        {
+          "index": 77,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5534,
+              23
+            ]
+          ],
+          "bytes": 94208,
+          "expected_sha256": "a618420876938ed7dd2bf34cbb6c9895ad869f5915f328f376fa48960f693d82",
+          "actual_sha256": "a618420876938ed7dd2bf34cbb6c9895ad869f5915f328f376fa48960f693d82",
+          "matches": true
+        },
+        {
+          "index": 79,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5558,
+              26
+            ]
+          ],
+          "bytes": 106496,
+          "expected_sha256": "93b5737bf8a52f6cfdb019f6ace84647b5fdf8a4e32f1513a63601bcb43a8a18",
+          "actual_sha256": "93b5737bf8a52f6cfdb019f6ace84647b5fdf8a4e32f1513a63601bcb43a8a18",
+          "matches": true
+        },
+        {
+          "index": 81,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5586,
+              15
+            ]
+          ],
+          "bytes": 61440,
+          "expected_sha256": "86a426be7d6f4e233370eb1e854e68fddd7c32180e82f2b0e7a670a6ad46a17c",
+          "actual_sha256": "86a426be7d6f4e233370eb1e854e68fddd7c32180e82f2b0e7a670a6ad46a17c",
+          "matches": true
+        },
+        {
+          "index": 83,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5602,
+              23
+            ]
+          ],
+          "bytes": 94208,
+          "expected_sha256": "136b8f8ce9e403de86931732e0ae3652b5036469ea42295e93194b0043012dfc",
+          "actual_sha256": "136b8f8ce9e403de86931732e0ae3652b5036469ea42295e93194b0043012dfc",
+          "matches": true
+        },
+        {
+          "index": 85,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5626,
+              47
+            ]
+          ],
+          "bytes": 192512,
+          "expected_sha256": "c33aaa2f189cca8610b5d50666e4e8515880dc1ff689ddf8df3d6075e515a856",
+          "actual_sha256": "c33aaa2f189cca8610b5d50666e4e8515880dc1ff689ddf8df3d6075e515a856",
+          "matches": true
+        },
+        {
+          "index": 87,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5674,
+              38
+            ]
+          ],
+          "bytes": 155648,
+          "expected_sha256": "d8e0e4cdd8f650502a53ec5185dbb634567557494556619087eb64165ae31fa0",
+          "actual_sha256": "d8e0e4cdd8f650502a53ec5185dbb634567557494556619087eb64165ae31fa0",
+          "matches": true
+        },
+        {
+          "index": 89,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5714,
+              15
+            ]
+          ],
+          "bytes": 61440,
+          "expected_sha256": "5e72e4107440aa15ed844f758cc71a362dbff7eda398de2224938f42fa0a111b",
+          "actual_sha256": "5e72e4107440aa15ed844f758cc71a362dbff7eda398de2224938f42fa0a111b",
+          "matches": true
+        },
+        {
+          "index": 91,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5730,
+              11
+            ]
+          ],
+          "bytes": 45056,
+          "expected_sha256": "b066ac75994a486933869426a2695086c953d7ea4390e8094d20d240cdc44b66",
+          "actual_sha256": "b066ac75994a486933869426a2695086c953d7ea4390e8094d20d240cdc44b66",
+          "matches": true
+        },
+        {
+          "index": 93,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5742,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "4618914fe796c8f3d578248181960dca5433efb6545c42f86a40e6a7eeaf37ef",
+          "actual_sha256": "4618914fe796c8f3d578248181960dca5433efb6545c42f86a40e6a7eeaf37ef",
+          "matches": true
+        },
+        {
+          "index": 95,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5746,
+              7
+            ]
+          ],
+          "bytes": 28672,
+          "expected_sha256": "2f9ee64b2766715d3528587e21142bef7019539d4cb0d815bde45520c80ebd30",
+          "actual_sha256": "2f9ee64b2766715d3528587e21142bef7019539d4cb0d815bde45520c80ebd30",
+          "matches": true
+        },
+        {
+          "index": 97,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5754,
+              95
+            ]
+          ],
+          "bytes": 389120,
+          "expected_sha256": "a07bedb61fc6dfd6fbea3f739b6ca92b8b30b570fe9c865bb53bd1d43694ba93",
+          "actual_sha256": "a07bedb61fc6dfd6fbea3f739b6ca92b8b30b570fe9c865bb53bd1d43694ba93",
+          "matches": true
+        },
+        {
+          "index": 99,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5850,
+              19
+            ]
+          ],
+          "bytes": 77824,
+          "expected_sha256": "d3eb6db5245b7f954c7c1d8244439310e01e095f74bfdf66905fc892354557c7",
+          "actual_sha256": "d3eb6db5245b7f954c7c1d8244439310e01e095f74bfdf66905fc892354557c7",
+          "matches": true
+        },
+        {
+          "index": 101,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5870,
+              59
+            ]
+          ],
+          "bytes": 241664,
+          "expected_sha256": "87a6ffbec5eb05b77ef80a91a6c2e4659032b4708cea3739f74c98917fa4c639",
+          "actual_sha256": "87a6ffbec5eb05b77ef80a91a6c2e4659032b4708cea3739f74c98917fa4c639",
+          "matches": true
+        },
+        {
+          "index": 103,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5930,
+              55
+            ]
+          ],
+          "bytes": 225280,
+          "expected_sha256": "2c96ddf29f314323c5a2c2e3baeb3b36c64d8097ffe6e20479312b027d8c48d0",
+          "actual_sha256": "2c96ddf29f314323c5a2c2e3baeb3b36c64d8097ffe6e20479312b027d8c48d0",
+          "matches": true
+        },
+        {
+          "index": 105,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              5986,
+              19
+            ]
+          ],
+          "bytes": 77824,
+          "expected_sha256": "3a935dc759db5807e5067849f2d4818c0e89df91579f3ae4be7c4f368afff2dc",
+          "actual_sha256": "3a935dc759db5807e5067849f2d4818c0e89df91579f3ae4be7c4f368afff2dc",
+          "matches": true
+        },
+        {
+          "index": 107,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6006,
+              7
+            ]
+          ],
+          "bytes": 28672,
+          "expected_sha256": "924e5c90003086660d41e4f251d0c9f026f55eff7c91ca644a27c5e943615725",
+          "actual_sha256": "924e5c90003086660d41e4f251d0c9f026f55eff7c91ca644a27c5e943615725",
+          "matches": true
+        },
+        {
+          "index": 109,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6014,
+              57
+            ]
+          ],
+          "bytes": 233472,
+          "expected_sha256": "fd2dd4bcffcfd8ca8a8fcfeefae8bed3c4d016041281c8231e9cdebe581d2521",
+          "actual_sha256": "fd2dd4bcffcfd8ca8a8fcfeefae8bed3c4d016041281c8231e9cdebe581d2521",
+          "matches": true
+        },
+        {
+          "index": 111,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6073,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "3cce613c317a7a6490782cd44fd05b43b464d08ad3ff515ef1bf81610615af25",
+          "actual_sha256": "3cce613c317a7a6490782cd44fd05b43b464d08ad3ff515ef1bf81610615af25",
+          "matches": true
+        },
+        {
+          "index": 113,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6077,
+              4
+            ]
+          ],
+          "bytes": 16384,
+          "expected_sha256": "7ca5c3f4a6f956e9088084dea9d4930126704447016a6b8e9ff3444ee0924c50",
+          "actual_sha256": "7ca5c3f4a6f956e9088084dea9d4930126704447016a6b8e9ff3444ee0924c50",
+          "matches": true
+        },
+        {
+          "index": 115,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6082,
+              16
+            ],
+            [
+              6090,
+              2
+            ],
+            [
+              6100,
+              48
+            ]
+          ],
+          "bytes": 270336,
+          "expected_sha256": "db4409e2ac08a9a414c3326a6d3e11ccad1db8335002ac35ae4092f1e849f241",
+          "actual_sha256": "db4409e2ac08a9a414c3326a6d3e11ccad1db8335002ac35ae4092f1e849f241",
+          "matches": true
+        },
+        {
+          "index": 117,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6150,
+              31
+            ]
+          ],
+          "bytes": 126976,
+          "expected_sha256": "502ca4b1e735cdfed1442e63b8d7c04f0a359c056e6c79aed74e7116dc6af97e",
+          "actual_sha256": "502ca4b1e735cdfed1442e63b8d7c04f0a359c056e6c79aed74e7116dc6af97e",
+          "matches": true
+        },
+        {
+          "index": 119,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6182,
+              17
+            ]
+          ],
+          "bytes": 69632,
+          "expected_sha256": "34fa730d2b5da57ea627f1ea4791d9b0872429c789b6fe05496c924b383aba8f",
+          "actual_sha256": "34fa730d2b5da57ea627f1ea4791d9b0872429c789b6fe05496c924b383aba8f",
+          "matches": true
+        },
+        {
+          "index": 121,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6201,
+              26
+            ]
+          ],
+          "bytes": 106496,
+          "expected_sha256": "3d47657abe2a15fe2a0aee3ee10ad5e172ef9398fae9b2b5e2c7acd32e32a353",
+          "actual_sha256": "3d47657abe2a15fe2a0aee3ee10ad5e172ef9398fae9b2b5e2c7acd32e32a353",
+          "matches": true
+        },
+        {
+          "index": 123,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6229,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "f101b2c86682a0f3b416e643162e950145499424aee53654eb06b3b36ef964ae",
+          "actual_sha256": "f101b2c86682a0f3b416e643162e950145499424aee53654eb06b3b36ef964ae",
+          "matches": true
+        },
+        {
+          "index": 125,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6233,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "23a22f29b44434b220990beeeb2fbc0e9fa2a34ca37ac18bb55f31dacf93d8ec",
+          "actual_sha256": "23a22f29b44434b220990beeeb2fbc0e9fa2a34ca37ac18bb55f31dacf93d8ec",
+          "matches": true
+        },
+        {
+          "index": 127,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6237,
+              34
+            ]
+          ],
+          "bytes": 139264,
+          "expected_sha256": "8ccd347e00366028c66c75785e99261a533a6417077e0cbf1a29917e0e5eadee",
+          "actual_sha256": "8ccd347e00366028c66c75785e99261a533a6417077e0cbf1a29917e0e5eadee",
+          "matches": true
+        },
+        {
+          "index": 129,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6273,
+              42
+            ]
+          ],
+          "bytes": 172032,
+          "expected_sha256": "5fc44830920eedf6f65923ca5b41ee04d859e083761dc66895614f61b8c783c8",
+          "actual_sha256": "5fc44830920eedf6f65923ca5b41ee04d859e083761dc66895614f61b8c783c8",
+          "matches": true
+        },
+        {
+          "index": 131,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6316,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "d7493c8916e245348a508ea527dec1958d37f7c3ed89dd6dabfae8ead2077dc2",
+          "actual_sha256": "d7493c8916e245348a508ea527dec1958d37f7c3ed89dd6dabfae8ead2077dc2",
+          "matches": true
+        },
+        {
+          "index": 133,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6320,
+              29
+            ]
+          ],
+          "bytes": 118784,
+          "expected_sha256": "2bbb39b8672fd464fdf8c3fcbc96e877dc656d210e68acf902fdd7a47db5c9e7",
+          "actual_sha256": "2bbb39b8672fd464fdf8c3fcbc96e877dc656d210e68acf902fdd7a47db5c9e7",
+          "matches": true
+        },
+        {
+          "index": 135,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6353,
+              18
+            ]
+          ],
+          "bytes": 73728,
+          "expected_sha256": "30e5538ad91c82d4f60fafbb1a6dd7696dc281c1cdb164a11a5328634f713929",
+          "actual_sha256": "30e5538ad91c82d4f60fafbb1a6dd7696dc281c1cdb164a11a5328634f713929",
+          "matches": true
+        },
+        {
+          "index": 137,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6374,
+              35
+            ]
+          ],
+          "bytes": 143360,
+          "expected_sha256": "4745220880e4b66a02dff54d7f8a939d8505e876424548accf604f0366573a29",
+          "actual_sha256": "4745220880e4b66a02dff54d7f8a939d8505e876424548accf604f0366573a29",
+          "matches": true
+        },
+        {
+          "index": 139,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6410,
+              31
+            ]
+          ],
+          "bytes": 126976,
+          "expected_sha256": "d016af2b628ccc4e0c3a7869ca221a8e65f3901cfd74bd51bbf640fd60955d9a",
+          "actual_sha256": "d016af2b628ccc4e0c3a7869ca221a8e65f3901cfd74bd51bbf640fd60955d9a",
+          "matches": true
+        },
+        {
+          "index": 141,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6445,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "94159b824c14dc7390f50c6b17cf11db12dea8e15ee8dbe67deb532af5845504",
+          "actual_sha256": "94159b824c14dc7390f50c6b17cf11db12dea8e15ee8dbe67deb532af5845504",
+          "matches": true
+        },
+        {
+          "index": 143,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6449,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "5c9c915095417e41d38f788ebf1ac77b1f0cf111bedd7a85cc0d0cd4ea7fcd8b",
+          "actual_sha256": "5c9c915095417e41d38f788ebf1ac77b1f0cf111bedd7a85cc0d0cd4ea7fcd8b",
+          "matches": true
+        },
+        {
+          "index": 145,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6453,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "adce65f479c899a8bd214489eaf4ec7806fb0b49f5de5db1285471ebd65af490",
+          "actual_sha256": "adce65f479c899a8bd214489eaf4ec7806fb0b49f5de5db1285471ebd65af490",
+          "matches": true
+        },
+        {
+          "index": 147,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6457,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "d07bd0b4ea6914fad4f98d0220927dbdfc199548aeb3dd19997db332d6cb620c",
+          "actual_sha256": "d07bd0b4ea6914fad4f98d0220927dbdfc199548aeb3dd19997db332d6cb620c",
+          "matches": true
+        },
+        {
+          "index": 149,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6461,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "148d15e40f1a43bbbb2daa0f6195239f3727fab0fb72bea2c26e319df94f4add",
+          "actual_sha256": "148d15e40f1a43bbbb2daa0f6195239f3727fab0fb72bea2c26e319df94f4add",
+          "matches": true
+        },
+        {
+          "index": 151,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6465,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "ff6f83a3f9d40f1b9f4a55f5fd4d56124bfcf2ae4b02c5409757c98f2e86f434",
+          "actual_sha256": "ff6f83a3f9d40f1b9f4a55f5fd4d56124bfcf2ae4b02c5409757c98f2e86f434",
+          "matches": true
+        },
+        {
+          "index": 153,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6469,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "d6c8e90d85f12df907cd71cbe4663ca3015df355b633cdcae097880d401590b8",
+          "actual_sha256": "d6c8e90d85f12df907cd71cbe4663ca3015df355b633cdcae097880d401590b8",
+          "matches": true
+        },
+        {
+          "index": 155,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6473,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "219bb42062c82b9ca3e38538add0f44bbd925dcd96c31c337d632e8cd0955c73",
+          "actual_sha256": "219bb42062c82b9ca3e38538add0f44bbd925dcd96c31c337d632e8cd0955c73",
+          "matches": true
+        },
+        {
+          "index": 157,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6477,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "c6a86e07f6f97b994327d4cbfb1686a78ae64ab760223c5e53746c8a9219b9ac",
+          "actual_sha256": "c6a86e07f6f97b994327d4cbfb1686a78ae64ab760223c5e53746c8a9219b9ac",
+          "matches": true
+        },
+        {
+          "index": 159,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6481,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "0a9b799303dad257a2a1014aa344e81667d0c502685ca8b55dff1fde2d778243",
+          "actual_sha256": "0a9b799303dad257a2a1014aa344e81667d0c502685ca8b55dff1fde2d778243",
+          "matches": true
+        },
+        {
+          "index": 161,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6485,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "fcf14f46e80482f1548a51eaef1d8a7a745245b4fc963329d5d47d6f79cc5395",
+          "actual_sha256": "fcf14f46e80482f1548a51eaef1d8a7a745245b4fc963329d5d47d6f79cc5395",
+          "matches": true
+        },
+        {
+          "index": 163,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6489,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "58eff986e3d6517b20e8c04935c5d1b15f6670c277b8c33fb63fe7760a32b21a",
+          "actual_sha256": "58eff986e3d6517b20e8c04935c5d1b15f6670c277b8c33fb63fe7760a32b21a",
+          "matches": true
+        },
+        {
+          "index": 165,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6493,
+              2
+            ]
+          ],
+          "bytes": 8192,
+          "expected_sha256": "91ae5803451075eef96f558cb96f183ff5f0ceb1f43d1c6906b4e34fef2d4ebb",
+          "actual_sha256": "91ae5803451075eef96f558cb96f183ff5f0ceb1f43d1c6906b4e34fef2d4ebb",
+          "matches": true
+        },
+        {
+          "index": 167,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6497,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "11165bf4ca3beaec3524508f268c2b79e584f69d2359d7b0cbcaf6de1762018e",
+          "actual_sha256": "11165bf4ca3beaec3524508f268c2b79e584f69d2359d7b0cbcaf6de1762018e",
+          "matches": true
+        },
+        {
+          "index": 168,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              6499,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "7a10f8faf0d36cf6794b05e6ac5cc522bdcb15ad4a1f1d31c25c19d2dd69e036",
+          "actual_sha256": "7a10f8faf0d36cf6794b05e6ac5cc522bdcb15ad4a1f1d31c25c19d2dd69e036",
+          "matches": true
+        },
+        {
+          "index": 169,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              7011,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "a78ca8c64a631237efde02965629ec182d69be493c821e3deeb9cf0f479f1a21",
+          "actual_sha256": "a78ca8c64a631237efde02965629ec182d69be493c821e3deeb9cf0f479f1a21",
+          "matches": true
+        },
+        {
+          "index": 170,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              7523,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "f0cba49b59187b52b58c3124fa37106dfb30f38f8f7aee6b8cf9f71715a30a69",
+          "actual_sha256": "f0cba49b59187b52b58c3124fa37106dfb30f38f8f7aee6b8cf9f71715a30a69",
+          "matches": true
+        },
+        {
+          "index": 171,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              8035,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "45dbe95e1f82b5e975941d65de40abcbafe8a59732020be859c20ffac8ab5c84",
+          "actual_sha256": "45dbe95e1f82b5e975941d65de40abcbafe8a59732020be859c20ffac8ab5c84",
+          "matches": true
+        },
+        {
+          "index": 172,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              8547,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "1ead38d85419a1f84706cd326a3a64891adf591cf3bae2a7383d6aa625c7736e",
+          "actual_sha256": "1ead38d85419a1f84706cd326a3a64891adf591cf3bae2a7383d6aa625c7736e",
+          "matches": true
+        },
+        {
+          "index": 173,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              9059,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "bf1c761f87d2d39d185d72680d5b7e48791b18597a3615aecac9cc2c6d853a39",
+          "actual_sha256": "bf1c761f87d2d39d185d72680d5b7e48791b18597a3615aecac9cc2c6d853a39",
+          "matches": true
+        },
+        {
+          "index": 174,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              9571,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "011212b2c2a24c8e8248f763b37dd3a09a8b6f2a840f3c680a9b7cf9384ed000",
+          "actual_sha256": "011212b2c2a24c8e8248f763b37dd3a09a8b6f2a840f3c680a9b7cf9384ed000",
+          "matches": true
+        },
+        {
+          "index": 175,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              10083,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "75e3d83c1a6a6839a43014e159276ea8fbe4e5e6d1a486c369e1d29055a7e6d1",
+          "actual_sha256": "75e3d83c1a6a6839a43014e159276ea8fbe4e5e6d1a486c369e1d29055a7e6d1",
+          "matches": true
+        },
+        {
+          "index": 176,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              10595,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "b313716172d13e0c2e4398840d9088b0f1cbe1b9cd09c832f2d1be9de7b77aa7",
+          "actual_sha256": "b313716172d13e0c2e4398840d9088b0f1cbe1b9cd09c832f2d1be9de7b77aa7",
+          "matches": true
+        },
+        {
+          "index": 177,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              11107,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "609bec18ea24edba7373033712684915c028b77057da5d49db639403e7bae811",
+          "actual_sha256": "609bec18ea24edba7373033712684915c028b77057da5d49db639403e7bae811",
+          "matches": true
+        },
+        {
+          "index": 178,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              11619,
+              512
+            ]
+          ],
+          "bytes": 2097152,
+          "expected_sha256": "eb68f6a3074fbefcd6dbb6aa8a19a7037b4acc76a81213b50b1da82e3c2681c3",
+          "actual_sha256": "eb68f6a3074fbefcd6dbb6aa8a19a7037b4acc76a81213b50b1da82e3c2681c3",
+          "matches": true
+        },
+        {
+          "index": 179,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              12131,
+              23
+            ]
+          ],
+          "bytes": 94208,
+          "expected_sha256": "f609def5c075e09a39ea332020c22e3ee0c19801626f7a67ea2b958092ac7230",
+          "actual_sha256": "f609def5c075e09a39ea332020c22e3ee0c19801626f7a67ea2b958092ac7230",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "partition": "scp",
+      "all_source_operation_hashes_match": false,
+      "count": 6,
+      "checks": [
+        {
+          "index": 0,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              0,
+              1
+            ]
+          ],
+          "bytes": 4096,
+          "expected_sha256": "a6d18bf0537e45ffcc1eb2b1154689a60ae32273c005a58ca23b5fbe6dd2a61d",
+          "actual_sha256": "a6d18bf0537e45ffcc1eb2b1154689a60ae32273c005a58ca23b5fbe6dd2a61d",
+          "matches": true
+        },
+        {
+          "index": 1,
+          "type": "BROTLI_BSDIFF",
+          "source_extents": [
+            [
+              0,
+              163
+            ]
+          ],
+          "bytes": 667648,
+          "expected_sha256": "1f0c024e89c3b1a9e0d29aa15b4188614c24410b17c5a5c61d5c23931dc51252",
+          "actual_sha256": "61ff5619480e2633ca60ab38420ba7a26c7ece4a77bf962959326449b9016764",
+          "matches": false
+        },
+        {
+          "index": 2,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              2,
+              40
+            ]
+          ],
+          "bytes": 163840,
+          "expected_sha256": "fac59589e16812a683c5e2d68d4cfc9e0d2ff6b0ae1379827ac948a7e6d57c08",
+          "actual_sha256": "fac59589e16812a683c5e2d68d4cfc9e0d2ff6b0ae1379827ac948a7e6d57c08",
+          "matches": true
+        },
+        {
+          "index": 3,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              43,
+              3
+            ]
+          ],
+          "bytes": 12288,
+          "expected_sha256": "4a6b11e1cf5cea69d7aa0bc616bf1fe99b41ccad311d569ddf9f813b7572776a",
+          "actual_sha256": "4a6b11e1cf5cea69d7aa0bc616bf1fe99b41ccad311d569ddf9f813b7572776a",
+          "matches": true
+        },
+        {
+          "index": 5,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              147,
+              6
+            ]
+          ],
+          "bytes": 24576,
+          "expected_sha256": "b92046040c91968beb222a0d6f34557826c681ed91c734ec659e1461283428d2",
+          "actual_sha256": "b92046040c91968beb222a0d6f34557826c681ed91c734ec659e1461283428d2",
+          "matches": true
+        },
+        {
+          "index": 6,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              154,
+              9
+            ]
+          ],
+          "bytes": 36864,
+          "expected_sha256": "fb4497904df5703737f0748206a148535c2bcdf2113adf4314d52235e56eeb23",
+          "actual_sha256": "fb4497904df5703737f0748206a148535c2bcdf2113adf4314d52235e56eeb23",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "partition": "spmfw",
+      "all_source_operation_hashes_match": false,
+      "count": 2,
+      "checks": [
+        {
+          "index": 0,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              0,
+              11
+            ]
+          ],
+          "bytes": 45056,
+          "expected_sha256": "49f6b85619b477d1caf0eaf2953c89d062c67e85fc1bd3bbe7a7f3ff1e016ba7",
+          "actual_sha256": "49f6b85619b477d1caf0eaf2953c89d062c67e85fc1bd3bbe7a7f3ff1e016ba7",
+          "matches": true
+        },
+        {
+          "index": 1,
+          "type": "BROTLI_BSDIFF",
+          "source_extents": [
+            [
+              0,
+              12
+            ]
+          ],
+          "bytes": 49152,
+          "expected_sha256": "8fed5a0f8ebb901f0925dd1a572e58f322a945a727f83e33255e000255e4c689",
+          "actual_sha256": "2de304a3c1dd310c674254cf44fafed1acfb3f1008c7dd42a586b8ef58bc20d8",
+          "matches": false
+        }
+      ]
+    },
+    {
+      "partition": "sspm",
+      "all_source_operation_hashes_match": true,
+      "count": 1,
+      "checks": [
+        {
+          "index": 0,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              0,
+              122
+            ]
+          ],
+          "bytes": 499712,
+          "expected_sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31",
+          "actual_sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31",
+          "matches": true
+        }
+      ]
+    },
+    {
+      "partition": "tee",
+      "all_source_operation_hashes_match": false,
+      "count": 3,
+      "checks": [
+        {
+          "index": 0,
+          "type": "BROTLI_BSDIFF",
+          "source_extents": [
+            [
+              0,
+              38
+            ]
+          ],
+          "bytes": 155648,
+          "expected_sha256": "52c2a1444cbf02569119787772adad458892062918ddcb015696031ef0f8f7e1",
+          "actual_sha256": "a5721dbd09f18ee370f7b7b3a5a92c1d88de551599f61c2f243fcc6bb06208af",
+          "matches": false
+        },
+        {
+          "index": 1,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              1,
+              24
+            ]
+          ],
+          "bytes": 98304,
+          "expected_sha256": "8052328f31103d6f41ddbe34f2e29e4992915a7b82cb777584f8aa8908da1134",
+          "actual_sha256": "8052328f31103d6f41ddbe34f2e29e4992915a7b82cb777584f8aa8908da1134",
+          "matches": true
+        },
+        {
+          "index": 2,
+          "type": "SOURCE_COPY",
+          "source_extents": [
+            [
+              26,
+              12
+            ]
+          ],
+          "bytes": 49152,
+          "expected_sha256": "888b34c1e7f9cb7561d95880414831085e701bbaa4e179e74e8b91fae37ece95",
+          "actual_sha256": "888b34c1e7f9cb7561d95880414831085e701bbaa4e179e74e8b91fae37ece95",
+          "matches": true
+        }
+      ]
+    }
+  ],
+  "verified_padding_example": {
+    "partition": "sspm",
+    "operation": "July28 to Aug29 SOURCE_COPY499712 bytes + REPLACE_XZ4096 bytes",
+    "reconstructed_target_sha256": "5e9751a402df76aba981705707287a74a0e87ece7099d7760eb11e80f2e85312",
+    "matches_OTA_new_hash": true,
+    "target_bytes": 503808,
+    "next_OTA_source_bytes": 499712,
+    "target_prefix_sha256": "91143825713cabd325c6fc56f9d74e5162032882dd36663b4622445d6a349e31",
+    "matches_next_OTA_old_hash": true,
+    "extra_target_bytes": 4096,
+    "extra_target_bytes_all_zero": true
+  },
+  "conclusions": [
+    "Whole PartitionInfo new vs old inequality alone is not proof of incompatibility: target may be padded and next source hash uses shorter length.",
+    "The retained July physical firmware still fails six exact operation source hashes in the first July\u2192August OTA: gz,lk,modem,scp,spmfw,tee. sspm passes. Preloader source is not present in this archive.",
+    "Current phone originalJune2026 lowlevelsource bytes were not checked here. NormalfullOTA applicability is unproven and cannot be inferredfromOSimagesmatching.",
+    "Do not patch or flash lowlevel firmware using mismatched source bytes.",
+    "OfflineOSonlyreconstruction mayremainpossible because OS sourcehashchainmatches, but thisauditdoesnotvalidateinstallationorhardwarecompatibility."
+  ]
+}

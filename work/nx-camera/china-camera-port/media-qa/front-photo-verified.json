@@ -1,0 +1,17 @@
+{
+  "lens": "front",
+  "owned_media_id": 34,
+  "bytes": 1632004,
+  "sha256": "45f40956bee48116e5ca7054cbebf5ad2e2e658a89921805d833921068667d49",
+  "decoded_image": {
+    "codec_name": "mjpeg",
+    "width": 1920,
+    "height": 2560
+  },
+  "sample_extrema": [
+    30,
+    255
+  ],
+  "sample_stddev": 47.829932764533915,
+  "published": true
+}

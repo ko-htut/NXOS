@@ -1,0 +1,10 @@
+<resources>
+    <color name="nx_cream">#FFF4F6F5</color>
+    <color name="nx_panel">#FFFFFFFF</color>
+    <color name="nx_mint">#FF216B48</color>
+    <color name="nx_mint_soft">#FFE7EFEA</color>
+    <color name="nx_ink">#FF18251E</color>
+    <color name="nx_muted">#FF65756B</color>
+    <color name="nx_pink">#FFE5677D</color>
+    <color name="nx_pink_soft">#FFFBE7EA</color>
+</resources>

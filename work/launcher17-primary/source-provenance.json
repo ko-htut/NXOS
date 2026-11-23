@@ -1,0 +1,102 @@
+{
+  "repo": "platform/packages/apps/Launcher3",
+  "commit": "c612e6ece389f21c40f8cb9cd9a4b44239f00009",
+  "ref": "android17-release",
+  "files": [
+    {
+      "path": "res/xml/launcher_preferences.xml",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/res/xml/launcher_preferences.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/res-xml-launcher_preferences.xml",
+      "sha256": "7590be2d7e9925921721f40187184dc0ddcd9a73b6ed9ce7a4e38d67de8f1461",
+      "bytes": 1573
+    },
+    {
+      "path": "res/xml/device_profiles.xml",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/res/xml/device_profiles.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/res-xml-device_profiles.xml",
+      "sha256": "a153c2b818305443073ca20e05d4b0534152123c5d4c49adb4045916e0a622a5",
+      "bytes": 11437
+    },
+    {
+      "path": "src/com/android/launcher3/settings/SettingsActivity.java",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/settings/SettingsActivity.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/src-com-android-launcher3-settings-SettingsActivity.java",
+      "sha256": "0fbd0b4491c6801eef2bfe1c19db4561bf458820e97555a21a338378c6299896",
+      "bytes": 16425
+    },
+    {
+      "path": "src/com/android/launcher3/graphics/GridCustomizationsProvider.java",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "path": "aconfig/launcher.aconfig",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/aconfig/launcher.aconfig",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/aconfig-launcher.aconfig",
+      "sha256": "fe8589b40503942bd02a53ffd8b185d66ffee22f40e6ac05a866464f9ef00be2",
+      "bytes": 18229
+    },
+    {
+      "path": "src/com/android/launcher3/LauncherPrefs.kt",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/LauncherPrefs.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/src-com-android-launcher3-LauncherPrefs.kt",
+      "sha256": "ce865fa2fbbe0cedf7876d260fcda577ce670b4a525441fdce173d8671fbadbf",
+      "bytes": 19403
+    },
+    {
+      "path": "src/com/android/launcher3/InvariantDeviceProfile.java",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/InvariantDeviceProfile.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/src-com-android-launcher3-InvariantDeviceProfile.java",
+      "sha256": "f6fce445f15262630d72bdc71d82f4d1223cc465c6f8be5b18f91b04b08ce83e",
+      "bytes": 36824
+    },
+    {
+      "path": "AndroidManifest-common.xml",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/AndroidManifest-common.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/AndroidManifest-common.xml",
+      "sha256": "a13db12d6b1656af6247356fc2f3b039dd2f0bb81a8837e8db5f4e2130bf3607",
+      "bytes": 9567
+    },
+    {
+      "path": "src/com/android/launcher3/graphics/LauncherCustomizationProvider.kt",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/LauncherCustomizationProvider.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/src-com-android-launcher3-graphics-LauncherCustomizationProvider.kt",
+      "sha256": "323d3d3a19af79f1aee1bb89e0bdb12f163a0f965fbc2dd829a7b1acedb0e093",
+      "bytes": 2946
+    },
+    {
+      "path": "src/com/android/launcher3/graphics/ThemeManager.kt",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/ThemeManager.kt",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/src-com-android-launcher3-graphics-ThemeManager.kt",
+      "sha256": "3384a8015982f3d8b4b81fc6f01192e4bf3c915996a25ab15808aba801f51c49",
+      "bytes": 9436
+    },
+    {
+      "path": "src/com/android/launcher3/graphics/GridCustomizationsProxy.java",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/src/com/android/launcher3/graphics/GridCustomizationsProxy.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/src-com-android-launcher3-graphics-GridCustomizationsProxy.java",
+      "sha256": "efcc119478e1ef8fb0fc81a77f71dd4d316bb3ecf15abb4f305e518f7176a31a",
+      "bytes": 19915
+    },
+    {
+      "path": "res/xml/launcher_preferences.xml",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/res/xml/launcher_preferences.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/res-xml-launcher_preferences.xml",
+      "sha256": "7590be2d7e9925921721f40187184dc0ddcd9a73b6ed9ce7a4e38d67de8f1461",
+      "bytes": 1573
+    },
+    {
+      "path": "res/values/config.xml",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/res/values/config.xml",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/res-values-config.xml",
+      "sha256": "6cff89602717eaa3b9bf915679ea370ac0d7fd840190143e396585a806a897b1",
+      "bytes": 11427
+    },
+    {
+      "path": "quickstep/src/com/android/quickstep/OverviewComponentObserver.java",
+      "url": "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/quickstep/src/com/android/quickstep/OverviewComponentObserver.java",
+      "file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher17-primary/quickstep-src-com-android-quickstep-OverviewComponentObserver.java",
+      "sha256": "a94703d973e14ba8e1f43ab07d7eacaa0e32f8b5668d16bff1c6843dd4877893",
+      "bytes": 19671
+    }
+  ]
+}

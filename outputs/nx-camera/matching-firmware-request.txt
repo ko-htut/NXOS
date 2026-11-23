@@ -1,0 +1,9 @@
+Requested device recovery/camera package
+
+BLUEFOX NX1, BF001 China version, 4GB RAM /64GB storage, board yk313_k69v1_64, MT6769V/CB (MT6768 platform). Original build T69_S39_BLUEFOX_NX1_20260602, original kernel6.6.50 Android15.
+
+Before modification rear metadata was5200x3880, front2592x1944. An older CN20250728 restore now detects only frontGC5025. Its kernel/vendor omit S5K2T7SP, while newer firmware includes S5K2T7SP ID0x2147 with5200x3880 full array. Physical rear chip ID is not yet confirmed.
+
+Please provide exact original CN20260602 or a confirmed compatible newer China recovery firmware, including matching boot/vendor_boot/init_boot/dtbo, vendor/vendor_dlkm and camera tuning; plus manufacturer hash/signature and exact hardware-variant compatibility. Calibration/NV partitions must be retained. The previous EEA20260506 attempt did not boot.
+
+This is a local draft only. No message has been sent.

@@ -1,0 +1,53 @@
+{
+  "schema": "nx1-dsu-fastbootd-rollback-review-audit-v1",
+  "offline_only": true,
+  "no_phone_commands_executed": true,
+  "instruction": "Ordinary full power reboot to consume one-shot is first fallback. This archived plan is conditional only, requires verified NX1 userspace fastbootd and root ownership. No erase/format/flash/gsi-wipe.",
+  "files": [
+    {
+      "file": "fastbootd-gsi-disable-review.json",
+      "bytes": 3116,
+      "sha256": "09ad808905b17f751924d974deb5e198811201f33c702d82a150f5b47fb8f977"
+    },
+    {
+      "file": "fastboot-gsi-source-provenance.json",
+      "bytes": 3626,
+      "sha256": "f496b8b6090d9f9337b88bc0a3a317adea6b3f7fe11043331e730342a5107e33"
+    },
+    {
+      "file": "system-core-fastboot-device-commands.cpp",
+      "bytes": 35091,
+      "sha256": "a8f86739fc6c1be9c48aa9b81ac1381461d56e9b773bff5c67cb0e8a64274d54"
+    },
+    {
+      "file": "system-core-fastboot-device-fastboot_device.cpp",
+      "bytes": 9601,
+      "sha256": "9bab1b16b71f3cf304c67c31b540368199732b2e8d42fc9777267d619fdad8e7"
+    },
+    {
+      "file": "system-core-fastboot-fastboot.cpp",
+      "bytes": 101670,
+      "sha256": "9cd4a040f913cbad10deb764b4eb1d8bd89dbc6b3fd4689d76ff6168d0c1e9b3"
+    },
+    {
+      "file": "libgsi.cpp",
+      "bytes": 3864,
+      "sha256": "a5e115a5ae78948c6d612c986ad397c7c70017b6066779433eb5a0281cbf6276"
+    },
+    {
+      "file": "libgsi.h",
+      "bytes": 4020,
+      "sha256": "5bee82f8e4773494fd5243bb870d9f9f8993336d909df1e013dd5deef5f201a1"
+    },
+    {
+      "file": "libgsi_private.h",
+      "bytes": 1010,
+      "sha256": "e510808778d5a6e26fd765c2b9d86ffd1affbd8188525c289414bbf26b54eb30"
+    },
+    {
+      "file": "file_paths.h",
+      "bytes": 1459,
+      "sha256": "e180125dd38ae1909b241fe095086899b72fea00d482ef116eabe676b47b9e1c"
+    }
+  ]
+}

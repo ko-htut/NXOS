@@ -1,0 +1,51 @@
+{
+  "apk_sha256": "8bd6490cb42e3de628805cfdf17854f24ef150dc1e5cb193fc4e98af4901a789",
+  "dex_member": "classes2.dex",
+  "dex_sha256": "ac9ae2cc6498ad362afa74adfce374e1287c1005b7b28f39e90352cd7476f006",
+  "caller_class": "Lcom/android/systemui/statusbar/pipeline/shared/ui/composable/StatusBarRootKt;",
+  "caller_method": "SystemStatusIconsContainer",
+  "caller_descriptor": "(Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider$98;Lcom/android/systemui/statusbar/phone/domain/interactor/IsAreaDark;Lcom/android/systemui/statusbar/systemstatusicons/domain/interactor/SystemStatusIconBlocklistInteractor;Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V",
+  "battery_call": {
+    "offset_dex": 6052340,
+    "codeunit_offset": 360,
+    "opcode": "invoke-static",
+    "bytes": "71533ca84852",
+    "registers": [
+      8,
+      4,
+      2,
+      5,
+      3
+    ],
+    "occurrences_in_caller": 1,
+    "callee": "Lcom/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt;->UnifiedBattery(Lcom/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel;Lkotlin/jvm/functions/Function0;Landroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V"
+  },
+  "system_icons_call": {
+    "offset_dex": 6052216,
+    "codeunit_offset": 298,
+    "opcode": "invoke-static/range",
+    "bytes": "77071bbc0000",
+    "registers": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "occurrences_in_caller": 1,
+    "callee": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt;->SystemStatusIcons-cf5BqRc(Lcom/android/systemui/dagger/DaggerReferenceGlobalRootComponent$ReferenceSysUIComponentImpl$SwitchingProvider$98;Lcom/android/systemui/statusbar/systemstatusicons/domain/interactor/SystemStatusIconBlocklistInteractor;JLandroidx/compose/ui/Modifier;Landroidx/compose/runtime/Composer;I)V",
+    "list_parameter": false
+  },
+  "wifi_model": "Lcom/android/systemui/statusbar/systemstatusicons/wifi/ui/viewmodel/WifiIconViewModel;",
+  "mobile_model": "Lcom/android/systemui/statusbar/systemstatusicons/mobile/ui/viewmodel/MobileSystemStatusIconsViewModel;",
+  "list_dispatch_shared_not_root_only": "Lcom/android/systemui/statusbar/systemstatusicons/ui/compose/SystemStatusIconsKt$$ExternalSyntheticLambda6;->invoke(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object;",
+  "other_native_callers_unchanged": [
+    "Lcom/android/systemui/keyguard/ui/composable/elements/StatusBarElementProviderKt;",
+    "Lcom/android/systemui/shade/ShadeHeaderController$$ExternalSyntheticLambda0;",
+    "Lcom/android/systemui/shade/ui/composable/ShadeHeaderKt;"
+  ],
+  "phone_IO": false,
+  "APK_modified": false
+}

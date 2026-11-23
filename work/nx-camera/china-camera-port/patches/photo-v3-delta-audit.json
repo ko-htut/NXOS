@@ -1,0 +1,15 @@
+{
+  "change": "Hidden Activity.getDisplayId invocation replaced with ordinary public SDK display adapter",
+  "all_original_getDisplayId_invocations": [
+    {
+      "class": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+      "original": "invoke-virtual {p2}, Landroid/app/Activity;->getDisplayId()I",
+      "replacement": "invoke-static {p2}, Ldev/nx1/cameraport/NxSdkCompat;->displayId(Landroid/content/Context;)I"
+    }
+  ],
+  "root_helper_source_owner": "/root",
+  "video_changes_included": false,
+  "helper_source": "root-helper/dev/nx1/cameraport/NxSdkCompat.java",
+  "changed_class_count": 25,
+  "OS_or_security_policy_changes": false
+}

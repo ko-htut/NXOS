@@ -1,0 +1,59 @@
+{
+  "device": "Pixel 11 Pro Fold",
+  "android": "17",
+  "installed": "Performing Streamed Install\nSuccess",
+  "launch": "Starting: Intent { cmp=com.mediatek.camera/.CameraLauncher }\nStatus: ok\nLaunchState: COLD\nActivity: com.mediatek.camera/.CameraActivity\nTotalTime: 185\nWaitTime: 187\nComplete",
+  "installed_sha256": "0b94d25117ad3a3198c0100882b494a0f0b7a23c13b4873e51656e3b457c620f",
+  "app_foreground": true,
+  "visible_labels": [
+    "Beauty",
+    "Camera mode",
+    "Has Content",
+    "Night",
+    "Photo",
+    "PhotoMode is previewing",
+    "Video",
+    "continue focus",
+    "flash auto"
+  ],
+  "camera_id": "0",
+  "night_preview": {
+    "labels": [
+      "Beauty",
+      "Camera mode",
+      "Has Content",
+      "Night",
+      "NightMode is previewing",
+      "Photo",
+      "Video",
+      "continue focus"
+    ],
+    "camera_id": "0",
+    "facing": "back"
+  },
+  "demo_watermark": {
+    "present": null,
+    "method": "OCR found neither expected phrase"
+  },
+  "night_photo": {
+    "media_id": 17292,
+    "row": "Row: 4 _id=17292, mime_type=image/jpeg, _size=1562455, is_pending=0, width=4000, height=2000",
+    "jpeg_bytes": 1562455,
+    "sha256": "941369570cbe61261476bc04d2e77a04449551dadea9c5d72ffb147b52f3334c",
+    "decoded": true,
+    "raw_media_retained": false,
+    "demo_watermark_ocr": {
+      "present": null,
+      "method": "OCR found neither expected phrase"
+    }
+  },
+  "capture_evidence": [
+    "11-20 02:45:53.274 10118 10118 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:45:53.274 10118 10118 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:45:53.279 10118 10118 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:45:53.280 10118 10118 I NXNightScene: Night available: rear camera0 advertises scene5 and controlMode2",
+    "11-20 02:46:17.383 10118 10178 I NXNightScene: NIGHT_REQUEST camera=0 template=2 control=2 scene=5 intent=2 zsl_key_available=true zsl=false",
+    "11-20 02:46:17.588 10118 10178 I NXNightScene: NIGHT_RESULT {\"camera\":\"0\",\"frame\":553,\"request_control\":2,\"request_scene\":5,\"request_intent\":2,\"request_zsl\":false,\"result_control\":1,\"result_scene\":0,\"result_intent\":1,\"result_zsl\":true,\"exposure_ns\":33313704,\"sensitivity_iso\":151}",
+    "11-20 02:46:17.683 10118 10134 I NXCameraSdkCompat: Photo published through normal MediaStore; bytes=1562455"
+  ]
+}

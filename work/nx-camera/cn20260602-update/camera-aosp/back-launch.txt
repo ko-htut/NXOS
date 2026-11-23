@@ -1,0 +1,7 @@
+Starting: Intent { cmp=dev.nx1.cameradiag/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: dev.nx1.cameradiag/.MainActivity
+TotalTime: 494
+WaitTime: 499
+Complete

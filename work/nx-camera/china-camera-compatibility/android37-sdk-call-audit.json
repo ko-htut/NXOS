@@ -1,0 +1,510 @@
+{
+  "scope": "OEM com.mediatek.camera original smali direct Android method invocations; availability in PUBLIC SDK37 stubs including inheritance, not runtime call-path proof",
+  "android_jar": "/Users/minthanhtut/Library/Android/sdk/platforms/android-37.0/android.jar",
+  "missing_public_sdk_methods": {
+    "Landroid/app/Activity;->getDisplayId()I": [
+      {
+        "path": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+        "line": 290
+      }
+    ],
+    "Landroid/app/Activity;->setDisablePreviewScreenshots(Z)V": [
+      {
+        "path": "com/mediatek/camera/IdleSleepActivity.smali",
+        "line": 188
+      }
+    ],
+    "Landroid/app/ActivityManager;->isLowRamDeviceStatic()Z": [
+      {
+        "path": "com/mediatek/camera/feature/setting/ContinuousShotEntry.smali",
+        "line": 124
+      }
+    ],
+    "Landroid/app/AppOpsManager;->permissionToOpCode(Ljava/lang/String;)I": [
+      {
+        "path": "com/mediatek/camera/common/permission/PermissionManager.smali",
+        "line": 367
+      }
+    ],
+    "Landroid/app/AppOpsManager;->setUidMode(III)V": [
+      {
+        "path": "com/mediatek/camera/common/permission/PermissionManager.smali",
+        "line": 406
+      }
+    ],
+    "Landroid/content/Intent;->getExtra(Ljava/lang/String;)Ljava/lang/Object;": [
+      {
+        "path": "com/mediatek/camera/feature/setting/exposure/Exposure.smali",
+        "line": 900
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/exposure/Exposure.smali",
+        "line": 907
+      }
+    ],
+    "Landroid/hardware/camera2/params/OutputConfiguration;->setColorSpace(Landroid/graphics/ColorSpace$Named;)V": [
+      {
+        "path": "com/mediatek/camera/common/mode/photo/device/PhotoDevice2Controller.smali",
+        "line": 1820
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/photo/device/PhotoDevice2Controller.smali",
+        "line": 2777
+      }
+    ],
+    "Landroid/hardware/display/DisplayManager;->getWifiDisplayStatus()Landroid/hardware/display/WifiDisplayStatus;": [
+      {
+        "path": "com/mediatek/camera/portability/WifiDisplayStatusEx.smali",
+        "line": 21
+      }
+    ],
+    "Landroid/hardware/display/DisplayManager;->setTemporaryBrightness(IF)V": [
+      {
+        "path": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+        "line": 408
+      }
+    ],
+    "Landroid/hardware/display/WifiDisplayStatus;->getActiveDisplayState()I": [
+      {
+        "path": "com/mediatek/camera/portability/WifiDisplayStatusEx.smali",
+        "line": 26
+      }
+    ],
+    "Landroid/media/MediaRecorder;->setHdr10(I)V": [
+      {
+        "path": "com/mediatek/camera/feature/mode/nightvideo/recorder/NormalRecorder.smali",
+        "line": 385
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/video/recorder/NormalRecorder.smali",
+        "line": 499
+      }
+    ],
+    "Landroid/os/IThermalEventListener$Stub;-><init>()V": [
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService$SkinThermalEventListener.smali",
+        "line": 36
+      },
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService$CpuThermalEventListener.smali",
+        "line": 36
+      }
+    ],
+    "Landroid/os/IThermalService$Stub;->asInterface(Landroid/os/IBinder;)Landroid/os/IThermalService;": [
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 280
+      }
+    ],
+    "Landroid/os/IThermalService;->getCurrentThermalStatus()I": [
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 672
+      }
+    ],
+    "Landroid/os/IThermalService;->registerThermalEventListenerWithType(Landroid/os/IThermalEventListener;I)Z": [
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 776
+      },
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 785
+      }
+    ],
+    "Landroid/os/IThermalService;->unregisterThermalEventListener(Landroid/os/IThermalEventListener;)Z": [
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 491
+      },
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 498
+      },
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 555
+      },
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService.smali",
+        "line": 562
+      }
+    ],
+    "Landroid/os/ServiceManager$ServiceNotFoundException;->printStackTrace()V": [
+      {
+        "path": "com/mediatek/camera/portability/storage/StorageManagerExt.smali",
+        "line": 90
+      }
+    ],
+    "Landroid/os/ServiceManager;->checkService(Ljava/lang/String;)Landroid/os/IBinder;": [
+      {
+        "path": "com/mediatek/camera/portability/UIEventNotifyService.smali",
+        "line": 267
+      }
+    ],
+    "Landroid/os/ServiceManager;->getService(Ljava/lang/String;)Landroid/os/IBinder;": [
+      {
+        "path": "com/mediatek/camera/portability/BGServiceAIDL.smali",
+        "line": 51
+      }
+    ],
+    "Landroid/os/SystemProperties;->get(Ljava/lang/String;)Ljava/lang/String;": [
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 142
+      }
+    ],
+    "Landroid/os/SystemProperties;->get(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;": [
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 1779
+      },
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 1820
+      },
+      {
+        "path": "com/mediatek/camera/portability/SystemProperties.smali",
+        "line": 22
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/wideAngle/WideAngleModeHelper.smali",
+        "line": 48
+      }
+    ],
+    "Landroid/os/SystemProperties;->getBoolean(Ljava/lang/String;Z)Z": [
+      {
+        "path": "com/mediatek/camera/SecureCameraActivity.smali",
+        "line": 63
+      },
+      {
+        "path": "com/mediatek/camera/PermissionActivity.smali",
+        "line": 48
+      },
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 248
+      },
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 257
+      },
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 274
+      },
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 283
+      },
+      {
+        "path": "com/mediatek/camera/CameraActivity.smali",
+        "line": 1997
+      },
+      {
+        "path": "com/mediatek/camera/ui/ThumbnailViewManager.smali",
+        "line": 181
+      },
+      {
+        "path": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "line": 707
+      },
+      {
+        "path": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "line": 716
+      },
+      {
+        "path": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "line": 725
+      },
+      {
+        "path": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "line": 742
+      },
+      {
+        "path": "com/mediatek/camera/ui/CameraAppUI.smali",
+        "line": 751
+      },
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 93
+      },
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 102
+      },
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 111
+      },
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 120
+      },
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 129
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/restoresettings/RestoreSettingsView.smali",
+        "line": 47
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/restoresettings/RestoreSettingsView.smali",
+        "line": 56
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/picturesize/PictureSizeHelper.smali",
+        "line": 151
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/picturesize/PictureSizeHelper.smali",
+        "line": 162
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/picturesize/PictureSizeHelper.smali",
+        "line": 171
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/picturesize/PictureSizeHelper.smali",
+        "line": 180
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/picturesize/PictureSizeHelper.smali",
+        "line": 189
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/flash/FlashRequestConfigure.smali",
+        "line": 73
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/more/MoreModeViewManager.smali",
+        "line": 128
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/more/MoreModeViewManager.smali",
+        "line": 137
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/wideAngle/WideAngleModeEntry.smali",
+        "line": 35
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/nightvideo/VideoMode.smali",
+        "line": 231
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/nightvideo/VideoMode.smali",
+        "line": 240
+      },
+      {
+        "path": "com/mediatek/camera/feature/mode/night/NightModeHelper.smali",
+        "line": 48
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/ModeManager.smali",
+        "line": 1128
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/ModeManager.smali",
+        "line": 1136
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/CameraModeBase.smali",
+        "line": 916
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/CameraModeBase.smali",
+        "line": 1003
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/CameraModeBase.smali",
+        "line": 1310
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/CameraModeBase.smali",
+        "line": 1319
+      },
+      {
+        "path": "com/mediatek/camera/common/loader/FeatureLoader.smali",
+        "line": 1257
+      },
+      {
+        "path": "com/mediatek/camera/common/loader/FeatureLoader.smali",
+        "line": 1284
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/video/VideoMode.smali",
+        "line": 242
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/video/VideoMode.smali",
+        "line": 251
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/photo/intent/IntentPhotoMode.smali",
+        "line": 80
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/photo/device/PhotoDevice2Controller.smali",
+        "line": 437
+      },
+      {
+        "path": "com/mediatek/camera/common/mode/photo/device/PhotoDevice2Controller.smali",
+        "line": 446
+      },
+      {
+        "path": "com/mediatek/camera/ui/setting/SubSettingsGridViewAdapter.smali",
+        "line": 82
+      },
+      {
+        "path": "com/mediatek/camera/ui/photo/IntentPhotoUi.smali",
+        "line": 124
+      },
+      {
+        "path": "com/mediatek/camera/ui/photo/IntentPhotoUi.smali",
+        "line": 133
+      },
+      {
+        "path": "com/mediatek/camera/ui/shutter/ShutterButtonManager.smali",
+        "line": 152
+      }
+    ],
+    "Landroid/os/SystemProperties;->getInt(Ljava/lang/String;I)I": [
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 35
+      },
+      {
+        "path": "com/mediatek/camera/common/WaterWorldFeatureOption.smali",
+        "line": 58
+      },
+      {
+        "path": "com/mediatek/camera/portability/SystemProperties.smali",
+        "line": 11
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/mirror/Mirror.smali",
+        "line": 56
+      },
+      {
+        "path": "com/mediatek/camera/ui/preview/TextureViewController.smali",
+        "line": 1394
+      },
+      {
+        "path": "com/mediatek/camera/ui/setting/SettingsGridViewAdapter.smali",
+        "line": 63
+      },
+      {
+        "path": "com/mediatek/camera/ui/setting/SettingsGridViewAdapter.smali",
+        "line": 84
+      }
+    ],
+    "Landroid/os/Temperature;->getStatus()I": [
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService$SkinThermalEventListener.smali",
+        "line": 49
+      },
+      {
+        "path": "com/mediatek/camera/common/thermal/ThermalThrottleFromService$CpuThermalEventListener.smali",
+        "line": 49
+      }
+    ],
+    "Landroid/os/Trace;->traceBegin(JLjava/lang/String;)V": [
+      {
+        "path": "com/mediatek/camera/portability/CameraPerformanceTrace.smali",
+        "line": 13
+      }
+    ],
+    "Landroid/os/Trace;->traceEnd(J)V": [
+      {
+        "path": "com/mediatek/camera/portability/CameraPerformanceTrace.smali",
+        "line": 24
+      }
+    ],
+    "Landroid/os/storage/DiskInfo;->isSd()Z": [
+      {
+        "path": "com/mediatek/camera/feature/setting/storagepath/StoragePath$1.smali",
+        "line": 68
+      },
+      {
+        "path": "com/mediatek/camera/common/utils/StoragePathHelper.smali",
+        "line": 146
+      }
+    ],
+    "Landroid/os/storage/StorageEventListener;-><init>()V": [
+      {
+        "path": "com/mediatek/camera/feature/setting/storagepath/StoragePath$1.smali",
+        "line": 36
+      }
+    ],
+    "Landroid/os/storage/StorageManager;-><init>(Landroid/content/Context;Landroid/os/Looper;)V": [
+      {
+        "path": "com/mediatek/camera/portability/storage/StorageManagerExt.smali",
+        "line": 59
+      },
+      {
+        "path": "com/mediatek/camera/portability/storage/StorageManagerExt.smali",
+        "line": 79
+      }
+    ],
+    "Landroid/os/storage/StorageManager;->getVolumeState(Ljava/lang/String;)Ljava/lang/String;": [
+      {
+        "path": "com/mediatek/camera/portability/storage/StorageManagerExt.smali",
+        "line": 31
+      }
+    ],
+    "Landroid/os/storage/StorageManager;->getVolumes()Ljava/util/List;": [
+      {
+        "path": "com/mediatek/camera/common/utils/StoragePathHelper.smali",
+        "line": 81
+      }
+    ],
+    "Landroid/os/storage/StorageManager;->registerListener(Landroid/os/storage/StorageEventListener;)V": [
+      {
+        "path": "com/mediatek/camera/feature/setting/storagepath/StoragePath.smali",
+        "line": 329
+      }
+    ],
+    "Landroid/os/storage/StorageManager;->unregisterListener(Landroid/os/storage/StorageEventListener;)V": [
+      {
+        "path": "com/mediatek/camera/feature/setting/storagepath/StoragePath.smali",
+        "line": 495
+      }
+    ],
+    "Landroid/os/storage/StorageVolume;->getPath()Ljava/lang/String;": [
+      {
+        "path": "com/mediatek/camera/portability/storage/StorageManagerExt.smali",
+        "line": 119
+      }
+    ],
+    "Landroid/os/storage/VolumeInfo;->getDisk()Landroid/os/storage/DiskInfo;": [
+      {
+        "path": "com/mediatek/camera/feature/setting/storagepath/StoragePath$1.smali",
+        "line": 54
+      },
+      {
+        "path": "com/mediatek/camera/feature/setting/storagepath/StoragePath$1.smali",
+        "line": 64
+      },
+      {
+        "path": "com/mediatek/camera/common/utils/StoragePathHelper.smali",
+        "line": 135
+      },
+      {
+        "path": "com/mediatek/camera/common/utils/StoragePathHelper.smali",
+        "line": 142
+      }
+    ],
+    "Landroid/os/storage/VolumeInfo;->getPath()Ljava/io/File;": [
+      {
+        "path": "com/mediatek/camera/common/utils/StoragePathHelper.smali",
+        "line": 105
+      },
+      {
+        "path": "com/mediatek/camera/common/utils/StoragePathHelper.smali",
+        "line": 118
+      }
+    ]
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "completed_at_utc": "2026-11-16T07:11:25.676235+00:00",
+  "result": "Android17 DSU installation and basic runtime trial succeeded; broader hardware compatibility is unverified",
+  "device_serial": "TLF2608A000083",
+  "current_OS": {
+    "version": "Android17QPR1",
+    "build": "CP3A.260905.010",
+    "SDK": 37,
+    "system_security_patch": "2026-09-05",
+    "system_fingerprint": "Android/generic_system/generic:17/CP3A.260905.010/16176746:user/release-keys",
+    "retained_vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20250728:user/release-keys",
+    "temporary_DSU": true,
+    "native_status": "running / installed / disabled",
+    "boot_completed": true
+  },
+  "image": {
+    "source": "https://developer.android.com/topic/generic-system-image/releases",
+    "url": "https://dl.google.com/developers/android/cinnamonbun/images/gsi/aosp_arm64-exp-CP3A.260905.010-16176746-4a869a69.zip",
+    "bytes": 1166864309,
+    "SHA256": "4a869a6959a50fee15ff871ce378853ced4485f2aa456eb64dbdbf7a2c0408aa",
+    "host_and_phone_file_hash_verified": true,
+    "embedded_AVB_self_signature_verified": true,
+    "GMS_included": false
+  },
+  "validated": {
+    "exact_phone_identity": true,
+    "actual_Android17_boot_completed": true,
+    "wireless_ADB_works": true,
+    "camera_live_preview_works": true,
+    "camera_shutter_or_video_tested": false,
+    "SELinux": "Enforcing",
+    "kernel_boot_ID_unchanged_during_observation": true,
+    "system_server_PID_unchanged_during_observation": true,
+    "system_server_start_count": "1",
+    "bounded_stability_observation_seconds": 86.1,
+    "fatal_crash_ANR_watchdog_markers_in_captured_log": 0
+  },
+  "limits": {
+    "graphics_mapper_error7_log_entries": 1351,
+    "graphics_warning_runtime_impact_not_established": true,
+    "WiFi_HAL_stats_and_interface_warnings_present_despite_working_connectivity": true,
+    "camera_close_logs_followed_deliberate_HOME_action": true,
+    "SIM_state_observed": "ABSENT,ABSENT",
+    "untested": [
+      "cellular calls/mobile data",
+      "Bluetooth pairing/audio",
+      "speaker and microphone physical operation",
+      "still photo/video capture",
+      "long-term stability"
+    ]
+  },
+  "boot_behavior": {
+    "one_shot_requested": true,
+    "native_disabled_marker_observed_while_guest_running": true,
+    "next_ordinary_full_reboot_intended_to_boot_original_China_ROM": true,
+    "guest_left_running_for_user": true,
+    "automatic_reboot_of_hung_guest_not_provided": true
+  },
+  "scope": {
+    "permanent_OS_partition_flash_commands_sent": false,
+    "host_userdata_format_commands_sent": false,
+    "bootloader_relocked": false,
+    "old_China_OS_images_retained": true,
+    "DSU_guest_userdata_allocated_bytes": 8589934592
+  },
+  "connection": {
+    "ADB_default_port": 5037,
+    "wireless_target": "192.168.1.82:34085",
+    "temporary_private5038_server_stopped": true,
+    "emulator_5554_untouched": true
+  },
+  "earlier_Android15_trial": {
+    "reason_chosen": "Initial same-major baseline against Android15 vendor/kernel",
+    "AOSP_guest_UI_reached": true,
+    "original_China_boot_return_verified": true,
+    "guest_stability_not_determined": "Ambiguous earlier restart reports; no complete15guestADBdiagnostics were captured"
+  },
+  "evidence_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-android17",
+  "independent_review": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-android17/independent-runtime-review.json"
+}

@@ -1,0 +1,21 @@
+{
+  "source_guide": "https://bluefox-guide.neocities.org/downgrade",
+  "public_folder": "https://mega.nz/folder/FH0FiAob#Z-KiYrb1o4CLwGq7SuGVIA",
+  "node": "YOFTiDSQ",
+  "name": "bluefox_nx1_cn.7z",
+  "bytes": 1372000945,
+  "publisher_sha256": "7d2947e35cab81852b0f20e30b157bd5b9570a4f6cd5117c59be10c0d7b4af16",
+  "node_upload_timestamp": 1767788728,
+  "downloaded": true,
+  "decrypted": true,
+  "verified": true,
+  "download_network": {
+    "scheme": "https",
+    "hostname": "gfs208n235.userstorage.mega.co.nz",
+    "max_workers": 8,
+    "range_bytes": 8388608,
+    "timeout_seconds": 30,
+    "ordinary_attempts_per_range": 3
+  },
+  "actual_sha256": "7d2947e35cab81852b0f20e30b157bd5b9570a4f6cd5117c59be10c0d7b4af16"
+}

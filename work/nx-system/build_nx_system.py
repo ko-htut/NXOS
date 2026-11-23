@@ -1,0 +1,228 @@
+"""Builds the NX1 system image and super with NX baked in, from a GSI system.img.
+
+Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
+
+  * /system/media + /system/product/media/bootanimation.zip   Cute NX boot animation
+  * /system/product/app/NXHome/NXHome.apk                     NX Home (plain system app)
+  * /system/product/overlay/NX1Cutout.apk, NXStatusBar.apk    NX1 cutout + status bar RROs
+  * /system/product/overlay/config/config.xml                 those RROs enabled by default
+  * /system/priv-app/PackageInstaller/PackageInstaller.apk    NX Installer (stale oat removed)
+
+Then the canonical CN20260602 super is rewritten (see ../nx-bootanim-gsi/build_super.py):
+product_a removed, system_a = the new image, every other China partition byte-identical.
+
+Nothing touches a device. Needs e2fsprogs (debugfs, e2fsck, resize2fs).
+usage: python3 -I build_nx_system.py [--gsi PATH] [--out DIR]
+"""
+import argparse
+import hashlib
+import json
+import shutil
+import struct
+import subprocess
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent.parent
+sys.path.insert(0, str(HERE.parent / "nx-bootanim-gsi"))
+import lp  # noqa: E402
+
+E2FS = Path("/opt/homebrew/opt/e2fsprogs/sbin")
+LABEL = b"u:object_r:system_file:s0\0"
+SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
+
+INPUTS = {
+    "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
+    "nx_home": ROOT / "outputs/NX-Home-0.14.0-arm64.apk",
+    "nx_installer": ROOT / "outputs/NX-Installer.apk",
+    "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
+    "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
+}
+
+OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
+<!-- NX1: enable the NX overlays by default, also after a factory reset. -->
+<config>
+    <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
+    <overlay package="dev.nx1.overlay.systemui" enabled="true" />
+</config>
+"""
+
+
+def sha(path):
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def run(*args, ok=(0,)):
+    proc = subprocess.run([str(a) for a in args], capture_output=True, text=True)
+    if proc.returncode not in ok:
+        raise SystemExit(f"{args[0]} failed ({proc.returncode}): {proc.stderr[-800:]}")
+    return proc.stdout
+
+
+def debugfs(image, script_lines, work):
+    """Runs a debugfs script from inside [work]; script paths must be relative
+    because debugfs splits its commands on spaces."""
+    script = work / "edit.debugfs"
+    script.write_text("\n".join(script_lines) + "\n")
+    proc = subprocess.run([str(E2FS / "debugfs"), "-w", "-f", "edit.debugfs", str(image)],
+                          capture_output=True, text=True, cwd=work)
+    if proc.returncode != 0:
+        raise SystemExit(f"debugfs failed: {proc.stderr[-800:]}")
+    return proc.stdout + proc.stderr
+
+
+def build_system(gsi, out_dir):
+    work = out_dir / "work"
+    work.mkdir(parents=True, exist_ok=True)
+    image = out_dir / "system-nx.img"
+    shutil.copyfile(gsi, image)
+    size = image.stat().st_size
+    with open(image, "r+b") as f:
+        f.truncate(size + (768 << 20))
+    run(E2FS / "resize2fs", image)
+    run(E2FS / "e2fsck", "-fy", "-E", "unshare_blocks", image, ok=(0, 1))
+
+    (work / "selinux.label").write_bytes(LABEL)
+    label = "selinux.label"
+    config = work / "config.xml"
+    config.write_text(OVERLAY_CONFIG)
+    files = {
+        "/system/media/bootanimation.zip": INPUTS["bootanimation"],
+        "/system/product/media/bootanimation.zip": INPUTS["bootanimation"],
+        "/system/product/app/NXHome/NXHome.apk": INPUTS["nx_home"],
+        "/system/product/overlay/NX1Cutout.apk": INPUTS["rro_cutout"],
+        "/system/product/overlay/NXStatusBar.apk": INPUTS["rro_statusbar"],
+        "/system/product/overlay/config/config.xml": config,
+        "/system/priv-app/PackageInstaller/PackageInstaller.apk": INPUTS["nx_installer"],
+    }
+    dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config"]
+
+    lines = []
+    # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.
+    for stale in ("oat/arm64/PackageInstaller.odex", "oat/arm64/PackageInstaller.vdex"):
+        lines.append(f"rm /system/priv-app/PackageInstaller/{stale}")
+    lines += ["rmdir /system/priv-app/PackageInstaller/oat/arm64", "rmdir /system/priv-app/PackageInstaller/oat"]
+    for path, src in files.items():
+        lines.append(f"rm {path}")  # harmless "not found" for new files
+    for d in dirs:
+        lines += [f"mkdir {d}", f"set_inode_field {d} mode 040755", f"set_inode_field {d} uid 0",
+                  f"set_inode_field {d} gid 0", f"ea_set -f {label} {d} security.selinux"]
+    staged = {}
+    for index, (path, src) in enumerate(files.items()):
+        local = f"in{index}.bin"
+        shutil.copyfile(src, work / local)
+        staged[path] = local
+    for path, src in files.items():
+        parent, name = path.rsplit("/", 1)
+        lines += [f"cd {parent}", f"write {staged[path]} {name}", f"set_inode_field {path} mode 0100644",
+                  f"set_inode_field {path} uid 0", f"set_inode_field {path} gid 0",
+                  f"ea_set -f {label} {path} security.selinux", "cd /"]
+    debugfs(image, lines, work)
+
+    run(E2FS / "e2fsck", "-fy", image, ok=(0, 1))
+    run(E2FS / "resize2fs", "-M", image)
+    blocks = int(next(l.split()[-1] for l in run(E2FS / "dumpe2fs", "-h", image).splitlines()
+                      if l.startswith("Block count")))
+    with open(image, "r+b") as f:
+        f.truncate(blocks * 4096)
+    run(E2FS / "e2fsck", "-fn", image)
+
+    # Verify every injected file byte-for-byte, its owner, mode and label.
+    checked = {}
+    for path, src in files.items():
+        dump = work / "check.bin"
+        dump.unlink(missing_ok=True)
+        subprocess.run([str(E2FS / "debugfs"), "-R", f"dump {path} check.bin", str(image)],
+                       capture_output=True, cwd=work, check=True)
+        assert sha(dump) == sha(src), path
+        stat = run(E2FS / "debugfs", "-R", f"stat {path}", image)
+        assert "Mode:  0644" in stat and "User:     0   Group:     0" in stat, path
+        assert "system_file" in run(E2FS / "debugfs", "-R", f"ea_list {path}", image), path
+        checked[path] = sha(src)
+    oat = run(E2FS / "debugfs", "-R", "ls /system/priv-app/PackageInstaller", image)
+    assert "oat" not in oat, "stale PackageInstaller oat still present"
+    return image, checked
+
+
+BLK = 4096
+CHUNK = 4096 * BLK
+
+
+def build_super(system, out):
+    """Same layout rule as ../nx-bootanim-gsi/build_super.py, parameterised."""
+    sysdata = system.stat().st_size
+    with SUPER.open("rb") as f:
+        geom = lp.read_geometry(f)
+        md = lp.read_metadata(f, geom, 0)
+        f.seek(0)
+        head = bytearray(f.read(lp.metadata_offset(geom, 0, backup=True) + geom["metadata_max_size"] * geom["slot_count"]))
+    old_end = max(e["target_data"] + e["num_sectors"] for p in md["partitions"] for e in p["extents"])
+    md["partitions"] = [p for p in md["partitions"] if p["name"] != "product_a"]
+    sysp = next(p for p in md["partitions"] if p["name"] == "system_a")
+    start = old_end
+    sysp["extents"] = [dict(num_sectors=sysdata // 512, target_type=0, target_data=start, target_source=0)]
+    new_end = start + sysdata // 512
+    assert new_end * 512 <= md["block_devices"][0]["size"]
+    blob = lp.build_metadata(md, geom)
+    for s in range(geom["slot_count"]):
+        for backup in (False, True):
+            off = lp.metadata_offset(geom, s, backup)
+            head[off:off + geom["metadata_max_size"]] = blob + b"\0" * (geom["metadata_max_size"] - len(blob))
+    total = new_end * 512
+    nchunks = -(-total // CHUNK)
+    h = hashlib.sha256()
+    with SUPER.open("rb") as src, system.open("rb") as sysf, out.open("wb") as dst:
+        dst.write(struct.pack("<IHHHHIIII", 0xED26FF3A, 1, 0, 28, 12, BLK, total // BLK, nchunks, 0))
+        pos = 0
+        while pos < total:
+            n = min(CHUNK, total - pos)
+            buf, cur = bytearray(), pos
+            while cur < pos + n:
+                if cur < len(head):
+                    take = min(pos + n, len(head)) - cur
+                    buf += head[cur:cur + take]
+                elif cur < start * 512:
+                    take = min(pos + n, start * 512) - cur
+                    src.seek(cur)
+                    buf += src.read(take)
+                else:
+                    take = pos + n - cur
+                    sysf.seek(cur - start * 512)
+                    buf += sysf.read(take)
+                cur += take
+            dst.write(struct.pack("<HHII", 0xCAC1, 0, n // BLK, 12 + n))
+            dst.write(buf)
+            h.update(buf)
+            pos += n
+    return {"expanded_bytes": total, "chunks": nchunks, "expanded_sha256": h.hexdigest(),
+            "system_extent_sectors": [start, sysdata // 512]}
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--gsi", type=Path, default=HERE.parent / "dsu-android17/system.img")
+    ap.add_argument("--out", type=Path, default=HERE / "out")
+    args = ap.parse_args()
+    args.out.mkdir(parents=True, exist_ok=True)
+    for name, path in INPUTS.items():
+        assert path.exists(), f"missing input {name}: {path}"
+    image, checked = build_system(args.gsi, args.out)
+    super_out = args.out / "super-nx-prefix.sparse.img"
+    sup = build_super(image, super_out)
+    receipt = {
+        "gsi": str(args.gsi), "gsi_sha256": sha(args.gsi),
+        "inputs": {k: {"path": str(v), "sha256": sha(v)} for k, v in INPUTS.items()},
+        "system_image": str(image), "system_sha256": sha(image), "system_bytes": image.stat().st_size,
+        "injected_files_verified": checked, "super": str(super_out), **sup,
+    }
+    (args.out / "receipt.json").write_text(json.dumps(receipt, indent=1))
+    print(json.dumps({k: receipt[k] for k in ("system_bytes", "system_sha256", "expanded_bytes", "chunks", "expanded_sha256")}, indent=1))
+
+
+if __name__ == "__main__":
+    main()

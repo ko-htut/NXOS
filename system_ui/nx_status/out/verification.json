@@ -1,0 +1,35 @@
+{
+  "component": "nx-status-sdk-only",
+  "state_checks_passed": 25,
+  "javac": "OpenJDK17.0.20.1",
+  "android_api": 36,
+  "device_operations": false,
+  "apk_built": false,
+  "source_files": [
+    {
+      "file": "src/dev/nx1/status/NxStatusDrawable.java",
+      "bytes": 8684,
+      "sha256": "73443c311e6d5901d6dcfe6b8b35c614ac7b42d8369d019ccc421f634eabb053"
+    },
+    {
+      "file": "src/dev/nx1/status/NxStatusState.java",
+      "bytes": 3790,
+      "sha256": "2b6a5537a51b2f81a9bdc6ccc3bddcd015897599003b6f6a903363089c38257d"
+    },
+    {
+      "file": "tests/dev/nx1/status/NxStatusStateTest.java",
+      "bytes": 3181,
+      "sha256": "4f37c9c19e0c7104e5a995b88fc945ed315f575c0c7e3ab9555c62f36935d5cb"
+    },
+    {
+      "file": "compile.sh",
+      "bytes": 691,
+      "sha256": "f8669c22c66dc01f53ed5afdb2cbde40fd8442b55b6980b175a92ff5b53c0548"
+    },
+    {
+      "file": "README.md",
+      "bytes": 3301,
+      "sha256": "b0a395a56ba54b5d291517e07a0fc78b89f17715a4a8ed16eab5726eceeeb8b5"
+    }
+  ]
+}

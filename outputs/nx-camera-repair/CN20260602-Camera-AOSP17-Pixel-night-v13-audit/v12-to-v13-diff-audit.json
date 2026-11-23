@@ -1,0 +1,23 @@
+{
+  "v12_incremental_OEM_classes": [
+    "com/mediatek/camera/feature/mode/night/NightDevice2Controller$2.smali",
+    "com/mediatek/camera/feature/mode/night/NightDevice2Controller.smali",
+    "com/mediatek/camera/feature/mode/night/NightModeEntry.smali",
+    "com/mediatek/camera/ui/CameraAppUI.smali"
+  ],
+  "only_changed_non_signature_APK_entries": [
+    "classes.dex",
+    "classes2.dex"
+  ],
+  "all_eleven_existing_helper_classes_identical": true,
+  "added_helper_classes": [
+    "dev/nx1/cameraport/NxNightScene.smali"
+  ],
+  "same_six_OEM_native_libraries": true,
+  "same_manifest_resources_assets": true,
+  "same_normal_signer": true,
+  "scope": "Rear camera0 public Camera2 NIGHT scene only, after genuine capability checks; actual HAL result logging without fabricated values",
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

@@ -1,0 +1,21 @@
+{
+  "sources_sha256": {
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/root-helper/dev/nx1/cameraport/NxSdkCompat.java": "5488e93f073c73c35f443c59a32c283840568db9e0346546effd13cfd0003f18",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/video-helper/dev/nx1/cameraport/NxVideoStore.java": "0e56566024de932249e3d1c6134eca5a0f658fdb217cf512e4a958a969e1b22e",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/oem-engine-helper/dev/nx1/cameraport/NxOemEngines.java": "cdc1f800de0fe8c1494945699f8689a47db24e3e02ab1bb902b83dcc8def7f6a",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/thermal-helper/dev/nx1/cameraport/NxThermalThrottle.java": "2752e5ca7b623d2c708d1adb1129454b8e3cf9a8d4be0ee24af6ad43370e1571",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/thermal-helper/dev/nx1/cameraport/NxThermalPolicy.java": "a2d3f5c2f6f787c1db756c4fad3cf053ecacb4f00f8e40e92d525893ceade9ba",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/night-helper-v16/dev/nx1/cameraport/NxNightScene.java": "d2e573cec613383cfa9755490ab30222afc0892a3b789959eb5cdbc8c4ff0196"
+  },
+  "compile_sdk": 35,
+  "java_source_target": 8,
+  "SDK_lambda_compile_only_stub_sha256": "c8a21e0e653227d1fce74bd547c9e7278e17c016c405aa8e1f6c313b192ade31",
+  "min_api": 23,
+  "dex": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/pixel-night-nozsl-helper-build-v16/dex/classes.dex",
+  "dex_sha256": "c9a96e3445b97f08daf7c12b7d06590d060a5a67f05be98def9bdacaab5da6ca",
+  "dex_bytes": 28220,
+  "compile_only_stub_packaged": false,
+  "phone_IO": false,
+  "emulator_IO": false,
+  "runtime_tested": false
+}

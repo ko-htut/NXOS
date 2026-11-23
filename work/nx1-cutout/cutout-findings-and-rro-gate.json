@@ -1,0 +1,87 @@
+{
+  "schema": "nx1-stock-cutout-and-user-rro-gate-review-v1",
+  "offline_only": true,
+  "scope": "Exact retained China resource extraction and source/actual GSI17 policy inspection only. Root explicitly stopped further global overlay research; no RRO APK built, no keys fetched, no overlays installed/enabled, no phone I/O or launcher code edits by this agent.",
+  "photo": "User photo viewed only; no image edits or copied derivative.",
+  "stock_china_source": {
+    "image": "/Users/minthanhtut/Documents/Codex/2026-11-15/fufishjpsw-x20/work/alternate-rom/ota-local/system_a.logical.img",
+    "logical_image_sha256_previously_verified": "924b0616457dd9e3f62d19749780f73fd212b996d84776413073d6fda93c6473",
+    "framework_apk_sha256": "6671da4deb17473ce51bcc2d2dc465de1f395afc1c33797a34b40dd0b7438e72",
+    "path": "/system/framework/framework-res.apk",
+    "origin_note": "Retained coherent China restoration image, not an independently captured full June2026 factory system.",
+    "geometry_location": "Embedded base framework-res, not the inspected product/vendor framework overlays"
+  },
+  "exact_stock_resources": {
+    "string/config_mainBuiltInDisplayCutout": "M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z",
+    "string/config_mainBuiltInDisplayCutoutRectApproximation": "@string/config_mainBuiltInDisplayCutout",
+    "dimen/status_bar_height_default": "60dp",
+    "dimen/status_bar_height_portrait": "60dp",
+    "dimen/status_bar_height_landscape": "@dimen/status_bar_height_portrait",
+    "bool/config_fillMainBuiltInDisplayCutout": false,
+    "bool/config_maskMainBuiltInDisplayCutout": false
+  },
+  "geometry_interpretation": {
+    "units": "Physical pixels because no @dp marker; top-center origin; physical-to-logical display ratio must be applied when different.",
+    "nominal_native_display": [
+      540,
+      1168
+    ],
+    "at_ratio_1_bounds_px": [
+      160,
+      20,
+      380,
+      58
+    ],
+    "at_ratio_1_safe_top_px": 58,
+    "stock_statusbar_at_240dpi_px": 90,
+    "cutout_safe_top_at_240dpi_dp": 38.666666666666664,
+    "do_not_infer": "Do not derive physical inches from inconsistent xDpi/yDpi or treat 60dp as 60 physical pixels."
+  },
+  "actual_gsi17_target": {
+    "framework_apk_sha256": "07e8eef9f777195fe91bd60b0e699d869bd2033b5efffe02dd0a89a11fe0dd1c",
+    "string/config_mainBuiltInDisplayCutout": "",
+    "dimen/status_bar_height_default": "24dp",
+    "dimen/status_bar_height_portrait": "24dp",
+    "resource_table_overlayable_chunks": 0,
+    "resource_table_overlayable_policy_chunks": 0,
+    "aapt2_dump_overlayable_lines": 0,
+    "audit_file": "gsi17-overlayable-audit.json",
+    "audit_sha256": "92888a7d3030a6d598b6b9c727d220430a4309faecb9fffc818c9340079224a7"
+  },
+  "normal_self_signed_user_rro_gate": {
+    "passed": false,
+    "reason": "Actual target has no overlayable metadata. Android17 IdmapManager gives ordinary data/app overlay PUBLIC policy; idmap2 no-overlayable default allowlist excludes PUBLIC and requires preinstalled partition, matching target signature or configured trusted signature. Setting a targetName cannot create absent public policy. Lower targetSdk does not exempt an ordinary self-signed data/app overlay.",
+    "affected_scope": "Both cutout path and statusbar-height resources; no source-proven public DisplayCutoutEmulation target group available.",
+    "policy_limits": "This rejects the proposed ordinary self-signed installed-RRO route; it does not assert that every possible preinstalled or trusted-signature integration is impossible. No alternative signing/preinstallation route pursued."
+  },
+  "exact_android17_sources": [
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/cmds/idmap2/libidmap2/ResourceMapping.cpp#51",
+      "finding": "No-overlayable default policies include ODM/OEM/SYSTEM/VENDOR/PRODUCT/SIGNATURE/CONFIG_SIGNATURE; PUBLIC excluded."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/services/core/java/com/android/server/om/IdmapManager.java#256",
+      "finding": "Policy enforcement for Q+; preQ exception only preinstalled/platform-signed, ordinary user overlay still enforced."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/services/core/java/com/android/server/om/IdmapManager.java#277",
+      "finding": "Fulfilled policies start PUBLIC; trusted signing/partition policies require matching conditions."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/packages/overlays/DisplayCutoutEmulationTallOverlay/AndroidManifest.xml",
+      "finding": "Example targets android with category com.android.internal.display_cutout_emulation and no targetName. It is not proof of a public named target."
+    },
+    {
+      "url": "https://android.googlesource.com/platform/frameworks/base/+/94b4c163b7dfe5ce3607f7bb8456f9573f7de57d/core/java/android/view/CutoutSpecification.java",
+      "finding": "Parser supports density marker and physical-to-logical ratio; physical source path must not be silently converted as dp."
+    }
+  ],
+  "implementation_disposition": "Parent root handles app-only minimum64dp SafeArea fallback while preserving OS-reported real insets/user prefs. Global statusbar/cutout metadata remains unchanged; do not claim a global fix.",
+  "artifacts": {
+    "stock_values": "stock-cutout-resource-blocks.json",
+    "stock_provenance": "stock-resource-provenance.json",
+    "gsi_resources": "GSI17Framework-resources.txt",
+    "actual_overlayable_audit": "gsi17-overlayable-audit.json",
+    "source_manifest": "android17-source/source-provenance.json"
+  }
+}

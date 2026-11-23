@@ -1,0 +1,24 @@
+{
+  "time": 1794838994.7122922,
+  "purpose": "Return to existing Android17 DSU with existing NX Home/data, single boot only; no reinstall/wipe",
+  "before": {
+    "rc": 0,
+    "out": "installed\ndisabled",
+    "err": ""
+  },
+  "enable": {
+    "rc": 0,
+    "out": "Live image install successfully enabled.",
+    "err": ""
+  },
+  "enabled_status": {
+    "rc": 0,
+    "out": "installed\nenabled",
+    "err": ""
+  },
+  "reboot": {
+    "rc": 0,
+    "out": "",
+    "err": ""
+  }
+}

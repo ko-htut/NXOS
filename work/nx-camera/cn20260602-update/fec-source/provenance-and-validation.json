@@ -1,0 +1,139 @@
+{
+  "date_utc": "2026-11-16T13:51:08.332735+00:00",
+  "repositories": {
+    "external/fec": {
+      "commit": "90857deb7973c0ca24c79b9c1809fc9667f32c4f",
+      "commit_source": "https://android.googlesource.com/platform/external/fec/+/refs/heads/main?format=JSON",
+      "files": [
+        {
+          "path": "encode_rs_char.c",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/encode_rs_char.c?format=TEXT",
+          "bytes": 325,
+          "sha256": "0cf2ec1ebe4dd24d9ab9ffd7e19494e19a083548e5b8ebcee8053ddd9b0b7d23",
+          "matches_retained_file": true
+        },
+        {
+          "path": "encode_rs.h",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/encode_rs.h?format=TEXT",
+          "bytes": 2345,
+          "sha256": "43caffd40d680aabae009a38e9596f8574393bee5cdd8b79b4d8ed08244fc513",
+          "matches_retained_file": true
+        },
+        {
+          "path": "init_rs_char.c",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/init_rs_char.c?format=TEXT",
+          "bytes": 848,
+          "sha256": "199dc03b24679690ca4a910249d92a72c8b2f5b2ad7115f471e10ebebe20d323",
+          "matches_retained_file": true
+        },
+        {
+          "path": "init_rs.h",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/init_rs.h?format=TEXT",
+          "bytes": 2704,
+          "sha256": "0b6afe502a70809f8740809b51f1a8199fa9af6aa0dd254d1ccf74b6de24c70d",
+          "matches_retained_file": true
+        },
+        {
+          "path": "char.h",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/char.h?format=TEXT",
+          "bytes": 538,
+          "sha256": "cbdbbd731d0cfb29f9cc8c792ec1aeed4c49e42157da25c29181a681fa1c5ffb",
+          "matches_retained_file": true
+        },
+        {
+          "path": "rs-common.h",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/rs-common.h?format=TEXT",
+          "bytes": 935,
+          "sha256": "3a4ab1aed255919523e0198003731476b002f8586d63a704f5a8bd2a62444388",
+          "matches_retained_file": true
+        },
+        {
+          "path": "fec.h",
+          "url": "https://android.googlesource.com/platform/external/fec/+/90857deb7973c0ca24c79b9c1809fc9667f32c4f/fec.h?format=TEXT",
+          "bytes": 13163,
+          "sha256": "169636d96b9b4420fe7b5331c0a12278fed079e86c40f344c5529d20331b8a1b",
+          "matches_retained_file": true
+        }
+      ]
+    },
+    "system/update_engine": {
+      "commit": "dc84c2552b2d4cf00d2a843cb1c091d99d0499f1",
+      "commit_source": "https://android.googlesource.com/platform/system/update_engine/+/refs/heads/main?format=JSON",
+      "files": [
+        {
+          "path": "payload_consumer/verity_writer_android.cc",
+          "url": "https://android.googlesource.com/platform/system/update_engine/+/dc84c2552b2d4cf00d2a843cb1c091d99d0499f1/payload_consumer/verity_writer_android.cc?format=TEXT",
+          "bytes": 17202,
+          "sha256": "84e0aa9e0ea9d15542158cc59b90bdda60d6bdd559888c645e88a52daaad7ced",
+          "matches_retained_file": true
+        }
+      ]
+    },
+    "system/extras": {
+      "commit": "fc2494a2abd7ab21774d03deb09c1362bbb0bba8",
+      "commit_source": "https://android.googlesource.com/platform/system/extras/+/refs/heads/main?format=JSON",
+      "files": [
+        {
+          "path": "libfec/include/fec/ecc.h",
+          "url": "https://android.googlesource.com/platform/system/extras/+/fc2494a2abd7ab21774d03deb09c1362bbb0bba8/libfec/include/fec/ecc.h?format=TEXT",
+          "bytes": 2083,
+          "sha256": "d8399dae0307f64e88491194c5c47c0772ea14c72e31ea3e3f04aebc01d79cd3",
+          "matches_retained_file": true
+        }
+      ]
+    }
+  },
+  "local_helper": {
+    "generate_fec.c": {
+      "bytes": 4077,
+      "sha256": "2e54825b4e45d366d0f1adfdf3ca097e300828e9b423a22a4f8cb34cea0871df"
+    },
+    "generate_fec": {
+      "bytes": 34912,
+      "sha256": "8bdd9ddaa798f3c53103c54e7bd74c6c9369919a2a91499fa97ada2d5110fb4d"
+    }
+  },
+  "validation": {
+    "reference_image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/source/vendor.img",
+    "reference_image_sha256": "836490f35674b5f76ea2553f27d3584b336225a17c6b857529adaec1117d10e1",
+    "data_offset": 0,
+    "data_size": 284729344,
+    "block_size": 4096,
+    "roots": 2,
+    "fec_offset": 284729344,
+    "fec_bytes": 2252800,
+    "rounds": 275,
+    "generated_sha256": "891736de0b79f525e987cefa6d88be12b206183828c92587147ff7a9245141fa",
+    "reference_sha256": "891736de0b79f525e987cefa6d88be12b206183828c92587147ff7a9245141fa",
+    "byte_for_byte_match": true,
+    "geometry_source": "Existing July vendor AVB hashtree descriptor via pinned avbtool-reference.py info_image"
+  },
+  "build_command": [
+    "clang",
+    "-O3",
+    "-Wall",
+    "-Wextra",
+    "-std=c11",
+    "generate_fec.c",
+    "encode_rs_char.c",
+    "init_rs_char.c",
+    "-o",
+    "generate_fec"
+  ],
+  "helper_contract": {
+    "arguments": [
+      "input_image",
+      "data_offset",
+      "data_size",
+      "block_size",
+      "roots",
+      "output_fec"
+    ],
+    "output": "Standalone contiguous FEC parity bytes only",
+    "input_access": "read-only mmap",
+    "output_exclusive_create": true,
+    "supported_block_size": 4096,
+    "image_writes": false,
+    "phone_IO": false
+  }
+}

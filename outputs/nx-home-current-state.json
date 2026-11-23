@@ -1,0 +1,137 @@
+{
+  "updated_at_utc": "2026-11-16T11:10:35.800570+00:00",
+  "app": "NX Home",
+  "version": "0.4.1+7",
+  "package": "dev.nx1.home",
+  "phone_serial": "TLF2608A000083",
+  "phone_OS": "Android17CP3A.260905.010 temporaryDSU",
+  "project": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/nx_home",
+  "APK": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX-Home-0.4.1-arm64.apk",
+  "APK_bytes": 16614490,
+  "APK_SHA256": "28f23153dc91df2206a4b7805927a64f99b7f8408c3acb218d8d682531cb6f20",
+  "SDK": "FVM Flutter stable3.41.5",
+  "installed_on_phone": true,
+  "default_HOME": "dev.nx1.home/.MainActivity",
+  "design": {
+    "theme": "Light",
+    "added_icon_frames": false,
+    "home_columns": "3or4 (user selectable; existing preference preserved)",
+    "drawer_columns": 4,
+    "dock": "Three configurable slots and All apps",
+    "system_navigation_mode": 2,
+    "gesture_bar_enabled": true,
+    "font_scale_and_display_density_changed": false,
+    "launcher_top_minimum_dp": 64,
+    "icon_style": "Custom cute NX pastel vector icons; no enclosing icon frame",
+    "installed_app_category_icons": 11,
+    "unknown_app_icon": "Sprout character with stable package-derived pastel colour",
+    "native_launcher_icon": "NX sprout adaptive icon",
+    "home_widgets": "Cute NX mint clock/date/sprout, lavenderWiFi, peachbattery; responsive tolargertext",
+    "clock_update": "At each minute boundary; immediate on resume",
+    "lock_screen": "Matching mint sprout wallpaper via LOCK-only supported API",
+    "after_unlock": "340ms NX Home reveal, reduced-motion aware; native SystemUI unlock retained"
+  },
+  "verification": {
+    "flutter_analyze": "No issues",
+    "widget_tests": 17,
+    "unit_coverage": [
+      "exact component launch",
+      "local search/keyboard",
+      "empty home persistence",
+      "favourite add/remove persistence",
+      "Home event resets drawer/search",
+      "1.5x text/full16favourites",
+      "cutout fallback64 and real inset90 without double padding"
+    ],
+    "live_search_Settings_launch": true,
+    "live_swipe_Home": true,
+    "live_edge_Back": true,
+    "system_Recents_available": true,
+    "cold_process_relaunch_retains_layout": true,
+    "notch_header_pixel_bounds": [
+      {
+        "content-desc": "NX HOME",
+        "bounds": "[84,137][171,158]"
+      },
+      {
+        "content-desc": "Customize home",
+        "bounds": "[438,111][510,183]"
+      }
+    ],
+    "physical_notch_user_confirmation": "User confirmed the notch no longer covers the NX HOME label/settings control",
+    "live_current_version": "0.4.1",
+    "live_all_apps_count": 11,
+    "live_custom_icons_home_drawer_dock": true,
+    "icon_review": "Independent code review approved painter bounds, category mapping,48dp/40dp readability, semantics actions and redraw behavior; actual phone screenshots inspected",
+    "icon_tests": [
+      "All11installedappcategories",
+      "Packageidentitydespitemisleadinglabels",
+      "Stablefallbackacrosslabel/orderchanges",
+      "All12kindsat32/40/42/48dp",
+      "Home/dock/drawericonintegration",
+      "Unicodefilterand1.5xkeyboardlayout",
+      "SemantictapandlongPressactions"
+    ],
+    "live_clock_card_launch": true,
+    "live_wifi_card_launch": true,
+    "home_widget_tests": [
+      "midnight/month date and time updates",
+      "battery8/unknown/0, Wi-Fi states",
+      "Clock and Wi-Fi accessible actions and tap targets",
+      "single-line time at1x/1.5x text",
+      "installed Clock/Wi-Fi integration",
+      "dock remains fixed while scrolling"
+    ],
+    "small_card_text_contrast": "Above5:1 against each pastel card background",
+    "large_text_single_line_clock": true,
+    "clock_minute_and_resume_regression": true,
+    "cute_startup_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/phone-verification.json",
+    "live_lock_wallpaper_home_id_preserved": true,
+    "live_USER_PRESENT_home_reveal": true
+  },
+  "scope": {
+    "stock_Launcher3_kept_enabled": true,
+    "stock_China_OS_not_replaced": true,
+    "no_internet_or_contacts_permission": true,
+    "global_cutout_configuration_not_modified": false,
+    "app_safe_area_fix_only": false
+  },
+  "evidence_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher-adaptation",
+  "status": "installed and verified",
+  "artifacts": {
+    "home_screenshot": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/phone-home.png",
+    "drawer_screenshot": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-home-cute-app-drawer.png",
+    "lockscreen_screenshot": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/phone-lockscreen.png",
+    "unlock_video": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-cute-startup/phone-unlock.mp4"
+  },
+  "completed_at_utc": "2026-11-16T08:51:08.939758+00:00",
+  "next_requested_task": "Boot-animation asset prepared; live installation blocked by protected OS paths; see startup verification",
+  "systemwide_theme": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-global-status/current-state.json",
+  "firmware_base_update": {
+    "stock_build": "T69_S39_BLUEFOX_NX1_20260602",
+    "vendor_fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+    "camera_back_and_front_pass": true,
+    "existing_DSU_and_NX_layout_retained": true,
+    "verification_report": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-Result.json"
+  },
+  "china_camera_aosp_port": {
+    "status": "complete",
+    "package": "com.mediatek.camera",
+    "revision": "original-engines-v9",
+    "dock_slot": 3,
+    "dock_component": "com.mediatek.camera/com.mediatek.camera.CameraLauncher",
+    "both_lens_photo_video_pass": true,
+    "result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json",
+    "base_compat_revision": "photo-video-v7",
+    "beauty_production_activated": false,
+    "night_restored": false
+  },
+  "china_camera_original_engines": {
+    "revision": "original-engines-v9",
+    "native_libraries_copied": 6,
+    "beauty": "Factory CuteFace processing + JPEG capture PASS; Demo activation only",
+    "photo_video_both_lenses": "PASS",
+    "night": "Not restored",
+    "result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json"
+  }
+}

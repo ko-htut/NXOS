@@ -1,0 +1,49 @@
+{
+  "schema": "nx.cn-bingcoo-license-image-search.v1",
+  "read_only": true,
+  "phone_io": false,
+  "key_contents_emitted": false,
+  "elapsed_seconds": 1.98,
+  "partitions": [
+    {
+      "partition": "system",
+      "image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system.img",
+      "directory_count": 174,
+      "entries": 3604,
+      "matching_metadata_names": [],
+      "configuration_files_scanned": 165,
+      "configuration_reference_hits": [],
+      "errors": []
+    },
+    {
+      "partition": "system_ext",
+      "image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/system_ext.img",
+      "directory_count": 250,
+      "entries": 1144,
+      "matching_metadata_names": [],
+      "configuration_files_scanned": 74,
+      "configuration_reference_hits": [],
+      "errors": []
+    },
+    {
+      "partition": "product",
+      "image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/product.img",
+      "directory_count": 54,
+      "entries": 333,
+      "matching_metadata_names": [],
+      "configuration_files_scanned": 12,
+      "configuration_reference_hits": [],
+      "errors": []
+    },
+    {
+      "partition": "vendor",
+      "image": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/cn20260602-rebuild/CN_20260325_to_20260602/vendor.img",
+      "directory_count": 70,
+      "entries": 2311,
+      "matching_metadata_names": [],
+      "configuration_files_scanned": 419,
+      "configuration_reference_hits": [],
+      "errors": []
+    }
+  ]
+}

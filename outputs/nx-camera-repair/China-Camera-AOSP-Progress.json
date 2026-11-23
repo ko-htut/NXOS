@@ -1,0 +1,109 @@
+{
+  "updated_unix": 1794847213.919264,
+  "request": "Use China CN20260602 Camera within AOSP 17 with both Photo and Video",
+  "original_camera_app_preserved": true,
+  "original_ChinaAPK_normal_install": "Success",
+  "normal_launch": "BlockedbyobsoleteWRITE_EXTERNAL_STORAGEandprivilegedWRITE_MEDIA_STORAGEchecks",
+  "new_system_privileges_granted": false,
+  "device_security_policy_changed": false,
+  "ROM_data_reset": false,
+  "hardware_camera_repair_already_complete": "Back/frontpreviewandJPEGcapturePASSinChina15andAOSP17",
+  "evidence_dir": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-compatibility",
+  "current_trial": "original-engines-v9",
+  "current_trial_result": "Ordinary Photo/Video both lenses reverified. Genuine factory Beauty/native processing restored in Demo mode only.",
+  "hardware_recheck": {
+    "status": "PASS",
+    "lens": "back",
+    "preview_frames": 24,
+    "jpeg_decoded": true,
+    "boot_id": "53891d0a-06f3-4064-8b39-82b90442cf4c"
+  },
+  "photo_video_runtime_pass": true,
+  "photo_runtime": {
+    "back": {
+      "time": 1794843465.561535,
+      "kind": "photo",
+      "lens": "back",
+      "owned_media_id": 38,
+      "published": true,
+      "row": "Row: 0 _id=38, mime_type=image/jpeg, _size=6776428, is_pending=0, width=3888, height=5184",
+      "bytes": 6776428,
+      "sha256": "b605b6395fb8d8f7a4d4bb2efd7c3c3ccf280d3c9f5f8602a1099ee59f642c15",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mjpeg",
+            "codec_type": "video",
+            "width": 3888,
+            "height": 5184,
+            "r_frame_rate": "25/1",
+            "duration": "0.040000",
+            "nb_read_frames": "1"
+          }
+        ],
+        "format": {
+          "duration": "0.040000",
+          "size": "6776428"
+        }
+      },
+      "decoded_sample_extrema": [
+        39,
+        133
+      ],
+      "decoded_sample_stddev": 18.78567351390422,
+      "media_retained_on_host": false,
+      "pass": true
+    },
+    "front": {
+      "time": 1794843620.0848908,
+      "kind": "photo",
+      "lens": "front",
+      "owned_media_id": 39,
+      "published": true,
+      "row": "Row: 0 _id=39, mime_type=image/jpeg, _size=1733298, is_pending=0, width=1920, height=2560",
+      "bytes": 1733298,
+      "sha256": "2e127c0ed382e1a8539211796205ed12823cbc63987ac34abf955a1de563954b",
+      "probe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "mjpeg",
+            "codec_type": "video",
+            "width": 1920,
+            "height": 2560,
+            "r_frame_rate": "25/1",
+            "duration": "0.040000",
+            "nb_read_frames": "1"
+          }
+        ],
+        "format": {
+          "duration": "0.040000",
+          "size": "1733298"
+        }
+      },
+      "decoded_sample_extrema": [
+        28,
+        255
+      ],
+      "decoded_sample_stddev": 48.121077807342154,
+      "media_retained_on_host": false,
+      "pass": true
+    }
+  },
+  "video_runtime": {
+    "back": "1080p H264/AAC PASS",
+    "front": "720p H264/AAC PASS",
+    "pause_resume": "PASS",
+    "background_auto_stop": "PASS"
+  },
+  "status": "complete",
+  "result_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Camera-AOSP17-Result.json",
+  "result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Camera-AOSP17-Result.json",
+  "scope_completed": "China CN20260602 Camera adapted for ordinary public SDK use on the current AOSP17 guest, Photo and Video.",
+  "engine_copy_result": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/nx-camera-repair/China-Processing-Engine-Copy-Result.json",
+  "production_beauty_activation": false,
+  "night_restored": false
+}

@@ -1,0 +1,19 @@
+{
+  "system_file": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/dsu-trial/system.img",
+  "source_avbtool_sha256": "e5a664a38db623da00f080219bc0ee60a640a9dc4a872803616fae4938ac749b",
+  "AVB_self_signature_verified": true,
+  "algorithm": "SHA256_RSA4096",
+  "public_key_sha256": "e53f344beb2646b49651ea8dd336dbe75117183e96ef34beed4b367a4a0ae925",
+  "public_key_sha1": "1ffb1af796b18ebf40d18faed213f686720f73f2",
+  "properties": {
+    "com.android.build.system.os_version": "15",
+    "com.android.build.system.fingerprint": "Android/aosp_arm64/generic_arm64:15/BP1A.250405.005.C1/13151952:user/release-keys",
+    "com.android.build.system.security_patch": "2025-04-05"
+  },
+  "flags": 0,
+  "rollback_index": 1743811200,
+  "full_filesystem_hashtree_recomputed": false,
+  "published_ZIP_trust_established_by_root": true,
+  "phone_IO": false,
+  "offline_only": true
+}

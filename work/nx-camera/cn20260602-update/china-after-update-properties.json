@@ -1,0 +1,16 @@
+{
+  "ro.serialno": "TLF2608A000083",
+  "ro.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "ro.vendor.build.fingerprint": "BLUEFOX/BLUEFOX_NX1/BLUEFOX_NX1:15/AP3A.240905.015.A2/2025_20260602:user/release-keys",
+  "ro.build.display.id": "T69_S39_BLUEFOX_NX1_20260602",
+  "ro.build.version.sdk": "35",
+  "ro.build.version.incremental": "2025_20260602",
+  "ro.build.version.security_patch": "2025-10-05",
+  "ro.fota.version": "T69_S39_BLUEFOX_NX1_20260602_20260602-1937",
+  "sys.boot_completed": "1",
+  "ro.boot.slot_suffix": "_a",
+  "ro.boot.verifiedbootstate": "orange",
+  "ro.boot.vbmeta.digest": "47c41375c050df934781623951c47eb3d013c715c59e135fccc7c819f2c66eb2",
+  "boot_id": "9a6ecaea-52df-4d76-997c-2ad5b132d03b",
+  "gsi_status": "installed\ndisabled"
+}

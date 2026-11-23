@@ -1,0 +1,48 @@
+{
+  "checked_at_utc": "2026-11-16T07:19:28.310336+00:00",
+  "device_serial": "TLF2608A000083",
+  "Android": "17 / CP3A.260905.010",
+  "launcher": "com.android.launcher3/.uioverrides.QuickstepLauncher",
+  "launcher_version": 17,
+  "feasible": true,
+  "runtime_UI_observed": {
+    "Home_settings": [
+      "Notification dots",
+      "Add app icons to home screen"
+    ],
+    "Home_style": [
+      "Wallpapers",
+      "Colors",
+      "Color contrast",
+      "Icons",
+      "Layout"
+    ],
+    "current_icon_shape": "Circle",
+    "current_grid": "5x5",
+    "lock_screen_options": [
+      "Clock",
+      "Notifications on lock screen",
+      "More lock screen settings"
+    ]
+  },
+  "custom_UI_route": {
+    "normal_custom_HOME_APK": "Can implement a custom desktop/app drawer/dock/search/widgets through normal launcher app APIs and default-HOME selection",
+    "requires_OS_flash_for_normal_home_APK": false,
+    "stock_Recents_should_remain_enabled": true,
+    "full_custom_recents_or_gesture_integration": "Requires system integration beyond an ordinary HOME launcher APK",
+    "status_bar_and_quick_settings": "SystemUI features, separate from Home launcher"
+  },
+  "changes_applied": {
+    "wallpaper": false,
+    "theme": false,
+    "grid": false,
+    "default_launcher": false,
+    "APK_installation": false,
+    "OS_reboot_or_flash": false
+  },
+  "sources": [
+    "https://developer.android.com/reference/android/app/role/RoleManager#ROLE_HOME",
+    "https://android.googlesource.com/platform/packages/apps/Launcher3/+/c612e6ece389f21c40f8cb9cd9a4b44239f00009/"
+  ],
+  "evidence_directory": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/launcher-customization"
+}

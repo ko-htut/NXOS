@@ -1,0 +1,10 @@
+{
+  "serial": "TLF2608A000083",
+  "build": "CP3A.260905.010",
+  "boot_id": "8f864655-7dc4-4767-a144-b9af8ee0adbd",
+  "pid": "1846",
+  "feature": "1",
+  "blacklist": "rotate,headset,wifi,mobile,stacked_mobile",
+  "systemui_apk": "package:/data/app/~~KEHQczc_F0BOwFMKAFNHYQ==/com.android.systemui-idTnTzD7alnCH7C6S7QVOQ==/base.apk",
+  "overlay_apk_sha256": "7486224b17c7d28dbd4444a026c67e5ee02dbc473237556bd29d5fd2cd01e6a1"
+}

@@ -1,0 +1,11 @@
+{
+  "time": 1794846877.065017,
+  "active": "\n[\n(Camera ID: 0, Cost: 100, PID: 7225, Score: 0, State: 2User Id: 0, Client Package Name: com.mediatek.camera, Conflicting Client Devices: {2, })\n]\n",
+  "mode": "Photo",
+  "lens": "back",
+  "before": "Row: 0 _id=33, _size=6779805, is_pending=0, width=3888, height=5184\nRow: 1 _id=34, _size=1632004, is_pending=0, width=1920, height=2560\nRow: 2 _id=38, _size=6776428, is_pending=0, width=3888, height=5184\nRow: 3 _id=39, _size=1733298, is_pending=0, width=1920, height=2560\nRow: 4 _id=41, _size=899657, is_pending=0, width=1920, height=2560",
+  "after": "Row: 0 _id=33, _size=6779805, is_pending=0, width=3888, height=5184\nRow: 1 _id=34, _size=1632004, is_pending=0, width=1920, height=2560\nRow: 2 _id=38, _size=6776428, is_pending=0, width=3888, height=5184\nRow: 3 _id=39, _size=1733298, is_pending=0, width=1920, height=2560\nRow: 4 _id=41, _size=899657, is_pending=0, width=1920, height=2560\nRow: 5 _id=42, _size=6212828, is_pending=0, width=3888, height=5184",
+  "new_ids": [
+    "42"
+  ]
+}

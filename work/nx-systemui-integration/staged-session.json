@@ -1,0 +1,56 @@
+{
+  "utc": "2026-11-16T09:48:48.869078+00:00",
+  "apk": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/outputs/NX-SystemUI-CP3A-Combined-0.1.2.apk",
+  "sha256": "b9a7e6f3b64abe5605d4254f09199aa3753a7e853ccddaad32fbfb6c3417660d",
+  "remote": "/data/local/tmp/nx-systemui-combined-0.1.2.apk",
+  "prior_feature_flag": "null",
+  "feature_flag_at_first_boot": 0,
+  "commands": [
+    {
+      "args": [
+        "install-create",
+        "--user",
+        "0",
+        "-r",
+        "--staged",
+        "--enable-rollback",
+        "0",
+        "-S",
+        "43578737"
+      ],
+      "rc": 0,
+      "stdout": "Success: created install session [1109495131]",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "install-write",
+        "-S",
+        "43578737",
+        "1109495131",
+        "base.apk",
+        "/data/local/tmp/nx-systemui-combined-0.1.2.apk"
+      ],
+      "rc": 0,
+      "stdout": "Success: streamed 43578737 bytes",
+      "stderr": ""
+    },
+    {
+      "args": [
+        "install-commit",
+        "1109495131"
+      ],
+      "rc": 0,
+      "stdout": "Success. Reboot device to apply staged session",
+      "stderr": ""
+    }
+  ],
+  "rebooted": true,
+  "session_id": 1109495131,
+  "commit_returned_success": true,
+  "active_install_dump": "Active install sessions:\n  Active Session 1109495131:\n    userId=0 mOriginalInstallerUid=2000 mOriginalInstallerPackageName=com.android.shell \n    installerPackageName=com.android.shell installInitiatingPackageName=com.android.shell \n    installOriginatingPackageName=null mInstallerUid=2000 createdMillis=1794822528520 updatedMillis=1794822528999 \n    committedMillis=1794822528868 stageDir=/data/app-staging/session_1109495131 stageCid=null \n    mode=1 installFlags=0x440032 installLocation=1 installReason=0 installScenario=0 sizeBytes=43578737 \n    appPackageName=null appIcon=false appLabel=null originatingUri=null originatingUid=-1 referrerUri=null \n    abiOverride=null volumeUuid=null mPermissionStates={} packageSource=1 whitelistedRestrictedPermissions=null \n    autoRevokePermissions=3 installerPackageName=null isMultiPackage=false isStaged=true forceQueryable=false \n    requireUserAction=UNSPECIFIED requiredInstalledVersionCode=-1 dataLoaderParams=null rollbackDataPolicy=0 \n    rollbackLifetimeMillis=0 rollbackImpactLevel=0 applicationEnabledSettingPersistent=false \n    developmentInstallFlags=0x0 unarchiveId=-1 dexoptCompilerFilter=null forceVerification=false \n    isAutoInstallDependenciesEnabled=true extensionParams=null \n    mClientProgress=1.0 mProgress=0.90000004 mCommitted=true mPreapprovalRequested=false mSealed=true \n    mPermissionsManuallyAccepted=false mStageDirInUse=false mDestroyed=false mFds=0 mBridges=0 mFinalStatus=0 \n    mFinalMessage=null params.isMultiPackage=false params.isStaged=true mParentSessionId=-1 mChildSessionIds=[] \n    mSessionApplied=false mSessionFailed=false mSessionReady=true mSessionErrorCode=0 mSessionErrorMessage= \n    mPreapprovalDetails=null mInitialVerificationPolicy=0 mCurrentVerificationPolicy=0 \n  \n  \nFinalized install sessions:\n  \n",
+  "ready": true,
+  "old_boot_id": "7a881530-88d1-4ba2-8bdc-813e0724fe5c",
+  "one_shot_enable": "Live image install successfully enabled.",
+  "reboot_requested_utc": "2026-11-16T09:51:15.303275+00:00"
+}

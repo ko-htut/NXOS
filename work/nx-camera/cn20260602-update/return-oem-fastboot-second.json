@@ -1,0 +1,7 @@
+{
+  "rc": 0,
+  "timeout": false,
+  "time": 1794838059.072862,
+  "output": "Rebooting into bootloader                          OKAY [  0.001s]\nFinished. Total time: 0.004s\n",
+  "phone_OS_image_writes": false
+}

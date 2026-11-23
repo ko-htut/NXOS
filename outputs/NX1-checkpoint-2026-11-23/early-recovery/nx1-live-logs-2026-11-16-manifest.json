@@ -1,0 +1,111 @@
+{
+  "created_at": "2026-11-16T06:07:53.602271+00:00",
+  "scope": "Additional live ADB/DSU readiness evidence, supplemental to historical 202-file recovery logs archive",
+  "files": [
+    {
+      "path": "work/aosp-readiness/DSU-loader-open.json",
+      "size": 517,
+      "sha256": "6364f570b1e39270e784f6108ecb7c62074bc5c8b9e55f58e32e9281aacb10e4"
+    },
+    {
+      "path": "work/aosp-readiness/DSU-loader-screen-later.png",
+      "size": 90228,
+      "sha256": "9fe40883b0f2140bd1bc9092a112a4151eef39c6e2f44d76fa72a54abbcb9201"
+    },
+    {
+      "path": "work/aosp-readiness/DSU-loader-status.json",
+      "size": 978,
+      "sha256": "99f7a3e67de2976e1ae5736f920920a1efaeffd3f07f528cb5c48efd3417e86d"
+    },
+    {
+      "path": "work/aosp-readiness/USB-transfer-check.json",
+      "size": 367,
+      "sha256": "920f8f1159283f04e9f508e381f7b72934544693455021df41637631b82cee3f"
+    },
+    {
+      "path": "work/aosp-readiness/android-logcat-2026-11-16.txt",
+      "size": 4015314,
+      "sha256": "8b18426fafaf15dc769a231ea5855cb2104cd9b1262ef5ebb4f9fe72991e6e82"
+    },
+    {
+      "path": "work/aosp-readiness/dsu-readonly-details.json",
+      "size": 49868,
+      "sha256": "e4f8dc6b9b9cbe0cb4c77927959ec3c2833d7573d34b0b572d87824421abdf95"
+    },
+    {
+      "path": "work/aosp-readiness/kernel-config.txt",
+      "size": 211095,
+      "sha256": "09e345e5289b5de8d35c85ee53beeb3c0e91d586a161a1c5adf648d499343346"
+    },
+    {
+      "path": "work/aosp-readiness/live-properties.json",
+      "size": 1475,
+      "sha256": "defee3c720886c15a374c16a155df4fb0a98166c3442c2b8a00bb82ffcec560f"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/DSULoader.android15-release.java",
+      "size": 15787,
+      "sha256": "f45f8a8858d6554cdef738dc5c6e79294ff64a881811a257dee04023cf276784"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/Settings.AndroidManifest.android15-release.xml",
+      "size": 287136,
+      "sha256": "79f830779f6d2317dfc97a658d7c1d71ea2b71397bc7b20b6a6a066807ff22ae"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-current-loader-filter-report.json",
+      "size": 20853,
+      "sha256": "7b643e6a8e18e42613fc156a361948d0743421e05293edb2d07778d6e042b43a"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-00.json",
+      "size": 508,
+      "sha256": "0a1970abfceb6bf3962177881b255e6af9d4f43903aac3ba9aef2c1e5b4a2d09"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-01.json",
+      "size": 1567,
+      "sha256": "643538d1e6ce091772d71f5ee7f3dc1b6bf6eecf9eba58b252263e5e4b2b29ac"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-02.json",
+      "size": 1599,
+      "sha256": "d5466d9950d0036170a0b2d0d71934856940cecd399515331de32fd91a2382aa"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-03.json",
+      "size": 1607,
+      "sha256": "e363b642145ff198380e40681e3e521070b70ae3eb10c4b9a338eb6a454feeca"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-04.json",
+      "size": 1587,
+      "sha256": "97439e3a04006da086fd63cc9ccafb7d6f8e6af30e64df1e580a28d22d1d988e"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-05.json",
+      "size": 1611,
+      "sha256": "ae0b61eb52f34659ce5545967f748551046c2a497ec6ce4770145dadf288c3db"
+    },
+    {
+      "path": "work/aosp-readiness/primary-sources/gsi-metadata-06.json",
+      "size": 1627,
+      "sha256": "410cc47372812734694fdfcd10d92030ac95fad4eda3283619a01162cd7d3319"
+    },
+    {
+      "path": "work/aosp-readiness/runtime-readiness.json",
+      "size": 22417,
+      "sha256": "78d02dc51a9afc88e7a865f8ffe00bc85a77a4034e90dbaac17a8e7b7278a003"
+    },
+    {
+      "path": "work/aosp-readiness/wireless-final-readonly-check.json",
+      "size": 920,
+      "sha256": "ecf593d9ebc464e28eabf91096ba13946368a46a881819f197ee5bac7c59f767"
+    },
+    {
+      "path": "outputs/nx1-aosp-readiness-2026-11-16.json",
+      "size": 2424,
+      "sha256": "bc905585e20d6b88b13f9230e8cda9d25889b00aebadf6264f61bd166ae42c91"
+    }
+  ]
+}

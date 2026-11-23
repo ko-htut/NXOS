@@ -1,0 +1,134 @@
+{
+ "source_super": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-camera/cn20260602-update/final-images/super.img",
+ "system_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-bootanim-gsi/system-nx.img",
+ "system_sha256": "ecc01c8a940226b8b16088e96d6012a7fac43f5a414626d1407efb592dca0ca4",
+ "old_system_extent": {
+  "num_sectors": 2413104,
+  "target_type": 0,
+  "target_data": 2048,
+  "target_source": 0
+ },
+ "new_system_extent": {
+  "num_sectors": 3963152,
+  "target_type": 0,
+  "target_data": 4752208,
+  "target_source": 0
+ },
+ "removed": [
+  "product_a"
+ ],
+ "partitions": [
+  [
+   "system_a",
+   1,
+   [
+    {
+     "num_sectors": 3963152,
+     "target_type": 0,
+     "target_data": 4752208,
+     "target_source": 0
+    }
+   ]
+  ],
+  [
+   "vendor_a",
+   1,
+   [
+    {
+     "num_sectors": 563344,
+     "target_type": 0,
+     "target_data": 2415152,
+     "target_source": 0
+    }
+   ]
+  ],
+  [
+   "system_ext_a",
+   1,
+   [
+    {
+     "num_sectors": 1365648,
+     "target_type": 0,
+     "target_data": 3347016,
+     "target_source": 0
+    }
+   ]
+  ],
+  [
+   "odm_dlkm_a",
+   1,
+   [
+    {
+     "num_sectors": 680,
+     "target_type": 0,
+     "target_data": 4712664,
+     "target_source": 0
+    }
+   ]
+  ],
+  [
+   "system_dlkm_a",
+   1,
+   [
+    {
+     "num_sectors": 14056,
+     "target_type": 0,
+     "target_data": 4713344,
+     "target_source": 0
+    }
+   ]
+  ],
+  [
+   "vendor_dlkm_a",
+   1,
+   [
+    {
+     "num_sectors": 24808,
+     "target_type": 0,
+     "target_data": 4727400,
+     "target_source": 0
+    }
+   ]
+  ],
+  [
+   "system_b",
+   2,
+   []
+  ],
+  [
+   "vendor_b",
+   2,
+   []
+  ],
+  [
+   "product_b",
+   2,
+   []
+  ],
+  [
+   "system_ext_b",
+   2,
+   []
+  ],
+  [
+   "odm_dlkm_b",
+   2,
+   []
+  ],
+  [
+   "system_dlkm_b",
+   2,
+   []
+  ],
+  [
+   "vendor_dlkm_b",
+   2,
+   []
+  ]
+ ],
+ "expanded_bytes": 4462264320,
+ "chunks": 266,
+ "expanded_sha256": "5293a87fc9612876a46d2bddebd5fc43b628a14681334739ca7b90e0e170e5c0",
+ "sparse": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-bootanim-gsi/super-nx-prefix.sparse.img",
+ "sparse_bytes": 4462267540
+}

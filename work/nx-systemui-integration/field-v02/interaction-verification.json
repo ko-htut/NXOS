@@ -1,0 +1,13 @@
+{
+  "fallback": {
+    "icon_blacklist": "null",
+    "nx_status_tuner_original": "null",
+    "nx_status_tuner_owned": "null"
+  },
+  "fallback_observation_seconds": 0.69,
+  "pid_before": "1846",
+  "pid_after": "1846",
+  "night_before": "Night mode: no",
+  "night_final": "Night mode: no",
+  "feature_final": "1"
+}

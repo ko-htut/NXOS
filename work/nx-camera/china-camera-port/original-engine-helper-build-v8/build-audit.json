@@ -1,0 +1,16 @@
+{
+  "source_sha256": {
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/root-helper/dev/nx1/cameraport/NxSdkCompat.java": "5488e93f073c73c35f443c59a32c283840568db9e0346546effd13cfd0003f18",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/video-helper/dev/nx1/cameraport/NxVideoStore.java": "0e56566024de932249e3d1c6134eca5a0f658fdb217cf512e4a958a969e1b22e",
+    "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/oem-engine-helper/dev/nx1/cameraport/NxOemEngines.java": "47fe6ce1b4463227369ac9773680ff0b19e52fc15cc4bf5cd9eb566617b56558"
+  },
+  "compile_sdk": 35,
+  "java_source_target": 8,
+  "min_api": 23,
+  "dex": "/Users/minthanhtut/Documents/ChatGPT/New AI Room AOSP/work/nx-camera/china-camera-port/original-engine-helper-build-v8/dex/classes.dex",
+  "dex_sha256": "bd4b2ea11d6f02b4fb6eabbf39200826e20781aeceaa860ec97aaca789804751",
+  "dex_bytes": 17548,
+  "sources_unchanged": true,
+  "phone_IO": false,
+  "APK_built": false
+}
