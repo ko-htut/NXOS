@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX1: layout/settings_homepage_container with the NX header added inside app_bar_container
+     (now vertical). Every stock id and
+     child is unchanged (stock copy: ../../stock-settings_homepage_container.xml). -->
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/prv/res/com.android.settings"
+      android:id="@*com.android.settings:id/settings_homepage_container"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView
+        android:id="@*com.android.settings:id/main_content_scrollable_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="com.android.settings.widget.HomepageAppBarScrollingViewBehavior">
+      <LinearLayout
+          android:orientation="vertical"
+          android:id="@*com.android.settings:id/homepage_container"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="-8dp">
+        <FrameLayout
+            android:id="@*com.android.settings:id/suggestion_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="?android:listPreferredItemPaddingStart"
+            android:layout_marginEnd="?android:listPreferredItemPaddingEnd" />
+        <FrameLayout
+            android:id="@*com.android.settings:id/contextual_cards_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@*com.android.settings:dimen/contextual_card_side_margin"
+            android:layout_marginEnd="@*com.android.settings:dimen/contextual_card_side_margin" />
+        <FrameLayout
+            android:id="@*com.android.settings:id/main_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:animateLayoutChanges="true" />
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@*com.android.settings:id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:touchscreenBlocksFocus="false"
+        android:keyboardNavigationCluster="false"
+        app:elevation="0dp">
+      <LinearLayout
+          android:orientation="vertical"
+          android:id="@*com.android.settings:id/app_bar_container"
+          android:background="?android:colorBackground"
+          android:paddingTop="@*com.android.settings:dimen/search_bar_container_top_padding"
+          android:paddingBottom="@*com.android.settings:dimen/settingslib_expressive_space_extrasmall4"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="?android:listPreferredItemPaddingStart"
+          android:paddingEnd="?android:listPreferredItemPaddingEnd">
+        <!-- NX header: a large "Settings" title (One UI style one-hand reach) with the NX mascot. It sits in
+             app_bar_container (the view Settings pads for the status bar) and stays pinned with the search bar,
+             like stock: scroll flags made the list slide under the status bar and the bar did not return. -->
+        <LinearLayout
+            android:id="@+id/nx_homepage_header"
+            android:orientation="horizontal"
+            android:gravity="bottom"
+            android:paddingTop="2dp"
+            android:paddingBottom="10dp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+          <TextView
+              android:layout_width="0dp"
+              android:layout_height="wrap_content"
+              android:layout_weight="1"
+              android:paddingStart="4dp"
+              android:text="@*com.android.settings:string/settings_label"
+              android:textSize="30sp"
+              android:fontFamily="sans-serif-medium"
+              android:lineSpacingMultiplier="1.15"
+              android:textColor="?android:textColorPrimary" />
+          <ImageView
+              android:layout_width="40dp"
+              android:layout_height="40dp"
+              android:layout_marginBottom="2dp"
+              android:importantForAccessibility="no"
+              android:src="@*com.android.settings:drawable/ic_homepage_device" />
+        </LinearLayout>
+        <include layout="@*com.android.settings:layout/search_bar" />
+      </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>

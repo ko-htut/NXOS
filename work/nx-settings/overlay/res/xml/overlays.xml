@@ -69,4 +69,5 @@
     <!-- /NX-GLYPHS -->
     <item target="dimen/settingslib_preference_corner_radius" value="@dimen/nx_card_radius" />
     <item target="dimen/settingslib_entry_bg_radius" value="@dimen/nx_card_radius" />
+    <item target="layout/settings_homepage_container" value="@layout/settings_homepage_container" />
 </overlay>

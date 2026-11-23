@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+  <androidx.coordinatorlayout.widget.CoordinatorLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/prv/res/com.android.settings"
+      android:id="@*com.android.settings:id/settings_homepage_container"
+      android:layout_width="match_parent"
+      android:layout_height="match_parent">
+    <androidx.core.widget.NestedScrollView
+        android:id="@*com.android.settings:id/main_content_scrollable_container"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="com.android.settings.widget.HomepageAppBarScrollingViewBehavior">
+      <LinearLayout
+          android:orientation="vertical"
+          android:id="@*com.android.settings:id/homepage_container"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:layout_marginTop="-8dp">
+        <FrameLayout
+            android:id="@*com.android.settings:id/suggestion_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="?android:listPreferredItemPaddingStart"
+            android:layout_marginEnd="?android:listPreferredItemPaddingEnd" />
+        <FrameLayout
+            android:id="@*com.android.settings:id/contextual_cards_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@*com.android.settings:dimen/contextual_card_side_margin"
+            android:layout_marginEnd="@*com.android.settings:dimen/contextual_card_side_margin" />
+        <FrameLayout
+            android:id="@*com.android.settings:id/main_content"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:animateLayoutChanges="true" />
+      </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@*com.android.settings:id/app_bar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:touchscreenBlocksFocus="false"
+        android:keyboardNavigationCluster="false"
+        app:elevation="0dp">
+      <LinearLayout
+          android:orientation="horizontal"
+          android:id="@*com.android.settings:id/app_bar_container"
+          android:background="?android:colorBackground"
+          android:paddingTop="@*com.android.settings:dimen/search_bar_container_top_padding"
+          android:paddingBottom="@*com.android.settings:dimen/settingslib_expressive_space_extrasmall4"
+          android:layout_width="match_parent"
+          android:layout_height="wrap_content"
+          android:paddingStart="?android:listPreferredItemPaddingStart"
+          android:paddingEnd="?android:listPreferredItemPaddingEnd">
+        <include layout="@*com.android.settings:layout/search_bar" />
+      </LinearLayout>
+    </com.google.android.material.appbar.AppBarLayout>
+  </androidx.coordinatorlayout.widget.CoordinatorLayout>
