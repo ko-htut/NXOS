@@ -13,6 +13,7 @@ rm /system/product/overlay/NXIdentity.apk
 rm /system/product/overlay/NXShade.apk
 rm /system/app/NXQuickstep/NXQuickstep.apk
 rm /system/product/overlay/NXRecentsProvider.apk
+rm /system/product/etc/sysconfig/nx-component-overrides.xml
 rm /system/build.prop
 rm /system/product/etc/build.prop
 rm /system/system_ext/etc/build.prop
@@ -113,22 +114,29 @@ set_inode_field /system/product/overlay/NXRecentsProvider.apk uid 0
 set_inode_field /system/product/overlay/NXRecentsProvider.apk gid 0
 ea_set -f selinux.label /system/product/overlay/NXRecentsProvider.apk security.selinux
 cd /
+cd /system/product/etc/sysconfig
+write in11.bin nx-component-overrides.xml
+set_inode_field /system/product/etc/sysconfig/nx-component-overrides.xml mode 0100644
+set_inode_field /system/product/etc/sysconfig/nx-component-overrides.xml uid 0
+set_inode_field /system/product/etc/sysconfig/nx-component-overrides.xml gid 0
+ea_set -f selinux.label /system/product/etc/sysconfig/nx-component-overrides.xml security.selinux
+cd /
 cd /system
-write in11.bin build.prop
+write in12.bin build.prop
 set_inode_field /system/build.prop mode 0100600
 set_inode_field /system/build.prop uid 0
 set_inode_field /system/build.prop gid 0
 ea_set -f selinux.label /system/build.prop security.selinux
 cd /
 cd /system/product/etc
-write in12.bin build.prop
+write in13.bin build.prop
 set_inode_field /system/product/etc/build.prop mode 0100600
 set_inode_field /system/product/etc/build.prop uid 0
 set_inode_field /system/product/etc/build.prop gid 0
 ea_set -f selinux.label /system/product/etc/build.prop security.selinux
 cd /
 cd /system/system_ext/etc
-write in13.bin build.prop
+write in14.bin build.prop
 set_inode_field /system/system_ext/etc/build.prop mode 0100600
 set_inode_field /system/system_ext/etc/build.prop uid 0
 set_inode_field /system/system_ext/etc/build.prop gid 0

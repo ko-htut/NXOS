@@ -12,7 +12,9 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
   * /system/app/NXQuickstep/NXQuickstep.apk                   NX Recents provider (platform key; must be preloaded
                                                               for its signature permissions)
   * /system/product/overlay/NXRecentsProvider.apk             points config_recentsComponentName at NX Quickstep;
-                                                              shipped DISABLED (enable with cmd overlay)
+                                                              enabled by default since R4 (2026-11-24)
+  * /system/product/etc/sysconfig/nx-component-overrides.xml  Launcher3's Home activity off: it stays only as
+                                                              the fallback recents engine, out of the Home chooser
   * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
 
 Then the canonical CN20260602 super is rewritten (see ../nx-bootanim-gsi/build_super.py):
@@ -41,7 +43,7 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
-    "nx_home": ROOT / "outputs/NX-Home-0.15.3-arm64.apk",
+    "nx_home": ROOT / "outputs/NX-Home-0.16.0-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
@@ -70,6 +72,10 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.nx1.overlay.systemui" enabled="true" />
     <overlay package="dev.nx1.overlay.framework.identity" enabled="true" />
     <overlay package="dev.nx1.overlay.systemui.shade" enabled="true" />
+    <!-- NX Quickstep is the recents provider and draws the navigation bar; gesture navigation by default. -->
+    <overlay package="dev.nx1.overlay.framework.recents" enabled="true" />
+    <overlay package="com.android.internal.systemui.navbar.gestural" enabled="true" />
+    <overlay package="com.android.internal.systemui.navbar.threebutton" enabled="false" />
 </config>
 """
 
@@ -99,6 +105,17 @@ def debugfs(image, script_lines, work):
     if proc.returncode != 0:
         raise SystemExit(f"debugfs failed: {proc.stderr[-800:]}")
     return proc.stdout + proc.stderr
+
+
+COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
+<!-- NX1: NX Home is the only Home. Launcher3 stays installed as the fallback recents engine
+     (used if dev.nx1.overlay.framework.recents is disabled), but leaves the Home chooser. -->
+<config>
+    <component-override package="com.android.launcher3">
+        <component class="com.android.launcher3.uioverrides.QuickstepLauncher" enabled="false" />
+    </component-override>
+</config>
+"""
 
 
 def mode_of(path):
@@ -140,6 +157,8 @@ def build_system(gsi, out_dir):
     label = "selinux.label"
     config = work / "config.xml"
     config.write_text(OVERLAY_CONFIG)
+    overrides = work / "nx-component-overrides.xml"
+    overrides.write_text(COMPONENT_OVERRIDES)
     files = {
         "/system/media/bootanimation.zip": INPUTS["bootanimation"],
         "/system/product/media/bootanimation.zip": INPUTS["bootanimation"],
@@ -152,6 +171,7 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXShade.apk": INPUTS["rro_shade"],
         "/system/app/NXQuickstep/NXQuickstep.apk": INPUTS["nx_quickstep"],
         "/system/product/overlay/NXRecentsProvider.apk": INPUTS["rro_recents"],
+        "/system/product/etc/sysconfig/nx-component-overrides.xml": overrides,
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep"]

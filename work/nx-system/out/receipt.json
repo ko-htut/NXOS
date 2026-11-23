@@ -7,8 +7,8 @@
    "sha256": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55"
   },
   "nx_home": {
-   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Home-0.15.3-arm64.apk",
-   "sha256": "2bd4ec6a23465bc74193bce2e5f1d18e91b00784bd2e8907ab2f1edffb0d5a75"
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Home-0.16.0-arm64.apk",
+   "sha256": "a47f05882701830d228a434fac2d4be042016c2ce7468c23107dfcea8ed89a37"
   },
   "nx_installer": {
    "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Installer.apk",
@@ -32,7 +32,7 @@
   },
   "nx_quickstep": {
    "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Quickstep.apk",
-   "sha256": "8ba32b3c5483f652d5b19be95f199b6bbabd1c1b5d289e56d109b40ead49dc53"
+   "sha256": "52267903da6cf4b228af5e50402e5d1c0cf1d638f22ca0ce1cde3e295ea298c1"
   },
   "rro_recents": {
    "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-recents/overlay/out/NXRecentsProvider.apk",
@@ -40,30 +40,31 @@
   }
  },
  "system_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/system-nx.img",
- "system_sha256": "9dbf78f10b9278f5f72a981d08631a56e00f7f5ef82c60c87fafe7b7a210f37f",
- "system_bytes": 2047676416,
+ "system_sha256": "fe964d220fd849036cb8aaf87efcd427b7e9256ef4139dd9a9cddf9172f3a5b2",
+ "system_bytes": 2047733760,
  "injected_files_verified": {
   "/system/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
   "/system/product/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
-  "/system/product/app/NXHome/NXHome.apk": "2bd4ec6a23465bc74193bce2e5f1d18e91b00784bd2e8907ab2f1edffb0d5a75",
+  "/system/product/app/NXHome/NXHome.apk": "a47f05882701830d228a434fac2d4be042016c2ce7468c23107dfcea8ed89a37",
   "/system/product/overlay/NX1Cutout.apk": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024",
   "/system/product/overlay/NXStatusBar.apk": "60c13dd8617233e5a63a1c1090286baec80bdba8a03a531d225bb3e9e86e679c",
-  "/system/product/overlay/config/config.xml": "1a11cef48d9bd440f276356fdefe525debe9d57500a9acff7c1d3f6296696df6",
+  "/system/product/overlay/config/config.xml": "c93f095a508b35888ba4e572aecfea5f6716946104e93c1bbba9940ef5888cdb",
   "/system/priv-app/PackageInstaller/PackageInstaller.apk": "2f95d880bd08909d786e515acd9641ef3a8718a74a024db32086d296a5e1f9d6",
   "/system/product/overlay/NXIdentity.apk": "8702af6849935d5d83a02e8cb991f5771752ccab917285ebf0aa3389775b6408",
   "/system/product/overlay/NXShade.apk": "3db73a2bbfdc0d9d615a9b1f33c015a0535a4ef8ea9a32e0ca3409f5fbe7051d",
-  "/system/app/NXQuickstep/NXQuickstep.apk": "8ba32b3c5483f652d5b19be95f199b6bbabd1c1b5d289e56d109b40ead49dc53",
+  "/system/app/NXQuickstep/NXQuickstep.apk": "52267903da6cf4b228af5e50402e5d1c0cf1d638f22ca0ce1cde3e295ea298c1",
   "/system/product/overlay/NXRecentsProvider.apk": "659b1c3be03897844c230cc322316136b4f70a46330d77f74e84f540ebe5a7d8",
+  "/system/product/etc/sysconfig/nx-component-overrides.xml": "4a30ebd2f0cc990642f7beb60be479789ee09e26fa03619604cee7a5e150f906",
   "/system/build.prop": "4413ca511541a97265a3f7b55b7eaf9853bf2266bf974d4ffed430b4debcb44c",
   "/system/product/etc/build.prop": "9989d48960b9043a85634f96aba10085d4c32b0aadf98a3bcf3a6c2d65d6fcca",
   "/system/system_ext/etc/build.prop": "09e42b74b43aa064cf8d3021e95403d4499337f0e85f9e63d83c332522e45249"
  },
  "super": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/super-nx-prefix.sparse.img",
- "expanded_bytes": 4480806912,
+ "expanded_bytes": 4480864256,
  "chunks": 268,
- "expanded_sha256": "ab40371810498546a987dfd8769497278e86a3120e41d1118a2f95aa00d81765",
+ "expanded_sha256": "28887b084cc7d076f623900563d2df1fdc3fc71ffa3a0f089031fb987e37c03d",
  "system_extent_sectors": [
   4752208,
-  3999368
+  3999480
  ]
 }

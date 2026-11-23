@@ -76,3 +76,13 @@ tested with Wi-Fi adb up, and the rollback (`cmd overlay disable` the recents RR
   Now BAL_ALLOW_PERMISSION. Confirmed by hand on NX1: swipe-up Home and swipe-and-hold Recents work (0.4.5).
 - Gesture touch area is 48dp (mandatorySystemGestures) while navigationBars stays 24dp; release rules are
   Pixel-like (fast fling → Home, slow release high up or a short hold → Recents).
+
+## R4 (2026-11-24, flashed)
+
+- The system image carries NX Quickstep 0.6.2 and NX Home 0.16.0. The overlay config enables
+  `dev.nx1.overlay.framework.recents` and gesture navigation by default, so this survives a factory reset.
+- `/system/product/etc/sysconfig/nx-component-overrides.xml` disables Launcher3's QuickstepLauncher.
+  The Home chooser lists only NX Home (and Settings' FallbackHome at priority -1000). Launcher3 stays as the
+  fallback recents engine.
+- Rollback: `adb shell cmd overlay disable dev.nx1.overlay.framework.recents` + reboot (Launcher3 recents). The
+  Launcher3 Home activity stays off unless re-enabled with `pm enable`.

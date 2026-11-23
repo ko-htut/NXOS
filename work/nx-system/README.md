@@ -47,3 +47,9 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
   wallpaper default (NXIdentity 1.1). Rollback: `out/previous-2026-11-24a/super-nx-prefix.sparse.img`.
 - The NX green system color is a runtime setting (`theme_customization_overlay_packages`: preset `FF216B48`,
   `TONAL_SPOT`). After a factory reset Monet derives green from the NX default wallpaper instead.
+
+## R4: NX Recents by default (2026-11-24, flashed)
+
+- super expanded SHA-256 `28887b084cc7d076f623900563d2df1fdc3fc71ffa3a0f089031fb987e37c03d`
+- Adds NX Quickstep (`/system/app/NXQuickstep`), NXRecentsProvider enabled, gesture nav default,
+  and Launcher3's Home activity disabled via `nx-component-overrides.xml`. Rollback: `out/previous-2026-11-24d/`.

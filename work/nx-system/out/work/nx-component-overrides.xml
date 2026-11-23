@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX1: NX Home is the only Home. Launcher3 stays installed as the fallback recents engine
+     (used if dev.nx1.overlay.framework.recents is disabled), but leaves the Home chooser. -->
+<config>
+    <component-override package="com.android.launcher3">
+        <component class="com.android.launcher3.uioverrides.QuickstepLauncher" enabled="false" />
+    </component-override>
+</config>
