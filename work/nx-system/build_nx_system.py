@@ -13,6 +13,8 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               for its signature permissions)
   * /system/product/overlay/NXRecentsProvider.apk             points config_recentsComponentName at NX Quickstep;
                                                               enabled by default since R4 (2026-11-24)
+  * /system/product/overlay/NXSettings.apk                    NX Settings: NX1 entry, regrouped home, NX glyphs and
+                                                              colours, 24dp cards, NX header (../nx-settings)
   * /system/product/etc/sysconfig/nx-component-overrides.xml  Launcher3's Home activity off: it stays only as
                                                               the fallback recents engine, out of the Home chooser
   * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
@@ -51,6 +53,7 @@ INPUTS = {
     "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
     "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
     "rro_recents": HERE.parent / "nx-recents/overlay/out/NXRecentsProvider.apk",
+    "rro_settings": HERE.parent / "nx-settings/overlay/out/NXSettings.apk",
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
@@ -76,6 +79,7 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.nx1.overlay.framework.recents" enabled="true" />
     <overlay package="com.android.internal.systemui.navbar.gestural" enabled="true" />
     <overlay package="com.android.internal.systemui.navbar.threebutton" enabled="false" />
+    <overlay package="dev.nx1.overlay.settings" enabled="true" />
 </config>
 """
 
@@ -171,6 +175,7 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXShade.apk": INPUTS["rro_shade"],
         "/system/app/NXQuickstep/NXQuickstep.apk": INPUTS["nx_quickstep"],
         "/system/product/overlay/NXRecentsProvider.apk": INPUTS["rro_recents"],
+        "/system/product/overlay/NXSettings.apk": INPUTS["rro_settings"],
         "/system/product/etc/sysconfig/nx-component-overrides.xml": overrides,
         **edit_props(image, work),
     }

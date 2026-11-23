@@ -53,3 +53,8 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
 - super expanded SHA-256 `28887b084cc7d076f623900563d2df1fdc3fc71ffa3a0f089031fb987e37c03d`
 - Adds NX Quickstep (`/system/app/NXQuickstep`), NXRecentsProvider enabled, gesture nav default,
   and Launcher3's Home activity disabled via `nx-component-overrides.xml`. Rollback: `out/previous-2026-11-24d/`.
+
+## S5: NX Settings (2026-11-24, flashed)
+
+- super expanded SHA-256 `f5329c61e1a142dfacbc67ca5dc07a6a4f81566dc597614fb0523abd3f4c9ff3`
+- Adds `NXSettings.apk` (enabled by default) and NX Quickstep 0.8.3 (NX1 hub). Rollback: `out/previous-2026-11-24e/`.
