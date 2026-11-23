@@ -9,6 +9,10 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
   * /system/priv-app/PackageInstaller/PackageInstaller.apk    NX Installer (stale oat removed)
   * /system/product/overlay/NXIdentity.apk                    NX icon shape + default home/lock wallpaper RRO
   * /system/product/overlay/NXShade.apk                       NX quick settings / notification corners RRO
+  * /system/app/NXQuickstep/NXQuickstep.apk                   NX Recents provider (platform key; must be preloaded
+                                                              for its signature permissions)
+  * /system/product/overlay/NXRecentsProvider.apk             points config_recentsComponentName at NX Quickstep;
+                                                              shipped DISABLED (enable with cmd overlay)
   * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
 
 Then the canonical CN20260602 super is rewritten (see ../nx-bootanim-gsi/build_super.py):
@@ -43,6 +47,8 @@ INPUTS = {
     "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
     "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
     "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
+    "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
+    "rro_recents": HERE.parent / "nx-recents/overlay/out/NXRecentsProvider.apk",
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
@@ -144,9 +150,11 @@ def build_system(gsi, out_dir):
         "/system/priv-app/PackageInstaller/PackageInstaller.apk": INPUTS["nx_installer"],
         "/system/product/overlay/NXIdentity.apk": INPUTS["rro_identity"],
         "/system/product/overlay/NXShade.apk": INPUTS["rro_shade"],
+        "/system/app/NXQuickstep/NXQuickstep.apk": INPUTS["nx_quickstep"],
+        "/system/product/overlay/NXRecentsProvider.apk": INPUTS["rro_recents"],
         **edit_props(image, work),
     }
-    dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config"]
+    dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep"]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.

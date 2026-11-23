@@ -1,0 +1,3 @@
+<overlay>
+    <item target="string/config_recentsComponentName" value="@string/nx_recents_component" />
+</overlay>

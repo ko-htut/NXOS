@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name" translatable="false">NX Recents provider</string>
+    <!-- Stock: com.android.launcher3/com.android.quickstep.RecentsActivity -->
+    <string name="nx_recents_component" translatable="false">dev.nx1.quickstep/dev.nx1.quickstep.RecentsActivity</string>
+</resources>
