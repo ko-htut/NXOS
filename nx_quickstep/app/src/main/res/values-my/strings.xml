@@ -15,9 +15,24 @@
     <string name="color_wallpaper_summary">နောက်ခံပုံမှ ရွေးထားသော အရောင်များ</string>
     <string name="section_navigation">လမ်းညွှန်</string>
     <string name="nav_mode">စနစ် လမ်းညွှန်ပုံ</string>
-    <string name="nav_gesture">လက်ဟန်: အပေါ်ပွတ်လျှင် ပင်မ၊ ဖိထားလျှင် မကြာသေးမီ၊ ဘေးတိုက်ပွတ်လျှင် အက်ပ်ပြောင်း</string>
-    <string name="nav_buttons">ခလုတ်များ: နောက်သို့၊ ပင်မ၊ မကြာသေးမီ</string>
+    <string name="nav_gesture">လက်ဟန်</string>
+    <string name="nav_buttons">ခလုတ် ၃ ခု</string>
     <string name="section_components">NX အစိတ်အပိုင်းများ</string>
     <string name="component_line">%1$s · %2$s</string>
     <string name="not_installed">မထည့်သွင်းရသေးပါ</string>
+    <string name="hub_chip">NX OS %1$s · Android %2$s</string>
+    <string name="spec_storage">သိုလှောင်ခန်း</string>
+    <string name="spec_storage_value">%1$s / %2$s GB</string>
+    <string name="spec_ram">မှတ်ဉာဏ်</string>
+    <string name="spec_battery">ဘက်ထရီ</string>
+    <string name="spec_display">မျက်နှာပြင်</string>
+    <string name="section_nx">NX</string>
+    <string name="color_title">စနစ် အရောင်</string>
+    <string name="color_nx_short">NX အစိမ်း</string>
+    <string name="color_wallpaper_short">နောက်ခံပုံ</string>
+    <string name="section_device">စက်</string>
+    <string name="device_name">စက်အမည်</string>
+    <string name="all_specs">အချက်အလက်အားလုံးနှင့် ဥပဒေ</string>
+    <string name="all_specs_summary">IMEI၊ အခြေအနေ၊ ဥပဒေ၊ build နံပါတ်</string>
+    <string name="back">နောက်သို့</string>
 </resources>

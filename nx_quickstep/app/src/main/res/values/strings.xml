@@ -15,9 +15,24 @@
     <string name="color_wallpaper_summary">Colours picked from your wallpaper</string>
     <string name="section_navigation">Navigation</string>
     <string name="nav_mode">System navigation</string>
-    <string name="nav_gesture">Gestures: swipe up for Home, hold for Recents, sideways to switch apps</string>
-    <string name="nav_buttons">Buttons: Back, Home, Recents</string>
+    <string name="nav_gesture">Gestures</string>
+    <string name="nav_buttons">3 buttons</string>
     <string name="section_components">NX components</string>
     <string name="component_line">%1$s · %2$s</string>
     <string name="not_installed">not installed</string>
+    <string name="hub_chip">NX OS %1$s · Android %2$s</string>
+    <string name="spec_storage">Storage</string>
+    <string name="spec_storage_value">%1$s / %2$s GB</string>
+    <string name="spec_ram">Memory</string>
+    <string name="spec_battery">Battery</string>
+    <string name="spec_display">Display</string>
+    <string name="section_nx">NX</string>
+    <string name="color_title">System colour</string>
+    <string name="color_nx_short">NX green</string>
+    <string name="color_wallpaper_short">Wallpaper</string>
+    <string name="section_device">Device</string>
+    <string name="device_name">Device name</string>
+    <string name="all_specs">All specs &amp; legal</string>
+    <string name="all_specs_summary">IMEI, status, legal, build number</string>
+    <string name="back">Back</string>
 </resources>

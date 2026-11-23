@@ -62,3 +62,26 @@ instead of stock's rainbow.
 | S3 | Whole-app look: background, card radius, switches, app bar, Myanmar line height |
 | S4 | Home header (NX device card above search) through the homepage layout |
 | S5 | Bake into the system image with the other NX overlays |
+
+## Merging "NX" and "About NX1" (2026-11-24)
+
+Two entries described the same thing (the device and its OS), one at the top and one at the bottom.
+
+How others do it:
+- **Xiaomi HyperOS**: one "My device" card at the top. A hero (device + OS version), a grid of key specs
+  (storage, RAM, battery, display), then "All specs" for the long list (IMEI, legal, build number).
+- **Samsung One UI**: "About phone" at the bottom; its page opens with a device-name header and short facts, then
+  details below.
+- **iOS**: the device facts live in General › About, and the account card stays at the top.
+- **Pixel**: "About phone" at the bottom, a long flat list.
+
+NX follows HyperOS, because the device *is* the NX product here:
+- **One top entry, "NX1"**, which opens the NX hub. "About NX1" leaves the System group.
+- **Hub layout:**
+  - Hero card: mascot, device name, "NX OS 1.0 · Android 17".
+  - 2×2 spec tiles: storage, RAM, battery, display.
+  - NX controls: system colour as a two-way switch, plus navigation.
+  - Device: device name, plus "All specs & legal", which opens the stock About page. IMEI, SIM status, legal
+    and the build-number tap for developer options stay there and keep working.
+  - NX components as a quiet footer.
+- Back arrow at the top, like other Settings sub-pages. English and Myanmar.

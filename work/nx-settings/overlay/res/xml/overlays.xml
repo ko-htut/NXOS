@@ -42,4 +42,29 @@
     <item target="color/homepage_about_foreground" value="@color/nx_sky_fg" />
     <item target="color/homepage_support_background" value="@color/nx_sky_bg" />
     <item target="color/homepage_support_foreground" value="@color/nx_sky_fg" />
+    <!-- NX-GLYPHS -->
+    <item target="drawable/ic_settings_wireless_expressive" value="@drawable/nx_ic_settings_wireless_expressive" />
+    <item target="drawable/ic_devices_other_expressive" value="@drawable/nx_ic_devices_other_expressive" />
+    <item target="drawable/ic_settings_display_expressive" value="@drawable/nx_ic_settings_display_expressive" />
+    <item target="drawable/ic_settings_wallpaper_expressive" value="@drawable/nx_ic_settings_wallpaper_expressive" />
+    <item target="drawable/ic_volume_up_expressive" value="@drawable/nx_ic_volume_up_expressive" />
+    <item target="drawable/ic_notifications_expressive" value="@drawable/nx_ic_notifications_expressive" />
+    <item target="drawable/ic_zen_priority_modes_expressive" value="@drawable/nx_ic_zen_priority_modes_expressive" />
+    <item target="drawable/ia_settings_communal_expressive" value="@drawable/nx_ia_settings_communal_expressive" />
+    <item target="drawable/ic_apps_expressive" value="@drawable/nx_ic_apps_expressive" />
+    <item target="drawable/ic_settings_battery_expressive" value="@drawable/nx_ic_settings_battery_expressive" />
+    <item target="drawable/ic_storage_expressive" value="@drawable/nx_ic_storage_expressive" />
+    <item target="drawable/ic_settings_security_expressive" value="@drawable/nx_ic_settings_security_expressive" />
+    <item target="drawable/ic_settings_safety_center_expressive" value="@drawable/nx_ic_settings_safety_center_expressive" />
+    <item target="drawable/ic_settings_privacy_expressive" value="@drawable/nx_ic_settings_privacy_expressive" />
+    <item target="drawable/ic_settings_location_expressive" value="@drawable/nx_ic_settings_location_expressive" />
+    <item target="drawable/ic_settings_emergency_expressive" value="@drawable/nx_ic_settings_emergency_expressive" />
+    <item target="drawable/ic_account_child_invert_expressive" value="@drawable/nx_ic_account_child_invert_expressive" />
+    <item target="drawable/ic_settings_system_dashboard_expressive" value="@drawable/nx_ic_settings_system_dashboard_expressive" />
+    <item target="drawable/ic_settings_accessibility_expressive" value="@drawable/nx_ic_settings_accessibility_expressive" />
+    <item target="drawable/ic_settings_passwords_expressive" value="@drawable/nx_ic_settings_passwords_expressive" />
+    <item target="drawable/ic_settings_accounts_and_backup_expressive" value="@drawable/nx_ic_settings_accounts_and_backup_expressive" />
+    <item target="drawable/ic_settings_about_device_expressive" value="@drawable/nx_ic_settings_about_device_expressive" />
+    <item target="drawable/ic_help_expressive" value="@drawable/nx_ic_help_expressive" />
+    <!-- /NX-GLYPHS -->
 </overlay>

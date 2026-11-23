@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- NX1 Settings home (overrides xml/top_level_settings_expressive). Same preferences, keys, controllers and
      fragments as stock; regrouped: NX first, then Connections, Look & sound, Apps & power, Privacy & safety,
-     System. Stock copy: ../../stock-top_level_settings_expressive.xml -->
+     System. About NX1 lives in the NX1 hub (first entry). Stock copy: ../../stock-top_level_settings_expressive.xml -->
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/prv/res/com.android.settings"
@@ -13,8 +13,8 @@
         <com.android.settings.widget.HomepagePreference
             android:key="top_level_nx"
             android:icon="@*com.android.settings:drawable/ic_homepage_device"
-            android:title="NX"
-            android:summary="NX OS 1.0 · NX1"
+            android:title="NX1"
+            android:summary="NX OS 1.0 · Android 17"
             android:order="-10">
             <intent
                 android:targetPackage="dev.nx1.quickstep"
@@ -230,15 +230,6 @@
             android:fragment="com.android.settings.backup.AccountsAndBackupDashboardFragment"
             settings:controller="com.android.settings.backup.TopLevelAccountsAndBackupEntryPreferenceController"
             settings:highlightableMenuKey="@*com.android.settings:string/menu_key_accounts_and_backup" />
-        <com.android.settings.widget.HomepagePreference
-            android:icon="@*com.android.settings:drawable/ic_homepage_about"
-            android:title="@*com.android.settings:string/about_settings"
-            android:key="top_level_about_device"
-            android:summary="@*com.android.settings:string/summary_placeholder"
-            android:order="-60"
-            android:fragment="com.android.settings.deviceinfo.aboutphone.MyDeviceInfoFragment"
-            settings:controller="com.android.settings.deviceinfo.aboutphone.TopLevelAboutDevicePreferenceController"
-            settings:highlightableMenuKey="@*com.android.settings:string/menu_key_about_device" />
         <com.android.settings.widget.HomepagePreference
             android:icon="@*com.android.settings:drawable/ic_homepage_support"
             android:title="@*com.android.settings:string/page_tab_title_support"
