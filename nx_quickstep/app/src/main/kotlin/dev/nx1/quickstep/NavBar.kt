@@ -321,8 +321,10 @@ object NavBar {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val rect = RectF()
         private val slop = ViewConfiguration.get(context).scaledTouchSlop
+        private var downX = 0f
         private var downY = 0f
         private var lastY = 0f
+        private var sideways = false
         private var lift = 0f
         private var tracking = false
         private var started = false
@@ -349,12 +351,16 @@ object NavBar {
             velocity?.addMovement(event)
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    downY = event.rawY; lastY = downY; lift = 0f
-                    tracking = true; started = false; holding = false
+                    downX = event.rawX; downY = event.rawY; lastY = downY; lift = 0f
+                    tracking = true; started = false; holding = false; sideways = false
                     velocity?.recycle(); velocity = android.view.VelocityTracker.obtain().also { it.addMovement(event) }
                 }
                 MotionEvent.ACTION_MOVE -> if (tracking) {
                     lift = event.rawY - downY
+                    val dx = event.rawX - downX
+                    // Mostly sideways along the bar = quick switch; no recents transition.
+                    if (!started && !sideways && abs(dx) > slop && abs(dx) > abs(lift) * 1.2f) sideways = true
+                    if (sideways) return true
                     if (!started && -lift > slop) {
                         started = true
                         SwipeGesture.start(context)
@@ -372,6 +378,15 @@ object NavBar {
                     removeCallbacks(pauseCheck)
                     velocity?.computeCurrentVelocity(1000)
                     val vy = velocity?.yVelocity ?: 0f
+                    if (sideways) {
+                        val dx = event.rawX - downX
+                        if (abs(dx) > 56 * density) {
+                            performHapticFeedback(HapticFeedbackConstants.GESTURE_END)
+                            QuickSwitch.switch(context, toRight = dx > 0)
+                        }
+                        reset()
+                        return true
+                    }
                     val end = when {
                         !started -> null
                         vy < -FLING_HOME_DP * density -> SwipeGesture.End.HOME
@@ -395,7 +410,7 @@ object NavBar {
         }
 
         private fun reset() {
-            tracking = false; started = false; holding = false; lift = 0f
+            tracking = false; started = false; holding = false; sideways = false; lift = 0f
             velocity?.recycle(); velocity = null
         }
     }
