@@ -3,4 +3,21 @@
     <string name="clear_all">Clear all</string>
     <string name="no_recents">No recent apps</string>
     <string name="dismissed">%1$s closed</string>
+    <string name="nx_settings_title">NX</string>
+    <string name="nx_settings_summary">NX OS 1.0 · colour, navigation, about</string>
+    <string name="nx_os">NX OS</string>
+    <string name="nx_os_line">Version %1$s · %2$s</string>
+    <string name="nx_build">Android %1$s · build %2$s</string>
+    <string name="section_look">Look</string>
+    <string name="color_nx">NX green</string>
+    <string name="color_nx_summary">The NX colour across the system</string>
+    <string name="color_wallpaper">From wallpaper</string>
+    <string name="color_wallpaper_summary">Colours picked from your wallpaper</string>
+    <string name="section_navigation">Navigation</string>
+    <string name="nav_mode">System navigation</string>
+    <string name="nav_gesture">Gestures: swipe up for Home, hold for Recents, sideways to switch apps</string>
+    <string name="nav_buttons">Buttons: Back, Home, Recents</string>
+    <string name="section_components">NX components</string>
+    <string name="component_line">%1$s · %2$s</string>
+    <string name="not_installed">not installed</string>
 </resources>

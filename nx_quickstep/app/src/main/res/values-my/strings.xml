@@ -3,4 +3,21 @@
     <string name="clear_all">အားလုံး ပိတ်မည်</string>
     <string name="no_recents">မကြာသေးမီက အက်ပ်များ မရှိပါ</string>
     <string name="dismissed">%1$s ကို ပိတ်လိုက်ပါပြီ</string>
+    <string name="nx_settings_title">NX</string>
+    <string name="nx_settings_summary">NX OS 1.0 · အရောင်၊ လမ်းညွှန်ခလုတ်၊ အကြောင်း</string>
+    <string name="nx_os">NX OS</string>
+    <string name="nx_os_line">ဗားရှင်း %1$s · %2$s</string>
+    <string name="nx_build">Android %1$s · build %2$s</string>
+    <string name="section_look">အသွင်အပြင်</string>
+    <string name="color_nx">NX အစိမ်း</string>
+    <string name="color_nx_summary">စနစ်တစ်ခုလုံးတွင် NX အရောင်</string>
+    <string name="color_wallpaper">နောက်ခံပုံမှ</string>
+    <string name="color_wallpaper_summary">နောက်ခံပုံမှ ရွေးထားသော အရောင်များ</string>
+    <string name="section_navigation">လမ်းညွှန်</string>
+    <string name="nav_mode">စနစ် လမ်းညွှန်ပုံ</string>
+    <string name="nav_gesture">လက်ဟန်: အပေါ်ပွတ်လျှင် ပင်မ၊ ဖိထားလျှင် မကြာသေးမီ၊ ဘေးတိုက်ပွတ်လျှင် အက်ပ်ပြောင်း</string>
+    <string name="nav_buttons">ခလုတ်များ: နောက်သို့၊ ပင်မ၊ မကြာသေးမီ</string>
+    <string name="section_components">NX အစိတ်အပိုင်းများ</string>
+    <string name="component_line">%1$s · %2$s</string>
+    <string name="not_installed">မထည့်သွင်းရသေးပါ</string>
 </resources>

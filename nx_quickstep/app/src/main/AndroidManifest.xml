@@ -56,6 +56,14 @@
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboard|keyboardHidden|navigation|uiMode"
             android:theme="@style/NxRecentsTheme" />
 
+        <!-- NX page; the NX entry on the Settings home page is native (dev.nx1.overlay.settings). -->
+        <activity
+            android:name=".NxSettingsActivity"
+            android:exported="true"
+            android:label="@string/nx_settings_title"
+            android:icon="@drawable/ic_nx_settings"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
         <!-- SystemUI (LauncherProxyService) binds this with the ILauncherProxy contract. It resolves it
              while the user is still locked (direct boot), so the service must be directBootAware or
              SystemUI decides there is no recents provider. -->

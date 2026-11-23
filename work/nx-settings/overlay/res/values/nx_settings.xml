@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name" translatable="false">NX Settings branding</string>
+    <!-- Stock: "About phone" -->
+    <string name="nx_about">About NX1</string>
+</resources>

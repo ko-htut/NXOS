@@ -1,0 +1,12 @@
+<resources>
+    <color name="nx_mint_bg">#FFDCEFE4</color>
+    <color name="nx_mint_fg">#FF216B48</color>
+    <color name="nx_lavender_bg">#FFE8E2F7</color>
+    <color name="nx_lavender_fg">#FF5A4A8C</color>
+    <color name="nx_butter_bg">#FFF7EDC6</color>
+    <color name="nx_butter_fg">#FF6B5712</color>
+    <color name="nx_pink_bg">#FFF7DEE8</color>
+    <color name="nx_pink_fg">#FF8A3157</color>
+    <color name="nx_sky_bg">#FFDDEBF4</color>
+    <color name="nx_sky_fg">#FF2D5C77</color>
+</resources>
