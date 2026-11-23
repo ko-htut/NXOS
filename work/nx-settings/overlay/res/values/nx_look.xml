@@ -1,0 +1,4 @@
+<resources>
+    <!-- S3: NX card shape on every Settings page (NX Home / NX1 hub cards are 24dp). Stock 20dp. -->
+    <dimen name="nx_card_radius">24dp</dimen>
+</resources>

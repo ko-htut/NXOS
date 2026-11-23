@@ -67,4 +67,6 @@
     <item target="drawable/ic_settings_about_device_expressive" value="@drawable/nx_ic_settings_about_device_expressive" />
     <item target="drawable/ic_help_expressive" value="@drawable/nx_ic_help_expressive" />
     <!-- /NX-GLYPHS -->
+    <item target="dimen/settingslib_preference_corner_radius" value="@dimen/nx_card_radius" />
+    <item target="dimen/settingslib_entry_bg_radius" value="@dimen/nx_card_radius" />
 </overlay>
