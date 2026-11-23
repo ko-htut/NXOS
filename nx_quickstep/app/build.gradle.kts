@@ -13,8 +13,8 @@ android {
         applicationId = "dev.nx1.quickstep"
         minSdk = 36
         targetSdk = 36
-        versionCode = 6
-        versionName = "0.3.0"
+        versionCode = 13
+        versionName = "0.4.5"
     }
 
     buildTypes {

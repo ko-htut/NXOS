@@ -2,7 +2,6 @@ package dev.nx1.quickstep
 
 import android.annotation.SuppressLint
 import android.content.Context
-import android.content.res.Resources
 import android.database.ContentObserver
 import android.graphics.Canvas
 import android.graphics.Color
@@ -30,7 +29,6 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.widget.LinearLayout
 import kotlin.math.abs
-import kotlin.math.min
 
 /**
  * The NX navigation bar. On this Android 17 SystemUI, NavigationBarControllerImpl.supportsTaskbar() is
@@ -108,8 +106,9 @@ object NavBar {
     private fun navMode(context: Context) =
         Settings.Secure.getInt(context.contentResolver, "navigation_mode", NAV_MODE_GESTURAL)
 
+    /** Framework dimens through the window context: Resources.getSystem() misses navbar-mode overlay changes. */
     private fun systemDimen(name: String, fallbackDp: Int, context: Context): Int {
-        val res = Resources.getSystem()
+        val res = context.resources
         val id = res.getIdentifier(name, "dimen", "android")
         return if (id != 0) res.getDimensionPixelSize(id)
         else (fallbackDp * context.resources.displayMetrics.density).toInt()
@@ -117,8 +116,11 @@ object NavBar {
 
     private fun addWindow(wc: Context) {
         val mode = navMode(wc)
-        val height = if (mode == NAV_MODE_3BUTTON) systemDimen("navigation_bar_height", 48, wc)
-        else systemDimen("navigation_bar_frame_height", 24, wc)
+        val inset = systemDimen("navigation_bar_height", if (mode == NAV_MODE_3BUTTON) 48 else 24, wc)
+        // Gesture mode: the window (touch area) is taller than the inset apps see, like Launcher3's Taskbar,
+        // so a swipe does not have to start exactly on the thin handle.
+        val height = if (mode == NAV_MODE_3BUTTON) inset
+        else maxOf(inset, systemDimen("navigation_bar_frame_height", 48, wc), (48 * wc.resources.displayMetrics.density).toInt())
         val view = BarView(wc, mode)
         val lp = WindowManager.LayoutParams(
             WindowManager.LayoutParams.MATCH_PARENT, height, TYPE_NAVIGATION_BAR,
@@ -132,9 +134,9 @@ object NavBar {
             setFitInsetsTypes(0)
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
         }
-        setProvidedInsets(lp)
+        setProvidedInsets(lp, mode, inset, height)
         runCatching { wc.getSystemService(WindowManager::class.java).addView(view, lp) }
-            .onSuccess { root = view; Log.i(TAG, "NX navigation bar added, mode=$mode height=$height") }
+            .onSuccess { root = view; Log.i(TAG, "NX navigation bar added, mode=$mode height=$height inset=$inset") }
             .onFailure { Log.e(TAG, "NX navigation bar could not be added", it) }
     }
 
@@ -144,20 +146,24 @@ object NavBar {
         runCatching { view.context.getSystemService(WindowManager::class.java).removeViewImmediate(view) }
     }
 
-    /** lp.providedInsets = [navigationBars, tappableElement, mandatorySystemGestures] (hidden API). */
-    private fun setProvidedInsets(lp: WindowManager.LayoutParams) {
+    /**
+     * lp.providedInsets (hidden API): navigationBars and tappableElement sized to the nav bar inset,
+     * mandatorySystemGestures to the whole window. Gesture mode provides no tappableElement, like stock.
+     */
+    private fun setProvidedInsets(lp: WindowManager.LayoutParams, mode: Int, inset: Int, height: Int) {
         runCatching {
             val provider = Class.forName("android.view.InsetsFrameProvider")
             val ctor = provider.getConstructor(Any::class.java, Integer.TYPE, Integer.TYPE)
+            val setSize = provider.getMethod("setInsetsSize", android.graphics.Insets::class.java)
             val owner = Any()
-            val types = intArrayOf(
-                WindowInsets.Type.navigationBars(),
-                WindowInsets.Type.tappableElement(),
-                WindowInsets.Type.mandatorySystemGestures(),
-            )
+            val types = mutableListOf(WindowInsets.Type.navigationBars() to inset)
+            if (mode == NAV_MODE_3BUTTON) types += WindowInsets.Type.tappableElement() to inset
+            types += WindowInsets.Type.mandatorySystemGestures() to height
             val array = java.lang.reflect.Array.newInstance(provider, types.size)
-            types.forEachIndexed { index, type ->
-                java.lang.reflect.Array.set(array, index, ctor.newInstance(owner, 0, type))
+            types.forEachIndexed { index, (type, size) ->
+                val p = ctor.newInstance(owner, index, type)
+                setSize.invoke(p, android.graphics.Insets.of(0, 0, 0, size))
+                java.lang.reflect.Array.set(array, index, p)
             }
             WindowManager.LayoutParams::class.java.getField("providedInsets").set(lp, array)
         }.onFailure { Log.e(TAG, "providedInsets failed", it) }
@@ -300,63 +306,97 @@ object NavBar {
         }
     }
 
-    /** Gesture handle. Swipe up → Home; swipe up and pause → Recents. Back stays SystemUI's edge gesture. */
+    /**
+     * Gesture handle. Swipe up → Home, swipe up and hold → Recents, a short swipe springs back. The app window
+     * follows the finger through SwipeGesture (Shell recents transition). Back stays SystemUI's edge gesture.
+     */
+    private const val FLING_HOME_DP = 550f
+    private const val HOME_LIFT_DP = 56f
+    private const val RECENTS_LIFT_DP = 150f
+
     private class Handle(context: Context) : View(context) {
         var ink = Color.BLACK
         private val density = resources.displayMetrics.density
+        private val screenH = resources.displayMetrics.heightPixels.toFloat()
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
         private val rect = RectF()
         private val slop = ViewConfiguration.get(context).scaledTouchSlop
         private var downY = 0f
-        private var lastMoveTime = 0L
         private var lastY = 0f
         private var lift = 0f
+        private var tracking = false
+        private var started = false
+        private var holding = false
+        private var velocity: android.view.VelocityTracker? = null
         private val pauseCheck = Runnable {
-            if (-lift > 48 * density) {
+            if (-lift > 40 * density && !holding) {
+                holding = true
                 performHapticFeedback(HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE)
-                recents(context)
-                tracking = false
             }
         }
-        private var tracking = false
 
         override fun onDraw(canvas: Canvas) {
             paint.color = ink
             val w = 108 * density
             val h = 4.5f * density
-            val cy = height / 2f + min(0f, lift) * 0.15f
+            val cy = height - 12 * density
             rect.set(width / 2f - w / 2, cy - h / 2, width / 2f + w / 2, cy + h / 2)
             canvas.drawRoundRect(rect, h, h, paint)
         }
 
         @SuppressLint("ClickableViewAccessibility")
         override fun onTouchEvent(event: MotionEvent): Boolean {
+            velocity?.addMovement(event)
             when (event.actionMasked) {
                 MotionEvent.ACTION_DOWN -> {
-                    downY = event.rawY; lastY = downY; lift = 0f; tracking = true
+                    downY = event.rawY; lastY = downY; lift = 0f
+                    tracking = true; started = false; holding = false
+                    velocity?.recycle(); velocity = android.view.VelocityTracker.obtain().also { it.addMovement(event) }
                 }
                 MotionEvent.ACTION_MOVE -> if (tracking) {
                     lift = event.rawY - downY
-                    if (abs(event.rawY - lastY) > slop / 2f) {
-                        lastY = event.rawY
-                        removeCallbacks(pauseCheck)
-                        postDelayed(pauseCheck, 260)
+                    if (!started && -lift > slop) {
+                        started = true
+                        SwipeGesture.start(context)
                     }
-                    invalidate()
+                    if (started) SwipeGesture.update(-lift / (screenH * 0.45f))
+                    // "Holding" = the finger nearly stops for 120 ms; small jitter does not reset it.
+                    if (abs(event.rawY - lastY) > 6 * density) {
+                        lastY = event.rawY
+                        if (holding && event.rawY - downY > -32 * density) holding = false
+                        removeCallbacks(pauseCheck)
+                        postDelayed(pauseCheck, 120)
+                    }
                 }
                 MotionEvent.ACTION_UP -> {
                     removeCallbacks(pauseCheck)
-                    if (tracking && -lift > 64 * density) {
-                        performHapticFeedback(HapticFeedbackConstants.GESTURE_END)
-                        home(context)
+                    velocity?.computeCurrentVelocity(1000)
+                    val vy = velocity?.yVelocity ?: 0f
+                    val end = when {
+                        !started -> null
+                        vy < -FLING_HOME_DP * density -> SwipeGesture.End.HOME
+                        holding || -lift > RECENTS_LIFT_DP * density -> SwipeGesture.End.RECENTS
+                        -lift > HOME_LIFT_DP * density && vy < -300 * density -> SwipeGesture.End.HOME
+                        else -> SwipeGesture.End.CANCEL
                     }
-                    tracking = false; lift = 0f; invalidate()
+                    if (end != null) {
+                        if (end != SwipeGesture.End.CANCEL) performHapticFeedback(HapticFeedbackConstants.GESTURE_END)
+                        SwipeGesture.end(end)
+                    }
+                    reset()
                 }
                 MotionEvent.ACTION_CANCEL -> {
-                    removeCallbacks(pauseCheck); tracking = false; lift = 0f; invalidate()
+                    removeCallbacks(pauseCheck)
+                    if (started) SwipeGesture.end(SwipeGesture.End.CANCEL)
+                    reset()
                 }
             }
             return true
+        }
+
+        private fun reset() {
+            tracking = false; started = false; holding = false; lift = 0f
+            velocity?.recycle(); velocity = null
         }
     }
 }

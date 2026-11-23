@@ -35,12 +35,19 @@ import kotlin.math.min
 object NxRecents {
     private var current = WeakReference<RecentsActivity>(null)
 
+    /** Set by a swipe to Home: the recents transition ends on NX Recents, which hands straight to Home. */
+    @Volatile var goHomeOnNextOpen = false
+
+    /** Set by a cancelled swipe: NX Recents must not stay above the app it was opened over. */
+    @Volatile var dismissOnNextOpen = false
+
     fun attach(activity: RecentsActivity?) {
         current = WeakReference(activity)
     }
 
     fun show(context: Context) {
         Log.i(NxQuickstepService.TAG, "show recents")
+        dismissOnNextOpen = false
         context.startActivity(
             Intent(context, RecentsActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_REORDER_TO_FRONT)
@@ -80,6 +87,21 @@ class RecentsActivity : Activity() {
 
     override fun onResume() {
         super.onResume()
+        if (NxRecents.dismissOnNextOpen) {
+            NxRecents.dismissOnNextOpen = false
+            moveTaskToBack(true)
+            finish()
+            overridePendingTransition(0, 0)
+            return
+        }
+        if (NxRecents.goHomeOnNextOpen) {
+            NxRecents.goHomeOnNextOpen = false
+            row.removeAllViews()
+            SystemTasks.goHome(this)
+            finish()
+            overridePendingTransition(0, 0)
+            return
+        }
         isOpen = true
         NxRecents.attach(this)
         reload()
