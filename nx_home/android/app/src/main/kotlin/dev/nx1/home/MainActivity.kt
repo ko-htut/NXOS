@@ -110,6 +110,15 @@ class MainActivity : FlutterActivity() {
             "openAppInfo" -> openForPackage(call, result, Settings.ACTION_APPLICATION_DETAILS_SETTINGS)
             "uninstallApp" -> openForPackage(call, result, Intent.ACTION_DELETE)
             "openWallpaperPicker" -> openWallpaperPicker(result)
+            "openLanguageSettings" -> try {
+                startActivity(
+                    Intent(Settings.ACTION_APP_LOCALE_SETTINGS, android.net.Uri.fromParts("package", packageName, null))
+                        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                )
+                result.success(true)
+            } catch (e: Exception) {
+                result.error("SETTINGS_UNAVAILABLE", e.message ?: "Cannot open language settings", null)
+            }
             "getShortcuts" -> background(result, "SHORTCUTS_FAILED") {
                 getShortcuts(call.argument<Any>("id"))
             }

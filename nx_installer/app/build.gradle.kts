@@ -14,8 +14,8 @@ android {
         applicationId = "com.android.packageinstaller"
         minSdk = 36
         targetSdk = 36
-        versionCode = 4001
-        versionName = "NX 1.1"
+        versionCode = 4002
+        versionName = "NX 1.2"
     }
 
     buildTypes {

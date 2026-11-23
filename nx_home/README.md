@@ -116,3 +116,20 @@ the protected USER_PRESENT broadcast and foreground launcher reveal; phone video
 screenshots are retained in `../outputs/nx-cute-startup/`. The new test covers one-shot
 reveal behavior across drawer remount and reduced motion. Boot animation artwork is
 prepared but is not installed in the protected system image.
+
+## Release signing (key rotation)
+
+Since 0.14.1, release APKs are signed with `tool/sign_release.sh`. It uses APK Signature Scheme v3 key rotation.
+The v2 block keeps the original debug signer, so installs and the system-image copy from before the rotation
+still accept updates. The v3/v3.1 block carries the lineage debug → `CN=NX Home, O=NX1`
+(SHA-256 `1ae0df0c…fb06`) and the release key, which Android 13+ uses.
+
+```
+fvm flutter build apk --release --target-platform android-arm64 --no-pub
+tool/sign_release.sh build/app/outputs/flutter-apk/app-release.apk ../outputs/NX-Home-<version>-arm64.apk
+```
+
+The keys live outside the repo in `~/.nx1-keys/` (`nx-home-release.jks`, `nx-home-release.properties`,
+`nx-home-lineage.bin`) together with `~/.android/debug.keystore`. **Back up both.** Losing them means NX Home can
+no longer be updated in place.
+

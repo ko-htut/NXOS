@@ -266,6 +266,9 @@ abstract class LauncherPlatform {
   Future<void> openAppInfo(LauncherApp app);
   Future<void> uninstall(LauncherApp app);
   Future<void> openWallpaperPicker();
+
+  /// Android's per-app language screen for NX Home.
+  Future<void> openLanguageSettings();
   Future<List<AppShortcut>> shortcuts(LauncherApp app);
   Future<void> launchShortcut(LauncherApp app, AppShortcut shortcut);
   Future<NotificationBadges> badges();
@@ -330,6 +333,9 @@ class AndroidLauncherPlatform implements LauncherPlatform {
   @override
   Future<void> openWallpaperPicker() =>
       _channel.invokeMethod<void>('openWallpaperPicker');
+  @override
+  Future<void> openLanguageSettings() =>
+      _channel.invokeMethod<void>('openLanguageSettings');
   @override
   Future<List<AppShortcut>> shortcuts(LauncherApp app) async {
     final values = await _channel.invokeListMethod<Object?>('getShortcuts', {

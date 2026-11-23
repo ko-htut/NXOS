@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'nx_strings.dart';
+
 import 'launcher_platform.dart';
 import 'nx_icons.dart';
 
@@ -124,12 +126,12 @@ Future<void> showNxFolder(
                   ),
                   IconButton(
                     onPressed: () => closeAnd(onRename),
-                    tooltip: 'Rename folder',
+                    tooltip: NxStrings.of(context).renameFolder,
                     icon: const Icon(Icons.edit_outlined),
                   ),
                   IconButton(
                     onPressed: () => Navigator.pop(sheet),
-                    tooltip: 'Close folder',
+                    tooltip: NxStrings.of(context).closeFolder,
                     icon: const Icon(Icons.close_rounded),
                   ),
                 ],
@@ -137,9 +139,7 @@ Future<void> showNxFolder(
             ),
             Expanded(
               child: apps.isEmpty
-                  ? const Center(
-                      child: Text('No available apps in this folder.'),
-                    )
+                  ? Center(child: Text(NxStrings.of(context).emptyFolder))
                   : GridView.builder(
                       padding: const EdgeInsets.fromLTRB(16, 0, 16, 18),
                       itemCount: apps.length,
@@ -164,7 +164,9 @@ Future<void> showNxFolder(
                                   leading: const Icon(
                                     Icons.drive_file_move_outline,
                                   ),
-                                  title: const Text('Move out of folder'),
+                                  title: Text(
+                                    NxStrings.of(menu).moveOutOfFolder,
+                                  ),
                                   subtitle: Text(app.label),
                                   onTap: () => Navigator.pop(menu, true),
                                 ),

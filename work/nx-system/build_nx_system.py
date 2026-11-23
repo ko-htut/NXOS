@@ -34,7 +34,7 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
-    "nx_home": ROOT / "outputs/NX-Home-0.14.0-arm64.apk",
+    "nx_home": ROOT / "outputs/NX-Home-0.15.3-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",

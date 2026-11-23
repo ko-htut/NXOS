@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
 import 'nx_icons.dart';
+import 'nx_strings.dart';
 
 const _ink = NxIconPainter.ink;
 const _muted = Color(0xFF526A5E);
@@ -69,13 +70,15 @@ class NxHomeWidgets extends StatelessWidget {
   }
 
   Widget _buildCard(BuildContext context, NxHomeCard card) {
+    final s = NxStrings.of(context);
     final child = switch (card) {
       NxHomeCard.clock => _clock(context),
       NxHomeCard.wifi => _statusCard(
         key: const ValueKey('nx-wifi-widget'),
-        semantics: status.wifi ? 'Wi-Fi connected' : 'No Wi-Fi',
-        title: 'WI-FI',
-        value: status.wifi ? 'Connected' : 'No Wi-Fi',
+        semantics: status.wifi ? s.wifiConnected : s.noWifi,
+        title: s.wifiTitle,
+        value: status.wifi ? s.connected : s.noWifi,
+        hint: s.openWifiSettings,
         color: _lavenderPaper,
         painter: _StatusPainter(wifi: status.wifi),
         onTap: onWifiTap,
@@ -83,10 +86,10 @@ class NxHomeWidgets extends StatelessWidget {
       NxHomeCard.battery => _statusCard(
         key: const ValueKey('nx-battery-widget'),
         semantics: _batteryKnown
-            ? 'Battery, ${status.battery} percent'
-            : 'Battery level unavailable',
-        title: 'BATTERY',
-        value: _batteryKnown ? '${status.battery}%' : 'Unavailable',
+            ? s.batteryLevel(status.battery)
+            : s.batteryUnknown,
+        title: s.batteryTitle,
+        value: _batteryKnown ? s.n('${status.battery}%') : s.unavailable,
         color: _peachPaper,
         painter: _StatusPainter(battery: status.battery),
       ),
@@ -97,15 +100,18 @@ class NxHomeWidgets extends StatelessWidget {
   bool get _batteryKnown => status.battery >= 0 && status.battery <= 100;
 
   Widget _clock(BuildContext context) {
-    final weekday = _weekdays[now.weekday - 1];
-    final date = '${now.day} ${_months[now.month - 1]}';
-    final time =
-        '${now.hour.toString().padLeft(2, '0')}:'
-        '${now.minute.toString().padLeft(2, '0')}';
+    final s = NxStrings.of(context);
+    final weekday = s.weekday(now);
+    final date = s.dayMonth(now);
+    final time = s.time(now);
+    // Myanmar digits are taller: give them more line height and no tightening.
+    final timeStyle = s.my
+        ? _timeStyle.copyWith(fontSize: 42, height: 1.5, letterSpacing: 0)
+        : _timeStyle;
     return Semantics(
       key: const ValueKey('nx-clock-widget'),
       label: '$weekday, $date, $time',
-      hint: onClockTap == null ? null : 'Open Clock',
+      hint: onClockTap == null ? null : s.openClock,
       button: onClockTap != null,
       excludeSemantics: true,
       onTap: onClockTap,
@@ -124,7 +130,7 @@ class NxHomeWidgets extends StatelessWidget {
                 final measurement = TextPainter(
                   text: TextSpan(
                     text: time,
-                    style: DefaultTextStyle.of(context).style.merge(_timeStyle),
+                    style: DefaultTextStyle.of(context).style.merge(timeStyle),
                   ),
                   textDirection: Directionality.of(context),
                   textScaler: textScaler,
@@ -143,12 +149,12 @@ class NxHomeWidgets extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            weekday.toUpperCase(),
-                            style: const TextStyle(
+                            s.my ? weekday : weekday.toUpperCase(),
+                            style: TextStyle(
                               color: _muted,
-                              fontSize: 10,
+                              fontSize: s.my ? 12 : 10,
                               fontWeight: FontWeight.w700,
-                              letterSpacing: 1.8,
+                              letterSpacing: s.my ? 0 : 1.8,
                             ),
                           ),
                           const SizedBox(height: 4),
@@ -159,10 +165,10 @@ class NxHomeWidgets extends StatelessWidget {
                               time,
                               maxLines: 1,
                               softWrap: false,
-                              style: _timeStyle,
+                              style: timeStyle,
                             ),
                           ),
-                          const SizedBox(height: 3),
+                          SizedBox(height: s.my ? 6 : 3),
                           Text(
                             date,
                             style: const TextStyle(
@@ -207,11 +213,12 @@ class NxHomeWidgets extends StatelessWidget {
     required String value,
     required Color color,
     required _StatusPainter painter,
+    String? hint,
     VoidCallback? onTap,
   }) => Semantics(
     key: key,
     label: semantics,
-    hint: onTap == null ? null : 'Open Wi-Fi settings',
+    hint: onTap == null ? null : hint,
     button: onTap != null,
     excludeSemantics: true,
     onTap: onTap,
@@ -249,12 +256,18 @@ class NxHomeWidgets extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(height: 4),
-                  Text(
-                    value,
-                    style: const TextStyle(
-                      color: _ink,
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
+                  // One line in every language; longer text shrinks instead of wrapping.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      value,
+                      maxLines: 1,
+                      style: const TextStyle(
+                        color: _ink,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w600,
+                      ),
                     ),
                   ),
                 ],
@@ -367,27 +380,3 @@ class _StatusPainter extends CustomPainter {
   bool shouldRepaint(covariant _StatusPainter oldDelegate) =>
       oldDelegate.wifi != wifi || oldDelegate.battery != battery;
 }
-
-const _weekdays = [
-  'Monday',
-  'Tuesday',
-  'Wednesday',
-  'Thursday',
-  'Friday',
-  'Saturday',
-  'Sunday',
-];
-const _months = [
-  'January',
-  'February',
-  'March',
-  'April',
-  'May',
-  'June',
-  'July',
-  'August',
-  'September',
-  'October',
-  'November',
-  'December',
-];

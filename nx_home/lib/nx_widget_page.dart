@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import 'launcher_widgets.dart';
+import 'nx_strings.dart';
 
 Future<LauncherWidgetOption?> showNxWidgetPicker(
   BuildContext context,
@@ -17,17 +18,15 @@ Future<LauncherWidgetOption?> showNxWidgetPicker(
         Padding(
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
           child: Text(
-            'Add widget',
+            NxStrings.of(sheet).addWidget,
             style: Theme.of(sheet).textTheme.titleLarge,
           ),
         ),
         Expanded(
           child: options.isEmpty
-              ? const Padding(
-                  padding: EdgeInsets.all(20),
-                  child: Text(
-                    'No widgets are available from your installed apps.',
-                  ),
+              ? Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Text(NxStrings.of(sheet).noWidgets),
                 )
               : ListView.builder(
                   itemCount: options.length,
@@ -61,80 +60,83 @@ class NxWidgetCard extends StatelessWidget {
   final VoidCallback? onResize;
 
   @override
-  Widget build(BuildContext context) => Card(
-    margin: const EdgeInsets.only(bottom: 12),
-    clipBehavior: Clip.antiAlias,
-    child: Column(
-      children: [
-        ListTile(
-          horizontalTitleGap: 8,
-          minLeadingWidth: 20,
-          leading: Semantics(
-            label: 'Hold to move ${placed.label} widget',
-            child: Icon(
-              Icons.drag_indicator_rounded,
-              size: 20,
-              color: Theme.of(context).colorScheme.onSurfaceVariant,
-            ),
-          ),
-          title: Text(
-            placed.label,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-          ),
-          trailing: PopupMenuButton<String>(
-            enabled:
-                onRemove != null ||
-                onResize != null ||
-                (placed.canConfigure && onConfigure != null),
-            tooltip: 'Manage ${placed.label} widget',
-            itemBuilder: (_) => [
-              if (placed.canConfigure)
-                PopupMenuItem(
-                  value: 'configure',
-                  enabled: onConfigure != null,
-                  child: const Text('Configure widget'),
-                ),
-              if (placed.available)
-                PopupMenuItem(
-                  value: 'resize',
-                  enabled: onResize != null,
-                  child: const Text('Resize widget'),
-                ),
-              PopupMenuItem(
-                value: 'remove',
-                enabled: onRemove != null,
-                child: const Text('Remove widget'),
+  Widget build(BuildContext context) {
+    final s = NxStrings.of(context);
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          ListTile(
+            horizontalTitleGap: 8,
+            minLeadingWidth: 20,
+            leading: Semantics(
+              label: s.holdToMove(placed.label),
+              child: Icon(
+                Icons.drag_indicator_rounded,
+                size: 20,
+                color: Theme.of(context).colorScheme.onSurfaceVariant,
               ),
-            ],
-            onSelected: (action) {
-              if (action == 'configure') {
-                onConfigure?.call();
-              } else if (action == 'resize') {
-                onResize?.call();
-              } else if (action == 'remove') {
-                onRemove?.call();
-              }
-            },
-          ),
-        ),
-        if (placed.available)
-          SizedBox(
-            width: double.infinity,
-            height: placed.displayHeight,
-            child: LauncherWidgetView(
-              key: ValueKey(placed.id),
-              widgetId: placed.id,
             ),
-          )
-        else
-          const Padding(
-            padding: EdgeInsets.fromLTRB(16, 0, 16, 14),
-            child: Text('Widget unavailable'),
+            title: Text(
+              placed.label,
+              maxLines: 2,
+              overflow: TextOverflow.ellipsis,
+            ),
+            trailing: PopupMenuButton<String>(
+              enabled:
+                  onRemove != null ||
+                  onResize != null ||
+                  (placed.canConfigure && onConfigure != null),
+              tooltip: s.manageWidget(placed.label),
+              itemBuilder: (_) => [
+                if (placed.canConfigure)
+                  PopupMenuItem(
+                    value: 'configure',
+                    enabled: onConfigure != null,
+                    child: Text(s.configureWidget),
+                  ),
+                if (placed.available)
+                  PopupMenuItem(
+                    value: 'resize',
+                    enabled: onResize != null,
+                    child: Text(s.resizeWidget),
+                  ),
+                PopupMenuItem(
+                  value: 'remove',
+                  enabled: onRemove != null,
+                  child: Text(s.removeWidget),
+                ),
+              ],
+              onSelected: (action) {
+                if (action == 'configure') {
+                  onConfigure?.call();
+                } else if (action == 'resize') {
+                  onResize?.call();
+                } else if (action == 'remove') {
+                  onRemove?.call();
+                }
+              },
+            ),
           ),
-      ],
-    ),
-  );
+          if (placed.available)
+            SizedBox(
+              width: double.infinity,
+              height: placed.displayHeight,
+              child: LauncherWidgetView(
+                key: ValueKey(placed.id),
+                widgetId: placed.id,
+              ),
+            )
+          else
+            Padding(
+              padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
+              child: Text(s.widgetUnavailable),
+            ),
+        ],
+      ),
+    );
+  }
 }
 
 /// Lets the user pick a widget height, from the provider's minimum to about
@@ -161,7 +163,7 @@ Future<int?> showNxWidgetResize(
           Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              'Resize ${placed.label}',
+              NxStrings.of(sheet).resizeTitle(placed.label),
               style: Theme.of(sheet).textTheme.titleMedium,
             ),
           ),
@@ -173,9 +175,11 @@ Future<int?> showNxWidgetResize(
                     ? Icons.radio_button_checked_rounded
                     : Icons.radio_button_unchecked_rounded,
               ),
-              title: Text(label),
+              title: Text(NxStrings.of(sheet).sizeName(label)),
               subtitle: Text(
-                '${height == 0 ? placed.minHeight : height} dp tall',
+                NxStrings.of(
+                  sheet,
+                ).dpTall(height == 0 ? placed.minHeight : height),
               ),
               onTap: () => Navigator.pop(sheet, height),
             ),

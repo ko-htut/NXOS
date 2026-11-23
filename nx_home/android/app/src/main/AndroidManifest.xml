@@ -6,6 +6,7 @@
     <!-- Ordinary installs still require Android's user-approved widget binding UI. -->
     <uses-permission android:name="android.permission.BIND_APPWIDGET" />
     <application
+        android:localeConfig="@xml/locales_config"
         android:label="NX Home"
         android:name="${applicationName}"
         android:allowBackup="false"

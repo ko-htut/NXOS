@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Installer: Myanmar (Burmese) -->
+<resources>
+    <string name="app_name">NX Installer</string>
+    <string name="brand">NX Installer</string>
+    <string name="cancel">မလုပ်တော့ပါ</string>
+    <string name="done">ပြီးပါပြီ</string>
+    <string name="open">ဖွင့်ရန်</string>
+    <string name="install">ထည့်သွင်းရန်</string>
+    <string name="update">အပ်ဒိတ်လုပ်ရန်</string>
+    <string name="uninstall">ဖြုတ်ရန်</string>
+    <string name="settings">ဆက်တင်များ</string>
+    <string name="install_question">ဤအက်ပ်ကို ထည့်သွင်းမလား။</string>
+    <string name="update_question">ဤအက်ပ်ကို အပ်ဒိတ်လုပ်မလား။</string>
+    <string name="update_detail">%1$s → %2$s · ဒေတာများ မပျက်ပါ</string>
+    <string name="new_detail">ဗားရှင်း %1$s</string>
+    <string name="from_source">%1$s မှ တောင်းဆိုထားသည်</string>
+    <string name="reading">အက်ပ်ကို ပြင်ဆင်နေသည်…</string>
+    <string name="installing">ထည့်သွင်းနေသည်…</string>
+    <string name="installed">အက်ပ် ထည့်သွင်းပြီးပါပြီ</string>
+    <string name="install_failed">အက်ပ်ကို ထည့်သွင်း၍ မရပါ</string>
+    <string name="uninstall_question">ဤအက်ပ်ကို ဖြုတ်မလား။</string>
+    <string name="uninstall_updates_question">အပ်ဒိတ်များကို ဖြုတ်မလား။</string>
+    <string name="uninstall_detail">အက်ပ်နှင့် ၎င်း၏ ဒေတာများ ဖျက်သွားပါမည်။</string>
+    <string name="uninstall_updates_detail">အက်ပ်သည် ဖုန်းနှင့်အတူ ပါလာသော ဗားရှင်းသို့ ပြန်သွားပါမည်။ ၎င်း၏ ဒေတာများ ဖျက်သွားပါမည်။</string>
+    <string name="uninstall_all_users_detail">ဤဖုန်းရှိ အသုံးပြုသူအားလုံးအတွက် အက်ပ်ကို ဖြုတ်ပါမည်။</string>
+    <string name="uninstalling">ဖြုတ်နေသည်…</string>
+    <string name="uninstalled">အက်ပ် ဖြုတ်ပြီးပါပြီ</string>
+    <string name="uninstall_failed">အက်ပ်ကို ဖြုတ်၍ မရပါ</string>
+    <string name="cannot_uninstall_system">ဤအက်ပ်သည် ဖုန်းနှင့်အတူ ပါလာသဖြင့် ဖြုတ်၍ မရပါ။</string>
+    <string name="unknown_sources_title">%1$s မှ ထည့်သွင်းခွင့် ပေးမလား။</string>
+    <string name="unknown_sources_detail">သင့်လုံခြုံရေးအတွက် %1$s ကို အက်ပ်ထည့်သွင်းခွင့် မပေးရသေးပါ။ ဆက်တင်များတွင် ခွင့်ပြုပြီး ဤနေရာသို့ ပြန်လာပါ။</string>
+    <string name="unknown_caller">မည်သည့်အက်ပ်က ထည့်သွင်းရန် တောင်းဆိုသည်ကို NX Installer မသိရသဖြင့် ရပ်လိုက်ပါသည်။</string>
+    <string name="caller_missing_permission">%1$s သည် အက်ပ်ထည့်သွင်းကြောင်း ကြေညာမထားသဖြင့် ထည့်သွင်းမှုကို ရပ်လိုက်ပါသည်။</string>
+    <string name="installs_blocked">ဤဖုန်းတွင် အမည်မသိ ရင်းမြစ်များမှ အက်ပ်ထည့်သွင်းခြင်းကို ပိတ်ထားသည်။</string>
+    <string name="not_an_app">ဤဖိုင်ကို NX Installer က အက်ပ်အဖြစ် ဖတ်၍ မရပါ။</string>
+    <string name="session_gone">ဤထည့်သွင်းမှုသည် စောင့်ဆိုင်းနေခြင်း မရှိတော့ပါ။</string>
+    <string name="unsupported_request">NX Installer သည် ဤတောင်းဆိုမှုကို မပံ့ပိုးသေးပါ။</string>
+    <string name="app_not_found">ထိုအက်ပ်ကို ထည့်သွင်းထားခြင်း မရှိပါ။</string>
+    <string name="unarchive_unsupported">မှတ်တမ်းတင်ထားသော အက်ပ်များကို ပြန်ဖော်ခြင်းကို NX Installer က မပံ့ပိုးသေးပါ။</string>
+    <string name="developer_verification_unsupported">ဤထည့်သွင်းမှုသည် developer အတည်ပြုချက် လိုအပ်ပြီး NX Installer က မပံ့ပိုးသေးပါ။</string>
+    <string name="channel_installs">ထည့်သွင်းထားသော အက်ပ်များ</string>
+    <string name="notification_installed">%1$s ကို ထည့်သွင်းပြီးပါပြီ</string>
+    <string name="notification_tap_to_open">ဖွင့်ရန် နှိပ်ပါ</string>
+</resources>

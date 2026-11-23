@@ -9,6 +9,7 @@ import 'package:nx_home/launcher_widgets.dart';
 import 'package:nx_home/main.dart';
 import 'package:nx_home/nx_home_widgets.dart';
 import 'package:nx_home/nx_icons.dart';
+import 'package:nx_home/nx_strings.dart';
 
 const _apps = <LauncherApp>[
   LauncherApp(
@@ -1254,6 +1255,45 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('NX Home follows a Myanmar app language', (tester) async {
+    tester.platformDispatcher.localesTestValue = const [Locale('my')];
+    addTearDown(tester.platformDispatcher.clearLocalesTestValue);
+    final platform = _FakeLauncherPlatform()
+      ..preferences = LauncherPreferences(
+        favorites: [_apps[0].id],
+        configured: true,
+      );
+    await _mount(tester, platform, now: () => DateTime(2026, 11, 23, 9));
+
+    expect(find.text('အက်ပ်များ ရှာရန်'), findsOneWidget);
+    expect(find.text('တနင်္လာ၊ နိုဝင်ဘာ ၂၃'), findsOneWidget);
+    expect(find.byTooltip('ပင်မစခရင် ၁'), findsOneWidget);
+
+    await tester.longPress(find.text('Camera'));
+    await tester.pumpAndSettle();
+    expect(find.text('ပင်မစခရင်မှ ဖယ်ရန်'), findsOneWidget);
+    expect(find.text('အက်ပ် အချက်အလက်'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
+
+    await tester.longPress(find.byKey(_homePages));
+    await tester.pumpAndSettle();
+    expect(find.text('ဘာသာစကား'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('language')));
+    await tester.pumpAndSettle();
+    expect(platform.languageSettingsRequests, 1);
+    expect(tester.takeException(), isNull);
+  });
+
+  test('Myanmar digits and dates', () {
+    const my = NxStrings(true);
+    const en = NxStrings(false);
+    expect(my.n('100%'), '၁၀၀%');
+    expect(my.time(DateTime(2026, 1, 1, 22, 9)), '၂၂:၀၉');
+    expect(en.shortDate(DateTime(2026, 11, 23)), 'Mon, Nov 23');
+    expect(my.dayMonth(DateTime(2026, 11, 23)), 'နိုဝင်ဘာ ၂၃');
+  });
 }
 
 void _expectWorkspacePage(WidgetTester tester, int index) {
@@ -1390,6 +1430,11 @@ class _FakeLauncherPlatform implements LauncherPlatform {
 
   @override
   Future<void> openWallpaperPicker() async => wallpaperPickerRequests++;
+
+  var languageSettingsRequests = 0;
+
+  @override
+  Future<void> openLanguageSettings() async => languageSettingsRequests++;
 
   final shortcutsByApp = <String, List<AppShortcut>>{};
   final launchedShortcuts = <String>[];

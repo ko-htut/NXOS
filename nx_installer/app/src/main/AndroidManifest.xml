@@ -21,6 +21,7 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
 
     <application
+        android:localeConfig="@xml/locales_config"
         android:allowBackup="false"
         android:directBootAware="true"
         android:icon="@drawable/nx_mascot"

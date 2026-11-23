@@ -2,11 +2,13 @@ import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'home_grid.dart';
 import 'launcher_platform.dart';
 import 'launcher_widgets.dart';
 import 'nx_folder.dart';
 import 'nx_icons.dart';
+import 'nx_strings.dart';
 import 'nx_home_widgets.dart';
 import 'nx_widget_page.dart';
 
@@ -98,6 +100,8 @@ class NxHomeApp extends StatelessWidget {
   Widget build(BuildContext context) => MaterialApp(
     title: 'NX Home',
     debugShowCheckedModeBanner: false,
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    supportedLocales: NxStrings.supportedLocales,
     theme: ThemeData(
       useMaterial3: true,
       brightness: Brightness.light,
@@ -172,6 +176,15 @@ class _LauncherScreenState extends State<LauncherScreen>
   bool _refreshing = false;
   String? _error;
   late final AnimationController _wakeReveal;
+
+  /// Text in the app's language, refreshed when the locale changes.
+  NxStrings _s = const NxStrings(false);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _s = NxStrings.of(context);
+  }
 
   @override
   void initState() {
@@ -331,7 +344,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       if (mounted) {
         setState(() {
           _loading = false;
-          _error = 'Your apps could not be loaded.';
+          _error = _s.appsNotLoaded;
         });
       }
     }
@@ -463,11 +476,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     }
     if (moved.isEmpty) return;
     _savePages(pages);
-    _message(
-      moved.length == 1
-          ? 'An icon moved to the next screen to make room.'
-          : '${moved.length} icons moved to the next screen to make room.',
-    );
+    _message(_s.iconsMoved(moved.length));
   }
 
   /// Launcher3's "Add app icons to Home screen": a newly installed app lands
@@ -502,7 +511,7 @@ class _LauncherScreenState extends State<LauncherScreen>
         });
       }
     } catch (_) {
-      _message('Your layout could not be saved. Please try again.');
+      _message(_s.layoutNotSavedRetry);
     } finally {
       _savingLayout = false;
     }
@@ -541,7 +550,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       await edit(platform);
       if (mounted) await _refreshWidgets();
     } catch (_) {
-      _message('The widget could not be updated. Please try again.');
+      _message(_s.widgetNotUpdated);
     } finally {
       if (mounted) setState(() => _widgetsBusy = false);
     }
@@ -551,7 +560,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     final options = await platform.available();
     if (!mounted) return;
     if (options.isEmpty) {
-      _message('No widgets are available from your installed apps.');
+      _message(_s.noWidgets);
       return;
     }
     final option = await showNxWidgetPicker(context, options);
@@ -577,7 +586,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     try {
       await action();
     } catch (_) {
-      _message('Android could not open that screen.');
+      _message(_s.screenNotOpened);
     }
   }
 
@@ -898,14 +907,14 @@ class _LauncherScreenState extends State<LauncherScreen>
           target(
             key: const ValueKey('drop-remove'),
             icon: Icons.close_rounded,
-            label: 'Remove',
+            label: _s.remove,
             enabled: canRemove,
             onDrop: _removeDragged,
           ),
           target(
             key: const ValueKey('drop-uninstall'),
             icon: Icons.delete_outline_rounded,
-            label: 'Uninstall',
+            label: _s.uninstall,
             enabled: app != null,
             onDrop: (_) {
               if (app != null) _action(() => widget.platform.uninstall(app));
@@ -931,7 +940,7 @@ class _LauncherScreenState extends State<LauncherScreen>
           pages,
           folders: _prefs.folders.where((f) => f.id != folder.id).toList(),
         );
-        _message('Folder "${folder.name}" removed from Home');
+        _message(_s.folderRemoved(folder.name));
       case _WidgetDrag(widget: final placed):
         _editWidgets((platform) => platform.remove(placed.id));
       case _DrawerAppDrag() || _NxCardDrag():
@@ -984,7 +993,7 @@ class _LauncherScreenState extends State<LauncherScreen>
             _rowsFor(destination),
           );
     if (next == null) {
-      _message('This page is full. Remove a shortcut to make room.');
+      _message(_s.pageFull);
       return;
     }
     pages[destination] = next;
@@ -1002,11 +1011,11 @@ class _LauncherScreenState extends State<LauncherScreen>
     if (index >= 0) {
       final folder = folders[index];
       if (folder.apps.contains(appId)) {
-        _message('This app is already in the folder.');
+        _message(_s.alreadyInFolder);
         return;
       }
       if (folder.apps.length >= _maxFolderMembers) {
-        _message('This folder is full.');
+        _message(_s.folderFull);
         return;
       }
       folders[index] = LauncherFolder(
@@ -1023,7 +1032,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       }
       final folder = LauncherFolder(
         id: 'folder:$next',
-        name: 'Folder',
+        name: _s.folder,
         apps: [targetId, appId],
       );
       folders.add(folder);
@@ -1121,7 +1130,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                           const SizedBox(height: 16),
                           FilledButton(
                             onPressed: _load,
-                            child: const Text('Try again'),
+                            child: Text(_s.tryAgain),
                           ),
                         ],
                       ),
@@ -1276,7 +1285,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     mainAxisAlignment: MainAxisAlignment.center,
     children: [
       for (final (index, label) in [
-        for (var i = 0; i < _pageSlots; i++) 'Home screen ${i + 1}',
+        for (var i = 0; i < _pageSlots; i++) _s.homeScreen(i + 1),
       ].indexed)
         Semantics(
           key: ValueKey('workspace-page-indicator-$index'),
@@ -1334,7 +1343,7 @@ class _LauncherScreenState extends State<LauncherScreen>
             child: Center(
               child: FilledButton.tonal(
                 onPressed: _refreshWidgets,
-                child: const Text('Retry widgets'),
+                child: Text(_s.retryWidgets),
               ),
             ),
           ),
@@ -1479,9 +1488,9 @@ class _LauncherScreenState extends State<LauncherScreen>
               : const [],
           wrapCard: (card, child) {
             final (label, icon) = switch (card) {
-              NxHomeCard.clock => ('Clock', Icons.schedule_rounded),
-              NxHomeCard.wifi => ('Wi-Fi', Icons.wifi_rounded),
-              NxHomeCard.battery => ('Battery', Icons.battery_std_rounded),
+              NxHomeCard.clock => (_s.clock, Icons.schedule_rounded),
+              NxHomeCard.wifi => (_s.wifi, Icons.wifi_rounded),
+              NxHomeCard.battery => (_s.battery, Icons.battery_std_rounded),
             };
             return _draggable(
               key: ValueKey('nx-card-${card.name}'),
@@ -1603,27 +1612,10 @@ class _LauncherScreenState extends State<LauncherScreen>
     ),
   );
 
-  static const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-  static const _months = [
-    'Jan',
-    'Feb',
-    'Mar',
-    'Apr',
-    'May',
-    'Jun',
-    'Jul',
-    'Aug',
-    'Sep',
-    'Oct',
-    'Nov',
-    'Dec',
-  ];
-
   /// Pixel-style "At a glance" line: date plus battery, top of screen 1.
   Widget _glance() {
     final now = widget.now();
-    final date =
-        '${_weekdays[now.weekday - 1]}, ${_months[now.month - 1]} ${now.day}';
+    final date = _s.shortDate(now);
     final battery = _status.battery;
     final style = _workspaceLabel;
     return Padding(
@@ -1631,18 +1623,23 @@ class _LauncherScreenState extends State<LauncherScreen>
       padding: const EdgeInsets.fromLTRB(24, 18, 24, 8),
       child: Semantics(
         container: true,
-        label: battery >= 0 ? '$date, battery $battery percent' : date,
+        label: battery >= 0 ? _s.batteryPercent(date, battery) : date,
         excludeSemantics: true,
         child: Row(
           children: [
             Flexible(
-              child: Text(
-                date,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: style.copyWith(
-                  fontSize: 22,
-                  fontWeight: FontWeight.w500,
+              // Myanmar dates are longer; shrink to fit instead of cutting off.
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  date,
+                  maxLines: 1,
+                  style: style.copyWith(
+                    fontSize: _s.my ? 19 : 22,
+                    height: _s.my ? 1.5 : null,
+                    fontWeight: FontWeight.w500,
+                  ),
                 ),
               ),
             ),
@@ -1658,7 +1655,7 @@ class _LauncherScreenState extends State<LauncherScreen>
               ),
               const SizedBox(width: 2),
               Text(
-                '$battery%',
+                _s.n('$battery%'),
                 style: style.copyWith(
                   fontSize: 15,
                   fontWeight: FontWeight.w500,
@@ -1692,8 +1689,8 @@ class _LauncherScreenState extends State<LauncherScreen>
   /// Pixel launcher's hotseat search. Swiping up anywhere also opens it.
   Widget _searchPill() => Semantics(
     button: true,
-    label: 'All apps',
-    hint: 'Search apps',
+    label: _s.allApps,
+    hint: _s.searchApps,
     excludeSemantics: true,
     child: Material(
       color: Colors.white.withValues(alpha: 0.86),
@@ -1709,16 +1706,16 @@ class _LauncherScreenState extends State<LauncherScreen>
               const SizedBox(width: 16),
               const Icon(Icons.search_rounded, color: _mint, size: 22),
               const SizedBox(width: 10),
-              const Expanded(
+              Expanded(
                 child: Text(
-                  'Search apps',
+                  _s.searchApps,
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
-                  style: TextStyle(color: _muted, fontSize: 15),
+                  style: const TextStyle(color: _muted, fontSize: 15),
                 ),
               ),
               Tooltip(
-                message: 'All apps',
+                message: _s.allApps,
                 child: InkResponse(
                   onTap: _allApps,
                   radius: 22,
@@ -1739,7 +1736,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     final app = slot < _prefs.dock.length ? _app(_prefs.dock[slot]) : null;
     return Semantics(
       button: true,
-      label: app?.label ?? 'Choose dock app',
+      label: app?.label ?? _s.chooseDockApp,
       child: InkWell(
         onTap: app == null ? null : () => _launch(app),
         onLongPress: app == null ? null : () => _appMenu(app),
@@ -1768,7 +1765,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     return Semantics(
       container: true,
       explicitChildNodes: true,
-      label: 'All apps',
+      label: _s.allApps,
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: _bg.withValues(alpha: 0.96),
@@ -1809,12 +1806,12 @@ class _LauncherScreenState extends State<LauncherScreen>
                         if (apps.length == 1) _launch(apps.single);
                       },
                       decoration: InputDecoration(
-                        hintText: 'Search apps',
+                        hintText: _s.searchApps,
                         prefixIcon: const Icon(Icons.search_rounded),
                         suffixIcon: query.isEmpty
                             ? null
                             : IconButton(
-                                tooltip: 'Clear search',
+                                tooltip: _s.clearSearch,
                                 onPressed: () {
                                   _search.clear();
                                   setState(() {});
@@ -1839,7 +1836,7 @@ class _LauncherScreenState extends State<LauncherScreen>
             ),
             Expanded(
               child: apps.isEmpty
-                  ? _empty('No apps found', 'Try another name.')
+                  ? _empty(_s.noAppsFound, _s.tryAnotherName)
                   : NotificationListener<OverscrollNotification>(
                       // Overscrolling down at the top closes the drawer.
                       onNotification: (n) {
@@ -1857,7 +1854,8 @@ class _LauncherScreenState extends State<LauncherScreen>
                           crossAxisCount: MediaQuery.sizeOf(context).width < 330
                               ? 4
                               : 5,
-                          mainAxisExtent: _tileHeight,
+                          // Myanmar app names get a second line in All apps.
+                          mainAxisExtent: _tileHeight + (_s.my ? 22 : 0),
                           crossAxisSpacing: 2,
                           mainAxisSpacing: 8,
                         ),
@@ -1895,7 +1893,12 @@ class _LauncherScreenState extends State<LauncherScreen>
         ),
       ),
       childWhenDragging: Opacity(opacity: 0.35, child: _tile(app)),
-      child: _tile(app, draggable: true, workspace: false),
+      child: _tile(
+        app,
+        draggable: true,
+        workspace: false,
+        labelLines: _s.my ? 2 : 1,
+      ),
     );
   }
 
@@ -1904,10 +1907,11 @@ class _LauncherScreenState extends State<LauncherScreen>
     bool large = false,
     bool draggable = false,
     bool? workspace,
+    int labelLines = 1,
   }) => Semantics(
     button: true,
     label: _badges.packages.contains(app.packageName)
-        ? '${app.label}, has notifications'
+        ? _s.hasNotifications(app.label)
         : app.label,
     excludeSemantics: true,
     onTap: () => _launch(app),
@@ -1924,7 +1928,7 @@ class _LauncherScreenState extends State<LauncherScreen>
             const SizedBox(height: 4),
             Text(
               app.label,
-              maxLines: 1,
+              maxLines: labelLines,
               overflow: TextOverflow.ellipsis,
               textAlign: TextAlign.center,
               style:
@@ -2021,7 +2025,7 @@ class _LauncherScreenState extends State<LauncherScreen>
           mainAxisSize: MainAxisSize.min,
           children: [
             ListTile(
-              title: const Text('Rename folder'),
+              title: Text(_s.renameFolder),
               leading: const Icon(Icons.edit_outlined),
               onTap: () {
                 Navigator.pop(sheet);
@@ -2029,7 +2033,7 @@ class _LauncherScreenState extends State<LauncherScreen>
               },
             ),
             ListTile(
-              title: const Text('Ungroup folder'),
+              title: Text(_s.ungroupFolder),
               leading: const Icon(Icons.folder_open_outlined),
               onTap: () {
                 Navigator.pop(sheet);
@@ -2048,7 +2052,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       context: context,
       builder: (dialog) => AlertDialog(
         scrollable: true,
-        title: const Text('Rename folder'),
+        title: Text(_s.renameFolder),
         content: TextFormField(
           key: const ValueKey('folder-name'),
           initialValue: name,
@@ -2057,23 +2061,23 @@ class _LauncherScreenState extends State<LauncherScreen>
           textInputAction: TextInputAction.done,
           onChanged: (value) => name = value,
           onFieldSubmitted: (value) => Navigator.pop(dialog, value.trim()),
-          decoration: const InputDecoration(labelText: 'Folder name'),
+          decoration: InputDecoration(labelText: _s.folderName),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(dialog),
-            child: const Text('Cancel'),
+            child: Text(_s.cancel),
           ),
           FilledButton(
             onPressed: () => Navigator.pop(dialog, name.trim()),
-            child: const Text('Save'),
+            child: Text(_s.save),
           ),
         ],
       ),
     );
     if (!mounted || renamed == null || renamed == folder.name) return;
     if (renamed.isEmpty) {
-      _message('Enter a name for the folder.');
+      _message(_s.enterFolderName);
       return;
     }
     await _save(
@@ -2146,7 +2150,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     final index = pages.indexWhere((p) => identical(p, page));
     final rows = index < 0 ? maxGridRows : _rowsFor(index);
     if (!fitsGrid(normalizePage(page, _columns), _columns, rows)) {
-      _message('This page is full. Remove a shortcut to make room.');
+      _message(_s.pageFull);
       return;
     }
     _savePages(pages, folders: folders);
@@ -2169,11 +2173,11 @@ class _LauncherScreenState extends State<LauncherScreen>
       start: _page.clamp(0, pages.length - 1),
     );
     if (page == null) {
-      _message('Your home screens are full. Remove a shortcut to add another.');
+      _message(_s.screensFull);
       return;
     }
     _savePages(pages);
-    _message('${app.label} added to Home screen ${page + 1}');
+    _message(_s.addedToHome(app.label, page + 1));
   }
 
   void _removeFromHome(String id) {
@@ -2250,14 +2254,14 @@ class _LauncherScreenState extends State<LauncherScreen>
             ),
             const Divider(height: 1),
             if (homePage == null)
-              action(Icons.add_to_home_screen_rounded, 'Add to Home', () {
+              action(Icons.add_to_home_screen_rounded, _s.addToHome, () {
                 Navigator.pop(sheet);
                 _addToHome(app);
               })
             else
               action(
                 Icons.remove_circle_outline_rounded,
-                'Remove from Home',
+                _s.removeFromHome,
                 () {
                   Navigator.pop(sheet);
                   _removeFromHome(app.id);
@@ -2266,7 +2270,7 @@ class _LauncherScreenState extends State<LauncherScreen>
             if (inDock)
               action(
                 Icons.remove_circle_outline_rounded,
-                'Remove from dock',
+                _s.removeFromDock,
                 () {
                   Navigator.pop(sheet);
                   _save(
@@ -2279,15 +2283,15 @@ class _LauncherScreenState extends State<LauncherScreen>
                 },
               )
             else
-              action(Icons.dock_rounded, 'Add to dock', () {
+              action(Icons.dock_rounded, _s.addToDock, () {
                 Navigator.pop(sheet);
                 _chooseDock(app);
               }),
-            action(Icons.info_outline_rounded, 'App info', () {
+            action(Icons.info_outline_rounded, _s.appInfo, () {
               Navigator.pop(sheet);
               _action(() => widget.platform.openAppInfo(app));
             }),
-            action(Icons.delete_outline_rounded, 'Uninstall', () {
+            action(Icons.delete_outline_rounded, _s.uninstall, () {
               Navigator.pop(sheet);
               _action(() => widget.platform.uninstall(app));
             }),
@@ -2309,7 +2313,7 @@ class _LauncherScreenState extends State<LauncherScreen>
             Padding(
               padding: const EdgeInsets.all(16),
               child: Text(
-                'Place ${app.label} in dock',
+                _s.placeInDock(app.label),
                 style: const TextStyle(
                   fontSize: 18,
                   fontWeight: FontWeight.w600,
@@ -2324,8 +2328,8 @@ class _LauncherScreenState extends State<LauncherScreen>
                 ),
                 title: Text(
                   index < _prefs.dock.length
-                      ? _app(_prefs.dock[index])?.label ?? 'Empty slot'
-                      : 'Empty slot',
+                      ? _app(_prefs.dock[index])?.label ?? _s.emptySlot
+                      : _s.emptySlot,
                 ),
                 onTap: () {
                   Navigator.pop(sheet);
@@ -2388,15 +2392,15 @@ class _LauncherScreenState extends State<LauncherScreen>
               children: [
                 Row(
                   children: [
-                    shortcut(Icons.wallpaper_rounded, 'Wallpaper & style', () {
+                    shortcut(Icons.wallpaper_rounded, _s.wallpaperStyle, () {
                       Navigator.pop(sheet);
                       _action(widget.platform.openWallpaperPicker);
                     }),
-                    shortcut(Icons.widgets_outlined, 'Widgets', () {
+                    shortcut(Icons.widgets_outlined, _s.widgets, () {
                       Navigator.pop(sheet);
                       _addWidget(_page);
                     }),
-                    shortcut(Icons.tune_rounded, 'Home settings', () {
+                    shortcut(Icons.tune_rounded, _s.homeSettings, () {
                       Navigator.pop(sheet);
                       _action(widget.platform.openHomeSettings);
                     }),
@@ -2405,9 +2409,9 @@ class _LauncherScreenState extends State<LauncherScreen>
                 const SizedBox(height: 12),
                 const Divider(height: 1),
                 const SizedBox(height: 16),
-                const Text(
-                  'Home screen grid',
-                  style: TextStyle(color: _muted, fontSize: 13),
+                Text(
+                  _s.homeScreenGrid,
+                  style: const TextStyle(color: _muted, fontSize: 13),
                 ),
                 const SizedBox(height: 8),
                 Wrap(
@@ -2415,7 +2419,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                   children: [
                     for (final columns in [4, 3])
                       ChoiceChip(
-                        label: Text(columns == 4 ? '4 × 5' : '3 × 4 · larger'),
+                        label: Text(columns == 4 ? _s.grid4 : _s.grid3),
                         selected: _prefs.homeColumns == columns,
                         onSelected: (_) async {
                           await _save(_prefs.copyWith(homeColumns: columns));
@@ -2429,7 +2433,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                   key: const ValueKey('add-new-apps'),
                   contentPadding: EdgeInsets.zero,
                   secondary: const Icon(Icons.add_to_home_screen_rounded),
-                  title: const Text('Add new apps to Home screen'),
+                  title: Text(_s.addNewApps),
                   value: _prefs.addNewApps,
                   onChanged: (value) async {
                     await _save(_prefs.copyWith(addNewApps: value));
@@ -2440,7 +2444,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                   key: const ValueKey('backup-layout'),
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.save_alt_rounded),
-                  title: const Text('Back up home layout'),
+                  title: Text(_s.backupLayout),
                   onTap: () {
                     Navigator.pop(sheet);
                     _backupLayout();
@@ -2450,22 +2454,29 @@ class _LauncherScreenState extends State<LauncherScreen>
                   key: const ValueKey('restore-layout'),
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.restore_rounded),
-                  title: const Text('Restore home layout'),
+                  title: Text(_s.restoreLayout),
                   onTap: () {
                     Navigator.pop(sheet);
                     _restoreLayout();
                   },
                 ),
                 ListTile(
+                  key: const ValueKey('language'),
+                  contentPadding: EdgeInsets.zero,
+                  leading: const Icon(Icons.translate_rounded),
+                  title: Text(_s.language),
+                  subtitle: Text(_s.languageValue),
+                  onTap: () {
+                    Navigator.pop(sheet);
+                    _action(widget.platform.openLanguageSettings);
+                  },
+                ),
+                ListTile(
                   key: const ValueKey('notification-dots'),
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.circle_notifications_outlined),
-                  title: const Text('Notification dots'),
-                  subtitle: Text(
-                    _badges.enabled
-                        ? 'On'
-                        : 'Off · allow Notification access for NX Home',
-                  ),
+                  title: Text(_s.notificationDots),
+                  subtitle: Text(_badges.enabled ? _s.on : _s.dotsOff),
                   onTap: () {
                     Navigator.pop(sheet);
                     _action(widget.platform.openNotificationAccess);
@@ -2474,8 +2485,8 @@ class _LauncherScreenState extends State<LauncherScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.lock_outline_rounded),
-                  title: const Text('Cute NX lock screen'),
-                  subtitle: const Text('Apply the matching sprout wallpaper'),
+                  title: Text(_s.lockScreen),
+                  subtitle: Text(_s.lockScreenHint),
                   onTap: () {
                     Navigator.pop(sheet);
                     _applyLockWallpaper();
@@ -2484,7 +2495,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                 ListTile(
                   contentPadding: EdgeInsets.zero,
                   leading: const Icon(Icons.settings_outlined),
-                  title: const Text('Android settings'),
+                  title: Text(_s.androidSettings),
                   onTap: () {
                     Navigator.pop(sheet);
                     _action(widget.platform.openSettings);
@@ -2503,9 +2514,9 @@ class _LauncherScreenState extends State<LauncherScreen>
       final saved = await widget.platform.exportLayout(
         const JsonEncoder.withIndent('  ').convert(_prefs.toBackup()),
       );
-      if (saved) _message('Home layout saved.');
+      if (saved) _message(_s.layoutSaved);
     } catch (_) {
-      _message('The layout could not be saved.');
+      _message(_s.layoutNotSaved);
     }
   }
 
@@ -2521,16 +2532,16 @@ class _LauncherScreenState extends State<LauncherScreen>
       }
       final restored = LauncherPreferences.fromBackup(decoded);
       if (restored == null) {
-        _message("That file isn't an NX Home layout.");
+        _message(_s.notALayout);
         return;
       }
       await _save(restored);
       if (!mounted) return;
       if (_pages.hasClients) _pages.jumpToPage(0);
       setState(() => _page = 0);
-      _message('Home layout restored.');
+      _message(_s.layoutRestored);
     } catch (_) {
-      _message('The layout could not be restored.');
+      _message(_s.layoutNotRestored);
     }
   }
 
@@ -2538,17 +2549,15 @@ class _LauncherScreenState extends State<LauncherScreen>
     try {
       await widget.platform.applyCuteLockWallpaper();
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(content: Text('Cute NX lock wallpaper applied')),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_s.lockApplied)));
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(
-          const SnackBar(
-            content: Text('The lock wallpaper could not be changed'),
-          ),
-        );
+        ScaffoldMessenger.of(
+          context,
+        ).showSnackBar(SnackBar(content: Text(_s.lockFailed)));
       }
     }
   }
