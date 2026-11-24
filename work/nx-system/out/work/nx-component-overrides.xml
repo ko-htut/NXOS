@@ -5,4 +5,8 @@
     <component-override package="com.android.launcher3">
         <component class="com.android.launcher3.uioverrides.QuickstepLauncher" enabled="false" />
     </component-override>
+    <!-- C6: the WebView test shell leaves the launcher and link handling; NX Browser is the browser. -->
+    <component-override package="org.chromium.webview_shell">
+        <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
+    </component-override>
 </config>

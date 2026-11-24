@@ -17,6 +17,7 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               colours, 24dp cards, NX header (../nx-settings)
   * /system/system_ext/priv-app/SystemUI/SystemUI.apk         NX combined status SystemUI 0.2.3 (stale oat removed)
   * /system/product/overlay/NXDialer|NXMessaging|NXContacts   NX phone-app colours (Monet accent) RROs
+  * /system/app/NXBrowser/NXBrowser.apk                       NX Browser (system WebView); NXClock/NXFiles/NXCalendar RROs
   * /system/product/media/audio/{ringtones,notifications,alarms,ui}/  NX sound pack (defaults via ro.config.*)
   * /system/priv-app/NXSetup/NXSetup.apk                       NX first-boot setup wizard (HOME + SETUP_WIZARD, priority 5)
   * /system/etc/permissions/privapp-permissions-nx-setup.xml  its privileged-permission allowlist (enforce mode)
@@ -68,6 +69,11 @@ INPUTS = {
     "rro_dialer": HERE.parent / "nx-phone/out/NXDialerOverlay.apk",
     "rro_messaging": HERE.parent / "nx-phone/out/NXMessagingOverlay.apk",
     "rro_contacts": HERE.parent / "nx-phone/out/NXContactsOverlay.apk",
+    # C6: NX Browser (BROWSER role via config_defaultBrowser in NXIdentity) and core-app colour RROs.
+    "nx_browser": ROOT / "outputs/NX-Browser.apk",
+    "rro_deskclock": HERE.parent / "nx-apps/out/NXDeskclockOverlay.apk",
+    "rro_documentsui": HERE.parent / "nx-apps/out/NXDocumentsuiOverlay.apk",
+    "rro_calendar": HERE.parent / "nx-apps/out/NXCalendarOverlay.apk",
 }
 
 # Keys added (not replaced) at the end of a build.prop; stock does not define them.
@@ -114,6 +120,9 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.nx1.overlay.dialer" enabled="true" />
     <overlay package="dev.nx1.overlay.messaging" enabled="true" />
     <overlay package="dev.nx1.overlay.contacts" enabled="true" />
+    <overlay package="dev.nx1.overlay.deskclock" enabled="true" />
+    <overlay package="dev.nx1.overlay.documentsui" enabled="true" />
+    <overlay package="dev.nx1.overlay.calendar" enabled="true" />
 </config>
 """
 
@@ -151,6 +160,10 @@ COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
 <config>
     <component-override package="com.android.launcher3">
         <component class="com.android.launcher3.uioverrides.QuickstepLauncher" enabled="false" />
+    </component-override>
+    <!-- C6: the WebView test shell leaves the launcher and link handling; NX Browser is the browser. -->
+    <component-override package="org.chromium.webview_shell">
+        <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
     </component-override>
 </config>
 """
@@ -235,12 +248,16 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXDialer.apk": INPUTS["rro_dialer"],
         "/system/product/overlay/NXMessaging.apk": INPUTS["rro_messaging"],
         "/system/product/overlay/NXContacts.apk": INPUTS["rro_contacts"],
+        "/system/app/NXBrowser/NXBrowser.apk": INPUTS["nx_browser"],
+        "/system/product/overlay/NXClock.apk": INPUTS["rro_deskclock"],
+        "/system/product/overlay/NXFiles.apk": INPUTS["rro_documentsui"],
+        "/system/product/overlay/NXCalendar.apk": INPUTS["rro_calendar"],
         **{f"/system/product/media/audio/{group}/{name}.ogg": SOUNDS / group / f"{name}.ogg"
            for group, names in NX_SOUNDS.items() for name in names},
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
-            "/system/priv-app/NXSetup"]
+            "/system/priv-app/NXSetup", "/system/app/NXBrowser"]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.

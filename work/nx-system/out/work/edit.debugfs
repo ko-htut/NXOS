@@ -25,6 +25,10 @@ rm /system/system_ext/priv-app/SystemUI/SystemUI.apk
 rm /system/product/overlay/NXDialer.apk
 rm /system/product/overlay/NXMessaging.apk
 rm /system/product/overlay/NXContacts.apk
+rm /system/app/NXBrowser/NXBrowser.apk
+rm /system/product/overlay/NXClock.apk
+rm /system/product/overlay/NXFiles.apk
+rm /system/product/overlay/NXCalendar.apk
 rm /system/product/media/audio/ringtones/NX_Hello.ogg
 rm /system/product/media/audio/ringtones/NX_Bubbles.ogg
 rm /system/product/media/audio/notifications/NX_Pop.ogg
@@ -64,6 +68,11 @@ set_inode_field /system/priv-app/NXSetup mode 040755
 set_inode_field /system/priv-app/NXSetup uid 0
 set_inode_field /system/priv-app/NXSetup gid 0
 ea_set -f selinux.label /system/priv-app/NXSetup security.selinux
+mkdir /system/app/NXBrowser
+set_inode_field /system/app/NXBrowser mode 040755
+set_inode_field /system/app/NXBrowser uid 0
+set_inode_field /system/app/NXBrowser gid 0
+ea_set -f selinux.label /system/app/NXBrowser security.selinux
 cd /system/media
 write in0.bin bootanimation.zip
 set_inode_field /system/media/bootanimation.zip mode 0100644
@@ -197,99 +206,127 @@ set_inode_field /system/product/overlay/NXContacts.apk uid 0
 set_inode_field /system/product/overlay/NXContacts.apk gid 0
 ea_set -f selinux.label /system/product/overlay/NXContacts.apk security.selinux
 cd /
+cd /system/app/NXBrowser
+write in19.bin NXBrowser.apk
+set_inode_field /system/app/NXBrowser/NXBrowser.apk mode 0100644
+set_inode_field /system/app/NXBrowser/NXBrowser.apk uid 0
+set_inode_field /system/app/NXBrowser/NXBrowser.apk gid 0
+ea_set -f selinux.label /system/app/NXBrowser/NXBrowser.apk security.selinux
+cd /
+cd /system/product/overlay
+write in20.bin NXClock.apk
+set_inode_field /system/product/overlay/NXClock.apk mode 0100644
+set_inode_field /system/product/overlay/NXClock.apk uid 0
+set_inode_field /system/product/overlay/NXClock.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXClock.apk security.selinux
+cd /
+cd /system/product/overlay
+write in21.bin NXFiles.apk
+set_inode_field /system/product/overlay/NXFiles.apk mode 0100644
+set_inode_field /system/product/overlay/NXFiles.apk uid 0
+set_inode_field /system/product/overlay/NXFiles.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXFiles.apk security.selinux
+cd /
+cd /system/product/overlay
+write in22.bin NXCalendar.apk
+set_inode_field /system/product/overlay/NXCalendar.apk mode 0100644
+set_inode_field /system/product/overlay/NXCalendar.apk uid 0
+set_inode_field /system/product/overlay/NXCalendar.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXCalendar.apk security.selinux
+cd /
 cd /system/product/media/audio/ringtones
-write in19.bin NX_Hello.ogg
+write in23.bin NX_Hello.ogg
 set_inode_field /system/product/media/audio/ringtones/NX_Hello.ogg mode 0100644
 set_inode_field /system/product/media/audio/ringtones/NX_Hello.ogg uid 0
 set_inode_field /system/product/media/audio/ringtones/NX_Hello.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ringtones/NX_Hello.ogg security.selinux
 cd /
 cd /system/product/media/audio/ringtones
-write in20.bin NX_Bubbles.ogg
+write in24.bin NX_Bubbles.ogg
 set_inode_field /system/product/media/audio/ringtones/NX_Bubbles.ogg mode 0100644
 set_inode_field /system/product/media/audio/ringtones/NX_Bubbles.ogg uid 0
 set_inode_field /system/product/media/audio/ringtones/NX_Bubbles.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ringtones/NX_Bubbles.ogg security.selinux
 cd /
 cd /system/product/media/audio/notifications
-write in21.bin NX_Pop.ogg
+write in25.bin NX_Pop.ogg
 set_inode_field /system/product/media/audio/notifications/NX_Pop.ogg mode 0100644
 set_inode_field /system/product/media/audio/notifications/NX_Pop.ogg uid 0
 set_inode_field /system/product/media/audio/notifications/NX_Pop.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/notifications/NX_Pop.ogg security.selinux
 cd /
 cd /system/product/media/audio/notifications
-write in22.bin NX_Chime.ogg
+write in26.bin NX_Chime.ogg
 set_inode_field /system/product/media/audio/notifications/NX_Chime.ogg mode 0100644
 set_inode_field /system/product/media/audio/notifications/NX_Chime.ogg uid 0
 set_inode_field /system/product/media/audio/notifications/NX_Chime.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/notifications/NX_Chime.ogg security.selinux
 cd /
 cd /system/product/media/audio/notifications
-write in23.bin NX_Leaf.ogg
+write in27.bin NX_Leaf.ogg
 set_inode_field /system/product/media/audio/notifications/NX_Leaf.ogg mode 0100644
 set_inode_field /system/product/media/audio/notifications/NX_Leaf.ogg uid 0
 set_inode_field /system/product/media/audio/notifications/NX_Leaf.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/notifications/NX_Leaf.ogg security.selinux
 cd /
 cd /system/product/media/audio/alarms
-write in24.bin NX_Morning.ogg
+write in28.bin NX_Morning.ogg
 set_inode_field /system/product/media/audio/alarms/NX_Morning.ogg mode 0100644
 set_inode_field /system/product/media/audio/alarms/NX_Morning.ogg uid 0
 set_inode_field /system/product/media/audio/alarms/NX_Morning.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/alarms/NX_Morning.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in25.bin Lock.ogg
+write in29.bin Lock.ogg
 set_inode_field /system/product/media/audio/ui/Lock.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/Lock.ogg uid 0
 set_inode_field /system/product/media/audio/ui/Lock.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/Lock.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in26.bin Unlock.ogg
+write in30.bin Unlock.ogg
 set_inode_field /system/product/media/audio/ui/Unlock.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/Unlock.ogg uid 0
 set_inode_field /system/product/media/audio/ui/Unlock.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/Unlock.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in27.bin ChargingStarted.ogg
+write in31.bin ChargingStarted.ogg
 set_inode_field /system/product/media/audio/ui/ChargingStarted.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/ChargingStarted.ogg uid 0
 set_inode_field /system/product/media/audio/ui/ChargingStarted.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/ChargingStarted.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in28.bin WirelessChargingStarted.ogg
+write in32.bin WirelessChargingStarted.ogg
 set_inode_field /system/product/media/audio/ui/WirelessChargingStarted.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/WirelessChargingStarted.ogg uid 0
 set_inode_field /system/product/media/audio/ui/WirelessChargingStarted.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/WirelessChargingStarted.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in29.bin LowBattery.ogg
+write in33.bin LowBattery.ogg
 set_inode_field /system/product/media/audio/ui/LowBattery.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/LowBattery.ogg uid 0
 set_inode_field /system/product/media/audio/ui/LowBattery.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/LowBattery.ogg security.selinux
 cd /
 cd /system
-write in30.bin build.prop
+write in34.bin build.prop
 set_inode_field /system/build.prop mode 0100600
 set_inode_field /system/build.prop uid 0
 set_inode_field /system/build.prop gid 0
 ea_set -f selinux.label /system/build.prop security.selinux
 cd /
 cd /system/product/etc
-write in31.bin build.prop
+write in35.bin build.prop
 set_inode_field /system/product/etc/build.prop mode 0100600
 set_inode_field /system/product/etc/build.prop uid 0
 set_inode_field /system/product/etc/build.prop gid 0
 ea_set -f selinux.label /system/product/etc/build.prop security.selinux
 cd /
 cd /system/system_ext/etc
-write in32.bin build.prop
+write in36.bin build.prop
 set_inode_field /system/system_ext/etc/build.prop mode 0100600
 set_inode_field /system/system_ext/etc/build.prop uid 0
 set_inode_field /system/system_ext/etc/build.prop gid 0

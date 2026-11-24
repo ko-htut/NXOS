@@ -1,0 +1,20 @@
+<resources>
+    <!-- Clock's background was a fixed indigo; NX uses the deep theme tone. -->
+    <color name="default_background">@android:color/system_accent1_800</color>
+    <!-- Theme.DeskClock, copied from stock with only the accent changed (was #DA4336 red). -->
+    <style name="Theme.DeskClock" parent="@*com.android.deskclock:style/Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@*com.android.deskclock:color/default_background</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:navigationBarColor">#66000000</item>
+        <item name="android:timePickerStyle">@*com.android.deskclock:style/Widget.TimePicker</item>
+        <item name="android:popupTheme">@*com.android.deskclock:style/ThemeOverlay.Popup</item>
+        <item name="android:colorBackgroundFloating">#FF303030</item>
+        <item name="*com.android.deskclock:colorAccent">@android:color/system_accent1_300</item>
+        <item name="*com.android.deskclock:colorBackgroundFloating">#FF303030</item>
+        <item name="*com.android.deskclock:colorControlActivated">@android:color/white</item>
+        <item name="*com.android.deskclock:colorControlNormal">?android:attr/textColorPrimary</item>
+        <item name="*com.android.deskclock:colorPrimaryDark">#66000000</item>
+        <item name="*com.android.deskclock:imageButtonStyle">@*com.android.deskclock:style/Widget.ImageButton</item>
+        <item name="*com.android.deskclock:popupTheme">@*com.android.deskclock:style/ThemeOverlay.Popup</item>
+    </style>
+</resources>

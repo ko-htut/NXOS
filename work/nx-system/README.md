@@ -96,3 +96,18 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
 - **Flashing:** the first two attempts failed with USB errors (`e00002ed`/`e000404f`) and left the super
   half-written. After a cable reconnect the third attempt worked.
 - **Rollback:** `out/previous-2026-11-24i/` (C1–C3 super), then `-g`, `-h`.
+
+## C5 + C6: volume panel, NX Browser, core-app colours (2026-11-24, flashed)
+
+- **Super:** expanded SHA-256 `cb566021e7f52bc02617a97961bbf76cbf2e33b0a874877dfcaceb14c299254e`.
+- **What it adds:**
+  - SystemUI 0.3.0 (NX volume panel bridge), NX Status Bar 0.2.1 and NX Quickstep 0.10.1.
+  - NXIdentity 1.3, with the framework `ic_audio_*` glyphs and `config_defaultBrowser` = dev.nx1.browser.
+  - NX Browser in `/system/app/NXBrowser`.
+  - The NXClock, NXFiles and NXCalendar RROs.
+  - The WebView test shell's activity disabled through `nx-component-overrides.xml`.
+- **Checked on the phone:**
+  - Boot is clean and NX Browser holds BROWSER.
+  - The five app overlays are enabled.
+  - Clock and Files follow the theme.
+- **Rollback:** `out/previous-2026-11-24j/` (the C4 super), then `-h`, `-i`.

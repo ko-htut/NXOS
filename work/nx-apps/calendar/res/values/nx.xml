@@ -1,0 +1,5 @@
+<resources>
+    <!-- Holo blue selection and "now" highlights become the theme accent. -->
+    <color name="calendar_grid_area_selected">@android:color/system_accent1_200</color>
+    <color name="appwidget_row_in_progress">@android:color/system_accent1_100</color>
+</resources>

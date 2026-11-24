@@ -1,0 +1,4 @@
+<resources>
+    <color name="primary">@android:color/system_accent1_600</color>
+    <color name="list_item_selected_background_color">@android:color/system_accent1_100</color>
+</resources>
