@@ -111,3 +111,10 @@ Round 8b (`r8b`) checks the fixes:
 - **A3:** the back gesture from the viewer shows the predictive-back card shrinking to the grid. OK.
 - **A5:** lock fades Home to black. On wake the lock clock fades in, and swiping up shows the NX lock page and then Home. Smooth. OK.
 - The large frame gaps (up to 3 s) are still screens, because screenrecord writes no frames while nothing changes.
+
+### Round 9: drawer pre-build and QS colours
+
+| # | Found | Result |
+|---|---|---|
+| B5 | Drawer open showed ~2 frames: the grid was built on the first frame and rebuilt every animation frame | NX Home 0.17.6 keeps the drawer mounted offstage (pre-built) and builds both views once per state change. Recording `drawer2`: the open now runs about 8 frames with no frame gaps (opening is still front-loaded by the emphasized curve). Close is smooth |
+| A4 | Stale QS colours, checked with adb pulls (`qs1`–`qs3`) | Only on the **first** shade pull after a theme change: the tiles show the old theme for ~150 ms (with a 154 ms stall) and then cross to the new colours. Later pulls are clean. A fix needs a SystemUI dex patch of the QS tile colours |

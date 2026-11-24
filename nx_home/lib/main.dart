@@ -156,6 +156,7 @@ class LauncherScreen extends StatefulWidget {
 class _LauncherScreenState extends State<LauncherScreen>
     with SingleTickerProviderStateMixin {
   final _search = TextEditingController();
+  final _searchFocus = FocusNode();
   final _pages = PageController();
   final _pageViewport = GlobalKey();
   final _itemPositions = <(int, Object), GlobalKey>{};
@@ -224,6 +225,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     _edgeTimer?.cancel();
     _widgetChanges?.cancel();
     _search.dispose();
+    _searchFocus.dispose();
     _pages.dispose();
     _wakeReveal.dispose();
     widget.platform.setEventHandler(null);
@@ -624,15 +626,12 @@ class _LauncherScreenState extends State<LauncherScreen>
   double get _tileHeight =>
       66 + MediaQuery.textScalerOf(context).scale(12) * 1.5;
 
-  bool _focusSearch = false;
-
   void _allApps({bool focusSearch = false}) {
     if (_drawer || _drag != null) return;
     _search.clear();
-    setState(() {
-      _drawer = true;
-      _focusSearch = focusSearch;
-    });
+    setState(() => _drawer = true);
+    // The drawer stays mounted (pre-built), so autofocus no longer fires: focus the search field directly.
+    if (focusSearch) _searchFocus.requestFocus();
   }
 
   Future<void> _showPage(int page) async {
@@ -1162,50 +1161,59 @@ class _LauncherScreenState extends State<LauncherScreen>
                       )
                     // NX drawer motion: the drawer rises a little and fades in over Home (and back out);
                     // Home stays mounted underneath so its pages keep their state.
-                    : TweenAnimationBuilder<double>(
-                        tween: Tween(end: _drawer ? 1 : 0),
-                        duration: MediaQuery.disableAnimationsOf(context)
-                            ? Duration.zero
-                            : const Duration(milliseconds: 240),
-                        curve: const Cubic(0.2, 0, 0, 1),
-                        builder: (context, t, _) => Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            Offstage(
-                              offstage: t >= 1 && !_drawerDragOut,
-                              child: IgnorePointer(
-                                ignoring: _drawer && !_drawerDragOut,
-                                child: Opacity(
-                                  opacity: (1 - t * 0.9).clamp(0.0, 1.0),
-                                  child: Transform.scale(
-                                    scale: 1 - 0.04 * t,
-                                    child: _wakeHomeView(),
-                                  ),
-                                ),
-                              ),
-                            ),
-                            if (t > 0)
-                              IgnorePointer(
-                                ignoring: _drawerDragOut || !_drawer,
-                                child: AnimatedOpacity(
-                                  opacity: _drawerDragOut ? 0 : 1,
-                                  duration: const Duration(milliseconds: 150),
-                                  child: Opacity(
-                                    opacity: t.clamp(0.0, 1.0),
-                                    child: Transform.translate(
-                                      offset: Offset(0, (1 - t) * 48),
-                                      child: _drawerView(),
-                                    ),
-                                  ),
-                                ),
-                              ),
-                          ],
-                        ),
-                      ),
+                    : _drawerMotion(_wakeHomeView(), _drawerView()),
               ),
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  /// NX drawer motion. The drawer is pre-built and kept mounted offstage while closed, so opening it starts
+  /// on its first frame instead of stalling to build the grid; both views are built once per state change
+  /// and reused on every animation frame.
+  Widget _drawerMotion(Widget home, Widget drawer) {
+    return TweenAnimationBuilder<double>(
+      tween: Tween(end: _drawer ? 1 : 0),
+      duration: MediaQuery.disableAnimationsOf(context)
+          ? Duration.zero
+          : const Duration(milliseconds: 240),
+      curve: const Cubic(0.2, 0, 0, 1),
+      builder: (context, t, _) => Stack(
+        fit: StackFit.expand,
+        children: [
+          Offstage(
+            offstage: t >= 1 && !_drawerDragOut,
+            child: IgnorePointer(
+              ignoring: _drawer && !_drawerDragOut,
+              child: Opacity(
+                opacity: (1 - t * 0.9).clamp(0.0, 1.0),
+                child: Transform.scale(scale: 1 - 0.04 * t, child: home),
+              ),
+            ),
+          ),
+          Offstage(
+            offstage: t <= 0,
+            child: TickerMode(
+              enabled: t > 0,
+              child: IgnorePointer(
+                ignoring: _drawerDragOut || !_drawer,
+                child: AnimatedOpacity(
+                  opacity: _drawerDragOut ? 0 : 1,
+                  duration: const Duration(milliseconds: 150),
+                  child: Opacity(
+                    opacity: t.clamp(0.0, 1.0),
+                    child: Transform.translate(
+                      offset: Offset(0, (1 - t) * 48),
+                      child: drawer,
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -1835,8 +1843,6 @@ class _LauncherScreenState extends State<LauncherScreen>
     final apps = _apps
         .where((a) => a.label.toLowerCase().contains(query))
         .toList();
-    final focus = _focusSearch;
-    _focusSearch = false;
     return Semantics(
       container: true,
       explicitChildNodes: true,
@@ -1874,7 +1880,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                     child: TextField(
                       key: const ValueKey('app-search'),
                       controller: _search,
-                      autofocus: focus,
+                      focusNode: _searchFocus,
                       textInputAction: TextInputAction.search,
                       onChanged: (_) => setState(() {}),
                       onSubmitted: (_) {

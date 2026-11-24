@@ -47,7 +47,10 @@ void main() {
     final platform = _FakeLauncherPlatform();
     await _mount(tester, platform);
     double homeOffset() => tester
-        .widget<Transform>(find.byKey(const ValueKey('nx-wake-reveal')))
+        .widget<Transform>(
+          // Home sits offstage under the open drawer (0.17.5 drawer motion).
+          find.byKey(const ValueKey('nx-wake-reveal'), skipOffstage: false),
+        )
         .transform
         .getTranslation()
         .y;
@@ -1397,7 +1400,8 @@ class _FakeLauncherPlatform implements LauncherPlatform {
       const DeviceStatus(battery: 100, wifi: true, isDefaultHome: true);
 
   @override
-  Future<void> launch(LauncherApp app, {bool zoomed = false}) async => launched.add(app);
+  Future<void> launch(LauncherApp app, {bool zoomed = false}) async =>
+      launched.add(app);
 
   @override
   void setEventHandler(void Function(String event)? handler) =>
