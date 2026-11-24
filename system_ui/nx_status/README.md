@@ -44,3 +44,26 @@ Current logical cutout/insets were verified after a reversible framework-overlay
 ## Later portrait alignment update
 
 The resource-only status-bar overlay v0.1.1 moves shared portrait contents down 4dp and the end group right 6dp, preserving start padding, corner protection and the 60dp bar. Actual bounds changed from `[444,0][492,90]` to `[453,12][501,90]`; the centered glyph moved +9,+6px. A normal explicit guest reboot was required to apply this update to the retained SystemUI instance. The v0.2.0 SystemUI APK hash is unchanged. Current proof and screenshots are in [alignment verification](../../outputs/nx-status-alignment/verification.json). Earlier field-trial receipts remain historical records.
+
+## 0.2.2: battery level colours (2026-11-24)
+
+- The battery ring stroke is 2.0, which is 0.2 thicker than the 1.8 Wi-Fi marks.
+- The filled ring takes an NX colour by level (`NxStatusDrawable.levelColor`). There are light variants for dark
+  backgrounds and deep variants for light backgrounds:
+
+  | Level | Colour |
+  |---|---|
+  | above 50% | NX green |
+  | 31–50% | butter / amber |
+  | 16–30% | peach / orange |
+  | 15% and below | red |
+  | charging | mint |
+
+- At 15% and below the ring keeps the battery, because it turns red itself. Before, the native battery came back
+  beside it. Saver, incompatible charger, defender and bad health still hand the battery back to native.
+- Packaging: `outputs/NX-SystemUI-CP3A-Combined-0.2.2.apk` is the 0.2.0 APK with only `classes4.dex` replaced
+  by `integration/out/dex/classes.dex`. It is zipaligned (`-P 16 4`) and signed with the AOSP development key
+  (c8a2e9bc…). It was installed as a staged session followed by a reboot, and the on-device SHA256 is
+  `bf8a3c18460592b7bbae654d9cc5e11c1610bb5b9a3cb1b4c2b4cf6819dc982f`.
+- Checked on the phone with `dumpsys battery set` at 80/40/20/10% and while charging. It is still a data update;
+  it is not baked into the super yet.

@@ -96,10 +96,33 @@ public final class NxStatusDrawable extends Drawable {
         canvas.restoreToCount(save);
     }
 
+    /** Battery ring stroke: 0.2 thicker than the 1.8 Wi-Fi marks so the level reads first. */
+    private static final float RING_STROKE = 2.0f;
+
+    /**
+     * NX level colours for the filled ring. Light variants sit on dark backgrounds (white icons),
+     * deeper variants on light backgrounds (ink icons), so both keep contrast.
+     */
+    static int levelColor(int percent, boolean charging, boolean onDarkBackground) {
+        if (charging) return onDarkBackground ? 0xFF5FD69A : 0xFF1F8A55;   // NX mint
+        if (percent > 50) return onDarkBackground ? 0xFF6FD3A0 : 0xFF216B48; // NX green
+        if (percent > 30) return onDarkBackground ? 0xFFF6C85F : 0xFFA86F00; // butter / amber
+        if (percent > 15) return onDarkBackground ? 0xFFF59A5B : 0xFFB8541A; // peach / orange
+        return onDarkBackground ? 0xFFFF6B6B : 0xFFC62828;                   // red
+    }
+
+    private boolean onDarkBackground() {
+        int c = palette.foreground;
+        double l = 0.2126 * Color.red(c) + 0.7152 * Color.green(c) + 0.0722 * Color.blue(c);
+        return l > 140;
+    }
+
     private void drawBattery(Canvas canvas) {
-        stroke(palette.track, 1.8f);
+        stroke(palette.track, RING_STROKE);
         canvas.drawArc(RING, 140f, 260f, false, paint);
-        stroke(palette.foreground, 1.8f);
+        stroke(status.batteryPercent >= 0
+                ? levelColor(status.batteryPercent, status.charging, onDarkBackground())
+                : palette.foreground, RING_STROKE);
         if (status.batteryPercent == -1) {
             paint.setPathEffect(unknownDashes);
             canvas.drawArc(RING, 140f, 260f, false, paint);

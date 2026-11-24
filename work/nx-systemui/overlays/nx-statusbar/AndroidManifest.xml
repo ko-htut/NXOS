@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.nx1.overlay.systemui" android:versionCode="2" android:versionName="0.1.1">
+    package="dev.nx1.overlay.systemui" android:versionCode="4" android:versionName="0.1.3">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="37" />
     <overlay android:targetPackage="com.android.systemui"
         android:category="dev.nx1.theme.statusbar" android:isStatic="false"

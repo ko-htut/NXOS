@@ -292,7 +292,8 @@ public final class NxStatusView extends View {
         } else mobileSafe = !simPresent;
         PowerManager power = c.getSystemService(PowerManager.class);
         int health = b.getIntExtra(BatteryManager.EXTRA_HEALTH, BatteryManager.BATTERY_HEALTH_UNKNOWN);
-        boolean batterySafe = battery > 15 && !incompatible && nativeUsbPolicyKnown
+        // Low levels stay on the NX ring: it turns peach/red itself (NxStatusDrawable.levelColor).
+        boolean batterySafe = battery >= 0 && !incompatible && nativeUsbPolicyKnown
                 && b.getBooleanExtra(BatteryManager.EXTRA_PRESENT, false)
                 && b.getIntExtra("android.os.extra.CHARGING_STATUS", 1) != 4
                 && health == BatteryManager.BATTERY_HEALTH_GOOD
