@@ -72,6 +72,7 @@ object SwipeGesture {
         progress = 0f
         pendingEnd = null
         context.resources.displayMetrics.let { screenW = it.widthPixels; screenH = it.heightPixels }
+        HomeBackdrop.load(appContext!!)
 
         val intent = Intent(context, RecentsActivity::class.java)
             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

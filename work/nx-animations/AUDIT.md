@@ -63,3 +63,16 @@ Each animation is recorded with `screenrecord`, cut into frames, and checked for
 - **Still open (P2):** a real icon-to-window launch motion needs a Shell remote transition
   (`ActivityOptions.makeRemoteTransition`, an IRemoteTransition runner in NX Quickstep, which holds
   CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS).
+
+### Round 4: the swipe-home backdrop (B1)
+
+- **Cause:** during the swipe, NX Recents (the transient recents activity) sits between the app card and the wallpaper.
+  WM keeps NX Home hidden, because the app task still occludes it, and keeps **no task snapshot for the Home task**
+  (`getTaskSnapshot(home)` returns null).
+- **Fix:**
+  - NX Home 0.17.4 copies its own window with PixelCopy on pause into `cache/home_snapshot.webp`. Its icon-bounds
+    provider serves the file to NX Quickstep only, at `content://dev.nx1.home.iconbounds/home`.
+  - NX Quickstep 0.12.1 decodes it off the main thread when a swipe starts (`HomeBackdrop`) and shows it behind
+    the card in NX Recents.
+- **Result:** recording `b1-home-v4` shows the card shrinking over the real-looking Home (clock, widgets, dock) and
+  flying into its dock icon. The real Home then takes over without a jump.

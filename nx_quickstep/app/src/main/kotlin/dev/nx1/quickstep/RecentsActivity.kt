@@ -91,7 +91,16 @@ class RecentsActivity : Activity() {
         content = buildLayout()
         // Hidden while only transiently launched behind a swipe from an app; shown when NX Recents opens.
         content.alpha = if (SwipeGesture.running) 0f else 1f
-        setContentView(content)
+        // During a swipe this window sits between the app card and the wallpaper. WM keeps NX Home hidden there
+        // (the app task still occludes it) and keeps no snapshot of the Home task, so draw NX Home's own last
+        // screenshot instead: the card shrinks over, and flies into, a real-looking Home, which takes over when
+        // the swipe ends.
+        val backdrop = ImageView(this).apply { scaleType = ImageView.ScaleType.FIT_XY }
+        if (SwipeGesture.running) HomeBackdrop.whenReady { bitmap -> backdrop.setImageBitmap(bitmap) }
+        setContentView(FrameLayout(this).apply {
+            addView(backdrop, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            addView(content, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+        })
     }
 
     private lateinit var content: View
@@ -351,5 +360,35 @@ class RecentsActivity : Activity() {
             SystemTasks.goHome(this)
             finish()
         }, 260L + all.size * 30L)
+    }
+}
+
+/**
+ * NX Home's last screenshot (content://dev.nx1.home.iconbounds/home, written by NX Home on pause), decoded
+ * off the main thread when a swipe starts so NX Recents can show it behind the shrinking app.
+ */
+object HomeBackdrop {
+    private val main = android.os.Handler(android.os.Looper.getMainLooper())
+    @Volatile private var bitmap: android.graphics.Bitmap? = null
+    private var waiter: ((android.graphics.Bitmap) -> Unit)? = null
+
+    fun load(context: Context) {
+        bitmap = null
+        Thread {
+            val b = runCatching {
+                context.contentResolver.openFileDescriptor(android.net.Uri.parse("content://dev.nx1.home.iconbounds/home"), "r")
+                    ?.use { android.graphics.BitmapFactory.decodeFileDescriptor(it.fileDescriptor) }
+            }.onFailure { Log.w(NxQuickstepService.TAG, "home backdrop unavailable", it) }.getOrNull()
+            main.post {
+                bitmap = b
+                if (b != null) waiter?.let { it(b); waiter = null }
+            }
+        }.start()
+    }
+
+    /** Calls [use] with the screenshot now, or as soon as it is decoded. */
+    fun whenReady(use: (android.graphics.Bitmap) -> Unit) {
+        val b = bitmap
+        if (b != null) use(b) else waiter = use
     }
 }

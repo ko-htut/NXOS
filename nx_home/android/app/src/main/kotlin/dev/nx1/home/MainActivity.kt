@@ -794,6 +794,8 @@ class MainActivity : FlutterActivity() {
 
     override fun onPause() {
         resumedForTheme = false
+        // Home is about to be covered: keep a screenshot for NX Quickstep's swipe-home backdrop.
+        HomeSnapshot.capture(this, workers)
         super.onPause()
     }
 

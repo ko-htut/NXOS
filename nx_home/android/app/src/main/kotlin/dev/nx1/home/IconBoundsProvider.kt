@@ -22,6 +22,18 @@ class IconBoundsProvider : ContentProvider() {
         return Bundle().apply { putIntArray("rect", rect) }
     }
 
+    /**
+     * content://dev.nx1.home.iconbounds/home → NX Home's last screenshot (WebP), taken when Home went to the
+     * background. NX Quickstep draws it behind the shrinking app during a swipe, because WindowManager keeps no
+     * task snapshot for the Home task.
+     */
+    override fun openFile(uri: Uri, mode: String): android.os.ParcelFileDescriptor? {
+        if (callingPackage != QUICKSTEP || uri.path != "/home") return null
+        val file = HomeSnapshot.file(context ?: return null)
+        if (!file.exists()) return null
+        return android.os.ParcelFileDescriptor.open(file, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
+    }
+
     override fun query(uri: Uri, p: Array<out String>?, s: String?, a: Array<out String>?, o: String?): Cursor? = null
     override fun getType(uri: Uri): String? = null
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
@@ -45,4 +57,28 @@ object IconBounds {
     }
 
     fun get(packageName: String): IntArray? = bounds[packageName]
+}
+
+/** Captures NX Home's window (PixelCopy) into a small WebP for NX Quickstep's swipe backdrop. */
+object HomeSnapshot {
+    fun file(context: android.content.Context) = java.io.File(context.cacheDir, "home_snapshot.webp")
+
+    fun capture(activity: android.app.Activity, worker: java.util.concurrent.Executor) {
+        val window = activity.window ?: return
+        val view = window.decorView
+        if (view.width == 0 || view.height == 0 || !view.isAttachedToWindow) return
+        val bitmap = android.graphics.Bitmap.createBitmap(view.width, view.height, android.graphics.Bitmap.Config.ARGB_8888)
+        runCatching {
+            android.view.PixelCopy.request(window, bitmap, { result ->
+                if (result != android.view.PixelCopy.SUCCESS) return@request
+                worker.execute {
+                    runCatching {
+                        val tmp = java.io.File(activity.cacheDir, "home_snapshot.tmp")
+                        tmp.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.WEBP_LOSSY, 85, it) }
+                        tmp.renameTo(file(activity))
+                    }
+                }
+            }, android.os.Handler(android.os.Looper.getMainLooper()))
+        }
+    }
 }
