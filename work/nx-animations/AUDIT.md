@@ -95,3 +95,19 @@ Each animation is recorded with `screenrecord`, cut into frames, and checked for
 | B5 | Folder sheet slides up and down with a dim; page swipe is smooth | OK |
 | B4 | Quick switch **cut instantly**: `startActivityFromRecents` drops the custom slide animations | Quickstep 0.12.3 uses `moveTaskToFront` with the custom slide (falling back to startActivityFromRecents). Recording `b4-switch` shows the old app sliding out and the new one sliding in |
 | B1 | Just before Home, the **app flashed back** for a frame or two: NX Recents was finished before Home started, so the app under it resumed | Quickstep 0.12.3 starts Home first and finishes NX Recents 400 ms later |
+
+### Round 8 (real finger): volume panel, NX Gallery, back, lock
+
+| # | Found | Fix |
+|---|---|---|
+| B6 | Volume sliders drag smoothly, but after a swipe home the panel **stayed over Home** until its timeout | Quickstep 0.12.4: the panel closes on `ACTION_CLOSE_SYSTEM_DIALOGS` (Home, Recents, shade) |
+| B7 | Opening a photo from the grid was a plain cut; paging photo ↔ video is smooth; the video shows the stock "Viewing full screen" hint | NX Gallery 1.1: the viewer zooms in from the grid (92% → 100% with a fade, 220 ms) and zooms back out on close (180 ms) |
+| B7 | Relaunching Gallery first shows its last task snapshot, then the grid | Normal system behaviour |
+| A3/A5 | Back gesture and lock/unlock were not clearly captured | Re-recorded in round 8b |
+
+Round 8b (`r8b`) checks the fixes:
+- **B6:** swiping home now closes the volume panel within about 0.2 s. OK.
+- **B7:** the viewer zooms in from the grid and back out. OK.
+- **A3:** the back gesture from the viewer shows the predictive-back card shrinking to the grid. OK.
+- **A5:** lock fades Home to black. On wake the lock clock fades in, and swiping up shows the NX lock page and then Home. Smooth. OK.
+- The large frame gaps (up to 3 s) are still screens, because screenrecord writes no frames while nothing changes.

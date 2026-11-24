@@ -69,6 +69,10 @@ class NxVolumePanelService : Service() {
         }
     }
 
+    private val closeDialogs = object : BroadcastReceiver() {
+        override fun onReceive(c: Context, i: Intent) { dismiss() }
+    }
+
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onCreate() {
@@ -186,6 +190,8 @@ class NxVolumePanelService : Service() {
         registerReceiver(volumeChanged, IntentFilter().apply {
             addAction("android.media.VOLUME_CHANGED_ACTION"); addAction(AudioManager.RINGER_MODE_CHANGED_ACTION)
         }, RECEIVER_NOT_EXPORTED)
+        // Home, Recents and the shade close system dialogs; the NX panel goes with them (audit round 8).
+        registerReceiver(closeDialogs, IntentFilter(Intent.ACTION_CLOSE_SYSTEM_DIALOGS), RECEIVER_EXPORTED)
         poke()
     }
 
@@ -202,7 +208,11 @@ class NxVolumePanelService : Service() {
 
     private fun removeNow() {
         handler.removeCallbacks(idle)
-        root?.let { runCatching { unregisterReceiver(volumeChanged) }; runCatching { wm.removeViewImmediate(it) } }
+        root?.let {
+            runCatching { unregisterReceiver(volumeChanged) }
+            runCatching { unregisterReceiver(closeDialogs) }
+            runCatching { wm.removeViewImmediate(it) }
+        }
         root = null; card = null
     }
 

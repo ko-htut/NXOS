@@ -98,6 +98,12 @@ class ViewerActivity : Activity() {
         bind()
     }
 
+    override fun finish() {
+        super.finish()
+        // Zoom back out to the grid.
+        overridePendingTransition(R.anim.nx_hold, R.anim.nx_zoom_out)
+    }
+
     override fun onPause() {
         video?.pause()
         super.onPause()

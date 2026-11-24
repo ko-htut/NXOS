@@ -185,7 +185,9 @@ class GalleryActivity : Activity() {
 
     private fun open(items: List<Media>, index: Int) {
         ViewerActivity.pending = items
-        startActivity(Intent(this, ViewerActivity::class.java).putExtra(ViewerActivity.EXTRA_INDEX, index))
+        // The viewer zooms in from the grid (scale 92% → 100% with a fade), not a plain cut.
+        startActivity(Intent(this, ViewerActivity::class.java).putExtra(ViewerActivity.EXTRA_INDEX, index),
+            android.app.ActivityOptions.makeCustomAnimation(this, R.anim.nx_zoom_in, R.anim.nx_hold).toBundle())
     }
 
     private fun rounded(v: View, radius: Int) {
