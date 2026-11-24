@@ -53,7 +53,8 @@ INPUTS = {
     "nx_home": ROOT / "outputs/NX-Home-0.17.0-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
-    "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
+    # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
+    "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.2.1.apk",
     "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
     "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
     "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
@@ -61,7 +62,8 @@ INPUTS = {
     "rro_settings": HERE.parent / "nx-settings/overlay/out/NXSettings.apk",
     "nx_setup": ROOT / "outputs/NX-Setup.apk",
     # C1: combined NX status ring (battery level colours, SIM/roaming/4G) as the system SystemUI.
-    "systemui": ROOT / "outputs/NX-SystemUI-CP3A-Combined-0.2.3.apk",
+    # C5 (0.3.0): the volume dialog's settings button opens the NX volume panel (NxVolumeBridge).
+    "systemui": ROOT / "outputs/NX-SystemUI-CP3A-Combined-0.3.0.apk",
     # C3: NX look for the phone apps; Dialer/Contacts use another key, so these only work preinstalled.
     "rro_dialer": HERE.parent / "nx-phone/out/NXDialerOverlay.apk",
     "rro_messaging": HERE.parent / "nx-phone/out/NXMessagingOverlay.apk",

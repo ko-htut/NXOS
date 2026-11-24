@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX volume glyph (from work/nx-systemui/overlays/nx-statusbar/glyphs.py). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#00000000" android:strokeColor="#FFFFFFFF" android:strokeWidth="2"
+        android:strokeLineCap="round" android:strokeLineJoin="round"
+        android:pathData="M9,18 V6.5 l9,-2 v11" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M4.7,18 a2.3,2.3 0 1 0 4.6,0 a2.3,2.3 0 1 0 -4.6,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M13.7,15.5 a2.3,2.3 0 1 0 4.6,0 a2.3,2.3 0 1 0 -4.6,0 Z" />
+</vector>

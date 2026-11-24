@@ -41,6 +41,14 @@ import com.android.systemui.statusbar.pipeline.battery.ui.viewmodel.BatteryViewM
 public final class UnifiedBatteryKt {
  public static void UnifiedBattery(BatteryViewModel model, Function0<?> provider, Modifier modifier, Composer composer, int flags) {}
 }''',
+        'com/android/systemui/volume/panel/shared/model/VolumePanelGlobalStateChangedSource.java':
+            'package com.android.systemui.volume.panel.shared.model; public final class VolumePanelGlobalStateChangedSource {}',
+        'com/android/systemui/volume/panel/domain/interactor/VolumePanelGlobalStateInteractor.java': '''
+package com.android.systemui.volume.panel.domain.interactor;
+import com.android.systemui.volume.panel.shared.model.VolumePanelGlobalStateChangedSource;
+public final class VolumePanelGlobalStateInteractor {
+ public final void setVisible(boolean visible, VolumePanelGlobalStateChangedSource source) {}
+}''',
     }
     for name, content in stubs.items():
         path = source / name

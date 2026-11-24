@@ -73,6 +73,13 @@
             android:label="@string/themes_title"
             android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
 
+        <!-- C5: NX volume panel. SystemUI's volume-dialog settings button starts it (dev.nx1.status.NxVolumeBridge);
+             only callers holding STATUS_BAR_SERVICE (SystemUI) may start it. -->
+        <service
+            android:name=".NxVolumePanelService"
+            android:exported="true"
+            android:permission="android.permission.STATUS_BAR_SERVICE" />
+
         <!-- SystemUI (LauncherProxyService) binds this with the ILauncherProxy contract. It resolves it
              while the user is still locked (direct boot), so the service must be directBootAware or
              SystemUI decides there is no recents provider. -->

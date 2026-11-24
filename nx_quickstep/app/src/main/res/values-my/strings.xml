@@ -57,4 +57,12 @@
     <string name="wallpaper_match_summary">ပင်မစာမျက်နှာတွင် NX %1$s နောက်ခံပုံ ထားမည်</string>
     <string name="wallpaper_done">နောက်ခံပုံ ထားပြီးပါပြီ</string>
     <string name="wallpaper_failed">နောက်ခံပုံ မထားနိုင်ပါ</string>
+    <string name="vol_media">မီဒီယာ</string>
+    <string name="vol_ring">ဖုန်းဝင်</string>
+    <string name="vol_notification">အသိပေး</string>
+    <string name="vol_alarm">နှိုးစက်</string>
+    <string name="vol_mode_ring">အသံမြည်</string>
+    <string name="vol_mode_vibrate">တုန်ခါ</string>
+    <string name="vol_mode_silent">အသံပိတ်</string>
+    <string name="vol_settings">အသံ ဆက်တင်များ</string>
 </resources>

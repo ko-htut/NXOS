@@ -89,3 +89,23 @@ The resource-only status-bar overlay v0.1.1 moves shared portrait contents down 
   - Wi-Fi off: 4G with dots and R.
 
   The APK is `outputs/NX-SystemUI-CP3A-Combined-0.2.3.apk`, on-device SHA256 `6c127e82…6bf6ec8a6`.
+
+## 0.3.0: NX volume panel (C5, 2026-11-24)
+
+The stock Android 17 volume panel is a full-screen bottom sheet with five sliders. NX replaces it with
+`dev.nx1.quickstep.NxVolumePanelService`, a One UI / HyperOS-style card at the volume-key edge:
+- four vertical pill sliders (media, ring, alerts, alarm), with a tick haptic on each step;
+- a ringer switch for ring, vibrate and silent, using `setRingerModeInternal` as SystemUI does;
+- a Sound settings link;
+- Monet colours.
+
+**SystemUI side:** `NxVolumeBridge.setVisible` takes over the single invoke in
+`VolumeDialogSettingsButtonViewBinder$bind$4.onClick`. It was retargeted from `invoke-virtual` to `invoke-static`
+with the same registers, by `work/nx-systemui-integration/dex-tooling/NxVolumeInvokeRetarget.java`. The audit is in
+`apply-volume-v03/retarget-audit.txt`: one class changed, and all counts are equal.
+
+**Fallback to the stock panel:** this happens when the NX service is missing or fails, or when
+`Settings.Secure nx_volume_panel_enabled=0`.
+
+**Packaging:** the 0.2.0 APK with `classes2.dex` (battery + volume retargets) and `classes4.dex` replaced.
+SHA256 `641125f8…feacf4`.

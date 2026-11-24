@@ -2,4 +2,17 @@
     <item target="string/config_icon_mask" value="@string/nx_icon_mask" />
     <item target="drawable/default_wallpaper" value="@drawable/nx_default_wallpaper" />
     <item target="drawable/default_lock_wallpaper" value="@drawable/nx_lock_wallpaper" />
+    <!-- NX-AUDIO -->
+    <item target="drawable/ic_audio_ring_notif" value="@drawable/nx_audio_ic_audio_ring_notif" />
+    <item target="drawable/ic_audio_ring_notif_mute" value="@drawable/nx_audio_ic_audio_ring_notif_mute" />
+    <item target="drawable/ic_audio_ring_notif_vibrate" value="@drawable/nx_audio_ic_audio_ring_notif_vibrate" />
+    <item target="drawable/ic_audio_notification" value="@drawable/nx_audio_ic_audio_notification" />
+    <item target="drawable/ic_audio_notification_mute" value="@drawable/nx_audio_ic_audio_notification_mute" />
+    <item target="drawable/ic_audio_alarm" value="@drawable/nx_audio_ic_audio_alarm" />
+    <item target="drawable/ic_audio_alarm_mute" value="@drawable/nx_audio_ic_audio_alarm_mute" />
+    <item target="drawable/ic_audio_media" value="@drawable/nx_audio_ic_audio_media" />
+    <item target="drawable/ic_audio_media_mute" value="@drawable/nx_audio_ic_audio_media_mute" />
+    <item target="drawable/ic_audio_vol" value="@drawable/nx_audio_ic_audio_vol" />
+    <item target="drawable/ic_audio_vol_mute" value="@drawable/nx_audio_ic_audio_vol_mute" />
+    <!-- /NX-AUDIO -->
 </overlay>

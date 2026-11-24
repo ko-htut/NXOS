@@ -1,0 +1,5 @@
+<resources>
+    <color name="nx_volume_icon">@android:color/system_on_surface_dark</color>
+    <color name="nx_emergency_background">#FFF28B82</color>
+    <color name="nx_emergency_icon">#FF3A0907</color>
+</resources>

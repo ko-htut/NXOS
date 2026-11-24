@@ -1,0 +1,9 @@
+<resources>
+    <!-- C5: stock volume icons tint with materialColorOnSurface (system_on_surface_*). -->
+    <color name="nx_volume_icon">@android:color/system_on_surface_light</color>
+    <!-- C5: power menu Emergency in a softer NX coral instead of alarm red. -->
+    <color name="nx_emergency_background">#FFE0645A</color>
+    <color name="nx_emergency_icon">#FFFFFFFF</color>
+    <!-- C5: NX card corners for the volume panel and the power menu (stock 30dp / 28dp). -->
+    <dimen name="nx_power_corner">24dp</dimen>
+</resources>

@@ -24,4 +24,21 @@
   <item target="drawable/ic_wifi_2_error" value="@drawable/ic_wifi_2_error" />
   <item target="drawable/ic_wifi_3" value="@drawable/ic_wifi_3" />
   <item target="drawable/ic_wifi_3_error" value="@drawable/ic_wifi_3_error" />
+  <item target="color/global_actions_lite_emergency_background" value="@color/nx_emergency_background" />
+  <item target="color/global_actions_lite_emergency_icon" value="@color/nx_emergency_icon" />
+  <item target="dimen/global_actions_corner_radius" value="@dimen/nx_power_corner" />
+  <!-- NX-VOLUME -->
+  <item target="drawable/ic_volume_ringer" value="@drawable/nx_vol_ic_volume_ringer" />
+  <item target="drawable/ic_volume_ringer_mute" value="@drawable/nx_vol_ic_volume_ringer_mute" />
+  <item target="drawable/ic_ring_volume" value="@drawable/nx_vol_ic_ring_volume" />
+  <item target="drawable/ic_ring_volume_off" value="@drawable/nx_vol_ic_ring_volume_off" />
+  <item target="drawable/ic_volume_ringer_vibrate" value="@drawable/nx_vol_ic_volume_ringer_vibrate" />
+  <item target="drawable/ic_volume_media" value="@drawable/nx_vol_ic_volume_media" />
+  <item target="drawable/ic_volume_media_low" value="@drawable/nx_vol_ic_volume_media_low" />
+  <item target="drawable/ic_volume_media_mute" value="@drawable/nx_vol_ic_volume_media_mute" />
+  <item target="drawable/ic_music_note" value="@drawable/nx_vol_ic_music_note" />
+  <item target="drawable/ic_volume_alarm" value="@drawable/nx_vol_ic_volume_alarm" />
+  <item target="drawable/ic_volume_alarm_mute" value="@drawable/nx_vol_ic_volume_alarm_mute" />
+  <item target="drawable/ic_volume_voice_chat" value="@drawable/nx_vol_ic_volume_voice_chat" />
+  <!-- /NX-VOLUME -->
 </overlay>

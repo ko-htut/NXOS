@@ -57,4 +57,12 @@
     <string name="wallpaper_match_summary">Set an NX %1$s wallpaper on the home screen</string>
     <string name="wallpaper_done">Wallpaper set</string>
     <string name="wallpaper_failed">Could not set the wallpaper</string>
+    <string name="vol_media">Media</string>
+    <string name="vol_ring">Ring</string>
+    <string name="vol_notification">Alerts</string>
+    <string name="vol_alarm">Alarm</string>
+    <string name="vol_mode_ring">Ring</string>
+    <string name="vol_mode_vibrate">Vibrate</string>
+    <string name="vol_mode_silent">Silent</string>
+    <string name="vol_settings">Sound settings</string>
 </resources>
