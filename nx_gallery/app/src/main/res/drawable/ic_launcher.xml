@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Gallery icon: a pink photo card with hills, a sun and the NX face. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFF7DEE8" android:pathData="M0,0 h108 v108 h-108 Z" />
+    <path android:fillColor="#FFFFFCF1" android:strokeColor="#FF35594D" android:strokeWidth="3.2" android:pathData="M34,30 h40 a8,8 0 0 1 8,8 v32 a8,8 0 0 1 -8,8 h-40 a8,8 0 0 1 -8,-8 v-32 a8,8 0 0 1 8,-8 Z" />
+    <path android:fillColor="#FFB9E4CF" android:strokeColor="#FF35594D" android:strokeWidth="2.6" android:strokeLineJoin="round" android:pathData="M27,66 L42,52 L54,63 L63,55 L81,68 L81,70 a8,8 0 0 1 -8,8 h-38 a8,8 0 0 1 -8,-8 Z" />
+    <path android:fillColor="#FFF5E6AD" android:strokeColor="#FF35594D" android:strokeWidth="2.4" android:pathData="M64,40 a6,6 0 1 0 12,0 a6,6 0 1 0 -12,0 Z" />
+    <path android:fillColor="#FF35594D" android:pathData="M45.2,43 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z M53.2,43 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M48.5,47 q2.5,2.2 5,0" />
+</vector>

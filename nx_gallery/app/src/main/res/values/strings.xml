@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">NX Gallery</string>
+    <string name="photos">Photos</string>
+    <string name="albums">Albums</string>
+    <string name="today">Today</string>
+    <string name="yesterday">Yesterday</string>
+    <string name="empty">No photos yet. Pictures and videos you take or save show up here.</string>
+    <string name="need_access">NX Gallery needs access to your photos and videos.</string>
+    <string name="allow">Allow access</string>
+    <string name="share">Share</string>
+    <string name="delete">Delete</string>
+    <string name="info">Details</string>
+    <string name="set_wallpaper">Set as wallpaper</string>
+    <string name="back">Back</string>
+    <string name="items">%1$d items</string>
+    <string name="info_text">%1$s\n%2$s\n%3$s · %4$s</string>
+</resources>

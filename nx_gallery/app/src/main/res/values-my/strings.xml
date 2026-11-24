@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name">NX ဓာတ်ပုံများ</string>
+    <string name="photos">ဓာတ်ပုံများ</string>
+    <string name="albums">အယ်လ်ဘမ်များ</string>
+    <string name="today">ယနေ့</string>
+    <string name="yesterday">မနေ့က</string>
+    <string name="empty">ဓာတ်ပုံ မရှိသေးပါ။ ရိုက်ထားသော သို့မဟုတ် သိမ်းထားသော ပုံနှင့် ဗီဒီယိုများ ဤနေရာတွင် ပေါ်ပါမည်။</string>
+    <string name="need_access">NX ဓာတ်ပုံများသည် သင့်ဓာတ်ပုံနှင့် ဗီဒီယိုများကို ကြည့်ခွင့် လိုအပ်ပါသည်။</string>
+    <string name="allow">ခွင့်ပြုမည်</string>
+    <string name="share">မျှဝေမည်</string>
+    <string name="delete">ဖျက်မည်</string>
+    <string name="info">အသေးစိတ်</string>
+    <string name="set_wallpaper">နောက်ခံပုံ ထားမည်</string>
+    <string name="back">နောက်သို့</string>
+    <string name="items">%1$d ခု</string>
+    <string name="info_text">%1$s\n%2$s\n%3$s · %4$s</string>
+</resources>

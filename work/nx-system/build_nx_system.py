@@ -74,6 +74,8 @@ INPUTS = {
     "rro_deskclock": HERE.parent / "nx-apps/out/NXDeskclockOverlay.apk",
     "rro_documentsui": HERE.parent / "nx-apps/out/NXDocumentsuiOverlay.apk",
     "rro_calendar": HERE.parent / "nx-apps/out/NXCalendarOverlay.apk",
+    # P3: NX Gallery replaces Gallery3D (its launcher/VIEW activity is disabled below).
+    "nx_gallery": ROOT / "outputs/NX-Gallery.apk",
 }
 
 # Keys added (not replaced) at the end of a build.prop; stock does not define them.
@@ -162,10 +164,25 @@ COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
         <component class="com.android.launcher3.uioverrides.QuickstepLauncher" enabled="false" />
     </component-override>
     <!-- C6: the WebView test shell leaves the launcher and link handling; NX Browser is the browser. -->
+    <!-- P3: NX Gallery is the gallery; Gallery3D stays installed but leaves the launcher and VIEW handling. -->
+    <component-override package="com.android.gallery3d">
+        <component class="com.android.gallery3d.app.GalleryActivity" enabled="false" />
+    </component-override>
     <component-override package="org.chromium.webview_shell">
         <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
     </component-override>
 </config>
+"""
+
+
+# P3: NX Gallery gets its photo/video access on first boot (system app default grant), like a stock gallery.
+DEFAULT_PERMISSIONS_NX = """<?xml version="1.0" encoding="utf-8"?>
+<exceptions>
+    <exception package="dev.nx1.gallery">
+        <permission name="android.permission.READ_MEDIA_IMAGES" fixed="false" />
+        <permission name="android.permission.READ_MEDIA_VIDEO" fixed="false" />
+    </exception>
+</exceptions>
 """
 
 
@@ -228,6 +245,8 @@ def build_system(gsi, out_dir):
     overrides.write_text(COMPONENT_OVERRIDES)
     privapp = work / "privapp-permissions-nx-setup.xml"
     privapp.write_text(PRIVAPP_NX_SETUP)
+    defperms = work / "default-permissions-nx.xml"
+    defperms.write_text(DEFAULT_PERMISSIONS_NX)
     files = {
         "/system/media/bootanimation.zip": INPUTS["bootanimation"],
         "/system/product/media/bootanimation.zip": INPUTS["bootanimation"],
@@ -249,6 +268,8 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXMessaging.apk": INPUTS["rro_messaging"],
         "/system/product/overlay/NXContacts.apk": INPUTS["rro_contacts"],
         "/system/app/NXBrowser/NXBrowser.apk": INPUTS["nx_browser"],
+        "/system/app/NXGallery/NXGallery.apk": INPUTS["nx_gallery"],
+        "/system/etc/default-permissions/default-permissions-nx.xml": defperms,
         "/system/product/overlay/NXClock.apk": INPUTS["rro_deskclock"],
         "/system/product/overlay/NXFiles.apk": INPUTS["rro_documentsui"],
         "/system/product/overlay/NXCalendar.apk": INPUTS["rro_calendar"],
@@ -257,7 +278,8 @@ def build_system(gsi, out_dir):
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
-            "/system/priv-app/NXSetup", "/system/app/NXBrowser"]
+            "/system/priv-app/NXSetup", "/system/app/NXBrowser",
+            "/system/app/NXGallery"]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.
