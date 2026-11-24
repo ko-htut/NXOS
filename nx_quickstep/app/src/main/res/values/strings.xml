@@ -35,4 +35,26 @@
     <string name="all_specs">All specs &amp; legal</string>
     <string name="all_specs_summary">IMEI, status, legal, build number</string>
     <string name="back">Back</string>
+    <string name="themes_title">Themes</string>
+    <string name="themes_summary">Colours for the whole system</string>
+    <string name="theme_nx">NX green</string>
+    <string name="theme_mint">Mint</string>
+    <string name="theme_lavender">Lavender</string>
+    <string name="theme_peach">Peach</string>
+    <string name="theme_pink">Pink</string>
+    <string name="theme_sky">Sky</string>
+    <string name="theme_butter">Butter</string>
+    <string name="theme_wallpaper">From wallpaper</string>
+    <string name="section_style">Style</string>
+    <string name="style_title">Colour strength</string>
+    <string name="style_soft">Soft</string>
+    <string name="style_vivid">Vivid</string>
+    <string name="section_appearance">Appearance</string>
+    <string name="appearance_title">Mode</string>
+    <string name="appearance_light">Light</string>
+    <string name="appearance_dark">Dark</string>
+    <string name="wallpaper_match">Matching wallpaper</string>
+    <string name="wallpaper_match_summary">Set an NX %1$s wallpaper on the home screen</string>
+    <string name="wallpaper_done">Wallpaper set</string>
+    <string name="wallpaper_failed">Could not set the wallpaper</string>
 </resources>

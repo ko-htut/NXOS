@@ -28,6 +28,9 @@
     <uses-permission android:name="android.permission.SYSTEM_APPLICATION_OVERLAY" />
     <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
     <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- NX Themes: Light/Dark (granted from the system image) and the matching wallpaper. -->
+    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.ACCESS_SURFACE_FLINGER" />
     <uses-permission android:name="android.permission.ROTATE_SURFACE_FLINGER" />
     <uses-permission android:name="android.permission.WAKEUP_SURFACE_FLINGER" />
@@ -62,6 +65,12 @@
             android:exported="true"
             android:label="@string/nx_settings_title"
             android:icon="@drawable/ic_nx_settings"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
+        <activity
+            android:name=".NxThemesActivity"
+            android:exported="true"
+            android:label="@string/themes_title"
             android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
 
         <!-- SystemUI (LauncherProxyService) binds this with the ILauncherProxy contract. It resolves it

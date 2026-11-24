@@ -425,7 +425,28 @@ class MainActivity : FlutterActivity() {
             "wifi" to (capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true),
             "isDefaultHome" to isDefaultHome(),
             "darkWallpaperText" to wallpaperSupportsDarkText(),
-        )
+        ) + (themePalette()?.let { mapOf("palette" to it) } ?: emptyMap())
+    }
+
+    /**
+     * Monet colours for NX Home when a non-NX theme is chosen in NX Themes (NX1 hub).
+     * NX green returns null so NX Home keeps its original hand-picked colours.
+     * Order: accent, background, clockPaper, batteryPaper, wifiPaper, field, ink.
+     */
+    private fun themePalette(): List<Int>? {
+        val json = runCatching {
+            org.json.JSONObject(Settings.Secure.getString(contentResolver, "theme_customization_overlay_packages") ?: "{}")
+        }.getOrNull() ?: return null
+        val preset = json.optString("android.theme.customization.color_source") == "preset"
+        val seed = json.optString("android.theme.customization.system_palette")
+        if (json.length() == 0 || (preset && seed.equals("FF216B48", ignoreCase = true))) return null
+        if (Build.VERSION.SDK_INT < 31) return null
+        return listOf(
+            android.R.color.system_accent1_600, android.R.color.system_neutral1_10,
+            android.R.color.system_accent1_100, android.R.color.system_accent3_100,
+            android.R.color.system_accent2_100, android.R.color.system_accent1_50,
+            android.R.color.system_accent1_800,
+        ).map { getColor(it) }
     }
 
     private fun wallpaperSupportsDarkText(): Boolean {

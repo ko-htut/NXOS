@@ -35,4 +35,26 @@
     <string name="all_specs">အချက်အလက်အားလုံးနှင့် ဥပဒေ</string>
     <string name="all_specs_summary">IMEI၊ အခြေအနေ၊ ဥပဒေ၊ build နံပါတ်</string>
     <string name="back">နောက်သို့</string>
+    <string name="themes_title">အပြင်အဆင်များ</string>
+    <string name="themes_summary">စနစ်တစ်ခုလုံးအတွက် အရောင်များ</string>
+    <string name="theme_nx">NX အစိမ်း</string>
+    <string name="theme_mint">ပူစီနံ</string>
+    <string name="theme_lavender">ခရမ်းနု</string>
+    <string name="theme_peach">မက်မွန်</string>
+    <string name="theme_pink">ပန်းနု</string>
+    <string name="theme_sky">မိုးပြာ</string>
+    <string name="theme_butter">ထောပတ်</string>
+    <string name="theme_wallpaper">နောက်ခံပုံမှ</string>
+    <string name="section_style">ပုံစံ</string>
+    <string name="style_title">အရောင် အားအနည်းအများ</string>
+    <string name="style_soft">နူးညံ့</string>
+    <string name="style_vivid">တောက်ပ</string>
+    <string name="section_appearance">အသွင်</string>
+    <string name="appearance_title">မုဒ်</string>
+    <string name="appearance_light">အလင်း</string>
+    <string name="appearance_dark">အမှောင်</string>
+    <string name="wallpaper_match">ကိုက်ညီသော နောက်ခံပုံ</string>
+    <string name="wallpaper_match_summary">ပင်မစာမျက်နှာတွင် NX %1$s နောက်ခံပုံ ထားမည်</string>
+    <string name="wallpaper_done">နောက်ခံပုံ ထားပြီးပါပြီ</string>
+    <string name="wallpaper_failed">နောက်ခံပုံ မထားနိုင်ပါ</string>
 </resources>

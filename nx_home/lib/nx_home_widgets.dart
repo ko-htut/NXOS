@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
 import 'nx_icons.dart';
 import 'nx_strings.dart';
+import 'nx_palette.dart';
 
-const _ink = NxIconPainter.ink;
+Color get _ink => nxPalette.value.ink;
 const _muted = Color(0xFF526A5E);
-const _mintPaper = Color(0xFFE4F1E7);
-const _lavenderPaper = Color(0xFFF0ECF9);
-const _peachPaper = Color(0xFFFBEEE2);
-const _timeStyle = TextStyle(
+Color get _mintPaper => nxPalette.value.clockPaper;
+Color get _lavenderPaper => nxPalette.value.wifiPaper;
+Color get _peachPaper => nxPalette.value.batteryPaper;
+TextStyle get _timeStyle => TextStyle(
   color: _ink,
   fontSize: 48,
   height: 1.12,
@@ -263,7 +264,7 @@ class NxHomeWidgets extends StatelessWidget {
                     child: Text(
                       value,
                       maxLines: 1,
-                      style: const TextStyle(
+                      style: TextStyle(
                         color: _ink,
                         fontSize: 12,
                         fontWeight: FontWeight.w600,
@@ -293,9 +294,11 @@ class NxHomeWidgets extends StatelessWidget {
 }
 
 class _StatusPainter extends CustomPainter {
-  const _StatusPainter({this.wifi, this.battery});
+  _StatusPainter({this.wifi, this.battery}) : ink = _ink;
   final bool? wifi;
   final int? battery;
+  /// Captured so a theme change repaints the glyph.
+  final Color ink;
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -378,5 +381,5 @@ class _StatusPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StatusPainter oldDelegate) =>
-      oldDelegate.wifi != wifi || oldDelegate.battery != battery;
+      oldDelegate.wifi != wifi || oldDelegate.battery != battery || oldDelegate.ink != ink;
 }

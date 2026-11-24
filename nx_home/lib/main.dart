@@ -12,10 +12,12 @@ import 'nx_icons.dart';
 import 'nx_strings.dart';
 import 'nx_home_widgets.dart';
 import 'nx_widget_page.dart';
+import 'nx_palette.dart';
 
-const _bg = Color(0xFFF4F6F5);
+Color get _bg => nxPalette.value.background;
 const _panel = Color(0xFFFFFFFF);
-const _mint = Color(0xFF216B48);
+Color get _mint => nxPalette.value.accent;
+Color get _field => nxPalette.value.field;
 const _muted = Color(0xFF65756B);
 const _dockSlots = 4;
 const _maxFolderMembers = 256;
@@ -98,7 +100,12 @@ class NxHomeApp extends StatelessWidget {
   final LauncherWidgets? widgetPlatform;
   final DateTime Function()? now;
   @override
-  Widget build(BuildContext context) => MaterialApp(
+  Widget build(BuildContext context) => ValueListenableBuilder<NxPaletteData>(
+    valueListenable: nxPalette,
+    builder: (context, _, _) => _app(),
+  );
+
+  Widget _app() => MaterialApp(
     title: 'NX Home',
     debugShowCheckedModeBanner: false,
     localizationsDelegates: GlobalMaterialLocalizations.delegates,
@@ -117,7 +124,7 @@ class NxHomeApp extends StatelessWidget {
             onPrimary: Colors.white,
             onSurface: const Color(0xFF18251E),
           ),
-      bottomSheetTheme: const BottomSheetThemeData(
+      bottomSheetTheme: BottomSheetThemeData(
         backgroundColor: _panel,
         showDragHandle: true,
       ),
@@ -355,6 +362,7 @@ class _LauncherScreenState extends State<LauncherScreen>
     try {
       final value = await widget.platform.status();
       if (mounted) setState(() => _status = value);
+      nxPalette.value = NxPaletteData.fromList(value.palette);
     } catch (_) {
       /* Keep the last known status while Android resumes. */
     }
@@ -1459,7 +1467,7 @@ class _LauncherScreenState extends State<LauncherScreen>
         itemId: folder.id,
         data: _FolderDrag(page, folder),
         label: folder.name,
-        icon: const Icon(Icons.folder_rounded, color: _mint),
+        icon: Icon(Icons.folder_rounded, color: _mint),
         child: NxFolderTile(
           name: folder.name,
           apps: _folderApps(folder),
@@ -1553,7 +1561,7 @@ class _LauncherScreenState extends State<LauncherScreen>
               itemId: placed.id,
               data: _WidgetDrag(placed),
               label: placed.label,
-              icon: const Icon(Icons.widgets_outlined, color: _mint),
+              icon: Icon(Icons.widgets_outlined, color: _mint),
               child: NxWidgetCard(
                 placed: placed,
                 onRemove: _widgetsBusy
@@ -1731,7 +1739,7 @@ class _LauncherScreenState extends State<LauncherScreen>
           child: Row(
             children: [
               const SizedBox(width: 16),
-              const Icon(Icons.search_rounded, color: _mint, size: 22),
+              Icon(Icons.search_rounded, color: _mint, size: 22),
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
@@ -1746,8 +1754,8 @@ class _LauncherScreenState extends State<LauncherScreen>
                 child: InkResponse(
                   onTap: _allApps,
                   radius: 22,
-                  child: const Padding(
-                    padding: EdgeInsets.symmetric(horizontal: 14),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 14),
                     child: Icon(Icons.apps_rounded, color: _mint, size: 22),
                   ),
                 ),
@@ -1850,14 +1858,14 @@ class _LauncherScreenState extends State<LauncherScreen>
                                 icon: const Icon(Icons.close_rounded),
                               ),
                         filled: true,
-                        fillColor: const Color(0xFFE7EFEA),
+                        fillColor: _field,
                         enabledBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(26),
                           borderSide: BorderSide.none,
                         ),
                         focusedBorder: OutlineInputBorder(
                           borderRadius: BorderRadius.circular(26),
-                          borderSide: const BorderSide(color: _mint),
+                          borderSide: BorderSide(color: _mint),
                         ),
                       ),
                     ),
@@ -2021,7 +2029,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.apps_rounded, color: _mint, size: 30),
+          Icon(Icons.apps_rounded, color: _mint, size: 30),
           const SizedBox(height: 14),
           Text(
             title,
@@ -2273,7 +2281,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                         leading: SizedBox.square(
                           dimension: 28,
                           child: shortcut.icon == null
-                              ? const Icon(Icons.bolt_rounded, color: _mint)
+                              ? Icon(Icons.bolt_rounded, color: _mint)
                               : Image.memory(
                                   shortcut.icon!,
                                   gaplessPlayback: true,
@@ -2363,7 +2371,7 @@ class _LauncherScreenState extends State<LauncherScreen>
               ListTile(
                 leading: Text(
                   '${index + 1}',
-                  style: const TextStyle(color: _mint, fontSize: 18),
+                  style: TextStyle(color: _mint, fontSize: 18),
                 ),
                 title: Text(
                   index < _prefs.dock.length
@@ -2403,7 +2411,7 @@ class _LauncherScreenState extends State<LauncherScreen>
                 children: [
                   CircleAvatar(
                     radius: 24,
-                    backgroundColor: const Color(0xFFE7EFEA),
+                    backgroundColor: _field,
                     child: Icon(icon, color: _mint),
                   ),
                   const SizedBox(height: 8),

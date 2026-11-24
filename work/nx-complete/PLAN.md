@@ -27,3 +27,10 @@ This plan covers the places that still show stock AOSP, or that are missing for 
 | C4 Sounds | NX ringtone, notification, alarm and UI sounds as system defaults | `/system/media/audio` and `ro.config.*` props in the pipeline |
 | C5 Volume and power | NX volume dialog and power menu | SystemUI RRO |
 | C6 Essentials | A real browser, Myanmar keyboard, and a look pass on Camera, Gallery, Clock and Files | Choose apps or RROs per app |
+
+## Progress
+
+| Phase | State | Notes |
+|---|---|---|
+| C1 Status bar | Done (data update) | SystemUI 0.2.3: battery ring level colours and a thicker ring; SIM roaming "R" and a 4G/5G label without duplicate native icons. The carrier text "clipping" is stock marquee scrolling |
+| C2 NX Themes | Done (data update) | NX Quickstep 0.9.0 adds the Themes page with 8 themes, Soft/Vivid, Light/Dark and a matching wallpaper. NX Home 0.17.0 takes its colours from Monet for non-NX themes. Light/Dark needs MODIFY_DAY_NIGHT_MODE from the next super |

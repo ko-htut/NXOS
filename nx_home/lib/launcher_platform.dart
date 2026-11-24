@@ -239,16 +239,20 @@ class DeviceStatus {
     this.wifi = false,
     this.isDefaultHome = false,
     this.darkWallpaperText = false,
+    this.palette,
   });
   final int battery;
   final bool wifi;
   final bool isDefaultHome;
   final bool darkWallpaperText;
+  /// Monet colours for non-NX themes (see nx_palette.dart); null keeps NX green.
+  final List<Object?>? palette;
   factory DeviceStatus.fromMap(Map<Object?, Object?> m) => DeviceStatus(
     battery: m['battery'] as int? ?? -1,
     wifi: m['wifi'] == true,
     isDefaultHome: m['isDefaultHome'] == true,
     darkWallpaperText: m['darkWallpaperText'] == true,
+    palette: m['palette'] as List<Object?>?,
   );
 }
 
