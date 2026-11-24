@@ -125,6 +125,12 @@ object SystemTasks {
         }.getOrDefault(false)
     }
 
+    /** Reorders a running task to the front with the given (custom-animation) options. */
+    fun bringToFront(context: Context, taskId: Int, options: Bundle?): Boolean = runCatching {
+        context.getSystemService(ActivityManager::class.java).moveTaskToFront(taskId, 0, options)
+        true
+    }.onFailure { Log.w(NxQuickstepService.TAG, "moveTaskToFront $taskId failed", it) }.getOrDefault(false)
+
     fun remove(taskId: Int): Boolean {
         val service = atm ?: return false
         return runCatching {

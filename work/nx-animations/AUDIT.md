@@ -86,3 +86,12 @@ Each animation is recorded with `screenrecord`, cut into frames, and checked for
 | B2 | Recents opened from Home: horizontal card scroll is smooth | OK; cards do not snap to centre (P3 polish) |
 | B3 | Tapping a Recents card: the card grows to full screen behind a grey dim layer (stock `startActivityFromRecents` motion) | Acceptable; an NX card-to-app motion needs the same remote transition as A2 (P2) |
 | B3/B4/A3 | Card dismiss, quick switch, back | Not captured yet |
+
+### Round 7 (real finger): drawer, folder, pages, quick switch, home flash
+
+| # | Found | Fix |
+|---|---|---|
+| B5 | The app drawer opened and closed **instantly** (no motion) | NX Home 0.17.5: the drawer rises 48 dp and fades in over Home (240 ms, emphasized curve). Home scales to 96%, fades, and stays mounted so pages keep their state. **Close** animates smoothly. **Open** shows only ~2 frames because building the drawer stalls its first frame (polish later: pre-build the drawer) |
+| B5 | Folder sheet slides up and down with a dim; page swipe is smooth | OK |
+| B4 | Quick switch **cut instantly**: `startActivityFromRecents` drops the custom slide animations | Quickstep 0.12.3 uses `moveTaskToFront` with the custom slide (falling back to startActivityFromRecents). Recording `b4-switch` shows the old app sliding out and the new one sliding in |
+| B1 | Just before Home, the **app flashed back** for a frame or two: NX Recents was finished before Home started, so the app under it resumed | Quickstep 0.12.3 starts Home first and finishes NX Recents 400 ms later |

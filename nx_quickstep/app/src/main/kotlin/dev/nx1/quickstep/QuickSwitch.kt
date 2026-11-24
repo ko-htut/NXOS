@@ -40,7 +40,8 @@ object QuickSwitch {
             if (toRight) R.anim.nx_enter_from_left else R.anim.nx_enter_from_right,
             if (toRight) R.anim.nx_exit_to_right else R.anim.nx_exit_to_left,
         ).toBundle()
-        if (SystemTasks.launch(context, order[next], options)) {
+        // moveTaskToFront keeps the custom slide (startActivityFromRecents drops it and cuts instantly).
+        if (SystemTasks.bringToFront(context, order[next], options) || SystemTasks.launch(context, order[next], options)) {
             index = next
             lastSwitch = now
         } else {

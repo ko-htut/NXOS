@@ -268,7 +268,15 @@ object SwipeGesture {
         }
         if (how == End.HOME) {
             // NX Recents may already be resumed by the transient launch; go Home from here as well.
-            appContext?.let { ctx -> main.post { NxRecents.goHomeOnNextOpen = false; NxRecents.hide(); SystemTasks.goHome(ctx) } }
+            // Start Home first, then let NX Recents go: finishing it first briefly resumed the app below it,
+            // which flashed the app again just before Home (audit round 7).
+            appContext?.let { ctx ->
+                main.post {
+                    NxRecents.goHomeOnNextOpen = false
+                    SystemTasks.goHome(ctx)
+                    main.postDelayed({ NxRecents.hide() }, 400)
+                }
+            }
         }
     }
 

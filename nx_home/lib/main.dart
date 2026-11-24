@@ -1160,23 +1160,47 @@ class _LauncherScreenState extends State<LauncherScreen>
                           ],
                         ),
                       )
-                    : Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Offstage(
-                            offstage: _drawer && !_drawerDragOut,
-                            child: _wakeHomeView(),
-                          ),
-                          if (_drawer)
-                            IgnorePointer(
-                              ignoring: _drawerDragOut,
-                              child: AnimatedOpacity(
-                                opacity: _drawerDragOut ? 0 : 1,
-                                duration: const Duration(milliseconds: 150),
-                                child: _drawerView(),
+                    // NX drawer motion: the drawer rises a little and fades in over Home (and back out);
+                    // Home stays mounted underneath so its pages keep their state.
+                    : TweenAnimationBuilder<double>(
+                        tween: Tween(end: _drawer ? 1 : 0),
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 240),
+                        curve: const Cubic(0.2, 0, 0, 1),
+                        builder: (context, t, _) => Stack(
+                          fit: StackFit.expand,
+                          children: [
+                            Offstage(
+                              offstage: t >= 1 && !_drawerDragOut,
+                              child: IgnorePointer(
+                                ignoring: _drawer && !_drawerDragOut,
+                                child: Opacity(
+                                  opacity: (1 - t * 0.9).clamp(0.0, 1.0),
+                                  child: Transform.scale(
+                                    scale: 1 - 0.04 * t,
+                                    child: _wakeHomeView(),
+                                  ),
+                                ),
                               ),
                             ),
-                        ],
+                            if (t > 0)
+                              IgnorePointer(
+                                ignoring: _drawerDragOut || !_drawer,
+                                child: AnimatedOpacity(
+                                  opacity: _drawerDragOut ? 0 : 1,
+                                  duration: const Duration(milliseconds: 150),
+                                  child: Opacity(
+                                    opacity: t.clamp(0.0, 1.0),
+                                    child: Transform.translate(
+                                      offset: Offset(0, (1 - t) * 48),
+                                      child: _drawerView(),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                          ],
+                        ),
                       ),
               ),
             ],
