@@ -67,3 +67,25 @@ The resource-only status-bar overlay v0.1.1 moves shared portrait contents down 
   `bf8a3c18460592b7bbae654d9cc5e11c1610bb5b9a3cb1b4c2b4cf6819dc982f`.
 - Checked on the phone with `dumpsys battery set` at 80/40/20/10% and while charging. It is still a data update;
   it is not baked into the super yet.
+
+## 0.2.3: SIM, roaming and mobile data (2026-11-24)
+
+- `NxStatusState` adds `roaming` and `dataType`. The old constructors default to not roaming and no data type.
+- **Roaming** is drawn as a small "R" after the signal dots. The native mobile icon is no longer handed back
+  while roaming. Before, a roaming SIM (dtac, international) showed a duplicate native "▂▄▆█R" beside the ring.
+- **Mobile data:** while cellular is the active transport and Wi-Fi is off, the ring centre shows the network
+  type label in place of the Wi-Fi marks and their grey track:
+
+  | Network | Label |
+  |---|---|
+  | NR | 5G |
+  | LTE / IWLAN | 4G |
+  | UMTS / HSPA family | 3G |
+  | EDGE | E |
+  | GPRS / GSM | G |
+
+- **Tested on the phone** with a dtac SIM (international roaming, 4/4 signal):
+  - Wi-Fi on: arcs, dots and R.
+  - Wi-Fi off: 4G with dots and R.
+
+  The APK is `outputs/NX-SystemUI-CP3A-Combined-0.2.3.apk`, on-device SHA256 `6c127e82…6bf6ec8a6`.

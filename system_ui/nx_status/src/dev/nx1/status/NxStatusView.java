@@ -273,7 +273,8 @@ public final class NxStatusView extends View {
         }
         boolean simPresent = hasTelephony && simState != TelephonyManager.SIM_STATE_ABSENT;
         int simLevel = 0;
-        boolean simKnown = false, mobileSafe = false;
+        boolean simKnown = false, mobileSafe = false, roaming = false;
+        String dataType = null;
         if (simPresent && tm != null) {
             try {
                 int sub = SubscriptionManager.getDefaultDataSubscriptionId();
@@ -285,7 +286,10 @@ public final class NxStatusView extends View {
                         && signal != null;
                 simLevel = simKnown ? Math.min(4, Math.max(0, signal.getLevel())) : 0;
                 SubscriptionManager subscriptions = c.getSystemService(SubscriptionManager.class);
-                mobileSafe = simKnown && !service.getRoaming() && subscriptions != null
+                roaming = service != null && service.getRoaming();
+                // Roaming is drawn on the NX glyph ("R"), so it no longer needs the native icon.
+                if (!connected) dataType = dataLabel(cm, selected);
+                mobileSafe = simKnown && subscriptions != null
                         && subscriptions.getActiveSubscriptionInfoCount() == 1
                         && Settings.Global.getInt(c.getContentResolver(), Settings.Global.AIRPLANE_MODE_ON, 0) == 0;
             } catch (SecurityException unavailable) { simKnown = false; simLevel = 0; }
@@ -299,7 +303,8 @@ public final class NxStatusView extends View {
                 && health == BatteryManager.BATTERY_HEALTH_GOOD
                 && power != null && !power.isPowerSaveMode();
         return new Reading(new NxStatusState(battery, charging, connected, wifiLevel,
-                connected && validated, connected && wifiKnown, simPresent, simLevel, simKnown),
+                connected && validated, connected && wifiKnown, simPresent, simLevel, simKnown,
+                roaming, dataType),
                 mobileSafe, batterySafe);
     }
 
@@ -316,7 +321,8 @@ public final class NxStatusView extends View {
             String summary = "battery=" + snapshot.batteryPercent + " charging=" + snapshot.charging
                     + " wifi=" + snapshot.wifiConnected + "/" + snapshot.wifiLevel
                     + " wifiKnown=" + snapshot.wifiSignalKnown + " validated=" + snapshot.wifiValidated
-                    + " sim=" + snapshot.simPresent + "/" + snapshot.simLevel + " simKnown=" + snapshot.signalKnown;
+                    + " sim=" + snapshot.simPresent + "/" + snapshot.simLevel + " simKnown=" + snapshot.signalKnown
+                    + " roaming=" + snapshot.roaming + " data=" + snapshot.dataType;
             if (!summary.equals(lastLog)) { Log.i(TAG, summary); lastLog = summary; }
         }
         setVisibility(VISIBLE);
@@ -324,12 +330,36 @@ public final class NxStatusView extends View {
         invalidate();
     }
 
+    /** Short network label while mobile data is the active transport; null otherwise. */
+    @SuppressWarnings("deprecation")
+    private static String dataLabel(ConnectivityManager cm, TelephonyManager tm) {
+        Network active = cm.getActiveNetwork();
+        NetworkCapabilities caps = active == null ? null : cm.getNetworkCapabilities(active);
+        if (caps == null || !caps.hasTransport(NetworkCapabilities.TRANSPORT_CELLULAR)) return null;
+        int type;
+        try { type = tm.getDataNetworkType(); } catch (SecurityException e) { return null; }
+        switch (type) {
+            case TelephonyManager.NETWORK_TYPE_NR: return "5G";
+            case TelephonyManager.NETWORK_TYPE_LTE:
+            case TelephonyManager.NETWORK_TYPE_IWLAN: return "4G";
+            case TelephonyManager.NETWORK_TYPE_UMTS: case TelephonyManager.NETWORK_TYPE_HSDPA:
+            case TelephonyManager.NETWORK_TYPE_HSUPA: case TelephonyManager.NETWORK_TYPE_HSPA:
+            case TelephonyManager.NETWORK_TYPE_HSPAP: case TelephonyManager.NETWORK_TYPE_TD_SCDMA:
+            case TelephonyManager.NETWORK_TYPE_EVDO_0: case TelephonyManager.NETWORK_TYPE_EVDO_A:
+            case TelephonyManager.NETWORK_TYPE_EVDO_B: case TelephonyManager.NETWORK_TYPE_EHRPD: return "3G";
+            case TelephonyManager.NETWORK_TYPE_EDGE: return "E";
+            case TelephonyManager.NETWORK_TYPE_GPRS: case TelephonyManager.NETWORK_TYPE_GSM: return "G";
+            default: return null;
+        }
+    }
+
     private String description(NxStatusState s) {
         return (s.batteryPercent < 0 ? "Battery level unavailable" : "Battery " + s.batteryPercent + " percent")
                 + (s.charging ? ", charging" : "")
                 + (s.wifiConnected ? (s.wifiSignalKnown ? "; Wi-Fi " + s.wifiLevel + " of 4" : "; Wi-Fi strength unavailable")
                 + (s.wifiValidated ? "" : ", no validated Internet") : "; Wi-Fi disconnected")
-                + (!s.simPresent ? "; no SIM" : s.signalKnown ? "; cellular " + s.simLevel + " of 4" : "; cellular strength unavailable");
+                + (!s.simPresent ? "; no SIM" : s.signalKnown ? "; cellular " + s.simLevel + " of 4" : "; cellular strength unavailable")
+                + (s.roaming ? ", roaming" : "") + (s.dataType != null ? ", mobile data " + s.dataType : "");
     }
 
     private void updateNativeSlots() throws Exception {

@@ -133,10 +133,13 @@ public final class NxStatusDrawable extends Drawable {
     }
 
     private void drawWifi(Canvas canvas) {
-        stroke(palette.track, 1.8f);
-        wifiArc(canvas, 0);
-        wifiArc(canvas, 1);
-        wifiArc(canvas, 2);
+        if (status.wifiConnected || status.dataType == null) {
+            // Wi-Fi track arcs; skipped when the centre shows the mobile data label instead.
+            stroke(palette.track, 1.8f);
+            wifiArc(canvas, 0);
+            wifiArc(canvas, 1);
+            wifiArc(canvas, 2);
+        }
         if (status.wifiConnected) {
             // Level 0 is no lit marks; level 1 lights the dot, then each of three arcs.
             if (status.wifiSignalKnown) {
@@ -157,6 +160,12 @@ public final class NxStatusDrawable extends Drawable {
                 fill(palette.warning);
                 canvas.drawCircle(7f, 22f, 0.65f, paint);
             }
+        } else if (status.dataType != null) {
+            // On mobile data the ring's centre names the network instead of a crossed-out Wi-Fi.
+            fill(palette.foreground);
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTextSize(status.dataType.length() > 1 ? 8.5f : 9.5f);
+            canvas.drawText(status.dataType, 16f, 18.6f, paint);
         } else {
             fill(palette.track);
             canvas.drawCircle(16f, 20f, 1.25f, paint);
@@ -197,6 +206,11 @@ public final class NxStatusDrawable extends Drawable {
         }
         if (!status.signalKnown) {
             drawQuestion(canvas, 25f, 28.5f);
+        } else if (status.roaming) {
+            fill(palette.foreground);
+            paint.setTextAlign(Paint.Align.CENTER);
+            paint.setTextSize(4.8f);
+            canvas.drawText("R", 25.2f, 28.7f, paint);
         }
     }
 

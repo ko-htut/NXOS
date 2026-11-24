@@ -13,6 +13,10 @@ public final class NxStatusState {
     public final int simLevel;
     /** Whether simLevel is a current measurement for the selected cellular subscription. */
     public final boolean signalKnown;
+    /** The selected cellular subscription is roaming. */
+    public final boolean roaming;
+    /** Mobile data label ("5G", "4G", "3G", "E", "G") while mobile data carries traffic; else null. */
+    public final String dataType;
 
     public NxStatusState(int batteryPercent, boolean charging,
             boolean wifiConnected, int wifiLevel, boolean wifiValidated,
@@ -24,6 +28,14 @@ public final class NxStatusState {
     public NxStatusState(int batteryPercent, boolean charging,
             boolean wifiConnected, int wifiLevel, boolean wifiValidated,
             boolean wifiSignalKnown, boolean simPresent, int simLevel, boolean signalKnown) {
+        this(batteryPercent, charging, wifiConnected, wifiLevel, wifiValidated, wifiSignalKnown,
+                simPresent, simLevel, signalKnown, false, null);
+    }
+
+    public NxStatusState(int batteryPercent, boolean charging,
+            boolean wifiConnected, int wifiLevel, boolean wifiValidated,
+            boolean wifiSignalKnown, boolean simPresent, int simLevel, boolean signalKnown,
+            boolean roaming, String dataType) {
         if (batteryPercent < -1 || batteryPercent > 100) {
             throw new IllegalArgumentException("batteryPercent must be -1 or 0..100");
         }
@@ -50,6 +62,8 @@ public final class NxStatusState {
         this.simPresent = simPresent;
         this.simLevel = simLevel;
         this.signalKnown = signalKnown;
+        this.roaming = simPresent && roaming;
+        this.dataType = simPresent ? dataType : null;
     }
 
     private static void requireLevel(String name, int value) {
@@ -67,7 +81,8 @@ public final class NxStatusState {
                 && wifiConnected == s.wifiConnected && wifiLevel == s.wifiLevel
                 && wifiValidated == s.wifiValidated && wifiSignalKnown == s.wifiSignalKnown
                 && simPresent == s.simPresent
-                && simLevel == s.simLevel && signalKnown == s.signalKnown;
+                && simLevel == s.simLevel && signalKnown == s.signalKnown
+                && roaming == s.roaming && java.util.Objects.equals(dataType, s.dataType);
     }
 
     @Override
@@ -80,6 +95,8 @@ public final class NxStatusState {
         result = 31 * result + (wifiSignalKnown ? 1 : 0);
         result = 31 * result + (simPresent ? 1 : 0);
         result = 31 * result + simLevel;
-        return 31 * result + (signalKnown ? 1 : 0);
+        result = 31 * result + (signalKnown ? 1 : 0);
+        result = 31 * result + (roaming ? 1 : 0);
+        return 31 * result + java.util.Objects.hashCode(dataType);
     }
 }
