@@ -245,6 +245,7 @@ class DeviceStatus {
   final bool wifi;
   final bool isDefaultHome;
   final bool darkWallpaperText;
+
   /// Monet colours for non-NX themes (see nx_palette.dart); null keeps NX green.
   final List<Object?>? palette;
   factory DeviceStatus.fromMap(Map<Object?, Object?> m) => DeviceStatus(
@@ -261,9 +262,13 @@ abstract class LauncherPlatform {
   Future<LauncherPreferences> loadPreferences();
   Future<void> savePreferences(LauncherPreferences preferences);
   Future<DeviceStatus> status();
+
   /// [zoomed]: NX Home already grew the icon into a card, so Android opens the app with no window animation.
   Future<void> launch(LauncherApp app, {bool zoomed = false});
   Future<void> openSettings();
+
+  /// NX OS 1.2: a double-tap on empty Home; NX Quickstep locks the phone when the gesture is on.
+  Future<void> doubleTapHome();
   Future<void> openWifiSettings();
   Future<void> requestHomeRole();
   Future<void> openHomeSettings();
@@ -313,10 +318,12 @@ class AndroidLauncherPlatform implements LauncherPlatform {
     await _channel.invokeMapMethod<Object?, Object?>('getStatus') ?? {},
   );
   @override
-  Future<void> launch(LauncherApp app, {bool zoomed = false}) =>
-      _channel.invokeMethod<void>('launchApp', {'id': app.id, 'zoomed': zoomed});
+  Future<void> launch(LauncherApp app, {bool zoomed = false}) => _channel
+      .invokeMethod<void>('launchApp', {'id': app.id, 'zoomed': zoomed});
   @override
   Future<void> openSettings() => _channel.invokeMethod<void>('openSettings');
+  @override
+  Future<void> doubleTapHome() => _channel.invokeMethod<void>('doubleTapHome');
   @override
   Future<void> openWifiSettings() =>
       _channel.invokeMethod<void>('openWifiSettings');

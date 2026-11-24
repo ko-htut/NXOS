@@ -108,4 +108,39 @@
     <string name="wn_setup_d">ဘာသာစကား၊ Wi-Fi၊ လမ်းညွှန်နှင့် အရောင် ရွေးသော ဖော်ရွေသည့် ပထမ စတင်မှု။</string>
     <string name="wn_shade_t">NX shade နှင့် လော့ခ်မျက်နှာပြင်</string>
     <string name="wn_shade_d">အမြန်ဆက်တင်နှင့် အသိပေးချက်များတွင် နူးညံ့သော ကတ်များနှင့် NX နောက်ခံပုံများ။</string>
+    <!-- NX OS 1.2: gestures -->
+    <string name="gestures_title">လက်ဟန်များ</string>
+    <string name="gestures_summary">နှစ်ချက်နှိပ်ပြီး lock၊ မှောက်၊ လှုပ်</string>
+    <string name="gestures_subtitle">ခလုတ်မသုံးဘဲ ဖုန်းကို မြန်မြန် ထိန်းချုပ်နည်းများ။</string>
+    <string name="gestures_screen">မျက်နှာပြင်</string>
+    <string name="gestures_motion">လှုပ်ရှားမှု</string>
+    <string name="gesture_double_tap_sleep">နှစ်ချက်နှိပ်ပြီး lock ချရန်</string>
+    <string name="gesture_double_tap_sleep_d">NX Home ရဲ့ နေရာလွတ်ကို နှစ်ချက်နှိပ်ရင် မျက်နှာပြင် ပိတ်ပါမယ်</string>
+    <string name="gesture_lift_wake">ကောက်ကိုင်ရင် ပွင့်ရန်</string>
+    <string name="gesture_lift_wake_d">ဖုန်းကို ကောက်ကိုင်လိုက်ရင် မျက်နှာပြင် ပွင့်ပါမယ်</string>
+    <string name="gesture_flip">မှောက်ထားရင် အသံပိတ်ရန်</string>
+    <string name="gesture_flip_d">ဖုန်းကို မှောက်ထားရင် ဖုန်းဝင်နဲ့ အသိပေးချက် အသံ ပိတ်ပါမယ်။ ပြန်ကောက်ကိုင်ရင် အသံ ပြန်လာပါမယ်</string>
+    <string name="gesture_shake">လှုပ်ပြီး ဓာတ်မီး ဖွင့်ရန်</string>
+    <string name="gesture_shake_d">မျက်နှာပြင် ပွင့်နေချိန် ဖုန်းကို နှစ်ကြိမ် လှုပ်ရင် ဓာတ်မီး ဖွင့်/ပိတ် ပါမယ်</string>
+    <string name="gesture_camera">Power နှစ်ချက်နှိပ်ပြီး ကင်မရာ ဖွင့်ရန်</string>
+    <string name="gesture_camera_d">Power ခလုတ်ကို မြန်မြန် နှစ်ချက်နှိပ်ရင် ကင်မရာ ပွင့်ပါမယ်</string>
+    <string name="gestures_note">နှစ်ချက်နှိပ်ပြီး ပွင့်စေတာက ဒီဖုန်းမှာ touchscreen ကို ပါဝါနည်း mode မှာ ထားခွင့် မရသေးလို့ မပါသေးပါ။</string>
+    <!-- NX OS 1.2: screen time -->
+    <string name="screen_time_title">အသုံးပြုချိန်</string>
+    <string name="screen_time_summary">ဒီနေ့ - %1$s</string>
+    <string name="screen_time_summary_short">နေ့စဉ် အသုံးပြုမှုနဲ့ အသုံးအများဆုံး app များ</string>
+    <string name="screen_time_loading">အသုံးပြုချိန်ကို တွက်နေပါတယ်…</string>
+    <string name="screen_time_today">ဒီနေ့</string>
+    <string name="screen_time_above">နေ့စဉ် ပျမ်းမျှ (%2$s) ထက် %1$d%% ပိုပါတယ်</string>
+    <string name="screen_time_below">နေ့စဉ် ပျမ်းမျှ (%2$s) ထက် %1$d%% နည်းပါတယ်</string>
+    <string name="screen_time_unlocks">Unlock အကြိမ်</string>
+    <string name="screen_time_notifications">အသိပေးချက်</string>
+    <string name="screen_time_week">နောက်ဆုံး ၇ ရက်</string>
+    <string name="screen_time_week_total">နေ့စဉ် ပျမ်းမျှ %1$s</string>
+    <string name="screen_time_apps">ဒီနေ့ အသုံးအများဆုံး</string>
+    <string name="screen_time_none">ဒီနေ့ ၁ မိနစ်နဲ့အထက် သုံးထားတဲ့ app မရှိသေးပါ။</string>
+    <string name="screen_time_note">App ကို နှိပ်ရင် အသေးစိတ် ကြည့်နိုင်ပါတယ်။ NX Home နဲ့ system မျက်နှာပြင်တွေကို မတွက်ပါ။</string>
+    <string name="screen_time_less_min">၁ မိနစ်အောက်</string>
+    <string name="screen_time_min">%1$d မိနစ်</string>
+    <string name="screen_time_h_min">%1$d နာရီ %2$d မိနစ်</string>
 </resources>

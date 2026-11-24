@@ -96,6 +96,17 @@ class NxSettingsActivity : Activity() {
 
         section(getString(R.string.section_nx))
         list.addView(card(themesRow(), divider(), lockRow(), divider(), navigationRow()))
+        list.addView(card(
+            row(getString(R.string.gestures_title), getString(R.string.gestures_summary)) {
+                startActivity(Intent(this, NxGesturesActivity::class.java))
+            },
+            divider(),
+            row(getString(R.string.screen_time_title), getString(R.string.screen_time_summary_short)) {
+                startActivity(Intent(this, NxScreenTimeActivity::class.java))
+            },
+        ).apply {
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) }
+        })
 
         section(getString(R.string.section_device))
         val name = Settings.Global.getString(contentResolver, "device_name") ?: Build.MODEL

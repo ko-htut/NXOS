@@ -23,6 +23,7 @@ class NxPaletteData {
   final Color batteryPaper;
   final Color wifiPaper;
   final Color field;
+
   /// Text and strokes on the Home widget cards.
   final Color ink;
 
@@ -63,8 +64,15 @@ class NxPaletteData {
       other.ink == ink;
 
   @override
-  int get hashCode =>
-      Object.hash(accent, background, clockPaper, batteryPaper, wifiPaper, field, ink);
+  int get hashCode => Object.hash(
+    accent,
+    background,
+    clockPaper,
+    batteryPaper,
+    wifiPaper,
+    field,
+    ink,
+  );
 }
 
 final nxPalette = ValueNotifier<NxPaletteData>(NxPaletteData.nx);

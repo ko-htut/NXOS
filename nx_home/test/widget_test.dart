@@ -79,6 +79,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('double-tap on empty Home asks to lock; on an item it does not', (
+    tester,
+  ) async {
+    final platform = _FakeLauncherPlatform();
+    await _mount(tester, platform);
+    final pages = tester.getRect(find.byKey(_homePages));
+    // Bottom of the page area, above the dock: empty on the default layout.
+    final empty = Offset(pages.center.dx, pages.bottom - 12);
+    await tester.tapAt(empty);
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.tapAt(empty);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(platform.doubleTaps, 1);
+
+    await _showWidgetsPage(tester);
+    final item = find.byKey(const ValueKey('nx-wifi-widget'));
+    final at = tester.getCenter(item);
+    await tester.tapAt(at);
+    await tester.pump(const Duration(milliseconds: 120));
+    await tester.tapAt(at);
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(platform.doubleTaps, 1);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets(
     'search filters apps and launches the exact activity on a small screen',
     (tester) async {
@@ -1409,6 +1434,9 @@ class _FakeLauncherPlatform implements LauncherPlatform {
 
   @override
   Future<void> openSettings() async {}
+  int doubleTaps = 0;
+  @override
+  Future<void> doubleTapHome() async => doubleTaps++;
 
   @override
   Future<void> openWifiSettings() async => wifiSettingsRequests++;

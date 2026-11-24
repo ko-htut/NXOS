@@ -2,6 +2,7 @@ import 'nx_icon_anchor.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -22,6 +23,13 @@ Color get _field => nxPalette.value.field;
 const _muted = Color(0xFF65756B);
 const _dockSlots = 4;
 const _maxFolderMembers = 256;
+
+/// Marks a Home item (shortcut, folder, NX card, widget, glance) so a double-tap on it is not "empty space".
+class _HomeItemTag {
+  const _HomeItemTag();
+}
+
+const _homeItemTag = _HomeItemTag();
 
 sealed class _HomeDrag {
   const _HomeDrag(this.page);
@@ -625,6 +633,58 @@ class _LauncherScreenState extends State<LauncherScreen>
 
   double get _tileHeight =>
       66 + MediaQuery.textScalerOf(context).scale(12) * 1.5;
+
+  // NX OS 1.2: double-tap an empty spot on Home to lock. Raw pointer events, so taps on icons are never
+  // delayed by a double-tap recognizer; a tap that lands on a Home item does not count.
+  Offset? _tapStart;
+  Duration _tapStartTime = Duration.zero;
+  Offset? _lastTap;
+  Duration _lastTapTime = Duration.zero;
+  int _tapPointers = 0;
+
+  void _tapDown(PointerDownEvent e) {
+    _tapPointers++;
+    _tapStart = _tapPointers == 1 ? e.position : null;
+    _tapStartTime = e.timeStamp;
+  }
+
+  void _tapUp(PointerUpEvent e) {
+    _tapPointers = (_tapPointers - 1).clamp(0, 10);
+    final start = _tapStart;
+    _tapStart = null;
+    if (start == null || _drawer || _drag != null) return;
+    final isTap =
+        (e.position - start).distance < 18 &&
+        e.timeStamp - _tapStartTime < const Duration(milliseconds: 250);
+    if (!isTap || _onHomeItem(e.position)) {
+      _lastTap = null;
+      return;
+    }
+    final last = _lastTap;
+    if (last != null &&
+        e.timeStamp - _lastTapTime < const Duration(milliseconds: 320) &&
+        (e.position - last).distance < 60) {
+      _lastTap = null;
+      widget.platform.doubleTapHome();
+      return;
+    }
+    _lastTap = e.position;
+    _lastTapTime = e.timeStamp;
+  }
+
+  bool _onHomeItem(Offset position) {
+    final result = HitTestResult();
+    WidgetsBinding.instance.hitTestInView(
+      result,
+      position,
+      View.of(context).viewId,
+    );
+    return result.path.any(
+      (entry) =>
+          entry.target is RenderMetaData &&
+          (entry.target as RenderMetaData).metaData is _HomeItemTag,
+    );
+  }
 
   void _allApps({bool focusSearch = false}) {
     if (_drawer || _drag != null) return;
@@ -1286,27 +1346,32 @@ class _LauncherScreenState extends State<LauncherScreen>
             builder: (context, _, _) => Stack(
               fit: StackFit.expand,
               children: [
-                GestureDetector(
+                Listener(
                   behavior: HitTestBehavior.translucent,
-                  onLongPress: _customize,
-                  child: NotificationListener<ScrollNotification>(
-                    onNotification: _homeScroll,
-                    child: PageView(
-                      key: const ValueKey('home-pages'),
-                      controller: _pages,
-                      onPageChanged: (page) => setState(() {
-                        _page = page;
-                        _groupTarget = null;
-                      }),
-                      children: [
-                        for (var page = 0; page < _pageSlots; page++)
-                          _HomePage(
-                            // Flutter stops delivering drag updates once the
-                            // source page is disposed during an edge turn.
-                            dragSource: _drag?.page == page,
-                            child: _workspacePage(page, columns),
-                          ),
-                      ],
+                  onPointerDown: _tapDown,
+                  onPointerUp: _tapUp,
+                  child: GestureDetector(
+                    behavior: HitTestBehavior.translucent,
+                    onLongPress: _customize,
+                    child: NotificationListener<ScrollNotification>(
+                      onNotification: _homeScroll,
+                      child: PageView(
+                        key: const ValueKey('home-pages'),
+                        controller: _pages,
+                        onPageChanged: (page) => setState(() {
+                          _page = page;
+                          _groupTarget = null;
+                        }),
+                        children: [
+                          for (var page = 0; page < _pageSlots; page++)
+                            _HomePage(
+                              // Flutter stops delivering drag updates once the
+                              // source page is disposed during an edge turn.
+                              dragSource: _drag?.page == page,
+                              child: _workspacePage(page, columns),
+                            ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -1647,52 +1712,57 @@ class _LauncherScreenState extends State<LauncherScreen>
     required Widget child,
   }) => KeyedSubtree(
     key: _itemPositions.putIfAbsent((data.page, itemId), GlobalKey.new),
-    child: LongPressDraggable<_HomeDrag>(
-      key: key,
-      data: data,
-      dragAnchorStrategy: pointerDragAnchorStrategy,
-      maxSimultaneousDrags: _drag == null && !_savingLayout && !_widgetsBusy
-          ? 1
-          : 0,
-      onDragStarted: () => _startDrag(data),
-      onDragUpdate: _trackDrag,
-      onDragCompleted: _endDrag,
-      onDraggableCanceled: (_, _) => _endDrag(),
-      feedback: FractionalTranslation(
-        translation: const Offset(-0.5, -1.2),
-        child: Material(
-          elevation: 5,
-          color: _panel,
-          borderRadius: BorderRadius.circular(18),
-          child: SizedBox(
-            width: 110,
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  icon,
-                  Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
-                ],
+    child: MetaData(
+      metaData: _homeItemTag,
+      child: LongPressDraggable<_HomeDrag>(
+        key: key,
+        data: data,
+        dragAnchorStrategy: pointerDragAnchorStrategy,
+        maxSimultaneousDrags: _drag == null && !_savingLayout && !_widgetsBusy
+            ? 1
+            : 0,
+        onDragStarted: () => _startDrag(data),
+        onDragUpdate: _trackDrag,
+        onDragCompleted: _endDrag,
+        onDraggableCanceled: (_, _) => _endDrag(),
+        feedback: FractionalTranslation(
+          translation: const Offset(-0.5, -1.2),
+          child: Material(
+            elevation: 5,
+            color: _panel,
+            borderRadius: BorderRadius.circular(18),
+            child: SizedBox(
+              width: 110,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    icon,
+                    Text(label, maxLines: 1, overflow: TextOverflow.ellipsis),
+                  ],
+                ),
               ),
             ),
           ),
         ),
+        child: data.page == _page && itemId == _groupTarget
+            ? DecoratedBox(
+                decoration: BoxDecoration(
+                  color: _mint.withValues(alpha: 0.12),
+                  borderRadius: BorderRadius.circular(18),
+                ),
+                child: child,
+              )
+            : child,
       ),
-      child: data.page == _page && itemId == _groupTarget
-          ? DecoratedBox(
-              decoration: BoxDecoration(
-                color: _mint.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(18),
-              ),
-              child: child,
-            )
-          : child,
     ),
   );
 
   /// Pixel-style "At a glance" line: date plus battery, top of screen 1.
-  Widget _glance() {
+  Widget _glance() => MetaData(metaData: _homeItemTag, child: _glanceLine());
+
+  Widget _glanceLine() {
     final now = widget.now();
     final date = _s.shortDate(now);
     final battery = _status.battery;

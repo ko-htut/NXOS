@@ -28,6 +28,7 @@ class NxQuickstepService : Service() {
     private val proxy by lazy { LauncherProxy(this) }
 
     override fun onBind(intent: Intent?): IBinder {
+        NxGestures.start(this)
         // SystemUI only binds the active recents provider, and that provider owns the navigation bar.
         NavBar.attach(this)
         return proxy

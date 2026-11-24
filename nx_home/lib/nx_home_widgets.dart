@@ -297,6 +297,7 @@ class _StatusPainter extends CustomPainter {
   _StatusPainter({this.wifi, this.battery}) : ink = _ink;
   final bool? wifi;
   final int? battery;
+
   /// Captured so a theme change repaints the glyph.
   final Color ink;
 
@@ -381,5 +382,7 @@ class _StatusPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant _StatusPainter oldDelegate) =>
-      oldDelegate.wifi != wifi || oldDelegate.battery != battery || oldDelegate.ink != ink;
+      oldDelegate.wifi != wifi ||
+      oldDelegate.battery != battery ||
+      oldDelegate.ink != ink;
 }

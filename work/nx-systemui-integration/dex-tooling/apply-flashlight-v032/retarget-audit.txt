@@ -1,0 +1,7 @@
+source_sha256=c4ab26754f9ecd645e230b2d1d14a31189751846a165767c9081e9b8f915d064
+output_sha256=5caca70f2dc6fde90f40f2685ec71b6ada316f54eeb9804e3ac71ae2db9f4ecc
+counts_before={annotations=162, classes=17241, code_units=2073561, debug_items=1560, fields=60377, handlers=3042, implementations=44167, instructions=1053421, methods=45558, registers=215674, try_blocks=2841}
+counts_after={annotations=162, classes=17241, code_units=2073561, debug_items=1560, fields=60377, handlers=3042, implementations=44167, instructions=1053421, methods=45558, registers=215674, try_blocks=2841}
+changed_classes=[com/android/systemui/qs/tiles/FlashlightTileWithLevel.smali]
+old=Lcom/android/systemui/qs/tiles/base/shared/model/QSTileUserAction$Click;
+new=Lcom/android/systemui/qs/tiles/base/shared/model/QSTileUserAction$ToggleClick;

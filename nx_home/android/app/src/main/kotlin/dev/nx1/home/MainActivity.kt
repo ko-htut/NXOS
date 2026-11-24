@@ -103,6 +103,13 @@ class MainActivity : FlutterActivity() {
             }
             "launchApp" -> launchApp(call, result)
             "openSettings" -> openSystemScreen(Settings.ACTION_SETTINGS, result)
+            // NX OS 1.2: NX Quickstep decides (gesture on/off) and locks the phone.
+            "doubleTapHome" -> {
+                runCatching {
+                    contentResolver.call(android.net.Uri.parse("content://dev.nx1.quickstep.actions"), "doubleTapHome", null, null)
+                }
+                result.success(null)
+            }
             "openWifiSettings" -> openSystemScreen(Settings.ACTION_WIFI_SETTINGS, result)
             "openHomeSettings" -> openSystemScreen(Settings.ACTION_HOME_SETTINGS, result)
             "requestHomeRole" -> requestHomeRole(result)

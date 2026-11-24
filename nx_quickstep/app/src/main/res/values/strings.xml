@@ -108,4 +108,39 @@
     <string name="wn_setup_d">A friendly first-start wizard: language, Wi-Fi, navigation and colour.</string>
     <string name="wn_shade_t">NX shade and lock screen</string>
     <string name="wn_shade_d">Soft cards in quick settings and notifications, and the NX wallpapers.</string>
+    <!-- NX OS 1.2: gestures -->
+    <string name="gestures_title">Gestures</string>
+    <string name="gestures_summary">Double-tap to lock, flip, shake</string>
+    <string name="gestures_subtitle">Quick ways to control your phone without buttons.</string>
+    <string name="gestures_screen">Screen</string>
+    <string name="gestures_motion">Motion</string>
+    <string name="gesture_double_tap_sleep">Double-tap to lock</string>
+    <string name="gesture_double_tap_sleep_d">Double-tap an empty spot on NX Home to turn the screen off</string>
+    <string name="gesture_lift_wake">Lift to wake</string>
+    <string name="gesture_lift_wake_d">Pick up the phone to turn the screen on</string>
+    <string name="gesture_flip">Flip to silence</string>
+    <string name="gesture_flip_d">Put the phone face down to silence calls and notifications. Pick it up to bring the sound back</string>
+    <string name="gesture_shake">Shake for flashlight</string>
+    <string name="gesture_shake_d">Shake the phone twice to turn the flashlight on or off while the screen is on</string>
+    <string name="gesture_camera">Double-press power for camera</string>
+    <string name="gesture_camera_d">Press the power button twice quickly to open the camera</string>
+    <string name="gestures_note">Double-tap to wake needs the touchscreen in a low-power mode this phone does not allow yet.</string>
+    <!-- NX OS 1.2: screen time -->
+    <string name="screen_time_title">Screen time</string>
+    <string name="screen_time_summary">Today: %1$s</string>
+    <string name="screen_time_summary_short">Daily use and most-used apps</string>
+    <string name="screen_time_loading">Counting your screen time…</string>
+    <string name="screen_time_today">Today</string>
+    <string name="screen_time_above">%1$d%% above your daily average (%2$s)</string>
+    <string name="screen_time_below">%1$d%% below your daily average (%2$s)</string>
+    <string name="screen_time_unlocks">Unlocks</string>
+    <string name="screen_time_notifications">Notifications</string>
+    <string name="screen_time_week">Last 7 days</string>
+    <string name="screen_time_week_total">Daily average %1$s</string>
+    <string name="screen_time_apps">Most used today</string>
+    <string name="screen_time_none">No app was used for a minute or more today.</string>
+    <string name="screen_time_note">Tap an app to see its details. NX Home and system screens are not counted.</string>
+    <string name="screen_time_less_min">Under 1 min</string>
+    <string name="screen_time_min">%1$d min</string>
+    <string name="screen_time_h_min">%1$d h %2$d min</string>
 </resources>

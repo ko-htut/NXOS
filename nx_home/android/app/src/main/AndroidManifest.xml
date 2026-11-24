@@ -64,6 +64,7 @@
             android:exported="true" />
     </application>
     <queries>
+        <provider android:authorities="dev.nx1.quickstep.actions" />
         <intent>
             <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
         </intent>
