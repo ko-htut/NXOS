@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">NX ဘရောက်ဇာ</string>
+    <string name="search_hint">ရှာပါ သို့မဟုတ် ဝက်ဘ်လိပ်စာ ရိုက်ပါ</string>
+    <string name="greeting">ဒီနေ့ ဘယ်ကို သွားမလဲ?</string>
+    <string name="shortcuts">အမြန်ဖွင့်</string>
+    <string name="bookmarks">မှတ်ထားသည်များ</string>
+    <string name="no_bookmarks">မှတ်ထားသည်များ မရှိသေးပါ။ မီနူးထဲက ☆ ဖြင့် ထည့်ပါ။</string>
+    <string name="tabs">တက်ဘ်များ</string>
+    <string name="new_tab">တက်ဘ်အသစ်</string>
+    <string name="add_bookmark">မှတ်ထားမည်</string>
+    <string name="remove_bookmark">မှတ်ထားမှု ဖယ်မည်</string>
+    <string name="share">မျှဝေမည်</string>
+    <string name="desktop_site">ကွန်ပျူတာ ဆိုက်</string>
+    <string name="search_engine">ရှာဖွေရေး အင်ဂျင်</string>
+    <string name="close_all_tabs">တက်ဘ်အားလုံး ပိတ်မည်</string>
+    <string name="download_started">%1$s ကို ဒေါင်းလုဒ်လုပ်နေသည်</string>
+    <string name="bookmark_added">မှတ်ထားပြီးပါပြီ</string>
+    <string name="bookmark_removed">ဖယ်လိုက်ပါပြီ</string>
+    <string name="back">နောက်သို့</string>
+    <string name="forward">ရှေ့သို့</string>
+    <string name="home">ပင်မ</string>
+    <string name="menu">မီနူး</string>
+    <string name="reload">ပြန်ဖွင့်မည်</string>
+    <string name="stop">ရပ်မည်</string>
+    <string name="secure">လုံခြုံသော ချိတ်ဆက်မှု</string>
+    <string name="open_in_app">ဤစာမျက်နှာက အခြားအက်ပ်ကို ဖွင့်လိုသည်</string>
+    <string name="open">ဖွင့်မည်</string>
+    <string name="cancel">မလုပ်တော့ပါ</string>
+</resources>

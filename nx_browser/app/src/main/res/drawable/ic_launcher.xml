@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Browser icon: a soft sky globe with the NX face. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFDDEBF4" android:pathData="M0,0 h108 v108 h-108 Z" />
+    <path android:fillColor="#FFC6E1EF" android:strokeColor="#FF35594D" android:strokeWidth="3.2" android:pathData="M26,54 a28,28 0 1 0 56,0 a28,28 0 1 0 -56,0 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M28,44 h52 M28,64 h52 M54,26 c-10,9 -10,47 0,56 M54,26 c10,9 10,47 0,56" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M44,49 h20 a6,6 0 0 1 6,6 v2 a6,6 0 0 1 -6,6 h-20 a6,6 0 0 1 -6,-6 v-2 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillColor="#FF35594D" android:pathData="M46.2,55 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z M58.2,55 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M51.5,59 q2.5,2.2 5,0" />
+</vector>

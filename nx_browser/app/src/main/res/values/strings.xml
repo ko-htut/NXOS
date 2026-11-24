@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">NX Browser</string>
+    <string name="search_hint">Search or type a web address</string>
+    <string name="greeting">Where to today?</string>
+    <string name="shortcuts">Shortcuts</string>
+    <string name="bookmarks">Bookmarks</string>
+    <string name="no_bookmarks">No bookmarks yet. Use ☆ in the menu to add one.</string>
+    <string name="tabs">Tabs</string>
+    <string name="new_tab">New tab</string>
+    <string name="add_bookmark">Add bookmark</string>
+    <string name="remove_bookmark">Remove bookmark</string>
+    <string name="share">Share</string>
+    <string name="desktop_site">Desktop site</string>
+    <string name="search_engine">Search engine</string>
+    <string name="close_all_tabs">Close all tabs</string>
+    <string name="download_started">Downloading %1$s</string>
+    <string name="bookmark_added">Bookmark added</string>
+    <string name="bookmark_removed">Bookmark removed</string>
+    <string name="back">Back</string>
+    <string name="forward">Forward</string>
+    <string name="home">Home</string>
+    <string name="menu">Menu</string>
+    <string name="reload">Reload</string>
+    <string name="stop">Stop</string>
+    <string name="secure">Secure connection</string>
+    <string name="open_in_app">This page wants to open another app</string>
+    <string name="open">Open</string>
+    <string name="cancel">Cancel</string>
+</resources>
