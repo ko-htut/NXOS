@@ -115,7 +115,9 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
 <config>
     <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
     <overlay package="dev.nx1.overlay.systemui" enabled="true" />
-    <overlay package="dev.nx1.overlay.framework.identity" enabled="true" />
+    <!-- Immutable: system_server reads its dream configs (DreamManager) once at boot, and only immutable
+         framework overlays are loaded that early (NX OS 1.2 flash showed the stock values). -->
+    <overlay package="dev.nx1.overlay.framework.identity" enabled="true" mutable="false" />
     <overlay package="dev.nx1.overlay.systemui.shade" enabled="true" />
     <!-- NX Quickstep is the recents provider and draws the navigation bar; gesture navigation by default. -->
     <overlay package="dev.nx1.overlay.framework.recents" enabled="true" />
