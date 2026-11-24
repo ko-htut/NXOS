@@ -70,11 +70,13 @@ ro.dalvik.vm.enable_uffd_gc=false
 android.transparency.roots_url=https://android.googleapis.com/attestation/root
 persist.wm.extensions.enabled=true
 traced.relay_producer_port=vsock://-1:2010
-ro.config.ringtone=Ring_Synth_04.ogg
-ro.config.notification_sound=pixiedust.ogg
+ro.config.ringtone=NX_Hello.ogg
+ro.config.notification_sound=NX_Pop.ogg
 ro.com.android.dataroaming=true
 ro.crypto.metadata_init_delete_all_keys.enabled=false
 debug.codec2.bqpool_dealloc_after_stop=1
 persist.wm.extensions.activity_embedding_guard_with_android_15=false
 # end of file
 
+
+ro.config.alarm_alert=NX_Morning.ogg

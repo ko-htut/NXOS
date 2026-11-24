@@ -17,6 +17,7 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               colours, 24dp cards, NX header (../nx-settings)
   * /system/system_ext/priv-app/SystemUI/SystemUI.apk         NX combined status SystemUI 0.2.3 (stale oat removed)
   * /system/product/overlay/NXDialer|NXMessaging|NXContacts   NX phone-app colours (Monet accent) RROs
+  * /system/product/media/audio/{ringtones,notifications,alarms,ui}/  NX sound pack (defaults via ro.config.*)
   * /system/priv-app/NXSetup/NXSetup.apk                       NX first-boot setup wizard (HOME + SETUP_WIZARD, priority 5)
   * /system/etc/permissions/privapp-permissions-nx-setup.xml  its privileged-permission allowlist (enforce mode)
   * /system/product/etc/sysconfig/nx-component-overrides.xml  Launcher3's Home activity off: it stays only as
@@ -67,13 +68,30 @@ INPUTS = {
     "rro_contacts": HERE.parent / "nx-phone/out/NXContactsOverlay.apk",
 }
 
+# Keys added (not replaced) at the end of a build.prop; stock does not define them.
+PROP_APPEND = {
+    "/system/product/etc/build.prop": {"ro.config.alarm_alert": "NX_Morning.ogg"},
+}
+
+# C4: NX sound pack (work/nx-sounds). UI names match stock files, so those are replaced.
+SOUNDS = HERE.parent / "nx-sounds/out"
+NX_SOUNDS = {
+    "ringtones": ["NX_Hello", "NX_Bubbles"],
+    "notifications": ["NX_Pop", "NX_Chime", "NX_Leaf"],
+    "alarms": ["NX_Morning"],
+    "ui": ["Lock", "Unlock", "ChargingStarted", "WirelessChargingStarted", "LowBattery"],
+}
+
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
 NX_DISPLAY_ID = "NX OS 1.0 (CP3A.260905.010)"
 PROP_EDITS = {
     "/system/build.prop": {"ro.product.system.brand": "NX", "ro.product.system.manufacturer": "NX",
                            "ro.product.system.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID},
     "/system/product/etc/build.prop": {"ro.product.product.brand": "NX", "ro.product.product.manufacturer": "NX",
-                                       "ro.product.product.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID},
+                                       "ro.product.product.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID,
+                                       # C4: NX sound pack defaults (used when the settings are first created).
+                                       "ro.config.ringtone": "NX_Hello.ogg",
+                                       "ro.config.notification_sound": "NX_Pop.ogg"},
     "/system/system_ext/etc/build.prop": {"ro.product.system_ext.brand": "NX",
                                           "ro.product.system_ext.manufacturer": "NX",
                                           "ro.product.system_ext.model": "NX1"},
@@ -167,6 +185,9 @@ def edit_props(image, work):
                 lines[i] = f"{key}={edits[key]}"
                 seen.add(key)
         assert seen == set(edits), (path, set(edits) - seen)
+        for key, value in PROP_APPEND.get(path, {}).items():
+            assert not any(l.split("=", 1)[0] == key for l in lines), (path, key)
+            lines.append(f"{key}={value}")
         local = work / f"prop{index}.txt"
         local.write_text("\n".join(lines))
         edited[path] = local
@@ -212,6 +233,8 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXDialer.apk": INPUTS["rro_dialer"],
         "/system/product/overlay/NXMessaging.apk": INPUTS["rro_messaging"],
         "/system/product/overlay/NXContacts.apk": INPUTS["rro_contacts"],
+        **{f"/system/product/media/audio/{group}/{name}.ogg": SOUNDS / group / f"{name}.ogg"
+           for group, names in NX_SOUNDS.items() for name in names},
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",

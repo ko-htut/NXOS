@@ -84,3 +84,15 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
   - The data copies of Quickstep, Home and the Messaging RRO were uninstalled.
   - The SystemUI data update cannot be removed, because it is a persistent app. It is the same APK.
 - **Rollback:** `out/previous-2026-11-24h/` (step-5 super). Older: `-f`, `-g`.
+
+## C4: NX sound pack (2026-11-24, flashed)
+
+- **Super:** expanded SHA-256 `7229fff324064150c4a31f12b4628ad55084410cbd32d886a96e7dee442db71e`.
+- **What it adds:**
+  - The 11 NX sounds in `/system/product/media/audio`.
+  - `ro.config.ringtone=NX_Hello.ogg`, `notification_sound=NX_Pop.ogg` and an appended `alarm_alert=NX_Morning.ogg`.
+    The pipeline's `PROP_APPEND` adds keys that stock does not define.
+  - The Contacts overlay 1.2 (accent FAB).
+- **Flashing:** the first two attempts failed with USB errors (`e00002ed`/`e000404f`) and left the super
+  half-written. After a cable reconnect the third attempt worked.
+- **Rollback:** `out/previous-2026-11-24i/` (C1–C3 super), then `-g`, `-h`.
