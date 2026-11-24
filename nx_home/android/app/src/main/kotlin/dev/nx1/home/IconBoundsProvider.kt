@@ -71,11 +71,15 @@ object HomeSnapshot {
         runCatching {
             android.view.PixelCopy.request(window, bitmap, { result ->
                 if (result != android.view.PixelCopy.SUCCESS) return@request
-                worker.execute {
-                    runCatching {
-                        val tmp = java.io.File(activity.cacheDir, "home_snapshot.tmp")
-                        tmp.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.WEBP_LOSSY, 85, it) }
-                        tmp.renameTo(file(activity))
+                // A theme change recreates Home: onDestroy shuts the worker down before this callback arrives.
+                // Skip the snapshot then instead of crashing on a rejected task.
+                runCatching {
+                    worker.execute {
+                        runCatching {
+                            val tmp = java.io.File(activity.cacheDir, "home_snapshot.tmp")
+                            tmp.outputStream().use { bitmap.compress(android.graphics.Bitmap.CompressFormat.WEBP_LOSSY, 85, it) }
+                            tmp.renameTo(file(activity))
+                        }
                     }
                 }
             }, android.os.Handler(android.os.Looper.getMainLooper()))

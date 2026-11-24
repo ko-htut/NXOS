@@ -118,3 +118,18 @@ Round 8b (`r8b`) checks the fixes:
 |---|---|---|
 | B5 | Drawer open showed ~2 frames: the grid was built on the first frame and rebuilt every animation frame | NX Home 0.17.6 keeps the drawer mounted offstage (pre-built) and builds both views once per state change. Recording `drawer2`: the open now runs about 8 frames with no frame gaps (opening is still front-loaded by the emphasized curve). Close is smooth |
 | A4 | Stale QS colours, checked with adb pulls (`qs1`–`qs3`) | Only on the **first** shade pull after a theme change: the tiles show the old theme for ~150 ms (with a 154 ms stall) and then cross to the new colours. Later pulls are clean. A fix needs a SystemUI dex patch of the QS tile colours |
+
+### Round 9b: QS colour patch (SystemUI 0.3.1)
+
+- **Cause:** the QS tiles animate their colours with `animateColorAsState`. After a theme change the hidden tiles keep
+  the old palette and spring to the new one only when the shade opens.
+- **Fix:** the 5 tile colour calls (TileKt 1, CommonTileKt 4) are retargeted to `dev.nx1.status.NxQsColorBridge`.
+  - The bridge snaps colours for 1.5 s after the system palette changes.
+  - At all other times it keeps the original spring.
+  - Tool: `NxQsColorRetarget`. Audit: `dex-tooling/apply-qscolor-v031`. Exactly 5 calls changed. One unrelated
+    `const-string` widened to `/jumbo` because of string-index growth.
+- **Result (`qs7`, `qs8`):** tiles show the new colours from the first full shade frame, in both directions.
+  One earliest frame still shows the whole old shade, which the system draws.
+- **Found while testing:** NX Home crashed on theme change. The snapshot callback ran after `onDestroy` had shut the
+  worker down. Fixed in NX Home 0.17.7.
+- **Not yet checked by finger:** the tile-tap animation (adb taps do not toggle tiles).

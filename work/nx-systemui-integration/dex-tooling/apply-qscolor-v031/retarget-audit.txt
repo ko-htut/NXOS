@@ -1,0 +1,11 @@
+source_sha256=0aa4121992ad32a5c2eade9a98e57ef9ab8ae53cea909ce11e2163a42bfe1bcb
+output_sha256=c4ab26754f9ecd645e230b2d1d14a31189751846a165767c9081e9b8f915d064
+bridge_in_sha256=ff8baac31e91848e892c973dbc1dc6d5738e120e51340b8a60957979a76b120c
+bridge_out_sha256=1cce7d9c33b9f139ef343458823ab6b1445e1b53b101adbf954791406c74355a
+counts_before={annotations=162, classes=17241, code_units=2073560, debug_items=1560, fields=60377, handlers=3042, implementations=44167, instructions=1053421, methods=45558, registers=215674, try_blocks=2841}
+counts_after={annotations=162, classes=17241, code_units=2073561, debug_items=1560, fields=60377, handlers=3042, implementations=44167, instructions=1053421, methods=45558, registers=215674, try_blocks=2841}
+changed_classes=[com/android/systemui/qs/panels/ui/compose/infinitegrid/CommonTileKt.smali, com/android/systemui/qs/panels/ui/compose/infinitegrid/TileKt.smali]
+jumbo_only_classes=[com/android/systemui/volume/VolumeDialogControllerImpl$VC.smali]
+changed_calls={Lcom/android/systemui/qs/panels/ui/compose/infinitegrid/CommonTileKt;=4, Lcom/android/systemui/qs/panels/ui/compose/infinitegrid/TileKt;=1}
+old=Landroidx/compose/animation/SingleValueAnimationKt;->animateColorAsState-euL9pac(JLandroidx/compose/animation/core/FiniteAnimationSpec;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/AnimateAsState;
+new=Ldev/nx1/status/NxQsColorBridge;->animateColor(JLandroidx/compose/animation/core/FiniteAnimationSpec;Ljava/lang/String;Landroidx/compose/runtime/Composer;II)Landroidx/compose/animation/core/AnimateAsState;

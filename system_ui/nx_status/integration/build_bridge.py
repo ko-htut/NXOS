@@ -41,6 +41,24 @@ import com.android.systemui.statusbar.pipeline.battery.ui.viewmodel.BatteryViewM
 public final class UnifiedBatteryKt {
  public static void UnifiedBattery(BatteryViewModel model, Function0<?> provider, Modifier modifier, Composer composer, int flags) {}
 }''',
+        'androidx/compose/animation/core/AnimationSpec.java': 'package androidx.compose.animation.core; public interface AnimationSpec {}',
+        'androidx/compose/animation/core/FiniteAnimationSpec.java':
+            'package androidx.compose.animation.core; public interface FiniteAnimationSpec extends AnimationSpec {}',
+        'androidx/compose/animation/core/DurationBasedAnimationSpec.java':
+            'package androidx.compose.animation.core; public interface DurationBasedAnimationSpec extends FiniteAnimationSpec {}',
+        'androidx/compose/animation/core/SnapSpec.java':
+            'package androidx.compose.animation.core; public final class SnapSpec implements DurationBasedAnimationSpec { public SnapSpec(int delay) {} }',
+        'androidx/compose/animation/core/AnimateAsState.java':
+            'package androidx.compose.animation.core; public final class AnimateAsState {}',
+        # The real JVM name is animateColorAsState-euL9pac; NxQsColorRetarget renames the reference in the DEX.
+        'androidx/compose/animation/SingleValueAnimationKt.java': '''
+package androidx.compose.animation;
+import androidx.compose.animation.core.AnimateAsState;
+import androidx.compose.animation.core.FiniteAnimationSpec;
+import androidx.compose.runtime.Composer;
+public final class SingleValueAnimationKt {
+ public static AnimateAsState animateColorAsState_euL9pac(long color, FiniteAnimationSpec spec, String label, Composer composer, int changed, int defaults) { return null; }
+}''',
         'com/android/systemui/volume/panel/shared/model/VolumePanelGlobalStateChangedSource.java':
             'package com.android.systemui.volume.panel.shared.model; public final class VolumePanelGlobalStateChangedSource {}',
         'com/android/systemui/volume/panel/domain/interactor/VolumePanelGlobalStateInteractor.java': '''
