@@ -10,4 +10,7 @@
     <overlay package="com.android.internal.systemui.navbar.gestural" enabled="true" />
     <overlay package="com.android.internal.systemui.navbar.threebutton" enabled="false" />
     <overlay package="dev.nx1.overlay.settings" enabled="true" />
+    <overlay package="dev.nx1.overlay.dialer" enabled="true" />
+    <overlay package="dev.nx1.overlay.messaging" enabled="true" />
+    <overlay package="dev.nx1.overlay.contacts" enabled="true" />
 </config>

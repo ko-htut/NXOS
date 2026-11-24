@@ -1,0 +1,25 @@
+<resources>
+    <!-- Bars, links and selection: the theme accent (NX green by default). -->
+    <color name="dialer_theme_color">@android:color/system_accent1_600</color>
+    <color name="dialer_theme_color_dark">@android:color/system_accent1_800</color>
+    <color name="dialer_theme_color_20pct">@android:color/system_accent1_100</color>
+    <color name="dialer_link_color">@android:color/system_accent1_600</color>
+    <color name="rtt_button_selected_color">@android:color/system_accent1_600</color>
+    <color name="shortcut_add_contact_foreground_color">@android:color/system_accent1_600</color>
+    <!-- Dial FAB: was Material pink. -->
+    <color name="dialer_secondary_color">@android:color/system_accent1_600</color>
+    <color name="dialer_dark_theme_color">@android:color/system_accent1_200</color>
+    <color name="dialer_dark_theme_color_dark">@android:color/system_accent1_300</color>
+    <color name="dialer_dark_theme_color_20pct">@android:color/system_accent1_700</color>
+    <!-- In-call screen: deep theme gradient instead of Google blue. -->
+    <color name="incall_background_gradient_top">@android:color/system_accent1_800</color>
+    <color name="incall_background_gradient_middle">@android:color/system_accent1_800</color>
+    <color name="incall_background_gradient_bottom">@android:color/system_accent1_600</color>
+    <color name="incall_background_multiwindow">@android:color/system_accent1_800</color>
+    <!-- Answer / hang up: NX soft green and red, still clearly green and red. -->
+    <color name="call_accept_background">#FF2E9E6A</color>
+    <color name="incoming_answer_icon">#FF2E9E6A</color>
+    <color name="dialer_call_green">#FF2E9E6A</color>
+    <color name="call_hangup_background">#FFD64545</color>
+    <color name="dialer_end_call_button_color">#FFD64545</color>
+</resources>

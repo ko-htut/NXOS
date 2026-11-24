@@ -15,6 +15,8 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               enabled by default since R4 (2026-11-24)
   * /system/product/overlay/NXSettings.apk                    NX Settings: NX1 entry, regrouped home, NX glyphs and
                                                               colours, 24dp cards, NX header (../nx-settings)
+  * /system/system_ext/priv-app/SystemUI/SystemUI.apk         NX combined status SystemUI 0.2.3 (stale oat removed)
+  * /system/product/overlay/NXDialer|NXMessaging|NXContacts   NX phone-app colours (Monet accent) RROs
   * /system/priv-app/NXSetup/NXSetup.apk                       NX first-boot setup wizard (HOME + SETUP_WIZARD, priority 5)
   * /system/etc/permissions/privapp-permissions-nx-setup.xml  its privileged-permission allowlist (enforce mode)
   * /system/product/etc/sysconfig/nx-component-overrides.xml  Launcher3's Home activity off: it stays only as
@@ -47,7 +49,7 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
-    "nx_home": ROOT / "outputs/NX-Home-0.16.0-arm64.apk",
+    "nx_home": ROOT / "outputs/NX-Home-0.17.0-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     "rro_statusbar": ROOT / "outputs/nx-status-alignment/NX-StatusBar-0.1.1.apk",
@@ -57,6 +59,12 @@ INPUTS = {
     "rro_recents": HERE.parent / "nx-recents/overlay/out/NXRecentsProvider.apk",
     "rro_settings": HERE.parent / "nx-settings/overlay/out/NXSettings.apk",
     "nx_setup": ROOT / "outputs/NX-Setup.apk",
+    # C1: combined NX status ring (battery level colours, SIM/roaming/4G) as the system SystemUI.
+    "systemui": ROOT / "outputs/NX-SystemUI-CP3A-Combined-0.2.3.apk",
+    # C3: NX look for the phone apps; Dialer/Contacts use another key, so these only work preinstalled.
+    "rro_dialer": HERE.parent / "nx-phone/out/NXDialerOverlay.apk",
+    "rro_messaging": HERE.parent / "nx-phone/out/NXMessagingOverlay.apk",
+    "rro_contacts": HERE.parent / "nx-phone/out/NXContactsOverlay.apk",
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
@@ -83,6 +91,9 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="com.android.internal.systemui.navbar.gestural" enabled="true" />
     <overlay package="com.android.internal.systemui.navbar.threebutton" enabled="false" />
     <overlay package="dev.nx1.overlay.settings" enabled="true" />
+    <overlay package="dev.nx1.overlay.dialer" enabled="true" />
+    <overlay package="dev.nx1.overlay.messaging" enabled="true" />
+    <overlay package="dev.nx1.overlay.contacts" enabled="true" />
 </config>
 """
 
@@ -197,6 +208,10 @@ def build_system(gsi, out_dir):
         "/system/product/etc/sysconfig/nx-component-overrides.xml": overrides,
         "/system/priv-app/NXSetup/NXSetup.apk": INPUTS["nx_setup"],
         "/system/etc/permissions/privapp-permissions-nx-setup.xml": privapp,
+        "/system/system_ext/priv-app/SystemUI/SystemUI.apk": INPUTS["systemui"],
+        "/system/product/overlay/NXDialer.apk": INPUTS["rro_dialer"],
+        "/system/product/overlay/NXMessaging.apk": INPUTS["rro_messaging"],
+        "/system/product/overlay/NXContacts.apk": INPUTS["rro_contacts"],
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
@@ -207,6 +222,10 @@ def build_system(gsi, out_dir):
     for stale in ("oat/arm64/PackageInstaller.odex", "oat/arm64/PackageInstaller.vdex"):
         lines.append(f"rm /system/priv-app/PackageInstaller/{stale}")
     lines += ["rmdir /system/priv-app/PackageInstaller/oat/arm64", "rmdir /system/priv-app/PackageInstaller/oat"]
+    # Same for SystemUI, now the NX combined-status build.
+    for stale in ("oat/arm64/SystemUI.odex", "oat/arm64/SystemUI.vdex"):
+        lines.append(f"rm /system/system_ext/priv-app/SystemUI/{stale}")
+    lines += ["rmdir /system/system_ext/priv-app/SystemUI/oat/arm64", "rmdir /system/system_ext/priv-app/SystemUI/oat"]
     for path, src in files.items():
         lines.append(f"rm {path}")  # harmless "not found" for new files
     for d in dirs:
@@ -246,6 +265,8 @@ def build_system(gsi, out_dir):
         checked[path] = sha(src)
     oat = run(E2FS / "debugfs", "-R", "ls /system/priv-app/PackageInstaller", image)
     assert "oat" not in oat, "stale PackageInstaller oat still present"
+    oat = run(E2FS / "debugfs", "-R", "ls /system/system_ext/priv-app/SystemUI", image)
+    assert "oat" not in oat, "stale SystemUI oat still present"
     return image, checked
 
 

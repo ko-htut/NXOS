@@ -70,3 +70,17 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
   pages on a set-up phone without writing those flags.
 - After the flash, the data copy was uninstalled. The system copy has all four permissions granted, and Home is NX Home.
 - Rollback: `out/previous-2026-11-24g/` (S5 super). Older: `-e`, `-f`.
+
+## C1–C3: status ring, NX Themes and phone apps (2026-11-24, flashed)
+
+- **Super:** expanded SHA-256 `aa7f6d18bde3846c39bee00baa7db0129eec8ec35bf8f424eea46eaee955c4b9`.
+- **What it adds:**
+  - SystemUI 0.2.3, the NX combined status build, replaces `/system/system_ext/priv-app/SystemUI/SystemUI.apk`.
+    The stale oat is removed.
+  - NX Quickstep 0.9.0 with the Themes page. MODIFY_DAY_NIGHT_MODE is granted.
+  - NX Home 0.17.0, which follows the theme.
+  - The Dialer, Messaging and Contacts RROs, enabled.
+- **After the flash:**
+  - The data copies of Quickstep, Home and the Messaging RRO were uninstalled.
+  - The SystemUI data update cannot be removed, because it is a persistent app. It is the same APK.
+- **Rollback:** `out/previous-2026-11-24h/` (step-5 super). Older: `-f`, `-g`.

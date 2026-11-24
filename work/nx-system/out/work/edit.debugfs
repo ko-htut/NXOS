@@ -2,6 +2,10 @@ rm /system/priv-app/PackageInstaller/oat/arm64/PackageInstaller.odex
 rm /system/priv-app/PackageInstaller/oat/arm64/PackageInstaller.vdex
 rmdir /system/priv-app/PackageInstaller/oat/arm64
 rmdir /system/priv-app/PackageInstaller/oat
+rm /system/system_ext/priv-app/SystemUI/oat/arm64/SystemUI.odex
+rm /system/system_ext/priv-app/SystemUI/oat/arm64/SystemUI.vdex
+rmdir /system/system_ext/priv-app/SystemUI/oat/arm64
+rmdir /system/system_ext/priv-app/SystemUI/oat
 rm /system/media/bootanimation.zip
 rm /system/product/media/bootanimation.zip
 rm /system/product/app/NXHome/NXHome.apk
@@ -17,6 +21,10 @@ rm /system/product/overlay/NXSettings.apk
 rm /system/product/etc/sysconfig/nx-component-overrides.xml
 rm /system/priv-app/NXSetup/NXSetup.apk
 rm /system/etc/permissions/privapp-permissions-nx-setup.xml
+rm /system/system_ext/priv-app/SystemUI/SystemUI.apk
+rm /system/product/overlay/NXDialer.apk
+rm /system/product/overlay/NXMessaging.apk
+rm /system/product/overlay/NXContacts.apk
 rm /system/build.prop
 rm /system/product/etc/build.prop
 rm /system/system_ext/etc/build.prop
@@ -150,22 +158,50 @@ set_inode_field /system/etc/permissions/privapp-permissions-nx-setup.xml uid 0
 set_inode_field /system/etc/permissions/privapp-permissions-nx-setup.xml gid 0
 ea_set -f selinux.label /system/etc/permissions/privapp-permissions-nx-setup.xml security.selinux
 cd /
+cd /system/system_ext/priv-app/SystemUI
+write in15.bin SystemUI.apk
+set_inode_field /system/system_ext/priv-app/SystemUI/SystemUI.apk mode 0100644
+set_inode_field /system/system_ext/priv-app/SystemUI/SystemUI.apk uid 0
+set_inode_field /system/system_ext/priv-app/SystemUI/SystemUI.apk gid 0
+ea_set -f selinux.label /system/system_ext/priv-app/SystemUI/SystemUI.apk security.selinux
+cd /
+cd /system/product/overlay
+write in16.bin NXDialer.apk
+set_inode_field /system/product/overlay/NXDialer.apk mode 0100644
+set_inode_field /system/product/overlay/NXDialer.apk uid 0
+set_inode_field /system/product/overlay/NXDialer.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXDialer.apk security.selinux
+cd /
+cd /system/product/overlay
+write in17.bin NXMessaging.apk
+set_inode_field /system/product/overlay/NXMessaging.apk mode 0100644
+set_inode_field /system/product/overlay/NXMessaging.apk uid 0
+set_inode_field /system/product/overlay/NXMessaging.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXMessaging.apk security.selinux
+cd /
+cd /system/product/overlay
+write in18.bin NXContacts.apk
+set_inode_field /system/product/overlay/NXContacts.apk mode 0100644
+set_inode_field /system/product/overlay/NXContacts.apk uid 0
+set_inode_field /system/product/overlay/NXContacts.apk gid 0
+ea_set -f selinux.label /system/product/overlay/NXContacts.apk security.selinux
+cd /
 cd /system
-write in15.bin build.prop
+write in19.bin build.prop
 set_inode_field /system/build.prop mode 0100600
 set_inode_field /system/build.prop uid 0
 set_inode_field /system/build.prop gid 0
 ea_set -f selinux.label /system/build.prop security.selinux
 cd /
 cd /system/product/etc
-write in16.bin build.prop
+write in20.bin build.prop
 set_inode_field /system/product/etc/build.prop mode 0100600
 set_inode_field /system/product/etc/build.prop uid 0
 set_inode_field /system/product/etc/build.prop gid 0
 ea_set -f selinux.label /system/product/etc/build.prop security.selinux
 cd /
 cd /system/system_ext/etc
-write in17.bin build.prop
+write in21.bin build.prop
 set_inode_field /system/system_ext/etc/build.prop mode 0100600
 set_inode_field /system/system_ext/etc/build.prop uid 0
 set_inode_field /system/system_ext/etc/build.prop gid 0

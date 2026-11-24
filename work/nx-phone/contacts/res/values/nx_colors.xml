@@ -1,0 +1,12 @@
+<resources>
+    <color name="primary_color">@android:color/system_accent1_600</color>
+    <color name="primary_color_dark">@android:color/system_accent1_800</color>
+    <color name="action_bar_background">@android:color/system_accent1_600</color>
+    <color name="dialer_theme_color">@android:color/system_accent1_600</color>
+    <color name="dialer_theme_color_dark">@android:color/system_accent1_800</color>
+    <color name="dialtacts_theme_color">@android:color/system_accent1_600</color>
+    <!-- Add-contact FAB: was Material pink. -->
+    <color name="material_star_pink">@android:color/system_accent1_600</color>
+    <color name="swipe_refresh_color1">@android:color/system_accent1_600</color>
+    <color name="swipe_refresh_color3">@android:color/system_accent3_600</color>
+</resources>

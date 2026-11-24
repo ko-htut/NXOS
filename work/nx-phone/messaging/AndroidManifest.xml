@@ -1,0 +1,6 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.nx1.overlay.messaging" android:versionCode="1" android:versionName="1.0">
+    <!-- NX look for com.android.messaging: theme colours point at Monet (system_accent1_*), so the app follows NX Themes. -->
+    <overlay android:targetPackage="com.android.messaging" android:isStatic="false" android:priority="1" />
+    <application android:hasCode="false" android:label="NX Messages" />
+</manifest>
