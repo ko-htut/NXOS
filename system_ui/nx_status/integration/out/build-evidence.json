@@ -1,19 +1,26 @@
 {
   "dex": "/Users/minthanhtut/project/os/New AI Room AOSP/system_ui/nx_status/integration/out/dex/classes.dex",
-  "sha256": "e6d5dffd5581b888d1d982e45ddcb166102439e6d9b5afb87f6e91705df2733f",
-  "bytes": 43288,
+  "sha256": "ff8baac31e91848e892c973dbc1dc6d5738e120e51340b8a60957979a76b120c",
+  "bytes": 44432,
   "compile_only_stub_files": [
     "androidx/compose/runtime/Composer.java",
     "androidx/compose/ui/Modifier.java",
     "kotlin/jvm/functions/Function0.java",
     "com/android/systemui/statusbar/pipeline/battery/ui/viewmodel/BatteryViewModel.java",
     "com/android/systemui/statusbar/pipeline/battery/ui/composable/UnifiedBatteryKt.java",
+    "androidx/compose/animation/core/AnimationSpec.java",
+    "androidx/compose/animation/core/FiniteAnimationSpec.java",
+    "androidx/compose/animation/core/DurationBasedAnimationSpec.java",
+    "androidx/compose/animation/core/SnapSpec.java",
+    "androidx/compose/animation/core/AnimateAsState.java",
+    "androidx/compose/animation/SingleValueAnimationKt.java",
     "com/android/systemui/volume/panel/shared/model/VolumePanelGlobalStateChangedSource.java",
     "com/android/systemui/volume/panel/domain/interactor/VolumePanelGlobalStateInteractor.java"
   ],
   "class_files": [
     "dev/nx1/status/NxComposeBridge.class",
     "dev/nx1/status/NxComposeState.class",
+    "dev/nx1/status/NxQsColorBridge.class",
     "dev/nx1/status/NxStatusDrawable$Palette.class",
     "dev/nx1/status/NxStatusDrawable.class",
     "dev/nx1/status/NxStatusState.class",
@@ -33,6 +40,7 @@
     "/Users/minthanhtut/project/os/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxStatusView.java": "e9f0d74a8af0c29e6f424fc507d365a3c4b8ed63db9364c6e0704e4a066a1b37",
     "/Users/minthanhtut/project/os/New AI Room AOSP/system_ui/nx_status/src/dev/nx1/status/NxTunerPlan.java": "30ec230e2c8fc0e93c80c51ac860b7530ab25e2a2750bf25a7935b04d6ed75b9",
     "/Users/minthanhtut/project/os/New AI Room AOSP/system_ui/nx_status/integration/src/dev/nx1/status/NxComposeBridge.java": "b4a4ed790d8dc28398de4ad7492a1a7ee83080af622b46b0a8003fd06e2419e4",
+    "/Users/minthanhtut/project/os/New AI Room AOSP/system_ui/nx_status/integration/src/dev/nx1/status/NxQsColorBridge.java": "9f125cccd721859a58da53e0982d57a527e48b9f9d385e59ab0efa3f17b07dfa",
     "/Users/minthanhtut/project/os/New AI Room AOSP/system_ui/nx_status/integration/src/dev/nx1/status/NxVolumeBridge.java": "d73c7ecb632e993759002fac5f6b40cba5efc69c7324905bc4a3a397e620d9d8"
   },
   "stubs_packaged": false,
