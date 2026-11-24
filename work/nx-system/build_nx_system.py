@@ -17,6 +17,9 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               colours, 24dp cards, NX header (../nx-settings)
   * /system/system_ext/priv-app/SystemUI/SystemUI.apk         NX combined status SystemUI 0.3.2 (stale oat removed)
   * /system/product/overlay/NXDialer|NXMessaging|NXContacts   NX phone-app colours (Monet accent) RROs
+  * /system/app/NXCamera/NXCamera.apk + lib/arm64/*.so        NX Camera: the CN20260602 MediaTek camera ported to AOSP 17
+                                                              (v17); native libs placed beside it (system apps do not
+                                                              extract them). Camera2's camera entry points are off.
   * /system/app/NXBrowser/NXBrowser.apk                       NX Browser (system WebView); NXClock/NXFiles/NXCalendar RROs
   * /system/product/media/audio/{ringtones,notifications,alarms,ui}/  NX sound pack (defaults via ro.config.*)
   * /system/priv-app/NXSetup/NXSetup.apk                       NX first-boot setup wizard (HOME + SETUP_WIZARD, priority 5)
@@ -79,6 +82,8 @@ INPUTS = {
     "rro_calendar": HERE.parent / "nx-apps/out/NXCalendarOverlay.apk",
     # P3: NX Gallery replaces Gallery3D (its launcher/VIEW activity is disabled below).
     "nx_gallery": ROOT / "outputs/NX-Gallery.apk",
+    # 1.2: NX Camera, the China ROM (CN20260602) MediaTek camera ported to AOSP 17 (v17, Pixel night + preview).
+    "nx_camera": ROOT / "outputs/nx-camera-repair/CN20260602-Camera-AOSP17-Pixel-night-preview-v17.apk",
 }
 
 # Keys added (not replaced) at the end of a build.prop; stock does not define them.
@@ -173,6 +178,15 @@ COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
     <component-override package="com.android.gallery3d">
         <component class="com.android.gallery3d.app.GalleryActivity" enabled="false" />
     </component-override>
+    <!-- 1.2: NX Camera (com.mediatek.camera) is the camera; Camera2 stays installed but leaves the launcher
+         and every camera intent, so the power-button gesture and other apps open NX Camera directly. -->
+    <component-override package="com.android.camera2">
+        <component class="com.android.camera.CameraActivity" enabled="false" />
+        <component class="com.android.camera.CameraLauncher" enabled="false" />
+        <component class="com.android.camera.CaptureActivity" enabled="false" />
+        <component class="com.android.camera.VideoCamera" enabled="false" />
+        <component class="com.android.camera.SecureCameraActivity" enabled="false" />
+    </component-override>
     <component-override package="org.chromium.webview_shell">
         <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
     </component-override>
@@ -186,6 +200,11 @@ DEFAULT_PERMISSIONS_NX = """<?xml version="1.0" encoding="utf-8"?>
     <exception package="dev.nx1.gallery">
         <permission name="android.permission.READ_MEDIA_IMAGES" fixed="false" />
         <permission name="android.permission.READ_MEDIA_VIDEO" fixed="false" />
+    </exception>
+    <!-- 1.2: NX Camera opens ready to shoot, like a stock camera. Location stays the user's choice. -->
+    <exception package="com.mediatek.camera">
+        <permission name="android.permission.CAMERA" fixed="false" />
+        <permission name="android.permission.RECORD_AUDIO" fixed="false" />
     </exception>
 </exceptions>
 """
@@ -231,6 +250,22 @@ def edit_props(image, work):
     return edited
 
 
+def camera_libs(work):
+    """NX Camera's arm64 native libs, extracted to lib/arm64 beside the APK (system apps load them from there)."""
+    import zipfile
+    out = work / "camera-lib"
+    out.mkdir(exist_ok=True)
+    libs = {}
+    with zipfile.ZipFile(INPUTS["nx_camera"]) as z:
+        for info in z.infolist():
+            if info.filename.startswith("lib/arm64-v8a/") and info.filename.endswith(".so"):
+                name = info.filename.rsplit("/", 1)[1]
+                (out / name).write_bytes(z.read(info))
+                libs[f"/system/app/NXCamera/lib/arm64/{name}"] = out / name
+    assert len(libs) == 6, sorted(libs)
+    return libs
+
+
 def build_system(gsi, out_dir):
     work = out_dir / "work"
     work.mkdir(parents=True, exist_ok=True)
@@ -274,6 +309,8 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXContacts.apk": INPUTS["rro_contacts"],
         "/system/app/NXBrowser/NXBrowser.apk": INPUTS["nx_browser"],
         "/system/app/NXGallery/NXGallery.apk": INPUTS["nx_gallery"],
+        "/system/app/NXCamera/NXCamera.apk": INPUTS["nx_camera"],
+        **camera_libs(work),
         "/system/etc/default-permissions/default-permissions-nx.xml": defperms,
         "/system/product/overlay/NXClock.apk": INPUTS["rro_deskclock"],
         "/system/product/overlay/NXFiles.apk": INPUTS["rro_documentsui"],
@@ -284,7 +321,8 @@ def build_system(gsi, out_dir):
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
             "/system/priv-app/NXSetup", "/system/app/NXBrowser",
-            "/system/app/NXGallery"]
+            "/system/app/NXGallery", "/system/app/NXCamera", "/system/app/NXCamera/lib",
+            "/system/app/NXCamera/lib/arm64"]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.
