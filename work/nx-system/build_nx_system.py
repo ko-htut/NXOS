@@ -15,7 +15,7 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               enabled by default since R4 (2026-11-24)
   * /system/product/overlay/NXSettings.apk                    NX Settings: NX1 entry, regrouped home, NX glyphs and
                                                               colours, 24dp cards, NX header (../nx-settings)
-  * /system/system_ext/priv-app/SystemUI/SystemUI.apk         NX combined status SystemUI 0.2.3 (stale oat removed)
+  * /system/system_ext/priv-app/SystemUI/SystemUI.apk         NX combined status SystemUI 0.3.2 (stale oat removed)
   * /system/product/overlay/NXDialer|NXMessaging|NXContacts   NX phone-app colours (Monet accent) RROs
   * /system/app/NXBrowser/NXBrowser.apk                       NX Browser (system WebView); NXClock/NXFiles/NXCalendar RROs
   * /system/product/media/audio/{ringtones,notifications,alarms,ui}/  NX sound pack (defaults via ro.config.*)
@@ -51,7 +51,8 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
-    "nx_home": ROOT / "outputs/NX-Home-0.17.0-arm64.apk",
+    # 1.2: drawer motion, home backdrop, double-tap Home to lock.
+    "nx_home": ROOT / "outputs/NX-Home-0.18.0-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
@@ -64,7 +65,9 @@ INPUTS = {
     "nx_setup": ROOT / "outputs/NX-Setup.apk",
     # C1: combined NX status ring (battery level colours, SIM/roaming/4G) as the system SystemUI.
     # C5 (0.3.0): the volume dialog's settings button opens the NX volume panel (NxVolumeBridge).
-    "systemui": ROOT / "outputs/NX-SystemUI-CP3A-Combined-0.3.0.apk",
+    # 1.2 (0.3.2): QS tile colours snap after a theme change (NxQsColorBridge); the flashlight tile toggles
+    # on/off torches (ToggleClick).
+    "systemui": ROOT / "outputs/NX-SystemUI-CP3A-Combined-0.3.2.apk",
     # C3: NX look for the phone apps; Dialer/Contacts use another key, so these only work preinstalled.
     "rro_dialer": HERE.parent / "nx-phone/out/NXDialerOverlay.apk",
     "rro_messaging": HERE.parent / "nx-phone/out/NXMessagingOverlay.apk",
@@ -93,7 +96,7 @@ NX_SOUNDS = {
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
-NX_DISPLAY_ID = "NX OS 1.1 (CP3A.260905.010)"
+NX_DISPLAY_ID = "NX OS 1.2 (CP3A.260905.010)"
 PROP_EDITS = {
     "/system/build.prop": {"ro.product.system.brand": "NX", "ro.product.system.manufacturer": "NX",
                            "ro.product.system.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID},

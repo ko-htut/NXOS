@@ -143,4 +143,17 @@
     <string name="screen_time_less_min">၁ မိနစ်အောက်</string>
     <string name="screen_time_min">%1$d မိနစ်</string>
     <string name="screen_time_h_min">%1$d နာရီ %2$d မိနစ်</string>
+    <!-- What's new 1.2 -->
+    <string name="wn_gestures_t">လက်ဟန်များ</string>
+    <string name="wn_gestures_d">Home ကို နှစ်ချက်နှိပ်ပြီး lock ချ၊ မှောက်ရင် အသံပိတ်၊ လှုပ်ရင် ဓာတ်မီး၊ ကောက်ကိုင်ရင် ပွင့်။</string>
+    <string name="wn_screentime_t">အသုံးပြုချိန်</string>
+    <string name="wn_screentime_d">ဖုန်းကို နေ့စဉ် ဘယ်လောက်၊ ဘယ်အချိန်၊ ဘယ် app တွေမှာ သုံးလဲ ကြည့်နိုင်ပါပြီ။</string>
+    <string name="wn_motion_t">ပိုချောမွေ့တဲ့ လှုပ်ရှားမှု</string>
+    <string name="wn_motion_d">ပွတ်တင်ရင် app နောက်မှာ Home ပေါ်၊ app drawer နဲ့ app ပြောင်းတာ ချော၊ ဓာတ်ပုံ zoom ဖြင့် ပွင့်။</string>
+    <string name="wn_flashlight_t">ဓာတ်မီး ခလုတ်</string>
+    <string name="wn_flashlight_d">အမြန်ဆက်တင်က ဓာတ်မီး ခလုတ်နဲ့ ဖွင့်/ပိတ် လုပ်လို့ ရပါပြီ။</string>
+    <string name="wn_qs_t">Theme အရောင်</string>
+    <string name="wn_qs_d">Theme ပြောင်းပြီးတာနဲ့ အမြန်ဆက်တင်မှာ အရောင်သစ် ချက်ချင်း ပေါ်ပါပြီ။</string>
+    <string name="wn_charging_t">အားသွင်းချိန် နာရီ</string>
+    <string name="wn_charging_d">အားသွင်းနေစဉ် မျက်နှာပြင် ပိတ်ရင် NX နာရီ အလိုအလျောက် ပေါ်ပါမယ်။</string>
 </resources>

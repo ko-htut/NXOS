@@ -143,4 +143,17 @@
     <string name="screen_time_less_min">Under 1 min</string>
     <string name="screen_time_min">%1$d min</string>
     <string name="screen_time_h_min">%1$d h %2$d min</string>
+    <!-- What's new 1.2 -->
+    <string name="wn_gestures_t">Gestures</string>
+    <string name="wn_gestures_d">Double-tap Home to lock, flip to silence, shake for the flashlight, lift to wake.</string>
+    <string name="wn_screentime_t">Screen time</string>
+    <string name="wn_screentime_d">See how long you use your phone each day, when, and in which apps.</string>
+    <string name="wn_motion_t">Smoother motion</string>
+    <string name="wn_motion_d">Home shows behind apps as you swipe, the app drawer and quick switch slide, photos zoom open.</string>
+    <string name="wn_flashlight_t">Flashlight tile</string>
+    <string name="wn_flashlight_d">The flashlight quick setting now turns the light on and off.</string>
+    <string name="wn_qs_t">Theme colours</string>
+    <string name="wn_qs_d">Quick settings show the new theme colours right away after you change theme.</string>
+    <string name="wn_charging_t">Charging clock</string>
+    <string name="wn_charging_d">The NX charging clock starts by itself when the screen turns off while charging.</string>
 </resources>
