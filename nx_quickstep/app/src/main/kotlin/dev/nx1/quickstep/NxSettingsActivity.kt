@@ -87,6 +87,12 @@ class NxSettingsActivity : Activity() {
         list.addView(topBar())
         list.addView(hero())
         list.addView(specGrid())
+        list.addView(card(row(getString(R.string.whats_new),
+            getString(R.string.whats_new_summary, Build.DISPLAY.removePrefix("NX OS ").substringBefore(" "))) {
+            startActivity(Intent(this, NxWhatsNewActivity::class.java))
+        }).apply {
+            layoutParams = LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) }
+        })
 
         section(getString(R.string.section_nx))
         list.addView(card(themesRow(), divider(), lockRow(), divider(), navigationRow()))

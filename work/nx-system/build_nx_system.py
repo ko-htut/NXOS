@@ -93,7 +93,7 @@ NX_SOUNDS = {
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
-NX_DISPLAY_ID = "NX OS 1.0 (CP3A.260905.010)"
+NX_DISPLAY_ID = "NX OS 1.1 (CP3A.260905.010)"
 PROP_EDITS = {
     "/system/build.prop": {"ro.product.system.brand": "NX", "ro.product.system.manufacturer": "NX",
                            "ro.product.system.model": "NX1", "ro.build.display.id": NX_DISPLAY_ID},

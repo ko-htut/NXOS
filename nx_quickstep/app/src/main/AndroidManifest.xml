@@ -88,6 +88,12 @@
         </service>
 
         <activity
+            android:name=".NxWhatsNewActivity"
+            android:exported="true"
+            android:label="@string/whats_new"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
+        <activity
             android:name=".NxLockScreenActivity"
             android:exported="true"
             android:label="@string/lock_title"
