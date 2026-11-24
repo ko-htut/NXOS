@@ -31,6 +31,8 @@
     <!-- NX Themes: Light/Dark (granted from the system image) and the matching wallpaper. -->
     <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <!-- P3: lock-screen shortcuts through SystemUI's customization provider (granted from the system image). -->
+    <uses-permission android:name="android.permission.CUSTOMIZE_SYSTEM_UI" />
     <uses-permission android:name="android.permission.ACCESS_SURFACE_FLINGER" />
     <uses-permission android:name="android.permission.ROTATE_SURFACE_FLINGER" />
     <uses-permission android:name="android.permission.WAKEUP_SURFACE_FLINGER" />
@@ -71,6 +73,24 @@
             android:name=".NxThemesActivity"
             android:exported="true"
             android:label="@string/themes_title"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+
+        <!-- P3: NX charging clock, the NX1's always-on display stand-in (screensaver while charging). -->
+        <service
+            android:name=".NxClockDream"
+            android:exported="true"
+            android:label="@string/dream_name"
+            android:permission="android.permission.BIND_DREAM_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.dreams.DreamService" />
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".NxLockScreenActivity"
+            android:exported="true"
+            android:label="@string/lock_title"
             android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
 
         <!-- C5: NX volume panel. SystemUI's volume-dialog settings button starts it (dev.nx1.status.NxVolumeBridge);

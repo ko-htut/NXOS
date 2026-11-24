@@ -89,7 +89,7 @@ class NxSettingsActivity : Activity() {
         list.addView(specGrid())
 
         section(getString(R.string.section_nx))
-        list.addView(card(themesRow(), divider(), navigationRow()))
+        list.addView(card(themesRow(), divider(), lockRow(), divider(), navigationRow()))
 
         section(getString(R.string.section_device))
         val name = Settings.Global.getString(contentResolver, "device_name") ?: Build.MODEL
@@ -169,6 +169,10 @@ class NxSettingsActivity : Activity() {
     private fun themesRow(): View = row(getString(R.string.themes_title),
         getString(NxThemesActivity.themeNameRes(NxThemesActivity.currentThemeId(this)))) {
         startActivity(Intent(this, NxThemesActivity::class.java))
+    }
+
+    private fun lockRow(): View = row(getString(R.string.lock_title), getString(R.string.lock_summary)) {
+        startActivity(Intent(this, NxLockScreenActivity::class.java))
     }
 
     private fun colourRow(): View = LinearLayout(this).apply {

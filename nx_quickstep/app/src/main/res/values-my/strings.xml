@@ -65,4 +65,17 @@
     <string name="vol_mode_vibrate">တုန်ခါ</string>
     <string name="vol_mode_silent">အသံပိတ်</string>
     <string name="vol_settings">အသံ ဆက်တင်များ</string>
+    <string name="dream_name">NX အားသွင်းချိန် နာရီ</string>
+    <string name="dream_battery">%1$d%%</string>
+    <string name="lock_title">လော့ခ်မျက်နှာပြင်</string>
+    <string name="lock_summary">အမြန်ခလုတ်များနှင့် အားသွင်းချိန် နာရီ</string>
+    <string name="lock_shortcuts">အမြန်ခလုတ်များ</string>
+    <string name="lock_left">ဘယ်ဘက် ခလုတ်</string>
+    <string name="lock_right">ညာဘက် ခလုတ်</string>
+    <string name="lock_none">မထားပါ</string>
+    <string name="lock_unavailable">နောက် NX အပ်ဒိတ်တွင် ရပါမည်</string>
+    <string name="lock_charging">အားသွင်းချိန် နာရီ</string>
+    <string name="lock_charging_summary">အားသွင်းနေစဉ် NX နာရီကို ပြမည် (NX1 တွင် always-on display မရှိပါ)</string>
+    <string name="on">ဖွင့်</string>
+    <string name="off">ပိတ်</string>
 </resources>

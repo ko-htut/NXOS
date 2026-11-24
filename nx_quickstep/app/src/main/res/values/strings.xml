@@ -65,4 +65,17 @@
     <string name="vol_mode_vibrate">Vibrate</string>
     <string name="vol_mode_silent">Silent</string>
     <string name="vol_settings">Sound settings</string>
+    <string name="dream_name">NX charging clock</string>
+    <string name="dream_battery">%1$d%%</string>
+    <string name="lock_title">Lock screen</string>
+    <string name="lock_summary">Shortcuts and charging clock</string>
+    <string name="lock_shortcuts">Shortcuts</string>
+    <string name="lock_left">Left shortcut</string>
+    <string name="lock_right">Right shortcut</string>
+    <string name="lock_none">None</string>
+    <string name="lock_unavailable">Not available until the next NX update</string>
+    <string name="lock_charging">Charging clock</string>
+    <string name="lock_charging_summary">Show the NX clock while charging (the NX1 has no always-on display)</string>
+    <string name="on">On</string>
+    <string name="off">Off</string>
 </resources>

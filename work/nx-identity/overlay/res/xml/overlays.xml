@@ -1,4 +1,7 @@
 <overlay>
+    <item target="string/config_dreamsDefaultComponent" value="@string/nx_dream_component" />
+    <item target="bool/config_dreamsActivatedOnSleepByDefault" value="@bool/nx_true" />
+    <item target="bool/config_keepDreamingWhenUnplugging" value="@bool/nx_true" />
     <item target="string/config_defaultBrowser" value="@string/nx_default_browser" />
     <item target="string/config_icon_mask" value="@string/nx_icon_mask" />
     <item target="drawable/default_wallpaper" value="@drawable/nx_default_wallpaper" />

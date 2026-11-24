@@ -4,4 +4,8 @@
     <string name="nx_icon_mask" translatable="false">M50,0 C10,0 0,10 0,50 C0,90 10,100 50,100 C90,100 100,90 100,50 C100,10 90,0 50,0 Z</string>
     <!-- C6: NX Browser holds the BROWSER role by default (also after a factory reset). -->
     <string name="nx_default_browser" translatable="false">dev.nx1.browser</string>
+    <!-- P3: the NX charging clock is the default screensaver, shown while charging (no hardware AOD).
+         Keep it when a full battery briefly stops charging. -->
+    <string name="nx_dream_component" translatable="false">dev.nx1.quickstep/dev.nx1.quickstep.NxClockDream</string>
+    <bool name="nx_true">true</bool>
 </resources>

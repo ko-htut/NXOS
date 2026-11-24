@@ -6,6 +6,10 @@
         <component class="com.android.launcher3.uioverrides.QuickstepLauncher" enabled="false" />
     </component-override>
     <!-- C6: the WebView test shell leaves the launcher and link handling; NX Browser is the browser. -->
+    <!-- P3: NX Gallery is the gallery; Gallery3D stays installed but leaves the launcher and VIEW handling. -->
+    <component-override package="com.android.gallery3d">
+        <component class="com.android.gallery3d.app.GalleryActivity" enabled="false" />
+    </component-override>
     <component-override package="org.chromium.webview_shell">
         <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
     </component-override>

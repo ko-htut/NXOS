@@ -111,3 +111,18 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
   - The five app overlays are enabled.
   - Clock and Files follow the theme.
 - **Rollback:** `out/previous-2026-11-24j/` (the C4 super), then `-h`, `-i`.
+
+## P3: NX Gallery, lock screen, charging clock (2026-11-24, flashed)
+
+- **Super:** expanded SHA-256 `51e0d4b8b9a5fae1721f43f4250cc104e5cbc2ef4c8ee050b9a5d60fff02f8d9`.
+- **What it adds:**
+  - NX Gallery, with default `READ_MEDIA_*` grants. Gallery3D's launcher/VIEW activity is disabled.
+  - NX Quickstep 0.11.1: a Lock screen page with shortcuts via SystemUI's customization provider
+    (`CUSTOMIZE_SYSTEM_UI`), and the NX charging clock dream.
+  - NXIdentity 1.4, which makes the dream the default screensaver.
+- **AOD:** the NX1 has no hardware AOD (`config_dozeAlwaysOnDisplayAvailable=false`, no doze component, LCD),
+  so the NX charging clock (a screensaver while charging) stands in for it.
+- **Known limitation:** `config_keepDreamingWhenUnplugging` and `config_dreamsActivatedOnSleepByDefault` are
+  overlaid but DreamManager reads them before dynamic overlays apply, so they need a static overlay later. At 100%
+  the MTK charger toggles charging and ends the dream.
+- **Rollback:** `out/previous-2026-11-24k/`, then `-i`, `-j`.

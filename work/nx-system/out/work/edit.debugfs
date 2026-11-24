@@ -26,6 +26,8 @@ rm /system/product/overlay/NXDialer.apk
 rm /system/product/overlay/NXMessaging.apk
 rm /system/product/overlay/NXContacts.apk
 rm /system/app/NXBrowser/NXBrowser.apk
+rm /system/app/NXGallery/NXGallery.apk
+rm /system/etc/default-permissions/default-permissions-nx.xml
 rm /system/product/overlay/NXClock.apk
 rm /system/product/overlay/NXFiles.apk
 rm /system/product/overlay/NXCalendar.apk
@@ -73,6 +75,11 @@ set_inode_field /system/app/NXBrowser mode 040755
 set_inode_field /system/app/NXBrowser uid 0
 set_inode_field /system/app/NXBrowser gid 0
 ea_set -f selinux.label /system/app/NXBrowser security.selinux
+mkdir /system/app/NXGallery
+set_inode_field /system/app/NXGallery mode 040755
+set_inode_field /system/app/NXGallery uid 0
+set_inode_field /system/app/NXGallery gid 0
+ea_set -f selinux.label /system/app/NXGallery security.selinux
 cd /system/media
 write in0.bin bootanimation.zip
 set_inode_field /system/media/bootanimation.zip mode 0100644
@@ -213,120 +220,134 @@ set_inode_field /system/app/NXBrowser/NXBrowser.apk uid 0
 set_inode_field /system/app/NXBrowser/NXBrowser.apk gid 0
 ea_set -f selinux.label /system/app/NXBrowser/NXBrowser.apk security.selinux
 cd /
+cd /system/app/NXGallery
+write in20.bin NXGallery.apk
+set_inode_field /system/app/NXGallery/NXGallery.apk mode 0100644
+set_inode_field /system/app/NXGallery/NXGallery.apk uid 0
+set_inode_field /system/app/NXGallery/NXGallery.apk gid 0
+ea_set -f selinux.label /system/app/NXGallery/NXGallery.apk security.selinux
+cd /
+cd /system/etc/default-permissions
+write in21.bin default-permissions-nx.xml
+set_inode_field /system/etc/default-permissions/default-permissions-nx.xml mode 0100644
+set_inode_field /system/etc/default-permissions/default-permissions-nx.xml uid 0
+set_inode_field /system/etc/default-permissions/default-permissions-nx.xml gid 0
+ea_set -f selinux.label /system/etc/default-permissions/default-permissions-nx.xml security.selinux
+cd /
 cd /system/product/overlay
-write in20.bin NXClock.apk
+write in22.bin NXClock.apk
 set_inode_field /system/product/overlay/NXClock.apk mode 0100644
 set_inode_field /system/product/overlay/NXClock.apk uid 0
 set_inode_field /system/product/overlay/NXClock.apk gid 0
 ea_set -f selinux.label /system/product/overlay/NXClock.apk security.selinux
 cd /
 cd /system/product/overlay
-write in21.bin NXFiles.apk
+write in23.bin NXFiles.apk
 set_inode_field /system/product/overlay/NXFiles.apk mode 0100644
 set_inode_field /system/product/overlay/NXFiles.apk uid 0
 set_inode_field /system/product/overlay/NXFiles.apk gid 0
 ea_set -f selinux.label /system/product/overlay/NXFiles.apk security.selinux
 cd /
 cd /system/product/overlay
-write in22.bin NXCalendar.apk
+write in24.bin NXCalendar.apk
 set_inode_field /system/product/overlay/NXCalendar.apk mode 0100644
 set_inode_field /system/product/overlay/NXCalendar.apk uid 0
 set_inode_field /system/product/overlay/NXCalendar.apk gid 0
 ea_set -f selinux.label /system/product/overlay/NXCalendar.apk security.selinux
 cd /
 cd /system/product/media/audio/ringtones
-write in23.bin NX_Hello.ogg
+write in25.bin NX_Hello.ogg
 set_inode_field /system/product/media/audio/ringtones/NX_Hello.ogg mode 0100644
 set_inode_field /system/product/media/audio/ringtones/NX_Hello.ogg uid 0
 set_inode_field /system/product/media/audio/ringtones/NX_Hello.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ringtones/NX_Hello.ogg security.selinux
 cd /
 cd /system/product/media/audio/ringtones
-write in24.bin NX_Bubbles.ogg
+write in26.bin NX_Bubbles.ogg
 set_inode_field /system/product/media/audio/ringtones/NX_Bubbles.ogg mode 0100644
 set_inode_field /system/product/media/audio/ringtones/NX_Bubbles.ogg uid 0
 set_inode_field /system/product/media/audio/ringtones/NX_Bubbles.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ringtones/NX_Bubbles.ogg security.selinux
 cd /
 cd /system/product/media/audio/notifications
-write in25.bin NX_Pop.ogg
+write in27.bin NX_Pop.ogg
 set_inode_field /system/product/media/audio/notifications/NX_Pop.ogg mode 0100644
 set_inode_field /system/product/media/audio/notifications/NX_Pop.ogg uid 0
 set_inode_field /system/product/media/audio/notifications/NX_Pop.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/notifications/NX_Pop.ogg security.selinux
 cd /
 cd /system/product/media/audio/notifications
-write in26.bin NX_Chime.ogg
+write in28.bin NX_Chime.ogg
 set_inode_field /system/product/media/audio/notifications/NX_Chime.ogg mode 0100644
 set_inode_field /system/product/media/audio/notifications/NX_Chime.ogg uid 0
 set_inode_field /system/product/media/audio/notifications/NX_Chime.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/notifications/NX_Chime.ogg security.selinux
 cd /
 cd /system/product/media/audio/notifications
-write in27.bin NX_Leaf.ogg
+write in29.bin NX_Leaf.ogg
 set_inode_field /system/product/media/audio/notifications/NX_Leaf.ogg mode 0100644
 set_inode_field /system/product/media/audio/notifications/NX_Leaf.ogg uid 0
 set_inode_field /system/product/media/audio/notifications/NX_Leaf.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/notifications/NX_Leaf.ogg security.selinux
 cd /
 cd /system/product/media/audio/alarms
-write in28.bin NX_Morning.ogg
+write in30.bin NX_Morning.ogg
 set_inode_field /system/product/media/audio/alarms/NX_Morning.ogg mode 0100644
 set_inode_field /system/product/media/audio/alarms/NX_Morning.ogg uid 0
 set_inode_field /system/product/media/audio/alarms/NX_Morning.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/alarms/NX_Morning.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in29.bin Lock.ogg
+write in31.bin Lock.ogg
 set_inode_field /system/product/media/audio/ui/Lock.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/Lock.ogg uid 0
 set_inode_field /system/product/media/audio/ui/Lock.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/Lock.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in30.bin Unlock.ogg
+write in32.bin Unlock.ogg
 set_inode_field /system/product/media/audio/ui/Unlock.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/Unlock.ogg uid 0
 set_inode_field /system/product/media/audio/ui/Unlock.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/Unlock.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in31.bin ChargingStarted.ogg
+write in33.bin ChargingStarted.ogg
 set_inode_field /system/product/media/audio/ui/ChargingStarted.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/ChargingStarted.ogg uid 0
 set_inode_field /system/product/media/audio/ui/ChargingStarted.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/ChargingStarted.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in32.bin WirelessChargingStarted.ogg
+write in34.bin WirelessChargingStarted.ogg
 set_inode_field /system/product/media/audio/ui/WirelessChargingStarted.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/WirelessChargingStarted.ogg uid 0
 set_inode_field /system/product/media/audio/ui/WirelessChargingStarted.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/WirelessChargingStarted.ogg security.selinux
 cd /
 cd /system/product/media/audio/ui
-write in33.bin LowBattery.ogg
+write in35.bin LowBattery.ogg
 set_inode_field /system/product/media/audio/ui/LowBattery.ogg mode 0100644
 set_inode_field /system/product/media/audio/ui/LowBattery.ogg uid 0
 set_inode_field /system/product/media/audio/ui/LowBattery.ogg gid 0
 ea_set -f selinux.label /system/product/media/audio/ui/LowBattery.ogg security.selinux
 cd /
 cd /system
-write in34.bin build.prop
+write in36.bin build.prop
 set_inode_field /system/build.prop mode 0100600
 set_inode_field /system/build.prop uid 0
 set_inode_field /system/build.prop gid 0
 ea_set -f selinux.label /system/build.prop security.selinux
 cd /
 cd /system/product/etc
-write in35.bin build.prop
+write in37.bin build.prop
 set_inode_field /system/product/etc/build.prop mode 0100600
 set_inode_field /system/product/etc/build.prop uid 0
 set_inode_field /system/product/etc/build.prop gid 0
 ea_set -f selinux.label /system/product/etc/build.prop security.selinux
 cd /
 cd /system/system_ext/etc
-write in36.bin build.prop
+write in38.bin build.prop
 set_inode_field /system/system_ext/etc/build.prop mode 0100600
 set_inode_field /system/system_ext/etc/build.prop uid 0
 set_inode_field /system/system_ext/etc/build.prop gid 0
