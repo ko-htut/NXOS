@@ -1,5 +1,6 @@
 package dev.nx1.home
 
+import android.app.ActivityOptions
 import android.app.role.RoleManager
 import android.app.WallpaperColors
 import android.app.WallpaperManager
@@ -211,7 +212,7 @@ class MainActivity : FlutterActivity() {
                             .addCategory(Intent.CATEGORY_LAUNCHER)
                             .setComponent(component)
                             .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_RESET_TASK_IF_NEEDED)
-                        startActivity(intent)
+                        startActivity(intent, launchOptions(component.packageName, call.argument<Boolean>("zoomed") == true))
                         result.success(true)
                     } catch (e: Exception) {
                         result.error("LAUNCH_FAILED", e.message ?: "Cannot open app", null)
@@ -224,6 +225,17 @@ class MainActivity : FlutterActivity() {
             }
         }
     }
+
+    /**
+     * Launch options: an icon splash instead of a blank white window while the app starts. (Shell ignores
+     * ActivityOptions scale-up for plain launches; an icon-to-window motion needs a remote transition.)
+     */
+    private fun launchOptions(packageName: String, zoomed: Boolean): Bundle? = runCatching {
+        // zoomed is reserved for an NX-drawn launch motion; Shell's default open transition is used for now.
+        val options = if (zoomed) ActivityOptions.makeCustomAnimation(this, 0, 0) else ActivityOptions.makeBasic()
+        if (Build.VERSION.SDK_INT >= 33) options.setSplashScreenStyle(android.window.SplashScreen.SPLASH_SCREEN_STYLE_ICON)
+        options.toBundle()
+    }.getOrNull()
 
     private fun readIds(key: String): List<String> = try {
         val values = JSONArray(preferences.getString(key, "[]"))

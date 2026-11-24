@@ -261,7 +261,8 @@ abstract class LauncherPlatform {
   Future<LauncherPreferences> loadPreferences();
   Future<void> savePreferences(LauncherPreferences preferences);
   Future<DeviceStatus> status();
-  Future<void> launch(LauncherApp app);
+  /// [zoomed]: NX Home already grew the icon into a card, so Android opens the app with no window animation.
+  Future<void> launch(LauncherApp app, {bool zoomed = false});
   Future<void> openSettings();
   Future<void> openWifiSettings();
   Future<void> requestHomeRole();
@@ -312,8 +313,8 @@ class AndroidLauncherPlatform implements LauncherPlatform {
     await _channel.invokeMapMethod<Object?, Object?>('getStatus') ?? {},
   );
   @override
-  Future<void> launch(LauncherApp app) =>
-      _channel.invokeMethod<void>('launchApp', {'id': app.id});
+  Future<void> launch(LauncherApp app, {bool zoomed = false}) =>
+      _channel.invokeMethod<void>('launchApp', {'id': app.id, 'zoomed': zoomed});
   @override
   Future<void> openSettings() => _channel.invokeMethod<void>('openSettings');
   @override

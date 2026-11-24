@@ -48,3 +48,18 @@ Each animation is recorded with `screenrecord`, cut into frames, and checked for
 | B1 | After the card flies into the icon, NX Home's content does not appear: only the wallpaper shows until the next touch. The user tapped the invisible dock and Phone opened. The cause: NX Home renders into a transparent TextureView whose surface is recreated after the recents transition, and Flutter only draws when the tree is marked dirty | **Fixed** in NX Home 0.17.1. `scheduleForcedFrame()` runs on `visible` (onStart, window focus), `resumed` and `homePressed`. The user confirmed Home shows at once |
 | B1 | During the swipe, NX Home is not visible behind the card (wallpaper only). NX Recents is the transient recents activity, so Home stays occluded by the app task | Open (P1): draw a Home snapshot behind the card |
 | A2 | App launch: crossfade plus blank white starting window | Open (P1) |
+
+### Round 3: app launch (A2)
+
+- **Tried and kept out:**
+  - `ActivityOptions.makeScaleUpAnimation` from the icon bounds: Android 17 Shell ignores it for plain launches
+    and still crossfades.
+  - An NX-drawn card that grows out of the icon (Flutter overlay, then launch with no window animation):
+    - The first overlay frame stalls (~0.8 s), so the card jumps to ~90%.
+    - NX Home's surface drops while the splash fades in, so the wallpaper flashes.
+    - The result was worse than stock, so it was removed.
+- **Kept (NX Home 0.17.3):** `setSplashScreenStyle(SPLASH_SCREEN_STYLE_ICON)`. The app's icon splash replaces the
+  blank white window, and the system crossfade/scale stays. Recording `a2-open-v4` is clean.
+- **Still open (P2):** a real icon-to-window launch motion needs a Shell remote transition
+  (`ActivityOptions.makeRemoteTransition`, an IRemoteTransition runner in NX Quickstep, which holds
+  CONTROL_REMOTE_APP_TRANSITION_ANIMATIONS).

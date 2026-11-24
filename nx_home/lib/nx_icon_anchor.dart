@@ -83,6 +83,12 @@ class IconAnchors {
         .catchError((Object _) {});
   }
 
+  /// The icon's logical rect on the visible page or the dock, if it is on screen.
+  static Rect? rectFor(String packageName) {
+    if (!_visible) return null;
+    return _rects['$_page|$packageName'] ?? _rects['$dockPage|$packageName'];
+  }
+
   @visibleForTesting
   static void reset() {
     _rects.clear();

@@ -1397,7 +1397,7 @@ class _FakeLauncherPlatform implements LauncherPlatform {
       const DeviceStatus(battery: 100, wifi: true, isDefaultHome: true);
 
   @override
-  Future<void> launch(LauncherApp app) async => launched.add(app);
+  Future<void> launch(LauncherApp app, {bool zoomed = false}) async => launched.add(app);
 
   @override
   void setEventHandler(void Function(String event)? handler) =>
