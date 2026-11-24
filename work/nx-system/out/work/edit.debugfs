@@ -15,6 +15,8 @@ rm /system/app/NXQuickstep/NXQuickstep.apk
 rm /system/product/overlay/NXRecentsProvider.apk
 rm /system/product/overlay/NXSettings.apk
 rm /system/product/etc/sysconfig/nx-component-overrides.xml
+rm /system/priv-app/NXSetup/NXSetup.apk
+rm /system/etc/permissions/privapp-permissions-nx-setup.xml
 rm /system/build.prop
 rm /system/product/etc/build.prop
 rm /system/system_ext/etc/build.prop
@@ -38,6 +40,11 @@ set_inode_field /system/app/NXQuickstep mode 040755
 set_inode_field /system/app/NXQuickstep uid 0
 set_inode_field /system/app/NXQuickstep gid 0
 ea_set -f selinux.label /system/app/NXQuickstep security.selinux
+mkdir /system/priv-app/NXSetup
+set_inode_field /system/priv-app/NXSetup mode 040755
+set_inode_field /system/priv-app/NXSetup uid 0
+set_inode_field /system/priv-app/NXSetup gid 0
+ea_set -f selinux.label /system/priv-app/NXSetup security.selinux
 cd /system/media
 write in0.bin bootanimation.zip
 set_inode_field /system/media/bootanimation.zip mode 0100644
@@ -129,22 +136,36 @@ set_inode_field /system/product/etc/sysconfig/nx-component-overrides.xml uid 0
 set_inode_field /system/product/etc/sysconfig/nx-component-overrides.xml gid 0
 ea_set -f selinux.label /system/product/etc/sysconfig/nx-component-overrides.xml security.selinux
 cd /
+cd /system/priv-app/NXSetup
+write in13.bin NXSetup.apk
+set_inode_field /system/priv-app/NXSetup/NXSetup.apk mode 0100644
+set_inode_field /system/priv-app/NXSetup/NXSetup.apk uid 0
+set_inode_field /system/priv-app/NXSetup/NXSetup.apk gid 0
+ea_set -f selinux.label /system/priv-app/NXSetup/NXSetup.apk security.selinux
+cd /
+cd /system/etc/permissions
+write in14.bin privapp-permissions-nx-setup.xml
+set_inode_field /system/etc/permissions/privapp-permissions-nx-setup.xml mode 0100644
+set_inode_field /system/etc/permissions/privapp-permissions-nx-setup.xml uid 0
+set_inode_field /system/etc/permissions/privapp-permissions-nx-setup.xml gid 0
+ea_set -f selinux.label /system/etc/permissions/privapp-permissions-nx-setup.xml security.selinux
+cd /
 cd /system
-write in13.bin build.prop
+write in15.bin build.prop
 set_inode_field /system/build.prop mode 0100600
 set_inode_field /system/build.prop uid 0
 set_inode_field /system/build.prop gid 0
 ea_set -f selinux.label /system/build.prop security.selinux
 cd /
 cd /system/product/etc
-write in14.bin build.prop
+write in16.bin build.prop
 set_inode_field /system/product/etc/build.prop mode 0100600
 set_inode_field /system/product/etc/build.prop uid 0
 set_inode_field /system/product/etc/build.prop gid 0
 ea_set -f selinux.label /system/product/etc/build.prop security.selinux
 cd /
 cd /system/system_ext/etc
-write in15.bin build.prop
+write in17.bin build.prop
 set_inode_field /system/system_ext/etc/build.prop mode 0100600
 set_inode_field /system/system_ext/etc/build.prop uid 0
 set_inode_field /system/system_ext/etc/build.prop gid 0

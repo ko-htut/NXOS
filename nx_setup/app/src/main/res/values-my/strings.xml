@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">NX စတင်ပြင်ဆင်ခြင်း</string>
+    <string name="welcome_title">ကြိုဆိုပါတယ်</string>
+    <string name="welcome_body">သင့် NX1 ကို အတူတူ စတင်ပြင်ဆင်ကြရအောင်။</string>
+    <string name="language">ဘာသာစကား</string>
+    <string name="next">ရှေ့သို့</string>
+    <string name="back">နောက်သို့</string>
+    <string name="skip">ကျော်မည်</string>
+    <string name="wifi_title">Wi‑Fi ချိတ်ဆက်ပါ</string>
+    <string name="wifi_body">အပ်ဒိတ်နှင့် အချိန်မှန်ရန် လိုအပ်ပါသည်။ နောက်မှလည်း ချိတ်နိုင်ပါသည်။</string>
+    <string name="wifi_button">ကွန်ရက် ရွေးမည်</string>
+    <string name="wifi_connected">ချိတ်ထားသည်</string>
+    <string name="wifi_not_connected">မချိတ်ရသေးပါ</string>
+    <string name="nav_title">ဖုန်းကို ဘယ်လို လမ်းညွှန်မလဲ</string>
+    <string name="nav_gestures">လက်ဟန်</string>
+    <string name="nav_gestures_body">အပေါ်ပွတ်လျှင် ပင်မ၊ ဖိထားလျှင် မကြာသေးမီ၊ ဘေးတိုက်ပွတ်လျှင် အက်ပ်ပြောင်း</string>
+    <string name="nav_buttons">ခလုတ် ၃ ခု</string>
+    <string name="nav_buttons_body">နောက်သို့၊ ပင်မ၊ မကြာသေးမီ ခလုတ်များ</string>
+    <string name="color_title">အရောင် ရွေးပါ</string>
+    <string name="color_nx">NX အစိမ်း</string>
+    <string name="color_nx_body">နေရာတိုင်းတွင် NX အသွင်</string>
+    <string name="color_wall">နောက်ခံပုံမှ</string>
+    <string name="color_wall_body">နောက်ခံပုံမှ ရွေးထားသော အရောင်များ</string>
+    <string name="done_title">အဆင်သင့်ပါပြီ</string>
+    <string name="done_body">သင့် NX1 ကို စတင်အသုံးပြုနိုင်ပါပြီ။</string>
+    <string name="start">NX1 ကို စတင်သုံးမည်</string>
+    <string name="setup_finish_error">စတင်ပြင်ဆင်မှု မပြီးသေးပါ။ ပြန်စမ်းရန် NX1 ကို စတင်သုံးမည် ကို နှိပ်ပါ။</string>
+    <string name="step">%2$d အနက် %1$d</string>
+</resources>

@@ -41,11 +41,15 @@
   "rro_settings": {
    "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-settings/overlay/out/NXSettings.apk",
    "sha256": "ddc5d9697c4a9dffa1679eac8ab8ed824dcfb536f2e9373af80181031766a351"
+  },
+  "nx_setup": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Setup.apk",
+   "sha256": "94eb76cbe8ab9a6c4dc0fba9b8df5f2d89f7be49ad488336f25c554ce0f00f57"
   }
  },
  "system_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/system-nx.img",
- "system_sha256": "c24952871e88276b8c52a27e54b6353e6913582853b6376149f82afbc7698996",
- "system_bytes": 2047799296,
+ "system_sha256": "673594e7d72e0eabf6d725f0db59609aac8ad3a931a221a0c18140687ebfa15c",
+ "system_bytes": 2049970176,
  "injected_files_verified": {
   "/system/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
   "/system/product/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
@@ -60,16 +64,18 @@
   "/system/product/overlay/NXRecentsProvider.apk": "659b1c3be03897844c230cc322316136b4f70a46330d77f74e84f540ebe5a7d8",
   "/system/product/overlay/NXSettings.apk": "ddc5d9697c4a9dffa1679eac8ab8ed824dcfb536f2e9373af80181031766a351",
   "/system/product/etc/sysconfig/nx-component-overrides.xml": "4a30ebd2f0cc990642f7beb60be479789ee09e26fa03619604cee7a5e150f906",
+  "/system/priv-app/NXSetup/NXSetup.apk": "94eb76cbe8ab9a6c4dc0fba9b8df5f2d89f7be49ad488336f25c554ce0f00f57",
+  "/system/etc/permissions/privapp-permissions-nx-setup.xml": "ef66bef4f8d915938cbf8ed15c692a0a9bccc5325caaf7117abc30e202d57381",
   "/system/build.prop": "4413ca511541a97265a3f7b55b7eaf9853bf2266bf974d4ffed430b4debcb44c",
   "/system/product/etc/build.prop": "9989d48960b9043a85634f96aba10085d4c32b0aadf98a3bcf3a6c2d65d6fcca",
   "/system/system_ext/etc/build.prop": "09e42b74b43aa064cf8d3021e95403d4499337f0e85f9e63d83c332522e45249"
  },
  "super": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/super-nx-prefix.sparse.img",
- "expanded_bytes": 4480929792,
+ "expanded_bytes": 4483100672,
  "chunks": 268,
- "expanded_sha256": "f5329c61e1a142dfacbc67ca5dc07a6a4f81566dc597614fb0523abd3f4c9ff3",
+ "expanded_sha256": "bb59d7136ebe0975cb7b1dcadfc5d4839dea1f02b8c26850b8bc97679f005ce3",
  "system_extent_sectors": [
   4752208,
-  3999608
+  4003848
  ]
 }

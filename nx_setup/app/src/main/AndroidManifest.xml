@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <!-- Finishing setup (device_provisioned / user_setup_complete), the NX colour. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <!-- System language. -->
+    <uses-permission android:name="android.permission.CHANGE_CONFIGURATION" />
+    <!-- ActivityManager.updatePersistentConfiguration also enforces WRITE_SETTINGS. -->
+    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+    <!-- Gesture or 3-button navigation (navbar overlays). -->
+    <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+
+    <application
+        android:label="@string/app_name"
+        android:icon="@drawable/nx_mascot"
+        android:localeConfig="@xml/locales_config"
+        android:supportsRtl="true">
+
+        <!-- First boot: the highest-priority HOME while the device is not set up (Provision is 3). After setup
+             the activity disables itself, so NX Home (the HOME role) takes over. -->
+        <activity
+            android:name=".SetupActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:configChanges="locale|layoutDirection|orientation|screenSize|uiMode|density|fontScale"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+            <intent-filter android:priority="5">
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.HOME" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.SETUP_WIZARD" />
+            </intent-filter>
+        </activity>
+
+        <!-- The same wizard on a set-up phone: no setup flags, no self-disable. -->
+        <activity
+            android:name=".PreviewActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:screenOrientation="portrait"
+            android:configChanges="locale|layoutDirection|orientation|screenSize|uiMode|density|fontScale"
+            android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+    </application>
+</manifest>

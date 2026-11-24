@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">NX Setup</string>
+    <string name="welcome_title">Welcome to NX1</string>
+    <string name="welcome_body">Let’s set up your phone.</string>
+    <string name="language">Language</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string name="skip">Skip</string>
+    <string name="wifi_title">Connect to Wi‑Fi</string>
+    <string name="wifi_body">Needed for updates and the right time. You can also do this later.</string>
+    <string name="wifi_button">Choose a network</string>
+    <string name="wifi_connected">Connected</string>
+    <string name="wifi_not_connected">Not connected</string>
+    <string name="nav_title">How do you want to move around?</string>
+    <string name="nav_gestures">Gestures</string>
+    <string name="nav_gestures_body">Swipe up for Home, hold for Recents, swipe sideways to switch apps.</string>
+    <string name="nav_buttons">3 buttons</string>
+    <string name="nav_buttons_body">Back, Home and Recents buttons.</string>
+    <string name="color_title">Pick your colour</string>
+    <string name="color_nx">NX green</string>
+    <string name="color_nx_body">The NX look everywhere</string>
+    <string name="color_wall">From wallpaper</string>
+    <string name="color_wall_body">Colours picked from your wallpaper</string>
+    <string name="done_title">All set</string>
+    <string name="done_body">Your NX1 is ready.</string>
+    <string name="start">Start using NX1</string>
+    <string name="setup_finish_error">Couldn’t finish setup. Tap Start using NX1 to try again.</string>
+    <string name="step">%1$d of %2$d</string>
+</resources>

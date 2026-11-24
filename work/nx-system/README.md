@@ -58,3 +58,15 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
 
 - super expanded SHA-256 `f5329c61e1a142dfacbc67ca5dc07a6a4f81566dc597614fb0523abd3f4c9ff3`
 - Adds `NXSettings.apk` (enabled by default) and NX Quickstep 0.8.3 (NX1 hub). Rollback: `out/previous-2026-11-24e/`.
+
+## Step 5: NX Setup wizard (2026-11-24, flashed)
+
+- super expanded SHA-256 `bb59d7136ebe0975cb7b1dcadfc5d4839dea1f02b8c26850b8bc97679f005ce3`
+- Adds NX Setup 1.1 as a priv-app (`/system/priv-app/NXSetup`) with
+  `/system/etc/permissions/privapp-permissions-nx-setup.xml` (WRITE_SECURE_SETTINGS, CHANGE_CONFIGURATION,
+  CHANGE_OVERLAY_PACKAGES). WRITE_SETTINGS is granted to it as a preinstalled app.
+- The wizard runs only on a fresh or factory-reset phone (HOME + SETUP_WIZARD, priority 5). Finishing sets
+  `device_provisioned` and `user_setup_complete` and disables `SetupActivity`. `PreviewActivity` replays the
+  pages on a set-up phone without writing those flags.
+- After the flash, the data copy was uninstalled. The system copy has all four permissions granted, and Home is NX Home.
+- Rollback: `out/previous-2026-11-24g/` (S5 super). Older: `-e`, `-f`.

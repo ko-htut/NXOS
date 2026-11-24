@@ -15,6 +15,8 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
                                                               enabled by default since R4 (2026-11-24)
   * /system/product/overlay/NXSettings.apk                    NX Settings: NX1 entry, regrouped home, NX glyphs and
                                                               colours, 24dp cards, NX header (../nx-settings)
+  * /system/priv-app/NXSetup/NXSetup.apk                       NX first-boot setup wizard (HOME + SETUP_WIZARD, priority 5)
+  * /system/etc/permissions/privapp-permissions-nx-setup.xml  its privileged-permission allowlist (enforce mode)
   * /system/product/etc/sysconfig/nx-component-overrides.xml  Launcher3's Home activity off: it stays only as
                                                               the fallback recents engine, out of the Home chooser
   * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
@@ -54,6 +56,7 @@ INPUTS = {
     "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
     "rro_recents": HERE.parent / "nx-recents/overlay/out/NXRecentsProvider.apk",
     "rro_settings": HERE.parent / "nx-settings/overlay/out/NXSettings.apk",
+    "nx_setup": ROOT / "outputs/NX-Setup.apk",
 }
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
@@ -122,6 +125,19 @@ COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
 """
 
 
+# ro.control_privapp_permissions=enforce: every privileged permission a priv-app requests must be listed,
+# or the device does not boot. NX Setup's three are all signature|privileged.
+PRIVAPP_NX_SETUP = """<?xml version="1.0" encoding="utf-8"?>
+<permissions>
+    <privapp-permissions package="dev.nx1.setup">
+        <permission name="android.permission.WRITE_SECURE_SETTINGS" />
+        <permission name="android.permission.CHANGE_CONFIGURATION" />
+        <permission name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+    </privapp-permissions>
+</permissions>
+"""
+
+
 def mode_of(path):
     """The GSI ships its build.prop files as 0600; everything else NX adds is 0644."""
     return "0600" if path in PROP_EDITS else "0644"
@@ -163,6 +179,8 @@ def build_system(gsi, out_dir):
     config.write_text(OVERLAY_CONFIG)
     overrides = work / "nx-component-overrides.xml"
     overrides.write_text(COMPONENT_OVERRIDES)
+    privapp = work / "privapp-permissions-nx-setup.xml"
+    privapp.write_text(PRIVAPP_NX_SETUP)
     files = {
         "/system/media/bootanimation.zip": INPUTS["bootanimation"],
         "/system/product/media/bootanimation.zip": INPUTS["bootanimation"],
@@ -177,9 +195,12 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXRecentsProvider.apk": INPUTS["rro_recents"],
         "/system/product/overlay/NXSettings.apk": INPUTS["rro_settings"],
         "/system/product/etc/sysconfig/nx-component-overrides.xml": overrides,
+        "/system/priv-app/NXSetup/NXSetup.apk": INPUTS["nx_setup"],
+        "/system/etc/permissions/privapp-permissions-nx-setup.xml": privapp,
         **edit_props(image, work),
     }
-    dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep"]
+    dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
+            "/system/priv-app/NXSetup"]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.
@@ -287,19 +308,21 @@ def main():
     ap.add_argument("--gsi", type=Path, default=HERE.parent / "dsu-android17/system.img")
     ap.add_argument("--out", type=Path, default=HERE / "out")
     args = ap.parse_args()
-    args.out.mkdir(parents=True, exist_ok=True)
+    gsi = args.gsi.resolve()
+    out = args.out.resolve()
+    out.mkdir(parents=True, exist_ok=True)
     for name, path in INPUTS.items():
         assert path.exists(), f"missing input {name}: {path}"
-    image, checked = build_system(args.gsi, args.out)
-    super_out = args.out / "super-nx-prefix.sparse.img"
+    image, checked = build_system(gsi, out)
+    super_out = out / "super-nx-prefix.sparse.img"
     sup = build_super(image, super_out)
     receipt = {
-        "gsi": str(args.gsi), "gsi_sha256": sha(args.gsi),
+        "gsi": str(gsi), "gsi_sha256": sha(gsi),
         "inputs": {k: {"path": str(v), "sha256": sha(v)} for k, v in INPUTS.items()},
         "system_image": str(image), "system_sha256": sha(image), "system_bytes": image.stat().st_size,
         "injected_files_verified": checked, "super": str(super_out), **sup,
     }
-    (args.out / "receipt.json").write_text(json.dumps(receipt, indent=1))
+    (out / "receipt.json").write_text(json.dumps(receipt, indent=1))
     print(json.dumps({k: receipt[k] for k in ("system_bytes", "system_sha256", "expanded_bytes", "chunks", "expanded_sha256")}, indent=1))
 
 
