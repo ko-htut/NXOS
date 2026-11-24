@@ -1,0 +1,50 @@
+# NX OS animation audit (2026-11-24)
+
+The NX1 has a 60 Hz panel (540×1168) and stock animation scales (window/transition/animator = 1.0).
+Each animation is recorded with `screenrecord`, cut into frames, and checked for:
+- smoothness: frame gaps over 33 ms (dropped frames) in the recording timestamps;
+- motion: whether the path, timing curve and end state look right and match the NX feel
+  (soft, springy, never abrupt);
+- consistency: the same kind of motion behaves the same everywhere.
+
+## Inventory
+
+| # | Animation | Owner | How it is driven |
+|---|---|---|---|
+| A1 | Boot animation | `nx-cute-startup/bootanimation.zip` | bootanim frames |
+| A2 | App open / close from NX Home | WM Shell default transitions (NX Home gives no remote animation) | system |
+| A3 | Back gesture (in app, to Home) | WM Shell predictive back | system |
+| A4 | Shade / quick settings pull-down | SystemUI | system |
+| A5 | Lock / unlock | SystemUI keyguard | system |
+| A6 | Keyboard show / hide | IME insets | system |
+| A7 | Heads-up notification | SystemUI | system |
+| B1 | Swipe up to Home: app shrinks and flies into its NX Home icon | NX Quickstep `SwipeGesture` | ValueAnimator + SurfaceControl |
+| B2 | Swipe up and hold: NX Recents | NX Quickstep `RecentsActivity`, `SwipeGesture` | ValueAnimator |
+| B3 | Recents card dismiss / clear all / open app | NX Quickstep `RecentsActivity` | ViewPropertyAnimator |
+| B4 | Quick switch (swipe along the bar) | NX Quickstep `QuickSwitch` | recents transition |
+| B5 | NX Home: page swipe, app drawer, folder, long-press menu | NX Home (Flutter) | Flutter animations |
+| B6 | NX volume panel open / close, slider fill | NX Quickstep `NxVolumePanelService` | ViewPropertyAnimator |
+| B7 | NX Gallery viewer paging and zoom | NX Gallery `ViewerActivity` | ValueAnimator / Matrix |
+| B8 | NX Setup page changes | NX Setup | — |
+| B9 | NX charging clock drift | NX Quickstep `NxClockDream` | ViewPropertyAnimator |
+
+## Findings
+
+### Round 1 (2026-11-24, adb-driven: tap, `input swipe`)
+
+| # | What the frames show | Verdict |
+|---|---|---|
+| A2 | Tapping a NX Home icon starts a full-screen **crossfade**, then a **blank white window for ~0.3 s** (a 262 ms gap with no frames while Dialer starts), then the content fades in. There is no motion from the tapped icon. | **Fix (P1).** Launch from the icon (scale-up from its bounds) and show an icon splash instead of blank white |
+| B1 | The app card shrinks and flies to the bottom-left, but behind it only the **wallpaper** shows: NX Home's clock, widgets and dock are not drawn during the flight, so the card lands on nothing. After landing, the wallpaper stays alone for several frames. In this adb run the app then **came back** (the gesture was cancelled) | **Investigate with a real finger**: adb swipes are known to differ. The empty home behind the card is real and needs fixing |
+| B2 | `input swipe` cannot hold at the end, so Recents never opened | Needs a real gesture |
+| A3 | Back gesture: default system motion | Re-check with a real gesture |
+| A4 | Shade pull-down is smooth (only 2 small drops of 119/140 ms at the start and end). On the first frames the QS tiles **flash the previous theme's colours** (butter/brown) before turning NX green | **Fix (P2):** stale theme colours in SystemUI after a theme change |
+
+
+### Round 2 (real finger)
+
+| # | What the frames show | Verdict |
+|---|---|---|
+| B1 | After the card flies into the icon, NX Home's content does not appear: only the wallpaper shows until the next touch. The user tapped the invisible dock and Phone opened. The cause: NX Home renders into a transparent TextureView whose surface is recreated after the recents transition, and Flutter only draws when the tree is marked dirty | **Fixed** in NX Home 0.17.1. `scheduleForcedFrame()` runs on `visible` (onStart, window focus), `resumed` and `homePressed`. The user confirmed Home shows at once |
+| B1 | During the swipe, NX Home is not visible behind the card (wallpaper only). NX Recents is the transient recents activity, so Home stays occluded by the app task | Open (P1): draw a Home snapshot behind the card |
+| A2 | App launch: crossfade plus blank white starting window | Open (P1) |

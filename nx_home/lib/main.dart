@@ -2,6 +2,7 @@ import 'nx_icon_anchor.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'home_grid.dart';
@@ -258,8 +259,19 @@ class _LauncherScreenState extends State<LauncherScreen>
       _refreshBadges();
       return;
     }
+    if (event == 'visible') {
+      // Only a redraw is needed here; 'resumed' still does the full refresh.
+      SchedulerBinding.instance.scheduleForcedFrame();
+      return;
+    }
     if (event == 'homePressed') _home(firstPage: true);
     if (event == 'resumed') setState(() {});
+    // NX Home renders into a transparent TextureView. After a swipe home WM recreates that surface, and
+    // Flutter only draws when something marks the tree dirty, so the home stayed blank (wallpaper only)
+    // until the next touch. Force a frame whenever the window becomes visible again.
+    if (event == 'resumed' || event == 'homePressed') {
+      SchedulerBinding.instance.scheduleForcedFrame();
+    }
     if (event == 'unlocked') {
       if (!_loading &&
           !_drawer &&

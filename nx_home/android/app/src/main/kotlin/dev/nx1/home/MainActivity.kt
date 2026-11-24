@@ -659,6 +659,8 @@ class MainActivity : FlutterActivity() {
     override fun onStart() {
         super.onStart()
         widgetController?.onStart()
+        // The surface is new after a swipe home: ask Dart for a frame right away (see main.dart 'visible').
+        channel?.invokeMethod("visible", null)
         if (Build.VERSION.SDK_INT >= 27 && wallpaperColorsListener == null) {
             val manager = getSystemService(WallpaperManager::class.java)
             if (manager != null) {
@@ -785,6 +787,7 @@ class MainActivity : FlutterActivity() {
 
     override fun onWindowFocusChanged(hasFocus: Boolean) {
         super.onWindowFocusChanged(hasFocus)
+        if (hasFocus) channel?.invokeMethod("visible", null)
         if (hasFocus) deliverUnlockIfReady()
     }
 
