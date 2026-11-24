@@ -76,3 +76,13 @@ Each animation is recorded with `screenrecord`, cut into frames, and checked for
     the card in NX Recents.
 - **Result:** recording `b1-home-v4` shows the card shrinking over the real-looking Home (clock, widgets, dock) and
   flying into its dock icon. The real Home then takes over without a jump.
+
+### Rounds 5–6: Recents (real finger)
+
+| # | What the frames show | Verdict |
+|---|---|---|
+| B2 | Swipe up and hold from an app gave only a haptic; the card hovered ~8 s and Recents appeared only after lifting | **Changed** in Quickstep 0.12.2: Recents is revealed behind the card as soon as the hold is detected. The user has not re-checked it yet (in round 6 all three swipes were flings → Home) |
+| B1 | Three fling-home swipes (Camera, Messages, Phone): the card flies into the right dock icon over the Home backdrop | OK |
+| B2 | Recents opened from Home: horizontal card scroll is smooth | OK; cards do not snap to centre (P3 polish) |
+| B3 | Tapping a Recents card: the card grows to full screen behind a grey dim layer (stock `startActivityFromRecents` motion) | Acceptable; an NX card-to-app motion needs the same remote transition as A2 (P2) |
+| B3/B4/A3 | Card dismiss, quick switch, back | Not captured yet |

@@ -338,6 +338,8 @@ object NavBar {
             if (-lift > 40 * density && !holding) {
                 holding = true
                 performHapticFeedback(HapticFeedbackConstants.GESTURE_THRESHOLD_ACTIVATE)
+                // Pixel / One UI: the recent apps appear while the finger still holds, not only after it lifts.
+                if (started && origin == Origin.APP) NxRecents.reveal()
             }
         }
 
