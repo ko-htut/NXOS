@@ -112,7 +112,10 @@ class StoreActivity : NxPage() {
                     addView(ImageView(context).apply { setImageResource(icon); imageTintList = ColorStateList.valueOf(color) },
                         FrameLayout.LayoutParams(dp(24), dp(24), Gravity.CENTER))
                 }, LinearLayout.LayoutParams(dp(60), dp(32)))
-                addView(text(getString(label), 12f, color, on).apply { setPadding(0, dp(3), 0, 0) })
+                // A vertical LinearLayout gives children MATCH_PARENT width by default; centre the label itself.
+                addView(text(getString(label), 12f, color, on).apply {
+                    gravity = Gravity.CENTER; maxLines = 1; setPadding(0, dp(3), 0, 0)
+                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
             }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         }
     }
