@@ -64,5 +64,8 @@ This leads to two kinds of problem:
 - **D:** Shell cannot change a component state of Camera2 (SecurityException for states 0 and 3), so the whole package
   is `pm disable-user --user 0 com.android.camera2` on this phone. Undo with `pm enable com.android.camera2`. All four
   camera intents resolve to NX Camera. On a fresh install the super's component override already hides it.
-- **B (open):** Compass and Sound Recorder still share the peach generic tile. This needs NX icon kinds (new icon work,
-  on hold). E and F are left as they are.
+- **B:** fixed in NX Home 0.18.2 with four new NX vector kinds in the same family (ink outline, pastel fill, face,
+  sparkle): `calculator` (butter body, screen face, key grid), `recorder` (pink mic on a stand), `compass` (sky dial,
+  pink north and lavender south pointers), `remote` (lavender remote with IR waves). Matching is by package:
+  `remotecontrol` (checked before `phone`), `calculator`, `soundrecorder`/`recorder`, `compass`.
+  The drawer now shows 15 distinct icons. E and F are left as they are.

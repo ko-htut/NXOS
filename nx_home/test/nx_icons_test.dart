@@ -15,6 +15,10 @@ const _installedApps = <(String, String, NxIconKind)>[
   ('com.android.quicksearchbox', 'Search', NxIconKind.search),
   ('com.android.settings', 'Settings', NxIconKind.settings),
   ('org.chromium.webview_shell', 'WebView Browser Tester', NxIconKind.browser),
+  ('com.android.calculator2', 'Calculator', NxIconKind.calculator),
+  ('com.android.soundrecorder', 'Sound Recorder', NxIconKind.recorder),
+  ('com.wtwd.compass', 'Compass', NxIconKind.compass),
+  ('com.duokan.phone.remotecontroller', 'Mi Remote', NxIconKind.remote),
 ];
 
 LauncherApp _app(String packageName, String label) => LauncherApp(
@@ -28,7 +32,7 @@ void main() {
     final remote = nxIconForApp(
       _app('com.duokan.phone.remotecontroller', 'Mi Remote'),
     );
-    expect(remote.kind, NxIconKind.generic);
+    expect(remote.kind, NxIconKind.remote);
     expect(
       nxIconForApp(_app('com.android.phone', 'Phone')).kind,
       NxIconKind.phone,

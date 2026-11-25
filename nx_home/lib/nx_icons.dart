@@ -14,6 +14,10 @@ enum NxIconKind {
   contacts,
   search,
   browser,
+  calculator,
+  recorder,
+  compass,
+  remote,
   generic,
 }
 
@@ -33,9 +37,14 @@ NxIconSpec nxIconForApp(LauncherApp app) {
   final package = app.packageName.toLowerCase();
   bool matches(String value) => package.contains(value);
   // Remote-control apps (Mi Remote: com.duokan.phone.remotecontroller) carry "phone" in their package
-  // but are not phones; they take the generic look until they have an NX icon of their own.
-  final remote = matches('remotecontrol');
-  if (!remote && (matches('dialer') || matches('phone'))) {
+  // but are not phones, so they are matched first.
+  if (matches('remotecontrol')) return const NxIconSpec(NxIconKind.remote);
+  if (matches('calculator')) return const NxIconSpec(NxIconKind.calculator);
+  if (matches('soundrecorder') || matches('recorder')) {
+    return const NxIconSpec(NxIconKind.recorder);
+  }
+  if (matches('compass')) return const NxIconSpec(NxIconKind.compass);
+  if (matches('dialer') || matches('phone')) {
     return const NxIconSpec(NxIconKind.phone);
   }
   if (matches('messaging') || matches('messages') || matches('mms')) {
@@ -204,6 +213,14 @@ class NxIconPainter extends CustomPainter {
         _search(canvas);
       case NxIconKind.browser:
         _browser(canvas);
+      case NxIconKind.calculator:
+        _calculator(canvas);
+      case NxIconKind.recorder:
+        _recorder(canvas);
+      case NxIconKind.compass:
+        _compass(canvas);
+      case NxIconKind.remote:
+        _remote(canvas);
       case NxIconKind.generic:
         _generic(canvas);
     }
@@ -526,6 +543,85 @@ class NxIconPainter extends CustomPainter {
     _face(c, 31, 34, gap: 4);
     _spark(c, 55, 10, butter, radius: 5);
     _spark(c, 8, 51, pink, radius: 3);
+  }
+
+  void _calculator(Canvas c) {
+    _round(c, const Rect.fromLTWH(13, 6, 38, 52), 10, butter);
+    _round(c, const Rect.fromLTWH(18, 11, 28, 16), 5, cream);
+    _face(c, 32, 18, gap: 4.2);
+    const keys = [mint, lavender, pink, sky, mint, peach];
+    for (var i = 0; i < keys.length; i++) {
+      final x = 18.5 + (i % 3) * 10;
+      final y = 31.5 + (i ~/ 3) * 11;
+      _round(c, Rect.fromLTWH(x, y, 7, 7), 2.4, keys[i]);
+    }
+    _spark(c, 57, 9, mint, radius: 3.4);
+  }
+
+  void _recorder(Canvas c) {
+    c.drawPath(
+      Path()
+        ..moveTo(14, 26)
+        ..cubicTo(14, 49, 50, 49, 50, 26),
+      _stroke(),
+    );
+    c.drawLine(const Offset(32, 44), const Offset(32, 53), _stroke());
+    _round(c, const Rect.fromLTWH(21, 52, 22, 6), 3, mint);
+    _round(c, const Rect.fromLTWH(21, 5, 22, 35), 11, pink);
+    for (final y in [11.0, 15.0]) {
+      c.drawLine(Offset(28, y), Offset(36, y), _stroke(ink, 1.4));
+    }
+    _face(c, 32, 25, gap: 3.6);
+    _spark(c, 56, 12, sky, radius: 3.4);
+    _heart(c, 9, 12, 0.45, peach);
+  }
+
+  void _compass(Canvas c) {
+    _circle(c, const Offset(32, 32), 25, sky);
+    _circle(c, const Offset(32, 32), 19, cream);
+    for (final (x, y) in [(13.0, 32.0), (51.0, 32.0)]) {
+      _circle(c, Offset(x, y), 1.6, ink, outline: false);
+    }
+    _path(
+      c,
+      Path()
+        ..moveTo(32, 14)
+        ..lineTo(37, 25)
+        ..lineTo(27, 25)
+        ..close(),
+      pink,
+    );
+    _path(
+      c,
+      Path()
+        ..moveTo(32, 50)
+        ..lineTo(36, 41)
+        ..lineTo(28, 41)
+        ..close(),
+      lavender,
+    );
+    _face(c, 32, 31, gap: 4.6);
+    _spark(c, 57, 8, butter, radius: 3.4);
+  }
+
+  void _remote(Canvas c) {
+    for (final r in [5.0, 9.5]) {
+      c.drawArc(
+        Rect.fromCircle(center: const Offset(42, 13), radius: r),
+        -math.pi * 0.42,
+        math.pi * 0.36,
+        false,
+        _stroke(ink, 1.8),
+      );
+    }
+    _round(c, const Rect.fromLTWH(18, 9, 26, 50), 12, lavender);
+    _round(c, const Rect.fromLTWH(27.5, 13, 7, 3.6), 1.8, ink, outline: false);
+    _face(c, 31, 25, gap: 3.8);
+    _circle(c, const Offset(31, 40), 7, cream);
+    _circle(c, const Offset(31, 40), 2.4, mint, outline: false);
+    _circle(c, const Offset(25.5, 52), 2.3, pink, outline: false);
+    _circle(c, const Offset(36.5, 52), 2.3, sky, outline: false);
+    _spark(c, 9, 14, peach, radius: 3.2);
   }
 
   void _generic(Canvas c) {
