@@ -22,6 +22,7 @@ data class NxThemeSpec(
     val wallpaper: String = WP_HILLS,
     val builtIn: Boolean = false,
     val iconPack: String = IconPacks.KEEP,  // icon pack to switch to with this theme (or keep the current one)
+    val font: String = FontStyles.KEEP,     // system font style (FontStyles) or keep the current one
 ) {
     /** Light pastel tone used for cards and the wallpaper sky. */
     val card: Int get() = seed?.let { blend(it, Color.WHITE, .84f) } ?: Color.parseColor("#EEF0EE")
@@ -33,6 +34,7 @@ data class NxThemeSpec(
     fun toJson(): JSONObject = JSONObject().put("v", 1).put("id", id).put("name", name)
         .put("seed", seed?.let { hex(it) } ?: JSONObject.NULL).put("style", style)
         .put("dark", dark ?: JSONObject.NULL).put("wallpaper", wallpaper).put("iconPack", iconPack)
+        .put("font", font)
 
     companion object {
         const val STYLE_SOFT = "TONAL_SPOT"
@@ -49,7 +51,8 @@ data class NxThemeSpec(
         const val WP_EROSENSI = "erosensi"
         const val WP_ROUGE = "rouge"
         const val WP_PANDA = "panda"
-        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_EROSENSI, WP_ROUGE, WP_PANDA, WP_LIVE, WP_KEEP)
+        const val WP_NARUTO = "naruto"
+        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_EROSENSI, WP_ROUGE, WP_PANDA, WP_NARUTO, WP_LIVE, WP_KEEP)
 
         fun fromJson(o: JSONObject, builtIn: Boolean = false) = NxThemeSpec(
             id = o.optString("id").ifEmpty { "custom-" + System.currentTimeMillis() },
@@ -60,6 +63,7 @@ data class NxThemeSpec(
             wallpaper = o.optString("wallpaper").takeIf { it in WALLPAPERS } ?: WP_HILLS,
             builtIn = builtIn,
             iconPack = o.optString("iconPack").takeIf { it in IconPacks.ALL } ?: IconPacks.KEEP,
+            font = o.optString("font").takeIf { it in FontStyles.ALL } ?: FontStyles.KEEP,
         )
 
         fun hex(c: Int) = String.format("#%06X", c and 0xFFFFFF)
@@ -88,16 +92,19 @@ object ThemeStore {
 
     /** The NX palettes (same seeds as NX OS 1.1/1.2, so the current Monet setting is recognised). */
     fun builtIns(c: Context) = listOf(
-        NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true, iconPack = IconPacks.NX),
+        NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true, iconPack = IconPacks.NX,
+            font = FontStyles.DEFAULT),
         // Mow Mow: the peach tabby kitten's caramel, her wallpaper and her icon pack.
         NxThemeSpec("mowmow", c.getString(R.string.theme_mowmow), Color.parseColor("#C9824C"),
-            wallpaper = NxThemeSpec.WP_MOWMOW, builtIn = true, iconPack = IconPacks.MOWMOW),
+            wallpaper = NxThemeSpec.WP_MOWMOW, builtIn = true, iconPack = IconPacks.MOWMOW, font = FontStyles.SOFT),
+        NxThemeSpec("naruto", c.getString(R.string.pack_naruto), Color.parseColor("#D9692B"),
+            wallpaper = NxThemeSpec.WP_NARUTO, builtIn = true, iconPack = IconPacks.NARUTO, font = FontStyles.CLEAN),
         NxThemeSpec("erosensi", c.getString(R.string.theme_erosensi), Color.parseColor("#66518F"),
-            wallpaper = NxThemeSpec.WP_EROSENSI, builtIn = true, iconPack = IconPacks.EROSENSI),
+            wallpaper = NxThemeSpec.WP_EROSENSI, builtIn = true, iconPack = IconPacks.EROSENSI, font = FontStyles.CLASSIC),
         NxThemeSpec("rouge", c.getString(R.string.theme_rouge), Color.parseColor("#8B315A"),
-            wallpaper = NxThemeSpec.WP_ROUGE, builtIn = true, iconPack = IconPacks.ROUGE),
+            wallpaper = NxThemeSpec.WP_ROUGE, builtIn = true, iconPack = IconPacks.ROUGE, font = FontStyles.SCRIPT),
         NxThemeSpec("panda", c.getString(R.string.theme_panda), Color.parseColor("#346D59"),
-            wallpaper = NxThemeSpec.WP_PANDA, builtIn = true, iconPack = IconPacks.PANDA),
+            wallpaper = NxThemeSpec.WP_PANDA, builtIn = true, iconPack = IconPacks.PANDA, font = FontStyles.CLEAN),
         NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX),
@@ -162,6 +169,7 @@ object ThemeStore {
         NxThemeSpec.WP_EROSENSI -> IllustratedPair.EROSENSI
         NxThemeSpec.WP_ROUGE -> IllustratedPair.ROUGE
         NxThemeSpec.WP_PANDA -> IllustratedPair.PANDA
+        NxThemeSpec.WP_NARUTO -> IllustratedPair.NARUTO
         else -> null
     }
 
@@ -210,6 +218,11 @@ object ThemeStore {
             json.put("android.theme.customization.color_source", "home_wallpaper")
         }
         json.put("android.theme.customization.theme_style", spec.style)
+        if (spec.font != FontStyles.KEEP) {
+            val overlay = FontStyles.overlay(spec.font)
+            if (overlay == null || !overlayInstalled(c, overlay)) json.remove(FontStyles.JSON_KEY)
+            else json.put(FontStyles.JSON_KEY, overlay)
+        }
         json.put("_applied_timestamp", System.currentTimeMillis())
         val paletteOk = runCatching {
             Settings.Secure.putString(c.contentResolver, MONET_KEY, json.toString())
@@ -225,6 +238,15 @@ object ThemeStore {
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
         return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, icons)
     }
+
+    /** Font overlays ship in the system image; on an older image the key would point at nothing. */
+    fun overlayInstalled(c: Context, pkg: String) = runCatching {
+        c.packageManager.getPackageInfo(pkg, 0); true
+    }.getOrDefault(false)
+
+    fun currentFont(c: Context) = FontStyles.current(monet(c))
+
+    fun setFont(c: Context, font: String) = apply(c, current(c).copy(font = font), wallpaper = false)
 
     fun setStyle(c: Context, style: String) = apply(c, current(c).copy(style = style), wallpaper = false)
 

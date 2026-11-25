@@ -39,6 +39,7 @@ class EditorActivity : NxPage() {
     private var dark: Boolean? = null
     private var wallpaper = NxThemeSpec.WP_HILLS
     private var iconPack = IconPacks.KEEP
+    private var font = FontStyles.KEEP
     private var loaded = false
 
     private lateinit var preview: ThemePreview
@@ -48,7 +49,7 @@ class EditorActivity : NxPage() {
     private val bars = mutableListOf<SeekBar>()
 
     private fun spec() = NxThemeSpec(id ?: ("custom-" + System.currentTimeMillis()), name.ifBlank { getString(R.string.theme_custom) },
-        seed, style, dark, wallpaper, iconPack = iconPack)
+        seed, style, dark, wallpaper, iconPack = iconPack, font = font)
 
     private fun load() {
         if (loaded) return
@@ -61,7 +62,7 @@ class EditorActivity : NxPage() {
             isNew = copy
             name = if (copy) getString(R.string.copy_of, source.name) else source.name
             seed = source.seed ?: ThemeStore.current(this).seed ?: SWATCHES[0]
-            style = source.style; dark = source.dark; iconPack = source.iconPack
+            style = source.style; dark = source.dark; iconPack = source.iconPack; font = source.font
             wallpaper = if (source.wallpaper == NxThemeSpec.WP_KEEP && source.seed == null) NxThemeSpec.WP_HILLS else source.wallpaper
         } else {
             seed = SWATCHES[(System.currentTimeMillis() % SWATCHES.size).toInt()]
@@ -104,11 +105,17 @@ class EditorActivity : NxPage() {
 
         section(getString(R.string.section_wallpaper))
         val wallpaperOptions = listOf(R.string.wp_hills, R.string.wp_mascot, R.string.wp_mowmow,
-            R.string.theme_erosensi, R.string.theme_rouge, R.string.theme_panda, R.string.wp_live, R.string.wp_keep)
+            R.string.theme_erosensi, R.string.theme_rouge, R.string.theme_panda, R.string.pack_naruto, R.string.wp_live,
+            R.string.wp_keep)
             .map { getString(it) }
         list.addView(card(optionRow(R.string.wallpaper_kind, wallpaperOptions, NxThemeSpec.WALLPAPERS.indexOf(wallpaper)) { i ->
             wallpaper = NxThemeSpec.WALLPAPERS[i]; rerender()
         }))
+
+        section(getString(R.string.section_font))
+        val fonts = listOf(FontStyles.KEEP) + FontStyles.ALL
+        list.addView(card(optionRow(R.string.font_title, listOf(getString(R.string.wp_keep)) +
+            FontStyles.ALL.map { FontStyles.label(this, it) }, fonts.indexOf(font)) { i -> font = fonts[i]; rerender() }))
 
         section(getString(R.string.section_icons))
         val packs = listOf(IconPacks.KEEP) + IconPacks.ALL

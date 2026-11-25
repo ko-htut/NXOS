@@ -64,6 +64,14 @@ class MainActivity : NxPage() {
             setPadding(dp(10), dp(8), dp(10), 0)
         })
 
+        section(getString(R.string.section_font))
+        val font = ThemeStore.currentFont(this)
+        list.addView(card(optionRow(R.string.font_title, FontStyles.ALL.map { FontStyles.label(this, it) },
+            FontStyles.ALL.indexOf(font)) { i ->
+            val chosen = FontStyles.ALL[i]
+            work { ThemeStore.setFont(this, chosen).message(this, FontStyles.label(this, chosen)) }
+        }))
+
         section(getString(R.string.section_appearance))
         list.addView(card(segments(getString(R.string.appearance_title),
             listOf(getString(R.string.appearance_light), getString(R.string.appearance_dark)), if (dark) 1 else 0, current.ink) { i ->

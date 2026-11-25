@@ -89,7 +89,8 @@ INPUTS = {
     # 1.2: NX Themes (custom themes, NX wallpapers for home + lock, live wallpaper, SET_WALLPAPER).
     # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
     # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
-    "nx_themes": ROOT / "outputs/NX-Themes-1.7.apk",
+    # 1.8: Theme Store (one-tap packs: colours, wallpaper, icons, font).
+    "nx_themes": ROOT / "outputs/NX-Themes-1.8.apk",
     # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
     # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
     # re-signed with the platform key it already used.
@@ -103,6 +104,12 @@ sys.path.insert(0, str(HERE.parent / "nx-home-icons"))
 from build_icon_overlays import outputs as _icon_outputs  # noqa: E402
 # (overlay package, APK name, enabled by default): only NX Pastel is on in a fresh image.
 ICON_RROS = _icon_outputs()
+# Font styles for theme packs (work/nx-fonts): shipped disabled; SystemUI enables the one NX Themes names.
+sys.path.insert(0, str(HERE.parent / "nx-fonts"))
+from build_font_overlays import outputs as _font_outputs  # noqa: E402
+FONT_RROS = _font_outputs()
+for _pkg, _apk in FONT_RROS:
+    INPUTS[f"rro_{_apk[:-4]}"] = HERE.parent / f"nx-fonts/out/{_apk}"
 for _pkg, _apk, _on in ICON_RROS:
     INPUTS[f"rro_{_apk[:-4]}"] = HERE.parent / f"nx-home-icons/out/{_apk}"
 
@@ -160,7 +167,9 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
 </config>
 """
 OVERLAY_CONFIG = OVERLAY_CONFIG.replace("<!-- NX-ICONS -->\n", "    <!-- NX app icons on every surface (work/nx-home-icons). -->\n" + "".join(
-    f'    <overlay package="{pkg}" enabled="{str(on).lower()}" />\n' for pkg, _a, on in ICON_RROS))
+    f'    <overlay package="{pkg}" enabled="{str(on).lower()}" />\n' for pkg, _a, on in ICON_RROS)
+    + "    <!-- NX font styles (work/nx-fonts); NX Themes picks one through the Monet font key. -->\n"
+    + "".join(f'    <overlay package="{pkg}" enabled="false" />\n' for pkg, _a in FONT_RROS))
 
 
 def check_overlay_order(xml):
@@ -358,6 +367,7 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXFiles.apk": INPUTS["rro_documentsui"],
         "/system/product/overlay/NXCalendar.apk": INPUTS["rro_calendar"],
         **{f"/system/product/overlay/{apk}": INPUTS[f"rro_{apk[:-4]}"] for _p, apk, _o in ICON_RROS},
+        **{f"/system/product/overlay/{apk}": INPUTS[f"rro_{apk[:-4]}"] for _p, apk in FONT_RROS},
         **{f"/system/product/media/audio/{group}/{name}.ogg": SOUNDS / group / f"{name}.ogg"
            for group, names in NX_SOUNDS.items() for name in names},
         **edit_props(image, work),

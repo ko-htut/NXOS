@@ -71,7 +71,7 @@
             <!-- 1.2: NX Themes (themes, NX wallpapers, live wallpaper) instead of the stock picker. -->
             <intent
                 android:targetPackage="dev.nx1.themes"
-                android:targetClass="dev.nx1.themes.MainActivity" />
+                android:targetClass="dev.nx1.themes.StoreActivity" />
         </com.android.settings.widget.RestrictedHomepagePreference>
         <com.android.settings.widget.HomepagePreference
             android:icon="@*com.android.settings:drawable/ic_homepage_sound"
