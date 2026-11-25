@@ -42,6 +42,23 @@ object StoreArt {
     }
 
     fun headlineStyle(spec: NxThemeSpec) = if (spec.font == FontStyles.KEEP) FontStyles.DEFAULT else spec.font
+
+    /**
+     * Store banners (1080 x 675, made by work/nx-theme-pro/make_banners.py). Every built-in pack has one; a pack
+     * without one (a pack the user made) falls back to its wallpaper art cropped to 16:10.
+     */
+    private val BANNERS = mapOf(
+        "nx" to R.drawable.nx_banner_nx, "naruto" to R.drawable.nx_banner_naruto, "mowmow" to R.drawable.nx_banner_mowmow,
+        "erosensi" to R.drawable.nx_banner_erosensi, "rouge" to R.drawable.nx_banner_rouge, "panda" to R.drawable.nx_banner_panda,
+        "mandalay" to R.drawable.nx_banner_mandalay, "bagan" to R.drawable.nx_banner_bagan,
+        "mint" to R.drawable.nx_banner_mint, "lavender" to R.drawable.nx_banner_lavender, "peach" to R.drawable.nx_banner_peach,
+        "pink" to R.drawable.nx_banner_pink, "sky" to R.drawable.nx_banner_sky, "butter" to R.drawable.nx_banner_butter,
+    )
+
+    fun banner(c: Context, spec: NxThemeSpec): Bitmap? {
+        val res = BANNERS[spec.id] ?: return null
+        return cache.get(res) ?: android.graphics.BitmapFactory.decodeResource(c.resources, res)?.also { cache.put(res, it) }
+    }
 }
 
 /**
@@ -91,7 +108,10 @@ class PackThumb(context: Context, private val spec: NxThemeSpec, private val inU
     }
 }
 
-/** A wide banner (16:10): art cropped to fill, a bottom scrim, the pack name in its own font and what it holds. */
+/**
+ * A wide banner (16:10): the pack's store banner (or its art cropped to fill), a scrim, and the pack name in its own
+ * font with what it holds, drawn in the banner's text area (left, bottom).
+ */
 class PackBanner(context: Context, private val spec: NxThemeSpec, private val subtitle: String) : View(context) {
     private val d = resources.displayMetrics.density
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
@@ -105,12 +125,21 @@ class PackBanner(context: Context, private val spec: NxThemeSpec, private val su
         val w = width.toFloat(); val h = height.toFloat(); val r = 26 * d
         cv.save()
         cv.clipPath(Path().apply { addRoundRect(RectF(0f, 0f, w, h), r, r, Path.Direction.CW) })
-        // Crop the portrait art around its upper middle, where the characters usually are.
-        val artH = w * 2.05f
-        cv.save()
-        cv.translate(0f, -(artH - h) * .42f)
-        StoreArt.drawWallpaper(context, cv, spec, w, artH)
-        cv.restore()
+        val banner = StoreArt.banner(context, spec)
+        if (banner != null) {
+            // Banners are 16:10 like the view; scale to cover in case the view rounds to a slightly different shape.
+            val scale = maxOf(w / banner.width, h / banner.height)
+            val bw = banner.width * scale; val bh = banner.height * scale
+            p.isFilterBitmap = true
+            cv.drawBitmap(banner, null, RectF((w - bw) / 2, (h - bh) / 2, (w + bw) / 2, (h + bh) / 2), p)
+        } else {
+            // No banner (a pack the user made): crop the portrait art around its upper middle.
+            val artH = w * 2.05f
+            cv.save()
+            cv.translate(0f, -(artH - h) * .42f)
+            StoreArt.drawWallpaper(context, cv, spec, w, artH)
+            cv.restore()
+        }
         p.shader = LinearGradient(0f, h * .38f, 0f, h, Color.TRANSPARENT, Color.argb(190, 0, 0, 0), Shader.TileMode.CLAMP)
         cv.drawRect(0f, 0f, w, h, p)
         p.shader = null

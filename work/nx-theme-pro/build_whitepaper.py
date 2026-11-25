@@ -54,6 +54,15 @@ THEMES = [  # id, English, Myanmar, seed, card, ink
     ("mowmow", "Mow Mow", "Mow Mow", "#C9824C", "#F7ECE3", "#C9824C"),
 ]
 
+BANNERS = [  # pack id, store name, what the banner art is
+    ("naruto", "Naruto", "illustrated"), ("erosensi", "Erosensi", "illustrated"), ("rouge", "Rouge", "illustrated"),
+    ("panda", "Panda", "illustrated"), ("mandalay", "mandalay", "illustrated"), ("bagan", "Bagan", "illustrated"),
+    ("mowmow", "Mow Mow", "generated"), ("nx", "NX", "generated"),
+    ("mint", "Mint", "generated"), ("lavender", "Lavender", "generated"), ("peach", "Peach", "generated"),
+    ("pink", "Pink", "generated"), ("sky", "Sky", "generated"), ("butter", "Butter", "generated"),
+]
+BANNER_DIR = os.path.join(HERE, "..", "..", "nx_themes", "app", "src", "main", "res", "drawable-nodpi")
+
 PASTELS = [("Ink", "#35594D"), ("Mint", "#B9E4CF"), ("Lavender", "#D9D1F1"), ("Peach", "#F6D2B8"),
            ("Pink", "#F1CAD8"), ("Sky", "#C6E1EF"), ("Butter", "#F5E6AD"), ("Cream", "#FFFCF1"),
            ("Paper", "#F3F7F4")]
@@ -72,6 +81,21 @@ def data_uri(path, mime):
 
 def e(t):
     return html.escape(t)
+
+
+def heritage_specimens(pack, home_alt, lock_alt):
+    walls = "".join(
+        f'<figure class="phone"><img src="{data_uri(os.path.join(BANNER_DIR, f"nx_{pack}_{side}.webp"), "image/webp")}" '
+        f'alt="{e(alt)}" loading="lazy"><figcaption>{label}</figcaption></figure>'
+        for side, label, alt in (("home", "Home", home_alt), ("lock", "Lock", lock_alt))
+    )
+    icons = "".join(
+        f'<figure class="mow-card">{icon_svg(pack + "_" + kind)}<figcaption>{e(label)}</figcaption></figure>'
+        for kind, label in (("phone", "Phone"), ("messaging", "Messages"), ("camera", "Camera"),
+                            ("browser", "Browser"), ("files", "Files"), ("gallery", "Gallery"),
+                            ("clock", "Clock"), ("settings", "Settings"))
+    )
+    return walls, icons
 
 
 def build():
@@ -108,8 +132,21 @@ def build():
         f'<figcaption>{e(k)}</figcaption></figure>' for k in mow_kinds)
     mow_portrait = icon_svg("mow_mascot", "mow-hero").replace("#F3F7F4", "#FFF3E6")
 
+    banner_uri = {b: data_uri(os.path.join(BANNER_DIR, f"nx_banner_{b}.webp"), "image/webp") for b, _, _ in BANNERS}
+    banner_cards = "".join(
+        f'<figure class="bn"><div class="bn-frame"><img src="{banner_uri[b]}" alt="{e(name)} store banner" loading="lazy">'
+        f'<span class="bn-name">{e(name)}</span></div>'
+        f'<figcaption><code>nx_banner_{b}.webp</code><span class="route">{kind}</span></figcaption></figure>'
+        for b, name, kind in BANNERS)
+
     home = data_uri(os.path.join(HERE, "assets", "nx_default_wallpaper.jpg"), "image/jpeg")
     lock = data_uri(os.path.join(HERE, "assets", "nx_lock_wallpaper.jpg"), "image/jpeg")
+    mandalay_walls, mandalay_icons = heritage_specimens(
+        "mandalay", "Mandalay Palace walls and moat in the morning", "Mandalay Palace and its reflection by moonlight"
+    )
+    bagan_walls, bagan_icons = heritage_specimens(
+        "bagan", "Bagan brick foundations and a stepped temple at dawn", "Ananda-inspired temple on the Bagan plain at dusk"
+    )
 
     page = TEMPLATE
     for key, val in {
@@ -117,6 +154,10 @@ def build():
         "{{HERO_ICON}}": icon_svg("mascot", "hero-ic"), "{{HOME_WP}}": home, "{{LOCK_WP}}": lock,
         "{{ANATOMY}}": icon_svg("clock", "anatomy-ic"), "{{RRO_COUNT}}": str(len([t for t in TARGETS.values() if t[2]])),
         "{{MOW_CARDS}}": mow_cards, "{{MOW_PORTRAIT}}": mow_portrait,
+        "{{BANNER_CARDS}}": banner_cards, "{{BANNER_ANATOMY}}": banner_uri["naruto"],
+        "{{BANNER_COUNT}}": str(len(BANNERS)),
+        "{{MANDALAY_WALLS}}": mandalay_walls, "{{MANDALAY_ICONS}}": mandalay_icons,
+        "{{BAGAN_WALLS}}": bagan_walls, "{{BAGAN_ICONS}}": bagan_icons,
     }.items():
         page = page.replace(key, val)
     os.makedirs(OUT, exist_ok=True)
@@ -126,7 +167,8 @@ def build():
     return path
 
 
-TEMPLATE = r'''<title>NX Theme Pro</title>
+TEMPLATE = r'''<meta charset="utf-8">
+<title>NX Theme Pro</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
@@ -255,6 +297,21 @@ tr:last-child td{border-bottom:none}
 .lessons{display:grid;gap:12px;margin-top:16px;padding:0;list-style:none}
 .lessons li{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:14px 18px;max-width:none}
 .lessons b{font-family:var(--display)}
+/* Theme Store banners: the image plus the name the app draws on it (never baked into the image). */
+.bn-anatomy{position:relative;margin-top:18px;border-radius:26px;overflow:hidden;aspect-ratio:16/10;max-width:720px;background:var(--line)}
+.bn-anatomy img,.bn-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.bn-anatomy svg{position:absolute;inset:0;width:100%;height:100%}
+.bn-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:14px;color:var(--muted);padding:0;list-style:none}
+.bn-legend li{display:flex;align-items:center;gap:8px;max-width:none}
+.bn-legend i{width:18px;height:12px;border-radius:4px;border:2px dashed currentColor;flex:none}
+.bn-legend .t{color:#FFD166}.bn-legend .p{color:#7FDBFF}
+.banners{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px;margin-top:18px}
+.bn{margin:0}
+.bn-frame{position:relative;aspect-ratio:16/10;border-radius:22px;overflow:hidden;background:var(--line)}
+.bn-name{position:absolute;left:6%;bottom:12%;color:#fff;font:900 clamp(20px,3vw,26px) var(--display);text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.bn figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
+.bn .route{font-size:12px}
+.heritage-palette code{white-space:nowrap}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 footer code{font-size:12px}
 a{color:var(--accent)}
@@ -284,13 +341,14 @@ a{color:var(--accent)}
 
   <span class="section-no">01</span>
   <h2 lang="my">ဒီဇိုင်း စံနှုန်းများ</h2>
-  <p class="col" lang="my">ဒီ စံနှုန်း ၅ ခုက icon၊ wallpaper၊ theme တစ်ခုခုကို "NX ဖြစ်ပြီ" လို့ သတ်မှတ်ဖို့ စစ်တဲ့ အချက်တွေ ဖြစ်ပါတယ်။</p>
+  <p class="col" lang="my">ဒီ စံနှုန်း ၆ ခုက icon၊ wallpaper၊ theme တစ်ခုခုကို "NX ဖြစ်ပြီ" လို့ သတ်မှတ်ဖို့ စစ်တဲ့ အချက်တွေ ဖြစ်ပါတယ်။</p>
   <ul class="rules" lang="my">
     <li><b>N1</b>App icon: 64-unit canvas ပေါ်မှာ vector နဲ့ ဆွဲရပါမယ်။ Ink outline (2.1, round cap) ပါရပါမယ်။ Pastel နဲ့ cream ပဲ သုံးရပါမယ်။ မျက်နှာ တစ်ခုနဲ့ sparkle (ဒါမှမဟုတ် အသဲ) တစ်ခု ပါရပါမယ်။ App နှစ်ခု ပုံမတူရပါ။</li>
     <li><b>N2</b>System glyph: တစ်ရောင်တည်းဖြစ်ပြီး အစွန်းလုံးရပါမယ်။ 24 dp grid ထဲမှာ ဆွဲရပါမယ်။ အဓိက glyph (Wi-Fi၊ battery၊ NX1) တွေမှာပဲ မျက်နှာ ထည့်ပါမယ်။</li>
     <li><b>N3</b>Icon tile: NX pastel tile ပေါ်မှာ ink glyph ထားရပါမယ်။ Corner က 28 dp ဖြစ်ရပါမယ်။</li>
     <li><b>N4</b>Wallpaper: NX တောင်ကုန်းပုံ ဖြစ်ရပါမယ်။ Home နဲ့ lock screen နှစ်ခုလုံး theme နဲ့ ကိုက်ညီရပါမယ်။</li>
     <li><b>N5</b>Reach: ပြတဲ့ နေရာတိုင်း (launcher၊ Recents၊ notification၊ Settings၊ chooser၊ splash screen) မှာ NX ဖြစ်မှ "ပြီးပြီ" လို့ သတ်မှတ်ပါတယ်။</li>
+    <li><b>N6</b>Store banner: theme pack တိုင်းမှာ 16:10 banner (1080 × 675 WebP) <b>မဖြစ်မနေ</b> ရှိရပါမယ်။ Banner မပါတဲ့ pack ကို built-in pack အဖြစ် မထည့်ရပါ (အသေးစိတ်ကို အပိုင်း 06 မှာ ကြည့်ပါ)။</li>
   </ul>
 
   <span class="section-no">02</span>
@@ -412,12 +470,58 @@ a{color:var(--accent)}
   </ul>
 
   <span class="section-no">06</span>
+  <h2>Theme Store banner</h2>
+  <p class="col" lang="my">Theme Store ရဲ့ ထိပ်ဆုံးမှာ pack တွေကို ပြတဲ့ banner carousel ရှိပါတယ်။ Mine tab ထဲမှာလည်း လက်ရှိ သုံးနေတဲ့ pack ကို သူ့ banner နဲ့ ပြပါတယ်။ Banner က user တစ်ယောက် pack တစ်ခုကို ပထမဆုံး မြင်ရတဲ့ ပုံ ဖြစ်လို့ pack ရဲ့ ဇာတ်ကောင်၊ အရောင် နဲ့ icon တွေကို တစ်ချက်ကြည့်ရုံနဲ့ သိနိုင်ရပါမယ်။</p>
+  <div class="callout" lang="my"><b>စည်းမျဉ်း (N6):</b> Theme pack တိုင်းမှာ banner <b>မဖြစ်မနေ</b> ရှိရပါမယ်။ Built-in pack အသစ် ထည့်တိုင်း <code>make_banners.py</code> ထဲက <code>PACKS</code> မှာ ထည့်ပြီး banner ကို generate လုပ်ရပါမယ်။ ပြီးရင် <code>StoreArt.BANNERS</code> ထဲမှာ ချိတ်ပေးရပါမယ်။ User ကိုယ်တိုင် လုပ်တဲ့ pack တွေမှာတော့ banner မရှိနိုင်လို့ app က wallpaper ကို 16:10 အဖြစ် ဖြတ်ပြီး အစားထိုး ပြပါတယ်။ ဒါက fallback သာ ဖြစ်ပါတယ်။ ဇာတ်ကောင်ကို ဖြတ်မိနိုင်လို့ built-in pack အတွက် လက်မခံပါ။</div>
+
+  <h3 lang="my">ဘာကြောင့် banner လိုတာလဲ</h3>
+  <ul class="lessons col" lang="my">
+    <li><b>ပုံစံ မတူတာ:</b> Wallpaper တွေက ဒေါင်လိုက် (9:19.5) ဖြစ်ပြီး banner ကတော့ အလျားလိုက် (16:10) ဖြစ်ပါတယ်။ ဒေါင်လိုက်ပုံကို အလိုအလျောက် ဖြတ်ရင် ဇာတ်ကောင်ရဲ့ ခေါင်း ဒါမှမဟုတ် မျက်နှာ ပြတ်သွားတတ်ပါတယ်။ Banner မှာတော့ pack တစ်ခုချင်းအတွက် focus (ဇာတ်ကောင်ရှိတဲ့ နေရာ) ကို သတ်မှတ်ပြီး ဖြတ်ပါတယ်။</li>
+    <li><b>Pack ကို ပြည့်ပြည့်စုံစုံ ပြတာ:</b> Banner တစ်ခုထဲမှာ ပုံ၊ pack ရဲ့ accent အရောင် scrim နဲ့ pack ရဲ့ icon ၄ ခုကို တစ်ခါတည်း ပြပါတယ်။</li>
+    <li><b>Colour pack တွေ:</b> ဇာတ်ကောင်ပုံ မပါတဲ့ pack တွေအတွက် NX တောင်ကုန်းနဲ့ mascot ကို seed အရောင်နဲ့ ပြန်ဆေးပြီး ဆွဲပါတယ်။ Mint၊ Pink၊ Butter စတဲ့ pack တွေကို အရောင်နဲ့ ခွဲခြားသိနိုင်ပါတယ်။</li>
+    <li><b>Performance:</b> Banner တစ်ခုက 12–100 KB ပဲ ရှိပါတယ်။ Carousel မှာ ဒေါင်လိုက် wallpaper အပြည့်ကို decode လုပ်ပြီး ဖြတ်စရာ မလိုတော့ပါ။</li>
+  </ul>
+
+  <h3 lang="my">Banner spec</h3>
+  <div class="tbl"><table lang="my">
+    <thead><tr><th>အချက်</th><th>တန်ဖိုး</th></tr></thead>
+    <tbody>
+      <tr><td>အရွယ်အစား</td><td>1080 × 675 px (16:10)၊ WebP quality 84။ Design canvas က 1600 × 1000 ဖြစ်ပါတယ်</td></tr>
+      <tr><td>ဖိုင်နာမည်</td><td><code>nx_themes/app/src/main/res/drawable-nodpi/nx_banner_&lt;pack id&gt;.webp</code></td></tr>
+      <tr><td>Art</td><td>ပုံဆွဲထားတဲ့ pack: home wallpaper ကို focus (ဇာတ်ကောင်ရှိတဲ့ y နေရာ) နဲ့ zoom သတ်မှတ်ပြီး ဖြတ်ပါတယ်။ Generated pack: NX တောင်ကုန်း၊ halo နဲ့ ဇာတ်ကောင် (Mow Mow ဒါမှမဟုတ် seed အရောင်နဲ့ ဆေးထားတဲ့ NX mascot) ကို ညာဘက်မှာ ဆွဲပါတယ်</td></tr>
+      <tr><td>Scrim</td><td>ဘယ်ဘက်ကနေ pack ရဲ့ ink အရောင် (88% → 58% မှာ 0)၊ အောက်ခြေမှာ အနက် (45% → 100% မှာ 45%)</td></tr>
+      <tr><td>Text area</td><td>ဘယ်ဘက် 55% × အောက်ခြေ 45%။ ဒီနေရာမှာ ဇာတ်ကောင် ဒါမှမဟုတ် icon မထားရပါ</td></tr>
+      <tr><td>Icon pill</td><td>ညာဘက်အောက်ထောင့်မှာ pack ရဲ့ Phone၊ Messaging၊ Camera၊ Browser icon တွေ (112 px၊ အဖြူ 32% pill)</td></tr>
+      <tr><td>စာ</td><td><b>ပုံထဲမှာ စာ မထည့်ရပါ။</b> Pack နာမည် (pack ရဲ့ font နဲ့) နဲ့ ပါဝင်တဲ့ အရာတွေကို app က ဘာသာစကားအလိုက် ဆွဲပါတယ်</td></tr>
+      <tr><td>Generator</td><td><code>python3 -I work/nx-theme-pro/make_banners.py [pack …]</code> (SVG → Quick Look → sips → cwebp)</td></tr>
+    </tbody></table></div>
+
+  <h3 lang="my">Banner ရဲ့ အစိတ်အပိုင်းများ</h3>
+  <div class="bn-anatomy">
+    <img src="{{BANNER_ANATOMY}}" alt="Naruto store banner with its text area and icon pill marked">
+    <svg viewBox="0 0 1600 1000" preserveAspectRatio="none" aria-hidden="true">
+      <rect x="6" y="550" width="874" height="444" rx="18" fill="none" stroke="#FFD166" stroke-width="6" stroke-dasharray="22 14"/>
+      <text x="64" y="830" fill="#fff" style="font:900 84px Nunito,sans-serif">Naruto</text>
+      <text x="64" y="906" fill="#fff" fill-opacity=".9" style="font:600 38px 'Nunito Sans',sans-serif">Wallpaper · icons · Clean font</text>
+      <rect x="1004" y="798" width="558" height="168" rx="50" fill="none" stroke="#7FDBFF" stroke-width="6" stroke-dasharray="22 14"/>
+    </svg>
+  </div>
+  <ul class="bn-legend" lang="my">
+    <li class="t"><i></i><span style="color:var(--muted)">Text area: app က pack နာမည်နဲ့ အသေးစိတ်ကို ဆွဲတဲ့ နေရာ</span></li>
+    <li class="p"><i></i><span style="color:var(--muted)">Icon pill: pack ရဲ့ icon ၄ ခု</span></li>
+  </ul>
+
+  <h3 lang="my">Built-in pack banner များ</h3>
+  <p class="col" lang="my">Built-in pack {{BANNER_COUNT}} ခုလုံးမှာ banner ရှိပါပြီ။ ပုံပေါ်က နာမည်ကို ဒီစာမျက်နှာက ဆွဲထားတာပါ (app မှာလိုပဲ)။ ပုံထဲမှာ စာ မပါပါ။</p>
+  <div class="banners">{{BANNER_CARDS}}</div>
+
+  <span class="section-no">07</span>
   <h2 lang="my">Super ထဲကို ဘယ်လို ထည့်ထားလဲ</h2>
   <div class="tbl"><table lang="my">
     <thead><tr><th>Component</th><th>နေရာ</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
     <tbody>
       <tr><td>NXIdentity.apk</td><td><code>/product/overlay</code></td><td>Default wallpaper, icon mask, dream, browser, audio glyph — <b>immutable</b></td></tr>
-      <tr><td>NX Themes 1.0</td><td><code>/system/app</code></td><td>Theme ဖန်တီး/ပြင်ဆင်ခြင်း၊ NX wallpaper၊ live wallpaper</td></tr>
+      <tr><td>NX Themes 2.1</td><td><code>/system/app</code></td><td>Theme Store (pack ကို တစ်ချက်နှိပ်ရုံနဲ့ ပြောင်းခြင်း၊ banner carousel)၊ theme ဖန်တီး/ပြင်ဆင်ခြင်း၊ NX wallpaper၊ live wallpaper</td></tr>
       <tr><td>NXIcons-*.apk ×{{RRO_COUNT}}</td><td><code>/product/overlay</code></td><td>App တစ်ခုစီရဲ့ icon (Compass အတွက် နာမည်ပါ)</td></tr>
       <tr><td>NXSettings, NXShade, NXStatusBar 0.3.0</td><td><code>/product/overlay</code></td><td>Settings glyph တွေ၊ Wallpaper row ကို NX Themes ဆီ ညွှန်ခြင်း၊ QS ထောင့်ကွေး၊ Wi-Fi/volume/QS tile/footer glyph တွေ</td></tr>
       <tr><td>NX Home 0.18.3</td><td><code>/product/app</code></td><td>Launcher ထဲက NX icon တွေ</td></tr>
@@ -426,7 +530,7 @@ a{color:var(--accent)}
     </tbody></table></div>
   <div class="callout" lang="my"><b>သင်ခန်းစာ:</b> <code>config.xml</code> ထဲမှာ immutable overlay တွေကို mutable overlay အားလုံးရဲ့ အရှေ့မှာ ထားရပါမယ်။ ဒီ rule ကို ချိုးဖောက်ခဲ့လို့ zygote crash ဖြစ်ပြီး boot loop ဖြစ်ခဲ့ပါတယ်။ အခု build script မှာ ဒီ rule ကို စစ်ပေးတဲ့ <code>check_overlay_order</code> ပါပါတယ်။</div>
 
-  <span class="section-no">07</span>
+  <span class="section-no">08</span>
   <h2 lang="my">နောက်ထပ် လုပ်စရာများ (ပြန်လည်စစ်ဆေးမှု)</h2>
   <div class="tbl"><table lang="my">
     <thead><tr><th>အပိုင်း</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead>
@@ -440,11 +544,52 @@ a{color:var(--accent)}
       <tr><td>Wallpapers, Live Wallpaper Picker icon</td><td class="ok">ပြီးပြီ</td><td>Icon RRO နဲ့ ပြောင်းထားပါတယ်</td></tr>
       <tr><td>Gallery3D wallpaper</td><td class="ok">ပြီးပြီ</td><td>Super ထဲက component override နဲ့ ဖျောက်ထားပါတယ်</td></tr>
       <tr><td>Files icon</td><td class="ok">ပြီးပြီ</td><td>DocumentsUI ကို overlayable patch လုပ်ပြီး Files RRO နဲ့ ပြောင်းထားပါတယ်</td></tr>
+      <tr><td>Theme Store banner</td><td class="ok">ပြီးပြီ</td><td>Built-in pack {{BANNER_COUNT}} ခုလုံးမှာ banner ရှိပါတယ်။ NX Themes 2.1 ရဲ့ carousel နဲ့ Mine tab ကို ဖုန်းမှာ စစ်ပြီးပါပြီ။ mandalay နဲ့ Bagan ကိုလည်း banner gallery ထဲ ထည့်ထားပါတယ်</td></tr>
       <tr><td>Identity</td><td class="ok">ပြီးပြီ</td><td>Settings ထဲက NX1 row မှာ "NX OS 1.2" လို့ ပြပါပြီ</td></tr>
     </tbody></table></div>
 
+  <section id="mandalay">
+    <span class="section-no">09</span>
+    <h2>mandalay</h2>
+    <p class="col" lang="my">မန္တလေးနန်းမြို့ရိုး၊ ကျုံးနဲ့ အဆင့်ဆင့် ပြာသာဒ်အမိုးတွေကို Home အတွက် မနက်ခင်း၊ Lock အတွက် လရောင်နဲ့ ရေးဆွဲထားပါတယ်။ Clock ရဲ့ ကြေးဝါရောင်ထောင့်အဆင်က သစ်ပန်းပုလက်ရာကို ယူထားပြီး Files icon မှာ ပုရပိုက်ရဲ့ အလွှာတွေကို သုံးထားပါတယ်။ <a href="https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/reconstruction-of-mandalay-palace-an-interim-report-on-aspects-of-design/28615271E5A165CF4181154481D95343">နန်းတော်ဗိသုကာ သုတေသန</a> · <a href="https://www.metmuseum.org/art/collection/search/744940">The Met ရှိ ကုန်းဘောင်ခေတ် ပုရပိုက်</a></p>
+    <p class="col heritage-palette" lang="my">Soft palette အတွက် အုတ်နီ <code>#8B332B</code>၊ ပန်းချီနဲ့ icon တွေအတွက် ကြေးဝါ <code>#D5AB62</code>၊ ကျုံးစိမ်းပြာ <code>#234147</code> နဲ့ ဆင်စွယ် <code>#F6EDD9</code> ကို သုံးထားပါတယ်။</p>
+    <div class="walls">{{MANDALAY_WALLS}}</div>
+    <div class="mow-grid">{{MANDALAY_ICONS}}</div>
+    <p class="col" lang="my">NX Themes 2.2 မှာ 1080 × 675 Theme Store banner နဲ့ 841 × 1870 static wallpaper နှစ်ပုံ ပါပါတယ်။ NX Home 0.18.10 မှာ app နဲ့ fallback icon ၂၈ မျိုး၊ Theme ID အလိုက် ပြောင်းတဲ့ Clock widget ပါပါတယ်။ <code>MANDALAY-THEME-CONCEPT.txt</code> မှာ မူရင်း preview နဲ့ သမိုင်းကိုးကားချက်တွေ စုထားပါတယ်။</p>
+    <h3 lang="my">NX1 စစ်ဆေးချက် · 2026-11-25</h3>
+    <div class="tbl"><table lang="my">
+      <thead><tr><th>အပိုင်း</th><th>စစ်ဆေးရလဒ်</th></tr></thead>
+      <tbody>
+        <tr><td>Theme နဲ့ Home</td><td>NX1 Android 17 မှာ <code>mandalay</code> theme နဲ့ icon pack active ဖြစ်ပါတယ်။ Home မှာ ကြေးဝါအနားသတ် Clock နဲ့ icon အသစ်တွေ ပေါ်တာ စစ်ပြီးပါပြီ။ System palette <code>#8B332B</code> သက်ရောက်ပါတယ်။</td></tr>
+        <tr><td>Home နဲ့ Lock wallpaper</td><td>Android WallpaperManager က static Home ID 54 နဲ့ static Lock ID 55 ကို သီးခြား မှတ်တမ်းတင်ပါတယ်။</td></tr>
+        <tr><td>System app icons</td><td>Mandalay icon overlay (RRO) ၂၅ ခုကို local system image ထဲ ထည့်ပြီး စစ်ထားပါတယ်။ စမ်းသပ်ထားတဲ့ NX1 build မှာ မှတ်ပုံတင်ထားတဲ့ Mandalay RRO အရေအတွက် 0/25 ဖြစ်ပါတယ်။ Mandalay icon ပုံစံကို NX Home မှာ တွေ့ရပါတယ်။</td></tr>
+        <tr><td>NX Home tests</td><td><code>fvm flutter test --no-pub</code> စမ်းသပ်ချက် ၆၀ အောင်ပါတယ်။</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <section id="bagan">
+    <span class="section-no">10</span>
+    <h2>Bagan</h2>
+    <p class="col" lang="my">Home wallpaper မှာ ပုဂံမြို့ဟောင်း နန်းတော်တူးဖော်ရာက အုတ်အခြေခံပုံစံနဲ့ ဓမ္မရံကြီးကို မှီငြမ်းထားတဲ့ မနက်ခင်းရှုခင်း ပါပါတယ်။ Lock wallpaper မှာ အာနန္ဒာကို မှီငြမ်းထားတဲ့ ဆည်းဆာရှုခင်းကို သုံးထားပါတယ်။ Clock နဲ့ Files icon ရဲ့ အနားသတ်တွေက ပုဂံအုတ်စီပုံကို ယူထားပါတယ်။ <a href="https://whc.unesco.org/document/166328">ပုဂံ ရှေးဟောင်းသုတေသန တင်သွင်းစာတမ်း</a></p>
+    <p class="col heritage-palette" lang="my">Soft palette အတွက် အုတ်နီ <code>#A64C34</code>၊ နောက်ခံပန်းချီနဲ့ icon တွေအတွက် သဲရွှေ <code>#D7AD63</code>၊ မိုးပြာရင့် <code>#26343C</code> နဲ့ ဆင်စွယ် <code>#F5E8D0</code> ကို သုံးထားပါတယ်။</p>
+    <div class="walls">{{BAGAN_WALLS}}</div>
+    <div class="mow-grid">{{BAGAN_ICONS}}</div>
+    <p class="col" lang="my">NX Themes 2.4 မှာ 1080 × 675 Store banner၊ မနက်ခင်းအလင်းနဲ့ မြူ ဖြည်းဖြည်းရွေ့တဲ့ Home Live Wallpaper၊ 841 × 1870 static Lock wallpaper ပါပါတယ်။ NX Home 0.18.11 မှာ app နဲ့ fallback icon ၂၈ မျိုး၊ အုတ်စီအနားသတ် Clock widget ပါပါတယ်။ ဒီဇိုင်းနဲ့ ကိုးကားချက်တွေကို <code>BAGAN-THEME-CONCEPT.txt</code> မှာ စုထားပါတယ်။</p>
+    <h3 lang="my">NX1 စစ်ဆေးချက် · 2026-11-25</h3>
+    <div class="tbl"><table lang="my">
+      <thead><tr><th>အပိုင်း</th><th>စစ်ဆေးရလဒ်</th></tr></thead>
+      <tbody>
+        <tr><td>Home Live Wallpaper</td><td>NX1 Android 17 မှာ <code>BaganLiveWallpaper</code> က Home ကို သီးသန့်ပြပေးနေပါတယ်။ Android က Home ID 59 ကို <code>SET_LIVE</code> အဖြစ် မှတ်တမ်းတင်ပါတယ်။</td></tr>
+        <tr><td>Lock wallpaper</td><td>အာနန္ဒာဆည်းဆာပုံကို Lock သီးသန့် <code>SET_STATIC</code> ID 58 အဖြစ် မှတ်တမ်းတင်ပါတယ်။</td></tr>
+        <tr><td>Clock၊ palette နဲ့ icon</td><td>NX Home မှာ Bagan Clock နဲ့ icon အသစ်တွေ ပေါ်ပါတယ်။ Android theme seed <code>#A64C34</code> သက်ရောက်ပါတယ်။ FVM စမ်းသပ်ချက် ၆၁ ခု အောင်ပါတယ်။</td></tr>
+        <tr><td>System app icons</td><td>Bagan system icon overlay ၂၅ ခုကို local firmware image ထဲ ထည့်ပြီး စစ်ထားပါတယ်။ လက်ရှိ NX1 firmware မှာ Bagan RRO မှတ်ပုံတင်မှု 0/25 ဖြစ်ပါတယ်။</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
   <footer>
-    <p>Sources: <code>nx_home/lib/nx_icons.dart</code>, <code>work/nx-home-icons/nxicons.py</code>, <code>work/nx-home-icons/build_icon_overlays.py</code>, <code>nx_quickstep/…/NxThemesActivity.kt</code>, <code>work/nx-identity/overlay</code>, <code>work/nx-system/build_nx_system.py</code>, <code>work/nx-home-icons/NX-ICON-COVERAGE.md</code>. Generated by <code>work/nx-theme-pro/build_whitepaper.py</code>.</p>
+    <p>Sources: <code>nx_home/lib/nx_icons.dart</code>, <code>work/nx-home-icons/nxicons.py</code>, <code>work/nx-home-icons/build_icon_overlays.py</code>, <code>nx_quickstep/…/NxThemesActivity.kt</code>, <code>work/nx-identity/overlay</code>, <code>work/nx-system/build_nx_system.py</code>, <code>work/nx-home-icons/NX-ICON-COVERAGE.md</code>, <code>work/nx-theme-pro/make_banners.py</code>, <code>nx_themes/…/StoreArt.kt</code>. Generated by <code>work/nx-theme-pro/build_whitepaper.py</code>.</p>
   </footer>
 </main>
 

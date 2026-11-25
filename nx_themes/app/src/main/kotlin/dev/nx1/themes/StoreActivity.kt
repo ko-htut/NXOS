@@ -335,22 +335,18 @@ class StoreActivity : NxPage() {
 
     private fun mineTab() {
         val current = ThemeStore.current(this)
+        // The look in use: its store banner, then what it is made of.
+        list.addView(PackBanner(this, current, getString(R.string.mine_now)).apply {
+            isClickable = true; contentDescription = current.name; setOnClickListener { open(current) }
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         list.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(14), dp(14), dp(14), dp(14))
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(18), dp(10), dp(18), dp(14))
             background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(24) }
-            addView(PackThumb(context, current, false), LinearLayout.LayoutParams(dp(104), ViewGroup.LayoutParams.WRAP_CONTENT))
-            addView(LinearLayout(context).apply {
-                orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, 0, 0)
-                addView(text(getString(R.string.mine_now), 13f, muted))
-                addView(TextView(context).apply {
-                    text = current.name; textSize = 22f; setTextColor(ink); typeface = FontStyles.headline(StoreArt.headlineStyle(current))
-                })
-                listOf(R.string.store_has_icons to IconPacks.label(context, IconPacks.current(context)),
-                    R.string.store_has_font to FontStyles.label(context, ThemeStore.currentFont(context)),
-                    R.string.appearance_title to getString(if (ThemeStore.isDark(context)) R.string.appearance_dark else R.string.appearance_light),
-                ).forEach { (k, v) -> addView(text(getString(k) + ": " + v, 14f, muted).apply { setPadding(0, dp(5), 0, 0) }) }
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            listOf(R.string.store_has_icons to IconPacks.label(context, IconPacks.current(context)),
+                R.string.store_has_font to FontStyles.label(context, ThemeStore.currentFont(context)),
+                R.string.appearance_title to getString(if (ThemeStore.isDark(context)) R.string.appearance_dark else R.string.appearance_light),
+            ).forEach { (k, v) -> addView(text(getString(k) + ": " + v, 14f, muted).apply { setPadding(0, dp(5), 0, 0) }) }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
 
         val prev = ThemeStore.previous(this)
