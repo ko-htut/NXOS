@@ -185,4 +185,5 @@
     <string name="store_use_short">Use</string>
     <string name="store_use_icons_named">Use %1$s icons</string>
     <string name="store_use_font_named">Use the %1$s font</string>
+    <string name="store_has_clock">Lock clock</string>
 </resources>

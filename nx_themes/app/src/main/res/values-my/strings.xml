@@ -185,4 +185,5 @@
     <string name="store_use_short">သုံးမယ်</string>
     <string name="store_use_icons_named">%1$s icon ကို သုံးမယ်</string>
     <string name="store_use_font_named">%1$s font ကို သုံးမယ်</string>
+    <string name="store_has_clock">Lock နာရီ</string>
 </resources>

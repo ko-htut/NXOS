@@ -144,6 +144,7 @@ class PackDetailActivity : NxPage() {
                 Triple(R.string.store_has_icons, parts.icons) { v: Boolean -> parts = parts.copy(icons = v) },
                 Triple(R.string.store_has_font, parts.font) { v: Boolean -> parts = parts.copy(font = v) },
                 Triple(R.string.store_has_sounds, parts.sounds) { v: Boolean -> parts = parts.copy(sounds = v) },
+                Triple(R.string.store_has_clock, parts.clock) { v: Boolean -> parts = parts.copy(clock = v) },
             ).forEachIndexed { i, (label, on, set) ->
                 addView(chip(getString(label), on, pack) { set(!on); render() }, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2, 1f)).apply {
                     width = 0; setMargins(if (i % 2 == 0) 0 else dp(5), if (i < 2) 0 else dp(10), if (i % 2 == 0) dp(5) else 0, 0)
@@ -158,7 +159,7 @@ class PackDetailActivity : NxPage() {
     private fun renderBar(pack: NxThemeSpec, inUse: Boolean) {
         bar.removeAllViews()
         val all = parts == ThemeStore.Parts()
-        val nothing = !parts.colours && !parts.wallpaper && !parts.icons && !parts.font && !parts.sounds
+        val nothing = !parts.colours && !parts.wallpaper && !parts.icons && !parts.font && !parts.sounds && !parts.clock
         val label = when {
             busy -> getString(R.string.applying)
             inUse && all -> getString(R.string.store_in_use)
@@ -208,6 +209,7 @@ class PackDetailActivity : NxPage() {
             }
             if (chosen.font) done += getString(R.string.store_has_font)
             if (chosen.sounds && r.sounds != null) done += getString(R.string.store_has_sounds) + " ${r.sounds.applied}/${r.sounds.total}"
+            if (chosen.clock && r.clock == true) done += getString(R.string.store_has_clock)
             r.message(this, pack.name) + "\n" + done.joinToString(" · ")
         }
     }

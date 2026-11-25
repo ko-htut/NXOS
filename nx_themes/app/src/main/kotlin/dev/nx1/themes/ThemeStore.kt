@@ -24,6 +24,7 @@ data class NxThemeSpec(
     val iconPack: String = IconPacks.KEEP,  // icon pack to switch to with this theme (or keep the current one)
     val font: String = FontStyles.KEEP,     // system font style (FontStyles) or keep the current one
     val sounds: String = SoundPacks.KEEP,   // ringtone, notification, alarm and UI sounds (SoundPacks) or keep
+    val clock: String = LockClocks.KEEP,    // lock screen clock style (LockClocks) or keep
 ) {
     /** Light pastel tone used for cards and the wallpaper sky. */
     val card: Int get() = seed?.let { blend(it, Color.WHITE, .84f) } ?: Color.parseColor("#EEF0EE")
@@ -35,7 +36,7 @@ data class NxThemeSpec(
     fun toJson(): JSONObject = JSONObject().put("v", 1).put("id", id).put("name", name)
         .put("seed", seed?.let { hex(it) } ?: JSONObject.NULL).put("style", style)
         .put("dark", dark ?: JSONObject.NULL).put("wallpaper", wallpaper).put("iconPack", iconPack)
-        .put("font", font).put("sounds", sounds)
+        .put("font", font).put("sounds", sounds).put("clock", clock)
 
     companion object {
         const val STYLE_SOFT = "TONAL_SPOT"
@@ -69,6 +70,7 @@ data class NxThemeSpec(
             iconPack = o.optString("iconPack").takeIf { it in IconPacks.ALL } ?: IconPacks.KEEP,
             font = o.optString("font").takeIf { it in FontStyles.ALL } ?: FontStyles.KEEP,
             sounds = o.optString("sounds").takeIf { it in SoundPacks.ALL } ?: SoundPacks.KEEP,
+            clock = o.optString("clock").takeIf { it in LockClocks.ALL } ?: LockClocks.KEEP,
         )
 
         fun hex(c: Int) = String.format("#%06X", c and 0xFFFFFF)
@@ -97,7 +99,9 @@ object ThemeStore {
     val HOME_AND_LOCK = WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
 
     /** The NX palettes (same seeds as NX OS 1.1/1.2, so the current Monet setting is recognised). */
-    fun builtIns(c: Context) = builtInSpecs(c).map { if (it.iconPack == IconPacks.KEEP) it else it.copy(sounds = it.iconPack) }
+    fun builtIns(c: Context) = builtInSpecs(c).map {
+        it.copy(sounds = if (it.iconPack == IconPacks.KEEP) it.sounds else it.iconPack, clock = LockClocks.forPack(it.id))
+    }
 
     private fun builtInSpecs(c: Context) = listOf(
         NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true, iconPack = IconPacks.NX,
@@ -205,6 +209,7 @@ object ThemeStore {
         val illustratedWallpaper: WallpaperResult?,
         val icons: IconPacks.ApplyResult?,
         val sounds: SoundPacks.ApplyResult? = null,
+        val clock: Boolean? = null,
     ) {
         fun message(c: Context, name: String): String {
             if (!localComplete) {
@@ -223,7 +228,7 @@ object ThemeStore {
     /** Colours (Monet), style, appearance and wallpaper. Wallpaper work runs on the caller's thread. */
     @Synchronized
     fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true, icons: Boolean = wallpaper,
-              sounds: Boolean = wallpaper): ApplyResult {
+              sounds: Boolean = wallpaper, clock: Boolean = wallpaper): ApplyResult {
         val json = monet(c)
         listOf("android.theme.customization.color_source", "android.theme.customization.system_palette",
             "android.theme.customization.accent_color", "android.theme.customization.color_index").forEach { json.remove(it) }
@@ -252,14 +257,20 @@ object ThemeStore {
         val iconResult = if (icons && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
         // An image without the pack's sound files keeps the current sounds.
         val soundResult = if (sounds && SoundPacks.available(c, spec.sounds)) SoundPacks.apply(c, spec.sounds) else null
+        val clockResult = if (clock && spec.clock != LockClocks.KEEP) {
+            // The pack's own lock art is known; otherwise ask the lock wallpaper itself.
+            val darkLock = if (wallpaper && spec.wallpaper != NxThemeSpec.WP_KEEP) illustratedPair(spec.wallpaper) != null
+                else LockClocks.lockIsDark(c)
+            LockClocks.apply(c, spec.clock, spec.seed?.let { LockClocks.tone(it, darkLock) })
+        } else null
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
-        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult, soundResult)
+        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult, soundResult, clockResult)
     }
 
     /** Which parts of a pack to apply (the store's mix and match). */
     data class Parts(val colours: Boolean = true, val wallpaper: Boolean = true, val icons: Boolean = true,
-                     val font: Boolean = true, val sounds: Boolean = true)
+                     val font: Boolean = true, val sounds: Boolean = true, val clock: Boolean = true)
 
     /** Applies the chosen parts of a pack, after saving the current look so it can be restored. */
     fun applyParts(c: Context, pack: NxThemeSpec, parts: Parts): ApplyResult {
@@ -271,7 +282,7 @@ object ThemeStore {
         if (!parts.colours) spec = spec.copy(seed = now.seed, style = now.style, dark = null)
         if (!parts.icons) spec = spec.copy(iconPack = IconPacks.KEEP)
         if (!parts.font) spec = spec.copy(font = FontStyles.KEEP)
-        return apply(c, spec, wallpaper = parts.wallpaper, icons = parts.icons, sounds = parts.sounds)
+        return apply(c, spec, wallpaper = parts.wallpaper, icons = parts.icons, sounds = parts.sounds, clock = parts.clock)
     }
 
     private const val KEY_PREVIOUS = "previous"
@@ -281,6 +292,7 @@ object ThemeStore {
         val o = JSONObject().put("monet", Settings.Secure.getString(c.contentResolver, MONET_KEY) ?: "{}")
             .put("iconPack", IconPacks.current(c)).put("themeId", current(c).id).put("at", System.currentTimeMillis())
             .put("sounds", SoundPacks.snapshot(c))
+            .put("clock", LockClocks.current(c) ?: JSONObject.NULL)
         prefs(c).edit().putString(KEY_PREVIOUS, o.toString()).apply()
     }
 
@@ -294,6 +306,7 @@ object ThemeStore {
         val ok = runCatching { Settings.Secure.putString(c.contentResolver, MONET_KEY, prev.optString("monet")) }.getOrDefault(false)
         prev.optString("iconPack").takeIf { it in IconPacks.ALL }?.let { IconPacks.apply(c, it) }
         prev.optJSONObject("sounds")?.let { SoundPacks.restore(c, it) }
+        if (prev.has("clock")) LockClocks.restore(c, if (prev.isNull("clock")) null else prev.optString("clock"))
         val wallpaperOk = if (theme != null) {
             val applied = applyWallpaper(c, theme, theme.wallpaper)
             prefs(c).edit().putString(KEY_APPLIED, theme.id).apply()

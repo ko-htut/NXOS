@@ -61,6 +61,16 @@ SystemUI ထဲမှာ `drawable/stat_sys_roaming`, `stat_sys_roaming_updated`
 - **အစားထိုး:** NX boot animation (`outputs/nx-cute-startup`) ကို ဆက်သုံးပါမယ်။ ဒါမှမဟုတ် ဖုန်းဖွင့်ပြီး ပထမဆုံး unlock လုပ်တဲ့အခါ
   pack ပုံစံ welcome animation ကို NX Home မှာ ပြပါမယ် (app အဆင့်၊ အန္တရာယ် မရှိ)။
 
+## အခြေအနေ (2026-11-25)
+
+- **အဆင့် A ပြီးပြီ:** NX Status Bar 0.3.1 (vibrate၊ silent၊ roaming glyph + `flag_charging_ripple`)။ Flash ပြီး roaming "R" ကို ဖုန်းမှာ မြင်ရပြီ။
+  Charging ripple နဲ့ vibrate icon ကို မမြင်ရသေးပါ။
+- **အဆင့် B (NX Themes 2.6):** `LockClocks.kt`။ Pack တိုင်းမှာ clock ပုံစံ (round၊ chubby၊ dash၊ light၊ elegant၊ royal၊ calm) ပါပြီး
+  pack စာမျက်နှာမှာ "Lock clock" chip နဲ့ restore ပါပါတယ်။ Setting ရေးတာနဲ့ lock screen နာရီ ချက်ချင်း ပြောင်းတာကို ဖုန်းမှာ စစ်ပြီးပါပြီ။
+  နာရီအရောင်ကို lock wallpaper မှောင်ရင် seed ကို အဖြူနဲ့ 50% ရောပြီး လင်းအောင် လုပ်ပါတယ်။
+  **သိထားရန်:** Notification ရှိချိန်မှာ ပြတဲ့ small clock မှာ `wght` နဲ့ အရောင်ပဲ သက်ရောက်ပါတယ်။ `wdth` နဲ့ `slnt` မပေါ်ပါ။
+  Large clock မှာ ပေါ်မပေါ် မစစ်ရသေးပါ။
+
 ## အဆင့်လိုက် အစီအစဉ်
 
 1. **အဆင့် A (Small, သေချာ):** 5 (status bar glyph) နဲ့ 2a (charging ripple RRO) ကို တစ်ခါတည်း လုပ်ပြီး super ထဲ ထည့်မယ်။
