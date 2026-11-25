@@ -29,7 +29,8 @@ TARGETS = {
     "Compass": ("com.wtwd.compass", "compass", ["mipmap/ic_app_compass"]),
     "Contacts": ("com.android.contacts", "contacts", ["mipmap/ic_contacts_launcher"]),
     "Dialer": ("com.android.dialer", "phone", ["mipmap/ic_launcher_phone"]),
-    "Files": ("com.android.documentsui", "files", ["drawable/app_icon", "drawable/launcher_icon"]),
+    # Files (com.android.documentsui) is left out: it declares <overlayable>, and idmap2 refuses any resource
+    # outside it ("target resource has no overlayable declaration"), so its icon cannot be changed by an RRO.
     "Messaging": ("com.android.messaging", "messaging", ["drawable/ic_launcher"]),
     "MiRemote": ("com.duokan.phone.remotecontroller", "remote", ["mipmap/ic_launcher", "mipmap/ic_launcher_r"]),
     "NXBrowser": ("dev.nx1.browser", "browser", ["drawable/ic_launcher"]),
@@ -41,6 +42,14 @@ TARGETS = {
 }
 
 
+# Broken app labels fixed in the same overlay: name -> (target string, {values folder: label}).
+LABELS = {
+    # com.wtwd.compass ships "DefaultBootActivity" as its only non-Chinese app_name.
+    "Compass": ("string/app_name", {"values": "Compass", "values-my": "သံလိုက်အိမ်မြှောင်",
+                                    "values-zh-rTW": "指南針"}),
+}
+
+
 def run(*cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
@@ -49,15 +58,24 @@ def build(name, target, kind, resources):
     work = os.path.join(OUT, f"tmp-{name}")
     shutil.rmtree(work, ignore_errors=True)
     res = os.path.join(work, "res")
-    nxicons.write_res(res, [kind])
+    nxicons.write_res(res, [kind], folder="drawable-anydpi-v26")
     os.makedirs(os.path.join(res, "xml"))
     items = "\n".join(f'    <item target="{r}" value="@drawable/nx_icon_{kind}" />' for r in resources)
+    if name in LABELS:
+        target_res, labels = LABELS[name]
+        for folder, text in labels.items():
+            os.makedirs(os.path.join(res, folder), exist_ok=True)
+            with open(os.path.join(res, folder, "nx_labels.xml"), "w") as fh:
+                fh.write(f'<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
+                         f'    <string name="nx_label">{text}</string>\n</resources>\n')
+        items += f'\n    <item target="{target_res}" value="@string/nx_label" />'
+
     with open(os.path.join(res, "xml", "nx_icons.xml"), "w") as fh:
         fh.write(f'<?xml version="1.0" encoding="utf-8"?>\n<overlay>\n{items}\n</overlay>\n')
     short = name.lower()
     with open(os.path.join(work, "AndroidManifest.xml"), "w") as fh:
         fh.write(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.nx1.overlay.icons.{short}" android:versionCode="1" android:versionName="1.0">
+    package="dev.nx1.overlay.icons.{short}" android:versionCode="2" android:versionName="1.1">
     <!-- NX icon for {target}: its launcher icon resources become the NX "{kind}" icon. -->
     <overlay android:targetPackage="{target}" android:isStatic="false" android:priority="2"
         android:resourcesMap="@xml/nx_icons" />

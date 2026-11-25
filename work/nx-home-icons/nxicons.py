@@ -395,13 +395,16 @@ def svg(kind):
             f'<g transform="translate({OFFSET} {OFFSET}) scale({SCALE})">' + "".join(out) + "</g></svg>")
 
 
-def write_res(res_dir, kinds):
-    os.makedirs(os.path.join(res_dir, "drawable"), exist_ok=True)
+def write_res(res_dir, kinds, folder="drawable"):
+    """folder="drawable-anydpi-v26" for RROs: an overlay value is used only when its configuration is at least as
+    good a match as the target's, and a target's mipmap-xhdpi PNG beats a plain drawable/; anydpi beats every
+    density."""
+    os.makedirs(os.path.join(res_dir, folder), exist_ok=True)
     os.makedirs(os.path.join(res_dir, "values"), exist_ok=True)
     for k in kinds:
-        with open(os.path.join(res_dir, "drawable", f"nx_icon_{k}_fg.xml"), "w") as fh:
+        with open(os.path.join(res_dir, folder, f"nx_icon_{k}_fg.xml"), "w") as fh:
             fh.write(vector_xml(k))
-        with open(os.path.join(res_dir, "drawable", f"nx_icon_{k}.xml"), "w") as fh:
+        with open(os.path.join(res_dir, folder, f"nx_icon_{k}.xml"), "w") as fh:
             fh.write(adaptive_xml(k))
     with open(os.path.join(res_dir, "values", "nx_icon_colors.xml"), "w") as fh:
         fh.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
