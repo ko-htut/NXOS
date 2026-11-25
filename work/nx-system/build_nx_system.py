@@ -56,7 +56,8 @@ INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
     # 1.2: drawer motion, home backdrop, double-tap Home to lock; NX icons for every drawer app (0.18.2).
     # Use the release lineage from nx_home/tool/sign_release.sh for in-place updates.
-    "nx_home": ROOT / "outputs/NX-Home-0.18.11-release-arm64.apk",
+    # 0.19.0: draws a .nxtheme pack's own PNG icons (NX Themes state provider); Luffy and Nuclear Cypher icons.
+    "nx_home": ROOT / "outputs/NX-Home-0.19.0-release-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
@@ -90,7 +91,9 @@ INPUTS = {
     # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
     # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
     # 2.0: Theme Store redesign (banner carousel, art thumbnails, bottom nav, pack pages with sticky Apply).
-    "nx_themes": ROOT / "outputs/NX-Themes-2.5.apk",
+    # 2.10: Luffy and Nuclear Cypher packs, pack haptics, .nxtheme data packs (import, icons, MediaStore sounds,
+    # PackLiveWallpaper live.json engine), FRRO lab (adb only, DUMP).
+    "nx_themes": ROOT / "outputs/NX-Themes-2.10.apk",
     # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
     # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
     # re-signed with the platform key it already used.

@@ -77,6 +77,15 @@ SystemUI ထဲမှာ `drawable/stat_sys_roaming`, `stat_sys_roaming_updated`
   (static overlay မို့ flash လိုပါတယ်)။ Pattern တွေက `make_pack_haptics.py` (pack ၉ ခု၊ အဖွင့်အပိတ် အချိန်ပဲ ပါပါတယ်၊ vibrator မှာ amplitude မရှိလို့ပါ)။
   `SoundPacks.apply()` က ဖိုင်ရှိပြီး framework ခွင့်ပြုမှပဲ parameter ကို ထည့်ပါတယ်။
   XML ကို `cmd vibrator_manager xml` နဲ့ ဖုန်းမှာ စမ်းပြီးပါပြီ။ ဖုန်းဝင်တဲ့အချိန် စမ်းတာက flash ပြီးမှ ကျန်ပါတယ်။
+  **Flash ပြီး (2026-11-25 22:45, super: NX Themes 2.10, NX Home 0.19.0, NXIdentity 1.5, Luffy/Cypher library):**
+  `config_ringtoneVibrationSettingsSupported` = `true`၊ `/product/media/audio/vibrations/nx/` မှာ pattern ၁၀ ခု ရှိပါတယ်။
+  Erosensi ကို Sounds တစ်ခုတည်း apply ပြန်လုပ်တော့ ringtone က
+  `content://media/internal/audio/media/231?vibration_uri=file%3A%2F%2F%2Fproduct%2F…%2Ferosensi.ahv` ဖြစ်လာပြီး ringtone cache မပြောင်းပါ။
+  **✅ ဖုန်းဝင်ချိန် (22:48:18) စမ်းပြီးပါပြီ:** Telecom က `START_RINGER` ပြီးနောက် `SKIP_VIBRATION (using custom haptics)` ကို မှတ်ပါတယ်။
+  Vibrator မှာ `usage=RINGTONE` (Telecom) နဲ့ `Step{450ms on} Step{1200ms off} Step{200ms off}`, `repeat=0` ကို ကစားပါတယ်။
+  ဒါက erosensi pattern (450, 1200) ကို Ringtone က ထပ်ခါထပ်ခါ ကစားတာ ဖြစ်ပါတယ် (နောက်ဆုံး 200ms က Ringtone ထည့်တဲ့ ကြားကာလပါ)။
+  Charging ripple (charger ပြန်တပ်ရမယ်) နဲ့ vibrate icon
+  (`cmd media_session volume --stream 2 --set 0` က vibrate mode ကို မပြောင်းလို့) ကိုလည်း မမြင်ရသေးပါ။
 
 ## အဆင့်လိုက် အစီအစဉ်
 
