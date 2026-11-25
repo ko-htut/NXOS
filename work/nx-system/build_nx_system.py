@@ -118,11 +118,12 @@ PROP_EDITS = {
 OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
 <!-- NX1: enable the NX overlays by default, also after a factory reset. -->
 <config>
+    <!-- Immutable: system_server reads its dream configs (DreamManager) once at boot, and only immutable
+         framework overlays are loaded that early (NX OS 1.2 flash showed the stock values).
+         Immutable overlays must come before every mutable one, or zygote throws and boot loops. -->
+    <overlay package="dev.nx1.overlay.framework.identity" enabled="true" mutable="false" />
     <overlay package="dev.nx1.overlay.framework.cutout" enabled="true" />
     <overlay package="dev.nx1.overlay.systemui" enabled="true" />
-    <!-- Immutable: system_server reads its dream configs (DreamManager) once at boot, and only immutable
-         framework overlays are loaded that early (NX OS 1.2 flash showed the stock values). -->
-    <overlay package="dev.nx1.overlay.framework.identity" enabled="true" mutable="false" />
     <overlay package="dev.nx1.overlay.systemui.shade" enabled="true" />
     <!-- NX Quickstep is the recents provider and draws the navigation bar; gesture navigation by default. -->
     <overlay package="dev.nx1.overlay.framework.recents" enabled="true" />
@@ -137,6 +138,20 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.nx1.overlay.calendar" enabled="true" />
 </config>
 """
+
+
+def check_overlay_order(xml):
+    """OverlayConfigParser throws in zygote (boot loop) if an immutable overlay follows a mutable one."""
+    import re
+    seen_mutable = False
+    for tag in re.findall(r"<overlay\b[^>]*>", re.sub(r"<!--.*?-->", "", xml, flags=re.S)):
+        immutable = 'mutable="false"' in tag
+        if immutable and seen_mutable:
+            raise SystemExit(f"overlay config: immutable overlay after a mutable one: {tag}")
+        seen_mutable |= not immutable
+
+
+check_overlay_order(OVERLAY_CONFIG)
 
 
 def sha(path):
