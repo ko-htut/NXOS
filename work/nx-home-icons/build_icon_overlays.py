@@ -29,8 +29,9 @@ TARGETS = {
     "Compass": ("com.wtwd.compass", "compass", ["mipmap/ic_app_compass"]),
     "Contacts": ("com.android.contacts", "contacts", ["mipmap/ic_contacts_launcher"]),
     "Dialer": ("com.android.dialer", "phone", ["mipmap/ic_launcher_phone"]),
-    # Files (com.android.documentsui) is left out: it declares <overlayable>, and idmap2 refuses any resource
-    # outside it ("target resource has no overlayable declaration"), so its icon cannot be changed by an RRO.
+    # Files declares <overlayable>; NX OS ships a DocumentsUI whose DocumentsUICustomization overlayable also
+    # lists its icon (work/nx-files/patch_documentsui.py), so this RRO names that group.
+    "Files": ("com.android.documentsui", "files", ["mipmap/ic_app_icon", "drawable/app_icon", "drawable/launcher_icon"]),
     "Messaging": ("com.android.messaging", "messaging", ["drawable/ic_launcher"]),
     "MiRemote": ("com.duokan.phone.remotecontroller", "remote", ["mipmap/ic_launcher", "mipmap/ic_launcher_r"]),
     "NXBrowser": ("dev.nx1.browser", "browser", ["drawable/ic_launcher"]),
@@ -59,6 +60,11 @@ LABELS = {
 }
 
 
+# Targets whose resources sit in a named <overlayable>: the RRO must name it.
+TARGET_NAMES = {"Files": "DocumentsUICustomization"}
+VERSION_CODE = 3  # 2: anydpi resources; 3: Files names its overlayable
+
+
 def run(*cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
@@ -82,11 +88,12 @@ def build(name, target, kind, resources):
     with open(os.path.join(res, "xml", "nx_icons.xml"), "w") as fh:
         fh.write(f'<?xml version="1.0" encoding="utf-8"?>\n<overlay>\n{items}\n</overlay>\n')
     short = name.lower()
+    target_name = f' android:targetName="{TARGET_NAMES[name]}"' if name in TARGET_NAMES else ""
     with open(os.path.join(work, "AndroidManifest.xml"), "w") as fh:
         fh.write(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.nx1.overlay.icons.{short}" android:versionCode="2" android:versionName="1.1">
+    package="dev.nx1.overlay.icons.{short}" android:versionCode="{VERSION_CODE}" android:versionName="1.{VERSION_CODE - 1}">
     <!-- NX icon for {target}: its launcher icon resources become the NX "{kind}" icon. -->
-    <overlay android:targetPackage="{target}" android:isStatic="false" android:priority="2"
+    <overlay android:targetPackage="{target}"{target_name} android:isStatic="false" android:priority="2"
         android:resourcesMap="@xml/nx_icons" />
     <application android:hasCode="false" android:label="NX icon: {name}"
         android:icon="@drawable/nx_icon_{kind}" />

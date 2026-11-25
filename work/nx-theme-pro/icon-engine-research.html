@@ -108,6 +108,13 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
       <p>RRO icon တွေမှာ အရောင်ကို hex အစား <code>@android:color/system_accent1_200</code> လို Monet token တွေနဲ့ ရေးထားရင် theme ပြောင်းတိုင်း icon အရောင်လည်း အလိုလို လိုက်ပြောင်းပါတယ်။ Built-in theme ဖြစ်ဖြစ်၊ ကိုယ်ပိုင် theme ဖြစ်ဖြစ် အလုပ်လုပ်ပါတယ်။ Theme ပြောင်းတဲ့အခါ icon pack ကို ထပ်ပြောင်းဖို့ မလိုပါဘူး။</p>
       <p>NX pastel ၇ ရောင်ကို accent1/2/3 နဲ့ neutral tone တွေဆီ map လုပ်ထားလို့ icon တွေမှာ အရောင်မျိုးစုံ ကျန်နေဆဲပါ။</p>
     </li>
+    <li>
+      <h3>Files (DocumentsUI) — custom OS ဖြစ်လို့ app ကိုယ်တိုင်ကို ပြင်ပြီး ပြောင်းလို့ရ</h3>
+      <p>DocumentsUI က <code>DocumentsUICustomization</code> ဆိုတဲ့ overlayable ကို ကြေညာထားပါတယ်။ idmap2 ရဲ့ rule အရ အဲဒီစာရင်းထဲ မပါတဲ့ resource ကို partition ဒါမှမဟုတ် signature ဘာပဲ ရှိရှိ ဘယ် overlay ကမှ ပြင်ခွင့်မရှိပါဘူး ("target resource has no overlayable declaration")။</p>
+      <p>ဒါပေမဲ့ NX OS က system image ကို ကိုယ်တိုင် ထုတ်ပြီး DocumentsUI ကို sign လုပ်ထားတဲ့ platform key ကိုလည်း ကိုင်ထားပါတယ်။ <code>work/nx-files/patch_documentsui.py</code> က <code>resources.arsc</code> ထဲက overlayable policy chunk ထဲကို <code>mipmap/ic_app_icon</code>၊ <code>drawable/app_icon</code>၊ <code>drawable/launcher_icon</code> ကို ထည့်ပေးပြီး platform key နဲ့ ပြန် sign လုပ်ပါတယ်။ <code>classes.dex</code> ကို မထိလို့ image ထဲက odex/vdex တွေ ဆက်အသုံးပြုလို့ ရပါတယ်။</p>
+      <p>ဖုန်းပေါ်မှာ စမ်းပြီးပါပြီ။ Patch လုပ်ထားတဲ့ DocumentsUI ကို system update အဖြစ် ထည့်ပြီး Files RRO (<code>targetName="DocumentsUICustomization"</code>) ကို ထည့်လိုက်တော့ <code>STATE_ENABLED</code> ဖြစ်ပြီး <code>mipmap/ic_app_icon</code> က <code>nx_icon_files.xml</code> ကို resolve ဖြစ်ပါတယ်။ Privileged permission တွေ ကျန်နေပြီး file picker လည်း ပုံမှန် အလုပ်လုပ်ပါတယ်။ Files icon ကို icon pack ပြောင်းစနစ်ထဲမှာလည်း တခြား app တွေလိုပဲ ထည့်လို့ ရပါပြီ။</p>
+      <p class="ev">Evidence: libidmap2.so strings; <code>aapt2 dump overlayable</code> before/after; device: <code>cmd overlay lookup com.android.documentsui …:mipmap/ic_app_icon</code> → <code>res/drawable-anydpi-v26/nx_icon_files.xml</code>.</p>
+    </li>
   </ol>
 
   <h2>Prototype: icon style ၃ မျိုး</h2>
@@ -141,7 +148,7 @@ footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:v
     <li>Shape overlay ၂ ခု (squircle, circle) နဲ့ <code>adaptive_icon_shape</code> key ကို ရေးပြီး reboot မလုပ်ဘဲ Settings/Recents မှာ ပြောင်း/မပြောင်း စစ်ပါမယ်။</li>
     <li>QS glyph ကို <code>icon_pack.systemui</code> pack အဖြစ် ခွဲပြီး stock ↔ NX ကို JSON key နဲ့ ပြောင်းကြည့်ပါမယ်။</li>
   </ol>
-  <div class="callout"><b>သတိပြုရန်:</b> အဲဒီ စမ်းသပ်မှုအားလုံးမှာ NX Themes ကို preinstall လုပ်ထားဖို့ လိုပါတယ်။ ဒါကြောင့် build လုပ်ထားပြီး flash မလုပ်ရသေးတဲ့ NX Theme Pro super ကို အရင် flash လုပ်ရပါမယ်။ Files (DocumentsUI) icon ကတော့ ဘယ်နည်းလမ်းနဲ့မှ မရပါဘူး (<code>&lt;overlayable&gt;</code> ကြေညာထားလို့ပါ)။</div>
+  <div class="callout"><b>သတိပြုရန်:</b> အဲဒီ စမ်းသပ်မှုအားလုံးမှာ NX Themes ကို preinstall လုပ်ထားဖို့ လိုပါတယ်။ ဒါကြောင့် build လုပ်ထားပြီး flash မလုပ်ရသေးတဲ့ NX Theme Pro super ကို အရင် flash လုပ်ရပါမယ်။ Files icon အတွက်လည်း patch လုပ်ထားတဲ့ DocumentsUI နဲ့ Files RRO ကို အဲဒီ super ထဲမှာ ထည့်ထားပါတယ်။ <code>&lt;overlayable&gt;</code> ကြေညာထားတဲ့ app နောက်ထပ် ပေါ်လာရင်လည်း ဒီ patcher နည်းလမ်းကို ပြန်သုံးလို့ ရပါတယ်။ ဒါပေမဲ့ ကိုယ်တိုင် sign လုပ်ခွင့်ရှိတဲ့ (platform key) app တွေမှာပဲ သုံးလို့ရပါတယ်။</div>
 
   <footer>Sources on device: <code>/system/framework/services.jar</code> (OverlayManagerService, OverlayActorEnforcer, IdmapManager), <code>/system/framework/framework.jar</code> (AdaptiveIconDrawable), SystemUI 0.3.2 dex. Decompiled with smali/baksmali 3.0.10. Prototype: <code>work/nx-home-icons/research/icon_styles.py</code>.</footer>
 </main>

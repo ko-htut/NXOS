@@ -89,6 +89,10 @@ INPUTS = {
     # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
     # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
     "nx_themes": ROOT / "outputs/NX-Themes.apk",
+    # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
+    # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
+    # re-signed with the platform key it already used.
+    "documentsui": HERE.parent / "nx-files/out/DocumentsUI-nx.apk",
 }
 
 # 1.2: NX app icons everywhere (Recents, notifications, Settings, chooser, splash): one RRO per app pointing its
@@ -345,6 +349,7 @@ def build_system(gsi, out_dir):
         "/system/app/NXGallery/NXGallery.apk": INPUTS["nx_gallery"],
         "/system/app/NXCamera/NXCamera.apk": INPUTS["nx_camera"],
         "/system/app/NXThemes/NXThemes.apk": INPUTS["nx_themes"],
+        "/system/priv-app/DocumentsUI/DocumentsUI.apk": INPUTS["documentsui"],
         **camera_libs(work),
         "/system/etc/default-permissions/default-permissions-nx.xml": defperms,
         "/system/product/overlay/NXClock.apk": INPUTS["rro_deskclock"],

@@ -308,7 +308,7 @@ a{color:var(--accent)}
   <ul class="lessons col" lang="my">
     <li><b>Signature:</b> Data app အဖြစ် install လုပ်တဲ့ RRO က target app နဲ့ certificate တူမှ အလုပ်လုပ်ပါတယ်။ Xiaomi၊ MediaTek၊ WaterWorld key နဲ့ sign ထားတဲ့ app တွေအတွက် RRO ကို super ထဲ bake လုပ်ပြီးမှ အလုပ်လုပ်ပါတယ်။</li>
     <li><b>Config match:</b> Target app ရဲ့ <code>mipmap-xhdpi</code> PNG က overlay ရဲ့ density မပါတဲ့ <code>drawable/</code> ထက် screen နဲ့ ပိုကိုက်တယ်လို့ Android က သတ်မှတ်ပြီး target ကိုပဲ ရွေးပါတယ်။ ဒါကြောင့် overlay ကို <code>anydpi</code> ထဲ ထားမှ အမြဲ အနိုင်ရပါတယ်။</li>
-    <li><b>Overlayable:</b> App တစ်ခုက <code>&lt;overlayable&gt;</code> ကြေညာထားရင် ကြေညာထားတဲ့ resource တွေကိုပဲ RRO နဲ့ ပြင်ခွင့်ရှိပါတယ်။ Files (DocumentsUI) ရဲ့ icon ကို အဲဒီကြောင့် ပြောင်းလို့ မရပါ။</li>
+    <li><b>Overlayable:</b> App တစ်ခုက <code>&lt;overlayable&gt;</code> ကြေညာထားရင် ကြေညာထားတဲ့ resource တွေကိုပဲ RRO နဲ့ ပြင်ခွင့်ရှိပါတယ်။ Files (DocumentsUI) အတွက်တော့ app ရဲ့ overlayable စာရင်းထဲကို icon ကို ထည့်ပြီး platform key နဲ့ ပြန် sign လုပ်ခဲ့ပါတယ်။</li>
   </ul>
 
   <h3 lang="my">နေရာအလိုက် အခြေအနေ</h3>
@@ -320,7 +320,7 @@ a{color:var(--accent)}
       <tr><td>Recents card header</td><td class="ok">ပြီးပြီ</td><td>Settings ရဲ့ NX gear icon ကို ဖုန်းမှာ စစ်ပြီးပါပြီ</td></tr>
       <tr><td>Splash screen, chooser</td><td class="ok">ပြီးပြီ</td><td>App ရဲ့ icon resource ကို ဖတ်တာမို့ RRO နဲ့ အတူ ပြောင်းသွားပါတယ်</td></tr>
       <tr><td>Notification</td><td class="no">တစ်စိတ်တစ်ပိုင်း</td><td>Notification အသစ်တွေမှာ NX icon ပြပါမယ်။ အရင်က notification တွေကတော့ cache ထဲက icon အဟောင်းကို ပြပါတယ်</td></tr>
-      <tr><td>Files (DocumentsUI)</td><td class="no">မရပါ</td><td>App က <code>&lt;overlayable&gt;</code> ကြေညာထားလို့ RRO နဲ့ ပြောင်းလို့ မရပါ (NX Home ထဲမှာပဲ NX icon ပြပါတယ်)</td></tr>
+      <tr><td>Files (DocumentsUI)</td><td class="ok">ပြီးပြီ</td><td>DocumentsUI ရဲ့ overlayable စာရင်းထဲကို icon ကို ထည့်ပြီး platform key နဲ့ ပြန် sign လုပ်ထားပါတယ် (<code>work/nx-files</code>)။ Dex ကို မထိပါ။ ဖုန်းမှာ RRO resolve ဖြစ်တာ စစ်ပြီးပါပြီ</td></tr>
       <tr><td>Launcher မဟုတ်တဲ့ system app တွေ</td><td class="ok">ပြီးပြီ</td><td>Keyboard, Wallpapers, Live Wallpapers, SIM Toolkit အတွက် icon အသစ်။ Gallery3D, WebView Shell, Camera2 အတွက် NX mascot icon</td></tr>
       <tr><td>NX overlay package တွေ</td><td class="ok">ပြီးပြီ</td><td>NX Settings, Shade, Recents, Identity, Status bar နဲ့ app colour overlay ၆ ခုမှာ NX mascot icon ထည့်ထားပါတယ်။ Cutout overlay တစ်ခုပဲ ချန်ပါတယ်</td></tr>
     </tbody></table></div>
@@ -398,7 +398,7 @@ a{color:var(--accent)}
       <tr><td>NX live wallpaper</td><td class="ok">ပြီးပြီ</td><td>NX Hills (live)</td></tr>
       <tr><td>Wallpapers, Live Wallpaper Picker icon</td><td class="ok">ပြီးပြီ</td><td>Icon RRO နဲ့ ပြောင်းထားပါတယ်</td></tr>
       <tr><td>Gallery3D wallpaper</td><td class="ok">ပြီးပြီ</td><td>Super ထဲက component override နဲ့ ဖျောက်ထားပါတယ်</td></tr>
-      <tr><td>Files icon</td><td class="no">မရပါ</td><td>DocumentsUI က <code>&lt;overlayable&gt;</code> ကြေညာထားလို့ပါ။ NX Home ထဲမှာပဲ NX icon ပြပါတယ်</td></tr>
+      <tr><td>Files icon</td><td class="ok">ပြီးပြီ</td><td>DocumentsUI ကို overlayable patch လုပ်ပြီး Files RRO နဲ့ ပြောင်းထားပါတယ်</td></tr>
       <tr><td>Identity</td><td class="ok">ပြီးပြီ</td><td>Settings ထဲက NX1 row မှာ "NX OS 1.2" လို့ ပြပါပြီ</td></tr>
     </tbody></table></div>
 
