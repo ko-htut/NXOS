@@ -1,9 +1,13 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
+import 'nx_erosensi_icons.dart';
 import 'nx_mowmow_layout.dart';
+import 'nx_naruto_icons.dart';
+import 'nx_panda_icons.dart';
+import 'nx_rouge_icons.dart';
 
-/// The active NX icon pack ('nx' or 'mowmow'), from NX Themes' state provider (DeviceStatus.iconPack).
+/// The active icon pack from NX Themes' state provider (DeviceStatus.iconPack).
 final nxIconPack = ValueNotifier<String>('nx');
 
 enum NxIconKind {
@@ -85,6 +89,17 @@ NxIconSpec nxIconForApp(LauncherApp app) {
   return NxIconSpec(NxIconKind.generic, variant: hash % 6);
 }
 
+// Match the Android overlays for specialty apps outside the standard launcher
+// classifications. Keep these overrides specific to their package names.
+const _overlayIconKinds = {
+  'com.android.inputmethod.latin': 'keyboard',
+  'com.android.wallpaper': 'wallpaper',
+  'com.android.wallpaper.livepicker': 'live_wallpaper',
+  'com.android.stk': 'sim',
+  'dev.nx1.home': 'mascot',
+  'dev.nx1.quickstep': 'mascot_lavender',
+};
+
 class NxAppIcon extends StatelessWidget {
   const NxAppIcon({super.key, required this.app, this.size = 48});
   final LauncherApp app;
@@ -96,7 +111,11 @@ class NxAppIcon extends StatelessWidget {
         valueListenable: nxIconPack,
         builder: (context, pack, _) => CustomPaint(
           size: Size.square(size),
-          painter: NxIconPainter(nxIconForApp(app), mow: pack == 'mowmow'),
+          painter: NxIconPainter(
+            nxIconForApp(app),
+            pack: pack,
+            kindOverride: _overlayIconKinds[app.packageName.toLowerCase()],
+          ),
         ),
       ),
     ),
@@ -105,15 +124,27 @@ class NxAppIcon extends StatelessWidget {
 
 /// An unframed, static vector family on a 64-unit canvas. No bitmap masks or blur.
 class NxIconPainter extends CustomPainter {
-  const NxIconPainter(this.spec, {this.mow = false}) : quiet = false;
+  const NxIconPainter(this.spec, {this.pack = 'nx', this.kindOverride})
+    : quiet = false;
 
   /// An NX object drawn for the Mow Mow pack: her palette, her face instead of the NX face, no sparkles.
-  const NxIconPainter._object(this.spec) : mow = true, quiet = true;
+  const NxIconPainter._object(this.spec)
+    : pack = 'mowmow',
+      kindOverride = null,
+      quiet = true;
   final NxIconSpec spec;
+  final String pack;
+  final String? kindOverride;
+  final bool quiet;
 
   /// Mow Mow icon pack (work/nx-home-icons/mowmow.py): every NX object becomes a little Mow Mow.
-  final bool mow;
-  final bool quiet;
+  bool get mow => pack == 'mowmow';
+
+  String get artworkKind =>
+      kindOverride ??
+      (spec.kind == NxIconKind.generic
+          ? 'generic_${spec.variant}'
+          : spec.kind.name);
 
   static const cocoa = Color(0xFF5B3A2C);
   static const fur = Color(0xFFF6C69B);
@@ -236,10 +267,19 @@ class NxIconPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 64, size.height / 64);
-    if (mow && !quiet) {
-      _mowMow(canvas);
-    } else {
-      drawKind(canvas);
+    switch (pack) {
+      case 'naruto':
+        paintNarutoIcon(canvas, artworkKind);
+      case 'erosensi':
+        paintErosensiIcon(canvas, artworkKind);
+      case 'rouge':
+        paintRougeIcon(canvas, artworkKind);
+      case 'panda':
+        paintPandaIcon(canvas, artworkKind);
+      case 'mowmow' when !quiet:
+        _mowMow(canvas);
+      default:
+        drawKind(canvas);
     }
     canvas.restore();
   }
@@ -814,5 +854,7 @@ class NxIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant NxIconPainter oldDelegate) =>
-      oldDelegate.spec != spec || oldDelegate.mow != mow;
+      oldDelegate.spec != spec ||
+      oldDelegate.pack != pack ||
+      oldDelegate.kindOverride != kindOverride;
 }

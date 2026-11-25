@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
 import 'nx_icons.dart';
+import 'nx_paper_note_clock.dart';
 import 'nx_strings.dart';
 import 'nx_palette.dart';
 
@@ -105,10 +106,6 @@ class NxHomeWidgets extends StatelessWidget {
     final weekday = s.weekday(now);
     final date = s.dayMonth(now);
     final time = s.time(now);
-    // Myanmar digits are taller: give them more line height and no tightening.
-    final timeStyle = s.my
-        ? _timeStyle.copyWith(fontSize: 42, height: 1.5, letterSpacing: 0)
-        : _timeStyle;
     return Semantics(
       key: const ValueKey('nx-clock-widget'),
       label: '$weekday, $date, $time',
@@ -116,91 +113,106 @@ class NxHomeWidgets extends StatelessWidget {
       button: onClockTap != null,
       excludeSemantics: true,
       onTap: onClockTap,
-      child: Material(
-        color: _mintPaper,
+      child: status.themeId == 'erosensi'
+          ? NxPaperNoteClock(
+              time: time,
+              date: date,
+              myanmar: s.my,
+              onTap: onClockTap,
+            )
+          : _pastelClock(weekday, date, time, s.my),
+    );
+  }
+
+  Widget _pastelClock(String weekday, String date, String time, bool myanmar) {
+    // Myanmar digits are taller: give them more line height and no tightening.
+    final timeStyle = myanmar
+        ? _timeStyle.copyWith(fontSize: 42, height: 1.5, letterSpacing: 0)
+        : _timeStyle;
+    return Material(
+      color: _mintPaper,
+      borderRadius: BorderRadius.circular(27),
+      child: InkWell(
+        onTap: onClockTap,
         borderRadius: BorderRadius.circular(27),
-        child: InkWell(
-          onTap: onClockTap,
-          borderRadius: BorderRadius.circular(27),
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
-            child: LayoutBuilder(
-              builder: (context, box) {
-                // Measure the actual font before letting decoration take space.
-                final textScaler = MediaQuery.textScalerOf(context);
-                final measurement = TextPainter(
-                  text: TextSpan(
-                    text: time,
-                    style: DefaultTextStyle.of(context).style.merge(timeStyle),
-                  ),
-                  textDirection: Directionality.of(context),
-                  textScaler: textScaler,
-                  maxLines: 1,
-                )..layout();
-                final timeWidth = measurement.width;
-                measurement.dispose();
-                final buddy =
-                    box.maxWidth >= 260 &&
-                    textScaler.scale(12) <= 15 &&
-                    timeWidth + 76 <= box.maxWidth;
-                return Row(
-                  children: [
-                    Expanded(
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            s.my ? weekday : weekday.toUpperCase(),
-                            style: TextStyle(
-                              color: _muted,
-                              fontSize: s.my ? 12 : 10,
-                              fontWeight: FontWeight.w700,
-                              letterSpacing: s.my ? 0 : 1.8,
-                            ),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+          child: LayoutBuilder(
+            builder: (context, box) {
+              // Measure the actual font before letting decoration take space.
+              final textScaler = MediaQuery.textScalerOf(context);
+              final measurement = TextPainter(
+                text: TextSpan(
+                  text: time,
+                  style: DefaultTextStyle.of(context).style.merge(timeStyle),
+                ),
+                textDirection: Directionality.of(context),
+                textScaler: textScaler,
+                maxLines: 1,
+              )..layout();
+              final timeWidth = measurement.width;
+              measurement.dispose();
+              final buddy =
+                  box.maxWidth >= 260 &&
+                  textScaler.scale(12) <= 15 &&
+                  timeWidth + 76 <= box.maxWidth;
+              return Row(
+                children: [
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          myanmar ? weekday : weekday.toUpperCase(),
+                          style: TextStyle(
+                            color: _muted,
+                            fontSize: myanmar ? 12 : 10,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: myanmar ? 0 : 1.8,
                           ),
-                          const SizedBox(height: 4),
-                          FittedBox(
-                            fit: BoxFit.scaleDown,
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              time,
-                              maxLines: 1,
-                              softWrap: false,
-                              style: timeStyle,
-                            ),
+                        ),
+                        const SizedBox(height: 4),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            time,
+                            maxLines: 1,
+                            softWrap: false,
+                            style: timeStyle,
                           ),
-                          SizedBox(height: s.my ? 6 : 3),
-                          Text(
-                            date,
-                            style: const TextStyle(
-                              color: _muted,
-                              fontSize: 12,
-                              fontWeight: FontWeight.w500,
-                            ),
+                        ),
+                        SizedBox(height: myanmar ? 6 : 3),
+                        Text(
+                          date,
+                          style: const TextStyle(
+                            color: _muted,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
                           ),
-                        ],
-                      ),
+                        ),
+                      ],
                     ),
-                    if (buddy) ...[
-                      const SizedBox(width: 4),
-                      ExcludeSemantics(
-                        child: Transform.rotate(
-                          angle: -.075,
-                          child: const RepaintBoundary(
-                            child: CustomPaint(
-                              size: Size.square(72),
-                              painter: NxIconPainter(
-                                NxIconSpec(NxIconKind.generic),
-                              ),
+                  ),
+                  if (buddy) ...[
+                    const SizedBox(width: 4),
+                    ExcludeSemantics(
+                      child: Transform.rotate(
+                        angle: -.075,
+                        child: const RepaintBoundary(
+                          child: CustomPaint(
+                            size: Size.square(72),
+                            painter: NxIconPainter(
+                              NxIconSpec(NxIconKind.generic),
                             ),
                           ),
                         ),
                       ),
-                    ],
+                    ),
                   ],
-                );
-              },
-            ),
+                ],
+              );
+            },
           ),
         ),
       ),

@@ -41,6 +41,38 @@ const _homeContent = PageStorageKey<String>('primary-home-content');
 const _dockGestures = ValueKey('home-dock-gestures');
 
 void main() {
+  testWidgets('the selected icon pack is used on the first Home load', (
+    tester,
+  ) async {
+    addTearDown(() => nxIconPack.value = 'nx');
+    final platform = _FakeLauncherPlatform()
+      ..iconPack = 'naruto'
+      ..preferences = LauncherPreferences(
+        favorites: [_apps[0].id],
+        dock: [_apps[3].id],
+        configured: true,
+      );
+    await _mount(tester, platform);
+
+    NxIconPainter cameraPainter() => tester
+        .widgetList<CustomPaint>(
+          find.descendant(
+            of: _homeApp(0, _apps[0]),
+            matching: find.byType(CustomPaint),
+          ),
+        )
+        .map((widget) => widget.painter)
+        .whereType<NxIconPainter>()
+        .single;
+
+    expect(cameraPainter().pack, 'naruto');
+    expect(cameraPainter().artworkKind, 'camera');
+    platform.iconPack = 'mowmow';
+    platform.emit('iconPackChanged');
+    await tester.pumpAndSettle();
+    expect(cameraPainter().pack, 'mowmow');
+  });
+
   testWidgets('unlock reveal runs once and respects reduced motion', (
     tester,
   ) async {
@@ -1387,6 +1419,7 @@ class _FakeLauncherPlatform implements LauncherPlatform {
 
   final List<LauncherApp> apps;
   LauncherPreferences preferences = const LauncherPreferences(configured: true);
+  String iconPack = 'nx';
   final savedPreferences = <LauncherPreferences>[];
   final launched = <LauncherApp>[];
   int wifiSettingsRequests = 0;
@@ -1421,8 +1454,12 @@ class _FakeLauncherPlatform implements LauncherPlatform {
   }
 
   @override
-  Future<DeviceStatus> status() async =>
-      const DeviceStatus(battery: 100, wifi: true, isDefaultHome: true);
+  Future<DeviceStatus> status() async => DeviceStatus(
+    battery: 100,
+    wifi: true,
+    isDefaultHome: true,
+    iconPack: iconPack,
+  );
 
   @override
   Future<void> launch(LauncherApp app, {bool zoomed = false}) async =>

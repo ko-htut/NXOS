@@ -72,7 +72,14 @@ PACKS = {
     # pack id: (overlay package prefix, APK name prefix, kind prefix, adaptive-icon paper, enabled by default)
     "nx": ("dev.nx1.overlay.icons", "NXIcons", "", nxicons.PAPER, True),
     "mowmow": ("dev.nx1.overlay.iconpack.mowmow", "NXMowMow", "mow_", "#FFFFF3E6", False),
+    "naruto": ("dev.nx1.overlay.iconpack.naruto", "NXNaruto", "naruto_", "#FFFFF0D6", False),
+    "erosensi": ("dev.nx1.overlay.iconpack.erosensi", "NXErosensi", "erosensi_", "#FFFFF3EC", False),
+    "rouge": ("dev.nx1.overlay.iconpack.rouge", "NXRouge", "rouge_", "#FFF4E8F1", False),
+    "panda": ("dev.nx1.overlay.iconpack.panda", "NXPanda", "panda_", "#FFFFF5DF", False),
 }
+
+# Hidden by default on NX OS, but these packages still surface in Settings and choosers.
+HIDDEN_APP_KINDS = {"Gallery3D": "gallery", "WebViewShell": "browser", "Camera2": "camera"}
 
 
 def outputs():
@@ -87,6 +94,8 @@ def run(*cmd):
 
 def build(name, target, base_kind, resources, pack="nx"):
     prefix, apk_prefix, kind_prefix, paper, _on = PACKS[pack]
+    if pack in ("naruto", "erosensi", "rouge", "panda"):
+        base_kind = HIDDEN_APP_KINDS.get(name, base_kind)
     kind = kind_prefix + base_kind
     work = os.path.join(OUT, f"tmp-{pack}-{name}")
     shutil.rmtree(work, ignore_errors=True)

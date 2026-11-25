@@ -442,13 +442,15 @@ class MainActivity : FlutterActivity() {
             ?.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) ?: -1
         val connectivity = getSystemService(ConnectivityManager::class.java)
         val capabilities = connectivity?.activeNetwork?.let { connectivity.getNetworkCapabilities(it) }
+        val (iconPack, themeId) = activeTheme()
         return mapOf(
             "battery" to if (battery in 0..100) battery else -1,
             "wifi" to (capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true),
             "isDefaultHome" to isDefaultHome(),
             "darkWallpaperText" to wallpaperSupportsDarkText(),
-            "iconPack" to iconPack(),
-        ) + (themePalette()?.let { mapOf("palette" to it) } ?: emptyMap())
+            "iconPack" to iconPack,
+        ) + (themeId?.let { mapOf("themeId" to it) } ?: emptyMap()) +
+            (themePalette()?.let { mapOf("palette" to it) } ?: emptyMap())
     }
 
     /**
@@ -841,12 +843,16 @@ class MainActivity : FlutterActivity() {
         }
     }
 
-    /** The active NX icon pack from NX Themes ("nx" when NX Themes is missing). */
-    private fun iconPack(): String = runCatching {
-        contentResolver.query(NX_THEMES_STATE, null, null, null, null)?.use { c ->
-            if (c.moveToFirst()) c.getString(c.getColumnIndexOrThrow("iconPack")) else null
+    /** Read both values from the same provider row, including support for an older icon-only provider. */
+    private fun activeTheme(): Pair<String, String?> = runCatching {
+        contentResolver.query(NX_THEMES_STATE, null, null, null, null)?.use { cursor ->
+            if (!cursor.moveToFirst()) return@use null
+            val pack = cursor.getString(cursor.getColumnIndexOrThrow("iconPack")) ?: "nx"
+            val themeColumn = cursor.getColumnIndex("themeId")
+            val id = if (themeColumn >= 0) cursor.getString(themeColumn) else null
+            pack to id
         }
-    }.getOrNull() ?: "nx"
+    }.getOrNull() ?: ("nx" to null)
 
     override fun onDestroy() {
         runCatching { contentResolver.unregisterContentObserver(themesObserver) }

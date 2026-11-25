@@ -241,6 +241,7 @@ class DeviceStatus {
     this.darkWallpaperText = false,
     this.palette,
     this.iconPack = 'nx',
+    this.themeId,
   });
   final int battery;
   final bool wifi;
@@ -250,8 +251,9 @@ class DeviceStatus {
   /// Monet colours for non-NX themes (see nx_palette.dart); null keeps NX green.
   final List<Object?>? palette;
 
-  /// NX icon pack chosen in NX Themes: 'nx' or 'mowmow'.
+  /// Icon pack chosen in NX Themes. This can differ from the theme's own pack.
   final String iconPack;
+  final String? themeId;
   factory DeviceStatus.fromMap(Map<Object?, Object?> m) => DeviceStatus(
     battery: m['battery'] as int? ?? -1,
     wifi: m['wifi'] == true,
@@ -259,6 +261,7 @@ class DeviceStatus {
     darkWallpaperText: m['darkWallpaperText'] == true,
     palette: m['palette'] as List<Object?>?,
     iconPack: m['iconPack'] as String? ?? 'nx',
+    themeId: m['themeId'] as String?,
   );
 }
 

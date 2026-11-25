@@ -362,10 +362,12 @@ class _LauncherScreenState extends State<LauncherScreen>
         await widget.platform.savePreferences(prefs);
       }
       if (mounted) {
+        final status = results[2] as DeviceStatus;
+        nxIconPack.value = status.iconPack;
         setState(() {
           _apps = apps;
           _prefs = prefs;
-          _status = results[2] as DeviceStatus;
+          _status = status;
           _loading = false;
           _error = null;
         });

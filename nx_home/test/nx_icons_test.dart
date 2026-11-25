@@ -23,6 +23,15 @@ const _installedApps = <(String, String, NxIconKind)>[
   ('dev.nx1.themes', 'NX Themes', NxIconKind.themes),
 ];
 
+const _specialtyOverlayKinds = {
+  'com.android.inputmethod.latin': 'keyboard',
+  'com.android.wallpaper': 'wallpaper',
+  'com.android.wallpaper.livepicker': 'live_wallpaper',
+  'com.android.stk': 'sim',
+  'dev.nx1.home': 'mascot',
+  'dev.nx1.quickstep': 'mascot_lavender',
+};
+
 LauncherApp _app(String packageName, String label) => LauncherApp(
   id: '$packageName/.LauncherActivity',
   packageName: packageName,
@@ -30,19 +39,26 @@ LauncherApp _app(String packageName, String label) => LauncherApp(
 );
 
 void main() {
-  test('the Mow Mow pack paints every kind and repaints when the pack changes', () {
-    for (final kind in NxIconKind.values) {
-      final recorder = PictureRecorder();
-      NxIconPainter(NxIconSpec(kind), mow: true)
-          .paint(Canvas(recorder), const Size.square(64));
-      recorder.endRecording();
-    }
-    const spec = NxIconSpec(NxIconKind.phone);
-    expect(
-      const NxIconPainter(spec).shouldRepaint(const NxIconPainter(spec, mow: true)),
-      isTrue,
-    );
-  });
+  test(
+    'the Mow Mow pack paints every kind and repaints when the pack changes',
+    () {
+      for (final kind in NxIconKind.values) {
+        final recorder = PictureRecorder();
+        NxIconPainter(
+          NxIconSpec(kind),
+          pack: 'mowmow',
+        ).paint(Canvas(recorder), const Size.square(64));
+        recorder.endRecording();
+      }
+      const spec = NxIconSpec(NxIconKind.phone);
+      expect(
+        const NxIconPainter(
+          spec,
+        ).shouldRepaint(const NxIconPainter(spec, pack: 'mowmow')),
+        isTrue,
+      );
+    },
+  );
 
   test('a remote-control app does not borrow the phone icon', () {
     final remote = nxIconForApp(
@@ -88,15 +104,17 @@ void main() {
     },
   );
 
-  testWidgets('all app icons paint at menu, dock and home sizes', (
+  testWidgets('app icons switch packs at folder, menu, dock and home sizes', (
     tester,
   ) async {
+    addTearDown(() => nxIconPack.value = 'nx');
     final apps = [
       for (final (packageName, label, _) in _installedApps)
         _app(packageName, label),
-      _app('dev.unlisted.quasar', 'A new app'),
+      for (final package in _specialtyOverlayKinds.keys) _app(package, 'App'),
+      for (var i = 0; i < 8; i++) _app('dev.unlisted.test$i', 'A new app'),
     ];
-    const sizes = [32.0, 40.0, 42.0, 48.0];
+    const sizes = [16.0, 32.0, 40.0, 42.0, 48.0];
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -116,16 +134,40 @@ void main() {
     );
     await tester.pump();
 
-    for (final app in apps) {
-      for (final size in sizes) {
-        final icon = find.byKey(ValueKey('${app.packageName}-$size'));
-        expect(tester.getSize(icon), Size.square(size));
-        final paint = tester.widget<CustomPaint>(
-          find.descendant(of: icon, matching: find.byType(CustomPaint)),
-        );
-        expect((paint.painter! as NxIconPainter).spec, nxIconForApp(app));
+    for (final pack in [
+      'nx',
+      'naruto',
+      'erosensi',
+      'rouge',
+      'panda',
+      'mowmow',
+    ]) {
+      nxIconPack.value = pack;
+      await tester.pump();
+      final genericKinds = <String>{};
+      for (final app in apps) {
+        final spec = nxIconForApp(app);
+        final kind =
+            _specialtyOverlayKinds[app.packageName] ??
+            (spec.kind == NxIconKind.generic
+                ? 'generic_${spec.variant}'
+                : spec.kind.name);
+        if (kind.startsWith('generic_')) genericKinds.add(kind);
+        for (final size in sizes) {
+          final icon = find.byKey(ValueKey('${app.packageName}-$size'));
+          expect(tester.getSize(icon), Size.square(size));
+          final paint = tester.widget<CustomPaint>(
+            find.descendant(of: icon, matching: find.byType(CustomPaint)),
+          );
+          final painter = paint.painter! as NxIconPainter;
+          expect(painter.spec, spec);
+          expect(painter.pack, pack);
+          expect(painter.artworkKind, kind);
+          expect(painter.mow, pack == 'mowmow');
+        }
       }
+      expect(genericKinds, hasLength(6));
+      expect(tester.takeException(), isNull);
     }
-    expect(tester.takeException(), isNull);
   });
 }

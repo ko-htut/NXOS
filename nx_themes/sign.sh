@@ -6,7 +6,7 @@ cd "$(dirname "$0")"
 BT="${ANDROID_HOME:-$HOME/Library/Android/sdk}/build-tools/36.1.0"
 KEYS=../work/nx-systemui/aosp-development-signing
 IN=app/build/outputs/apk/release/app-release-unsigned.apk
-OUT=../outputs/NX-Themes.apk
+OUT=${1:-../outputs/NX-Themes.apk}
 "$BT/zipalign" -f -P 16 4 "$IN" build-aligned.apk
 "$BT/apksigner" sign --key "$KEYS/platform.pk8" --cert "$KEYS/platform.x509.pem" \
   --out "$OUT" build-aligned.apk

@@ -3,6 +3,7 @@ package dev.nx1.themes
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.content.Context
+import android.content.om.OverlayInfo
 import android.content.om.OverlayManager
 import android.database.Cursor
 import android.database.MatrixCursor
@@ -19,10 +20,21 @@ import android.os.UserHandle
 object IconPacks {
     const val NX = "nx"
     const val MOWMOW = "mowmow"
+    const val NARUTO = "naruto"
+    const val EROSENSI = "erosensi"
+    const val ROUGE = "rouge"
+    const val PANDA = "panda"
     const val KEEP = "keep"
-    val ALL = listOf(NX, MOWMOW)
+    val ALL = listOf(NX, MOWMOW, NARUTO, EROSENSI, ROUGE, PANDA)
 
-    private val PREFIX = mapOf(NX to "dev.nx1.overlay.icons", MOWMOW to "dev.nx1.overlay.iconpack.mowmow")
+    private val PREFIX = mapOf(
+        NX to "dev.nx1.overlay.icons",
+        MOWMOW to "dev.nx1.overlay.iconpack.mowmow",
+        NARUTO to "dev.nx1.overlay.iconpack.naruto",
+        EROSENSI to "dev.nx1.overlay.iconpack.erosensi",
+        ROUGE to "dev.nx1.overlay.iconpack.rouge",
+        PANDA to "dev.nx1.overlay.iconpack.panda",
+    )
 
     /** Short names of the pack RROs (same list as TARGETS in build_icon_overlays.py). */
     private val APPS = listOf("calculator", "calendar", "camera", "clock", "compass", "contacts", "dialer", "files",
@@ -34,34 +46,63 @@ object IconPacks {
 
     private fun prefs(c: Context) = c.createDeviceProtectedStorageContext().getSharedPreferences(PREFS, 0)
 
-    fun current(c: Context): String = prefs(c).getString(KEY, NX) ?: NX
+    fun current(c: Context): String = prefs(c).getString(KEY, NX)?.takeIf { it in ALL } ?: NX
 
     fun canSwitch(c: Context) = c.checkSelfPermission("android.permission.CHANGE_OVERLAY_PACKAGES") ==
         android.content.pm.PackageManager.PERMISSION_GRANTED
 
-    /** Returns how many apps switched; 0 without the permission (data install). */
-    fun apply(c: Context, pack: String): Int {
-        if (pack == KEEP || pack !in ALL) return 0
+    data class ApplyResult(val systemEnabled: Int, val systemTargets: Int)
+
+    /** Publishes the launcher selection and reports the system overlays confirmed active for it. */
+    @Synchronized
+    fun apply(c: Context, pack: String): ApplyResult {
+        val prefix = PREFIX[pack] ?: return ApplyResult(0, APPS.size)
+        val enabled = if (canSwitch(c)) enableSystemIcons(c, prefix) else 0
         prefs(c).edit().putString(KEY, pack).apply()
-        var switched = 0
-        if (canSwitch(c)) {
-            val om = c.getSystemService(OverlayManager::class.java)
-            val method = om.javaClass.getMethod("setEnabledExclusiveInCategory", String::class.java, UserHandle::class.java)
-            val user = Process.myUserHandle()
-            for (app in APPS) {
-                runCatching { method.invoke(om, "${PREFIX.getValue(pack)}.$app", user); switched++ }
-            }
-        }
         c.contentResolver.notifyChange(StateProvider.URI, null)
-        return switched
+        return ApplyResult(enabled, APPS.size)
     }
 
-    fun label(c: Context, pack: String) = c.getString(if (pack == MOWMOW) R.string.pack_mowmow else R.string.pack_nx)
+    private fun enableSystemIcons(c: Context, prefix: String): Int = runCatching {
+        val manager = c.getSystemService(OverlayManager::class.java)
+        val enable = manager.javaClass.getMethod("setEnabledExclusiveInCategory", String::class.java, UserHandle::class.java)
+        val info = manager.javaClass.getMethod("getOverlayInfo", String::class.java, UserHandle::class.java)
+        val isEnabled = OverlayInfo::class.java.getMethod("isEnabled")
+        val user = Process.myUserHandle()
+        APPS.count { app ->
+            val packageName = "$prefix.$app"
+            runCatching {
+                enable.invoke(manager, packageName, user)
+                val overlay = info.invoke(manager, packageName, user)
+                overlay != null && isEnabled.invoke(overlay) == true
+            }.getOrDefault(false)
+        }
+    }.getOrDefault(0)
+
+    fun label(c: Context, pack: String) = c.getString(when (pack) {
+        MOWMOW -> R.string.pack_mowmow
+        NARUTO -> R.string.pack_naruto
+        EROSENSI -> R.string.theme_erosensi
+        ROUGE -> R.string.theme_rouge
+        PANDA -> R.string.theme_panda
+        else -> R.string.pack_nx
+    })
 
     /** Preview drawables for a pack (dock order: phone, messages, camera, browser). */
-    fun previewIcons(pack: String) = if (pack == MOWMOW)
-        listOf(R.drawable.nx_icon_mow_phone, R.drawable.nx_icon_mow_messaging, R.drawable.nx_icon_mow_camera, R.drawable.nx_icon_mow_browser)
-    else listOf(R.drawable.nx_icon_phone, R.drawable.nx_icon_messaging, R.drawable.nx_icon_camera, R.drawable.nx_icon_browser)
+    fun previewIcons(pack: String) = when (pack) {
+        MOWMOW -> listOf(R.drawable.nx_icon_mow_phone, R.drawable.nx_icon_mow_messaging,
+            R.drawable.nx_icon_mow_camera, R.drawable.nx_icon_mow_browser)
+        NARUTO -> listOf(R.drawable.nx_icon_naruto_phone_fg, R.drawable.nx_icon_naruto_messaging_fg,
+            R.drawable.nx_icon_naruto_camera_fg, R.drawable.nx_icon_naruto_browser_fg)
+        EROSENSI -> listOf(R.drawable.nx_icon_erosensi_phone_fg, R.drawable.nx_icon_erosensi_messaging_fg,
+            R.drawable.nx_icon_erosensi_camera_fg, R.drawable.nx_icon_erosensi_browser_fg)
+        ROUGE -> listOf(R.drawable.nx_icon_rouge_phone_fg, R.drawable.nx_icon_rouge_messaging_fg,
+            R.drawable.nx_icon_rouge_camera_fg, R.drawable.nx_icon_rouge_browser_fg)
+        PANDA -> listOf(R.drawable.nx_icon_panda_phone_fg, R.drawable.nx_icon_panda_messaging_fg,
+            R.drawable.nx_icon_panda_camera_fg, R.drawable.nx_icon_panda_browser_fg)
+        else -> listOf(R.drawable.nx_icon_phone, R.drawable.nx_icon_messaging,
+            R.drawable.nx_icon_camera, R.drawable.nx_icon_browser)
+    }
 }
 
 /**

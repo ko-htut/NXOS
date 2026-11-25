@@ -400,6 +400,18 @@ def draw(kind):
     if kind.startswith("mow_"):
         import mowmow
         return mowmow.draw(kind[4:])
+    if kind.startswith("naruto_"):
+        import naruto
+        return naruto.draw(kind.removeprefix("naruto_"))
+    if kind.startswith("erosensi_"):
+        import erosensi
+        return erosensi.draw(kind.removeprefix("erosensi_"))
+    if kind.startswith("rouge_"):
+        import rouge
+        return rouge.draw(kind.removeprefix("rouge_"))
+    if kind.startswith("panda_"):
+        import panda
+        return panda.draw(kind.removeprefix("panda_"))
     c = Canvas()
     KINDS[kind](c)
     return c.out

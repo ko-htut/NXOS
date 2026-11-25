@@ -48,5 +48,41 @@
             </intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/nx_live_wallpaper" />
         </service>
+
+        <service android:name=".NarutoLiveWallpaper" android:exported="true"
+            android:label="@string/naruto_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/naruto_live_wallpaper" />
+        </service>
+
+        <service android:name=".ErosensiLiveWallpaper" android:exported="true"
+            android:label="@string/erosensi_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/erosensi_live_wallpaper" />
+        </service>
+
+        <service android:name=".RougeLiveWallpaper" android:exported="true"
+            android:label="@string/rouge_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/rouge_live_wallpaper" />
+        </service>
+
+        <service android:name=".PandaLiveWallpaper" android:exported="true"
+            android:label="@string/panda_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/panda_live_wallpaper" />
+        </service>
     </application>
 </manifest>

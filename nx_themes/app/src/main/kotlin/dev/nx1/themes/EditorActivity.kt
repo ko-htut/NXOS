@@ -103,14 +103,17 @@ class EditorActivity : NxPage() {
         }))
 
         section(getString(R.string.section_wallpaper))
-        list.addView(card(segments(getString(R.string.wallpaper_kind), listOf(getString(R.string.wp_hills),
-            getString(R.string.wp_mascot), getString(R.string.wp_mowmow), getString(R.string.wp_live), getString(R.string.wp_keep)),
-            NxThemeSpec.WALLPAPERS.indexOf(wallpaper), mint) { i -> wallpaper = NxThemeSpec.WALLPAPERS[i]; rerender() }))
+        val wallpaperOptions = listOf(R.string.wp_hills, R.string.wp_mascot, R.string.wp_mowmow,
+            R.string.theme_erosensi, R.string.theme_rouge, R.string.theme_panda, R.string.wp_live, R.string.wp_keep)
+            .map { getString(it) }
+        list.addView(card(optionRow(R.string.wallpaper_kind, wallpaperOptions, NxThemeSpec.WALLPAPERS.indexOf(wallpaper)) { i ->
+            wallpaper = NxThemeSpec.WALLPAPERS[i]; rerender()
+        }))
 
         section(getString(R.string.section_icons))
         val packs = listOf(IconPacks.KEEP) + IconPacks.ALL
-        list.addView(card(segments(getString(R.string.icons_title), listOf(getString(R.string.wp_keep)) +
-            IconPacks.ALL.map { IconPacks.label(this, it) }, packs.indexOf(iconPack), mint) { i ->
+        val packOptions = listOf(getString(R.string.wp_keep)) + IconPacks.ALL.map { IconPacks.label(this, it) }
+        list.addView(card(optionRow(R.string.icons_title, packOptions, packs.indexOf(iconPack)) { i ->
             iconPack = packs[i]; rerender()
         }))
 
@@ -209,9 +212,10 @@ class EditorActivity : NxPage() {
         if (!apply) { Toast.makeText(this, getString(R.string.saved, s.name), Toast.LENGTH_SHORT).show(); finish(); return }
         Toast.makeText(this, R.string.applying, Toast.LENGTH_SHORT).show()
         Thread {
-            val ok = runCatching { ThemeStore.apply(this, s) }.getOrDefault(false)
+            val message = runCatching { ThemeStore.apply(this, s).message(this, s.name) }
+                .getOrElse { getString(R.string.failed) }
             runOnUiThread {
-                Toast.makeText(this, if (ok) getString(R.string.applied, s.name) else getString(R.string.failed), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
                 finish()
             }
         }.start()

@@ -45,15 +45,20 @@ class MainActivity : NxPage() {
         section(getString(R.string.section_style))
         val styleIndex = NxThemeSpec.STYLES.indexOf(current.style)
         list.addView(card(segments(getString(R.string.style_title), styleLabels(), styleIndex, current.ink) { i ->
-            ThemeStore.setStyle(this, NxThemeSpec.STYLES[i]); render()
+            work { ThemeStore.setStyle(this, NxThemeSpec.STYLES[i]).message(this, current.name) }
         }))
 
         section(getString(R.string.section_icons))
         val pack = IconPacks.current(this)
-        list.addView(card(segments(getString(R.string.icons_title), IconPacks.ALL.map { IconPacks.label(this, it) },
-            IconPacks.ALL.indexOf(pack), current.ink) { i ->
+        list.addView(card(optionRow(R.string.icons_title, IconPacks.ALL.map { IconPacks.label(this, it) },
+            IconPacks.ALL.indexOf(pack)) { i ->
             val chosen = IconPacks.ALL[i]
-            work(getString(R.string.icons_done, IconPacks.label(this, chosen))) { IconPacks.apply(this, chosen); true }
+            work {
+                val result = IconPacks.apply(this, chosen)
+                val name = IconPacks.label(this, chosen)
+                if (result.systemEnabled == 0) getString(R.string.icons_home_selected, name)
+                else getString(R.string.icons_system_selected, name, result.systemEnabled, result.systemTargets)
+            }
         }, iconRow(pack)))
         if (!IconPacks.canSwitch(this)) list.addView(text(getString(R.string.icons_note), 13f, muted).apply {
             setPadding(dp(10), dp(8), dp(10), 0)
@@ -109,7 +114,7 @@ class MainActivity : NxPage() {
         }
         isClickable = true
         contentDescription = t.name
-        setOnClickListener { if (!selected) applyTheme(t) }
+        setOnClickListener { if (!selected || ThemeStore.illustratedPair(t.wallpaper) != null) applyTheme(t) }
         setOnLongClickListener {
             startActivity(Intent(this@MainActivity, EditorActivity::class.java).putExtra(EditorActivity.EXTRA_ID, t.id)
                 .putExtra(EditorActivity.EXTRA_COPY, t.builtIn))
@@ -149,18 +154,20 @@ class MainActivity : NxPage() {
         addView(text(getString(R.string.new_theme), 15f, ink, true).apply { gravity = Gravity.CENTER })
     }
 
-    private fun applyTheme(t: NxThemeSpec) = work(getString(R.string.applied, t.name)) { ThemeStore.apply(this, t) }
+    private fun applyTheme(t: NxThemeSpec) = work { ThemeStore.apply(this, t).message(this, t.name) }
 
-    /** Runs wallpaper rendering off the main thread, then refreshes the page. */
-    private fun work(done: String, job: () -> Boolean) {
+    private fun work(done: String, job: () -> Boolean) = work { if (job()) done else getString(R.string.failed) }
+
+    /** Runs theme updates off the main thread, then refreshes the page. */
+    private fun work(job: () -> String) {
         if (busy) return
         busy = true
         Toast.makeText(this, R.string.applying, Toast.LENGTH_SHORT).show()
         Thread {
-            val ok = runCatching(job).getOrDefault(false)
+            val message = runCatching(job).getOrElse { getString(R.string.failed) }
             runOnUiThread {
                 busy = false
-                Toast.makeText(this, if (ok) done else getString(R.string.failed), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
                 render()
             }
         }.start()

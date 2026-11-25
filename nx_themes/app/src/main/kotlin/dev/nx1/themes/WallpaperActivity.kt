@@ -3,6 +3,8 @@ package dev.nx1.themes
 import android.app.AlertDialog
 import android.app.WallpaperManager
 import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Path
@@ -11,22 +13,45 @@ import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
+import android.widget.FrameLayout
 import android.widget.GridLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.Toast
 
 /**
- * The NX wallpaper collection: NX default, the NX live wallpaper, and hills or mascot art in every theme's colours
- * (including your own themes). It also answers "Set wallpaper" (android.intent.action.SET_WALLPAPER), so the
- * system's wallpaper entry points offer the NX set first.
+ * The NX wallpaper collection: illustrated packs, NX default, live wallpapers, and hills or mascot art in
+ * each theme's colours. The system can also open this gallery through ACTION_SET_WALLPAPER.
  */
 class WallpaperActivity : NxPage() {
     private var art = 0  // 0 hills, 1 NX mascot, 2 Mow Mow
     private var busy = false
+    private val thumbnails = mutableMapOf<Int, Bitmap>()
+    private data class WallpaperImage(val drawable: Int, val title: Int)
 
     override fun render() {
         header(getString(R.string.wallpapers_title), getString(R.string.wallpapers_page_summary))
+
+        illustratedSection(R.string.theme_panda, ThemeStore.IllustratedPair.PANDA,
+            R.string.target_home, R.string.target_lock,
+            livePreviewRow(R.string.panda_live_name, R.string.panda_live_description) {
+                PandaLiveWallpaper.previewIntent(this)
+            })
+        illustratedSection(R.string.theme_rouge, ThemeStore.IllustratedPair.ROUGE,
+            R.string.target_home, R.string.target_lock,
+            livePreviewRow(R.string.rouge_live_name, R.string.rouge_live_description) {
+                RougeLiveWallpaper.previewIntent(this)
+            })
+        illustratedSection(R.string.theme_erosensi, ThemeStore.IllustratedPair.EROSENSI,
+            R.string.erosensi_home_name, R.string.erosensi_lock_name,
+            livePreviewRow(R.string.erosensi_live_name, R.string.erosensi_live_description) {
+                ErosensiLiveWallpaper.previewIntent(this)
+            })
+        illustratedSection(R.string.pack_naruto, ThemeStore.IllustratedPair.NARUTO,
+            R.string.naruto_home_name, R.string.naruto_lock_name,
+            livePreviewRow(R.string.naruto_live_name, R.string.naruto_live_description) {
+                NarutoLiveWallpaper.previewIntent(this)
+            })
 
         section(getString(R.string.section_live))
         list.addView(card(row(getString(R.string.live_title), getString(R.string.live_summary)) {
@@ -69,16 +94,88 @@ class WallpaperActivity : NxPage() {
         })
     }
 
+    private fun illustratedSection(title: Int, pair: ThemeStore.IllustratedPair, homeTitle: Int, lockTitle: Int,
+                                   live: View? = null) {
+        section(getString(title))
+        val tiles = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            setPadding(dp(12), dp(12), dp(12), dp(10))
+            listOf(WallpaperImage(pair.home, homeTitle), WallpaperImage(pair.lock, lockTitle)).forEach { art ->
+                addView(illustratedTile(art) { previewIllustrated(title, art, pair) },
+                    LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f).apply {
+                        marginStart = dp(4); marginEnd = dp(4)
+                    })
+            }
+        }
+        list.addView(if (live == null) card(tiles) else card(tiles, divider(), live))
+    }
+
+    private fun livePreviewRow(title: Int, description: Int, preview: () -> Intent) =
+        row(getString(title), getString(description)) {
+            runCatching { startActivity(preview()) }.onFailure {
+                Toast.makeText(this, R.string.live_preview_unavailable, Toast.LENGTH_SHORT).show()
+            }
+        }
+
+    private fun illustratedTile(art: WallpaperImage, onOpen: () -> Unit) = LinearLayout(this).apply {
+        val label = getString(art.title)
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_HORIZONTAL
+        setPadding(dp(4), dp(4), dp(4), dp(6))
+        background = selectable(false)
+        contentDescription = label
+        addView(ImageView(context).apply {
+            setImageBitmap(thumbnails.getOrPut(art.drawable) {
+                IllustratedWallpaperArt.load(context, art.drawable, sampleSize = 4)
+            })
+            scaleType = ImageView.ScaleType.FIT_CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(216)))
+        addView(text(label, 14f, ink, true).apply {
+            gravity = Gravity.CENTER
+            setPadding(0, dp(8), 0, 0)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        })
+        setOnClickListener { onOpen() }
+    }
+
+    private fun previewIllustrated(title: Int, art: WallpaperImage, pair: ThemeStore.IllustratedPair) {
+        val label = getString(art.title)
+        val imageHeight = minOf(dp(480), (resources.displayMetrics.heightPixels * .58f).toInt())
+        val preview = FrameLayout(this).apply {
+            setPadding(dp(16), dp(8), dp(16), dp(8))
+            addView(ImageView(context).apply {
+                setImageBitmap(IllustratedWallpaperArt.load(context, art.drawable, sampleSize = 2))
+                scaleType = ImageView.ScaleType.FIT_CENTER
+                contentDescription = label
+            }, FrameLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, imageHeight))
+        }
+        AlertDialog.Builder(this).setTitle(label).setView(preview)
+            .setNegativeButton(android.R.string.cancel, null)
+            .setPositiveButton(R.string.wallpaper_choose_target) { _, _ ->
+                chooseDestination(getString(title)) { flags ->
+                    work {
+                        val result = ThemeStore.applyStaticWallpapers(this, pair, flags)
+                        getString(result.message) to result.complete
+                    }
+                }
+            }.show()
+    }
+
+    private fun chooseTarget(label: String, set: (Int) -> Boolean) = chooseDestination(label) { flags ->
+        work(getString(R.string.wallpaper_done)) { set(flags) }
+    }
+
     /** Home, lock or both. */
-    private fun chooseTarget(label: String, set: (Int) -> Boolean) {
+    private fun chooseDestination(label: String, onChoose: (Int) -> Unit) {
         val options = arrayOf(getString(R.string.target_home), getString(R.string.target_lock), getString(R.string.target_both))
         AlertDialog.Builder(this).setTitle(label).setItems(options) { _, which ->
             val flags = when (which) {
                 0 -> WallpaperManager.FLAG_SYSTEM
                 1 -> WallpaperManager.FLAG_LOCK
-                else -> WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
+                else -> ThemeStore.HOME_AND_LOCK
             }
-            work(getString(R.string.wallpaper_done)) { set(flags) }
+            onChoose(flags)
         }.show()
     }
 
@@ -109,15 +206,19 @@ class WallpaperActivity : NxPage() {
         return true
     }
 
-    private fun work(done: String, job: () -> Boolean) {
+    private fun work(done: String, job: () -> Boolean) = work {
+        if (job()) done to true else getString(R.string.failed) to false
+    }
+
+    private fun work(job: () -> Pair<String, Boolean>) {
         if (busy) return
         busy = true
         Toast.makeText(this, R.string.applying, Toast.LENGTH_SHORT).show()
         Thread {
-            val ok = runCatching(job).getOrDefault(false)
+            val (message, ok) = runCatching(job).getOrElse { getString(R.string.failed) to false }
             runOnUiThread {
                 busy = false
-                Toast.makeText(this, if (ok) done else getString(R.string.failed), Toast.LENGTH_SHORT).show()
+                Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
                 if (ok && intent.action == android.content.Intent.ACTION_SET_WALLPAPER) finish()
             }
         }.start()

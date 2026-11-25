@@ -46,7 +46,10 @@ data class NxThemeSpec(
         const val WP_LIVE = "live"
         const val WP_KEEP = "keep"
         const val WP_MOWMOW = "mowmow"
-        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_LIVE, WP_KEEP)
+        const val WP_EROSENSI = "erosensi"
+        const val WP_ROUGE = "rouge"
+        const val WP_PANDA = "panda"
+        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_EROSENSI, WP_ROUGE, WP_PANDA, WP_LIVE, WP_KEEP)
 
         fun fromJson(o: JSONObject, builtIn: Boolean = false) = NxThemeSpec(
             id = o.optString("id").ifEmpty { "custom-" + System.currentTimeMillis() },
@@ -81,6 +84,7 @@ object ThemeStore {
     private const val KEY_APPLIED = "applied"
     const val MONET_KEY = "theme_customization_overlay_packages"
     const val ACTION_CHANGED = "dev.nx1.themes.CHANGED"
+    val HOME_AND_LOCK = WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
 
     /** The NX palettes (same seeds as NX OS 1.1/1.2, so the current Monet setting is recognised). */
     fun builtIns(c: Context) = listOf(
@@ -88,6 +92,12 @@ object ThemeStore {
         // Mow Mow: the peach tabby kitten's caramel, her wallpaper and her icon pack.
         NxThemeSpec("mowmow", c.getString(R.string.theme_mowmow), Color.parseColor("#C9824C"),
             wallpaper = NxThemeSpec.WP_MOWMOW, builtIn = true, iconPack = IconPacks.MOWMOW),
+        NxThemeSpec("erosensi", c.getString(R.string.theme_erosensi), Color.parseColor("#66518F"),
+            wallpaper = NxThemeSpec.WP_EROSENSI, builtIn = true, iconPack = IconPacks.EROSENSI),
+        NxThemeSpec("rouge", c.getString(R.string.theme_rouge), Color.parseColor("#8B315A"),
+            wallpaper = NxThemeSpec.WP_ROUGE, builtIn = true, iconPack = IconPacks.ROUGE),
+        NxThemeSpec("panda", c.getString(R.string.theme_panda), Color.parseColor("#346D59"),
+            wallpaper = NxThemeSpec.WP_PANDA, builtIn = true, iconPack = IconPacks.PANDA),
         NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX),
@@ -141,8 +151,53 @@ object ThemeStore {
 
     fun isDark(c: Context) = c.getSystemService(UiModeManager::class.java).nightMode == UiModeManager.MODE_NIGHT_YES
 
+    enum class IllustratedPair(val home: Int, val lock: Int) {
+        EROSENSI(R.drawable.nx_erosensi_home, R.drawable.nx_erosensi_lock),
+        NARUTO(R.drawable.nx_naruto_home, R.drawable.nx_naruto_lock),
+        ROUGE(R.drawable.nx_rouge_home, R.drawable.nx_rouge_lock),
+        PANDA(R.drawable.nx_panda_home, R.drawable.nx_panda_lock),
+    }
+
+    fun illustratedPair(kind: String): IllustratedPair? = when (kind) {
+        NxThemeSpec.WP_EROSENSI -> IllustratedPair.EROSENSI
+        NxThemeSpec.WP_ROUGE -> IllustratedPair.ROUGE
+        NxThemeSpec.WP_PANDA -> IllustratedPair.PANDA
+        else -> null
+    }
+
+    data class WallpaperResult(val requested: Int, val applied: Int) {
+        val complete: Boolean get() = requested != 0 && requested == applied
+
+        val message: Int get() = when {
+            complete -> R.string.wallpaper_done
+            applied == WallpaperManager.FLAG_SYSTEM -> R.string.wallpaper_home_only
+            applied == WallpaperManager.FLAG_LOCK -> R.string.wallpaper_lock_only
+            else -> R.string.wallpaper_failed
+        }
+    }
+
+    data class ApplyResult(
+        val localComplete: Boolean,
+        val illustratedWallpaper: WallpaperResult?,
+        val icons: IconPacks.ApplyResult?,
+    ) {
+        fun message(c: Context, name: String): String {
+            if (!localComplete) {
+                if (illustratedWallpaper?.complete == false) {
+                    return c.getString(R.string.theme_wallpaper_partial, name, c.getString(illustratedWallpaper.message))
+                }
+                return c.getString(R.string.theme_partial, name)
+            }
+            if (icons != null && icons.systemEnabled < icons.systemTargets) {
+                return c.getString(R.string.theme_icons_partial, name, icons.systemEnabled, icons.systemTargets)
+            }
+            return c.getString(R.string.applied, name)
+        }
+    }
+
     /** Colours (Monet), style, appearance and wallpaper. Wallpaper work runs on the caller's thread. */
-    fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true): Boolean {
+    @Synchronized
+    fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true): ApplyResult {
         val json = monet(c)
         listOf("android.theme.customization.color_source", "android.theme.customization.system_palette",
             "android.theme.customization.accent_color", "android.theme.customization.color_index").forEach { json.remove(it) }
@@ -156,14 +211,19 @@ object ThemeStore {
         }
         json.put("android.theme.customization.theme_style", spec.style)
         json.put("_applied_timestamp", System.currentTimeMillis())
-        val ok = runCatching { Settings.Secure.putString(c.contentResolver, MONET_KEY, json.toString()) }.isSuccess
-        spec.dark?.let { setDark(c, it) }
-        prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
-        if (wallpaper) applyWallpaper(c, spec, spec.wallpaper)
-        if (wallpaper) IconPacks.apply(c, spec.iconPack)
+        val paletteOk = runCatching {
+            Settings.Secure.putString(c.contentResolver, MONET_KEY, json.toString())
+        }.getOrDefault(false)
+        val appearanceOk = spec.dark?.let { setDark(c, it) } ?: true
+        val illustrated = if (wallpaper) illustratedPair(spec.wallpaper)?.let {
+            applyStaticWallpapers(c, it, HOME_AND_LOCK)
+        } else null
+        val wallpaperOk = !wallpaper || (illustrated?.complete ?: applyWallpaper(c, spec, spec.wallpaper))
+        if (paletteOk) prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
+        val icons = if (wallpaper && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
-        return ok
+        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, icons)
     }
 
     fun setStyle(c: Context, style: String) = apply(c, current(c).copy(style = style), wallpaper = false)
@@ -173,8 +233,27 @@ object ThemeStore {
             .setNightMode(if (on) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO)
     }.isSuccess
 
-    /** Home and lock follow the theme: hills or mascot art for both, or the NX live wallpaper. */
+    /** Updates and verifies each requested destination independently. */
+    fun applyStaticWallpapers(c: Context, art: IllustratedPair, flags: Int): WallpaperResult {
+        val wm = WallpaperManager.getInstance(c)
+        val requested = flags and HOME_AND_LOCK
+        var applied = 0
+        fun set(drawable: Int, target: Int) {
+            if (requested and target == 0) return
+            val active = runCatching {
+                val id = c.resources.openRawResource(drawable).use { wm.setStream(it, null, true, target) }
+                id > 0 && wm.getWallpaperId(target) == id
+            }.getOrDefault(false)
+            if (active) applied = applied or target
+        }
+        set(art.home, WallpaperManager.FLAG_SYSTEM)
+        set(art.lock, WallpaperManager.FLAG_LOCK)
+        return WallpaperResult(requested, applied)
+    }
+
+    /** Home and lock follow the theme's existing gallery art or wallpaper service. */
     fun applyWallpaper(c: Context, spec: NxThemeSpec, kind: String): Boolean = runCatching {
+        illustratedPair(kind)?.let { return applyStaticWallpapers(c, it, HOME_AND_LOCK).complete }
         val wm = WallpaperManager.getInstance(c)
         val m = c.resources.displayMetrics
         val w = minOf(m.widthPixels, m.heightPixels)

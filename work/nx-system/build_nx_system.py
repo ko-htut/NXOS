@@ -55,7 +55,8 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
     # 1.2: drawer motion, home backdrop, double-tap Home to lock; NX icons for every drawer app (0.18.2).
-    "nx_home": ROOT / "outputs/NX-Home-0.18.5-arm64.apk",
+    # Use the release lineage from nx_home/tool/sign_release.sh for in-place updates.
+    "nx_home": ROOT / "outputs/NX-Home-0.18.9-release-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
@@ -88,7 +89,7 @@ INPUTS = {
     # 1.2: NX Themes (custom themes, NX wallpapers for home + lock, live wallpaper, SET_WALLPAPER).
     # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
     # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
-    "nx_themes": ROOT / "outputs/NX-Themes.apk",
+    "nx_themes": ROOT / "outputs/NX-Themes-1.7.apk",
     # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
     # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
     # re-signed with the platform key it already used.
@@ -100,7 +101,7 @@ INPUTS = {
 # targets use other keys, and RROs installed as data must share the target's certificate.
 sys.path.insert(0, str(HERE.parent / "nx-home-icons"))
 from build_icon_overlays import outputs as _icon_outputs  # noqa: E402
-# (overlay package, APK name, enabled by default): NX pack on, Mow Mow pack off until NX Themes switches packs.
+# (overlay package, APK name, enabled by default): only NX Pastel is on in a fresh image.
 ICON_RROS = _icon_outputs()
 for _pkg, _apk, _on in ICON_RROS:
     INPUTS[f"rro_{_apk[:-4]}"] = HERE.parent / f"nx-home-icons/out/{_apk}"

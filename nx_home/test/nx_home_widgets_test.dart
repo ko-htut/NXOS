@@ -3,12 +3,49 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nx_home/launcher_platform.dart';
 import 'package:nx_home/nx_home_widgets.dart';
+import 'package:nx_home/nx_paper_note_clock.dart';
 
 const _clock = ValueKey('nx-clock-widget');
 const _wifi = ValueKey('nx-wifi-widget');
 const _battery = ValueKey('nx-battery-widget');
 
 void main() {
+  testWidgets('the paper-note clock follows the theme and keeps its action', (
+    tester,
+  ) async {
+    _configureView(tester, textScale: 1.5);
+    final semantics = tester.ensureSemantics();
+    var clockTaps = 0;
+    final now = DateTime(2026, 11, 25, 18, 40);
+    try {
+      await _show(
+        tester,
+        now: now,
+        status: DeviceStatus.fromMap({'themeId': 'erosensi', 'iconPack': 'nx'}),
+        onClockTap: () => clockTaps++,
+      );
+      expect(find.byType(NxPaperNoteClock), findsOneWidget);
+      expect(
+        tester.getSemantics(find.byKey(_clock)).label,
+        'Wednesday, 25 November, 18:40',
+      );
+      _expectTimeFits(tester, '18:40');
+      await tester.tap(find.text('18:40'));
+      expect(clockTaps, 1);
+
+      await _show(
+        tester,
+        now: now.add(const Duration(minutes: 1)),
+        status: const DeviceStatus(themeId: 'nx', iconPack: 'erosensi'),
+      );
+      expect(find.byType(NxPaperNoteClock), findsNothing);
+      expect(find.text('18:41'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    } finally {
+      semantics.dispose();
+    }
+  });
+
   testWidgets('time, date and status update without treating unknown as zero', (
     tester,
   ) async {

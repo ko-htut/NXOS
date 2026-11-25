@@ -1,8 +1,10 @@
 package dev.nx1.themes
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -39,8 +41,6 @@ abstract class NxPage : Activity() {
         window.setDecorFitsSystemWindows(false)
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
-        val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(light, light)
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), dp(32)) }
         setContentView(ScrollView(this).apply {
             setBackgroundColor(paper); isVerticalScrollBarEnabled = false; addView(list)
@@ -49,6 +49,8 @@ abstract class NxPage : Activity() {
                 v.setPadding(0, bars.top, 0, bars.bottom); insets
             }
         })
+        val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
+        window.insetsController?.setSystemBarsAppearance(light, light)
     }
 
     override fun onResume() { super.onResume(); render() }
@@ -100,6 +102,17 @@ abstract class NxPage : Activity() {
         addView(text("›", 22f, muted).apply { setPadding(dp(8), 0, 0, 0) })
     }
 
+    protected fun optionRow(title: Int, options: List<String>, selected: Int, onPick: (Int) -> Unit) =
+        row(getString(title), options.getOrNull(selected)) {
+            AlertDialog.Builder(this).setTitle(title)
+                .setSingleChoiceItems(options.toTypedArray(), selected) { dialog, which ->
+                    dialog.dismiss()
+                    onPick(which)
+                }
+                .setNegativeButton(android.R.string.cancel, null)
+                .show()
+        }
+
     /** A titled segmented control; [selected] may be -1 (none). */
     protected fun segments(title: String, options: List<String>, selected: Int, accent: Int = mint, onPick: (Int) -> Unit) =
         LinearLayout(this).apply {
@@ -142,7 +155,7 @@ abstract class NxPage : Activity() {
 
 /**
  * A small phone showing a theme: its wallpaper art, the clock, a quick-settings pill in the accent, and a dock of
- * NX icons. Drawn directly (no bitmaps), so the editor can redraw it on every slider move.
+ * NX icons. Illustrated backdrops are sampled and cached for the editor.
  */
 class ThemePreview(context: Context) : View(context) {
     var spec: NxThemeSpec? = null
@@ -151,6 +164,8 @@ class ThemePreview(context: Context) : View(context) {
         set(value) { field = value; invalidate() }
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val backdropPaint = Paint(Paint.FILTER_BITMAP_FLAG)
+    private val backdrops = mutableMapOf<ThemeStore.IllustratedPair, Bitmap>()
     private val packIcons = IconPacks.ALL.associateWith { pack -> IconPacks.previewIcons(pack).map { context.getDrawable(it)!! } }
 
     override fun onMeasure(w: Int, h: Int) {
@@ -176,10 +191,18 @@ class ThemePreview(context: Context) : View(context) {
             else -> WallpaperArt.Kind.HOME_HILLS
         }
         val icons = packIcons.getValue(if (s.iconPack in IconPacks.ALL) s.iconPack else IconPacks.current(context))
-        WallpaperArt.draw(context, cv, s, pw, ph, kind)
+        val illustrated = ThemeStore.illustratedPair(s.wallpaper)
+        if (illustrated != null) {
+            val bitmap = backdrops.getOrPut(illustrated) {
+                IllustratedWallpaperArt.load(context, illustrated.home, sampleSize = 4)
+            }
+            IllustratedWallpaperArt.draw(cv, bitmap, pw, ph, backdropPaint)
+        } else {
+            WallpaperArt.draw(context, cv, s, pw, ph, kind)
+        }
         if (dark) { p.color = Color.argb(110, 10, 20, 14); cv.drawRect(0f, 0f, pw, ph, p) }
         // Clock.
-        p.color = if (dark) Color.WHITE else Color.parseColor("#18251E")
+        p.color = if (dark || illustrated == ThemeStore.IllustratedPair.ROUGE) Color.WHITE else Color.parseColor("#18251E")
         p.textSize = 30 * d; p.typeface = Typeface.DEFAULT_BOLD
         cv.drawText("12:30", 14 * d, 52 * d, p)
         // Quick-settings pill in the accent.
