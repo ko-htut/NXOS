@@ -160,4 +160,10 @@
     <string name="preview_lock">Lock screen</string>
     <string name="preview_icons">Icons</string>
     <string name="preview_font">Font</string>
+    <string name="store_tagline">Wallpaper, icons, colours and font in one tap</string>
+    <string name="store_see_all">See all</string>
+    <string name="store_in_use">In use</string>
+    <string name="store_has_wallpaper_short">Wallpaper</string>
+    <string name="detail_includes">Wallpaper for home and lock · %1$s icons · %2$s font</string>
+    <string name="store_summary_line">Wallpaper · icons · %1$s font</string>
 </resources>

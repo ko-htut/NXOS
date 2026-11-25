@@ -89,8 +89,8 @@ INPUTS = {
     # 1.2: NX Themes (custom themes, NX wallpapers for home + lock, live wallpaper, SET_WALLPAPER).
     # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
     # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
-    # 1.9: Theme Store with tabs, pack pages (choose parts) and Restore previous look.
-    "nx_themes": ROOT / "outputs/NX-Themes-1.9.apk",
+    # 2.0: Theme Store redesign (banner carousel, art thumbnails, bottom nav, pack pages with sticky Apply).
+    "nx_themes": ROOT / "outputs/NX-Themes-2.0.apk",
     # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
     # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
     # re-signed with the platform key it already used.

@@ -2,6 +2,10 @@ R_DEF: Internal format may change without notice
 local
 color nx_icon_paper
 drawable ic_nx_back
+drawable ic_tab_fonts
+drawable ic_tab_icons
+drawable ic_tab_mine
+drawable ic_tab_themes
 drawable nx_default_wallpaper
 drawable nx_erosensi_home
 drawable nx_erosensi_lock
@@ -64,6 +68,7 @@ string copy_of
 string delete
 string detail_apply_selected
 string detail_choose
+string detail_includes
 string detail_parts
 string detail_summary
 string detail_swipe
@@ -154,11 +159,16 @@ string store_has_colours
 string store_has_font
 string store_has_icons
 string store_has_wallpaper
+string store_has_wallpaper_short
+string store_in_use
 string store_make
 string store_make_summary
 string store_more
 string store_packs
+string store_see_all
 string store_summary
+string store_summary_line
+string store_tagline
 string store_title
 string store_your_packs
 string style_calm

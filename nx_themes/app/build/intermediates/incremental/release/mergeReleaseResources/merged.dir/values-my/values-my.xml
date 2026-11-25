@@ -14,6 +14,7 @@
     <string name="delete">Theme ဖျက်ရန်</string>
     <string name="detail_apply_selected">ရွေးထားတာတွေကို Apply လုပ်ရန်</string>
     <string name="detail_choose">အနည်းဆုံး တစ်ခု ရွေးပါ</string>
+    <string name="detail_includes">Home နဲ့ lock နောက်ခံပုံ · %1$s icon · %2$s font</string>
     <string name="detail_parts">Apply လုပ်မယ့် အပိုင်းများ</string>
     <string name="detail_summary">Preview တွေကို ဘေးတိုက် ဆွဲကြည့်ပြီး apply လုပ်မယ့် အပိုင်းတွေ ရွေးကာ Apply ကို နှိပ်ပါ။</string>
     <string name="detail_swipe">← Lock screen၊ icon နဲ့ font ကြည့်ရန် ဘေးတိုက် ဆွဲပါ →</string>
@@ -104,11 +105,16 @@
     <string name="store_has_font">Font</string>
     <string name="store_has_icons">Icon</string>
     <string name="store_has_wallpaper">Home နဲ့ lock နောက်ခံပုံ</string>
+    <string name="store_has_wallpaper_short">နောက်ခံပုံ</string>
+    <string name="store_in_use">သုံးနေသည်</string>
     <string name="store_make">ကိုယ်ပိုင် pack ဖန်တီးရန်</string>
     <string name="store_make_summary">အရောင်၊ နောက်ခံပုံ၊ icon pack နဲ့ font ကို ရွေးပါ</string>
     <string name="store_more">နောက်ထပ်</string>
     <string name="store_packs">Theme pack များ</string>
+    <string name="store_see_all">အားလုံးကြည့်ရန်</string>
     <string name="store_summary">Theme pack တစ်ခုကို ရွေးရင် အရောင်၊ home နဲ့ lock နောက်ခံပုံ၊ icon နဲ့ font အားလုံး တစ်ပြိုင်နက် ပြောင်းပါတယ်။</string>
+    <string name="store_summary_line">နောက်ခံပုံ · icon · %1$s font</string>
+    <string name="store_tagline">နောက်ခံပုံ၊ icon၊ အရောင်နဲ့ font ကို တစ်ချက်တည်းနဲ့</string>
     <string name="store_title">Theme Store</string>
     <string name="store_your_packs">ကိုယ်ပိုင် pack များ</string>
     <string name="style_calm">တည်ငြိမ်</string>
