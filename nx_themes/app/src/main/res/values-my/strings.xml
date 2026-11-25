@@ -202,5 +202,7 @@
     <string name="pack_import_failed">ဒီ pack ကို ထည့်လို့ မရပါ: %1$s</string>
     <string name="pack_remove">Pack ကို ဖယ်ရန်</string>
     <string name="pack_remove_confirm">%1$s ကို ဖုန်းကနေ ဖယ်မလား? တခြား theme မ apply မချင်း အခု ပုံစံ ဆက်ရှိနေပါမယ်။</string>
+    <string name="pack_live_name">NX theme pack (live)</string>
+    <string name="pack_live_description">Apply လုပ်ထားတဲ့ theme pack ရဲ့ home နောက်ခံပုံနဲ့ လှုပ်ရှားတဲ့ effect များ</string>
     <string name="pack_removed">%1$s ကို ဖယ်ပြီးပါပြီ</string>
 </resources>

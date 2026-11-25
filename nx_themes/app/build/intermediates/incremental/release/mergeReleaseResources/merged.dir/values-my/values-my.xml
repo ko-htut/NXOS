@@ -71,6 +71,8 @@
     <string name="pack_import">Theme pack ဖိုင် ထည့်ရန်</string>
     <string name="pack_import_failed">ဒီ pack ကို ထည့်လို့ မရပါ: %1$s</string>
     <string name="pack_imported">%1$s ကို ထည့်ပြီးပါပြီ</string>
+    <string name="pack_live_description">Apply လုပ်ထားတဲ့ theme pack ရဲ့ home နောက်ခံပုံနဲ့ လှုပ်ရှားတဲ့ effect များ</string>
+    <string name="pack_live_name">NX theme pack (live)</string>
     <string name="pack_mowmow">Mow Mow</string>
     <string name="pack_naruto">Naruto</string>
     <string name="pack_nx">NX</string>

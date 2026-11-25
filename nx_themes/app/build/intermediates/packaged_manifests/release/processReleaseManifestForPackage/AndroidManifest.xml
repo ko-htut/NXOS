@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="dev.nx1.themes"
-    android:versionCode="22"
-    android:versionName="2.9" >
+    android:versionCode="23"
+    android:versionName="2.10" >
 
     <uses-sdk
         android:minSdkVersion="36"
@@ -184,6 +184,20 @@
             <meta-data
                 android:name="android.service.wallpaper"
                 android:resource="@xml/bagan_live_wallpaper" />
+        </service>
+        <!-- One live wallpaper for every .nxtheme pack with wallpaper/live.json (PackLiveWallpaper). -->
+        <service
+            android:name="dev.nx1.themes.PackLiveWallpaper"
+            android:exported="true"
+            android:label="@string/pack_live_name"
+            android:permission="android.permission.BIND_WALLPAPER" >
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/pack_live_wallpaper" />
         </service>
         <!-- .nxtheme theme packs: open from Files, share, or the store's picker (DataPacks). -->
         <activity

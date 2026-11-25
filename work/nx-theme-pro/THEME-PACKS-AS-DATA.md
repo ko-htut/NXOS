@@ -200,6 +200,31 @@ Plan အဆင့် 4 ပါ။ NX Home ကို **တစ်ကြိမ်ပ
 | Restore | ✅ erosensi painted icon၊ ringtone ၃ ခု၊ cache ပြန်ရ၊ `homeIcons=NULL` |
 | Flutter | ✅ analyze ပြဿနာ မရှိ၊ test 64 ခု pass (pack icon test အသစ် ပါ) |
 
+## Live wallpaper engine (format v1.2, NX Themes 2.10, 2026-11-25)
+
+Plan အဆင့် 5 ပါ။ Built-in pack တွေမှာ live wallpaper class တစ်ခုစီ ရှိပေမဲ့ data pack တွေအတွက် **engine တစ်ခုတည်း**
+(`PackLiveWallpaper`) ကို `wallpaper/live.json` နဲ့ ထိန်းပါတယ်။ Code မပါဘဲ live wallpaper ပါတဲ့ pack ထည့်လို့ ရပါပြီ။
+
+- `live.json`: `{"effects":[{type, shape, count, area[l,t,r,b], color, alpha, size, period}, …]}`
+  - type: `twinkle` (နေရာမှာ မှိတ်တုတ်)၊ `drift` (ဘယ်→ညာ ဖြတ်)၊ `fall` / `rise` (ယိမ်းပြီး ကျ/တက်)၊ `rain`
+  - shape: `star`, `dot`, `petal`, `bird`
+  - Effect ၈ ခု၊ particle ၁၂၀ အထိ။ မသိတဲ့ type ကို ကျော်လို့ pack အသစ်ကို version ဟောင်းကလည်း ဆွဲနိုင်ပါတယ်။
+- Apply: lock က `lock.webp` (static)၊ home က `PackLiveWallpaper` (`SET_WALLPAPER_COMPONENT` ရှိရင်)၊ မရှိရင် `home.webp`။
+  Engine က ပြတိုင်း `livePack` နဲ့ stamp ကို စစ်ပြီး pack ပြောင်းရင် ပြန်ဖတ်ပါတယ်။
+- `make_nxtheme.py --live live.json` ဒါမှမဟုတ် `--live-preset sea|sakura|night|rain`။
+
+| စမ်းတာ | ရလဒ် |
+|---|---|
+| Sea Lab (`--live-preset sea`) apply | ✅ Home `mBindSource=SET_LIVE` `PackLiveWallpaper`၊ Lock `SET_STATIC` |
+| လှုပ်ရှားမှု | ✅ ၁.၅ စက္ကန့်ခြား screenshot ၂ ပုံ ကွာ (YMAX 117)၊ ပင်လယ်ပေါ် ကြယ်အလင်း နေရာပြောင်း |
+| Restore | ✅ Home/Lock နှစ်ခုလုံး static erosensi ပြန်ဖြစ်၊ icon၊ ringtone၊ cache ပြန်ရ |
+| Crash | ✅ မရှိ |
+
+**System icon (FRRO) ဆက်လေ့လာချက်:** Target app တော်တော်များများရဲ့ launcher icon က adaptive layer မပါတဲ့ PNG ပါ
+(Calculator, Clock, Dialer: `mipmap-*/…png`; Settings ကပဲ XML)။ FRRO က resource တစ်ခုကို PNG ဖိုင်နဲ့ပဲ အစားထိုးနိုင်လို့ system က
+legacy icon အဖြစ် အဝိုင်းထဲ သေးသေးလေး ထည့်ပါတယ်။ ဒါကြောင့် system icon ကို အပြည့် ဖြစ်အောင်လုပ်ဖို့ library RRO (image ထဲ) ဒါမှမဟုတ်
+pack APK (RRO ပုံစံ) လမ်းပဲ ကျန်ပါတယ်။ Data pack တွေက `iconPack` library ကို ဆက်သုံးပါမယ်။
+
 ## လုံခြုံရေး
 
 - Pack ထဲမှာ **code မပါရပါ**။ Manifest၊ ပုံနဲ့ ogg ပဲ ပါရပါမယ်။ Zip ကို ဖြည်တဲ့အခါ path traversal ကို ပိတ်ပြီး အရွယ်အစား ကန့်သတ်ပါမယ်။ ပုံ decode လုပ်လို့ မရရင် ငြင်းပါမယ်။

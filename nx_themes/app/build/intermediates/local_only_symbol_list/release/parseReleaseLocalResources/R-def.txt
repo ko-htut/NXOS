@@ -171,6 +171,8 @@ string new_theme
 string pack_import
 string pack_import_failed
 string pack_imported
+string pack_live_description
+string pack_live_name
 string pack_mowmow
 string pack_naruto
 string pack_nx
@@ -308,5 +310,6 @@ xml erosensi_live_wallpaper
 xml luffy_live_wallpaper
 xml naruto_live_wallpaper
 xml nx_live_wallpaper
+xml pack_live_wallpaper
 xml panda_live_wallpaper
 xml rouge_live_wallpaper

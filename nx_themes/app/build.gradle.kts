@@ -14,8 +14,8 @@ android {
         applicationId = "dev.nx1.themes"
         minSdk = 36
         targetSdk = 36
-        versionCode = 22
-        versionName = "2.9"
+        versionCode = 23
+        versionName = "2.10"
     }
 
     buildTypes {

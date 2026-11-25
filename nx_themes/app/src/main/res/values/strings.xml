@@ -202,5 +202,7 @@
     <string name="pack_import_failed">Couldn\'t add this pack: %1$s</string>
     <string name="pack_remove">Remove pack</string>
     <string name="pack_remove_confirm">Remove %1$s from this phone? The current look stays until you apply another one.</string>
+    <string name="pack_live_name">NX theme pack (live)</string>
+    <string name="pack_live_description">The home wallpaper of the theme pack you applied, with its moving effects.</string>
     <string name="pack_removed">%1$s removed</string>
 </resources>

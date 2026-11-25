@@ -30,6 +30,7 @@ import java.util.zip.ZipInputStream
  *   banner.webp           store banner, 1080 x 675 (required, white paper rule N6)
  *   wallpaper/home.webp   home wallpaper (required)
  *   wallpaper/lock.webp   lock wallpaper (required)
+ *   wallpaper/live.json   effects over home.webp (optional, v1.2): home becomes PackLiveWallpaper (see there)
  *   sounds/ring.ogg, sounds/notify.ogg, sounds/alarm.ogg   (optional; imported into MediaStore, see ImportedSounds)
  *   icons/<kind>.png      NX Home icons (optional, v1.1): square PNGs, one per ICON_KINDS entry; kinds a pack leaves out
  *                         fall back to its iconPack library. NX Home reads them through StateProvider.
@@ -59,7 +60,7 @@ object DataPacks {
 
     private val FILES = mapOf(
         "manifest.json" to 64L * 1024, "banner.webp" to MAX_IMAGE,
-        "wallpaper/home.webp" to MAX_IMAGE, "wallpaper/lock.webp" to MAX_IMAGE,
+        "wallpaper/home.webp" to MAX_IMAGE, "wallpaper/lock.webp" to MAX_IMAGE, "wallpaper/live.json" to 32L * 1024,
         "sounds/ring.ogg" to MAX_SOUND, "sounds/notify.ogg" to MAX_SOUND, "sounds/alarm.ogg" to MAX_SOUND,
     ) + ICON_KINDS.associate { "icons/$it.png" to MAX_ICON }
     private val SOUNDS = mapOf(SoundPacks.Kind.RINGTONE to "sounds/ring.ogg",
@@ -156,17 +157,37 @@ object DataPacks {
 
     // -- Applying -----------------------------------------------------------------------------------------------------
 
+    fun liveJson(c: Context, themeId: String): String? =
+        file(c, themeId, "wallpaper/live.json").takeIf { it.exists() }?.readText()
+
+    fun hasLive(c: Context, themeId: String) = isData(themeId) && file(c, themeId, "wallpaper/live.json").exists()
+
+    private const val KEY_LIVE = "live_pack"
+    private fun prefs(c: Context) = c.createDeviceProtectedStorageContext().getSharedPreferences("nx_data_packs", 0)
+
+    /** The pack PackLiveWallpaper shows. */
+    fun livePack(c: Context): String? = prefs(c).getString(KEY_LIVE, null)?.takeIf { hasLive(c, it) }
+
+    /**
+     * Lock: the pack's lock image. Home: its live wallpaper when the pack has live.json and NX Themes may set a
+     * wallpaper component (system image copy), else its home image.
+     */
     fun applyWallpapers(c: Context, themeId: String): ThemeStore.WallpaperResult {
         val wm = WallpaperManager.getInstance(c)
-        var applied = 0
-        listOf("wallpaper/home.webp" to WallpaperManager.FLAG_SYSTEM, "wallpaper/lock.webp" to WallpaperManager.FLAG_LOCK).forEach { (name, flag) ->
-            val ok = runCatching {
-                val id = file(c, themeId, name).inputStream().use { wm.setStream(it, null, true, flag) }
-                id > 0 && wm.getWallpaperId(flag) == id
-            }.getOrDefault(false)
-            if (ok) applied = applied or flag
-        }
-        return ThemeStore.WallpaperResult(ThemeStore.HOME_AND_LOCK, applied)
+        fun static(name: String, flag: Int) = runCatching {
+            val id = file(c, themeId, name).inputStream().use { wm.setStream(it, null, true, flag) }
+            id > 0 && wm.getWallpaperId(flag) == id
+        }.getOrDefault(false)
+        val lock = static("wallpaper/lock.webp", WallpaperManager.FLAG_LOCK)
+        val home = if (hasLive(c, themeId) && ThemeStore.canSetLive(c)) {
+            prefs(c).edit().putString(KEY_LIVE, themeId).commit()
+            val component = android.content.ComponentName(c, PackLiveWallpaper::class.java)
+            val already = runCatching { wm.getWallpaperInfo(WallpaperManager.FLAG_SYSTEM)?.component == component }.getOrDefault(false)
+            // Already showing (another data pack): the engine picks the new pack up when it is next shown.
+            already || ThemeStore.setLive(c, component)
+        } else static("wallpaper/home.webp", WallpaperManager.FLAG_SYSTEM)
+        return ThemeStore.WallpaperResult(ThemeStore.HOME_AND_LOCK,
+            (if (home) WallpaperManager.FLAG_SYSTEM else 0) or (if (lock) WallpaperManager.FLAG_LOCK else 0))
     }
 
     // -- Import and removal -------------------------------------------------------------------------------------------
@@ -225,6 +246,10 @@ object DataPacks {
                 if (f.exists() && f.inputStream().use { s -> ByteArray(4).also { s.read(it) } }.decodeToString() != "OggS") {
                     throw PackException("$name is not an Ogg file")
                 }
+            }
+            File(staging, "wallpaper/live.json").takeIf { it.exists() }?.let { f ->
+                runCatching { JSONObject(f.readText()).getJSONArray("effects") }.getOrNull()
+                    ?: throw PackException("wallpaper/live.json has no effects list")
             }
             o.put("_lockDark", averageLuminance(File(staging, "wallpaper/lock.webp")) < .5f)
             File(staging, "manifest.json").writeText(o.toString())

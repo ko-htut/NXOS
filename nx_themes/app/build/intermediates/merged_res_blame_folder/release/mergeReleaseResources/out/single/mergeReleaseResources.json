@@ -112,16 +112,12 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_mascot.xml"
     },
     {
-        "merged": "dev.nx1.themes.app-release-4:/drawable_ic_nx_download.xml.flat",
-        "source": "dev.nx1.themes.app-main-5:/drawable/ic_nx_download.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_naruto.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_naruto.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_browser_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_naruto_browser_fg.xml"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_naruto.webp.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_naruto.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_tab_icons.xml.flat",
@@ -312,6 +308,10 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_rouge_lock.webp"
     },
     {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_download.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_download.xml"
+    },
+    {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_cypher_lock.webp.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_cypher_lock.webp"
     },
@@ -418,6 +418,10 @@
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_tab_themes.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_tab_themes.xml"
+    },
+    {
+        "merged": "dev.nx1.themes.app-release-4:/xml_pack_live_wallpaper.xml.flat",
+        "source": "dev.nx1.themes.app-main-5:/xml/pack_live_wallpaper.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_themes_fg.xml.flat",

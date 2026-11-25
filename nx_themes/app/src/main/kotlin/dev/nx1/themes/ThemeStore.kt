@@ -444,7 +444,7 @@ object ThemeStore {
         .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, ComponentName(c, NxLiveWallpaper::class.java))
 
     /** Android exposes this setter to its platform-signed wallpaper clients. */
-    private fun setLive(c: Context, component: ComponentName): Boolean = runCatching {
+    fun setLive(c: Context, component: ComponentName): Boolean = runCatching {
         if (!canSetLive(c)) return false
         val wm = WallpaperManager.getInstance(c)
         val changed = wm.javaClass.getMethod("setWallpaperComponentWithFlags", ComponentName::class.java, Int::class.javaPrimitiveType)

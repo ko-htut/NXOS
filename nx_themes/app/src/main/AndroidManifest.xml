@@ -128,6 +128,15 @@
             </intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/bagan_live_wallpaper" />
         </service>
+        <!-- One live wallpaper for every .nxtheme pack with wallpaper/live.json (PackLiveWallpaper). -->
+        <service android:name=".PackLiveWallpaper" android:exported="true"
+            android:label="@string/pack_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/pack_live_wallpaper" />
+        </service>
         <!-- .nxtheme theme packs: open from Files, share, or the store's picker (DataPacks). -->
         <activity android:name=".PackImportActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"
             android:excludeFromRecents="true" android:noHistory="true">

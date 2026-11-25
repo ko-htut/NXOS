@@ -10,7 +10,7 @@ Export a built-in pack's art and sounds under a new id (also how built-ins will 
 Or give the files yourself:
     python3 -I make_nxtheme.py --id sakura --name Sakura --seed "#C95A7A" --banner b.webp --home h.webp --lock l.webp \
         [--ring r.ogg --notify n.ogg --alarm a.ogg] [--icons nx --ui-sounds mowmow --font soft --clock round]
-        [--icons-dir DIR (<kind>.png) | --tint-nx-icons]
+        [--icons-dir DIR (<kind>.png) | --tint-nx-icons] [--live live.json | --live-preset sea|sakura|night|rain]
 
 Install on the phone (adb):  adb shell content write --uri content://dev.nx1.themes.packs/import < out/nxtheme/<id>.nxtheme
 Or open the file from Files / the Theme Store's "Add a theme pack file".
@@ -82,6 +82,17 @@ def tinted_nx_icons(seed, work):
     return out
 
 
+# live.json presets (PackLiveWallpaper.kt documents the format).
+LIVE_PRESETS = {
+    "sea": [{"type": "twinkle", "shape": "star", "count": 11, "area": [0, .63, 1, .82], "color": "#FFFFFF", "size": .009, "period": 2.6},
+            {"type": "drift", "shape": "bird", "count": 2, "area": [0, .40, 1, .50], "color": "#3B4A5A", "size": .03, "period": 34}],
+    "sakura": [{"type": "fall", "shape": "petal", "count": 16, "area": [0, 0, 1, 1], "color": "#F4B6C8", "size": .011, "period": 11}],
+    "night": [{"type": "twinkle", "shape": "star", "count": 18, "area": [0, 0, 1, .45], "color": "#FFF6D8", "size": .007, "period": 3.2},
+              {"type": "rise", "shape": "dot", "count": 10, "area": [0, .55, 1, 1], "color": "#FFE9A0", "alpha": .8, "size": .005, "period": 8}],
+    "rain": [{"type": "rain", "count": 46, "area": [0, 0, 1, 1], "color": "#C8D8EA", "alpha": .7, "size": .035, "period": 1.1}],
+}
+
+
 def from_builtin(pack):
     files = {"banner.webp": RES / f"nx_banner_{pack}.webp",
              "wallpaper/home.webp": RES / f"nx_{pack}_home.webp",
@@ -111,6 +122,8 @@ def main():
     ap.add_argument("--haptics", choices=PACKS + ["keep"])
     ap.add_argument("--font", default="keep", choices=FONTS + ["keep"])
     ap.add_argument("--clock", default="round", choices=CLOCKS + ["keep"])
+    ap.add_argument("--live", help="wallpaper/live.json to include")
+    ap.add_argument("--live-preset", choices=sorted(LIVE_PRESETS), help="a ready-made live.json")
     ap.add_argument("--version", type=int, default=1)
     ap.add_argument("--author", default="NX")
     a = ap.parse_args()
@@ -148,6 +161,11 @@ def main():
     out = OUT / f"{a.id}.nxtheme"
     with zipfile.ZipFile(out, "w") as z:
         z.writestr("manifest.json", json.dumps(manifest, ensure_ascii=False, indent=1))
+        if a.live_preset:
+            z.writestr("wallpaper/live.json", json.dumps({"effects": LIVE_PRESETS[a.live_preset]}, indent=1))
+        elif a.live:
+            json.loads(Path(a.live).read_text())  # fail early on bad JSON
+            z.write(a.live, "wallpaper/live.json")
         for name, src in sorted(files.items()):
             # webp and ogg are already compressed.
             z.write(src, name, compress_type=zipfile.ZIP_STORED)
