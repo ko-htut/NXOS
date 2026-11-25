@@ -1,0 +1,407 @@
+"""Builds the NX Theme Pro white paper (one self-contained HTML page) from the real NX sources.
+
+Icons come from work/nx-home-icons/nxicons.py (the port of NX Home's nx_icons.dart), the theme palettes are the
+ones in NxThemesActivity, and the wallpapers are the NXIdentity overlay's default home/lock images.
+
+    python3 -I build_whitepaper.py    # -> out/nx-theme-pro.html
+"""
+import base64
+import html
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "..", "nx-home-icons"))
+import nxicons  # noqa: E402
+from build_icon_overlays import TARGETS  # noqa: E402
+
+OUT = os.path.join(HERE, "out")
+
+ICON_ROWS = [  # kind, English name, Myanmar name, packages
+    ("phone", "Phone", "ဖုန်း", "com.android.dialer"),
+    ("messaging", "Messaging", "မက်ဆေ့ချ်", "com.android.messaging"),
+    ("camera", "Camera", "ကင်မရာ", "com.mediatek.camera"),
+    ("browser", "NX Browser", "ဘရောက်ဇာ", "dev.nx1.browser"),
+    ("settings", "Settings", "ဆက်တင်", "com.android.settings"),
+    ("files", "Files", "ဖိုင်များ", "com.android.documentsui"),
+    ("gallery", "NX Gallery", "ဓာတ်ပုံ", "dev.nx1.gallery"),
+    ("clock", "Clock", "နာရီ", "com.android.deskclock"),
+    ("calendar", "Calendar", "ပြက္ခဒိန်", "com.android.calendar"),
+    ("contacts", "Contacts", "အဆက်အသွယ်", "com.android.contacts"),
+    ("search", "Search", "ရှာဖွေ", "com.android.quicksearchbox"),
+    ("calculator", "Calculator", "ဂဏန်းတွက်စက်", "com.android.calculator2"),
+    ("recorder", "Sound Recorder", "အသံဖမ်း", "com.android.soundrecorder"),
+    ("compass", "Compass", "သံလိုက်အိမ်မြှောင်", "com.wtwd.compass"),
+    ("remote", "Mi Remote", "ရီမုတ်", "com.duokan.phone.remotecontroller"),
+    ("mascot", "NX Home", "NX Home", "dev.nx1.home"),
+    ("mascot_lavender", "NX Recents", "NX Recents", "dev.nx1.quickstep"),
+]
+
+THEMES = [  # id, English, Myanmar, seed, card, ink
+    ("nx", "NX green", "NX အစိမ်း", "#216B48", "#DCEFE4", "#216B48"),
+    ("mint", "Mint", "ပူစီနံ", "#2F9E7A", "#D8F1E6", "#2F9E7A"),
+    ("lavender", "Lavender", "ခရမ်းနု", "#6E5BB8", "#E8E2F7", "#6E5BB8"),
+    ("peach", "Peach", "မက်မွန်", "#D9774A", "#FBE3D6", "#D9774A"),
+    ("pink", "Pink", "ပန်းနု", "#C9587F", "#F7DEE8", "#C9587F"),
+    ("sky", "Sky", "မိုးပြာ", "#3E84C0", "#DDEBF4", "#3E84C0"),
+    ("butter", "Butter", "ထောပတ်", "#B88A12", "#F7EDC6", "#B88A12"),
+]
+
+PASTELS = [("Ink", "#35594D"), ("Mint", "#B9E4CF"), ("Lavender", "#D9D1F1"), ("Peach", "#F6D2B8"),
+           ("Pink", "#F1CAD8"), ("Sky", "#C6E1EF"), ("Butter", "#F5E6AD"), ("Cream", "#FFFCF1"),
+           ("Paper", "#F3F7F4")]
+
+
+def icon_svg(kind, cls="ic"):
+    s = nxicons.svg(kind)
+    s = re.sub(r' width="216" height="216"', f' class="{cls}" role="img" aria-label="{kind}"', s, count=1)
+    return s
+
+
+def data_uri(path, mime):
+    with open(path, "rb") as fh:
+        return f"data:{mime};base64," + base64.b64encode(fh.read()).decode()
+
+
+def e(t):
+    return html.escape(t)
+
+
+def build():
+    rro_pkgs = {t[0] for t in TARGETS.values()}
+    icon_cards = []
+    for kind, en, my, pkg in ICON_ROWS:
+        if pkg == "dev.nx1.quickstep":
+            route = "APK icon"
+        elif pkg in rro_pkgs:
+            route = "Icon RRO"
+        else:
+            route = "NX Home only"
+        cls = "route warn" if route == "NX Home only" else "route"
+        icon_cards.append(
+            f'<figure class="icon-card">{icon_svg(kind)}<figcaption><b>{e(en)}</b>'
+            f'<span lang="my">{e(my)}</span><code>{e(pkg)}</code><span class="{cls}">{route}</span>'
+            f'</figcaption></figure>')
+
+    swatches = "".join(
+        f'<li><span class="sw" style="background:{c}"></span><b>{n}</b><code>{c}</code></li>' for n, c in PASTELS)
+
+    theme_cards = "".join(
+        f'''<figure class="theme" style="--card:{card};--ink:{ink}">
+  <canvas class="hill" width="180" height="390" data-card="{card}" data-ink="{ink}"
+    aria-label="{e(en)} NX hills wallpaper"></canvas>
+  <figcaption><span class="dots"><i style="background:{ink}"></i><i class="mid"></i><i class="w"></i></span>
+  <b>{e(en)}</b><span lang="my">{e(my)}</span><code>seed {seed}</code></figcaption></figure>'''
+        for _id, en, my, seed, card, ink in THEMES)
+
+    home = data_uri(os.path.join(HERE, "assets", "nx_default_wallpaper.jpg"), "image/jpeg")
+    lock = data_uri(os.path.join(HERE, "assets", "nx_lock_wallpaper.jpg"), "image/jpeg")
+
+    page = TEMPLATE
+    for key, val in {
+        "{{ICON_CARDS}}": "\n".join(icon_cards), "{{SWATCHES}}": swatches, "{{THEME_CARDS}}": theme_cards,
+        "{{HERO_ICON}}": icon_svg("mascot", "hero-ic"), "{{HOME_WP}}": home, "{{LOCK_WP}}": lock,
+        "{{ANATOMY}}": icon_svg("clock", "anatomy-ic"), "{{RRO_COUNT}}": str(len(TARGETS)),
+    }.items():
+        page = page.replace(key, val)
+    os.makedirs(OUT, exist_ok=True)
+    path = os.path.join(OUT, "nx-theme-pro.html")
+    with open(path, "w") as fh:
+        fh.write(page)
+    return path
+
+
+TEMPLATE = r'''<title>NX Theme Pro</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a single reading column on NX paper; specimen sections (icons, wallpapers, themes) break out to a
+   wider grid. Colours are the NX OS tokens themselves. */
+:root{
+  --paper:#F4F6F5; --sheet:#FFFFFF; --ink:#18251E; --muted:#5B6B62; --line:#DCE5DF;
+  --accent:#216B48; --accent-soft:#DCEFE4; --warn:#B8621B; --warn-soft:#FBE3D6; --code-bg:#EEF3F0;
+  --display:"Nunito","Noto Sans Myanmar",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito Sans","Noto Sans Myanmar",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111A15; --sheet:#18231D; --ink:#E6EEE9; --muted:#9DB0A5; --line:#2A3A31;
+  --accent:#8FD3B0; --accent-soft:#1F3A2C; --warn:#F2B183; --warn-soft:#3A2618; --code-bg:#1F2C25; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111A15; --sheet:#18231D; --ink:#E6EEE9; --muted:#9DB0A5; --line:#2A3A31;
+  --accent:#8FD3B0; --accent-soft:#1F3A2C; --warn:#F2B183; --warn-soft:#3A2618; --code-bg:#1F2C25; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.75 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:980px;margin:0 auto;padding-block:32px 72px}
+.col{max-width:700px}
+h1,h2,h3{font-family:var(--display);line-height:1.25;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,7vw,64px);font-weight:900;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3.6vw,32px);font-weight:800;margin-top:64px}
+h3{font-size:19px;font-weight:800;margin-top:28px}
+p,li{max-width:68ch}
+p{margin:12px 0}
+[lang="my"]{font-family:"Noto Sans Myanmar",var(--body);line-height:1.9}
+code{font:500 .86em var(--mono);background:var(--code-bg);padding:1px 6px;border-radius:6px;word-break:break-all}
+.eyebrow{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.section-no{font:800 13px var(--mono);color:var(--muted);display:block;margin-top:64px}
+.section-no + h2{margin-top:4px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding-block:24px 8px}
+.hero-ic{width:clamp(120px,22vw,200px);height:auto;border-radius:32%;box-shadow:0 18px 40px -22px rgba(33,107,72,.55)}
+.lede{font-size:19px;color:var(--muted);margin-top:14px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.chip{font:600 13px var(--body);padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+@media (max-width:620px){.hero{grid-template-columns:1fr}.hero-ic{order:-1;width:110px}}
+
+/* abstract */
+.abstract{background:var(--sheet);border:1px solid var(--line);border-radius:24px;padding:22px 24px;margin-top:28px}
+.abstract h3{margin-top:0}
+
+/* principles */
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px;margin-top:18px;padding:0;list-style:none}
+.rules li{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-width:none}
+.rules b{font-family:var(--mono);color:var(--accent);margin-right:6px}
+
+/* palette */
+.swatches{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;list-style:none;padding:0;margin-top:16px}
+.swatches li{display:flex;align-items:center;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:8px 10px;max-width:none}
+.swatches .sw{width:34px;height:34px;border-radius:10px;border:2px solid #35594D;flex:none}
+.swatches b{font-size:14px}.swatches code{margin-left:auto;font-size:11px}
+
+/* anatomy */
+.anatomy{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:28px;align-items:center;margin-top:18px}
+.anatomy-wrap{position:relative;max-width:260px}
+.anatomy-ic{width:100%;height:auto;display:block}
+.grid-over{position:absolute;inset:22.2%;background-image:linear-gradient(to right,rgba(53,89,77,.16) 1px,transparent 1px),linear-gradient(to bottom,rgba(53,89,77,.16) 1px,transparent 1px);background-size:12.5% 12.5%;border:1.5px dashed rgba(33,107,72,.6);border-radius:4px;pointer-events:none}
+.safe{position:absolute;inset:19.4%;border:1.5px dashed var(--warn);border-radius:50%;pointer-events:none}
+.legend{display:grid;gap:8px;padding:0;list-style:none;margin:0}
+.legend li{display:flex;gap:10px;align-items:baseline}
+.legend i{flex:none;width:18px;height:3px;border-radius:2px;transform:translateY(-4px)}
+@media (max-width:620px){.anatomy{grid-template-columns:1fr}}
+
+/* icon set */
+.icons{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:20px}
+.icon-card{margin:0;background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:14px;display:grid;justify-items:center;text-align:center;gap:8px}
+.ic{width:88px;height:88px}
+.icon-card figcaption{display:grid;gap:2px;font-size:14px;line-height:1.45}
+.icon-card code{font-size:10.5px;background:none;padding:0;color:var(--muted)}
+.route{justify-self:center;margin-top:4px;font:700 11px var(--body);letter-spacing:.04em;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.route.warn{background:var(--warn-soft);color:var(--warn)}
+
+/* pipeline */
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:18px;padding:0;list-style:none}
+.pipe li{background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:14px;position:relative;max-width:none;font-size:14px;line-height:1.55}
+.pipe li b{display:block;font-family:var(--display);font-size:15px;margin-bottom:4px}
+.pipe li:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--accent);font-weight:800;z-index:1}
+@media (max-width:760px){.pipe{grid-template-columns:1fr}.pipe li:not(:last-child)::after{content:"↓";right:50%;top:auto;bottom:-17px;transform:translateX(50%)}}
+
+/* tables */
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:14.5px;line-height:1.55}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:none}
+.ok{color:var(--accent);font-weight:700;white-space:nowrap}
+.no{color:var(--warn);font-weight:700;white-space:nowrap}
+
+/* wallpapers */
+.walls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px;margin-top:18px;align-items:start}
+.phone{margin:0;display:grid;gap:8px;justify-items:center;text-align:center}
+.phone img,.phone canvas{width:100%;max-width:220px;aspect-ratio:1080/2336;height:auto;border-radius:26px;border:6px solid #1B2A22;background:#DCEFE4;display:block}
+.phone figcaption{font-size:14px;color:var(--muted);max-width:220px}
+
+/* themes */
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;margin-top:18px}
+.theme{margin:0;background:var(--card);border-radius:22px;padding:10px;display:grid;gap:8px;color:#18251E}
+.theme .hill{width:100%;height:auto;aspect-ratio:180/390;border-radius:14px;display:block}
+.theme figcaption{display:grid;gap:1px;font-size:14px;line-height:1.4;padding:2px 4px 4px}
+.theme code{background:rgba(255,255,255,.55);font-size:10.5px;justify-self:start;color:#18251E}
+.dots{display:flex;gap:5px;margin-bottom:4px}
+.dots i{width:16px;height:16px;border-radius:50%;display:block}
+.dots .mid{background:color-mix(in srgb,var(--ink) 55%,white)}
+.dots .w{background:#fff}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
+.steps li{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;max-width:none}
+
+.callout{border-radius:18px;padding:16px 18px;margin-top:18px;background:var(--warn-soft);color:var(--ink)}
+.callout b{color:var(--warn)}
+.lessons{display:grid;gap:12px;margin-top:16px;padding:0;list-style:none}
+.lessons li{background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:14px 18px;max-width:none}
+.lessons b{font-family:var(--display)}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer code{font-size:12px}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+</style>
+
+<main>
+  <header class="hero">
+    <div>
+      <span class="eyebrow">White paper · NX OS 1.2</span>
+      <h1>NX Theme Pro</h1>
+      <p class="lede" lang="my">NX Icon၊ NX Wallpaper နဲ့ NX Theme ကို system တစ်ခုလုံးမှာ ပုံစံတူ ဖြစ်အောင် ဘယ်လို ဒီဇိုင်းဆွဲထားလဲ၊ ဘယ်လို ပို့ဆောင်ထားလဲ၊ ဘာတွေ ကျန်သေးလဲ ဆိုတာကို စုစည်းထားတဲ့ စာတမ်း</p>
+      <div class="meta">
+        <span class="chip">NX OS 1.2 (CP3A.260905.010)</span>
+        <span class="chip">BLUEFOX NX1 · Android 17</span>
+        <span class="chip">2026-11-25</span>
+      </div>
+    </div>
+    {{HERO_ICON}}
+  </header>
+
+  <section class="abstract col" lang="my">
+    <h3>အကျဉ်းချုပ်</h3>
+    <p>NX Theme Pro ဆိုတာ NX OS ရဲ့ ရုပ်ပိုင်းဆိုင်ရာ အပိုင်း သုံးခုကို တစ်ခုတည်းအဖြစ် ပေါင်းထားတဲ့ စံနှုန်းပါ။ အဲဒီ သုံးခုက <b>NX Icon</b> (app icon တွေ)၊ <b>NX Wallpaper</b> (နောက်ခံပုံ) နဲ့ <b>NX Theme</b> (အရောင် palette) ဖြစ်ပါတယ်။ ဒီ ၃ ခုလုံးက ink outline၊ pastel ၆ ရောင်၊ ပြုံးနေတဲ့ မျက်နှာ နဲ့ sparkle ဆိုတဲ့ ဘာသာစကား တစ်ခုတည်းကို သုံးပါတယ်။</p>
+    <p>NX OS 1.2 မှာ NX Home မှာ ပြတဲ့ icon တွေကိုပဲ system တစ်ခုလုံး (Recents, Settings, notification, chooser, splash screen) မှာ ပြအောင် လုပ်ထားပါပြီ။ ဒါကို icon RRO {{RRO_COUNT}} ခုနဲ့ လုပ်ထားပါတယ်။ ပြီးတော့ theme ၇ မျိုးလုံးမှာ ကိုက်ညီတဲ့ wallpaper တွေ ရှိပါတယ်။ စာတမ်းရဲ့ နောက်ဆုံးမှာ မပြီးသေးတဲ့ အပိုင်းတွေနဲ့ ဘာကြောင့် မပြီးသေးလဲ ဆိုတာကို ရှင်းထားပါတယ်။</p>
+  </section>
+
+  <span class="section-no">01</span>
+  <h2 lang="my">ဒီဇိုင်း စံနှုန်းများ</h2>
+  <p class="col" lang="my">ဒီ စံနှုန်း ၅ ခုက icon၊ wallpaper၊ theme တစ်ခုခုကို "NX ဖြစ်ပြီ" လို့ သတ်မှတ်ဖို့ စစ်တဲ့ အချက်တွေ ဖြစ်ပါတယ်။</p>
+  <ul class="rules" lang="my">
+    <li><b>N1</b>App icon: 64-unit canvas ပေါ်မှာ vector နဲ့ ဆွဲရပါမယ်။ Ink outline (2.1, round cap) ပါရပါမယ်။ Pastel နဲ့ cream ပဲ သုံးရပါမယ်။ မျက်နှာ တစ်ခုနဲ့ sparkle (ဒါမှမဟုတ် အသဲ) တစ်ခု ပါရပါမယ်။ App နှစ်ခု ပုံမတူရပါ။</li>
+    <li><b>N2</b>System glyph: တစ်ရောင်တည်းဖြစ်ပြီး အစွန်းလုံးရပါမယ်။ 24 dp grid ထဲမှာ ဆွဲရပါမယ်။ အဓိက glyph (Wi-Fi၊ battery၊ NX1) တွေမှာပဲ မျက်နှာ ထည့်ပါမယ်။</li>
+    <li><b>N3</b>Icon tile: NX pastel tile ပေါ်မှာ ink glyph ထားရပါမယ်။ Corner က 28 dp ဖြစ်ရပါမယ်။</li>
+    <li><b>N4</b>Wallpaper: NX တောင်ကုန်းပုံ ဖြစ်ရပါမယ်။ Home နဲ့ lock screen နှစ်ခုလုံး theme နဲ့ ကိုက်ညီရပါမယ်။</li>
+    <li><b>N5</b>Reach: ပြတဲ့ နေရာတိုင်း (launcher၊ Recents၊ notification၊ Settings၊ chooser၊ splash screen) မှာ NX ဖြစ်မှ "ပြီးပြီ" လို့ သတ်မှတ်ပါတယ်။</li>
+  </ul>
+
+  <span class="section-no">02</span>
+  <h2>NX Icon</h2>
+  <h3 lang="my">အရောင်များ</h3>
+  <p class="col" lang="my">Icon တိုင်းဟာ ဒီ အရောင် ၉ ရောင်ကိုပဲ သုံးပါတယ်။ Paper က adaptive icon ရဲ့ နောက်ခံ အရောင်ပါ။</p>
+  <ul class="swatches">{{SWATCHES}}</ul>
+
+  <h3 lang="my">Icon တစ်ခုရဲ့ ဖွဲ့စည်းပုံ</h3>
+  <div class="anatomy">
+    <div class="anatomy-wrap">{{ANATOMY}}<span class="grid-over"></span><span class="safe"></span></div>
+    <ul class="legend" lang="my">
+      <li><i style="background:rgba(33,107,72,.7)"></i><span><b>64-unit grid</b>: NX Home ရဲ့ <code>NxIconPainter</code> က ဆွဲတဲ့ canvas ပါ။ Adaptive icon ရဲ့ 108-unit viewport ထဲမှာ အလယ် 60 unit (scale 0.9375, offset 24) ကို နေရာယူပါတယ်။</span></li>
+      <li><i style="background:var(--warn)"></i><span><b>Safe zone (r = 33)</b>: mask က ဘယ်ပုံစံ ဖြစ်ဖြစ် sparkle တွေအထိ မဖြတ်မိအောင် ဒီ စက်ဝိုင်းထဲမှာ ထားပါတယ်။</span></li>
+      <li><i style="background:#35594D"></i><span><b>Mask</b>: NXIdentity overlay ထဲက <code>config_icon_mask</code> squircle ပုံစံကို သုံးပါတယ်။</span></li>
+    </ul>
+  </div>
+
+  <h3 lang="my">Icon အစုံ</h3>
+  <p class="col" lang="my">ဒီ icon တွေကို NX Home ထဲမှာ အသုံးပြုတဲ့ ပုံဆွဲ code ကနေပဲ ထုတ်ထားပါတယ်။ <span class="route">Icon RRO</span> ဆိုတာ system တစ်ခုလုံးမှာ ပြအောင် RRO နဲ့ လုပ်ထားတာပါ။ <span class="route">APK icon</span> ဆိုတာ app ကိုယ်တိုင်ရဲ့ icon ကို ပြောင်းထားတာပါ။ <span class="route warn">NX Home only</span> ဆိုတာ NX Home ထဲမှာပဲ NX icon ပြတာပါ။</p>
+  <div class="icons">{{ICON_CARDS}}</div>
+
+  <h3 lang="my">System တစ်ခုလုံးကို ဘယ်လို ရောက်လဲ</h3>
+  <ol class="pipe" lang="my">
+    <li><b>nx_icons.dart</b>NX Home ရဲ့ <code>NxIconPainter</code>: icon ကို ဆွဲတဲ့ မူရင်း code</li>
+    <li><b>nxicons.py</b>Dart code ကို တစ်ကြောင်းချင်း ပြန်ရေးထားတာပါ။ SVG ထုတ်ပြီး NX Home ရဲ့ icon တွေနဲ့ တူမတူ စစ်ပါတယ်</li>
+    <li><b>Adaptive vector</b><code>drawable-anydpi-v26</code> ထဲမှာ Paper နောက်ခံ + foreground vector</li>
+    <li><b>Icon RRO</b>App တစ်ခုစီအတွက် RRO တစ်ခု။ App ရဲ့ icon resource (ဥပမာ <code>mipmap/ic_launcher_phone</code>) ကို NX icon ဆီ ညွှန်ပါတယ်</li>
+    <li><b>/product/overlay</b>Super ထဲ bake လုပ်ပြီး <code>config.xml</code> က default အနေနဲ့ enable လုပ်ပေးပါတယ်</li>
+  </ol>
+
+  <h3 lang="my">လုပ်ရင်း တွေ့ခဲ့တဲ့ Android rule ၃ ခု</h3>
+  <ul class="lessons col" lang="my">
+    <li><b>Signature:</b> Data app အဖြစ် install လုပ်တဲ့ RRO က target app နဲ့ certificate တူမှ အလုပ်လုပ်ပါတယ်။ Xiaomi၊ MediaTek၊ WaterWorld key နဲ့ sign ထားတဲ့ app တွေအတွက် RRO ကို super ထဲ bake လုပ်ပြီးမှ အလုပ်လုပ်ပါတယ်။</li>
+    <li><b>Config match:</b> Target app ရဲ့ <code>mipmap-xhdpi</code> PNG က overlay ရဲ့ density မပါတဲ့ <code>drawable/</code> ထက် screen နဲ့ ပိုကိုက်တယ်လို့ Android က သတ်မှတ်ပြီး target ကိုပဲ ရွေးပါတယ်။ ဒါကြောင့် overlay ကို <code>anydpi</code> ထဲ ထားမှ အမြဲ အနိုင်ရပါတယ်။</li>
+    <li><b>Overlayable:</b> App တစ်ခုက <code>&lt;overlayable&gt;</code> ကြေညာထားရင် ကြေညာထားတဲ့ resource တွေကိုပဲ RRO နဲ့ ပြင်ခွင့်ရှိပါတယ်။ Files (DocumentsUI) ရဲ့ icon ကို အဲဒီကြောင့် ပြောင်းလို့ မရပါ။</li>
+  </ul>
+
+  <h3 lang="my">နေရာအလိုက် အခြေအနေ</h3>
+  <div class="tbl"><table lang="my">
+    <thead><tr><th>နေရာ</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td>NX Home drawer, dock, folder</td><td class="ok">ပြီးပြီ</td><td>App ၁၅ ခုလုံး icon ကိုယ်စီ ရှိပါတယ် (NX Home 0.18.2)</td></tr>
+      <tr><td>Settings › All apps, App info</td><td class="ok">ပြီးပြီ</td><td>ဖုန်းမှာ စစ်ပြီးပါပြီ။ Compass ရဲ့ နာမည်ကိုလည်း RRO နဲ့ ပြင်ထားပါတယ်</td></tr>
+      <tr><td>Recents card header</td><td class="ok">ပြီးပြီ</td><td>Settings ရဲ့ NX gear icon ကို ဖုန်းမှာ စစ်ပြီးပါပြီ</td></tr>
+      <tr><td>Splash screen, chooser</td><td class="ok">ပြီးပြီ</td><td>App ရဲ့ icon resource ကို ဖတ်တာမို့ RRO နဲ့ အတူ ပြောင်းသွားပါတယ်</td></tr>
+      <tr><td>Notification</td><td class="no">တစ်စိတ်တစ်ပိုင်း</td><td>Notification အသစ်တွေမှာ NX icon ပြပါမယ်။ အရင်က notification တွေကတော့ cache ထဲက icon အဟောင်းကို ပြပါတယ်</td></tr>
+      <tr><td>Files (DocumentsUI)</td><td class="no">မရပါ</td><td>App က <code>&lt;overlayable&gt;</code> ကြေညာထားလို့ RRO နဲ့ ပြောင်းလို့ မရပါ (NX Home ထဲမှာပဲ NX icon ပြပါတယ်)</td></tr>
+      <tr><td>Launcher မဟုတ်တဲ့ system app တွေ</td><td class="no">မလုပ်ရသေး</td><td>Android Keyboard, Gallery3D, SIM Toolkit, System UI, WebView Shell, အရင်က overlay package တွေ</td></tr>
+    </tbody></table></div>
+
+  <span class="section-no">03</span>
+  <h2>NX Wallpaper</h2>
+  <p class="col" lang="my">Default wallpaper တွေကို NXIdentity overlay က <code>default_wallpaper</code> နဲ့ <code>default_lock_wallpaper</code> အဖြစ် ထည့်ပေးထားလို့ factory reset လုပ်ရင်လည်း NX wallpaper နဲ့ပဲ စပါတယ်။ Theme တစ်ခုကို ရွေးလိုက်ရင် NX Themes က အဲဒီ theme ရဲ့ အရောင်နဲ့ တောင်ကုန်း wallpaper ကို ဖုန်းထဲမှာတင် ဆွဲပေးပါတယ်။ အောက်က ပုံတွေကို NX Themes ရဲ့ code အတိုင်း browser ထဲမှာ ပြန်ဆွဲထားတာပါ။</p>
+  <div class="walls">
+    <figure class="phone"><img src="{{HOME_WP}}" alt="NX default home wallpaper: the NX mascot in a soft circle over mint hills"><figcaption lang="my">Home: <code>nx_default_wallpaper</code></figcaption></figure>
+    <figure class="phone"><img src="{{LOCK_WP}}" alt="NX lock wallpaper: a larger NX mascot low on the screen over mint hills"><figcaption lang="my">Lock: <code>nx_lock_wallpaper</code> (နာရီအတွက် အပေါ်ပိုင်းကို လွတ်ထားပါတယ်)</figcaption></figure>
+    <figure class="phone"><canvas class="hill" width="360" height="779" data-card="#DCEFE4" data-ink="#216B48" aria-label="NX green theme wallpaper"></canvas><figcaption lang="my">Theme wallpaper (NX အစိမ်း): gradient နောက်ခံ + တောင်ကုန်း ၂ ထပ် + sparkle ၄ ခု</figcaption></figure>
+  </div>
+  <div class="callout" lang="my"><b>ကျန်နေတာ:</b> Theme wallpaper ကို <code>FLAG_SYSTEM</code> နဲ့ပဲ သတ်မှတ်ထားလို့ theme ပြောင်းရင် lock screen wallpaper က မလိုက်ပြောင်းပါ။ Stock "Wallpapers" picker ထဲမှာ NX wallpaper collection မရှိသေးပါ။ NX live wallpaper လည်း မရှိသေးပါ။</div>
+
+  <span class="section-no">04</span>
+  <h2>NX Theme</h2>
+  <p class="col" lang="my">NX Themes (Quickstep ထဲမှာ ပါပါတယ်) က Android ရဲ့ Monet အရောင်စနစ်ကို <code>theme_customization_overlay_packages</code> ကနေ ထိန်းပါတယ်။ NX palette ၇ ခုထဲက တစ်ခုကို ရွေးရင် seed အရောင်ကနေ system palette တစ်ခုလုံးကို ထုတ်ပါတယ်။ "From wallpaper" ကို ရွေးရင်တော့ wallpaper ထဲက အရောင်ကို သုံးပါတယ်။</p>
+  <ol class="steps" lang="my">
+    <li>၁. Theme ရွေးမယ် (NX palette ၇ ခု + From wallpaper)</li>
+    <li>၂. Style: Soft (<code>TONAL_SPOT</code>) / Vivid (<code>VIBRANT</code>)</li>
+    <li>၃. Appearance: Light / Dark</li>
+    <li>၄. Theme နဲ့ ကိုက်တဲ့ wallpaper</li>
+  </ol>
+  <div class="themes">{{THEME_CARDS}}</div>
+
+  <h3 lang="my">Theme ပြောင်းရင် လိုက်ပြောင်းတဲ့ နေရာတွေ</h3>
+  <div class="tbl"><table lang="my">
+    <thead><tr><th>နေရာ</th><th>ဘယ်လို လိုက်ပြောင်းလဲ</th></tr></thead>
+    <tbody>
+      <tr><td>Quick Settings tile</td><td>Monet အရောင်တွေကို သုံးပါတယ်။ SystemUI 0.3.1 ရဲ့ <code>NxQsColorBridge</code> က theme ပြောင်းပြီး ၁.၅ စက္ကန့်အတွင်း အရောင်ကို ချက်ချင်း ပြောင်းပေးလို့ shade ကို ပထမဆုံး ဆွဲချတဲ့အခါ အရောင်အဟောင်း မပေါ်တော့ပါ</td></tr>
+      <tr><td>Settings home</td><td>NX glyph ၂၄ ခုကို pastel tile ပေါ်မှာ ပြပါတယ် (NXSettings overlay)</td></tr>
+      <tr><td>Phone, Messaging, Contacts, Clock, Files, Calendar</td><td>Colour RRO တွေက <code>system_accent1_*</code> ကို ညွှန်ထားလို့ theme နဲ့အတူ လိုက်ပြောင်းပါတယ်</td></tr>
+      <tr><td>NX Home, NX Volume, NX Clock dream</td><td>System accent ကို runtime မှာ ဖတ်ပါတယ်</td></tr>
+      <tr><td>NX Icon</td><td>ပုံသေ pastel ပါ။ Theme နဲ့ မပြောင်းပါ (icon တွေကို ချက်ချင်း မှတ်မိနိုင်အောင် ရည်ရွယ်ပြီး ဒီလို ထားတာပါ)</td></tr>
+    </tbody></table></div>
+
+  <span class="section-no">05</span>
+  <h2 lang="my">Super ထဲကို ဘယ်လို ထည့်ထားလဲ</h2>
+  <div class="tbl"><table lang="my">
+    <thead><tr><th>Component</th><th>နေရာ</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
+    <tbody>
+      <tr><td>NXIdentity.apk</td><td><code>/product/overlay</code></td><td>Default wallpaper, icon mask, dream, browser, audio glyph — <b>immutable</b></td></tr>
+      <tr><td>NXIcons-*.apk ×{{RRO_COUNT}}</td><td><code>/product/overlay</code></td><td>App တစ်ခုစီရဲ့ icon (Compass အတွက် နာမည်ပါ)</td></tr>
+      <tr><td>NXSettings, NXShade, NXStatusBar</td><td><code>/product/overlay</code></td><td>Settings glyph တွေ၊ QS ထောင့်ကွေး၊ Wi-Fi/volume glyph တွေ</td></tr>
+      <tr><td>NX Home 0.18.2</td><td><code>/product/app</code></td><td>Launcher ထဲက NX icon တွေ</td></tr>
+      <tr><td>NX Quickstep 0.13.2</td><td><code>/system/app</code></td><td>NX Themes, NX Recents, volume panel</td></tr>
+      <tr><td>SystemUI 0.3.2</td><td><code>/system_ext/priv-app</code></td><td>QS အရောင် bridge, flashlight fix</td></tr>
+    </tbody></table></div>
+  <div class="callout" lang="my"><b>သင်ခန်းစာ:</b> <code>config.xml</code> ထဲမှာ immutable overlay တွေကို mutable overlay အားလုံးရဲ့ အရှေ့မှာ ထားရပါမယ်။ ဒီ rule ကို ချိုးဖောက်ခဲ့လို့ zygote crash ဖြစ်ပြီး boot loop ဖြစ်ခဲ့ပါတယ်။ အခု build script မှာ ဒီ rule ကို စစ်ပေးတဲ့ <code>check_overlay_order</code> ပါပါတယ်။</div>
+
+  <span class="section-no">06</span>
+  <h2 lang="my">နောက်ထပ် လုပ်စရာများ</h2>
+  <div class="tbl"><table lang="my">
+    <thead><tr><th>အပိုင်း</th><th>လုပ်စရာ</th><th>စံနှုန်း</th></tr></thead>
+    <tbody>
+      <tr><td>System glyph</td><td>QS tile (Bluetooth, Data, Cast, Modes, Airplane, Rotate, Flashlight, Battery saver)၊ QS footer၊ status bar ရဲ့ signal/vibrate/R နဲ့ notification icon တွေ</td><td>N2</td></tr>
+      <tr><td>Wallpaper</td><td>Theme ပြောင်းရင် lock screen wallpaper လိုက်ပြောင်းဖို့၊ picker ထဲမှာ NX collection ထည့်ဖို့၊ NX live wallpaper</td><td>N4</td></tr>
+      <tr><td>Picker</td><td>Wallpapers, Live Wallpaper Picker icon တွေ၊ Gallery3D wallpaper ကို ဖျောက်ဖို့</td><td>N1, N5</td></tr>
+      <tr><td>Icon</td><td>Launcher မဟုတ်တဲ့ system app တွေ၊ Files အတွက် တခြားနည်းလမ်း</td><td>N5</td></tr>
+      <tr><td>Identity</td><td>Settings ထဲက NX1 row မှာ "NX OS 1.0" လို့ ပြနေတာကို 1.2 ပြင်ဖို့</td><td>—</td></tr>
+    </tbody></table></div>
+
+  <footer>
+    <p>Sources: <code>nx_home/lib/nx_icons.dart</code>, <code>work/nx-home-icons/nxicons.py</code>, <code>work/nx-home-icons/build_icon_overlays.py</code>, <code>nx_quickstep/…/NxThemesActivity.kt</code>, <code>work/nx-identity/overlay</code>, <code>work/nx-system/build_nx_system.py</code>, <code>work/nx-home-icons/NX-ICON-COVERAGE.md</code>. Generated by <code>work/nx-theme-pro/build_whitepaper.py</code>.</p>
+  </footer>
+</main>
+
+<script>
+// The NX Themes wallpaper generator (NxThemesActivity.nxWallpaper), redrawn for each palette.
+(function(){
+  function rgb(h){h=h.replace('#','');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+  function blend(a,b,t){return'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
+  document.querySelectorAll('canvas.hill').forEach(function(cv){
+    var g=cv.getContext('2d'),w=cv.width,h=cv.height,base=rgb(cv.dataset.card),ink=rgb(cv.dataset.ink),white=[255,255,255];
+    var grad=g.createLinearGradient(0,0,0,h);grad.addColorStop(0,blend(base,white,.55));grad.addColorStop(1,blend(base,base,0));
+    g.fillStyle=grad;g.fillRect(0,0,w,h);
+    function hill(top,lift,col){g.fillStyle=col;g.beginPath();g.moveTo(0,h*top);
+      g.bezierCurveTo(w*.3,h*(top-lift),w*.65,h*(top+lift),w,h*(top-lift*.4));g.lineTo(w,h);g.lineTo(0,h);g.closePath();g.fill()}
+    hill(.78,.05,blend(base,ink,.18));hill(.86,.04,blend(base,ink,.32));
+    g.fillStyle=blend(white,ink,.25);
+    [[.18,.22],[.82,.30],[.70,.12],[.30,.48]].forEach(function(p,i){
+      var x=w*p[0],y=h*p[1],r=w*(i%2===0?.012:.008);g.beginPath();g.moveTo(x,y-r*2);g.quadraticCurveTo(x,y,x+r*2,y);
+      g.quadraticCurveTo(x,y,x,y+r*2);g.quadraticCurveTo(x,y,x-r*2,y);g.quadraticCurveTo(x,y,x,y-r*2);g.closePath();g.fill()});
+  });
+})();
+</script>
+'''
+
+if __name__ == "__main__":
+    print(build())
