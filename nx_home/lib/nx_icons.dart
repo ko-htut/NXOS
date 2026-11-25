@@ -1,6 +1,10 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
+import 'nx_mowmow_layout.dart';
+
+/// The active NX icon pack ('nx' or 'mowmow'), from NX Themes' state provider (DeviceStatus.iconPack).
+final nxIconPack = ValueNotifier<String>('nx');
 
 enum NxIconKind {
   phone,
@@ -88,9 +92,12 @@ class NxAppIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: RepaintBoundary(
-      child: CustomPaint(
-        size: Size.square(size),
-        painter: NxIconPainter(nxIconForApp(app)),
+      child: ValueListenableBuilder<String>(
+        valueListenable: nxIconPack,
+        builder: (context, pack, _) => CustomPaint(
+          size: Size.square(size),
+          painter: NxIconPainter(nxIconForApp(app), mow: pack == 'mowmow'),
+        ),
       ),
     ),
   );
@@ -98,8 +105,41 @@ class NxAppIcon extends StatelessWidget {
 
 /// An unframed, static vector family on a 64-unit canvas. No bitmap masks or blur.
 class NxIconPainter extends CustomPainter {
-  const NxIconPainter(this.spec);
+  const NxIconPainter(this.spec, {this.mow = false}) : quiet = false;
+
+  /// An NX object drawn for the Mow Mow pack: her palette, and no face, sparkle or heart of its own.
+  const NxIconPainter._object(this.spec) : mow = true, quiet = true;
   final NxIconSpec spec;
+
+  /// Mow Mow icon pack (work/nx-home-icons/mowmow.py): Mow Mow peeks over the NX object and holds it.
+  final bool mow;
+  final bool quiet;
+
+  static const cocoa = Color(0xFF5B3A2C);
+  static const fur = Color(0xFFF6C69B);
+  static const mowCream = Color(0xFFFFF6EA);
+  static const stripe = Color(0xFFDE9459);
+  static const mowPink = Color(0xFFF3AFBF);
+  static const nose = Color(0xFFE8808F);
+  static const collar = Color(0xFF9FCDE9);
+  static const bell = Color(0xFFF2CB5B);
+  static const _mowMap = <int, int>{
+    0xFF35594D: 0xFF5B3A2C,
+    0xFFB9E4CF: 0xFFF6C69B,
+    0xFFD9D1F1: 0xFFE3D3F2,
+    0xFFF6D2B8: 0xFFFBE0C3,
+    0xFFF1CAD8: 0xFFF3AFBF,
+    0xFFC6E1EF: 0xFFCFE6F4,
+    0xFFF5E6AD: 0xFFF9E3A4,
+    0xFFFFFCF1: 0xFFFFF6EA,
+    0xFF80B6A4: 0xFFDE9459,
+    0xFF85BEA6: 0xFFDE9459,
+    0xFFABD0DE: 0xFFB7D7EA,
+    0xFF79ADAF: 0xFFC7A27E,
+    0xFFCAD6CC: 0xFFE6CDB5,
+  };
+
+  Color _m(Color c) => mow ? Color(_mowMap[c.toARGB32()] ?? c.toARGB32()) : c;
   static const ink = Color(0xFF35594D);
   static const mint = Color(0xFFB9E4CF);
   static const lavender = Color(0xFFD9D1F1);
@@ -109,9 +149,9 @@ class NxIconPainter extends CustomPainter {
   static const butter = Color(0xFFF5E6AD);
   static const cream = Color(0xFFFFFCF1);
 
-  Paint _fill(Color color) => Paint()..color = color;
+  Paint _fill(Color color) => Paint()..color = _m(color);
   Paint _stroke([Color color = ink, double width = 2.1]) => Paint()
-    ..color = color
+    ..color = _m(color)
     ..style = PaintingStyle.stroke
     ..strokeWidth = width
     ..strokeCap = StrokeCap.round
@@ -146,6 +186,7 @@ class NxIconPainter extends CustomPainter {
   }
 
   void _face(Canvas c, double x, double y, {double gap = 4.2}) {
+    if (quiet) return;
     c.drawCircle(Offset(x - gap, y), 1.45, _fill(ink));
     c.drawCircle(Offset(x + gap, y), 1.45, _fill(ink));
     c.drawCircle(Offset(x - gap - 3.4, y + 3), 2, _fill(pink));
@@ -159,6 +200,7 @@ class NxIconPainter extends CustomPainter {
   }
 
   void _spark(Canvas c, double x, double y, Color color, {double radius = 4}) {
+    if (quiet) return;
     _path(
       c,
       Path()
@@ -174,6 +216,7 @@ class NxIconPainter extends CustomPainter {
   }
 
   void _heart(Canvas c, double x, double y, double scale, Color color) {
+    if (quiet) return;
     c.save();
     c.translate(x, y);
     c.scale(scale);
@@ -194,6 +237,163 @@ class NxIconPainter extends CustomPainter {
   void paint(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 64, size.height / 64);
+    if (mow && !quiet) {
+      _mowMow(canvas);
+    } else {
+      drawKind(canvas);
+    }
+    canvas.restore();
+  }
+
+  // -- Mow Mow (same numbers as mowmow.py) ---------------------------------------------------------------
+
+  void _oval(
+    Canvas c,
+    Rect r,
+    Color color, {
+    bool outline = true,
+    double width = 2.1,
+  }) {
+    c.drawOval(r, Paint()..color = color);
+    if (outline) c.drawOval(r, _stroke(cocoa, width));
+  }
+
+  void _mowHead(Canvas c, {bool withCollar = true}) {
+    for (final ear in [
+      Path()
+        ..moveTo(13, 27)
+        ..lineTo(15.5, 8.5)
+        ..quadraticBezierTo(16.5, 5, 20, 7)
+        ..lineTo(30, 15)
+        ..close(),
+      Path()
+        ..moveTo(51, 27)
+        ..lineTo(48.5, 8.5)
+        ..quadraticBezierTo(47.5, 5, 44, 7)
+        ..lineTo(34, 15)
+        ..close(),
+    ]) {
+      c.drawPath(ear, Paint()..color = fur);
+      c.drawPath(ear, _stroke(cocoa));
+    }
+    c.drawPath(
+      Path()
+        ..moveTo(17, 22)
+        ..lineTo(18.3, 11.5)
+        ..lineTo(25, 16.5)
+        ..close(),
+      Paint()..color = mowPink,
+    );
+    c.drawPath(
+      Path()
+        ..moveTo(47, 22)
+        ..lineTo(45.7, 11.5)
+        ..lineTo(39, 16.5)
+        ..close(),
+      Paint()..color = mowPink,
+    );
+    if (withCollar) {
+      final band = Path()
+        ..moveTo(15, 50)
+        ..quadraticBezierTo(32, 62, 49, 50)
+        ..lineTo(49, 54)
+        ..quadraticBezierTo(32, 66, 15, 54)
+        ..close();
+      c.drawPath(band, Paint()..color = collar);
+      c.drawPath(band, _stroke(cocoa));
+      _oval(
+        c,
+        Rect.fromCircle(center: const Offset(32, 59), radius: 3.4),
+        bell,
+      );
+      c.drawLine(
+        const Offset(30.2, 59.6),
+        const Offset(33.8, 59.6),
+        _stroke(cocoa, 1.2),
+      );
+    }
+    _oval(c, const Rect.fromLTWH(8, 15, 48, 40), fur);
+    for (final (x, y0, y1) in [
+      (32.0, 17.5, 23.5),
+      (26.0, 18.5, 22.5),
+      (38.0, 18.5, 22.5),
+    ]) {
+      c.drawLine(Offset(x, y0), Offset(x, y1), _stroke(stripe, 2.4));
+    }
+    _oval(c, const Rect.fromLTWH(23, 37, 18, 12), mowCream, outline: false);
+    for (final x in [23.5, 40.5]) {
+      c.drawCircle(Offset(x, 34), 2.5, Paint()..color = cocoa);
+      c.drawCircle(Offset(x + .9, 33.1), .85, Paint()..color = Colors.white);
+    }
+    c.drawCircle(const Offset(17.5, 40.5), 2.8, Paint()..color = mowPink);
+    c.drawCircle(const Offset(46.5, 40.5), 2.8, Paint()..color = mowPink);
+    c.drawPath(
+      Path()
+        ..moveTo(32, 41.6)
+        ..cubicTo(29.6, 40, 29.9, 38.2, 31.2, 38.4)
+        ..quadraticBezierTo(32, 38.6, 32, 39.4)
+        ..quadraticBezierTo(32, 38.6, 32.8, 38.4)
+        ..cubicTo(34.1, 38.2, 34.4, 40, 32, 41.6)
+        ..close(),
+      Paint()..color = nose,
+    );
+    c.drawPath(
+      Path()
+        ..moveTo(28, 43)
+        ..quadraticBezierTo(30, 45.6, 32, 43)
+        ..quadraticBezierTo(34, 45.6, 36, 43),
+      _stroke(cocoa, 1.6),
+    );
+    for (final (y0, y1) in [(39.0, 37.0), (42.0, 42.5)]) {
+      c.drawLine(Offset(13, y0), Offset(5, y1), _stroke(cocoa, 1.3));
+      c.drawLine(Offset(51, y0), Offset(59, y1), _stroke(cocoa, 1.3));
+    }
+  }
+
+  void _pawPrint(Canvas c, double x, double y, double s, Color color) {
+    final p = Paint()..color = color;
+    c.drawOval(Rect.fromLTWH(x - 2.6 * s, y - 1.2 * s, 5.2 * s, 4.4 * s), p);
+    for (final (dx, dy) in [
+      (-2.6, -3.2),
+      (-.9, -4.4),
+      (.9, -4.4),
+      (2.6, -3.2),
+    ]) {
+      c.drawCircle(Offset(x + dx * s, y + dy * s), .95 * s, p);
+    }
+  }
+
+  void _mowMow(Canvas c) {
+    const top = 25.0;
+    final layout = mowMowLayout[spec.kind] ?? mowMowLayout[NxIconKind.generic]!;
+    c.save();
+    c.translate(32 - .56 * 32, 16 - .56 * 34);
+    c.scale(.56);
+    _mowHead(c, withCollar: false);
+    c.restore();
+    c.save();
+    c.translate(layout.tx, layout.ty);
+    c.scale(layout.s);
+    NxIconPainter._object(spec).drawKind(c);
+    c.restore();
+    for (final px in [24.5, 39.5]) {
+      _oval(c, Rect.fromLTWH(px - 4, top - 3, 8, 6), fur, width: 1.4);
+      c.drawLine(
+        Offset(px - 1.2, top - 1.2),
+        Offset(px - 1.2, top + 1.4),
+        _stroke(cocoa, 1),
+      );
+      c.drawLine(
+        Offset(px + 1.2, top - 1.2),
+        Offset(px + 1.2, top + 1.4),
+        _stroke(cocoa, 1),
+      );
+    }
+    _pawPrint(c, 56.5, 11, .9, nose);
+  }
+
+  /// Draws [spec]'s NX object on a 64-unit canvas (palette and quiet mode applied by _fill/_stroke/_face).
+  void drawKind(Canvas canvas) {
     switch (spec.kind) {
       case NxIconKind.phone:
         _phone(canvas);
@@ -230,7 +430,6 @@ class NxIconPainter extends CustomPainter {
       case NxIconKind.generic:
         _generic(canvas);
     }
-    canvas.restore();
   }
 
   void _phone(Canvas c) {
@@ -680,5 +879,5 @@ class NxIconPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(covariant NxIconPainter oldDelegate) =>
-      oldDelegate.spec != spec;
+      oldDelegate.spec != spec || oldDelegate.mow != mow;
 }

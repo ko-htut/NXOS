@@ -65,6 +65,7 @@
     </application>
     <queries>
         <provider android:authorities="dev.nx1.quickstep.actions" />
+        <provider android:authorities="dev.nx1.themes.state" />
         <intent>
             <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
         </intent>

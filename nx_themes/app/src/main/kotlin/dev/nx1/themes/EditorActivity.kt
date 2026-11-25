@@ -38,6 +38,7 @@ class EditorActivity : NxPage() {
     private var style = NxThemeSpec.STYLE_SOFT
     private var dark: Boolean? = null
     private var wallpaper = NxThemeSpec.WP_HILLS
+    private var iconPack = IconPacks.KEEP
     private var loaded = false
 
     private lateinit var preview: ThemePreview
@@ -47,7 +48,7 @@ class EditorActivity : NxPage() {
     private val bars = mutableListOf<SeekBar>()
 
     private fun spec() = NxThemeSpec(id ?: ("custom-" + System.currentTimeMillis()), name.ifBlank { getString(R.string.theme_custom) },
-        seed, style, dark, wallpaper)
+        seed, style, dark, wallpaper, iconPack = iconPack)
 
     private fun load() {
         if (loaded) return
@@ -60,7 +61,7 @@ class EditorActivity : NxPage() {
             isNew = copy
             name = if (copy) getString(R.string.copy_of, source.name) else source.name
             seed = source.seed ?: ThemeStore.current(this).seed ?: SWATCHES[0]
-            style = source.style; dark = source.dark
+            style = source.style; dark = source.dark; iconPack = source.iconPack
             wallpaper = if (source.wallpaper == NxThemeSpec.WP_KEEP && source.seed == null) NxThemeSpec.WP_HILLS else source.wallpaper
         } else {
             seed = SWATCHES[(System.currentTimeMillis() % SWATCHES.size).toInt()]
@@ -103,8 +104,15 @@ class EditorActivity : NxPage() {
 
         section(getString(R.string.section_wallpaper))
         list.addView(card(segments(getString(R.string.wallpaper_kind), listOf(getString(R.string.wp_hills),
-            getString(R.string.wp_mascot), getString(R.string.wp_live), getString(R.string.wp_keep)),
+            getString(R.string.wp_mascot), getString(R.string.wp_mowmow), getString(R.string.wp_live), getString(R.string.wp_keep)),
             NxThemeSpec.WALLPAPERS.indexOf(wallpaper), mint) { i -> wallpaper = NxThemeSpec.WALLPAPERS[i]; rerender() }))
+
+        section(getString(R.string.section_icons))
+        val packs = listOf(IconPacks.KEEP) + IconPacks.ALL
+        list.addView(card(segments(getString(R.string.icons_title), listOf(getString(R.string.wp_keep)) +
+            IconPacks.ALL.map { IconPacks.label(this, it) }, packs.indexOf(iconPack), mint) { i ->
+            iconPack = packs[i]; rerender()
+        }))
 
         list.addView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL

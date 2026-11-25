@@ -51,6 +51,7 @@ THEMES = [  # id, English, Myanmar, seed, card, ink
     ("pink", "Pink", "ပန်းနု", "#C9587F", "#F7DEE8", "#C9587F"),
     ("sky", "Sky", "မိုးပြာ", "#3E84C0", "#DDEBF4", "#3E84C0"),
     ("butter", "Butter", "ထောပတ်", "#B88A12", "#F7EDC6", "#B88A12"),
+    ("mowmow", "Mow Mow", "Mow Mow", "#C9824C", "#F7ECE3", "#C9824C"),
 ]
 
 PASTELS = [("Ink", "#35594D"), ("Mint", "#B9E4CF"), ("Lavender", "#D9D1F1"), ("Peach", "#F6D2B8"),
@@ -100,6 +101,13 @@ def build():
   <b>{e(en)}</b><span lang="my">{e(my)}</span><code>seed {seed}</code></figcaption></figure>'''
         for _id, en, my, seed, card, ink in THEMES)
 
+    mow_kinds = ["phone", "messaging", "camera", "settings", "files", "gallery", "clock", "calendar", "contacts",
+                 "search", "browser", "calculator", "recorder", "compass", "remote", "themes"]
+    mow_cards = "".join(
+        f'<figure class="mow-card">{icon_svg("mow_" + k, "ic").replace(chr(35) + "F3F7F4", chr(35) + "FFF3E6")}'
+        f'<figcaption>{e(k)}</figcaption></figure>' for k in mow_kinds)
+    mow_portrait = icon_svg("mow_mascot", "mow-hero").replace("#F3F7F4", "#FFF3E6")
+
     home = data_uri(os.path.join(HERE, "assets", "nx_default_wallpaper.jpg"), "image/jpeg")
     lock = data_uri(os.path.join(HERE, "assets", "nx_lock_wallpaper.jpg"), "image/jpeg")
 
@@ -107,7 +115,8 @@ def build():
     for key, val in {
         "{{ICON_CARDS}}": "\n".join(icon_cards), "{{SWATCHES}}": swatches, "{{THEME_CARDS}}": theme_cards,
         "{{HERO_ICON}}": icon_svg("mascot", "hero-ic"), "{{HOME_WP}}": home, "{{LOCK_WP}}": lock,
-        "{{ANATOMY}}": icon_svg("clock", "anatomy-ic"), "{{RRO_COUNT}}": str(len(TARGETS)),
+        "{{ANATOMY}}": icon_svg("clock", "anatomy-ic"), "{{RRO_COUNT}}": str(len([t for t in TARGETS.values() if t[2]])),
+        "{{MOW_CARDS}}": mow_cards, "{{MOW_PORTRAIT}}": mow_portrait,
     }.items():
         page = page.replace(key, val)
     os.makedirs(OUT, exist_ok=True)
@@ -232,6 +241,15 @@ tr:last-child td{border-bottom:none}
 .steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding:0;list-style:none}
 .steps li{background:var(--sheet);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;max-width:none}
 
+.mow{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}
+.mow-hero{width:100%;max-width:220px;height:auto}
+.mow-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;margin-top:18px}
+.mow-card{margin:0;background:var(--sheet);border:1px solid var(--line);border-radius:18px;padding:8px;display:grid;justify-items:center;gap:4px;font-size:12px;color:var(--muted)}
+.mow-card .ic{width:72px;height:72px}
+.sheet{list-style:none;padding:0;display:grid;gap:6px}
+.sheet li{display:flex;gap:10px;align-items:center;max-width:none}
+.sheet i{width:22px;height:22px;border-radius:50%;border:2px solid #5B3A2C;flex:none}
+@media (max-width:620px){.mow{grid-template-columns:1fr}}
 .callout{border-radius:18px;padding:16px 18px;margin-top:18px;background:var(--warn-soft);color:var(--ink)}
 .callout b{color:var(--warn)}
 .lessons{display:grid;gap:12px;margin-top:16px;padding:0;list-style:none}
@@ -371,6 +389,29 @@ a{color:var(--accent)}
     </tbody></table></div>
 
   <span class="section-no">05</span>
+  <h2>Mow Mow</h2>
+  <p class="col" lang="my">Mow Mow ဆိုတာ NX OS အတွက် ကိုယ်ပိုင် ဖန်တီးထားတဲ့ ဇာတ်ကောင်ပါ။ ပီချ်လိမ္မော်ရောင် tabby ကြောင်ကလေး တစ်ကောင်ဖြစ်ပါတယ်။ Mow Mow theme ရဲ့ အရောင်၊ wallpaper နဲ့ icon pack အားလုံးကို ဒီဇာတ်ကောင် တစ်ကောင်တည်းကနေ ထုတ်ထားပါတယ်။</p>
+  <div class="mow">
+    {{MOW_PORTRAIT}}
+    <ul class="sheet" lang="my">
+      <li><i style="background:#F6C69B"></i>အမွေး ပီချ်ရောင် <code>#F6C69B</code>၊ နဖူးမှာ caramel အစင်း ၃ ကြောင်း <code>#DE9459</code></li>
+      <li><i style="background:#FFF6EA"></i>ခရင်မ်ရောင် နှုတ်သီး <code>#FFF6EA</code>၊ "w" ပုံ ပါးစပ်၊ နှုတ်ခမ်းမွေး တစ်ဖက်ကို ၂ ချောင်း</li>
+      <li><i style="background:#F3AFBF"></i>ပန်းရောင် နားရွက်အတွင်း၊ ပါးပြင်နဲ့ အသဲပုံ နှာခေါင်း <code>#E8808F</code></li>
+      <li><i style="background:#5B3A2C"></i>Outline က NX အစိမ်းအစား cocoa ညိုရောင် <code>#5B3A2C</code></li>
+      <li><i style="background:#9FCDE9"></i>မိုးပြာရောင် လည်ပတ်ကြိုးနဲ့ ရွှေရောင် ခေါင်းလောင်း <code>#F2CB5B</code></li>
+      <li><i style="background:#C9824C"></i>Theme seed: caramel <code>#C9824C</code></li>
+    </ul>
+  </div>
+  <h3 lang="my">Mow Mow icon pack</h3>
+  <p class="col" lang="my">Icon တိုင်းကို <code>mowmow.py</code> က NX icon တွေကနေ အလိုအလျောက် generate လုပ်ပါတယ်။ App ပစ္စည်းကို Mow Mow palette နဲ့ ပြန်ဆွဲပြီး Mow Mow က နောက်ကနေ ချောင်းကြည့်ကာ လက်လေး ၂ ဖက်နဲ့ ကိုင်ထားပါတယ်။ ဒါကြောင့် app တစ်ခုချင်းစီက NX ပုံသဏ္ဌာန်အတိုင်း ကျန်ပြီး pack တစ်ခုလုံးက ဇာတ်ကောင်တစ်ကောင်တည်းလို ဖြစ်နေပါတယ်။ NX Home ရဲ့ painter ကလည်း Python ကနေ generate လုပ်ထားတဲ့ layout table တစ်ခုတည်းကို သုံးလို့ ပုံစံတူ ဆွဲပါတယ်။</p>
+  <div class="mow-grid">{{MOW_CARDS}}</div>
+  <ul class="lessons col" lang="my">
+    <li><b>Pack ပြောင်းစနစ်:</b> NX pack နဲ့ Mow Mow pack အတွက် app တစ်ခုစီကို RRO တစ်ခုစီ (၂၅ × ၂) ထားပြီး overlay category <code>dev.nx1.iconpack</code> ထဲမှာ စုထားပါတယ်။ NX Themes က <code>setEnabledExclusiveInCategory</code> နဲ့ ပြောင်းပါတယ် (preinstall လုပ်ထားတဲ့ NX Themes မှာ <code>CHANGE_OVERLAY_PACKAGES</code> လိုပါတယ်)။</li>
+    <li><b>NX Home:</b> <code>content://dev.nx1.themes.state</code> ကနေ pack ကို ဖတ်ပြီး ပြောင်းတာနဲ့ drawer ကို ချက်ချင်း ပြန်ဆွဲပါတယ်။</li>
+    <li><b>Mow Mow theme:</b> Mow Mow theme ကို apply လုပ်ရင် caramel အရောင်၊ Mow Mow wallpaper (home နဲ့ lock၊ sparkle အစား ခြေရာလေးတွေ) နဲ့ Mow Mow icon pack တစ်ပြိုင်နက် ပြောင်းပါတယ်။ တခြား NX theme ကို ပြန်ရွေးရင် NX pack ကို ပြန်ပြောင်းပါတယ်။</li>
+  </ul>
+
+  <span class="section-no">06</span>
   <h2 lang="my">Super ထဲကို ဘယ်လို ထည့်ထားလဲ</h2>
   <div class="tbl"><table lang="my">
     <thead><tr><th>Component</th><th>နေရာ</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
@@ -385,7 +426,7 @@ a{color:var(--accent)}
     </tbody></table></div>
   <div class="callout" lang="my"><b>သင်ခန်းစာ:</b> <code>config.xml</code> ထဲမှာ immutable overlay တွေကို mutable overlay အားလုံးရဲ့ အရှေ့မှာ ထားရပါမယ်။ ဒီ rule ကို ချိုးဖောက်ခဲ့လို့ zygote crash ဖြစ်ပြီး boot loop ဖြစ်ခဲ့ပါတယ်။ အခု build script မှာ ဒီ rule ကို စစ်ပေးတဲ့ <code>check_overlay_order</code> ပါပါတယ်။</div>
 
-  <span class="section-no">06</span>
+  <span class="section-no">07</span>
   <h2 lang="my">နောက်ထပ် လုပ်စရာများ (ပြန်လည်စစ်ဆေးမှု)</h2>
   <div class="tbl"><table lang="my">
     <thead><tr><th>အပိုင်း</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead>

@@ -1,0 +1,7 @@
+dev.nx1.themes.app-pngs-0 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/build/generated/res/pngs/release
+dev.nx1.themes.app-resValues-1 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/build/generated/res/resValues/release
+dev.nx1.themes.app-packageReleaseResources-2 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/build/intermediates/incremental/release/packageReleaseResources/merged.dir
+dev.nx1.themes.app-packageReleaseResources-3 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/build/intermediates/incremental/release/packageReleaseResources/stripped.dir
+dev.nx1.themes.app-release-4 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/build/intermediates/merged_res/release/mergeReleaseResources
+dev.nx1.themes.app-main-5 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/res
+dev.nx1.themes.app-release-6 /Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/release/res

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="dev.nx1.themes"
+    android:versionCode="2"
+    android:versionName="1.1" >
+
+    <uses-sdk
+        android:minSdkVersion="36"
+        android:targetSdkVersion="36" />
+    <!-- Monet colours and style (theme_customization_overlay_packages). Platform-signed. -->
+    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
+    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+    <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT" />
+    <!-- Icon packs: OverlayManager.setEnabledExclusiveInCategory (granted to the preinstalled app). -->
+    <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+
+    <application
+        android:extractNativeLibs="false"
+        android:icon="@drawable/nx_icon_themes"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" >
+        <activity
+            android:name="dev.nx1.themes.MainActivity"
+            android:exported="true" >
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- Settings > Wallpaper & style and the NX Settings Themes row land here. -->
+            <intent-filter>
+                <action android:name="dev.nx1.action.THEMES" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name="dev.nx1.themes.EditorActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name="dev.nx1.themes.WallpaperActivity"
+            android:exported="true"
+            android:icon="@drawable/nx_icon_themes"
+            android:label="@string/wallpapers_title" >
+            <intent-filter android:priority="10" >
+                <action android:name="android.intent.action.SET_WALLPAPER" />
+
+                <category android:name="android.intent.category.DEFAULT" />
+            </intent-filter>
+        </activity>
+
+        <!-- NX Home reads the active icon pack here (read-only). -->
+        <provider
+            android:name="dev.nx1.themes.StateProvider"
+            android:authorities="dev.nx1.themes.state"
+            android:exported="true" />
+
+        <service
+            android:name="dev.nx1.themes.NxLiveWallpaper"
+            android:exported="true"
+            android:label="@string/live_title"
+            android:permission="android.permission.BIND_WALLPAPER" >
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+
+            <meta-data
+                android:name="android.service.wallpaper"
+                android:resource="@xml/nx_live_wallpaper" />
+        </service>
+    </application>
+
+</manifest>

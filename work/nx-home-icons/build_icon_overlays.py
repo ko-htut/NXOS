@@ -40,7 +40,8 @@ TARGETS = {
     "Search": ("com.android.quicksearchbox", "search", ["mipmap/search_app_icon"]),
     "Settings": ("com.android.settings", "settings", ["mipmap/ic_launcher_settings"]),
     "SoundRecorder": ("com.android.soundrecorder", "recorder", ["mipmap/ic_app_soundrecorder"]),
-    "NXThemes": ("dev.nx1.themes", "themes", []),  # its own APK icon; listed so NX Home and the paper know it
+    "NXThemes": ("dev.nx1.themes", "themes", ["drawable/nx_icon_themes"]),
+    "NXRecents": ("dev.nx1.quickstep", "mascot_lavender", ["drawable/nx_icon_mascot_lavender"]),
     # No launcher entry, but shown in Settings > Apps, the chooser and splash screens.
     "Keyboard": ("com.android.inputmethod.latin", "keyboard", ["drawable/ic_launcher_keyboard"]),
     "Wallpapers": ("com.android.wallpaper", "wallpaper", ["drawable/ic_home"]),
@@ -62,18 +63,35 @@ LABELS = {
 
 # Targets whose resources sit in a named <overlayable>: the RRO must name it.
 TARGET_NAMES = {"Files": "DocumentsUICustomization"}
-VERSION_CODE = 3  # 2: anydpi resources; 3: Files names its overlayable
+VERSION_CODE = 4  # 2: anydpi resources; 3: Files names its overlayable; 4: icon-pack category
+
+# Icon packs: every pack has one RRO per target, all in one overlay category, so enabling a pack's overlay for an
+# app (OverlayManager.setEnabledExclusiveInCategory) turns the other packs' overlays for that app off.
+CATEGORY = "dev.nx1.iconpack"
+PACKS = {
+    # pack id: (overlay package prefix, APK name prefix, kind prefix, adaptive-icon paper, enabled by default)
+    "nx": ("dev.nx1.overlay.icons", "NXIcons", "", nxicons.PAPER, True),
+    "mowmow": ("dev.nx1.overlay.iconpack.mowmow", "NXMowMow", "mow_", "#FFFFF3E6", False),
+}
+
+
+def outputs():
+    """(overlay package, APK file name, enabled by default) for every pack RRO, for the super build."""
+    return [(f"{prefix}.{name.lower()}", f"{apk}-{name}.apk", on)
+            for prefix, apk, _k, _p, on in PACKS.values() for name, t in TARGETS.items() if t[2]]
 
 
 def run(*cmd):
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
 
 
-def build(name, target, kind, resources):
-    work = os.path.join(OUT, f"tmp-{name}")
+def build(name, target, base_kind, resources, pack="nx"):
+    prefix, apk_prefix, kind_prefix, paper, _on = PACKS[pack]
+    kind = kind_prefix + base_kind
+    work = os.path.join(OUT, f"tmp-{pack}-{name}")
     shutil.rmtree(work, ignore_errors=True)
     res = os.path.join(work, "res")
-    nxicons.write_res(res, [kind], folder="drawable-anydpi-v26")
+    nxicons.write_res(res, [kind], folder="drawable-anydpi-v26", paper=paper)
     os.makedirs(os.path.join(res, "xml"))
     items = "\n".join(f'    <item target="{r}" value="@drawable/nx_icon_{kind}" />' for r in resources)
     if name in LABELS:
@@ -91,11 +109,11 @@ def build(name, target, kind, resources):
     target_name = f' android:targetName="{TARGET_NAMES[name]}"' if name in TARGET_NAMES else ""
     with open(os.path.join(work, "AndroidManifest.xml"), "w") as fh:
         fh.write(f'''<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="dev.nx1.overlay.icons.{short}" android:versionCode="{VERSION_CODE}" android:versionName="1.{VERSION_CODE - 1}">
-    <!-- NX icon for {target}: its launcher icon resources become the NX "{kind}" icon. -->
+    package="{prefix}.{short}" android:versionCode="{VERSION_CODE}" android:versionName="1.{VERSION_CODE - 1}">
+    <!-- NX icon pack "{pack}" for {target}: its launcher icon resources become the "{kind}" icon. -->
     <overlay android:targetPackage="{target}"{target_name} android:isStatic="false" android:priority="2"
-        android:resourcesMap="@xml/nx_icons" />
-    <application android:hasCode="false" android:label="NX icon: {name}"
+        android:category="{CATEGORY}" android:resourcesMap="@xml/nx_icons" />
+    <application android:hasCode="false" android:label="NX icon ({pack}): {name}"
         android:icon="@drawable/nx_icon_{kind}" />
 </manifest>
 ''')
@@ -104,7 +122,7 @@ def build(name, target, kind, resources):
         "--min-sdk-version", "31", "--target-sdk-version", "36", "--no-resource-removal",
         "-o", f"{work}/unsigned.apk", f"{work}/compiled.zip")
     run(f"{BT}/zipalign", "-f", "4", f"{work}/unsigned.apk", f"{work}/aligned.apk")
-    apk = os.path.join(OUT, f"NXIcons-{name}.apk")
+    apk = os.path.join(OUT, f"{apk_prefix}-{name}.apk")
     run(f"{BT}/apksigner", "sign", "--key", f"{KEYS}/platform.pk8", "--cert", f"{KEYS}/platform.x509.pem",
         "--out", apk, f"{work}/aligned.apk")
     shutil.rmtree(work)
@@ -116,7 +134,8 @@ def build(name, target, kind, resources):
 if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     only = set(sys.argv[1:])
-    for name, (target, kind, resources) in TARGETS.items():
-        if (only and name not in only) or not resources:
-            continue
-        print(f"{build(name, target, kind, resources)}  {target}  {kind}")
+    for pack in PACKS:
+        for name, (target, kind, resources) in TARGETS.items():
+            if (only and name not in only and pack not in only) or not resources:
+                continue
+            print(f"{build(name, target, kind, resources, pack)}  {target}  {pack}/{kind}")

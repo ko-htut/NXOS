@@ -5,6 +5,8 @@
     <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT" />
+    <!-- Icon packs: OverlayManager.setEnabledExclusiveInCategory (granted to the preinstalled app). -->
+    <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
 
     <application
         android:label="@string/app_name"
@@ -34,6 +36,9 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- NX Home reads the active icon pack here (read-only). -->
+        <provider android:name=".StateProvider" android:authorities="dev.nx1.themes.state" android:exported="true" />
 
         <service android:name=".NxLiveWallpaper" android:exported="true"
             android:label="@string/live_title"

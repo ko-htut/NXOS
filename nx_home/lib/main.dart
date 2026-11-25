@@ -385,6 +385,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       final value = await widget.platform.status();
       if (mounted) setState(() => _status = value);
       nxPalette.value = NxPaletteData.fromList(value.palette);
+      nxIconPack.value = value.iconPack;
     } catch (_) {
       /* Keep the last known status while Android resumes. */
     }

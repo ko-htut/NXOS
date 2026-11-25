@@ -21,6 +21,7 @@ data class NxThemeSpec(
     val dark: Boolean? = null,   // null = leave the appearance as it is
     val wallpaper: String = WP_HILLS,
     val builtIn: Boolean = false,
+    val iconPack: String = IconPacks.KEEP,  // icon pack to switch to with this theme (or keep the current one)
 ) {
     /** Light pastel tone used for cards and the wallpaper sky. */
     val card: Int get() = seed?.let { blend(it, Color.WHITE, .84f) } ?: Color.parseColor("#EEF0EE")
@@ -31,7 +32,7 @@ data class NxThemeSpec(
 
     fun toJson(): JSONObject = JSONObject().put("v", 1).put("id", id).put("name", name)
         .put("seed", seed?.let { hex(it) } ?: JSONObject.NULL).put("style", style)
-        .put("dark", dark ?: JSONObject.NULL).put("wallpaper", wallpaper)
+        .put("dark", dark ?: JSONObject.NULL).put("wallpaper", wallpaper).put("iconPack", iconPack)
 
     companion object {
         const val STYLE_SOFT = "TONAL_SPOT"
@@ -44,7 +45,8 @@ data class NxThemeSpec(
         const val WP_MASCOT = "mascot"
         const val WP_LIVE = "live"
         const val WP_KEEP = "keep"
-        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_LIVE, WP_KEEP)
+        const val WP_MOWMOW = "mowmow"
+        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_LIVE, WP_KEEP)
 
         fun fromJson(o: JSONObject, builtIn: Boolean = false) = NxThemeSpec(
             id = o.optString("id").ifEmpty { "custom-" + System.currentTimeMillis() },
@@ -54,6 +56,7 @@ data class NxThemeSpec(
             dark = if (o.isNull("dark") || !o.has("dark")) null else o.optBoolean("dark"),
             wallpaper = o.optString("wallpaper").takeIf { it in WALLPAPERS } ?: WP_HILLS,
             builtIn = builtIn,
+            iconPack = o.optString("iconPack").takeIf { it in IconPacks.ALL } ?: IconPacks.KEEP,
         )
 
         fun hex(c: Int) = String.format("#%06X", c and 0xFFFFFF)
@@ -81,13 +84,16 @@ object ThemeStore {
 
     /** The NX palettes (same seeds as NX OS 1.1/1.2, so the current Monet setting is recognised). */
     fun builtIns(c: Context) = listOf(
-        NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true),
-        NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true),
-        NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true),
-        NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true),
-        NxThemeSpec("pink", c.getString(R.string.theme_pink), Color.parseColor("#C9587F"), builtIn = true),
-        NxThemeSpec("sky", c.getString(R.string.theme_sky), Color.parseColor("#3E84C0"), builtIn = true),
-        NxThemeSpec("butter", c.getString(R.string.theme_butter), Color.parseColor("#B88A12"), builtIn = true),
+        NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true, iconPack = IconPacks.NX),
+        // Mow Mow: the peach tabby kitten's caramel, her wallpaper and her icon pack.
+        NxThemeSpec("mowmow", c.getString(R.string.theme_mowmow), Color.parseColor("#C9824C"),
+            wallpaper = NxThemeSpec.WP_MOWMOW, builtIn = true, iconPack = IconPacks.MOWMOW),
+        NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX),
+        NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX),
+        NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX),
+        NxThemeSpec("pink", c.getString(R.string.theme_pink), Color.parseColor("#C9587F"), builtIn = true, iconPack = IconPacks.NX),
+        NxThemeSpec("sky", c.getString(R.string.theme_sky), Color.parseColor("#3E84C0"), builtIn = true, iconPack = IconPacks.NX),
+        NxThemeSpec("butter", c.getString(R.string.theme_butter), Color.parseColor("#B88A12"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("wallpaper", c.getString(R.string.theme_wallpaper), null, wallpaper = NxThemeSpec.WP_KEEP,
             builtIn = true),
     )
@@ -154,6 +160,8 @@ object ThemeStore {
         spec.dark?.let { setDark(c, it) }
         prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
         if (wallpaper) applyWallpaper(c, spec, spec.wallpaper)
+        if (wallpaper) IconPacks.apply(c, spec.iconPack)
+        c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
         return ok
     }
@@ -180,13 +188,13 @@ object ThemeStore {
                     WallpaperManager.FLAG_LOCK)
             }
             else -> {
-                val mascot = kind == NxThemeSpec.WP_MASCOT
-                wm.setBitmap(WallpaperArt.render(c, spec, w, h,
-                    if (mascot) WallpaperArt.Kind.HOME_MASCOT else WallpaperArt.Kind.HOME_HILLS), null, true,
-                    WallpaperManager.FLAG_SYSTEM)
-                wm.setBitmap(WallpaperArt.render(c, spec, w, h,
-                    if (mascot) WallpaperArt.Kind.LOCK_MASCOT else WallpaperArt.Kind.LOCK_HILLS), null, true,
-                    WallpaperManager.FLAG_LOCK)
+                val (home, lock) = when (kind) {
+                    NxThemeSpec.WP_MASCOT -> WallpaperArt.Kind.HOME_MASCOT to WallpaperArt.Kind.LOCK_MASCOT
+                    NxThemeSpec.WP_MOWMOW -> WallpaperArt.Kind.HOME_MOW to WallpaperArt.Kind.LOCK_MOW
+                    else -> WallpaperArt.Kind.HOME_HILLS to WallpaperArt.Kind.LOCK_HILLS
+                }
+                wm.setBitmap(WallpaperArt.render(c, spec, w, h, home), null, true, WallpaperManager.FLAG_SYSTEM)
+                wm.setBitmap(WallpaperArt.render(c, spec, w, h, lock), null, true, WallpaperManager.FLAG_LOCK)
             }
         }
         true

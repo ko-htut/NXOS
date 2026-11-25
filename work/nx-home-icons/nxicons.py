@@ -96,6 +96,9 @@ class Canvas:
     def restore(self):
         self.out.append(("end",))
 
+    def save_transform(self, tx, ty, scale):
+        self.out.append(("xform", tx, ty, scale))
+
     # -- NxIconPainter helpers -------------------------------------------------------------------------
     def path(self, d, color, outline=True):
         self.fill(d, color)
@@ -394,6 +397,9 @@ KINDS = {
 
 
 def draw(kind):
+    if kind.startswith("mow_"):
+        import mowmow
+        return mowmow.draw(kind[4:])
     c = Canvas()
     KINDS[kind](c)
     return c.out
@@ -411,6 +417,10 @@ def vector_xml(kind):
         elif op[0] == "group":
             body.append(f'{indent}<group android:pivotX="{f(op[1])}" android:pivotY="{f(op[2])}" '
                         f'android:rotation="{f(op[3])}">')
+            indent += "    "
+        elif op[0] == "xform":
+            body.append(f'{indent}<group android:translateX="{f(op[1])}" android:translateY="{f(op[2])}" '
+                        f'android:scaleX="{f(op[3])}" android:scaleY="{f(op[3])}">')
             indent += "    "
         elif op[0] == "end":
             indent = indent[:-4]
@@ -446,6 +456,8 @@ def svg(kind):
                        f'stroke-linejoin="round" d="{op[1]}"/>')
         elif op[0] == "group":
             out.append(f'<g transform="rotate({op[3]} {op[1]} {op[2]})">')
+        elif op[0] == "xform":
+            out.append(f'<g transform="translate({op[1]} {op[2]}) scale({op[3]})">')
         elif op[0] == "end":
             out.append("</g>")
     return ('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="216" height="216">'
@@ -453,7 +465,7 @@ def svg(kind):
             f'<g transform="translate({OFFSET} {OFFSET}) scale({SCALE})">' + "".join(out) + "</g></svg>")
 
 
-def write_res(res_dir, kinds, folder="drawable"):
+def write_res(res_dir, kinds, folder="drawable", paper=None):
     """folder="drawable-anydpi-v26" for RROs: an overlay value is used only when its configuration is at least as
     good a match as the target's, and a target's mipmap-xhdpi PNG beats a plain drawable/; anydpi beats every
     density."""
@@ -466,7 +478,7 @@ def write_res(res_dir, kinds, folder="drawable"):
             fh.write(adaptive_xml(k))
     with open(os.path.join(res_dir, "values", "nx_icon_colors.xml"), "w") as fh:
         fh.write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n'
-                 f'    <color name="nx_icon_paper">{PAPER}</color>\n</resources>\n')
+                 f'    <color name="nx_icon_paper">{paper or PAPER}</color>\n</resources>\n')
 
 
 if __name__ == "__main__":

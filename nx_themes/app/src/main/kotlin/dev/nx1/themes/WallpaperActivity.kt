@@ -22,7 +22,7 @@ import android.widget.Toast
  * system's wallpaper entry points offer the NX set first.
  */
 class WallpaperActivity : NxPage() {
-    private var mascot = false
+    private var art = 0  // 0 hills, 1 NX mascot, 2 Mow Mow
     private var busy = false
 
     override fun render() {
@@ -35,8 +35,8 @@ class WallpaperActivity : NxPage() {
 
         section(getString(R.string.section_collection))
         list.addView(card(segments(getString(R.string.wallpaper_kind),
-            listOf(getString(R.string.wp_hills), getString(R.string.wp_mascot)), if (mascot) 1 else 0) { i ->
-            mascot = i == 1; render()
+            listOf(getString(R.string.wp_hills), getString(R.string.wp_mascot), getString(R.string.wp_mowmow)), art) { i ->
+            art = i; render()
         }))
 
         val items = mutableListOf<Pair<String, View>>()
@@ -49,7 +49,7 @@ class WallpaperActivity : NxPage() {
             setOnClickListener { chooseTarget(getString(R.string.wp_default)) { flags -> setDefault(flags) } }
         }
         ThemeStore.all(this).filter { it.seed != null }.forEach { t ->
-            items += t.name to Thumb(this, t, mascot).apply {
+            items += t.name to Thumb(this, t, homeKind()).apply {
                 setOnClickListener { chooseTarget(t.name) { flags -> setArt(t, flags) } }
             }
         }
@@ -90,12 +90,15 @@ class WallpaperActivity : NxPage() {
     private fun setArt(t: NxThemeSpec, flags: Int): Boolean {
         val (w, h) = size()
         val wm = WallpaperManager.getInstance(this)
-        if (flags and WallpaperManager.FLAG_SYSTEM != 0) wm.setBitmap(WallpaperArt.render(this, t, w, h,
-            if (mascot) WallpaperArt.Kind.HOME_MASCOT else WallpaperArt.Kind.HOME_HILLS), null, true, WallpaperManager.FLAG_SYSTEM)
-        if (flags and WallpaperManager.FLAG_LOCK != 0) wm.setBitmap(WallpaperArt.render(this, t, w, h,
-            if (mascot) WallpaperArt.Kind.LOCK_MASCOT else WallpaperArt.Kind.LOCK_HILLS), null, true, WallpaperManager.FLAG_LOCK)
+        if (flags and WallpaperManager.FLAG_SYSTEM != 0)
+            wm.setBitmap(WallpaperArt.render(this, t, w, h, homeKind()), null, true, WallpaperManager.FLAG_SYSTEM)
+        if (flags and WallpaperManager.FLAG_LOCK != 0)
+            wm.setBitmap(WallpaperArt.render(this, t, w, h, lockKind()), null, true, WallpaperManager.FLAG_LOCK)
         return true
     }
+
+    private fun homeKind() = when (art) { 1 -> WallpaperArt.Kind.HOME_MASCOT; 2 -> WallpaperArt.Kind.HOME_MOW; else -> WallpaperArt.Kind.HOME_HILLS }
+    private fun lockKind() = when (art) { 1 -> WallpaperArt.Kind.LOCK_MASCOT; 2 -> WallpaperArt.Kind.LOCK_MOW; else -> WallpaperArt.Kind.LOCK_HILLS }
 
     private fun setDefault(flags: Int): Boolean {
         val wm = WallpaperManager.getInstance(this)
@@ -121,13 +124,12 @@ class WallpaperActivity : NxPage() {
     }
 
     /** A rounded thumbnail drawn straight from the wallpaper art. */
-    private class Thumb(context: Context, val spec: NxThemeSpec, val mascot: Boolean) : View(context) {
+    private class Thumb(context: Context, val spec: NxThemeSpec, val kind: WallpaperArt.Kind) : View(context) {
         private val r = 16 * resources.displayMetrics.density
         override fun onDraw(cv: Canvas) {
             cv.save()
             cv.clipPath(Path().apply { addRoundRect(RectF(0f, 0f, width.toFloat(), height.toFloat()), r, r, Path.Direction.CW) })
-            WallpaperArt.draw(context, cv, spec, width.toFloat(), height.toFloat(),
-                if (mascot) WallpaperArt.Kind.HOME_MASCOT else WallpaperArt.Kind.HOME_HILLS)
+            WallpaperArt.draw(context, cv, spec, width.toFloat(), height.toFloat(), kind)
             cv.restore()
         }
     }

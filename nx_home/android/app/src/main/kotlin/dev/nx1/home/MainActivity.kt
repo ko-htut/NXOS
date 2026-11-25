@@ -77,6 +77,8 @@ class MainActivity : FlutterActivity() {
         widgetController = LauncherWidgetController(this, flutterEngine)
         registerPackageCallback()
         NxNotificationListener.onChange = { channel?.invokeMethod("badgesChanged", null) }
+        // NX Themes notifies here when the icon pack or theme changes; Dart then refreshes the status.
+        runCatching { contentResolver.registerContentObserver(NX_THEMES_STATE, false, themesObserver) }
         if (!unlockReceiverRegistered) {
             val filter = IntentFilter(Intent.ACTION_USER_PRESENT)
             if (Build.VERSION.SDK_INT >= 33) {
@@ -445,6 +447,7 @@ class MainActivity : FlutterActivity() {
             "wifi" to (capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true),
             "isDefaultHome" to isDefaultHome(),
             "darkWallpaperText" to wallpaperSupportsDarkText(),
+            "iconPack" to iconPack(),
         ) + (themePalette()?.let { mapOf("palette" to it) } ?: emptyMap())
     }
 
@@ -832,7 +835,21 @@ class MainActivity : FlutterActivity() {
         super.cleanUpFlutterEngine(flutterEngine)
     }
 
+    private val themesObserver = object : android.database.ContentObserver(android.os.Handler(android.os.Looper.getMainLooper())) {
+        override fun onChange(selfChange: Boolean) {
+            channel?.invokeMethod("iconPackChanged", null)
+        }
+    }
+
+    /** The active NX icon pack from NX Themes ("nx" when NX Themes is missing). */
+    private fun iconPack(): String = runCatching {
+        contentResolver.query(NX_THEMES_STATE, null, null, null, null)?.use { c ->
+            if (c.moveToFirst()) c.getString(c.getColumnIndexOrThrow("iconPack")) else null
+        }
+    }.getOrNull() ?: "nx"
+
     override fun onDestroy() {
+        runCatching { contentResolver.unregisterContentObserver(themesObserver) }
         NxNotificationListener.onChange = null
         packageCallback?.let { launcherApps?.unregisterCallback(it) }
         packageCallback = null
@@ -848,6 +865,7 @@ class MainActivity : FlutterActivity() {
     }
 
     companion object {
+        private val NX_THEMES_STATE: android.net.Uri = android.net.Uri.parse("content://dev.nx1.themes.state")
         /** Apps whose own launcher label is broken, by package. */
         private val LABEL_OVERRIDES = mapOf("com.wtwd.compass" to R.string.label_compass)
 

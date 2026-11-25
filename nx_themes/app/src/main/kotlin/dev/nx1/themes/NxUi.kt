@@ -151,8 +151,7 @@ class ThemePreview(context: Context) : View(context) {
         set(value) { field = value; invalidate() }
 
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val icons = listOf(R.drawable.nx_icon_phone, R.drawable.nx_icon_messaging, R.drawable.nx_icon_camera,
-        R.drawable.nx_icon_browser).map { context.getDrawable(it)!! }
+    private val packIcons = IconPacks.ALL.associateWith { pack -> IconPacks.previewIcons(pack).map { context.getDrawable(it)!! } }
 
     override fun onMeasure(w: Int, h: Int) {
         val width = MeasureSpec.getSize(w)
@@ -171,7 +170,12 @@ class ThemePreview(context: Context) : View(context) {
         cv.save()
         cv.clipPath(Path().apply { addRoundRect(rect, r, r, Path.Direction.CW) })
         cv.translate(left, 0f)
-        val kind = if (s.wallpaper == NxThemeSpec.WP_MASCOT) WallpaperArt.Kind.HOME_MASCOT else WallpaperArt.Kind.HOME_HILLS
+        val kind = when (s.wallpaper) {
+            NxThemeSpec.WP_MASCOT -> WallpaperArt.Kind.HOME_MASCOT
+            NxThemeSpec.WP_MOWMOW -> WallpaperArt.Kind.HOME_MOW
+            else -> WallpaperArt.Kind.HOME_HILLS
+        }
+        val icons = packIcons.getValue(if (s.iconPack in IconPacks.ALL) s.iconPack else IconPacks.current(context))
         WallpaperArt.draw(context, cv, s, pw, ph, kind)
         if (dark) { p.color = Color.argb(110, 10, 20, 14); cv.drawRect(0f, 0f, pw, ph, p) }
         // Clock.

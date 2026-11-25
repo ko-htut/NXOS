@@ -75,4 +75,12 @@
     <string name="target_home">Home screen</string>
     <string name="target_lock">Lock screen</string>
     <string name="target_both">Home and lock screens</string>
+    <string name="theme_mowmow">Mow Mow</string>
+    <string name="pack_nx">NX</string>
+    <string name="pack_mowmow">Mow Mow</string>
+    <string name="section_icons">Icons</string>
+    <string name="icons_title">Icon pack</string>
+    <string name="icons_note">Icon packs switch for every app once NX Themes is part of the system image. Until then, only the preview changes.</string>
+    <string name="icons_done">%1$s icons on</string>
+    <string name="wp_mowmow">Mow Mow</string>
 </resources>

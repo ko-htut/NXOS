@@ -88,7 +88,9 @@ class NxLiveWallpaper : WallpaperService() {
             try {
                 val t = (SystemClock.uptimeMillis() - start) / 1000f
                 WallpaperArt.draw(this@NxLiveWallpaper, canvas, spec, frameRect.width().toFloat(),
-                    frameRect.height().toFloat(), WallpaperArt.Kind.HOME_HILLS, time = t + .001f, offset = offset)
+                    frameRect.height().toFloat(),
+                    if (spec.wallpaper == NxThemeSpec.WP_MOWMOW) WallpaperArt.Kind.HOME_MOW else WallpaperArt.Kind.HOME_HILLS,
+                    time = t + .001f, offset = offset)
             } finally {
                 holder.unlockCanvasAndPost(canvas)
             }

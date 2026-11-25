@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.11.1" type="configured_issues">
+    <config id="BlockedPrivateApi" severity="ignore"/>
+    <config id="DiscouragedPrivateApi" severity="ignore"/>
+    <config id="PrivateApi" severity="ignore"/>
+    <config id="ProtectedPermissions" severity="ignore"/>
+
+</incidents>

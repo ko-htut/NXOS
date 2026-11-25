@@ -1,3 +1,4 @@
+import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:nx_home/launcher_platform.dart';
@@ -29,6 +30,20 @@ LauncherApp _app(String packageName, String label) => LauncherApp(
 );
 
 void main() {
+  test('the Mow Mow pack paints every kind and repaints when the pack changes', () {
+    for (final kind in NxIconKind.values) {
+      final recorder = PictureRecorder();
+      NxIconPainter(NxIconSpec(kind), mow: true)
+          .paint(Canvas(recorder), const Size.square(64));
+      recorder.endRecording();
+    }
+    const spec = NxIconSpec(NxIconKind.phone);
+    expect(
+      const NxIconPainter(spec).shouldRepaint(const NxIconPainter(spec, mow: true)),
+      isTrue,
+    );
+  });
+
   test('a remote-control app does not borrow the phone icon', () {
     final remote = nxIconForApp(
       _app('com.duokan.phone.remotecontroller', 'Mi Remote'),

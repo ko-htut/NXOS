@@ -48,6 +48,17 @@ class MainActivity : NxPage() {
             ThemeStore.setStyle(this, NxThemeSpec.STYLES[i]); render()
         }))
 
+        section(getString(R.string.section_icons))
+        val pack = IconPacks.current(this)
+        list.addView(card(segments(getString(R.string.icons_title), IconPacks.ALL.map { IconPacks.label(this, it) },
+            IconPacks.ALL.indexOf(pack), current.ink) { i ->
+            val chosen = IconPacks.ALL[i]
+            work(getString(R.string.icons_done, IconPacks.label(this, chosen))) { IconPacks.apply(this, chosen); true }
+        }, iconRow(pack)))
+        if (!IconPacks.canSwitch(this)) list.addView(text(getString(R.string.icons_note), 13f, muted).apply {
+            setPadding(dp(10), dp(8), dp(10), 0)
+        })
+
         section(getString(R.string.section_appearance))
         list.addView(card(segments(getString(R.string.appearance_title),
             listOf(getString(R.string.appearance_light), getString(R.string.appearance_dark)), if (dark) 1 else 0, current.ink) { i ->
@@ -75,6 +86,15 @@ class MainActivity : NxPage() {
         list.addView(card(
             row(getString(R.string.import_title), getString(R.string.import_summary)) { importDialog() },
         ))
+    }
+
+    private fun iconRow(pack: String) = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
+        setPadding(dp(12), 0, dp(12), dp(16))
+        IconPacks.previewIcons(pack).forEach { id ->
+            addView(android.widget.ImageView(context).apply { setImageResource(id) },
+                LinearLayout.LayoutParams(0, dp(56), 1f))
+        }
     }
 
     private fun styleLabels() = listOf(getString(R.string.style_soft), getString(R.string.style_vivid),

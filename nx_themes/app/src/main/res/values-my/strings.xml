@@ -75,4 +75,12 @@
     <string name="target_home">Home screen</string>
     <string name="target_lock">Lock screen</string>
     <string name="target_both">Home နဲ့ Lock နှစ်ခုလုံး</string>
+    <string name="theme_mowmow">Mow Mow</string>
+    <string name="pack_nx">NX</string>
+    <string name="pack_mowmow">Mow Mow</string>
+    <string name="section_icons">Icon များ</string>
+    <string name="icons_title">Icon pack</string>
+    <string name="icons_note">NX Themes ကို system image ထဲ ထည့်ပြီးမှ app အားလုံးရဲ့ icon pack ပြောင်းပါမယ်။ အခုလောလောဆယ် preview ပဲ ပြောင်းပါမယ်။</string>
+    <string name="icons_done">%1$s icon များ ဖွင့်ပြီးပါပြီ</string>
+    <string name="wp_mowmow">Mow Mow</string>
 </resources>
