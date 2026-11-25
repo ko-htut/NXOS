@@ -132,6 +132,10 @@ sys.path.insert(0, str(HERE.parent / "nx-sounds"))
 from make_pack_sounds import PACKS as _SOUND_PACKS, outputs as _pack_sound_outputs  # noqa: E402
 PACK_SOUNDS = _pack_sound_outputs()
 PACK_SOUND_DIRS = ["/system/product/media/audio/ui/nx"] + [f"/system/product/media/audio/ui/nx/{p}" for p in _SOUND_PACKS]
+# Pack haptics (work/nx-sounds/make_pack_haptics.py): ringtone vibration patterns the ringtone URI points at.
+from make_pack_haptics import outputs as _pack_haptic_outputs  # noqa: E402
+PACK_HAPTICS = _pack_haptic_outputs()
+PACK_SOUND_DIRS += ["/system/product/media/audio/vibrations", "/system/product/media/audio/vibrations/nx"]
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
 NX_DISPLAY_ID = "NX OS 1.2 (CP3A.260905.010)"
@@ -377,6 +381,7 @@ def build_system(gsi, out_dir):
         **{f"/system/product/media/audio/{group}/{name}.ogg": SOUNDS / group / f"{name}.ogg"
            for group, names in NX_SOUNDS.items() for name in names},
         **PACK_SOUNDS,
+        **PACK_HAPTICS,
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",

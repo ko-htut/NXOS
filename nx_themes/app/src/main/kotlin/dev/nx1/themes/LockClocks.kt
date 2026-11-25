@@ -25,7 +25,8 @@ object LockClocks {
     const val ELEGANT = "elegant"
     const val ROYAL = "royal"
     const val CALM = "calm"
-    val ALL = listOf(ROUND, CHUBBY, DASH, LIGHT, ELEGANT, ROYAL, CALM)
+    const val TECH = "tech"
+    val ALL = listOf(ROUND, CHUBBY, DASH, LIGHT, ELEGANT, ROYAL, CALM, TECH)
 
     private const val KEY = "lock_screen_custom_clock_face"
     private const val FLEX = "DIGITAL_CLOCK_FLEX"
@@ -38,17 +39,19 @@ object LockClocks {
         ELEGANT -> floatArrayOf(700f, 55f, 0f, 0f)
         ROYAL -> floatArrayOf(600f, 100f, 0f, 0f)
         CALM -> floatArrayOf(400f, 108f, 50f, 0f)
+        TECH -> floatArrayOf(650f, 151f, 0f, 0f)
         else -> floatArrayOf(500f, 110f, 100f, 0f)
     }
 
     /** The clock a built-in pack uses (packs the user makes keep the current clock unless they pick one). */
     fun forPack(id: String) = when (id) {
-        "mowmow", "panda" -> CHUBBY
+        "mowmow", "panda", "luffy" -> CHUBBY
         "naruto" -> DASH
         "erosensi" -> LIGHT
         "rouge" -> ELEGANT
         "mandalay" -> ROYAL
         "bagan" -> CALM
+        "cypher" -> TECH
         "wallpaper" -> KEEP
         else -> ROUND
     }

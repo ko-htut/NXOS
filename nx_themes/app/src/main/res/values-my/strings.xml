@@ -94,6 +94,16 @@
     <string name="bagan_live_name">Bagan Live</string>
     <string name="bagan_live_description">ပုဂံရဲ့ မနက်ခင်းမှာ မြူတွေ ညင်သာစွာ ရွေ့လျားနေပါတယ်</string>
     <string name="bagan_live_choose_home">Bagan Live အတွက် Home screen ကို ရွေးပါ။</string>
+    <string name="theme_luffy">Luffy</string>
+    <string name="theme_cypher">Nuclear Cypher</string>
+    <string name="cypher_home_name">Core access · Home</string>
+    <string name="cypher_lock_name">Cipher wheel · Lock</string>
+    <string name="cypher_live_name">Nuclear Cypher Live</string>
+    <string name="cypher_live_description">တောက်ပနေတဲ့ reactor core ဘေးမှာ code မိုးတွေ ရွာကျနေပါတယ်</string>
+    <string name="luffy_home_name">ပင်လယ်ပေါ်က ကောက်ရိုးဦးထုပ် · Home</string>
+    <string name="luffy_lock_name">ညကင်းစောင့် · Lock</string>
+    <string name="luffy_live_name">Luffy Live</string>
+    <string name="luffy_live_description">ပင်လယ်ပြင်မှာ နေရောင်တောက်ပြီး ဇင်ယော်ငှက်တွေ သင်္ဘောနားက ပျံဝဲနေပါတယ်</string>
     <string name="panda_live_name">Panda Cute Live</string>
     <string name="panda_live_description">ညင်သာစွာ လှုပ်ရှားနေတဲ့ ပန်ဒါလေးရဲ့ ညမြင်ကွင်း</string>
     <string name="rouge_live_name">Midnight Rouge Live</string>
@@ -185,5 +195,12 @@
     <string name="store_use_short">သုံးမယ်</string>
     <string name="store_use_icons_named">%1$s icon ကို သုံးမယ်</string>
     <string name="store_use_font_named">%1$s font ကို သုံးမယ်</string>
-    <string name="store_has_clock">Lock နာရီ</string>
+    <string name="store_has_clock">နာရီ</string>
+    <!-- .nxtheme theme packs (DataPacks) -->
+    <string name="pack_import">Theme pack ဖိုင် ထည့်ရန်</string>
+    <string name="pack_imported">%1$s ကို ထည့်ပြီးပါပြီ</string>
+    <string name="pack_import_failed">ဒီ pack ကို ထည့်လို့ မရပါ: %1$s</string>
+    <string name="pack_remove">Pack ကို ဖယ်ရန်</string>
+    <string name="pack_remove_confirm">%1$s ကို ဖုန်းကနေ ဖယ်မလား? တခြား theme မ apply မချင်း အခု ပုံစံ ဆက်ရှိနေပါမယ်။</string>
+    <string name="pack_removed">%1$s ကို ဖယ်ပြီးပါပြီ</string>
 </resources>

@@ -94,6 +94,16 @@
     <string name="bagan_live_name">Bagan Live</string>
     <string name="bagan_live_description">Soft morning mist drifts over Bagan</string>
     <string name="bagan_live_choose_home">Choose Home screen for Bagan Live.</string>
+    <string name="theme_luffy">Luffy</string>
+    <string name="theme_cypher">Nuclear Cypher</string>
+    <string name="cypher_home_name">Core access · Home</string>
+    <string name="cypher_lock_name">Cipher wheel · Lock</string>
+    <string name="cypher_live_name">Nuclear Cypher Live</string>
+    <string name="cypher_live_description">Code rain falls past a pulsing reactor core</string>
+    <string name="luffy_home_name">Straw hat at sea · Home</string>
+    <string name="luffy_lock_name">Night watch · Lock</string>
+    <string name="luffy_live_name">Luffy Live</string>
+    <string name="luffy_live_description">Sun glints dance on the sea as gulls glide past the ship</string>
     <string name="panda_live_name">Panda Cute Live</string>
     <string name="panda_live_description">A gently animated panda night scene</string>
     <string name="rouge_live_name">Midnight Rouge Live</string>
@@ -185,5 +195,12 @@
     <string name="store_use_short">Use</string>
     <string name="store_use_icons_named">Use %1$s icons</string>
     <string name="store_use_font_named">Use the %1$s font</string>
-    <string name="store_has_clock">Lock clock</string>
+    <string name="store_has_clock">Clock</string>
+    <!-- .nxtheme theme packs (DataPacks) -->
+    <string name="pack_import">Add a theme pack file</string>
+    <string name="pack_imported">%1$s added</string>
+    <string name="pack_import_failed">Couldn\'t add this pack: %1$s</string>
+    <string name="pack_remove">Remove pack</string>
+    <string name="pack_remove_confirm">Remove %1$s from this phone? The current look stays until you apply another one.</string>
+    <string name="pack_removed">%1$s removed</string>
 </resources>

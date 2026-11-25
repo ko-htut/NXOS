@@ -110,6 +110,8 @@ class NxHomeWidgets extends StatelessWidget {
       'erosensi' => NxPaperClockStyle.erosensi,
       'mandalay' => NxPaperClockStyle.mandalay,
       'bagan' => NxPaperClockStyle.bagan,
+      'luffy' => NxPaperClockStyle.luffy,
+      'cypher' => NxPaperClockStyle.cypher,
       _ => null,
     };
     return Semantics(

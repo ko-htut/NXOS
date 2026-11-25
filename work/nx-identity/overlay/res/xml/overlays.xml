@@ -19,4 +19,6 @@
     <item target="drawable/ic_audio_vol" value="@drawable/nx_audio_ic_audio_vol" />
     <item target="drawable/ic_audio_vol_mute" value="@drawable/nx_audio_ic_audio_vol_mute" />
     <!-- /NX-AUDIO -->
+    <!-- Pack haptics: let Ringtone play the vibration_uri of the ringtone (work/nx-sounds/make_pack_haptics.py). -->
+    <item target="bool/config_ringtoneVibrationSettingsSupported" value="@bool/nx_true" />
 </overlay>

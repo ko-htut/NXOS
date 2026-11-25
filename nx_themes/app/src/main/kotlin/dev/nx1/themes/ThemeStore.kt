@@ -56,8 +56,11 @@ data class NxThemeSpec(
         const val WP_NARUTO = "naruto"
         const val WP_MANDALAY = "mandalay"
         const val WP_BAGAN = "bagan"
+        const val WP_LUFFY = "luffy"
+        const val WP_CYPHER = "cypher"
+        const val WP_PACK = "pack"     // a data pack's own wallpaper files (DataPacks); not offered for custom themes
         val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_EROSENSI, WP_ROUGE, WP_PANDA, WP_NARUTO,
-            WP_MANDALAY, WP_BAGAN, WP_LIVE, WP_KEEP)
+            WP_MANDALAY, WP_BAGAN, WP_LUFFY, WP_CYPHER, WP_LIVE, WP_KEEP)
 
         fun fromJson(o: JSONObject, builtIn: Boolean = false) = NxThemeSpec(
             id = o.optString("id").ifEmpty { "custom-" + System.currentTimeMillis() },
@@ -121,6 +124,14 @@ object ThemeStore {
             wallpaper = NxThemeSpec.WP_MANDALAY, builtIn = true, iconPack = IconPacks.MANDALAY),
         NxThemeSpec("bagan", c.getString(R.string.theme_bagan), Color.parseColor("#A64C34"),
             wallpaper = NxThemeSpec.WP_BAGAN, builtIn = true, iconPack = IconPacks.BAGAN),
+        // Luffy: straw-hat red, the open sea, a ship's wheel clock and sea-shanty sounds.
+        NxThemeSpec("luffy", c.getString(R.string.theme_luffy), Color.parseColor("#C8362C"),
+            style = NxThemeSpec.STYLE_VIVID, wallpaper = NxThemeSpec.WP_LUFFY, builtIn = true, iconPack = IconPacks.LUFFY,
+            font = FontStyles.SOFT),
+        // Nuclear Cypher: a hacker terminal in phosphor green on black glass; always dark.
+        NxThemeSpec("cypher", c.getString(R.string.theme_cypher), Color.parseColor("#1FA866"),
+            style = NxThemeSpec.STYLE_VIVID, dark = true, wallpaper = NxThemeSpec.WP_CYPHER, builtIn = true,
+            iconPack = IconPacks.CYPHER, font = FontStyles.CLEAN),
         NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX),
@@ -139,7 +150,7 @@ object ThemeStore {
         (0 until a.length()).map { NxThemeSpec.fromJson(a.getJSONObject(it)) }
     }.getOrDefault(emptyList())
 
-    fun all(c: Context) = builtIns(c) + custom(c)
+    fun all(c: Context) = builtIns(c) + DataPacks.all(c) + custom(c)
 
     fun find(c: Context, id: String) = all(c).firstOrNull { it.id == id }
 
@@ -181,6 +192,8 @@ object ThemeStore {
         PANDA(R.drawable.nx_panda_home, R.drawable.nx_panda_lock),
         MANDALAY(R.drawable.nx_mandalay_home, R.drawable.nx_mandalay_lock),
         BAGAN(R.drawable.nx_bagan_home, R.drawable.nx_bagan_lock),
+        LUFFY(R.drawable.nx_luffy_home, R.drawable.nx_luffy_lock),
+        CYPHER(R.drawable.nx_cypher_home, R.drawable.nx_cypher_lock),
     }
 
     fun illustratedPair(kind: String): IllustratedPair? = when (kind) {
@@ -190,6 +203,8 @@ object ThemeStore {
         NxThemeSpec.WP_NARUTO -> IllustratedPair.NARUTO
         NxThemeSpec.WP_MANDALAY -> IllustratedPair.MANDALAY
         NxThemeSpec.WP_BAGAN -> IllustratedPair.BAGAN
+        NxThemeSpec.WP_LUFFY -> IllustratedPair.LUFFY
+        NxThemeSpec.WP_CYPHER -> IllustratedPair.CYPHER
         else -> null
     }
 
@@ -251,7 +266,9 @@ object ThemeStore {
             Settings.Secure.putString(c.contentResolver, MONET_KEY, json.toString())
         }.getOrDefault(false)
         val appearanceOk = spec.dark?.let { setDark(c, it) } ?: true
-        val illustrated = if (wallpaper) applyIllustratedTheme(c, spec.wallpaper) else null
+        val illustrated = if (!wallpaper) null
+            else if (spec.wallpaper == NxThemeSpec.WP_PACK) DataPacks.applyWallpapers(c, spec.id)
+            else applyIllustratedTheme(c, spec.wallpaper)
         val wallpaperOk = !wallpaper || (illustrated?.complete ?: applyWallpaper(c, spec, spec.wallpaper))
         if (paletteOk) prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
         val iconResult = if (icons && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
@@ -259,7 +276,8 @@ object ThemeStore {
         val soundResult = if (sounds && SoundPacks.available(c, spec.sounds)) SoundPacks.apply(c, spec.sounds) else null
         val clockResult = if (clock && spec.clock != LockClocks.KEEP) {
             // The pack's own lock art is known; otherwise ask the lock wallpaper itself.
-            val darkLock = if (wallpaper && spec.wallpaper != NxThemeSpec.WP_KEEP) illustratedPair(spec.wallpaper) != null
+            val darkLock = if (wallpaper && spec.wallpaper == NxThemeSpec.WP_PACK) DataPacks.lockIsDark(c, spec.id)
+                else if (wallpaper && spec.wallpaper != NxThemeSpec.WP_KEEP) illustratedPair(spec.wallpaper) != null
                 else LockClocks.lockIsDark(c)
             LockClocks.apply(c, spec.clock, spec.seed?.let { LockClocks.tone(it, darkLock) })
         } else null
@@ -386,6 +404,7 @@ object ThemeStore {
 
     /** Home and lock follow the theme's existing gallery art or wallpaper service. */
     fun applyWallpaper(c: Context, spec: NxThemeSpec, kind: String): Boolean = runCatching {
+        if (kind == NxThemeSpec.WP_PACK) return DataPacks.applyWallpapers(c, spec.id).complete
         applyIllustratedTheme(c, kind)?.let { return it.complete }
         val wm = WallpaperManager.getInstance(c)
         val m = c.resources.displayMetrics

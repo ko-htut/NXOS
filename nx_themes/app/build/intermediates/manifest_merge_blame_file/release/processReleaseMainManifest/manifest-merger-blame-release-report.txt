@@ -1,8 +1,8 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
 3    package="dev.nx1.themes"
-4    android:versionCode="13"
-5    android:versionName="2.0" >
+4    android:versionCode="21"
+5    android:versionName="2.8" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="36"
@@ -11,255 +11,412 @@
 11    <uses-permission android:name="android.permission.WRITE_SECURE_SETTINGS" />
 11-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:4:5-80
 11-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:4:22-77
-12    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
-12-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:5:5-80
-12-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:5:22-77
-13    <uses-permission android:name="android.permission.SET_WALLPAPER" />
-13-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:6:5-72
-13-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:6:22-69
-14    <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT" />
-14-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:7:5-82
-14-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:7:22-79
-15    <!-- Icon packs: OverlayManager.setEnabledExclusiveInCategory (granted to the preinstalled app). -->
-16    <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
-16-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:9:5-82
-16-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:9:22-79
-17
-18    <!-- Font style overlays (work/nx-fonts), checked before a pack names one. -->
-19    <queries>
-19-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:12:5-17:15
-20        <package android:name="dev.nx1.overlay.font.soft" />
-20-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:13:9-61
-20-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:13:18-58
-21        <package android:name="dev.nx1.overlay.font.classic" />
-21-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:14:9-64
-21-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:14:18-61
-22        <package android:name="dev.nx1.overlay.font.script" />
-22-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:15:9-63
-22-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:15:18-60
-23        <package android:name="dev.nx1.overlay.font.clean" />
-23-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:16:9-62
-23-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:16:18-59
-24    </queries>
-25
-26    <application
-26-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:19:5-101:19
-27        android:extractNativeLibs="false"
-28        android:icon="@drawable/nx_icon_themes"
-28-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:21:9-48
-29        android:label="@string/app_name"
-29-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:20:9-41
-30        android:supportsRtl="true"
-30-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:23:9-35
-31        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" >
-31-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:22:9-77
-32
-33        <!--
-34             Customize: fine control (style, icons, font, appearance, wallpapers). Settings' Wallpaper row lands
-35             on the store; this stays exported for older NX Settings overlays that name it.
-36        -->
-37        <activity
-37-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:27:9-74
-38            android:name="dev.nx1.themes.MainActivity"
-38-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:27:19-47
-39            android:exported="true" />
-39-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:27:48-71
+12    <!-- Pack sounds: RingtoneManager defaults (platform signature) and reading the system media items. -->
+13    <uses-permission android:name="android.permission.WRITE_SETTINGS" />
+13-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:6:5-73
+13-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:6:22-70
+14    <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+14-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:7:5-75
+14-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:7:22-72
+15    <uses-permission android:name="android.permission.MODIFY_DAY_NIGHT_MODE" />
+15-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:8:5-80
+15-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:8:22-77
+16    <uses-permission android:name="android.permission.SET_WALLPAPER" />
+16-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:9:5-72
+16-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:9:22-69
+17    <uses-permission android:name="android.permission.SET_WALLPAPER_COMPONENT" />
+17-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:10:5-82
+17-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:10:22-79
+18    <!-- Icon packs: OverlayManager.setEnabledExclusiveInCategory (granted to the preinstalled app). -->
+19    <uses-permission android:name="android.permission.CHANGE_OVERLAY_PACKAGES" />
+19-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:12:5-82
+19-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:12:22-79
+20
+21    <!-- Font style overlays (work/nx-fonts), checked before a pack names one. -->
+22    <queries>
+22-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:15:5-20:15
+23        <package android:name="dev.nx1.overlay.font.soft" />
+23-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:16:9-61
+23-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:16:18-58
+24        <package android:name="dev.nx1.overlay.font.classic" />
+24-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:17:9-64
+24-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:17:18-61
+25        <package android:name="dev.nx1.overlay.font.script" />
+25-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:18:9-63
+25-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:18:18-60
+26        <package android:name="dev.nx1.overlay.font.clean" />
+26-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:19:9-62
+26-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:19:18-59
+27    </queries>
+28
+29    <application
+29-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:22:5-156:19
+30        android:extractNativeLibs="false"
+31        android:icon="@drawable/nx_icon_themes"
+31-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:24:9-48
+32        android:label="@string/app_name"
+32-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:23:9-41
+33        android:supportsRtl="true"
+33-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:26:9-35
+34        android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" >
+34-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:25:9-77
+35
+36        <!--
+37             Customize: fine control (style, icons, font, appearance, wallpapers). Settings' Wallpaper row lands
+38             on the store; this stays exported for older NX Settings overlays that name it.
+39        -->
 40        <activity
-40-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:29:9-81
-41            android:name="dev.nx1.themes.PackDetailActivity"
-41-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:29:19-53
-42            android:exported="false" />
-42-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:29:54-78
-43
-44        <!-- NX Theme Store: one-tap theme packs. Launcher entry, Settings > Wallpaper and the NX1 hub. -->
-45        <activity
-45-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:32:9-41:20
-46            android:name="dev.nx1.themes.StoreActivity"
-46-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:32:19-48
-47            android:exported="true" >
-47-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:32:49-72
-48            <intent-filter>
-48-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:33:13-36:29
-49                <action android:name="android.intent.action.MAIN" />
-49-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:34:17-69
-49-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:34:25-66
-50
-51                <category android:name="android.intent.category.LAUNCHER" />
-51-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:35:17-77
-51-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:35:27-74
-52            </intent-filter>
-53            <intent-filter>
-53-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:37:13-40:29
-54                <action android:name="dev.nx1.action.THEMES" />
-54-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:38:17-64
-54-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:38:25-61
-55
-56                <category android:name="android.intent.category.DEFAULT" />
-56-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:39:17-76
-56-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:39:27-73
-57            </intent-filter>
-58        </activity>
-59        <activity
-59-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:43:9-44:58
-60            android:name="dev.nx1.themes.EditorActivity"
-60-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:43:19-49
-61            android:exported="false"
-61-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:43:50-74
-62            android:windowSoftInputMode="adjustResize" />
-62-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:44:13-55
-63        <activity
-63-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:9-52:20
-64            android:name="dev.nx1.themes.WallpaperActivity"
-64-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:19-52
-65            android:exported="true"
-65-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:53-76
-66            android:icon="@drawable/nx_icon_themes"
-66-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:47:13-52
-67            android:label="@string/wallpapers_title" >
-67-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:77-117
-68            <intent-filter android:priority="10" >
-68-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:48:13-51:29
-68-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:48:28-49
-69                <action android:name="android.intent.action.SET_WALLPAPER" />
-69-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:49:17-78
-69-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:49:25-75
-70
-71                <category android:name="android.intent.category.DEFAULT" />
-71-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:39:17-76
-71-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:39:27-73
-72            </intent-filter>
-73        </activity>
-74
-75        <!-- NX Home reads the active icon pack here (read-only). -->
-76        <provider
-76-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:55:9-118
-77            android:name="dev.nx1.themes.StateProvider"
-77-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:55:19-48
-78            android:authorities="dev.nx1.themes.state"
-78-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:55:49-91
-79            android:exported="true" />
-79-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:55:92-115
-80
-81        <service
-81-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:57:9-64:19
-82            android:name="dev.nx1.themes.NxLiveWallpaper"
-82-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:57:18-49
-83            android:exported="true"
-83-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:57:50-73
-84            android:label="@string/live_title"
-84-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:58:13-47
-85            android:permission="android.permission.BIND_WALLPAPER" >
-85-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:59:13-67
-86            <intent-filter>
-86-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:13-62:29
-87                <action android:name="android.service.wallpaper.WallpaperService" />
-87-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:17-85
-87-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:25-82
-88            </intent-filter>
-89
-90            <meta-data
-90-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-109
-91                android:name="android.service.wallpaper"
-91-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:24-64
-92                android:resource="@xml/nx_live_wallpaper" />
-92-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:65-106
-93        </service>
-94        <service
-94-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:9-73:19
-95            android:name="dev.nx1.themes.NarutoLiveWallpaper"
-95-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:18-53
-96            android:exported="true"
-96-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:54-77
-97            android:label="@string/naruto_live_name"
-97-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:67:13-53
-98            android:permission="android.permission.BIND_WALLPAPER" >
-98-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:68:13-67
-99            <intent-filter>
-99-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:13-62:29
-100                <action android:name="android.service.wallpaper.WallpaperService" />
-100-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:17-85
-100-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:25-82
-101            </intent-filter>
-102
-103            <meta-data
-103-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-109
-104                android:name="android.service.wallpaper"
-104-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:24-64
-105                android:resource="@xml/naruto_live_wallpaper" />
-105-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:65-106
-106        </service>
-107        <service
-107-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:75:9-82:19
-108            android:name="dev.nx1.themes.ErosensiLiveWallpaper"
-108-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:75:18-55
-109            android:exported="true"
-109-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:75:56-79
-110            android:label="@string/erosensi_live_name"
-110-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:76:13-55
-111            android:permission="android.permission.BIND_WALLPAPER" >
-111-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:77:13-67
-112            <intent-filter>
-112-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:13-62:29
-113                <action android:name="android.service.wallpaper.WallpaperService" />
-113-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:17-85
-113-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:25-82
-114            </intent-filter>
-115
-116            <meta-data
-116-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-109
-117                android:name="android.service.wallpaper"
-117-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:24-64
-118                android:resource="@xml/erosensi_live_wallpaper" />
-118-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:65-106
-119        </service>
-120        <service
-120-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:84:9-91:19
-121            android:name="dev.nx1.themes.RougeLiveWallpaper"
-121-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:84:18-52
-122            android:exported="true"
-122-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:84:53-76
-123            android:label="@string/rouge_live_name"
-123-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:85:13-52
-124            android:permission="android.permission.BIND_WALLPAPER" >
-124-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:86:13-67
-125            <intent-filter>
-125-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:13-62:29
-126                <action android:name="android.service.wallpaper.WallpaperService" />
-126-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:17-85
-126-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:25-82
-127            </intent-filter>
-128
-129            <meta-data
-129-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-109
-130                android:name="android.service.wallpaper"
-130-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:24-64
-131                android:resource="@xml/rouge_live_wallpaper" />
-131-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:65-106
-132        </service>
-133        <service
-133-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:93:9-100:19
-134            android:name="dev.nx1.themes.PandaLiveWallpaper"
-134-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:93:18-52
-135            android:exported="true"
-135-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:93:53-76
-136            android:label="@string/panda_live_name"
-136-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:94:13-52
-137            android:permission="android.permission.BIND_WALLPAPER" >
-137-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:95:13-67
-138            <intent-filter>
-138-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:13-62:29
-139                <action android:name="android.service.wallpaper.WallpaperService" />
-139-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:17-85
-139-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:25-82
-140            </intent-filter>
-141
-142            <meta-data
-142-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-109
-143                android:name="android.service.wallpaper"
-143-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:24-64
-144                android:resource="@xml/panda_live_wallpaper" />
-144-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:65-106
-145        </service>
-146    </application>
-147
-148</manifest>
+40-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:30:9-74
+41            android:name="dev.nx1.themes.MainActivity"
+41-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:30:19-47
+42            android:exported="true" />
+42-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:30:48-71
+43        <activity
+43-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:32:9-81
+44            android:name="dev.nx1.themes.PackDetailActivity"
+44-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:32:19-53
+45            android:exported="false" />
+45-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:32:54-78
+46
+47        <!-- NX Theme Store: one-tap theme packs. Launcher entry, Settings > Wallpaper and the NX1 hub. -->
+48        <activity
+48-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:35:9-44:20
+49            android:name="dev.nx1.themes.StoreActivity"
+49-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:35:19-48
+50            android:exported="true" >
+50-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:35:49-72
+51            <intent-filter>
+51-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:36:13-39:29
+52                <action android:name="android.intent.action.MAIN" />
+52-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:37:17-69
+52-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:37:25-66
+53
+54                <category android:name="android.intent.category.LAUNCHER" />
+54-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:38:17-77
+54-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:38:27-74
+55            </intent-filter>
+56            <intent-filter>
+56-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:40:13-43:29
+57                <action android:name="dev.nx1.action.THEMES" />
+57-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:41:17-64
+57-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:41:25-61
+58
+59                <category android:name="android.intent.category.DEFAULT" />
+59-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:42:17-76
+59-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:42:27-73
+60            </intent-filter>
+61        </activity>
+62        <activity
+62-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:9-47:58
+63            android:name="dev.nx1.themes.EditorActivity"
+63-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:19-49
+64            android:exported="false"
+64-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:46:50-74
+65            android:windowSoftInputMode="adjustResize" />
+65-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:47:13-55
+66        <activity
+66-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:49:9-55:20
+67            android:name="dev.nx1.themes.WallpaperActivity"
+67-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:49:19-52
+68            android:exported="true"
+68-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:49:53-76
+69            android:icon="@drawable/nx_icon_themes"
+69-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:50:13-52
+70            android:label="@string/wallpapers_title" >
+70-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:49:77-117
+71            <intent-filter android:priority="10" >
+71-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:51:13-54:29
+71-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:51:28-49
+72                <action android:name="android.intent.action.SET_WALLPAPER" />
+72-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:52:17-78
+72-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:52:25-75
+73
+74                <category android:name="android.intent.category.DEFAULT" />
+74-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:42:17-76
+74-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:42:27-73
+75            </intent-filter>
+76        </activity>
+77
+78        <!-- NX Home reads the active icon pack here (read-only). -->
+79        <provider
+79-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:58:9-118
+80            android:name="dev.nx1.themes.StateProvider"
+80-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:58:19-48
+81            android:authorities="dev.nx1.themes.state"
+81-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:58:49-91
+82            android:exported="true" />
+82-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:58:92-115
+83
+84        <service
+84-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:9-67:19
+85            android:name="dev.nx1.themes.NxLiveWallpaper"
+85-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:18-49
+86            android:exported="true"
+86-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:60:50-73
+87            android:label="@string/live_title"
+87-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:61:13-47
+88            android:permission="android.permission.BIND_WALLPAPER" >
+88-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:62:13-67
+89            <intent-filter>
+89-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+90                <action android:name="android.service.wallpaper.WallpaperService" />
+90-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+90-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+91            </intent-filter>
+92
+93            <meta-data
+93-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+94                android:name="android.service.wallpaper"
+94-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+95                android:resource="@xml/nx_live_wallpaper" />
+95-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+96        </service>
+97        <service
+97-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:69:9-76:19
+98            android:name="dev.nx1.themes.NarutoLiveWallpaper"
+98-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:69:18-53
+99            android:exported="true"
+99-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:69:54-77
+100            android:label="@string/naruto_live_name"
+100-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:70:13-53
+101            android:permission="android.permission.BIND_WALLPAPER" >
+101-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:71:13-67
+102            <intent-filter>
+102-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+103                <action android:name="android.service.wallpaper.WallpaperService" />
+103-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+103-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+104            </intent-filter>
+105
+106            <meta-data
+106-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+107                android:name="android.service.wallpaper"
+107-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+108                android:resource="@xml/naruto_live_wallpaper" />
+108-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+109        </service>
+110        <service
+110-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:78:9-85:19
+111            android:name="dev.nx1.themes.CypherLiveWallpaper"
+111-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:78:18-53
+112            android:exported="true"
+112-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:78:54-77
+113            android:label="@string/cypher_live_name"
+113-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:79:13-53
+114            android:permission="android.permission.BIND_WALLPAPER" >
+114-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:80:13-67
+115            <intent-filter>
+115-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+116                <action android:name="android.service.wallpaper.WallpaperService" />
+116-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+116-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+117            </intent-filter>
+118
+119            <meta-data
+119-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+120                android:name="android.service.wallpaper"
+120-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+121                android:resource="@xml/cypher_live_wallpaper" />
+121-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+122        </service>
+123        <service
+123-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:87:9-94:19
+124            android:name="dev.nx1.themes.LuffyLiveWallpaper"
+124-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:87:18-52
+125            android:exported="true"
+125-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:87:53-76
+126            android:label="@string/luffy_live_name"
+126-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:88:13-52
+127            android:permission="android.permission.BIND_WALLPAPER" >
+127-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:89:13-67
+128            <intent-filter>
+128-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+129                <action android:name="android.service.wallpaper.WallpaperService" />
+129-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+129-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+130            </intent-filter>
+131
+132            <meta-data
+132-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+133                android:name="android.service.wallpaper"
+133-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+134                android:resource="@xml/luffy_live_wallpaper" />
+134-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+135        </service>
+136        <service
+136-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:96:9-103:19
+137            android:name="dev.nx1.themes.ErosensiLiveWallpaper"
+137-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:96:18-55
+138            android:exported="true"
+138-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:96:56-79
+139            android:label="@string/erosensi_live_name"
+139-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:97:13-55
+140            android:permission="android.permission.BIND_WALLPAPER" >
+140-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:98:13-67
+141            <intent-filter>
+141-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+142                <action android:name="android.service.wallpaper.WallpaperService" />
+142-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+142-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+143            </intent-filter>
+144
+145            <meta-data
+145-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+146                android:name="android.service.wallpaper"
+146-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+147                android:resource="@xml/erosensi_live_wallpaper" />
+147-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+148        </service>
+149        <service
+149-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:105:9-112:19
+150            android:name="dev.nx1.themes.RougeLiveWallpaper"
+150-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:105:18-52
+151            android:exported="true"
+151-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:105:53-76
+152            android:label="@string/rouge_live_name"
+152-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:106:13-52
+153            android:permission="android.permission.BIND_WALLPAPER" >
+153-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:107:13-67
+154            <intent-filter>
+154-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+155                <action android:name="android.service.wallpaper.WallpaperService" />
+155-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+155-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+156            </intent-filter>
+157
+158            <meta-data
+158-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+159                android:name="android.service.wallpaper"
+159-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+160                android:resource="@xml/rouge_live_wallpaper" />
+160-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+161        </service>
+162        <service
+162-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:114:9-121:19
+163            android:name="dev.nx1.themes.PandaLiveWallpaper"
+163-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:114:18-52
+164            android:exported="true"
+164-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:114:53-76
+165            android:label="@string/panda_live_name"
+165-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:115:13-52
+166            android:permission="android.permission.BIND_WALLPAPER" >
+166-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:116:13-67
+167            <intent-filter>
+167-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+168                <action android:name="android.service.wallpaper.WallpaperService" />
+168-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+168-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+169            </intent-filter>
+170
+171            <meta-data
+171-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+172                android:name="android.service.wallpaper"
+172-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+173                android:resource="@xml/panda_live_wallpaper" />
+173-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+174        </service>
+175        <service
+175-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:123:9-130:19
+176            android:name="dev.nx1.themes.BaganLiveWallpaper"
+176-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:123:18-52
+177            android:exported="true"
+177-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:123:53-76
+178            android:label="@string/bagan_live_name"
+178-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:124:13-52
+179            android:permission="android.permission.BIND_WALLPAPER" >
+179-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:125:13-67
+180            <intent-filter>
+180-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:63:13-65:29
+181                <action android:name="android.service.wallpaper.WallpaperService" />
+181-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:17-85
+181-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:64:25-82
+182            </intent-filter>
+183
+184            <meta-data
+184-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:13-109
+185                android:name="android.service.wallpaper"
+185-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:24-64
+186                android:resource="@xml/bagan_live_wallpaper" />
+186-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:66:65-106
+187        </service>
+188        <!-- .nxtheme theme packs: open from Files, share, or the store's picker (DataPacks). -->
+189        <activity
+189-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:132:9-143:20
+190            android:name="dev.nx1.themes.PackImportActivity"
+190-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:132:19-53
+191            android:excludeFromRecents="true"
+191-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:133:13-46
+192            android:exported="true"
+192-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:132:54-77
+193            android:noHistory="true"
+193-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:133:47-71
+194            android:theme="@android:style/Theme.Translucent.NoTitleBar" >
+194-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:132:78-137
+195            <intent-filter>
+195-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:134:13-142:29
+196                <action android:name="android.intent.action.VIEW" />
+196-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:135:17-69
+196-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:135:25-66
+197                <action android:name="android.intent.action.SEND" />
+197-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:136:17-69
+197-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:136:25-66
+198
+199                <category android:name="android.intent.category.DEFAULT" />
+199-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:42:17-76
+199-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:42:27-73
+200
+201                <data android:scheme="content" />
+201-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:138:17-50
+201-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:138:23-47
+202                <data android:mimeType="application/x-nxtheme" />
+202-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:138:17-50
+202-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:139:23-63
+203                <data android:mimeType="application/zip" />
+203-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:138:17-50
+203-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:139:23-63
+204                <data android:mimeType="application/octet-stream" />
+204-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:138:17-50
+204-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:139:23-63
+205            </intent-filter>
+206        </activity>
+207        <!-- adb: "content write" to content://dev.nx1.themes.packs/import with the pack on stdin (DUMP: shell and system only). -->
+208        <provider
+208-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:145:9-146:114
+209            android:name="dev.nx1.themes.PackImportProvider"
+209-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:145:19-53
+210            android:authorities="dev.nx1.themes.packs"
+210-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:145:54-96
+211            android:exported="true"
+211-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:145:97-120
+212            android:readPermission="android.permission.DUMP"
+212-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:146:13-61
+213            android:writePermission="android.permission.DUMP" />
+213-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:146:62-111
+214        <!-- E1 lab (theme packs as data): FRRO icons from adb only; DUMP is held by the shell and the system. -->
+215        <receiver
+215-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:148:9-155:20
+216            android:name="dev.nx1.themes.FrroLabReceiver"
+216-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:148:19-50
+217            android:exported="true"
+217-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:148:51-74
+218            android:permission="android.permission.DUMP" >
+218-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:148:75-119
+219            <intent-filter>
+219-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:149:13-154:29
+220                <action android:name="dev.nx1.themes.FRRO_APPLY" />
+220-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:150:17-68
+220-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:150:25-65
+221                <action android:name="dev.nx1.themes.FRRO_REMOVE" />
+221-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:151:17-69
+221-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:151:25-66
+222                <action android:name="dev.nx1.themes.SOUND_IMPORT" />
+222-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:152:17-70
+222-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:152:25-67
+223                <action android:name="dev.nx1.themes.SOUND_REMOVE" />
+223-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:153:17-70
+223-->/Users/minthanhtut/project/os/New AI Room AOSP/nx_themes/app/src/main/AndroidManifest.xml:153:25-67
+224            </intent-filter>
+225        </receiver>
+226    </application>
+227
+228</manifest>

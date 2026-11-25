@@ -418,6 +418,12 @@ def draw(kind):
     if kind.startswith("bagan_"):
         import bagan
         return bagan.draw(kind.removeprefix("bagan_"))
+    if kind.startswith("luffy_"):
+        import luffy
+        return luffy.draw(kind.removeprefix("luffy_"))
+    if kind.startswith("cypher_"):
+        import cypher
+        return cypher.draw(kind.removeprefix("cypher_"))
     c = Canvas()
     KINDS[kind](c)
     return c.out

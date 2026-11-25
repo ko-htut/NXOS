@@ -142,6 +142,8 @@ void main() {
       'panda',
       'mandalay',
       'bagan',
+      'luffy',
+      'cypher',
       'mowmow',
     ]) {
       nxIconPack.value = pack;

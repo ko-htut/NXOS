@@ -2,7 +2,9 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
 import 'nx_bagan_icons.dart';
+import 'nx_cypher_icons.dart';
 import 'nx_erosensi_icons.dart';
+import 'nx_luffy_icons.dart';
 import 'nx_mandalay_icons.dart';
 import 'nx_mowmow_layout.dart';
 import 'nx_naruto_icons.dart';
@@ -282,6 +284,10 @@ class NxIconPainter extends CustomPainter {
         paintMandalayIcon(canvas, artworkKind);
       case 'bagan':
         paintBaganIcon(canvas, artworkKind);
+      case 'luffy':
+        paintLuffyIcon(canvas, artworkKind);
+      case 'cypher':
+        paintCypherIcon(canvas, artworkKind);
       case 'mowmow' when !quiet:
         _mowMow(canvas);
       default:

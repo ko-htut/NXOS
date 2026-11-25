@@ -23,6 +23,11 @@ object StoreArt {
 
     /** Draws the pack's home (or lock) wallpaper to cover w x h. */
     fun drawWallpaper(c: Context, cv: Canvas, spec: NxThemeSpec, w: Float, h: Float, lock: Boolean = false) {
+        if (spec.wallpaper == NxThemeSpec.WP_PACK) {
+            DataPacks.wallpaperPreview(c, spec.id, lock)?.let {
+                IllustratedWallpaperArt.draw(cv, it, w, h, Paint(Paint.FILTER_BITMAP_FLAG)); return
+            }
+        }
         val pair = ThemeStore.illustratedPair(spec.wallpaper)
         if (pair != null) {
             IllustratedWallpaperArt.draw(cv, illustrated(c, if (lock) pair.lock else pair.home), w, h, Paint(Paint.FILTER_BITMAP_FLAG))
@@ -51,11 +56,13 @@ object StoreArt {
         "nx" to R.drawable.nx_banner_nx, "naruto" to R.drawable.nx_banner_naruto, "mowmow" to R.drawable.nx_banner_mowmow,
         "erosensi" to R.drawable.nx_banner_erosensi, "rouge" to R.drawable.nx_banner_rouge, "panda" to R.drawable.nx_banner_panda,
         "mandalay" to R.drawable.nx_banner_mandalay, "bagan" to R.drawable.nx_banner_bagan,
+        "luffy" to R.drawable.nx_banner_luffy, "cypher" to R.drawable.nx_banner_cypher,
         "mint" to R.drawable.nx_banner_mint, "lavender" to R.drawable.nx_banner_lavender, "peach" to R.drawable.nx_banner_peach,
         "pink" to R.drawable.nx_banner_pink, "sky" to R.drawable.nx_banner_sky, "butter" to R.drawable.nx_banner_butter,
     )
 
     fun banner(c: Context, spec: NxThemeSpec): Bitmap? {
+        if (DataPacks.isData(spec.id)) return DataPacks.banner(c, spec.id)
         val res = BANNERS[spec.id] ?: return null
         return cache.get(res) ?: android.graphics.BitmapFactory.decodeResource(c.resources, res)?.also { cache.put(res, it) }
     }

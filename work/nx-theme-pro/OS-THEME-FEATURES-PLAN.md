@@ -71,6 +71,13 @@ SystemUI ထဲမှာ `drawable/stat_sys_roaming`, `stat_sys_roaming_updated`
   **သိထားရန်:** Notification ရှိချိန်မှာ ပြတဲ့ small clock မှာ `wght` နဲ့ အရောင်ပဲ သက်ရောက်ပါတယ်။ `wdth` နဲ့ `slnt` မပေါ်ပါ။
   Large clock မှာ ပေါ်မပေါ် မစစ်ရသေးပါ။
 
+- **အဆင့် C (haptic):** လမ်းကြောင်း အစအဆုံး ရှိပါတယ်။
+  Telecom `Ringer.hasExplicitVibration()` → default ringtone URI ရဲ့ `vibration_uri` → `Ringtone` က XML ကို parse လုပ်ပြီး ထပ်ခါထပ်ခါ ကစားတယ်။
+  `enable_ringtone_haptics_customization` က ဒီ build မှာ `true` ပုံသေ ဖြစ်ပြီး `config_ringtoneVibrationSettingsSupported` ကို NXIdentity 1.5 က true လုပ်ပါတယ်
+  (static overlay မို့ flash လိုပါတယ်)။ Pattern တွေက `make_pack_haptics.py` (pack ၉ ခု၊ အဖွင့်အပိတ် အချိန်ပဲ ပါပါတယ်၊ vibrator မှာ amplitude မရှိလို့ပါ)။
+  `SoundPacks.apply()` က ဖိုင်ရှိပြီး framework ခွင့်ပြုမှပဲ parameter ကို ထည့်ပါတယ်။
+  XML ကို `cmd vibrator_manager xml` နဲ့ ဖုန်းမှာ စမ်းပြီးပါပြီ။ ဖုန်းဝင်တဲ့အချိန် စမ်းတာက flash ပြီးမှ ကျန်ပါတယ်။
+
 ## အဆင့်လိုက် အစီအစဉ်
 
 1. **အဆင့် A (Small, သေချာ):** 5 (status bar glyph) နဲ့ 2a (charging ripple RRO) ကို တစ်ခါတည်း လုပ်ပြီး super ထဲ ထည့်မယ်။

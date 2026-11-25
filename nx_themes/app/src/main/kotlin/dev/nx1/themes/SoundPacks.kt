@@ -26,7 +26,7 @@ import java.io.File
 object SoundPacks {
     const val KEEP = "keep"
     val ALL = listOf(IconPacks.NX, IconPacks.MOWMOW, IconPacks.NARUTO, IconPacks.EROSENSI, IconPacks.ROUGE,
-        IconPacks.PANDA, IconPacks.MANDALAY, IconPacks.BAGAN)
+        IconPacks.PANDA, IconPacks.MANDALAY, IconPacks.BAGAN, IconPacks.LUFFY, IconPacks.CYPHER)
 
     enum class Kind(val type: Int, val label: Int) {
         RINGTONE(RingtoneManager.TYPE_RINGTONE, R.string.sound_ringtone),
@@ -55,11 +55,19 @@ object SoundPacks {
 
     private fun uiDir(pack: String) = if (pack == IconPacks.NX) UI_ROOT else "$UI_ROOT/nx/$pack"
 
-    fun label(c: Context, pack: String) =
-        if (pack == KEEP) c.getString(R.string.sound_keep) else IconPacks.label(c, pack)
+    /** UI sounds come from the image; a data pack names the library pack it uses (or none). */
+    private fun uiDir(c: Context, pack: String): String? =
+        if (DataPacks.isData(pack)) DataPacks.uiSounds(c, pack)?.let { uiDir(it) } else uiDir(pack)
+
+    fun label(c: Context, pack: String) = when {
+        pack == KEEP -> c.getString(R.string.sound_keep)
+        DataPacks.isData(pack) -> ThemeStore.find(c, pack)?.name ?: pack
+        else -> IconPacks.label(c, pack)
+    }
 
     /** The media item for a sound file: the system copy (internal volume), or a copy in shared storage. */
     fun uri(c: Context, pack: String, kind: Kind): Uri? {
+        if (DataPacks.isData(pack)) return ImportedSounds.find(c, pack, kind)
         val name = file(pack, kind)
         for (volume in listOf(MediaStore.Audio.Media.INTERNAL_CONTENT_URI, MediaStore.Audio.Media.EXTERNAL_CONTENT_URI)) {
             runCatching {
@@ -73,28 +81,50 @@ object SoundPacks {
     }
 
     /** Whether this image has the pack's sounds (an older image has only the NX ones). */
-    fun available(c: Context, pack: String) = pack != KEEP && uri(c, pack, Kind.RINGTONE) != null
+    fun available(c: Context, pack: String) = pack != KEEP &&
+        (uri(c, pack, Kind.RINGTONE) != null || DataPacks.isData(pack) && DataPacks.uiSounds(c, pack) != null)
 
     data class ApplyResult(val applied: Int, val total: Int) {
         val complete get() = applied == total
     }
 
     /** Sets the pack's ringtone, notification and alarm sounds and its UI sounds. */
+    /**
+     * Pack haptics: the ringtone URI carries `vibration_uri` (work/nx-sounds/make_pack_haptics.py), which Ringtone
+     * plays and repeats while the phone rings, and Telecom then skips its own vibration. Only when the image has the
+     * pattern file and the framework allows ringtone vibration (NXIdentity sets config_ringtoneVibrationSettingsSupported);
+     * otherwise the plain URI keeps Telecom's normal vibration.
+     */
+    private fun withHaptics(c: Context, base: Uri, pack: String): Uri {
+        val style = if (DataPacks.isData(pack)) DataPacks.haptics(c, pack) ?: return base else pack
+        val path = "/product/media/audio/vibrations/nx/$style.ahv"
+        val supported = runCatching {
+            val r = android.content.res.Resources.getSystem()
+            r.getBoolean(r.getIdentifier("config_ringtoneVibrationSettingsSupported", "bool", "android"))
+        }.getOrDefault(false)
+        if (!supported || !File(path).canRead()) return base
+        return base.buildUpon().appendQueryParameter("vibration_uri", Uri.fromFile(File(path)).toString()).build()
+    }
+
     fun apply(c: Context, pack: String): ApplyResult {
         if (pack == KEEP) return ApplyResult(0, 0)
         var applied = 0
         Kind.values().forEach { kind ->
-            val u = uri(c, pack, kind) ?: return@forEach
+            val base = uri(c, pack, kind) ?: return@forEach
+            val u = if (kind == Kind.RINGTONE) withHaptics(c, base, pack) else base
             if (runCatching { RingtoneManager.setActualDefaultRingtoneUri(c, kind.type, u); true }.getOrDefault(false)) applied++
         }
-        val dir = uiDir(pack)
+        val dir = uiDir(c, pack)
         UI.forEach { (key, name) ->
             val path = "$dir/$name.ogg"
-            if (File(path).exists() &&
+            if (dir != null && File(path).exists() &&
                 runCatching { Settings.Global.putString(c.contentResolver, key, path) }.getOrDefault(false)) applied++
         }
         if (applied > 0) c.getSharedPreferences(PREFS, 0).edit().putString(KEY, pack).apply()
-        return ApplyResult(applied, Kind.values().size + UI.size)
+        // A data pack may carry only some sounds, or no UI sound style; count what it has.
+        val total = if (!DataPacks.isData(pack)) Kind.values().size + UI.size
+            else Kind.values().count { uri(c, pack, it) != null } + if (dir != null) UI.size else 0
+        return ApplyResult(applied, total)
     }
 
     /** The pack whose ringtone is set now (or the last pack applied when the ringtone is something else). */
@@ -107,7 +137,8 @@ object SoundPacks {
                 }
             }.getOrNull()
         }
-        return ALL.firstOrNull { file(it, Kind.RINGTONE) == name } ?: KEEP
+        ALL.firstOrNull { file(it, Kind.RINGTONE) == name }?.let { return it }
+        return DataPacks.all(c).firstOrNull { ImportedSounds.displayName(it.id, Kind.RINGTONE) == name }?.id ?: KEEP
     }
 
     // -- Snapshot for "Restore previous look" -----------------------------------------------------------------------

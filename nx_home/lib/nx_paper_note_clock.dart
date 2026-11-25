@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 const _plum = Color(0xFF2D264C);
 
-enum NxPaperClockStyle { erosensi, mandalay, bagan }
+enum NxPaperClockStyle { erosensi, mandalay, bagan, luffy, cypher }
 
 /// Theme-specific paper faces for the existing NX Clock card.
 class NxPaperNoteClock extends StatelessWidget {
@@ -41,6 +41,16 @@ class NxPaperNoteClock extends StatelessWidget {
         const Color(0xFF492719),
         const Color(0xFF64412B),
       ),
+      NxPaperClockStyle.luffy => (
+        const _LuffyMapPainter(),
+        const Color(0xFF3A2414),
+        const Color(0xFF9E2A22),
+      ),
+      NxPaperClockStyle.cypher => (
+        const _CypherTerminalPainter(),
+        const Color(0xFF39FF88),
+        const Color(0xFFB6FF3B),
+      ),
     };
     final isNote = style == NxPaperClockStyle.erosensi;
     return Center(
@@ -70,7 +80,11 @@ class NxPaperNoteClock extends StatelessWidget {
                           color: timeInk,
                           fontFamily: myanmar
                               ? null
-                              : (isNote ? 'cursive' : 'serif'),
+                              : (isNote
+                                    ? 'cursive'
+                                    : (style == NxPaperClockStyle.cypher
+                                          ? 'monospace'
+                                          : 'serif')),
                           fontSize: myanmar ? 42 : 51,
                           height: myanmar ? 1.5 : 1.14,
                           fontStyle: isNote && !myanmar
@@ -99,6 +113,134 @@ class NxPaperNoteClock extends StatelessWidget {
       ),
     );
   }
+}
+
+/// Nuclear Cypher: a black terminal card with a phosphor border, window dots,
+/// a "> " prompt and a cursor block.
+class _CypherTerminalPainter extends CustomPainter {
+  const _CypherTerminalPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paper = (Offset.zero & size).deflate(2);
+    final card = RRect.fromRectAndRadius(paper, const Radius.circular(8));
+    canvas.drawRRect(card, Paint()..color = const Color(0xF0070B09));
+    final paint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.6
+      ..color = const Color(0xFF39FF88);
+    canvas.drawRRect(card, paint);
+    // Scanlines.
+    final scan = Paint()..color = const Color(0x0F39FF88);
+    for (var y = paper.top + 3; y < paper.bottom; y += 4) {
+      canvas.drawRect(Rect.fromLTWH(paper.left, y, paper.width, 1), scan);
+    }
+    // Window dots in the top-left corner.
+    const dots = [Color(0xFFFF4D6A), Color(0xFFFFB000), Color(0xFF39FF88)];
+    for (var i = 0; i < dots.length; i++) {
+      canvas.drawCircle(
+        Offset(paper.left + 12 + i * 9, paper.top + 10),
+        2.6,
+        Paint()..color = dots[i],
+      );
+    }
+    // "> " prompt on the left of the time and a cursor block on the right.
+    final prompt = Path()
+      ..moveTo(paper.left + 12, paper.center.dy - 14)
+      ..lineTo(paper.left + 21, paper.center.dy - 6)
+      ..lineTo(paper.left + 12, paper.center.dy + 2);
+    canvas.drawPath(
+      prompt,
+      paint
+        ..strokeWidth = 2.4
+        ..strokeCap = StrokeCap.square
+        ..color = const Color(0xFFB6FF3B),
+    );
+    canvas.drawRect(
+      Rect.fromLTWH(paper.right - 20, paper.center.dy - 16, 8, 18),
+      Paint()..color = const Color(0xFF39FF88),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _CypherTerminalPainter oldDelegate) => false;
+}
+
+/// Luffy: a sea-chart parchment with a rope border, a dashed route and a red X.
+class _LuffyMapPainter extends CustomPainter {
+  const _LuffyMapPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paper = (Offset.zero & size).deflate(3);
+    final card = RRect.fromRectAndRadius(paper, const Radius.circular(10));
+    final paint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFFFF3DA), Color(0xFFF2DDB0)],
+      ).createShader(paper);
+    canvas.drawRRect(card, paint);
+    paint
+      ..shader = null
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 3
+      ..color = const Color(0xFFC38F2C);
+    canvas.drawRRect(card, paint);
+    // Rope twist: short diagonal ticks over the border.
+    paint
+      ..strokeWidth = 1.1
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFF8A6A3E);
+    final rope = Path();
+    for (var x = paper.left + 12; x < paper.right - 10; x += 6) {
+      rope
+        ..moveTo(x, paper.top - 1.4)
+        ..lineTo(x + 3, paper.top + 1.4)
+        ..moveTo(x, paper.bottom - 1.4)
+        ..lineTo(x + 3, paper.bottom + 1.4);
+    }
+    canvas.drawPath(rope, paint);
+    // Dashed route to the X in the bottom-right corner.
+    paint
+      ..strokeWidth = 1.3
+      ..color = const Color(0xFF8A6A3E);
+    final route = Path()
+      ..moveTo(paper.right - 62, paper.bottom - 9)
+      ..quadraticBezierTo(
+        paper.right - 46,
+        paper.bottom - 24,
+        paper.right - 30,
+        paper.bottom - 16,
+      );
+    for (final metric in route.computeMetrics()) {
+      for (var d = 0.0; d < metric.length; d += 6) {
+        canvas.drawPath(metric.extractPath(d, d + 3), paint);
+      }
+    }
+    paint
+      ..strokeWidth = 2.4
+      ..color = const Color(0xFFC8362C);
+    final x = Offset(paper.right - 20, paper.bottom - 18);
+    canvas.drawLine(x + const Offset(-5, -5), x + const Offset(5, 5), paint);
+    canvas.drawLine(x + const Offset(5, -5), x + const Offset(-5, 5), paint);
+    // Compass sparkle in the top-left corner.
+    final c = Offset(paper.left + 18, paper.top + 17);
+    final star = Path()
+      ..moveTo(c.dx, c.dy - 7)
+      ..quadraticBezierTo(c.dx + 1, c.dy - 1, c.dx + 7, c.dy)
+      ..quadraticBezierTo(c.dx + 1, c.dy + 1, c.dx, c.dy + 7)
+      ..quadraticBezierTo(c.dx - 1, c.dy + 1, c.dx - 7, c.dy)
+      ..quadraticBezierTo(c.dx - 1, c.dy - 1, c.dx, c.dy - 7)
+      ..close();
+    canvas.drawPath(
+      star,
+      Paint()..color = const Color(0xFF1F6FA3).withValues(alpha: .75),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _LuffyMapPainter oldDelegate) => false;
 }
 
 class _BaganPaperPainter extends CustomPainter {

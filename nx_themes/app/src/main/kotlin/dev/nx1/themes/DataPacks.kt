@@ -1,0 +1,292 @@
+package dev.nx1.themes
+
+import android.app.Activity
+import android.app.WallpaperManager
+import android.content.ContentProvider
+import android.content.ContentValues
+import android.content.Context
+import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.net.Uri
+import android.os.Bundle
+import android.os.ParcelFileDescriptor
+import android.util.Log
+import android.util.LruCache
+import android.widget.Toast
+import org.json.JSONObject
+import java.io.File
+import java.io.InputStream
+import java.util.Locale
+import java.util.zip.ZipInputStream
+
+/**
+ * Theme packs as data (.nxtheme, format v1): a zip that adds a theme to the store with no APK or super update.
+ *
+ *   manifest.json         {"format":"nxtheme","v":1,"id":"sakura","version":1,"name":{"en":"Sakura","my":"…"},
+ *                          "author":"…","seed":"#C95A7A","style":"TONAL_SPOT","dark":null,
+ *                          "iconPack":"<IconPacks id>|keep","font":"<FontStyles id>|keep","clock":"<LockClocks id>|keep",
+ *                          "uiSounds":"<SoundPacks id>|keep","haptics":"<pattern id>|keep"}
+ *   banner.webp           store banner, 1080 x 675 (required, white paper rule N6)
+ *   wallpaper/home.webp   home wallpaper (required)
+ *   wallpaper/lock.webp   lock wallpaper (required)
+ *   sounds/ring.ogg, sounds/notify.ogg, sounds/alarm.ogg   (optional; imported into MediaStore, see ImportedSounds)
+ *
+ * What a pack cannot carry in v1, and takes from the image's libraries by id instead: system app icons (an FRRO needs
+ * the PNG inside an APK, see E1), lock/charging UI sounds and ringtone haptics (read by path by SystemUI and
+ * system_server), fonts. A pack holds no code: only these names are read, everything else in the zip is ignored.
+ *
+ * Packs live in device-protected storage (files/packs/<id>/), so the lock screen and live wallpaper can read them
+ * before the first unlock. In the store a pack's theme id is "pack-<id>", so it never clashes with a built-in.
+ */
+object DataPacks {
+    private const val TAG = "NxPacks"
+    const val PREFIX = "pack-"
+    private val ID = Regex("[a-z0-9_]{2,24}")
+    private const val MAX_IMAGE = 8L shl 20
+    private const val MAX_SOUND = 4L shl 20
+    private const val MAX_TOTAL = 32L shl 20
+    private const val MAX_SIDE = 4096
+
+    private val FILES = mapOf(
+        "manifest.json" to 64L * 1024, "banner.webp" to MAX_IMAGE,
+        "wallpaper/home.webp" to MAX_IMAGE, "wallpaper/lock.webp" to MAX_IMAGE,
+        "sounds/ring.ogg" to MAX_SOUND, "sounds/notify.ogg" to MAX_SOUND, "sounds/alarm.ogg" to MAX_SOUND,
+    )
+    private val SOUNDS = mapOf(SoundPacks.Kind.RINGTONE to "sounds/ring.ogg",
+        SoundPacks.Kind.NOTIFICATION to "sounds/notify.ogg", SoundPacks.Kind.ALARM to "sounds/alarm.ogg")
+
+    class PackException(message: String) : Exception(message)
+
+    fun isData(themeId: String) = themeId.startsWith(PREFIX)
+    fun rawId(themeId: String) = themeId.removePrefix(PREFIX)
+
+    private fun root(c: Context) = File(c.createDeviceProtectedStorageContext().filesDir, "packs")
+    private fun dir(c: Context, themeId: String) = File(root(c), rawId(themeId))
+    fun file(c: Context, themeId: String, name: String) = File(dir(c, themeId), name)
+
+    // -- Reading ------------------------------------------------------------------------------------------------------
+
+    private fun manifest(c: Context, themeId: String): JSONObject? =
+        runCatching { JSONObject(file(c, themeId, "manifest.json").readText()) }.getOrNull()
+
+    /** Installed packs as store themes. */
+    fun all(c: Context): List<NxThemeSpec> =
+        (root(c).listFiles()?.filter { it.isDirectory && ID.matches(it.name) } ?: emptyList()).sortedBy { it.name }
+            .mapNotNull { d -> manifest(c, PREFIX + d.name)?.let { runCatching { spec(c, it) }.getOrNull() } }
+
+    private fun localName(o: JSONObject): String {
+        val n = o.opt("name")
+        if (n is JSONObject) {
+            val lang = Locale.getDefault().language
+            return (n.optString(lang).ifEmpty { n.optString("en") }).ifEmpty { o.optString("id") }
+        }
+        return o.optString("name").ifEmpty { o.optString("id") }
+    }
+
+    private fun spec(c: Context, o: JSONObject): NxThemeSpec {
+        val id = o.getString("id")
+        fun pick(key: String, all: List<String>, keep: String) = o.optString(key).takeIf { it in all } ?: keep
+        return NxThemeSpec(
+            id = PREFIX + id,
+            name = localName(o).take(40),
+            seed = NxThemeSpec.parseHex(o.optString("seed")) ?: throw PackException("seed"),
+            style = o.optString("style").takeIf { it in NxThemeSpec.STYLES } ?: NxThemeSpec.STYLE_SOFT,
+            dark = if (!o.has("dark") || o.isNull("dark")) null else o.optBoolean("dark"),
+            wallpaper = NxThemeSpec.WP_PACK,
+            iconPack = pick("iconPack", IconPacks.ALL, IconPacks.KEEP),
+            font = pick("font", FontStyles.ALL, FontStyles.KEEP),
+            sounds = if (SOUNDS.values.any { file(c, PREFIX + id, it).exists() } ||
+                o.optString("uiSounds") in SoundPacks.ALL) PREFIX + id else SoundPacks.KEEP,
+            clock = pick("clock", LockClocks.ALL, LockClocks.KEEP),
+        )
+    }
+
+    /** The library pack whose lock, charging and battery sounds the pack uses (or null to keep the current ones). */
+    fun uiSounds(c: Context, themeId: String) = manifest(c, themeId)?.optString("uiSounds")?.takeIf { it in SoundPacks.ALL }
+
+    /** The ringtone haptic pattern id (defaults to the UI sound pack's). */
+    fun haptics(c: Context, themeId: String) = manifest(c, themeId)?.let { o ->
+        o.optString("haptics").takeIf { it.isNotEmpty() && it != "keep" } ?: o.optString("uiSounds").takeIf { it in SoundPacks.ALL }
+    }
+
+    /** Whether the lock wallpaper is dark (measured at import), for the lock clock's colour. */
+    fun lockIsDark(c: Context, themeId: String) = manifest(c, themeId)?.optBoolean("_lockDark", false) ?: false
+
+    private val bitmaps = object : LruCache<String, Bitmap>(16 * 1024 * 1024) {
+        override fun sizeOf(key: String, value: Bitmap) = value.byteCount
+    }
+
+    private fun bitmap(c: Context, themeId: String, name: String, sample: Int): Bitmap? {
+        val f = file(c, themeId, name)
+        val key = "${f.path}@${f.lastModified()}/$sample"
+        return bitmaps.get(key) ?: BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
+            ?.also { it.density = Bitmap.DENSITY_NONE; bitmaps.put(key, it) }
+    }
+
+    fun banner(c: Context, themeId: String) = bitmap(c, themeId, "banner.webp", 1)
+    fun wallpaperPreview(c: Context, themeId: String, lock: Boolean) =
+        bitmap(c, themeId, if (lock) "wallpaper/lock.webp" else "wallpaper/home.webp", 4)
+
+    // -- Applying -----------------------------------------------------------------------------------------------------
+
+    fun applyWallpapers(c: Context, themeId: String): ThemeStore.WallpaperResult {
+        val wm = WallpaperManager.getInstance(c)
+        var applied = 0
+        listOf("wallpaper/home.webp" to WallpaperManager.FLAG_SYSTEM, "wallpaper/lock.webp" to WallpaperManager.FLAG_LOCK).forEach { (name, flag) ->
+            val ok = runCatching {
+                val id = file(c, themeId, name).inputStream().use { wm.setStream(it, null, true, flag) }
+                id > 0 && wm.getWallpaperId(flag) == id
+            }.getOrDefault(false)
+            if (ok) applied = applied or flag
+        }
+        return ThemeStore.WallpaperResult(ThemeStore.HOME_AND_LOCK, applied)
+    }
+
+    // -- Import and removal -------------------------------------------------------------------------------------------
+
+    /** Reads a .nxtheme zip, checks it and installs it (replacing an older copy of the same id). Returns the theme. */
+    fun import(c: Context, input: InputStream): NxThemeSpec {
+        val staging = File(root(c), ".import-" + System.nanoTime())
+        staging.mkdirs()
+        try {
+            var total = 0L
+            ZipInputStream(input.buffered()).use { zip ->
+                while (true) {
+                    val e = zip.nextEntry ?: break
+                    val limit = FILES[e.name]
+                    if (e.isDirectory || limit == null) continue   // only known names; no paths of our own making
+                    val out = File(staging, e.name).apply { parentFile?.mkdirs() }
+                    var n = 0L
+                    out.outputStream().use { o ->
+                        val buf = ByteArray(64 * 1024)
+                        while (true) {
+                            val r = zip.read(buf)
+                            if (r < 0) break
+                            n += r; total += r
+                            if (n > limit || total > MAX_TOTAL) throw PackException("${e.name} is too large")
+                            o.write(buf, 0, r)
+                        }
+                    }
+                }
+            }
+            val o = runCatching { JSONObject(File(staging, "manifest.json").readText()) }.getOrNull()
+                ?: throw PackException("no manifest.json")
+            if (o.optString("format") != "nxtheme") throw PackException("not an .nxtheme pack")
+            if (o.optInt("v") != 1) throw PackException("format v${o.optInt("v")} needs a newer NX Themes")
+            val id = o.optString("id")
+            if (!ID.matches(id)) throw PackException("bad id \"$id\"")
+            listOf("banner.webp", "wallpaper/home.webp", "wallpaper/lock.webp").forEach { name ->
+                val f = File(staging, name)
+                if (!f.exists()) throw PackException("$name is missing")
+                val b = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(f.path, b)
+                if (b.outWidth <= 0 || b.outHeight <= 0) throw PackException("$name is not an image")
+                if (b.outWidth > MAX_SIDE || b.outHeight > MAX_SIDE) throw PackException("$name is larger than $MAX_SIDE px")
+            }
+            SOUNDS.values.forEach { name ->
+                val f = File(staging, name)
+                if (f.exists() && f.inputStream().use { s -> ByteArray(4).also { s.read(it) } }.decodeToString() != "OggS") {
+                    throw PackException("$name is not an Ogg file")
+                }
+            }
+            o.put("_lockDark", averageLuminance(File(staging, "wallpaper/lock.webp")) < .5f)
+            File(staging, "manifest.json").writeText(o.toString())
+            spec(c, o)  // validates the seed and the rest before anything is replaced
+
+            val themeId = PREFIX + id
+            val target = dir(c, themeId)
+            target.deleteRecursively()
+            if (!staging.renameTo(target)) throw PackException("could not store the pack")
+            SOUNDS.forEach { (kind, name) ->
+                val f = File(target, name)
+                if (f.exists()) f.inputStream().use { ImportedSounds.import(c, themeId, kind, localName(o), it) }
+                else ImportedSounds.find(c, themeId, kind)?.let { c.contentResolver.delete(it, null, null) }
+            }
+            bitmaps.evictAll()
+            Log.i(TAG, "imported $themeId v${o.optInt("version", 1)}")
+            notifyChanged(c)
+            return spec(c, JSONObject(File(target, "manifest.json").readText()))
+        } finally {
+            staging.deleteRecursively()
+        }
+    }
+
+    /** Deletes a pack, its imported sounds and its files. Settings that pointed at it fall back to the system default. */
+    fun remove(c: Context, themeId: String): Boolean {
+        if (!isData(themeId)) return false
+        ImportedSounds.remove(c, themeId)
+        val ok = dir(c, themeId).deleteRecursively()
+        bitmaps.evictAll()
+        notifyChanged(c)
+        return ok
+    }
+
+    private fun notifyChanged(c: Context) {
+        c.contentResolver.notifyChange(StateProvider.URI, null)
+        c.sendBroadcast(Intent(ThemeStore.ACTION_CHANGED).setPackage(c.packageName))
+    }
+
+    private fun averageLuminance(f: File): Float {
+        val b = BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = 16 }) ?: return 1f
+        val small = Bitmap.createScaledBitmap(b, 16, 32, true)
+        var sum = 0f
+        for (y in 0 until small.height) for (x in 0 until small.width) sum += NxThemeSpec.luminance(small.getPixel(x, y))
+        return sum / (small.width * small.height)
+    }
+}
+
+/**
+ * Opens a .nxtheme from Files, a share, or the store's "Add a theme pack" picker, installs it and opens its page.
+ */
+class PackImportActivity : Activity() {
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        @Suppress("DEPRECATION")
+        val uri = intent.data ?: intent.getParcelableExtra(Intent.EXTRA_STREAM) as? Uri
+        if (uri == null) { finish(); return }
+        Thread {
+            val result = runCatching { contentResolver.openInputStream(uri)!!.use { DataPacks.import(this, it) } }
+            runOnUiThread {
+                result.onSuccess { spec ->
+                    Toast.makeText(this, getString(R.string.pack_imported, spec.name), Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(this, PackDetailActivity::class.java).putExtra(PackDetailActivity.EXTRA_ID, spec.id))
+                }.onFailure { e ->
+                    Log.w("NxPacks", "import failed", e)
+                    Toast.makeText(this, getString(R.string.pack_import_failed,
+                        (e as? DataPacks.PackException)?.message ?: e.javaClass.simpleName), Toast.LENGTH_LONG).show()
+                }
+                finish()
+            }
+        }.start()
+    }
+}
+
+/**
+ * Lab and tooling hook: `adb shell content write --uri content://dev.nx1.themes.packs/import < pack.nxtheme`.
+ * Writing needs android.permission.DUMP (adb shell and the system only); the result goes to logcat (tag NxPacks).
+ */
+class PackImportProvider : ContentProvider() {
+    override fun onCreate() = true
+    override fun openFile(uri: Uri, mode: String): ParcelFileDescriptor {
+        if (!mode.contains('w')) throw java.io.FileNotFoundException("write only")
+        val (read, write) = ParcelFileDescriptor.createPipe()
+        val c = context!!
+        Thread {
+            ParcelFileDescriptor.AutoCloseInputStream(read).use { input ->
+                runCatching { DataPacks.import(c, input) }
+                    .onSuccess { Log.i("NxPacks", "lab import ok: ${it.id} \"${it.name}\"") }
+                    .onFailure { Log.e("NxPacks", "lab import failed: ${it.message}", it) }
+            }
+        }.start()
+        return write
+    }
+    override fun query(u: Uri, p: Array<String>?, s: String?, a: Array<String>?, o: String?) = null
+    override fun getType(uri: Uri) = null
+    override fun insert(uri: Uri, values: ContentValues?) = null
+    override fun update(uri: Uri, values: ContentValues?, s: String?, a: Array<String>?) = 0
+    override fun delete(uri: Uri, s: String?, a: Array<String>?): Int {
+        val id = uri.lastPathSegment ?: return 0
+        return if (DataPacks.remove(context!!, DataPacks.PREFIX + id)) 1 else 0
+    }
+}

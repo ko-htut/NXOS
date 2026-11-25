@@ -11,6 +11,8 @@ instruments and scale so its sounds are recognisable next to its wallpaper and i
   panda      bamboo marimba, wind chime           C major pentatonic
   mandalay   saung (harp pluck), si and wa (bell and clapper), pat waing drum   C D E G A
   bagan      temple bells, gong, wind chime       E minor pentatonic
+  luffy      squeeze box, ship bell, handclaps    G major (sea-shanty feel)
+  cypher     square-wave synth, data blips, sub pulse   A minor
 
 Output (copied into the super by work/nx-system/build_nx_system.py):
   out/packs/ringtones/NXP_<pack>_ring.ogg       -> /product/media/audio/ringtones/
@@ -44,6 +46,8 @@ TITLES = {  # pack: (display name, ringtone, notification, alarm)
     "panda": ("Panda", "Bamboo Grove", "Bamboo Tap", "Bamboo Morning"),
     "mandalay": ("Mandalay", "Saung", "Si Wa", "Palace Dawn"),
     "bagan": ("Bagan", "Temple Bells", "Chime", "Sunrise Gong"),
+    "luffy": ("Luffy", "Set Sail", "Ship Bell", "Morning Tide"),
+    "cypher": ("Nuclear Cypher", "Decrypt", "Packet", "Core Boot"),
 }
 UI = ("Lock", "Unlock", "ChargingStarted", "WirelessChargingStarted", "LowBattery")
 
@@ -177,6 +181,68 @@ class PackTrack(Track):
             hp = 0.6 * (hp + n - last)
             last = n
             out[i] = vel * (hp * 0.5 + math.sin(2 * math.pi * 1800 * t)) * math.exp(-t / 0.012)
+        self.add(start, out)
+
+    def accordion(self, start, note, vel=0.35, length=0.5, beat=5.2):
+        """Squeeze box: two slightly detuned reeds (odd-heavy harmonics) with a bellows swell."""
+        f = freq(note)
+        out = self._out(length)
+        p1 = p2 = 0.0
+        for i in range(len(out)):
+            t = i / RATE
+            p1 += 2 * math.pi * f / RATE
+            p2 += 2 * math.pi * f * 1.004 / RATE
+            reed = sum((math.sin(k * p1) + math.sin(k * p2)) / k ** 1.25 for k in (1, 2, 3, 5))
+            env = min(1.0, t / 0.03) * min(1.0, (length - t) / 0.05) * (0.9 + 0.1 * math.sin(2 * math.pi * beat * t))
+            out[i] = vel * 0.3 * env * reed
+        self.add(start, out)
+
+    def clap(self, start, vel=0.4):
+        """Handclap: three quick noise bursts through a crude band-pass."""
+        for k, d in enumerate((0.0, 0.011, 0.023)):
+            out = self._out(0.16 if k == 2 else 0.02)
+            lp = hp = last = 0.0
+            for i in range(len(out)):
+                t = i / RATE
+                n = self.rng.uniform(-1, 1)
+                lp = 0.55 * lp + 0.45 * n
+                hp = 0.8 * (hp + lp - last)
+                last = lp
+                out[i] = vel * hp * math.exp(-t / (0.045 if k == 2 else 0.006))
+            self.add(start + d, out)
+
+    def chip(self, start, note, vel=0.3, length=0.2, duty=0.25, slide=0.0):
+        """Square-ish synth lead: band-limited pulse (odd/even partials), fast attack, short release."""
+        f = freq(note) if isinstance(note, str) else note
+        out = self._out(length)
+        phase = 0.0
+        for i in range(len(out)):
+            t = i / RATE
+            phase += 2 * math.pi * f * (1 + slide * t / length) / RATE
+            wave = sum(math.sin(k * math.pi * duty) * math.sin(k * phase) / k for k in range(1, 9))
+            env = min(1.0, t / 0.004) * min(1.0, (length - t) / 0.03)
+            out[i] = vel * 0.7 * env * wave
+        self.add(start, out)
+
+    def blip(self, start, f0=2400, f1=1200, vel=0.3, length=0.05):
+        """A data blip: a fast falling sine chirp."""
+        out = self._out(length)
+        phase = 0.0
+        for i in range(len(out)):
+            t = i / RATE
+            phase += 2 * math.pi * (f0 + (f1 - f0) * t / length) / RATE
+            out[i] = vel * math.sin(phase) * (1 - t / length)
+        self.add(start, out)
+
+    def sub(self, start, note, vel=0.5, length=0.4):
+        """Sub pulse: a low sine with a quick pitch drop."""
+        f = freq(note)
+        out = self._out(length)
+        phase = 0.0
+        for i in range(len(out)):
+            t = i / RATE
+            phase += 2 * math.pi * f * (1 + 0.6 * math.exp(-t / 0.02)) / RATE
+            out[i] = vel * math.sin(phase) * math.exp(-t / (length * 0.45))
         self.add(start, out)
 
     def chimes(self, start, notes, vel=0.25, spread=0.09):
@@ -441,8 +507,87 @@ def bagan():
     return ring, notify, alarm, ui
 
 
+# ---------------------------------------------------------------- Luffy: squeeze box, ship bell, handclaps (G major)
+
+def luffy():
+    beat = 60 / 150
+    tune = [(0, "D5"), (.5, "G5"), (1, "G5"), (1.5, "A5"), (2, "B5"), (2.5, "G5"), (3, "D6"),
+            (4, "C6"), (4.5, "B5"), (5, "A5"), (5.5, "B5"), (6, "G5"), (7, "D5")]
+    bass = [(0, "G3"), (2, "D3"), (4, "C3"), (6, "D3")]
+    ring = PackTrack(beat * 16 + .8)
+    for rep in range(2):
+        o = .05 + rep * 8 * beat
+        at(ring, o, beat, tune, "accordion", vel=.4, length=beat * .45)
+        at(ring, o, beat, [(b, n) for b, n in bass], "accordion", vel=.22, length=beat * 1.8)
+        for b in range(8):
+            if b % 2 == 1:
+                ring.clap(o + b * beat, vel=.35)
+        ring.bell(o, "G5" if rep == 0 else "D6", .22, 1.4)
+    notify = PackTrack(1.4)
+    notify.bell(.01, "D6", .38, 1.2); notify.bell(.16, "G6", .32, 1.2)
+    alarm = PackTrack(beat * 32 + 1.0)
+    for p in range(4):
+        o = .05 + p * 8 * beat
+        v = .26 + .06 * p
+        at(alarm, o, beat, tune, "accordion", vel=v, length=beat * .45)
+        at(alarm, o, beat, bass, "accordion", vel=v * .55, length=beat * 1.8)
+        alarm.bell(o, "G5", v * .6, 1.4)
+        if p > 0:
+            for b in range(1, 8, 2):
+                alarm.clap(o + b * beat, vel=.2 + .06 * p)
+    ui = {}
+    t = PackTrack(.5); t.bell(.01, "G5", .35, .45); ui["Lock"] = t
+    t = PackTrack(.5); t.accordion(.01, "D6", .32, .12); t.accordion(.11, "G6", .32, .3); ui["Unlock"] = t
+    t = PackTrack(1.0); t.clap(.01, .3); at(t, .08, .1, [(0, "G5"), (1, "B5"), (2, "D6")], "accordion", vel=.3, length=.12)
+    t.bell(.36, "G6", .3, .6); ui["ChargingStarted"] = t
+    t = PackTrack(1.0); t.clap(.01, .3); at(t, .08, .1, [(0, "B5"), (1, "D6"), (2, "G6")], "accordion", vel=.3, length=.12)
+    t.bell(.36, "B6", .3, .6); ui["WirelessChargingStarted"] = t
+    t = PackTrack(1.0); t.accordion(.01, "A5", .32, .3); t.accordion(.32, "D5", .32, .5); ui["LowBattery"] = t
+    return ring, notify, alarm, ui
+
+
+# ---------------------------------------------------------------- Nuclear Cypher: square synth, blips, sub (A minor)
+
+def cypher():
+    beat = 60 / 128
+    arp = ["A4", "C5", "E5", "A5", "E5", "C5", "G4", "B4", "D5", "G5", "D5", "B4",
+           "F4", "A4", "C5", "F5", "C5", "A4", "E4", "G#4", "B4", "E5", "B4", "G#4"]
+    ring = PackTrack(beat * 16 + .6)
+    for rep in range(2):
+        o = .05 + rep * 8 * beat
+        for i, n in enumerate(arp):
+            ring.chip(o + i * beat / 3, n, vel=.26, length=beat / 3 * .8)
+        for b, n in enumerate(("A2", "A2", "G2", "G2", "F2", "F2", "E2", "E2")):
+            ring.sub(o + b * beat, n, vel=.55, length=beat * .9)
+        for b in range(8):
+            ring.blip(o + b * beat + beat / 2, 3200, 1800, .12, .03)
+    notify = PackTrack(.7)
+    notify.blip(.01, 2600, 1500, .3, .05); notify.chip(.08, "E6", .3, .09); notify.chip(.18, "A6", .3, .16)
+    alarm = PackTrack(beat * 32 + .8)
+    for p in range(4):
+        o = .05 + p * 8 * beat
+        v = .16 + .05 * p
+        for i, n in enumerate(arp):
+            alarm.chip(o + i * beat / 3, n, vel=v, length=beat / 3 * .8)
+        for b in range(8):
+            alarm.sub(o + b * beat, "A2" if b < 4 else "E2", vel=v * 2, length=beat * .9)
+    ui = {}
+    t = PackTrack(.3); t.chip(.01, "E5", .3, .06, duty=.5); t.chip(.07, "A4", .3, .1, duty=.5); ui["Lock"] = t
+    t = PackTrack(.3); t.chip(.01, "A5", .3, .06, duty=.5); t.chip(.07, "E6", .3, .1, duty=.5); ui["Unlock"] = t
+    t = PackTrack(.7); t.sub(.01, "A2", .5, .3)
+    for i, n in enumerate(("A5", "C6", "E6", "A6")):
+        t.chip(.05 + i * .06, n, .25, .07)
+    ui["ChargingStarted"] = t
+    t = PackTrack(.7); t.sub(.01, "A2", .5, .3)
+    for i, n in enumerate(("E6", "G6", "B6", "E7")):
+        t.chip(.05 + i * .06, n, .22, .07)
+    ui["WirelessChargingStarted"] = t
+    t = PackTrack(.8); t.chip(.01, "E5", .3, .2, slide=-.3); t.chip(.25, "A4", .3, .35, slide=-.3); ui["LowBattery"] = t
+    return ring, notify, alarm, ui
+
+
 PACKS = {"mowmow": mowmow, "naruto": naruto, "erosensi": erosensi, "rouge": rouge, "panda": panda,
-         "mandalay": mandalay, "bagan": bagan}
+         "mandalay": mandalay, "bagan": bagan, "luffy": luffy, "cypher": cypher}
 
 
 def outputs():

@@ -121,7 +121,9 @@ class StoreActivity : NxPage() {
 
     // -- Home ---------------------------------------------------------------------------------------------------
 
-    private fun packs() = ThemeStore.all(this).filter { it.seed != null && it.iconPack != IconPacks.KEEP && it.wallpaper != NxThemeSpec.WP_KEEP }
+    private fun packs() = ThemeStore.all(this).filter {
+        DataPacks.isData(it.id) || it.seed != null && it.iconPack != IconPacks.KEEP && it.wallpaper != NxThemeSpec.WP_KEEP
+    }
 
     private fun open(pack: NxThemeSpec) =
         startActivity(Intent(this, PackDetailActivity::class.java).putExtra(PackDetailActivity.EXTRA_ID, pack.id))
@@ -129,8 +131,9 @@ class StoreActivity : NxPage() {
     private fun home() {
         val current = ThemeStore.current(this)
         val all = packs()
-        val character = all.filter { it.iconPack != IconPacks.NX } + ThemeStore.custom(this).filter { it.seed != null }
-        val colour = all.filter { it.iconPack == IconPacks.NX }
+        val character = all.filter { it.iconPack != IconPacks.NX || DataPacks.isData(it.id) } +
+            ThemeStore.custom(this).filter { it.seed != null }
+        val colour = all.filter { it.iconPack == IconPacks.NX && !DataPacks.isData(it.id) }
 
         // Banner carousel.
         val pageWidth = resources.displayMetrics.widthPixels - dp(32)
@@ -483,6 +486,14 @@ class StoreActivity : NxPage() {
         list.addView(card(
             iconRow(R.drawable.ic_nx_add, getString(R.string.store_make)) { startActivity(Intent(this, EditorActivity::class.java)) },
             divider(),
+            // .nxtheme files from Files, Downloads or Drive (DataPacks).
+            iconRow(R.drawable.ic_nx_download, getString(R.string.pack_import)) {
+                runCatching {
+                    startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).addCategory(Intent.CATEGORY_OPENABLE)
+                        .setType("*/*"), REQUEST_PACK)
+                }
+            },
+            divider(),
             iconRow(R.drawable.ic_nx_tune, getString(R.string.store_customize)) { startActivity(Intent(this, MainActivity::class.java)) },
             divider(),
             iconRow(R.drawable.ic_nx_wallpaper, getString(R.string.wallpapers_title)) { startActivity(Intent(this, WallpaperActivity::class.java)) },
@@ -512,6 +523,17 @@ class StoreActivity : NxPage() {
         }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
         addView(text("›", 22f, muted))
     }
+
+    @Deprecated("Activity result API is not used in this app")
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        val uri = data?.data
+        if (requestCode == REQUEST_PACK && resultCode == RESULT_OK && uri != null) {
+            startActivity(Intent(this, PackImportActivity::class.java).setData(uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION))
+        }
+    }
+
+    private companion object { const val REQUEST_PACK = 7 }
 
     private fun work(job: () -> String) {
         busy = true

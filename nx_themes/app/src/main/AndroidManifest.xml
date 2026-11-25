@@ -75,6 +75,24 @@
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/naruto_live_wallpaper" />
         </service>
 
+        <service android:name=".CypherLiveWallpaper" android:exported="true"
+            android:label="@string/cypher_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/cypher_live_wallpaper" />
+        </service>
+
+        <service android:name=".LuffyLiveWallpaper" android:exported="true"
+            android:label="@string/luffy_live_name"
+            android:permission="android.permission.BIND_WALLPAPER">
+            <intent-filter>
+                <action android:name="android.service.wallpaper.WallpaperService" />
+            </intent-filter>
+            <meta-data android:name="android.service.wallpaper" android:resource="@xml/luffy_live_wallpaper" />
+        </service>
+
         <service android:name=".ErosensiLiveWallpaper" android:exported="true"
             android:label="@string/erosensi_live_name"
             android:permission="android.permission.BIND_WALLPAPER">
@@ -110,5 +128,30 @@
             </intent-filter>
             <meta-data android:name="android.service.wallpaper" android:resource="@xml/bagan_live_wallpaper" />
         </service>
+        <!-- .nxtheme theme packs: open from Files, share, or the store's picker (DataPacks). -->
+        <activity android:name=".PackImportActivity" android:exported="true" android:theme="@android:style/Theme.Translucent.NoTitleBar"
+            android:excludeFromRecents="true" android:noHistory="true">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:scheme="content" />
+                <data android:mimeType="application/x-nxtheme" />
+                <data android:mimeType="application/zip" />
+                <data android:mimeType="application/octet-stream" />
+            </intent-filter>
+        </activity>
+        <!-- adb: "content write" to content://dev.nx1.themes.packs/import with the pack on stdin (DUMP: shell and system only). -->
+        <provider android:name=".PackImportProvider" android:authorities="dev.nx1.themes.packs" android:exported="true"
+            android:readPermission="android.permission.DUMP" android:writePermission="android.permission.DUMP" />
+            <!-- E1 lab (theme packs as data): FRRO icons from adb only; DUMP is held by the shell and the system. -->
+        <receiver android:name=".FrroLabReceiver" android:exported="true" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="dev.nx1.themes.FRRO_APPLY" />
+                <action android:name="dev.nx1.themes.FRRO_REMOVE" />
+                <action android:name="dev.nx1.themes.SOUND_IMPORT" />
+                <action android:name="dev.nx1.themes.SOUND_REMOVE" />
+            </intent-filter>
+        </receiver>
     </application>
 </manifest>

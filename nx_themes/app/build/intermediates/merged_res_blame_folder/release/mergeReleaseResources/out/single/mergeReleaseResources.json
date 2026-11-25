@@ -4,24 +4,16 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_panda_lock.webp"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_naruto_lock.webp.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_naruto_lock.webp"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_bagan_live_wallpaper.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/bagan_live_wallpaper.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_camera_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_camera_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_luffy_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_luffy_camera_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_erosensi_home.webp.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_erosensi_home.webp"
-    },
-    {
-        "merged": "dev.nx1.themes.app-release-4:/drawable_ic_tab_themes.xml.flat",
-        "source": "dev.nx1.themes.app-main-5:/drawable/ic_tab_themes.xml"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_camera_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_camera_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_luffy_home.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_luffy_home.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_rouge_home.webp.flat",
@@ -32,16 +24,192 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_erosensi_camera_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_back.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_back.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_luffy_live_wallpaper.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/luffy_live_wallpaper.xml"
     },
     {
-        "merged": "dev.nx1.themes.app-release-4:/drawable_ic_tab_mine.xml.flat",
-        "source": "dev.nx1.themes.app-main-5:/drawable/ic_tab_mine.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_tab_fonts.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_tab_fonts.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_default_wallpaper.png.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_default_wallpaper.png"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_luffy_browser_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_luffy_browser_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_rouge_messaging_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_rouge_messaging_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_mandalay_lock.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_mandalay_lock.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_mascot_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_mascot_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_naruto_camera_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_bagan.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_bagan.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mascot_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mascot_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mandalay_phone_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mandalay_phone_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_bagan_home.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_bagan_home.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_nx.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_nx.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_phone.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_phone.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_phone_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_phone_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_messaging.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_messaging.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_messaging_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_messaging_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_naruto_home.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_naruto_home.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_phone_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_phone_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_luffy_lock.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_luffy_lock.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_mandalay_home.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_mandalay_home.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_mascot.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_mascot.xml"
+    },
+    {
+        "merged": "dev.nx1.themes.app-release-4:/drawable_ic_nx_download.xml.flat",
+        "source": "dev.nx1.themes.app-main-5:/drawable/ic_nx_download.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_browser_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_naruto_browser_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_naruto.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_naruto.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_tab_icons.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_tab_icons.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_rouge_browser_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_rouge_browser_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_paste.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_paste.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_cypher_home.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_cypher_home.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_lavender.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_lavender.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_camera.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_camera.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_nx_live_wallpaper.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/nx_live_wallpaper.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_rouge_live_wallpaper.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/rouge_live_wallpaper.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_camera_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_cypher_messaging_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_cypher_messaging_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_wallpaper.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_wallpaper.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_naruto_lock.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_naruto_lock.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_cypher_phone_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_cypher_phone_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_camera_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_panda.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_panda.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_erosensi_home.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_erosensi_home.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_camera_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_bagan_browser_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_bagan_browser_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mandalay_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mandalay_camera_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_back.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_back.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_bagan_lock.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_bagan_lock.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_luffy.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_luffy.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_phone_fg.xml.flat",
@@ -50,6 +218,14 @@
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_themes.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_themes.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_rouge.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_rouge.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_cypher_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_cypher_camera_fg.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_rouge_phone_fg.xml.flat",
@@ -64,24 +240,12 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_phone_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_rouge_messaging_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_rouge_messaging_fg.xml"
-    },
-    {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_rouge_camera_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_rouge_camera_fg.xml"
     },
     {
-        "merged": "dev.nx1.themes.app-release-4:/drawable_ic_tab_icons.xml.flat",
-        "source": "dev.nx1.themes.app-main-5:/drawable/ic_tab_icons.xml"
-    },
-    {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_browser_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_browser_fg.xml"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_mascot_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_mascot_fg.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_erosensi_browser_fg.xml.flat",
@@ -92,28 +256,32 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_browser.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_camera_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_naruto_camera_fg.xml"
-    },
-    {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_lock_wallpaper.png.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_lock_wallpaper.png"
     },
     {
-        "merged": "dev.nx1.themes.app-release-4:/drawable_ic_tab_fonts.xml.flat",
-        "source": "dev.nx1.themes.app-main-5:/drawable/ic_tab_fonts.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mandalay_browser_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mandalay_browser_fg.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_browser_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_browser_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mascot_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mascot_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_pink.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_pink.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_erosensi.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_erosensi.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_naruto_live_wallpaper.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/naruto_live_wallpaper.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_butter.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_butter.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_camera.xml.flat",
@@ -144,48 +312,36 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_rouge_lock.webp"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_phone.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_phone.xml"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_phone_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_phone_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_cypher_lock.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_cypher_lock.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_browser_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_browser_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_panda_messaging_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_panda_messaging_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_bagan_camera_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_bagan_camera_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_messaging.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_messaging.xml"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_naruto_home.webp.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_naruto_home.webp"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_phone_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_phone_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_add.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_add.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_erosensi_phone_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_erosensi_phone_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_mascot.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_mascot.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_bagan_phone_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_bagan_phone_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_browser_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_naruto_browser_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_cypher_browser_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_cypher_browser_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_rouge_browser_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_rouge_browser_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_mandalay.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_mandalay.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mow_messaging.xml.flat",
@@ -200,35 +356,75 @@
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mow_phone.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_camera.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_camera.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_luffy_phone_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_luffy_phone_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_luffy_messaging_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_luffy_messaging_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_sky.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_sky.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_erosensi_live_wallpaper.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/erosensi_live_wallpaper.xml"
     },
     {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_tune.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_tune.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_bagan_messaging_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_bagan_messaging_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_tab_mine.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_tab_mine.xml"
+    },
+    {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_erosensi_messaging_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_erosensi_messaging_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_nx_live_wallpaper.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/nx_live_wallpaper.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_cypher.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_cypher.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_mandalay_messaging_fg.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_mandalay_messaging_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_cypher_live_wallpaper.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/cypher_live_wallpaper.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_mowmow.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_mowmow.webp"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_nx_history.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_nx_history.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_peach.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_peach.webp"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_naruto_messaging_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_naruto_messaging_fg.xml"
     },
     {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/xml_rouge_live_wallpaper.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/xml/rouge_live_wallpaper.xml"
-    },
-    {
-        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_camera_fg.xml.flat",
-        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_camera_fg.xml"
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_ic_tab_themes.xml.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/ic_tab_themes.xml"
     },
     {
         "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable_nx_icon_themes_fg.xml.flat",
         "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable/nx_icon_themes_fg.xml"
+    },
+    {
+        "merged": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-release-4:/drawable-nodpi_nx_banner_mint.webp.flat",
+        "source": "/Users/minthanhtut/.gradle/daemon/8.14/dev.nx1.themes.app-main-5:/drawable-nodpi/nx_banner_mint.webp"
     }
 ]

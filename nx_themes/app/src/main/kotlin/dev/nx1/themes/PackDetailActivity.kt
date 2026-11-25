@@ -44,7 +44,7 @@ class PackDetailActivity : NxPage() {
         super.onCreate(savedInstanceState)
         val scroll = list.parent as ScrollView
         (scroll.parent as ViewGroup).removeView(scroll)
-        list.setPadding(dp(16), 0, dp(16), dp(150))
+        list.setPadding(dp(16), 0, dp(16), dp(110))
         bar = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
@@ -67,19 +67,30 @@ class PackDetailActivity : NxPage() {
         val inUse = ThemeStore.current(this).id == pack.id &&
             (pack.wallpaper != NxThemeSpec.WP_BAGAN || ThemeStore.isBaganWallpaperApplied(this))
         list.removeAllViews()
-        list.addView(FrameLayout(this).apply {
-            setPadding(0, dp(4), 0, 0)
+        // Header: back, the pack name in its own font and the "In use" badge, on one line.
+        list.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(4), dp(4), dp(6))
             addView(ImageView(context).apply {
                 setImageResource(R.drawable.ic_nx_back); imageTintList = ColorStateList.valueOf(ink)
                 contentDescription = getString(R.string.back); scaleType = ImageView.ScaleType.CENTER
                 background = selectable(true); setOnClickListener { finish() }
-            }, FrameLayout.LayoutParams(dp(48), dp(48)))
+            }, LinearLayout.LayoutParams(dp(48), dp(48)))
+            addView(TextView(context).apply {
+                text = pack.name; textSize = 22f; setTextColor(ink); maxLines = 1
+                ellipsize = android.text.TextUtils.TruncateAt.END
+                typeface = FontStyles.headline(StoreArt.headlineStyle(pack)); setPadding(dp(4), 0, dp(8), 0)
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            if (inUse) addView(text(getString(R.string.store_in_use), 12f, Color.WHITE, true).apply {
+                setPadding(dp(10), dp(4), dp(10), dp(4))
+                background = GradientDrawable().apply { setColor(pack.ink); cornerRadius = dpf(12) }
+            })
         })
 
         // Preview pager.
-        val panelW = (resources.displayMetrics.widthPixels * .64f).toInt()
-        val panelH = (panelW * 2.05f).toInt()
-        val step = panelW + dp(14)
+        val panelW = (resources.displayMetrics.widthPixels * .5f).toInt()
+        val panelH = (panelW * 2.0f).toInt()
+        val step = panelW + dp(12)
         val dots = LinearLayout(this).apply { gravity = Gravity.CENTER; setPadding(0, dp(12), 0, 0) }
         val labels = listOf(R.string.preview_home, R.string.preview_lock, R.string.preview_icons, R.string.preview_font,
             R.string.preview_sounds)
@@ -104,8 +115,8 @@ class PackDetailActivity : NxPage() {
                     addView(LinearLayout(context).apply {
                         orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER_HORIZONTAL
                         addView(v, LinearLayout.LayoutParams(panelW, panelH))
-                        addView(text(getString(labels[i]), 13f, muted).apply { setPadding(0, dp(8), 0, 0) })
-                    }, LinearLayout.LayoutParams(panelW, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = if (i < last) dp(14) else 0 })
+                        addView(text(getString(labels[i]), 12f, muted).apply { setPadding(0, dp(6), 0, 0) })
+                    }, LinearLayout.LayoutParams(panelW, ViewGroup.LayoutParams.WRAP_CONTENT).apply { marginEnd = if (i < last) dp(12) else 0 })
                 }
             })
             setOnTouchListener { v, e ->
@@ -121,23 +132,13 @@ class PackDetailActivity : NxPage() {
         paintDots()
         list.addView(dots)
 
-        // Name, badge and summary.
-        list.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(4), dp(22), dp(4), 0)
-            addView(TextView(context).apply {
-                text = pack.name; textSize = 30f; setTextColor(ink); typeface = FontStyles.headline(StoreArt.headlineStyle(pack))
-            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            if (inUse) addView(text(getString(R.string.store_in_use), 12f, Color.WHITE, true).apply {
-                setPadding(dp(10), dp(4), dp(10), dp(4))
-                background = GradientDrawable().apply { setColor(pack.ink); cornerRadius = dpf(12) }
-            })
-        })
-
         // What to apply: toggle chips.
-        list.addView(text(getString(R.string.detail_parts), 15f, ink, true).apply { setPadding(dp(4), dp(18), 0, dp(10)) })
+        list.addView(text(getString(R.string.detail_parts), 14f, ink, true).apply { setPadding(dp(4), dp(14), 0, dp(8)) })
+        val cols = 3
+        val chipGap = dp(8)
+        val chipW = (resources.displayMetrics.widthPixels - dp(32) - chipGap * (cols - 1)) / cols
         list.addView(GridLayout(this).apply {
-            columnCount = 2
+            columnCount = cols
             listOf(
                 Triple(R.string.store_has_colours, parts.colours) { v: Boolean -> parts = parts.copy(colours = v) },
                 Triple(R.string.store_has_wallpaper_short, parts.wallpaper) { v: Boolean -> parts = parts.copy(wallpaper = v) },
@@ -146,12 +147,31 @@ class PackDetailActivity : NxPage() {
                 Triple(R.string.store_has_sounds, parts.sounds) { v: Boolean -> parts = parts.copy(sounds = v) },
                 Triple(R.string.store_has_clock, parts.clock) { v: Boolean -> parts = parts.copy(clock = v) },
             ).forEachIndexed { i, (label, on, set) ->
-                addView(chip(getString(label), on, pack) { set(!on); render() }, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2, 1f)).apply {
-                    width = 0; setMargins(if (i % 2 == 0) 0 else dp(5), if (i < 2) 0 else dp(10), if (i % 2 == 0) dp(5) else 0, 0)
+                addView(chip(getString(label), on, pack) { set(!on); render() }, GridLayout.LayoutParams(GridLayout.spec(i / cols), GridLayout.spec(i % cols)).apply {
+                    width = chipW
+                    if (i % cols != 0) marginStart = chipGap
+                    if (i >= cols) topMargin = chipGap
                 })
             }
         })
         result?.let { list.addView(text(it, 14f, pack.ink, true).apply { setPadding(dp(4), dp(16), dp(4), 0) }) }
+
+        // An imported pack (.nxtheme) can be removed; the look stays until another one is applied.
+        if (DataPacks.isData(pack.id)) {
+            list.addView(text(getString(R.string.pack_remove), 14f, Color.parseColor("#B3261E"), true).apply {
+                setPadding(dp(4), dp(18), dp(4), dp(6)); isClickable = true; background = selectable(false)
+                setOnClickListener {
+                    android.app.AlertDialog.Builder(this@PackDetailActivity)
+                        .setMessage(getString(R.string.pack_remove_confirm, pack.name))
+                        .setPositiveButton(R.string.pack_remove) { _, _ ->
+                            DataPacks.remove(this@PackDetailActivity, pack.id)
+                            Toast.makeText(this@PackDetailActivity, getString(R.string.pack_removed, pack.name), Toast.LENGTH_SHORT).show()
+                            finish()
+                        }
+                        .setNegativeButton(android.R.string.cancel, null).show()
+                }
+            })
+        }
 
         renderBar(pack, inUse)
     }
@@ -168,29 +188,35 @@ class PackDetailActivity : NxPage() {
             else -> getString(R.string.detail_apply_selected)
         }
         val enabled = !busy && !nothing && !(inUse && all)
-        bar.addView(pill(label, if (enabled || busy) pack.ink else Color.parseColor("#C9D3CD"), Color.WHITE) {
-            if (enabled) apply(pack)
-        }.apply { contentDescription = getString(R.string.store_apply_named, pack.name) },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(54)))
-        if (ThemeStore.previous(this) != null) bar.addView(text(getString(R.string.restore_title), 14f, ink, true).apply {
-            gravity = Gravity.CENTER; setPadding(0, dp(10), 0, dp(2))
-            isClickable = true; background = selectable(false)
-            setOnClickListener { if (!busy) work { if (ThemeStore.restorePrevious(this@PackDetailActivity)) getString(R.string.restore_done) else getString(R.string.failed) } }
+        bar.addView(LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            if (ThemeStore.previous(this@PackDetailActivity) != null) addView(FrameLayout(context).apply {
+                background = GradientDrawable().apply { setColor(NxThemeSpec.blend(pack.ink, Color.WHITE, .86f)); shape = GradientDrawable.OVAL }
+                isClickable = true; contentDescription = getString(R.string.restore_title)
+                foreground = selectable(true)
+                setOnClickListener { if (!busy) work { if (ThemeStore.restorePrevious(this@PackDetailActivity)) getString(R.string.restore_done) else getString(R.string.failed) } }
+                addView(ImageView(context).apply { setImageResource(R.drawable.ic_nx_history); imageTintList = ColorStateList.valueOf(pack.ink) },
+                    FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
+            }, LinearLayout.LayoutParams(dp(50), dp(50)).apply { marginEnd = dp(10) })
+            addView(pill(label, if (enabled || busy) pack.ink else Color.parseColor("#C9D3CD"), Color.WHITE) {
+                if (enabled) apply(pack)
+            }.apply { contentDescription = getString(R.string.store_apply_named, pack.name) },
+                LinearLayout.LayoutParams(0, dp(50), 1f))
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
     private fun chip(label: String, on: Boolean, pack: NxThemeSpec, onClick: () -> Unit) = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-        setPadding(dp(14), dp(12), dp(14), dp(12))
+        setPadding(dp(10), dp(9), dp(8), dp(9))
         background = GradientDrawable().apply {
-            setColor(if (on) NxThemeSpec.blend(pack.ink, Color.WHITE, .85f) else Color.WHITE); cornerRadius = dpf(18)
+            setColor(if (on) NxThemeSpec.blend(pack.ink, Color.WHITE, .85f) else Color.WHITE); cornerRadius = dpf(14)
             setStroke(dp(if (on) 2 else 1), if (on) pack.ink else Color.parseColor("#D5DDD8"))
         }
         isClickable = true
         contentDescription = label
         setOnClickListener { onClick() }
-        addView(text(if (on) "✓" else "+", 16f, if (on) pack.ink else muted, true).apply { setPadding(0, 0, dp(10), 0) })
-        addView(text(label, 14f, ink, on))
+        addView(text(if (on) "✓" else "+", 14f, if (on) pack.ink else muted, true).apply { setPadding(0, 0, dp(6), 0) })
+        addView(text(label, 13f, ink, on).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
     }
 
     private fun apply(pack: NxThemeSpec) {
@@ -325,10 +351,11 @@ class PackDetailActivity : NxPage() {
             StoreArt.drawWallpaper(context, cv, pack, w, h)
             val style = StoreArt.headlineStyle(pack)
             p.color = Color.WHITE; p.setShadowLayer(5 * d, 0f, 1 * d, Color.argb(120, 0, 0, 0))
-            p.typeface = FontStyles.headline(style); p.textSize = 40 * d
-            cv.drawText(DateFormat.format("HH:mm", Date()).toString(), 18 * d, 66 * d, p)
-            p.typeface = FontStyles.body(style); p.textSize = 12 * d
-            cv.drawText(DateFormat.format("EEEE, d MMMM", Date()).toString(), 20 * d, 86 * d, p)
+            val k = (w / (230 * d)).coerceAtMost(1f)  // text was laid out for a 230 dp panel
+            p.typeface = FontStyles.headline(style); p.textSize = 40 * d * k
+            cv.drawText(DateFormat.format("HH:mm", Date()).toString(), 18 * d * k, 66 * d * k, p)
+            p.typeface = FontStyles.body(style); p.textSize = 12 * d * k
+            cv.drawText(DateFormat.format("EEEE, d MMMM", Date()).toString(), 20 * d * k, 86 * d * k, p)
             p.clearShadowLayer()
             val size = (w - 24 * d) / 4.8f
             val top = h - size - 22 * d
@@ -356,10 +383,11 @@ class PackDetailActivity : NxPage() {
             val style = StoreArt.headlineStyle(pack)
             p.color = Color.WHITE; p.setShadowLayer(6 * d, 0f, 1 * d, Color.argb(120, 0, 0, 0))
             p.textAlign = Paint.Align.CENTER
-            p.typeface = FontStyles.headline(style); p.textSize = 56 * d
-            cv.drawText(DateFormat.format("HH:mm", Date()).toString(), w / 2, 104 * d, p)
-            p.typeface = FontStyles.body(style); p.textSize = 13 * d
-            cv.drawText(DateFormat.format("EEE, d MMM", Date()).toString(), w / 2, 128 * d, p)
+            val k = (w / (230 * d)).coerceAtMost(1f)
+            p.typeface = FontStyles.headline(style); p.textSize = 56 * d * k
+            cv.drawText(DateFormat.format("HH:mm", Date()).toString(), w / 2, 104 * d * k, p)
+            p.typeface = FontStyles.body(style); p.textSize = 13 * d * k
+            cv.drawText(DateFormat.format("EEE, d MMM", Date()).toString(), w / 2, 128 * d * k, p)
             p.clearShadowLayer()
             cv.restore()
         }

@@ -39,6 +39,8 @@ PACKS = {
     "panda": ("#346D59", "panda", .62, 1.1, "panda_", None),
     "mandalay": ("#8B332B", "mandalay", .52, 1.0, "mandalay_", None),
     "bagan": ("#A64C34", "bagan", .56, 1.0, "bagan_", None),
+    "luffy": ("#C8362C", "luffy", .71, 1.0, "luffy_", None),
+    "cypher": ("#1FA866", "cypher", .66, 1.0, "cypher_", None),
     "mowmow": ("#C9824C", None, 0, 1, "mow_", "mow_mascot"),
     "nx": ("#216B48", None, 0, 1, "", "mascot"),
     "mint": ("#2F9E7A", None, 0, 1, "", "mascot"),
@@ -49,6 +51,8 @@ PACKS = {
     "butter": ("#B88A12", None, 0, 1, "", "mascot"),
 }
 ICONS = ["phone", "messaging", "camera", "browser"]
+# Packs whose icons are drawn for a dark adaptive-icon paper (build_icon_overlays.py PACKS).
+DARK_ICON_PAPER = {"cypher": "#0B1410"}
 
 
 def rgb(h):
@@ -144,6 +148,8 @@ def banner_svg(pack, work):
     px, py = W - pill_w - 48, H - size - 2 * gap - 44
     icons = (f'<rect x="{px}" y="{py}" width="{pill_w}" height="{size + 2 * gap}" rx="44" fill="#FFFFFF" fill-opacity=".32"/>'
              + "".join(icon(prefix + k, px + gap + i * (size + gap), py + gap, size) for i, k in enumerate(ICONS)))
+    if pack in DARK_ICON_PAPER:
+        icons = icons.replace('fill="#F3F7F4"', f'fill="{DARK_ICON_PAPER[pack]}"')
     # Quick Look renders a square thumbnail and sips crops around the centre, so centre the banner on a square canvas.
     return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{W}" height="{W}" '
             f'viewBox="0 0 {W} {W}"><svg x="0" y="{(W - H) // 2}" width="{W}" height="{H}" viewBox="0 0 {W} {H}">{body}{scrim}{icons}</svg></svg>')

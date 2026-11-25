@@ -32,6 +32,16 @@ class WallpaperActivity : NxPage() {
     override fun render() {
         header(getString(R.string.wallpapers_title))
 
+        illustratedSection(R.string.theme_cypher, ThemeStore.IllustratedPair.CYPHER,
+            R.string.cypher_home_name, R.string.cypher_lock_name,
+            livePreviewRow(R.string.cypher_live_name, R.string.cypher_live_description) {
+                CypherLiveWallpaper.previewIntent(this)
+            })
+        illustratedSection(R.string.theme_luffy, ThemeStore.IllustratedPair.LUFFY,
+            R.string.luffy_home_name, R.string.luffy_lock_name,
+            livePreviewRow(R.string.luffy_live_name, R.string.luffy_live_description) {
+                LuffyLiveWallpaper.previewIntent(this)
+            })
         illustratedSection(R.string.theme_bagan, ThemeStore.IllustratedPair.BAGAN,
             R.string.target_home, R.string.target_lock,
             livePreviewRow(R.string.bagan_live_name, R.string.bagan_live_description) {

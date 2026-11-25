@@ -26,8 +26,10 @@ object IconPacks {
     const val PANDA = "panda"
     const val MANDALAY = "mandalay"
     const val BAGAN = "bagan"
+    const val LUFFY = "luffy"
+    const val CYPHER = "cypher"
     const val KEEP = "keep"
-    val ALL = listOf(NX, MOWMOW, NARUTO, EROSENSI, ROUGE, PANDA, MANDALAY, BAGAN)
+    val ALL = listOf(NX, MOWMOW, NARUTO, EROSENSI, ROUGE, PANDA, MANDALAY, BAGAN, LUFFY, CYPHER)
 
     private val PREFIX = mapOf(
         NX to "dev.nx1.overlay.icons",
@@ -38,6 +40,8 @@ object IconPacks {
         PANDA to "dev.nx1.overlay.iconpack.panda",
         MANDALAY to "dev.nx1.overlay.iconpack.mandalay",
         BAGAN to "dev.nx1.overlay.iconpack.bagan",
+        LUFFY to "dev.nx1.overlay.iconpack.luffy",
+        CYPHER to "dev.nx1.overlay.iconpack.cypher",
     )
 
     /** Short names of the pack RROs (same list as TARGETS in build_icon_overlays.py). */
@@ -91,6 +95,8 @@ object IconPacks {
         PANDA -> R.string.theme_panda
         MANDALAY -> R.string.theme_mandalay
         BAGAN -> R.string.theme_bagan
+        LUFFY -> R.string.theme_luffy
+        CYPHER -> R.string.theme_cypher
         else -> R.string.pack_nx
     })
 
@@ -110,6 +116,10 @@ object IconPacks {
             R.drawable.nx_icon_mandalay_camera_fg, R.drawable.nx_icon_mandalay_browser_fg)
         BAGAN -> listOf(R.drawable.nx_icon_bagan_phone_fg, R.drawable.nx_icon_bagan_messaging_fg,
             R.drawable.nx_icon_bagan_camera_fg, R.drawable.nx_icon_bagan_browser_fg)
+        LUFFY -> listOf(R.drawable.nx_icon_luffy_phone_fg, R.drawable.nx_icon_luffy_messaging_fg,
+            R.drawable.nx_icon_luffy_camera_fg, R.drawable.nx_icon_luffy_browser_fg)
+        CYPHER -> listOf(R.drawable.nx_icon_cypher_phone_fg, R.drawable.nx_icon_cypher_messaging_fg,
+            R.drawable.nx_icon_cypher_camera_fg, R.drawable.nx_icon_cypher_browser_fg)
         else -> listOf(R.drawable.nx_icon_phone, R.drawable.nx_icon_messaging,
             R.drawable.nx_icon_camera, R.drawable.nx_icon_browser)
     }
