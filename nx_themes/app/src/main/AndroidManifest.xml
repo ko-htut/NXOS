@@ -26,6 +26,8 @@
              on the store; this stays exported for older NX Settings overlays that name it. -->
         <activity android:name=".MainActivity" android:exported="true" />
 
+        <activity android:name=".PackDetailActivity" android:exported="false" />
+
         <!-- NX Theme Store: one-tap theme packs. Launcher entry, Settings > Wallpaper and the NX1 hub. -->
         <activity android:name=".StoreActivity" android:exported="true">
             <intent-filter>

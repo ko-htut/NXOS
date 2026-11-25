@@ -205,7 +205,7 @@ object ThemeStore {
 
     /** Colours (Monet), style, appearance and wallpaper. Wallpaper work runs on the caller's thread. */
     @Synchronized
-    fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true): ApplyResult {
+    fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true, icons: Boolean = wallpaper): ApplyResult {
         val json = monet(c)
         listOf("android.theme.customization.color_source", "android.theme.customization.system_palette",
             "android.theme.customization.accent_color", "android.theme.customization.color_index").forEach { json.remove(it) }
@@ -233,10 +233,52 @@ object ThemeStore {
         } else null
         val wallpaperOk = !wallpaper || (illustrated?.complete ?: applyWallpaper(c, spec, spec.wallpaper))
         if (paletteOk) prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
-        val icons = if (wallpaper && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
+        val iconResult = if (icons && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
-        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, icons)
+        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult)
+    }
+
+    /** Which parts of a pack to apply (the store's mix and match). */
+    data class Parts(val colours: Boolean = true, val wallpaper: Boolean = true, val icons: Boolean = true,
+                     val font: Boolean = true)
+
+    /** Applies the chosen parts of a pack, after saving the current look so it can be restored. */
+    fun applyParts(c: Context, pack: NxThemeSpec, parts: Parts): ApplyResult {
+        snapshot(c)
+        val now = current(c)
+        var spec = pack
+        if (!parts.colours) spec = spec.copy(seed = now.seed, style = now.style, dark = null)
+        if (!parts.icons) spec = spec.copy(iconPack = IconPacks.KEEP)
+        if (!parts.font) spec = spec.copy(font = FontStyles.KEEP)
+        return apply(c, spec, wallpaper = parts.wallpaper, icons = parts.icons)
+    }
+
+    private const val KEY_PREVIOUS = "previous"
+
+    /** The look before the last store apply: Monet settings (colours, style, font), icon pack and theme. */
+    fun snapshot(c: Context) {
+        val o = JSONObject().put("monet", Settings.Secure.getString(c.contentResolver, MONET_KEY) ?: "{}")
+            .put("iconPack", IconPacks.current(c)).put("themeId", current(c).id).put("at", System.currentTimeMillis())
+        prefs(c).edit().putString(KEY_PREVIOUS, o.toString()).apply()
+    }
+
+    fun previous(c: Context): JSONObject? = prefs(c).getString(KEY_PREVIOUS, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
+
+    /** Puts the snapshot back: colours, style and font, the icon pack, and that theme's wallpaper. */
+    fun restorePrevious(c: Context): Boolean {
+        val prev = previous(c) ?: return false
+        val theme = find(c, prev.optString("themeId"))
+        snapshot(c)  // so Restore can be undone too
+        val ok = runCatching { Settings.Secure.putString(c.contentResolver, MONET_KEY, prev.optString("monet")) }.getOrDefault(false)
+        prev.optString("iconPack").takeIf { it in IconPacks.ALL }?.let { IconPacks.apply(c, it) }
+        if (theme != null) {
+            applyWallpaper(c, theme, theme.wallpaper)
+            prefs(c).edit().putString(KEY_APPLIED, theme.id).apply()
+        }
+        c.contentResolver.notifyChange(StateProvider.URI, null)
+        c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
+        return ok
     }
 
     /** Font overlays ship in the system image; on an older image the key would point at nothing. */

@@ -17,7 +17,10 @@ import org.json.JSONObject
 class MainActivity : NxPage() {
     private var busy = false
 
+    private var importAsked = false
+
     override fun render() {
+        if (!importAsked && intent.getBooleanExtra("import", false)) { importAsked = true; list.post { importDialog() } }
         val current = ThemeStore.current(this)
         val dark = ThemeStore.isDark(this)
         header(getString(R.string.app_name), getString(R.string.main_summary))
