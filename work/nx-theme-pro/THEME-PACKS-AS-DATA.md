@@ -174,6 +174,32 @@ Pack ကို **resource-only APK** (code မပါ၊ `hasCode=false`) အဖ�
 - Pack တစ်ခုက library id ရွေးတဲ့အခါ image ထဲမှာ ရှိပြီးသား id (nx … bagan) ကိုပဲ ရွေးသင့်ပါတယ်။ Luffy/Cypher library တွေက
   နောက် flash မှ ပါပါမယ်။
 
+## NX Home icon ကို pack ထဲကနေ (format v1.1, NX Themes 2.9 + NX Home 0.19.0, 2026-11-25)
+
+Plan အဆင့် 4 ပါ။ NX Home ကို **တစ်ကြိမ်ပဲ** update လုပ်ရပြီး နောက်ပိုင်း pack အသစ်တွေရဲ့ Home icon အတွက် NX Home update မလိုတော့ပါ။
+
+- Pack ထဲမှာ `icons/<kind>.png` (square PNG, ≤1024 px, ≤512 KB) ထည့်လို့ ရပါတယ်။ Kind ၂၁ မျိုး: NX Home ရဲ့ `NxIconKind`
+  (phone … themes, generic) နဲ့ overlay kind (keyboard, wallpaper, live_wallpaper, sim)။ မပါတဲ့ kind ကို `iconPack` library က ဆွဲပါတယ်။
+- Apply လုပ်တဲ့အခါ system icon က `iconPack` library ကနေ၊ NX Home icon က pack ရဲ့ PNG ကနေ လာပါတယ်။ Library pack တစ်ခုကို
+  (Icons tab, built-in theme) apply လုပ်ရင် pack PNG တွေ ဖယ်သွားပါတယ်။ Restore snapshot ထဲမှာလည်း `homeIcons` ပါပါတယ်။
+- `content://dev.nx1.themes.state` row မှာ `homeIcons` (pack id) နဲ့ `homeIconsStamp` (import အချိန်) ထပ်ပါပါတယ်။
+  NX Home က `content://dev.nx1.themes.state/icon/<kind>` (read only, kind whitelist) ကနေ PNG ကို ဖတ်ပါတယ်။ Stamp ပြောင်းမှ ပြန်ဖတ်ပါတယ်။
+- Store ရဲ့ thumbnail, detail preview, icons panel တွေမှာ pack PNG ကို ပြပါတယ်။ Mine tab မှာ "Icons <pack>" ပြပါတယ်။
+- `make_nxtheme.py --icons-dir DIR` ဒါမှမဟုတ် `--tint-nx-icons` (NX icon family ကို seed အရောင်နဲ့ ပြန်ဆွဲပြီး squircle mask နဲ့ ထောင့်ဖောက်)။
+
+**ဖုန်းမှာ စမ်းခဲ့တာ** (Sea Lab, icon ၂၀ ခု, 852 KB)
+
+| စမ်းတာ | ရလဒ် |
+|---|---|
+| NX Home 0.19.0 install | ✅ `tool/sign_release.sh` (key rotation) နဲ့ (debug key တစ်ခုတည်းနဲ့ဆိုရင် signature မတူလို့ ငြင်းပါတယ်) |
+| Store preview | ✅ Thumbnail နဲ့ detail dock မှာ pack PNG |
+| Apply | ✅ Home, dock, folder icon တွေ pack PNG ဖြစ်ပြီး `homeIcons=pack-sea_lab` |
+| ထောင့်အဖြူ | ⚠️→✅ Quick Look က အဖြူနောက်ခံနဲ့ ထုတ်လို့ squircle alpha mask ထည့်ပြီး ပြင် |
+| Pack ကို ပြန် import (update) | ✅ NX Home က icon အသစ်ကို ချက်ချင်း ပြန်ဖတ် (stamp) |
+| Update ပြီး ringtone | ⚠️→✅ Item အသစ်ဖြစ်လို့ setting က ဖျက်ပြီးသား item ကို ညွှန်နေတာ တွေ့ၿပီး `ImportedSounds.import` မှာ default ကို item အသစ်ဆီ လွှဲအောင် ပြင် (69 → 72) |
+| Restore | ✅ erosensi painted icon၊ ringtone ၃ ခု၊ cache ပြန်ရ၊ `homeIcons=NULL` |
+| Flutter | ✅ analyze ပြဿနာ မရှိ၊ test 64 ခု pass (pack icon test အသစ် ပါ) |
+
 ## လုံခြုံရေး
 
 - Pack ထဲမှာ **code မပါရပါ**။ Manifest၊ ပုံနဲ့ ogg ပဲ ပါရပါမယ်။ Zip ကို ဖြည်တဲ့အခါ path traversal ကို ပိတ်ပြီး အရွယ်အစား ကန့်သတ်ပါမယ်။ ပုံ decode လုပ်လို့ မရရင် ငြင်းပါမယ်။

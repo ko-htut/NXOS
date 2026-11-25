@@ -10,6 +10,7 @@ Export a built-in pack's art and sounds under a new id (also how built-ins will 
 Or give the files yourself:
     python3 -I make_nxtheme.py --id sakura --name Sakura --seed "#C95A7A" --banner b.webp --home h.webp --lock l.webp \
         [--ring r.ogg --notify n.ogg --alarm a.ogg] [--icons nx --ui-sounds mowmow --font soft --clock round]
+        [--icons-dir DIR (<kind>.png) | --tint-nx-icons]
 
 Install on the phone (adb):  adb shell content write --uri content://dev.nx1.themes.packs/import < out/nxtheme/<id>.nxtheme
 Or open the file from Files / the Theme Store's "Add a theme pack file".
@@ -17,6 +18,7 @@ Or open the file from Files / the Theme Store's "Add a theme pack file".
 import argparse
 import json
 import re
+import sys
 import zipfile
 from pathlib import Path
 
@@ -31,6 +33,53 @@ PACKS = ["nx", "mowmow", "naruto", "erosensi", "rouge", "panda", "mandalay", "ba
 FONTS = ["default", "soft", "classic", "script", "clean"]
 CLOCKS = ["round", "chubby", "dash", "light", "elegant", "royal", "calm", "tech"]
 STYLES = ["TONAL_SPOT", "VIBRANT", "EXPRESSIVE", "SPRITZ"]
+
+
+ICON_KINDS = ["phone", "messaging", "camera", "settings", "files", "gallery", "clock", "calendar", "contacts", "search",
+              "browser", "calculator", "recorder", "compass", "remote", "themes", "generic", "keyboard", "wallpaper",
+              "live_wallpaper", "sim"]  # DataPacks.ICON_KINDS
+
+
+def _mix(a, b, t):
+    a, b = [int(a[i:i + 2], 16) for i in (1, 3, 5)], [int(b[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#" + "".join(f"{round(x + (y - x) * t):02X}" for x, y in zip(a, b))
+
+
+def tinted_nx_icons(seed, work):
+    """The NX icon family (nxicons.py SVGs) recoloured to the pack seed, rendered to 432 px PNGs with Quick Look."""
+    import shutil
+    import subprocess
+    work = Path(work)
+    shutil.rmtree(work, ignore_errors=True)
+    (work / "svg").mkdir(parents=True)
+    subprocess.run([sys.executable, "-I", str(ROOT / "work/nx-home-icons/nxicons.py"), "--svg", str(work / "svg")],
+                   check=True, capture_output=True)
+    swap = {"#35594D": _mix(seed, "#000000", .45), "#B9E4CF": _mix(seed, "#FFFFFF", .62),
+            "#F3F7F4": _mix(seed, "#FFFFFF", .9), "#85BEA6": _mix(seed, "#FFFFFF", .35),
+            "#80B6A4": _mix(seed, "#FFFFFF", .35), "#79ADAF": _mix(seed, "#FFFFFF", .3)}
+    # Quick Look renders on opaque white; cut the corners away with the NX squircle as an alpha mask.
+    squircle = "M54,0 C9,0 0,9 0,54 C0,99 9,108 54,108 C99,108 108,99 108,54 C108,9 99,0 54,0 Z"
+    mask = work / "svg" / "mask.svg"
+    mask.write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 108 108" width="432" height="432">'
+                    f'<rect width="108" height="108" fill="#000"/><path fill="#FFF" d="{squircle}"/></svg>')
+    subprocess.run(["qlmanage", "-t", "-s", "432", "-o", str(work), str(mask)], check=True, capture_output=True)
+    out = {}
+    for kind in ICON_KINDS:
+        if kind == "generic":
+            continue  # nxicons.py draws generic per variant; the pack leaves it to its library
+        svg = work / "svg" / f"{kind}.svg"
+        if not svg.exists():
+            continue
+        text = svg.read_text().replace('width="216" height="216"', 'width="432" height="432"')
+        for old, new in swap.items():
+            text = text.replace(old, new)
+        svg.write_text(text)
+        subprocess.run(["qlmanage", "-t", "-s", "432", "-o", str(work), str(svg)], check=True, capture_output=True)
+        png = work / f"{kind}.png"
+        subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", str(work / f"{kind}.svg.png"), "-i", str(work / "mask.svg.png"),
+                        "-filter_complex", "[0]format=rgba[c];[1]format=gray[m];[c][m]alphamerge", str(png)], check=True)
+        out[f"icons/{kind}.png"] = png
+    return out
 
 
 def from_builtin(pack):
@@ -55,7 +104,9 @@ def main():
     ap.add_argument("--from", dest="source", choices=PACKS, help="take art and sounds from this built-in pack")
     ap.add_argument("--banner"); ap.add_argument("--home"); ap.add_argument("--lock")
     ap.add_argument("--ring"); ap.add_argument("--notify"); ap.add_argument("--alarm")
-    ap.add_argument("--icons", choices=PACKS + ["keep"])
+    ap.add_argument("--icons", choices=PACKS + ["keep"], help="library pack for system icons (and NX Home kinds the pack lacks)")
+    ap.add_argument("--icons-dir", help="NX Home icons: <kind>.png files (square PNG, <= 1024 px)")
+    ap.add_argument("--tint-nx-icons", action="store_true", help="NX Home icons: the NX family recoloured to --seed")
     ap.add_argument("--ui-sounds", choices=PACKS + ["keep"])
     ap.add_argument("--haptics", choices=PACKS + ["keep"])
     ap.add_argument("--font", default="keep", choices=FONTS + ["keep"])
@@ -74,6 +125,13 @@ def main():
                       ("ring", "sounds/ring.ogg"), ("notify", "sounds/notify.ogg"), ("alarm", "sounds/alarm.ogg")):
         if getattr(a, key):
             files[name] = Path(getattr(a, key))
+    if a.tint_nx_icons:
+        files.update(tinted_nx_icons(a.seed, OUT / f".icons-{a.id}"))
+    if a.icons_dir:
+        for kind in ICON_KINDS:
+            f = Path(a.icons_dir) / f"{kind}.png"
+            if f.exists():
+                files[f"icons/{kind}.png"] = f
     for name in ("banner.webp", "wallpaper/home.webp", "wallpaper/lock.webp"):
         if name not in files or not files[name].exists():
             ap.error(f"{name} is required (give --{name.split('/')[-1].split('.')[0]} or --from)")

@@ -364,6 +364,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       if (mounted) {
         final status = results[2] as DeviceStatus;
         nxIconPack.value = status.iconPack;
+        nxSyncPackIcons(widget.platform, status);
         setState(() {
           _apps = apps;
           _prefs = prefs;
@@ -388,6 +389,7 @@ class _LauncherScreenState extends State<LauncherScreen>
       if (mounted) setState(() => _status = value);
       nxPalette.value = NxPaletteData.fromList(value.palette);
       nxIconPack.value = value.iconPack;
+      nxSyncPackIcons(widget.platform, value);
     } catch (_) {
       /* Keep the last known status while Android resumes. */
     }

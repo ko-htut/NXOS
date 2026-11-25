@@ -14,6 +14,28 @@ import 'nx_rouge_icons.dart';
 /// The active icon pack from NX Themes' state provider (DeviceStatus.iconPack).
 final nxIconPack = ValueNotifier<String>('nx');
 
+/// A .nxtheme pack's own icons by kind (empty: draw the library pack). Kinds a pack leaves out are drawn by [nxIconPack].
+final nxPackIcons = ValueNotifier<Map<String, ImageProvider>>(const {});
+String? _packIconsKey;
+
+/// Loads the applied data pack's icons when the pack (or its import) changes.
+Future<void> nxSyncPackIcons(LauncherPlatform platform, DeviceStatus status) async {
+  final key = status.homeIcons == null ? null : '${status.homeIcons}@${status.homeIconsStamp}';
+  if (key == _packIconsKey) return;
+  _packIconsKey = key;
+  if (key == null) {
+    nxPackIcons.value = const {};
+    return;
+  }
+  try {
+    final bytes = await platform.packIcons();
+    if (_packIconsKey != key) return;
+    nxPackIcons.value = {for (final e in bytes.entries) e.key: MemoryImage(e.value)};
+  } catch (_) {
+    _packIconsKey = null; // try again on the next status
+  }
+}
+
 enum NxIconKind {
   phone,
   messaging,
@@ -111,16 +133,29 @@ class NxAppIcon extends StatelessWidget {
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: RepaintBoundary(
-      child: ValueListenableBuilder<String>(
-        valueListenable: nxIconPack,
-        builder: (context, pack, _) => CustomPaint(
-          size: Size.square(size),
-          painter: NxIconPainter(
-            nxIconForApp(app),
-            pack: pack,
-            kindOverride: _overlayIconKinds[app.packageName.toLowerCase()],
-          ),
-        ),
+      child: ValueListenableBuilder<Map<String, ImageProvider>>(
+        valueListenable: nxPackIcons,
+        builder: (context, packIcons, _) {
+          final spec = nxIconForApp(app);
+          final override = _overlayIconKinds[app.packageName.toLowerCase()];
+          final image = packIcons[override ?? spec.kind.name];
+          if (image != null) {
+            return Image(
+              image: image,
+              width: size,
+              height: size,
+              filterQuality: FilterQuality.medium,
+              gaplessPlayback: true,
+            );
+          }
+          return ValueListenableBuilder<String>(
+            valueListenable: nxIconPack,
+            builder: (context, pack, _) => CustomPaint(
+              size: Size.square(size),
+              painter: NxIconPainter(spec, pack: pack, kindOverride: override),
+            ),
+          );
+        },
       ),
     ),
   );

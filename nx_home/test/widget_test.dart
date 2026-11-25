@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:async';
 import 'dart:ui' show SemanticsAction;
 
@@ -1460,6 +1461,9 @@ class _FakeLauncherPlatform implements LauncherPlatform {
     isDefaultHome: true,
     iconPack: iconPack,
   );
+
+  @override
+  Future<Map<String, Uint8List>> packIcons() async => const {};
 
   @override
   Future<void> launch(LauncherApp app, {bool zoomed = false}) async =>

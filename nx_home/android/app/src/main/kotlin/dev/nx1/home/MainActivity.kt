@@ -100,6 +100,7 @@ class MainActivity : FlutterActivity() {
                 savePreferences(call.arguments)
             }
             "getStatus" -> background(result, "STATUS_FAILED") { getStatus() }
+            "getPackIcons" -> background(result, "PACK_ICONS_FAILED") { getPackIcons() }
             "applyCuteLockWallpaper" -> background(result, "WALLPAPER_FAILED") {
                 applyCuteLockWallpaper()
             }
@@ -443,13 +444,16 @@ class MainActivity : FlutterActivity() {
         val connectivity = getSystemService(ConnectivityManager::class.java)
         val capabilities = connectivity?.activeNetwork?.let { connectivity.getNetworkCapabilities(it) }
         val (iconPack, themeId) = activeTheme()
+        val (homeIcons, homeIconsStamp) = activeHomeIcons()
         return mapOf(
+            "homeIconsStamp" to homeIconsStamp,
             "battery" to if (battery in 0..100) battery else -1,
             "wifi" to (capabilities?.hasTransport(NetworkCapabilities.TRANSPORT_WIFI) == true),
             "isDefaultHome" to isDefaultHome(),
             "darkWallpaperText" to wallpaperSupportsDarkText(),
             "iconPack" to iconPack,
         ) + (themeId?.let { mapOf("themeId" to it) } ?: emptyMap()) +
+            (homeIcons?.let { mapOf("homeIcons" to it) } ?: emptyMap()) +
             (themePalette()?.let { mapOf("palette" to it) } ?: emptyMap())
     }
 
@@ -843,6 +847,23 @@ class MainActivity : FlutterActivity() {
         }
     }
 
+    /** A .nxtheme pack's own icons (NX Themes 2.9+): the pack id and a stamp that changes when it is re-imported. */
+    private fun activeHomeIcons(): Pair<String?, Long> = runCatching {
+        contentResolver.query(NX_THEMES_STATE, null, null, null, null)?.use { cursor ->
+            val column = cursor.getColumnIndex("homeIcons")
+            if (!cursor.moveToFirst() || column < 0 || cursor.isNull(column)) return@use null
+            cursor.getString(column) to cursor.getLong(cursor.getColumnIndexOrThrow("homeIconsStamp"))
+        }
+    }.getOrNull() ?: (null to 0L)
+
+    /** The pack's PNG icons by kind, read from NX Themes' state provider (kinds the pack lacks are left out). */
+    private fun getPackIcons(): Map<String, ByteArray> = PACK_ICON_KINDS.mapNotNull { kind ->
+        runCatching {
+            contentResolver.openInputStream(NX_THEMES_STATE.buildUpon().appendPath("icon").appendPath(kind).build())
+                ?.use { kind to it.readBytes() }
+        }.getOrNull()
+    }.toMap()
+
     /** Read both values from the same provider row, including support for an older icon-only provider. */
     private fun activeTheme(): Pair<String, String?> = runCatching {
         contentResolver.query(NX_THEMES_STATE, null, null, null, null)?.use { cursor ->
@@ -872,6 +893,10 @@ class MainActivity : FlutterActivity() {
 
     companion object {
         private val NX_THEMES_STATE: android.net.Uri = android.net.Uri.parse("content://dev.nx1.themes.state")
+        /** Same list as DataPacks.ICON_KINDS in NX Themes. */
+        private val PACK_ICON_KINDS = listOf("phone", "messaging", "camera", "settings", "files", "gallery", "clock",
+            "calendar", "contacts", "search", "browser", "calculator", "recorder", "compass", "remote", "themes", "generic",
+            "keyboard", "wallpaper", "live_wallpaper", "sim")
         /** Apps whose own launcher label is broken, by package. */
         private val LABEL_OVERRIDES = mapOf("com.wtwd.compass" to R.string.label_compass)
 

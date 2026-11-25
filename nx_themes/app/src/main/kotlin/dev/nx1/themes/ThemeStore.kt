@@ -272,6 +272,8 @@ object ThemeStore {
         val wallpaperOk = !wallpaper || (illustrated?.complete ?: applyWallpaper(c, spec, spec.wallpaper))
         if (paletteOk) prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
         val iconResult = if (icons && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
+        // A data pack's own PNGs go on NX Home (system icons stay with the library pack above).
+        if (icons && DataPacks.hasIcons(c, spec.id)) IconPacks.setHomePack(c, spec.id)
         // An image without the pack's sound files keeps the current sounds.
         val soundResult = if (sounds && SoundPacks.available(c, spec.sounds)) SoundPacks.apply(c, spec.sounds) else null
         val clockResult = if (clock && spec.clock != LockClocks.KEEP) {
@@ -309,6 +311,7 @@ object ThemeStore {
     fun snapshot(c: Context) {
         val o = JSONObject().put("monet", Settings.Secure.getString(c.contentResolver, MONET_KEY) ?: "{}")
             .put("iconPack", IconPacks.current(c)).put("themeId", current(c).id).put("at", System.currentTimeMillis())
+            .put("homeIcons", IconPacks.homePack(c) ?: JSONObject.NULL)
             .put("sounds", SoundPacks.snapshot(c))
             .put("clock", LockClocks.current(c) ?: JSONObject.NULL)
         prefs(c).edit().putString(KEY_PREVIOUS, o.toString()).apply()
@@ -323,6 +326,7 @@ object ThemeStore {
         snapshot(c)  // so Restore can be undone too
         val ok = runCatching { Settings.Secure.putString(c.contentResolver, MONET_KEY, prev.optString("monet")) }.getOrDefault(false)
         prev.optString("iconPack").takeIf { it in IconPacks.ALL }?.let { IconPacks.apply(c, it) }
+        if (prev.has("homeIcons")) IconPacks.setHomePack(c, if (prev.isNull("homeIcons")) null else prev.optString("homeIcons"))
         prev.optJSONObject("sounds")?.let { SoundPacks.restore(c, it) }
         if (prev.has("clock")) LockClocks.restore(c, if (prev.isNull("clock")) null else prev.optString("clock"))
         val wallpaperOk = if (theme != null) {

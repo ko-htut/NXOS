@@ -52,7 +52,13 @@ object ImportedSounds {
      * pending while it is written, so the media scanner and other apps never see half a file.
      */
     fun import(c: Context, pack: String, kind: SoundPacks.Kind, title: String, data: InputStream): Uri {
-        find(c, pack, kind)?.let { c.contentResolver.delete(it, null, null) }
+        // Updating a pack replaces its media item; if that item is the default now, move the default to the new one
+        // (keeping query parameters such as vibration_uri), so the setting never points at a deleted item.
+        val old = find(c, pack, kind)
+        val current = runCatching { RingtoneManager.getActualDefaultRingtoneUri(c, kind.type) }.getOrNull()
+        val wasDefault = old != null && current != null && current.authority?.substringAfter('@') == old.authority &&
+            current.lastPathSegment == old.lastPathSegment
+        old?.let { c.contentResolver.delete(it, null, null) }
         val values = ContentValues().apply {
             put(MediaStore.Audio.Media.DISPLAY_NAME, displayName(pack, kind))
             put(MediaStore.Audio.Media.TITLE, title)
@@ -71,6 +77,11 @@ object ImportedSounds {
             throw e
         }
         Log.i(TAG, "imported $uri as ${displayName(pack, kind)}")
+        if (wasDefault) {
+            val moved = uri.buildUpon().encodedQuery(current!!.encodedQuery).build()
+            runCatching { RingtoneManager.setActualDefaultRingtoneUri(c, kind.type, moved) }
+            Log.i(TAG, "default $kind moved to $moved")
+        }
         return uri
     }
 

@@ -56,6 +56,16 @@ object IconPacks {
 
     fun current(c: Context): String = prefs(c).getString(KEY, NX)?.takeIf { it in ALL } ?: NX
 
+    private const val KEY_HOME = "home_pack"
+
+    /** A data pack whose own PNG icons NX Home draws (over the library pack), or null. */
+    fun homePack(c: Context): String? = prefs(c).getString(KEY_HOME, null)?.takeIf { DataPacks.hasIcons(c, it) }
+
+    fun setHomePack(c: Context, themeId: String?) {
+        prefs(c).edit().apply { if (themeId == null) remove(KEY_HOME) else putString(KEY_HOME, themeId) }.apply()
+        c.contentResolver.notifyChange(StateProvider.URI, null)
+    }
+
     fun canSwitch(c: Context) = c.checkSelfPermission("android.permission.CHANGE_OVERLAY_PACKAGES") ==
         android.content.pm.PackageManager.PERMISSION_GRANTED
 
@@ -66,7 +76,7 @@ object IconPacks {
     fun apply(c: Context, pack: String): ApplyResult {
         val prefix = PREFIX[pack] ?: return ApplyResult(0, APPS.size)
         val enabled = if (canSwitch(c)) enableSystemIcons(c, prefix) else 0
-        prefs(c).edit().putString(KEY, pack).apply()
+        prefs(c).edit().putString(KEY, pack).remove(KEY_HOME).apply()  // a library pack replaces a data pack's icons
         c.contentResolver.notifyChange(StateProvider.URI, null)
         return ApplyResult(enabled, APPS.size)
     }
@@ -138,9 +148,24 @@ class StateProvider : ContentProvider() {
 
     override fun query(uri: Uri, projection: Array<out String>?, selection: String?, args: Array<out String>?, sort: String?): Cursor {
         val c = context!!
-        return MatrixCursor(arrayOf("iconPack", "themeId")).apply {
-            addRow(arrayOf(IconPacks.current(c), ThemeStore.current(c).id))
+        val home = IconPacks.homePack(c)
+        return MatrixCursor(arrayOf("iconPack", "themeId", "homeIcons", "homeIconsStamp")).apply {
+            addRow(arrayOf(IconPacks.current(c), ThemeStore.current(c).id, home, home?.let { DataPacks.stamp(c, it) } ?: 0L))
         }
+    }
+
+    /** content://dev.nx1.themes.state/icon/<kind>: the applied data pack's NX Home icon (read only). */
+    override fun openFile(uri: Uri, mode: String): android.os.ParcelFileDescriptor {
+        val c = context!!
+        val segments = uri.pathSegments
+        val kind = segments.getOrNull(1)
+        if (mode != "r" || segments.size != 2 || segments[0] != "icon" || kind !in DataPacks.ICON_KINDS) {
+            throw java.io.FileNotFoundException(uri.toString())
+        }
+        val pack = IconPacks.homePack(c) ?: throw java.io.FileNotFoundException("no pack icons")
+        val f = DataPacks.iconFile(c, pack, kind!!)
+        if (!f.exists()) throw java.io.FileNotFoundException(uri.toString())
+        return android.os.ParcelFileDescriptor.open(f, android.os.ParcelFileDescriptor.MODE_READ_ONLY)
     }
 
     override fun getType(uri: Uri) = "vnd.android.cursor.item/vnd.dev.nx1.themes.state"

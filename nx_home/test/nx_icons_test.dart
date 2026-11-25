@@ -1,3 +1,4 @@
+import 'dart:typed_data';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,6 +40,30 @@ LauncherApp _app(String packageName, String label) => LauncherApp(
 );
 
 void main() {
+  testWidgets('a .nxtheme pack icon replaces the painted icon; other kinds keep the pack painter', (tester) async {
+    final platform = _PackPlatform({'phone': _png});
+    const status = DeviceStatus(iconPack: 'nx', homeIcons: 'pack-sea', homeIconsStamp: 1);
+    await nxSyncPackIcons(platform, status);
+    await nxSyncPackIcons(platform, status); // same pack and stamp: no reload
+    expect(platform.calls, 1);
+    await tester.pumpWidget(Directionality(
+      textDirection: TextDirection.ltr,
+      child: Row(children: [
+        NxAppIcon(app: _app('com.android.dialer', 'Phone')),
+        NxAppIcon(app: _app('com.android.camera2', 'Camera')),
+      ]),
+    ));
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(CustomPaint), findsWidgets);
+
+    // Re-imported pack (new stamp) reloads; no pack goes back to painting.
+    await nxSyncPackIcons(platform, const DeviceStatus(homeIcons: 'pack-sea', homeIconsStamp: 2));
+    expect(platform.calls, 2);
+    await nxSyncPackIcons(platform, const DeviceStatus());
+    await tester.pump();
+    expect(find.byType(Image), findsNothing);
+  });
+
   test(
     'the Mow Mow pack paints every kind and repaints when the pack changes',
     () {
@@ -175,3 +200,26 @@ void main() {
     }
   });
 }
+
+// A 1x1 PNG, standing in for a .nxtheme pack icon.
+final _png = Uint8List.fromList(const [
+  137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 1, 0, 0, 0, 1, 8, 6, 0, 0, 0, 31, 21, 196,
+  137, 0, 0, 0, 13, 73, 68, 65, 84, 120, 156, 99, 248, 207, 192, 240, 31, 0, 5, 0, 1, 255, 137, 153, 61, 29, 0, 0,
+  0, 0, 73, 69, 78, 68, 174, 66, 96, 130,
+]);
+
+
+class _PackPlatform implements LauncherPlatform {
+  _PackPlatform(this.icons);
+  final Map<String, Uint8List> icons;
+  int calls = 0;
+  @override
+  Future<Map<String, Uint8List>> packIcons() async {
+    calls++;
+    return icons;
+  }
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+

@@ -242,6 +242,8 @@ class DeviceStatus {
     this.palette,
     this.iconPack = 'nx',
     this.themeId,
+    this.homeIcons,
+    this.homeIconsStamp = 0,
   });
   final int battery;
   final bool wifi;
@@ -254,6 +256,10 @@ class DeviceStatus {
   /// Icon pack chosen in NX Themes. This can differ from the theme's own pack.
   final String iconPack;
   final String? themeId;
+
+  /// A .nxtheme pack whose own PNG icons NX Home draws, and a stamp that changes when it is imported again.
+  final String? homeIcons;
+  final int homeIconsStamp;
   factory DeviceStatus.fromMap(Map<Object?, Object?> m) => DeviceStatus(
     battery: m['battery'] as int? ?? -1,
     wifi: m['wifi'] == true,
@@ -262,6 +268,8 @@ class DeviceStatus {
     palette: m['palette'] as List<Object?>?,
     iconPack: m['iconPack'] as String? ?? 'nx',
     themeId: m['themeId'] as String?,
+    homeIcons: m['homeIcons'] as String?,
+    homeIconsStamp: m['homeIconsStamp'] as int? ?? 0,
   );
 }
 
@@ -270,6 +278,9 @@ abstract class LauncherPlatform {
   Future<LauncherPreferences> loadPreferences();
   Future<void> savePreferences(LauncherPreferences preferences);
   Future<DeviceStatus> status();
+
+  /// The applied .nxtheme pack's icons as PNG bytes by kind (NxIconKind name or overlay kind).
+  Future<Map<String, Uint8List>> packIcons();
 
   /// [zoomed]: NX Home already grew the icon into a card, so Android opens the app with no window animation.
   Future<void> launch(LauncherApp app, {bool zoomed = false});
@@ -325,6 +336,12 @@ class AndroidLauncherPlatform implements LauncherPlatform {
   Future<DeviceStatus> status() async => DeviceStatus.fromMap(
     await _channel.invokeMapMethod<Object?, Object?>('getStatus') ?? {},
   );
+  @override
+  Future<Map<String, Uint8List>> packIcons() async {
+    final m = await _channel.invokeMapMethod<String, Uint8List>('getPackIcons');
+    return m ?? const {};
+  }
+
   @override
   Future<void> launch(LauncherApp app, {bool zoomed = false}) => _channel
       .invokeMethod<void>('launchApp', {'id': app.id, 'zoomed': zoomed});

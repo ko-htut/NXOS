@@ -452,7 +452,8 @@ class StoreActivity : NxPage() {
                     ellipsize = android.text.TextUtils.TruncateAt.END; typeface = FontStyles.headline(StoreArt.headlineStyle(current))
                 })
                 addView(text(listOf(
-                    getString(R.string.store_has_icons) + " " + IconPacks.label(context, IconPacks.current(context)),
+                    getString(R.string.store_has_icons) + " " + (IconPacks.homePack(context)?.let { ThemeStore.find(context, it)?.name }
+                        ?: IconPacks.label(context, IconPacks.current(context))),
                     getString(R.string.store_has_font) + " " + FontStyles.label(context, ThemeStore.currentFont(context)),
                     getString(R.string.store_has_sounds) + " " + SoundPacks.label(context, SoundPacks.current(context)),
                 ).joinToString(" · "), 12f, muted).apply { maxLines = 2; setPadding(0, dp(3), 0, 0) })

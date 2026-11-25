@@ -46,6 +46,10 @@ object StoreArt {
         cv.restore()
     }
 
+    /** The four dock icons a pack shows in the store: a data pack's own PNGs, else its library pack's. */
+    fun previewIcons(c: Context, spec: NxThemeSpec): List<android.graphics.drawable.Drawable> =
+        DataPacks.previewIcons(c, spec.id) ?: IconPacks.previewIcons(spec.iconPack).map { c.getDrawable(it)!! }
+
     fun headlineStyle(spec: NxThemeSpec) = if (spec.font == FontStyles.KEEP) FontStyles.DEFAULT else spec.font
 
     /**
@@ -75,7 +79,7 @@ object StoreArt {
 class PackThumb(context: Context, private val spec: NxThemeSpec, private val inUse: Boolean) : View(context) {
     private val d = resources.displayMetrics.density
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-    private val icons = IconPacks.previewIcons(spec.iconPack).map { context.getDrawable(it)!! }
+    private val icons = StoreArt.previewIcons(context, spec)
 
     override fun onMeasure(w: Int, h: Int) {
         val width = MeasureSpec.getSize(w)

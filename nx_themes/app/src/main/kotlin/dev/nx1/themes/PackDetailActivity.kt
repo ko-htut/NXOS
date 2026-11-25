@@ -278,8 +278,8 @@ class PackDetailActivity : NxPage() {
         background = GradientDrawable().apply { setColor(pack.card); cornerRadius = dpf(24) }
         addView(GridLayout(context).apply {
             columnCount = 2
-            IconPacks.previewIcons(pack.iconPack).forEachIndexed { i, id ->
-                addView(ImageView(context).apply { setImageResource(id) }, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2)).apply {
+            StoreArt.previewIcons(context, pack).forEachIndexed { i, icon ->
+                addView(ImageView(context).apply { setImageDrawable(icon) }, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2)).apply {
                     width = dp(84); height = dp(84); setMargins(dp(8), dp(12), dp(8), dp(12))
                 })
             }
@@ -342,7 +342,7 @@ class PackDetailActivity : NxPage() {
     private class HomePreview(context: Context, val pack: NxThemeSpec) : View(context) {
         private val d = resources.displayMetrics.density
         private val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        private val icons = IconPacks.previewIcons(pack.iconPack).map { context.getDrawable(it)!! }
+        private val icons = StoreArt.previewIcons(context, pack)
 
         override fun onDraw(cv: Canvas) {
             val w = width.toFloat(); val h = height.toFloat(); val r = 24 * d

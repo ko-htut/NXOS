@@ -31,6 +31,8 @@ import java.util.zip.ZipInputStream
  *   wallpaper/home.webp   home wallpaper (required)
  *   wallpaper/lock.webp   lock wallpaper (required)
  *   sounds/ring.ogg, sounds/notify.ogg, sounds/alarm.ogg   (optional; imported into MediaStore, see ImportedSounds)
+ *   icons/<kind>.png      NX Home icons (optional, v1.1): square PNGs, one per ICON_KINDS entry; kinds a pack leaves out
+ *                         fall back to its iconPack library. NX Home reads them through StateProvider.
  *
  * What a pack cannot carry in v1, and takes from the image's libraries by id instead: system app icons (an FRRO needs
  * the PNG inside an APK, see E1), lock/charging UI sounds and ringtone haptics (read by path by SystemUI and
@@ -47,12 +49,19 @@ object DataPacks {
     private const val MAX_SOUND = 4L shl 20
     private const val MAX_TOTAL = 32L shl 20
     private const val MAX_SIDE = 4096
+    private const val MAX_ICON = 512L * 1024
+    private const val MAX_ICON_SIDE = 1024
+
+    /** NX Home icon kinds (NxIconKind and the overlay kinds in nx_icons.dart). */
+    val ICON_KINDS = listOf("phone", "messaging", "camera", "settings", "files", "gallery", "clock", "calendar", "contacts",
+        "search", "browser", "calculator", "recorder", "compass", "remote", "themes", "generic", "keyboard", "wallpaper",
+        "live_wallpaper", "sim")
 
     private val FILES = mapOf(
         "manifest.json" to 64L * 1024, "banner.webp" to MAX_IMAGE,
         "wallpaper/home.webp" to MAX_IMAGE, "wallpaper/lock.webp" to MAX_IMAGE,
         "sounds/ring.ogg" to MAX_SOUND, "sounds/notify.ogg" to MAX_SOUND, "sounds/alarm.ogg" to MAX_SOUND,
-    )
+    ) + ICON_KINDS.associate { "icons/$it.png" to MAX_ICON }
     private val SOUNDS = mapOf(SoundPacks.Kind.RINGTONE to "sounds/ring.ogg",
         SoundPacks.Kind.NOTIFICATION to "sounds/notify.ogg", SoundPacks.Kind.ALARM to "sounds/alarm.ogg")
 
@@ -108,6 +117,23 @@ object DataPacks {
     /** The ringtone haptic pattern id (defaults to the UI sound pack's). */
     fun haptics(c: Context, themeId: String) = manifest(c, themeId)?.let { o ->
         o.optString("haptics").takeIf { it.isNotEmpty() && it != "keep" } ?: o.optString("uiSounds").takeIf { it in SoundPacks.ALL }
+    }
+
+    /** Whether the pack carries its own NX Home icons. */
+    fun hasIcons(c: Context, themeId: String) = isData(themeId) && ICON_KINDS.any { iconFile(c, themeId, it).exists() }
+
+    fun iconFile(c: Context, themeId: String, kind: String) = file(c, themeId, "icons/$kind.png")
+
+    /** Changes whenever the pack is imported again, so NX Home reloads its icons. */
+    fun stamp(c: Context, themeId: String) = file(c, themeId, "manifest.json").lastModified()
+
+    /** Four icons for store previews (phone, messages, camera, browser), or null to use the library pack's. */
+    fun previewIcons(c: Context, themeId: String): List<android.graphics.drawable.Drawable>? {
+        if (!hasIcons(c, themeId)) return null
+        return listOf("phone", "messaging", "camera", "browser").map { kind ->
+            bitmap(c, themeId, "icons/$kind.png", 1)?.let { android.graphics.drawable.BitmapDrawable(c.resources, it) }
+                ?: c.getDrawable(R.drawable.nx_icon_phone)!!
+        }
     }
 
     /** Whether the lock wallpaper is dark (measured at import), for the lock clock's colour. */
@@ -183,6 +209,16 @@ object DataPacks {
                 BitmapFactory.decodeFile(f.path, b)
                 if (b.outWidth <= 0 || b.outHeight <= 0) throw PackException("$name is not an image")
                 if (b.outWidth > MAX_SIDE || b.outHeight > MAX_SIDE) throw PackException("$name is larger than $MAX_SIDE px")
+            }
+            ICON_KINDS.forEach { kind ->
+                val f = File(staging, "icons/$kind.png")
+                if (!f.exists()) return@forEach
+                val b = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+                BitmapFactory.decodeFile(f.path, b)
+                if (b.outWidth <= 0 || b.outMimeType != "image/png") throw PackException("icons/$kind.png is not a PNG")
+                if (b.outWidth != b.outHeight || b.outWidth > MAX_ICON_SIDE) {
+                    throw PackException("icons/$kind.png must be square, at most $MAX_ICON_SIDE px")
+                }
             }
             SOUNDS.values.forEach { name ->
                 val f = File(staging, name)
