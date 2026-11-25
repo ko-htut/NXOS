@@ -32,7 +32,10 @@ class NxIconSpec {
 NxIconSpec nxIconForApp(LauncherApp app) {
   final package = app.packageName.toLowerCase();
   bool matches(String value) => package.contains(value);
-  if (matches('dialer') || matches('phone')) {
+  // Remote-control apps (Mi Remote: com.duokan.phone.remotecontroller) carry "phone" in their package
+  // but are not phones; they take the generic look until they have an NX icon of their own.
+  final remote = matches('remotecontrol');
+  if (!remote && (matches('dialer') || matches('phone'))) {
     return const NxIconSpec(NxIconKind.phone);
   }
   if (matches('messaging') || matches('messages') || matches('mms')) {

@@ -24,6 +24,17 @@ LauncherApp _app(String packageName, String label) => LauncherApp(
 );
 
 void main() {
+  test('a remote-control app does not borrow the phone icon', () {
+    final remote = nxIconForApp(
+      _app('com.duokan.phone.remotecontroller', 'Mi Remote'),
+    );
+    expect(remote.kind, NxIconKind.generic);
+    expect(
+      nxIconForApp(_app('com.android.phone', 'Phone')).kind,
+      NxIconKind.phone,
+    );
+  });
+
   test('the installed apps keep their recognisable package-specific icons', () {
     for (final (packageName, label, kind) in _installedApps) {
       expect(nxIconForApp(_app(packageName, label)).kind, kind, reason: label);

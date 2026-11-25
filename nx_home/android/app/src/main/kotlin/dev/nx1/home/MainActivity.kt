@@ -182,8 +182,9 @@ class MainActivity : FlutterActivity() {
             mapOf(
                 "id" to id,
                 "packageName" to info.packageName,
-                "label" to try { resolved.loadLabel(packageManager).toString() }
-                    catch (_: Exception) { info.packageName },
+                "label" to (LABEL_OVERRIDES[info.packageName]?.let(::getString)
+                    ?: try { resolved.loadLabel(packageManager).toString() }
+                    catch (_: Exception) { info.packageName }),
             )
         }
         val collator = Collator.getInstance()
@@ -847,6 +848,9 @@ class MainActivity : FlutterActivity() {
     }
 
     companion object {
+        /** Apps whose own launcher label is broken, by package. */
+        private val LABEL_OVERRIDES = mapOf("com.wtwd.compass" to R.string.label_compass)
+
         private const val CHANNEL = "nx_home/launcher"
         private const val FOLDER_PREFIX = "folder:"
         private const val DOCK_SLOTS = 4
