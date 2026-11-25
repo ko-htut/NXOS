@@ -403,7 +403,7 @@ a{color:var(--accent)}
     </ul>
   </div>
   <h3 lang="my">Mow Mow icon pack</h3>
-  <p class="col" lang="my">Icon တိုင်းကို <code>mowmow.py</code> က NX icon တွေကနေ အလိုအလျောက် generate လုပ်ပါတယ်။ App ပစ္စည်းကို Mow Mow palette နဲ့ ပြန်ဆွဲပြီး Mow Mow က နောက်ကနေ ချောင်းကြည့်ကာ လက်လေး ၂ ဖက်နဲ့ ကိုင်ထားပါတယ်။ ဒါကြောင့် app တစ်ခုချင်းစီက NX ပုံသဏ္ဌာန်အတိုင်း ကျန်ပြီး pack တစ်ခုလုံးက ဇာတ်ကောင်တစ်ကောင်တည်းလို ဖြစ်နေပါတယ်။ NX Home ရဲ့ painter ကလည်း Python ကနေ generate လုပ်ထားတဲ့ layout table တစ်ခုတည်းကို သုံးလို့ ပုံစံတူ ဆွဲပါတယ်။</p>
+  <p class="col" lang="my">Icon တိုင်းကို <code>mowmow.py</code> က NX icon တွေကနေ အလိုအလျောက် generate လုပ်ပါတယ်။ ပုံစံကို design study မှာ ရွေးခဲ့တဲ့ "ကြောင်ပုံ ပစ္စည်း" (cat-object) ကို သုံးထားပါတယ်။ App ပစ္စည်းတိုင်းက Mow Mow ကလေး ဖြစ်သွားပါတယ်: Mow Mow palette နဲ့ ပြန်ဆွဲထားပြီး NX မျက်နှာနေရာမှာ သူ့မျက်နှာ (မျက်လုံးတောက်တောက်၊ အသဲပုံ နှာခေါင်း၊ "w" ပါးစပ်၊ နှုတ်ခမ်းမွေး) ပါပါတယ်။ ပစ္စည်းရဲ့ အပေါ်မှာ နားရွက် ၂ ဖက်၊ ညာဘက်အောက်ထောင့်ကနေ အမြီး ကွေးကွေးလေး ထွက်နေပါတယ်။ မျက်နှာမပါတဲ့ Phone, Camera, Contacts တို့ကိုတော့ သီးသန့် နေရာမှာ မျက်နှာ ထည့်ပေးထားပါတယ် (ဥပမာ Phone ဆိုရင် handset ကိုယ်ထည်နဲ့ ကြောင်ကလေး ဖြစ်သွားပါတယ်)။ NX Home ရဲ့ painter ကလည်း Python ကနေ generate လုပ်ထားတဲ့ layout table တစ်ခုတည်းကို သုံးလို့ ပုံစံတူ ဆွဲပါတယ်။</p>
   <div class="mow-grid">{{MOW_CARDS}}</div>
   <ul class="lessons col" lang="my">
     <li><b>Pack ပြောင်းစနစ်:</b> NX pack နဲ့ Mow Mow pack အတွက် app တစ်ခုစီကို RRO တစ်ခုစီ (၂၅ × ၂) ထားပြီး overlay category <code>dev.nx1.iconpack</code> ထဲမှာ စုထားပါတယ်။ NX Themes က <code>setEnabledExclusiveInCategory</code> နဲ့ ပြောင်းပါတယ် (preinstall လုပ်ထားတဲ့ NX Themes မှာ <code>CHANGE_OVERLAY_PACKAGES</code> လိုပါတယ်)။</li>

@@ -55,7 +55,7 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
     # 1.2: drawer motion, home backdrop, double-tap Home to lock; NX icons for every drawer app (0.18.2).
-    "nx_home": ROOT / "outputs/NX-Home-0.18.4-arm64.apk",
+    "nx_home": ROOT / "outputs/NX-Home-0.18.5-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.

@@ -107,22 +107,18 @@ class NxAppIcon extends StatelessWidget {
 class NxIconPainter extends CustomPainter {
   const NxIconPainter(this.spec, {this.mow = false}) : quiet = false;
 
-  /// An NX object drawn for the Mow Mow pack: her palette, and no face, sparkle or heart of its own.
+  /// An NX object drawn for the Mow Mow pack: her palette, her face instead of the NX face, no sparkles.
   const NxIconPainter._object(this.spec) : mow = true, quiet = true;
   final NxIconSpec spec;
 
-  /// Mow Mow icon pack (work/nx-home-icons/mowmow.py): Mow Mow peeks over the NX object and holds it.
+  /// Mow Mow icon pack (work/nx-home-icons/mowmow.py): every NX object becomes a little Mow Mow.
   final bool mow;
   final bool quiet;
 
   static const cocoa = Color(0xFF5B3A2C);
   static const fur = Color(0xFFF6C69B);
-  static const mowCream = Color(0xFFFFF6EA);
-  static const stripe = Color(0xFFDE9459);
   static const mowPink = Color(0xFFF3AFBF);
   static const nose = Color(0xFFE8808F);
-  static const collar = Color(0xFF9FCDE9);
-  static const bell = Color(0xFFF2CB5B);
   static const _mowMap = <int, int>{
     0xFF35594D: 0xFF5B3A2C,
     0xFFB9E4CF: 0xFFF6C69B,
@@ -186,7 +182,10 @@ class NxIconPainter extends CustomPainter {
   }
 
   void _face(Canvas c, double x, double y, {double gap = 4.2}) {
-    if (quiet) return;
+    if (quiet) {
+      _catFace(c, x, y, gap);
+      return;
+    }
     c.drawCircle(Offset(x - gap, y), 1.45, _fill(ink));
     c.drawCircle(Offset(x + gap, y), 1.45, _fill(ink));
     c.drawCircle(Offset(x - gap - 3.4, y + 3), 2, _fill(pink));
@@ -245,151 +244,87 @@ class NxIconPainter extends CustomPainter {
     canvas.restore();
   }
 
-  // -- Mow Mow (same numbers as mowmow.py) ---------------------------------------------------------------
+  // -- Mow Mow cat-object pack (same numbers as mowmow.py) ------------------------------------------------
 
-  void _oval(
-    Canvas c,
-    Rect r,
-    Color color, {
-    bool outline = true,
-    double width = 2.1,
-  }) {
-    c.drawOval(r, Paint()..color = color);
-    if (outline) c.drawOval(r, _stroke(cocoa, width));
-  }
+  Paint _p(Color color) => Paint()..color = color;
 
-  void _mowHead(Canvas c, {bool withCollar = true}) {
-    for (final ear in [
-      Path()
-        ..moveTo(13, 27)
-        ..lineTo(15.5, 8.5)
-        ..quadraticBezierTo(16.5, 5, 20, 7)
-        ..lineTo(30, 15)
-        ..close(),
-      Path()
-        ..moveTo(51, 27)
-        ..lineTo(48.5, 8.5)
-        ..quadraticBezierTo(47.5, 5, 44, 7)
-        ..lineTo(34, 15)
-        ..close(),
-    ]) {
-      c.drawPath(ear, Paint()..color = fur);
-      c.drawPath(ear, _stroke(cocoa));
+  /// Mow Mow's face in place of the NX face: bright eyes, heart nose, "w" mouth, whiskers.
+  void _catFace(Canvas c, double x, double y, double g) {
+    for (final ex in [x - g, x + g]) {
+      c.drawCircle(Offset(ex, y), 1.75, _p(cocoa));
+      c.drawCircle(Offset(ex + .6, y - .6), .6, _p(Colors.white));
     }
+    c.drawCircle(Offset(x - g - 3.6, y + 3.2), 2.1, _p(mowPink));
+    c.drawCircle(Offset(x + g + 3.6, y + 3.2), 2.1, _p(mowPink));
     c.drawPath(
       Path()
-        ..moveTo(17, 22)
-        ..lineTo(18.3, 11.5)
-        ..lineTo(25, 16.5)
+        ..moveTo(x - 1.1, y + 1.4)
+        ..lineTo(x + 1.1, y + 1.4)
+        ..lineTo(x, y + 2.5)
         ..close(),
-      Paint()..color = mowPink,
+      _p(nose),
     );
     c.drawPath(
       Path()
-        ..moveTo(47, 22)
-        ..lineTo(45.7, 11.5)
-        ..lineTo(39, 16.5)
-        ..close(),
-      Paint()..color = mowPink,
+        ..moveTo(x - 2.3, y + 3)
+        ..quadraticBezierTo(x - 1.15, y + 4.6, x, y + 3)
+        ..quadraticBezierTo(x + 1.15, y + 4.6, x + 2.3, y + 3),
+      _stroke(cocoa, 1.3),
     );
-    if (withCollar) {
-      final band = Path()
-        ..moveTo(15, 50)
-        ..quadraticBezierTo(32, 62, 49, 50)
-        ..lineTo(49, 54)
-        ..quadraticBezierTo(32, 66, 15, 54)
-        ..close();
-      c.drawPath(band, Paint()..color = collar);
-      c.drawPath(band, _stroke(cocoa));
-      _oval(
-        c,
-        Rect.fromCircle(center: const Offset(32, 59), radius: 3.4),
-        bell,
+    for (final (dy, ey) in [(2.2, 1.6), (3.6, 4.2)]) {
+      c.drawLine(
+        Offset(x - g - 5.4, y + dy),
+        Offset(x - g - 9.4, y + ey),
+        _stroke(cocoa, 1),
       );
       c.drawLine(
-        const Offset(30.2, 59.6),
-        const Offset(33.8, 59.6),
-        _stroke(cocoa, 1.2),
+        Offset(x + g + 5.4, y + dy),
+        Offset(x + g + 9.4, y + ey),
+        _stroke(cocoa, 1),
       );
     }
-    _oval(c, const Rect.fromLTWH(8, 15, 48, 40), fur);
-    for (final (x, y0, y1) in [
-      (32.0, 17.5, 23.5),
-      (26.0, 18.5, 22.5),
-      (38.0, 18.5, 22.5),
-    ]) {
-      c.drawLine(Offset(x, y0), Offset(x, y1), _stroke(stripe, 2.4));
-    }
-    _oval(c, const Rect.fromLTWH(23, 37, 18, 12), mowCream, outline: false);
-    for (final x in [23.5, 40.5]) {
-      c.drawCircle(Offset(x, 34), 2.5, Paint()..color = cocoa);
-      c.drawCircle(Offset(x + .9, 33.1), .85, Paint()..color = Colors.white);
-    }
-    c.drawCircle(const Offset(17.5, 40.5), 2.8, Paint()..color = mowPink);
-    c.drawCircle(const Offset(46.5, 40.5), 2.8, Paint()..color = mowPink);
+  }
+
+  void _ear(Canvas c, double cx, double top, int side, double k) {
+    final tip = cx + side * 1.8 * k;
+    final ear = Path()
+      ..moveTo(cx - 6 * k, top + 2 * k)
+      ..lineTo(tip - 1.6 * k, top - 8.5 * k)
+      ..quadraticBezierTo(tip, top - 11 * k, tip + 1.6 * k, top - 8.5 * k)
+      ..lineTo(cx + 6 * k, top + 2 * k)
+      ..close();
+    c.drawPath(ear, _p(fur));
+    c.drawPath(ear, _stroke(cocoa));
     c.drawPath(
       Path()
-        ..moveTo(32, 41.6)
-        ..cubicTo(29.6, 40, 29.9, 38.2, 31.2, 38.4)
-        ..quadraticBezierTo(32, 38.6, 32, 39.4)
-        ..quadraticBezierTo(32, 38.6, 32.8, 38.4)
-        ..cubicTo(34.1, 38.2, 34.4, 40, 32, 41.6)
+        ..moveTo(cx - 3 * k, top + .5 * k)
+        ..lineTo(tip, top - 5.8 * k)
+        ..lineTo(cx + 3 * k, top + .5 * k)
         ..close(),
-      Paint()..color = nose,
+      _p(mowPink),
     );
-    c.drawPath(
-      Path()
-        ..moveTo(28, 43)
-        ..quadraticBezierTo(30, 45.6, 32, 43)
-        ..quadraticBezierTo(34, 45.6, 36, 43),
-      _stroke(cocoa, 1.6),
-    );
-    for (final (y0, y1) in [(39.0, 37.0), (42.0, 42.5)]) {
-      c.drawLine(Offset(13, y0), Offset(5, y1), _stroke(cocoa, 1.3));
-      c.drawLine(Offset(51, y0), Offset(59, y1), _stroke(cocoa, 1.3));
-    }
   }
 
-  void _pawPrint(Canvas c, double x, double y, double s, Color color) {
-    final p = Paint()..color = color;
-    c.drawOval(Rect.fromLTWH(x - 2.6 * s, y - 1.2 * s, 5.2 * s, 4.4 * s), p);
-    for (final (dx, dy) in [
-      (-2.6, -3.2),
-      (-.9, -4.4),
-      (.9, -4.4),
-      (2.6, -3.2),
-    ]) {
-      c.drawCircle(Offset(x + dx * s, y + dy * s), .95 * s, p);
-    }
-  }
-
+  /// The NX object becomes a little Mow Mow: tail and ears behind it, her face on it.
   void _mowMow(Canvas c) {
-    const top = 25.0;
-    final layout = mowMowLayout[spec.kind] ?? mowMowLayout[NxIconKind.generic]!;
-    c.save();
-    c.translate(32 - .56 * 32, 16 - .56 * 34);
-    c.scale(.56);
-    _mowHead(c, withCollar: false);
-    c.restore();
-    c.save();
-    c.translate(layout.tx, layout.ty);
-    c.scale(layout.s);
-    NxIconPainter._object(spec).drawKind(c);
-    c.restore();
-    for (final px in [24.5, 39.5]) {
-      _oval(c, Rect.fromLTWH(px - 4, top - 3, 8, 6), fur, width: 1.4);
-      c.drawLine(
-        Offset(px - 1.2, top - 1.2),
-        Offset(px - 1.2, top + 1.4),
-        _stroke(cocoa, 1),
-      );
-      c.drawLine(
-        Offset(px + 1.2, top - 1.2),
-        Offset(px + 1.2, top + 1.4),
-        _stroke(cocoa, 1),
-      );
+    final lay = mowMowLayout[spec.kind] ?? mowMowLayout[NxIconKind.generic]!;
+    final bx = lay.tailX, by = lay.tailY;
+    final tail = Path()
+      ..moveTo(bx - 8, by - 5)
+      ..cubicTo(bx + 4, by - 2, bx + 6, by - 14, bx - 1, by - 18);
+    c.drawPath(tail, _stroke(cocoa, 5.8));
+    c.drawPath(tail, _stroke(fur, 3.6));
+    for (final e in lay.ears) {
+      _ear(c, e.x, e.top, e.side, e.k);
     }
-    _pawPrint(c, 56.5, 11, .9, nose);
+    c.save();
+    c.translate(lay.tx, lay.ty);
+    c.scale(lay.s);
+    final object = NxIconPainter._object(spec);
+    object.drawKind(c);
+    final f = lay.face;
+    if (f != null) object._catFace(c, f.x, f.y, f.gap);
+    c.restore();
   }
 
   /// Draws [spec]'s NX object on a 64-unit canvas (palette and quiet mode applied by _fill/_stroke/_face).

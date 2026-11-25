@@ -7,9 +7,10 @@ Character sheet (64-unit canvas, same stroke language as the NX icons):
   * a sky-blue collar #9FCDE9 with a gold bell #F2CB5B
   * a "w" mouth and three whiskers each side
 
-Icon pack: every NX icon is redrawn in the Mow Mow palette, without its own face or sparkle, scaled into the lower
-part of the tile; Mow Mow peeks over its top edge and holds it with two paws. So each app keeps its NX shape and
-the whole pack reads as one character. The NX mascot kinds (NX Home, NX Recents) become Mow Mow's full portrait.
+Icon pack ("cat-object", chosen in the 2026-11-25 design study): every NX object becomes a little Mow Mow. It is
+redrawn in her palette, its NX face becomes her face (bright eyes, heart nose, "w" mouth, whiskers), two ears rise
+behind its top edge and her tail curls out behind its lower right corner. Objects without an NX face get one at a
+chosen spot. The NX mascot kinds (NX Home, NX Recents) become Mow Mow's full portrait.
 
     import mowmow; mowmow.draw("calculator")  ->  drawing ops for nxicons' writers (kind "mow_calculator")
 """
@@ -165,8 +166,71 @@ def bbox(ops):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-TOP = 25.0           # where the object's top edge sits (Mow Mow's chin hides behind it)
-MAX_W, MAX_H = 46.0, 36.0
+# Objects with no NX face of their own get one here (object coordinates: x, y, gap).
+EXTRA_FACE = {"phone": (48.5, 46.5, 2.4), "camera": (29.5, 13.8, 2.2), "contacts": (33, 25, 3.0)}
+# Ear anchors that differ from "centred on the face, on the object's top edge": (x, top, spread, ear scale).
+EAR_ANCHOR = {"phone": (50, 36, 6.0, .85), "contacts": (31, 7, 9, 1.0), "camera": (29.5, 10, 6.5, .8),
+              "search": (27, 5, 9, 1.0)}
+# Kinds whose NX face is drawn without _face (contacts) or that should not get a second face.
+NO_NX_FACE = {"contacts"}
+
+
+class CatFaceCanvas(MowCanvas):
+    """The object in Mow Mow's palette; its NX face becomes her face."""
+
+    def __init__(self):
+        super().__init__(quiet=True)
+        self.faces = []
+
+    def face(self, x, y, gap=4.2):
+        self.faces.append((x, y, gap))
+        cat_face(self, x, y, gap)
+
+
+def cat_face(c, x, y, g):
+    for ex in (x - g, x + g):
+        Canvas.fill(c, circle(ex, y, 1.75), COCOA)
+        Canvas.fill(c, circle(ex + .6, y - .6, .6), "#FFFFFFFF")
+    Canvas.fill(c, circle(x - g - 3.6, y + 3.2, 2.1), PINK)
+    Canvas.fill(c, circle(x + g + 3.6, y + 3.2, 2.1), PINK)
+    Canvas.fill(c, P().M(x - 1.1, y + 1.4).L(x + 1.1, y + 1.4).L(x, y + 2.5).Z(), NOSE)
+    Canvas.stroke(c, P().M(x - 2.3, y + 3).Q(x - 1.15, y + 4.6, x, y + 3).Q(x + 1.15, y + 4.6, x + 2.3, y + 3),
+                  COCOA, 1.3)
+    for dy, ey in ((2.2, 1.6), (3.6, 4.2)):
+        Canvas.stroke(c, P().M(x - g - 5.4, y + dy).L(x - g - 9.4, y + ey), COCOA, 1)
+        Canvas.stroke(c, P().M(x + g + 5.4, y + dy).L(x + g + 9.4, y + ey), COCOA, 1)
+
+
+def tail(c, bx, by):
+    """A furry tail behind the object's lower right corner (an outlined tube)."""
+    d = P().M(bx - 8, by - 5).C(bx + 4, by - 2, bx + 6, by - 14, bx - 1, by - 18)
+    c.stroke(d, COCOA, 5.8)
+    c.stroke(d, FUR, 3.6)
+
+
+def ear(c, cx, top, side, k):
+    tip = cx + side * 1.8 * k
+    c.path(P().M(cx - 6 * k, top + 2 * k).L(tip - 1.6 * k, top - 8.5 * k).Q(tip, top - 11 * k, tip + 1.6 * k, top - 8.5 * k)
+           .L(cx + 6 * k, top + 2 * k).Z(), FUR)
+    c.fill(P().M(cx - 3 * k, top + .5 * k).L(tip, top - 5.8 * k).L(cx + 3 * k, top + .5 * k).Z(), PINK)
+
+
+def layout(kind):
+    """Where the object, ears, tail and any extra face go (tile coordinates, except the extra face)."""
+    probe = CatFaceCanvas()
+    nx.KINDS[kind](probe)
+    x0, y0, x1, y1 = bbox(probe.out)
+    s = min(.84, 46 / (y1 - y0), 50 / (x1 - x0))
+    tx, ty = 32 - s * (x0 + x1) / 2, 13 - s * y0
+    extra = EXTRA_FACE.get(kind) if (kind in NO_NX_FACE or not probe.faces) else None
+    if kind in EAR_ANCHOR:
+        ax, atop, spread, k = EAR_ANCHOR[kind]
+        ears_ = [(tx + s * (ax + side * spread), ty + s * atop + 3, side, k * max(s, .7)) for side in (-1, 1)]
+    else:
+        fx, _fy, gap = probe.faces[0] if probe.faces else ((x0 + x1) / 2, 0, 5)
+        spread = max(9.0, s * (gap + 6))
+        ears_ = [(tx + s * fx + side * spread, ty + s * y0 + 3, side, 1.0) for side in (-1, 1)]
+    return {"tx": tx, "ty": ty, "s": s, "ears": ears_, "tail": (tx + s * x1, ty + s * y1), "face": extra}
 
 
 def draw(kind):
@@ -174,50 +238,43 @@ def draw(kind):
     if kind.startswith("mascot"):
         portrait(c)
         return c.out
-    probe = MowCanvas()
+    lay = layout(kind)
+    tail(c, *lay["tail"])
+    for cx, top, side, k in lay["ears"]:
+        ear(c, cx, top, side, k)
+    probe = CatFaceCanvas()
     nx.KINDS[kind](probe)
-    x0, y0, x1, y1 = bbox(probe.out)
-    s = min(MAX_W / (x1 - x0), MAX_H / (y1 - y0), .8)
-    tx = 32 - s * (x0 + x1) / 2
-    ty = TOP - s * y0
-    # Mow Mow peeks from behind: head scaled so her eyes sit just above the object.
-    c.save_transform(32 - .56 * 32, 16 - .56 * 34, .56)
-    head(c, collar=False)
-    c.restore()
-    c.save_transform(tx, ty, s)
+    if lay["face"]:
+        cat_face(probe, *lay["face"])
+    c.save_transform(lay["tx"], lay["ty"], lay["s"])
     c.out.extend(probe.out)
     c.restore()
-    # Two paws holding the top edge.
-    for px in (24.5, 39.5):
-        c.fill(oval(px - 4, TOP - 3, 8, 6), FUR)
-        c.stroke(oval(px - 4, TOP - 3, 8, 6), COCOA, 1.4)
-        c.line(px - 1.2, TOP - 1.2, px - 1.2, TOP + 1.4, COCOA, 1)
-        c.line(px + 1.2, TOP - 1.2, px + 1.2, TOP + 1.4, COCOA, 1)
-    paw_print(c, 56.5, 11, .9, NOSE)
     return c.out
 
 
-def object_layout(kind):
-    """(tx, ty, scale) that fits an NX kind under Mow Mow's paws (shared with NX Home's painter)."""
-    probe = MowCanvas()
-    nx.KINDS[kind](probe)
-    x0, y0, x1, y1 = bbox(probe.out)
-    s = min(MAX_W / (x1 - x0), MAX_H / (y1 - y0), .8)
-    return 32 - s * (x0 + x1) / 2, TOP - s * y0, s
-
-
 def write_dart(path):
-    """nx_home/lib/nx_mowmow_layout.dart: the per-kind layout table, generated so Dart and Python agree."""
+    """nx_home/lib/nx_mowmow_layout.dart: the per-kind layout, generated so Dart and Python draw the same pack."""
     names = {"mascot": "generic"}
     dart_kinds = ["phone", "messaging", "camera", "settings", "files", "gallery", "clock", "calendar", "contacts",
                   "search", "browser", "calculator", "recorder", "compass", "remote", "themes", "mascot"]
     rows = []
     for k in dart_kinds:
-        tx, ty, s = object_layout(k)
-        rows.append(f"  NxIconKind.{names.get(k, k)}: (tx: {tx:.4f}, ty: {ty:.4f}, s: {s:.4f}),")
+        lay = layout(k)
+        ears_ = ", ".join(f"(x: {x:.3f}, top: {t:.3f}, side: {sd}, k: {kk:.3f})" for x, t, sd, kk in lay["ears"])
+        face = "null" if not lay["face"] else "(x: %.3f, y: %.3f, gap: %.3f)" % lay["face"]
+        rows.append(f"  NxIconKind.{names.get(k, k)}: MowMowLayout(tx: {lay['tx']:.4f}, ty: {lay['ty']:.4f}, "
+                    f"s: {lay['s']:.4f}, ears: [{ears_}], tailX: {lay['tail'][0]:.3f}, tailY: {lay['tail'][1]:.3f}, "
+                    f"face: {face}),")
     with open(path, "w") as fh:
         fh.write("// Generated by work/nx-home-icons/mowmow.py (write_dart). Do not edit.\n"
                  "import 'nx_icons.dart';\n\n"
-                 "/// Where each NX object sits under Mow Mow's paws: translate, then scale (64-unit canvas).\n"
-                 "const mowMowLayout = <NxIconKind, ({double tx, double ty, double s})>{\n"
-                 + "\n".join(rows) + "\n};\n")
+                 "/// Mow Mow cat-object layout: the object's transform (64-unit canvas), its ears and tail, and a face\n"
+                 "/// for objects that have no NX face of their own (object coordinates).\n"
+                 "class MowMowLayout {\n"
+                 "  const MowMowLayout({required this.tx, required this.ty, required this.s, required this.ears,\n"
+                 "      required this.tailX, required this.tailY, this.face});\n"
+                 "  final double tx, ty, s, tailX, tailY;\n"
+                 "  final List<({double x, double top, int side, double k})> ears;\n"
+                 "  final ({double x, double y, double gap})? face;\n"
+                 "}\n\n"
+                 "const mowMowLayout = <NxIconKind, MowMowLayout>{\n" + "\n".join(rows) + "\n};\n")
