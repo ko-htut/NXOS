@@ -27,6 +27,8 @@ class NxWhatsNewActivity : Activity() {
 
     private val releases = listOf(
         Release("1.2", listOf(
+            R.string.wn_themepro_t to R.string.wn_themepro_d,
+            R.string.wn_icons_t to R.string.wn_icons_d,
             R.string.wn_gestures_t to R.string.wn_gestures_d,
             R.string.wn_screentime_t to R.string.wn_screentime_d,
             R.string.wn_motion_t to R.string.wn_motion_d,

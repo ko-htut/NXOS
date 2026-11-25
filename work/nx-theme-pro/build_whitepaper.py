@@ -36,6 +36,11 @@ ICON_ROWS = [  # kind, English name, Myanmar name, packages
     ("remote", "Mi Remote", "ရီမုတ်", "com.duokan.phone.remotecontroller"),
     ("mascot", "NX Home", "NX Home", "dev.nx1.home"),
     ("mascot_lavender", "NX Recents", "NX Recents", "dev.nx1.quickstep"),
+    ("themes", "NX Themes", "NX အပြင်အဆင်", "dev.nx1.themes"),
+    ("keyboard", "Keyboard", "ကီးဘုတ်", "com.android.inputmethod.latin"),
+    ("wallpaper", "Wallpapers", "နောက်ခံပုံ", "com.android.wallpaper"),
+    ("live_wallpaper", "Live Wallpapers", "Live နောက်ခံပုံ", "com.android.wallpaper.livepicker"),
+    ("sim", "SIM Toolkit", "SIM Toolkit", "com.android.stk"),
 ]
 
 THEMES = [  # id, English, Myanmar, seed, card, ink
@@ -69,10 +74,10 @@ def e(t):
 
 
 def build():
-    rro_pkgs = {t[0] for t in TARGETS.values()}
+    rro_pkgs = {t[0] for t in TARGETS.values() if t[2]}
     icon_cards = []
     for kind, en, my, pkg in ICON_ROWS:
-        if pkg == "dev.nx1.quickstep":
+        if pkg in ("dev.nx1.quickstep", "dev.nx1.themes"):
             route = "APK icon"
         elif pkg in rro_pkgs:
             route = "Icon RRO"
@@ -316,7 +321,8 @@ a{color:var(--accent)}
       <tr><td>Splash screen, chooser</td><td class="ok">ပြီးပြီ</td><td>App ရဲ့ icon resource ကို ဖတ်တာမို့ RRO နဲ့ အတူ ပြောင်းသွားပါတယ်</td></tr>
       <tr><td>Notification</td><td class="no">တစ်စိတ်တစ်ပိုင်း</td><td>Notification အသစ်တွေမှာ NX icon ပြပါမယ်။ အရင်က notification တွေကတော့ cache ထဲက icon အဟောင်းကို ပြပါတယ်</td></tr>
       <tr><td>Files (DocumentsUI)</td><td class="no">မရပါ</td><td>App က <code>&lt;overlayable&gt;</code> ကြေညာထားလို့ RRO နဲ့ ပြောင်းလို့ မရပါ (NX Home ထဲမှာပဲ NX icon ပြပါတယ်)</td></tr>
-      <tr><td>Launcher မဟုတ်တဲ့ system app တွေ</td><td class="no">မလုပ်ရသေး</td><td>Android Keyboard, Gallery3D, SIM Toolkit, System UI, WebView Shell, အရင်က overlay package တွေ</td></tr>
+      <tr><td>Launcher မဟုတ်တဲ့ system app တွေ</td><td class="ok">ပြီးပြီ</td><td>Keyboard, Wallpapers, Live Wallpapers, SIM Toolkit အတွက် icon အသစ်။ Gallery3D, WebView Shell, Camera2 အတွက် NX mascot icon</td></tr>
+      <tr><td>NX overlay package တွေ</td><td class="ok">ပြီးပြီ</td><td>NX Settings, Shade, Recents, Identity, Status bar နဲ့ app colour overlay ၆ ခုမှာ NX mascot icon ထည့်ထားပါတယ်။ Cutout overlay တစ်ခုပဲ ချန်ပါတယ်</td></tr>
     </tbody></table></div>
 
   <span class="section-no">03</span>
@@ -327,7 +333,11 @@ a{color:var(--accent)}
     <figure class="phone"><img src="{{LOCK_WP}}" alt="NX lock wallpaper: a larger NX mascot low on the screen over mint hills"><figcaption lang="my">Lock: <code>nx_lock_wallpaper</code> (နာရီအတွက် အပေါ်ပိုင်းကို လွတ်ထားပါတယ်)</figcaption></figure>
     <figure class="phone"><canvas class="hill" width="360" height="779" data-card="#DCEFE4" data-ink="#216B48" aria-label="NX green theme wallpaper"></canvas><figcaption lang="my">Theme wallpaper (NX အစိမ်း): gradient နောက်ခံ + တောင်ကုန်း ၂ ထပ် + sparkle ၄ ခု</figcaption></figure>
   </div>
-  <div class="callout" lang="my"><b>ကျန်နေတာ:</b> Theme wallpaper ကို <code>FLAG_SYSTEM</code> နဲ့ပဲ သတ်မှတ်ထားလို့ theme ပြောင်းရင် lock screen wallpaper က မလိုက်ပြောင်းပါ။ Stock "Wallpapers" picker ထဲမှာ NX wallpaper collection မရှိသေးပါ။ NX live wallpaper လည်း မရှိသေးပါ။</div>
+  <ul class="lessons col" lang="my">
+    <li><b>Lock screen လိုက်ပြောင်းခြင်း:</b> NX Themes က home ကို <code>FLAG_SYSTEM</code>၊ lock ကို <code>FLAG_LOCK</code> နဲ့ သီးခြားစီ ဆွဲပေးပါတယ်။ Lock ပုံမှာ နာရီအတွက် တောင်ကုန်းတွေကို နည်းနည်း နိမ့်ထားပါတယ်။</li>
+    <li><b>NX wallpaper collection:</b> NX default၊ theme တိုင်း (ကိုယ်ပိုင် theme တွေပါ) ရဲ့ တောင်ကုန်း သို့မဟုတ် mascot ပုံ။ <code>SET_WALLPAPER</code> intent ကို NX Themes က ကိုင်တွယ်ပြီး Gallery3D ရဲ့ wallpaper cropper ကို ဖျောက်ထားပါတယ်။</li>
+    <li><b>NX Hills (live):</b> theme အရောင်နဲ့ sparkle တွေ တောက်ပပြီး Home page ရွှေ့တဲ့အခါ parallax ဖြစ်ပါတယ်။ Battery ချွေတာဖို့ ပေါ်လာပြီး ၅ စက္ကန့် ကြာတော့ တစ်စက္ကန့်ကို frame တစ်ခုပဲ ဆွဲပါတယ်။</li>
+  </ul>
 
   <span class="section-no">04</span>
   <h2>NX Theme</h2>
@@ -339,6 +349,15 @@ a{color:var(--accent)}
     <li>၄. Theme နဲ့ ကိုက်တဲ့ wallpaper</li>
   </ol>
   <div class="themes">{{THEME_CARDS}}</div>
+
+  <h3 lang="my">NX Themes app</h3>
+  <p class="col" lang="my">NX OS 1.2 မှာ NX Themes (<code>dev.nx1.themes</code>) ကို သီးခြား app အဖြစ် ထည့်ထားပါတယ်။ Settings ရဲ့ Wallpaper row နဲ့ NX1 hub ကနေလည်း ဖွင့်လို့ရပါတယ်။</p>
+  <ul class="lessons col" lang="my">
+    <li><b>ကိုယ်ပိုင် theme:</b> NX swatch ၁၆ ရောင်၊ hue/strength/brightness slider သို့မဟုတ် hex code နဲ့ seed အရောင်ကို ရွေးပါ။ Style ၄ မျိုး (နူးညံ့ <code>TONAL_SPOT</code>၊ တောက်ပ <code>VIBRANT</code>၊ ပျော်ရွှင် <code>EXPRESSIVE</code>၊ တည်ငြိမ် <code>SPRITZ</code>)၊ အလင်း/အမှောင် နဲ့ wallpaper ပုံစံ (တောင်ကုန်း၊ mascot၊ live၊ မပြောင်း) ကိုလည်း ရွေးနိုင်ပါတယ်။ ပြောင်းတာတိုင်းကို preview မှာ ချက်ချင်း မြင်ရပါတယ်။</li>
+    <li><b>ပြင်ခြင်း/ကူးခြင်း/ဖျက်ခြင်း:</b> Theme card ကို ကြာကြာဖိရင် ပြင်ဆင်နိုင်ပါတယ်။ Built-in theme ဆိုရင် မိတ္တူကူးပြီး ပြင်ပါတယ်။</li>
+    <li><b>Theme code:</b> <code>NXTHEME1:{…}</code> အဖြစ် ကူးပြီး တခြားသူကို ပေးနိုင်ပါတယ်။ ရလာတဲ့ code ကို "Theme code မှ ထည့်ရန်" မှာ paste လုပ်ရင် theme အသစ် ဝင်လာပါတယ်။</li>
+    <li><b>Permission:</b> Platform key နဲ့ sign ထားပြီး <code>/system/app</code> မှာ preinstall လုပ်ထားလို့ <code>WRITE_SECURE_SETTINGS</code>၊ <code>MODIFY_DAY_NIGHT_MODE</code>၊ <code>SET_WALLPAPER_COMPONENT</code> တို့ကို ရပါတယ်။ Android 15 ကစပြီး data app အဖြစ် install လုပ်ရင် ဒီ permission တွေ မရတော့ပါဘူး။</li>
+  </ul>
 
   <h3 lang="my">Theme ပြောင်းရင် လိုက်ပြောင်းတဲ့ နေရာတွေ</h3>
   <div class="tbl"><table lang="my">
@@ -357,24 +376,30 @@ a{color:var(--accent)}
     <thead><tr><th>Component</th><th>နေရာ</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
     <tbody>
       <tr><td>NXIdentity.apk</td><td><code>/product/overlay</code></td><td>Default wallpaper, icon mask, dream, browser, audio glyph — <b>immutable</b></td></tr>
+      <tr><td>NX Themes 1.0</td><td><code>/system/app</code></td><td>Theme ဖန်တီး/ပြင်ဆင်ခြင်း၊ NX wallpaper၊ live wallpaper</td></tr>
       <tr><td>NXIcons-*.apk ×{{RRO_COUNT}}</td><td><code>/product/overlay</code></td><td>App တစ်ခုစီရဲ့ icon (Compass အတွက် နာမည်ပါ)</td></tr>
-      <tr><td>NXSettings, NXShade, NXStatusBar</td><td><code>/product/overlay</code></td><td>Settings glyph တွေ၊ QS ထောင့်ကွေး၊ Wi-Fi/volume glyph တွေ</td></tr>
-      <tr><td>NX Home 0.18.2</td><td><code>/product/app</code></td><td>Launcher ထဲက NX icon တွေ</td></tr>
-      <tr><td>NX Quickstep 0.13.2</td><td><code>/system/app</code></td><td>NX Themes, NX Recents, volume panel</td></tr>
+      <tr><td>NXSettings, NXShade, NXStatusBar 0.3.0</td><td><code>/product/overlay</code></td><td>Settings glyph တွေ၊ Wallpaper row ကို NX Themes ဆီ ညွှန်ခြင်း၊ QS ထောင့်ကွေး၊ Wi-Fi/volume/QS tile/footer glyph တွေ</td></tr>
+      <tr><td>NX Home 0.18.3</td><td><code>/product/app</code></td><td>Launcher ထဲက NX icon တွေ</td></tr>
+      <tr><td>NX Quickstep 0.13.3</td><td><code>/system/app</code></td><td>NX Recents, volume panel, NX1 hub (Themes row က NX Themes app ကို ဖွင့်ပါတယ်)</td></tr>
       <tr><td>SystemUI 0.3.2</td><td><code>/system_ext/priv-app</code></td><td>QS အရောင် bridge, flashlight fix</td></tr>
     </tbody></table></div>
   <div class="callout" lang="my"><b>သင်ခန်းစာ:</b> <code>config.xml</code> ထဲမှာ immutable overlay တွေကို mutable overlay အားလုံးရဲ့ အရှေ့မှာ ထားရပါမယ်။ ဒီ rule ကို ချိုးဖောက်ခဲ့လို့ zygote crash ဖြစ်ပြီး boot loop ဖြစ်ခဲ့ပါတယ်။ အခု build script မှာ ဒီ rule ကို စစ်ပေးတဲ့ <code>check_overlay_order</code> ပါပါတယ်။</div>
 
   <span class="section-no">06</span>
-  <h2 lang="my">နောက်ထပ် လုပ်စရာများ</h2>
+  <h2 lang="my">နောက်ထပ် လုပ်စရာများ (ပြန်လည်စစ်ဆေးမှု)</h2>
   <div class="tbl"><table lang="my">
-    <thead><tr><th>အပိုင်း</th><th>လုပ်စရာ</th><th>စံနှုန်း</th></tr></thead>
+    <thead><tr><th>အပိုင်း</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead>
     <tbody>
-      <tr><td>System glyph</td><td>QS tile (Bluetooth, Data, Cast, Modes, Airplane, Rotate, Flashlight, Battery saver)၊ QS footer၊ status bar ရဲ့ signal/vibrate/R နဲ့ notification icon တွေ</td><td>N2</td></tr>
-      <tr><td>Wallpaper</td><td>Theme ပြောင်းရင် lock screen wallpaper လိုက်ပြောင်းဖို့၊ picker ထဲမှာ NX collection ထည့်ဖို့၊ NX live wallpaper</td><td>N4</td></tr>
-      <tr><td>Picker</td><td>Wallpapers, Live Wallpaper Picker icon တွေ၊ Gallery3D wallpaper ကို ဖျောက်ဖို့</td><td>N1, N5</td></tr>
-      <tr><td>Icon</td><td>Launcher မဟုတ်တဲ့ system app တွေ၊ Files အတွက် တခြားနည်းလမ်း</td><td>N5</td></tr>
-      <tr><td>Identity</td><td>Settings ထဲက NX1 row မှာ "NX OS 1.0" လို့ ပြနေတာကို 1.2 ပြင်ဖို့</td><td>—</td></tr>
+      <tr><td>QS tile glyph (Bluetooth, Data, Cast, Modes, Airplane, Rotate, Flashlight, Battery saver …)</td><td class="ok">ပြီးပြီ</td><td>Tile glyph ၂၇ ခု + footer/cast/edit/wallet glyph ၈ ခု (<code>qs_glyphs.py</code>)။ Tile glyph တွေကို animated-vector အဖြစ်ပဲ ထားထားပါတယ်။ Super ထဲ ထည့်ထားပြီး ဖုန်းမှာ resource resolve ဖြစ်တာ စစ်ပြီးပါပြီ။ ဖုန်းမှာ ဘယ်လို ပေါ်လဲ (မျက်လုံးနဲ့) မစစ်ရသေးပါ</td></tr>
+      <tr><td>Status bar signal / R / vibrate</td><td class="no">တစ်စိတ်တစ်ပိုင်း</td><td>Signal bar တွေက အစွန်းလုံးပြီးသားမို့ N2 နဲ့ ကိုက်ပါတယ်။ Roaming "R" နဲ့ vibrate icon ကတော့ stock အတိုင်းပါ</td></tr>
+      <tr><td>Notification small icon</td><td class="no">မလုပ်ရသေး</td><td>App တစ်ခုချင်းစီက ပို့တဲ့ icon တွေမို့ RRO တစ်ခုတည်းနဲ့ မပြောင်းနိုင်ပါ</td></tr>
+      <tr><td>Lock screen wallpaper လိုက်ပြောင်းခြင်း</td><td class="ok">ပြီးပြီ</td><td>NX Themes က home နဲ့ lock ကို သီးခြားစီ ဆွဲပါတယ်</td></tr>
+      <tr><td>NX wallpaper collection</td><td class="ok">ပြီးပြီ</td><td>NX Themes ထဲမှာ ပါပြီး <code>SET_WALLPAPER</code> ကို ကိုင်တွယ်ပါတယ်</td></tr>
+      <tr><td>NX live wallpaper</td><td class="ok">ပြီးပြီ</td><td>NX Hills (live)</td></tr>
+      <tr><td>Wallpapers, Live Wallpaper Picker icon</td><td class="ok">ပြီးပြီ</td><td>Icon RRO နဲ့ ပြောင်းထားပါတယ်</td></tr>
+      <tr><td>Gallery3D wallpaper</td><td class="ok">ပြီးပြီ</td><td>Super ထဲက component override နဲ့ ဖျောက်ထားပါတယ်</td></tr>
+      <tr><td>Files icon</td><td class="no">မရပါ</td><td>DocumentsUI က <code>&lt;overlayable&gt;</code> ကြေညာထားလို့ပါ။ NX Home ထဲမှာပဲ NX icon ပြပါတယ်</td></tr>
+      <tr><td>Identity</td><td class="ok">ပြီးပြီ</td><td>Settings ထဲက NX1 row မှာ "NX OS 1.2" လို့ ပြပါပြီ</td></tr>
     </tbody></table></div>
 
   <footer>

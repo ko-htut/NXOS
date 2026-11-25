@@ -2,5 +2,5 @@
     package="dev.nx1.overlay.deskclock" android:versionCode="1" android:versionName="1.0">
     <!-- C6: NX look for com.android.deskclock; colours point at Monet (system_accent1_*), following NX Themes. -->
     <overlay android:targetPackage="com.android.deskclock" android:isStatic="false" android:priority="1" />
-    <application android:hasCode="false" android:label="NX Clock" />
+    <application android:icon="@drawable/nx_icon_mascot" android:hasCode="false" android:label="NX Clock" />
 </manifest>

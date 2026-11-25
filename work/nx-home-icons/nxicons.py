@@ -314,6 +314,63 @@ def remote(c):
     c.spark(9, 14, PEACH, radius=3.2)
 
 
+def themes(c):
+    c.path(P().M(32, 8).C(47, 8, 58, 18, 58, 31).C(58, 40, 51, 44, 45, 42).C(40, 40.5, 37, 44, 39, 48)
+           .C(41, 53, 37, 57, 30, 57).C(16, 57, 6, 46, 6, 32).C(6, 18, 17, 8, 32, 8).Z(), BUTTER)
+    c.circle(20, 23, 4.2, PINK)
+    c.circle(33, 17, 4.2, MINT)
+    c.circle(46, 23, 4.2, LAVENDER)
+    c.circle(14.5, 36, 3.8, SKY)
+    c.face(28, 41, gap=4)
+    c.spark(58, 8, PEACH, radius=3.4)
+
+
+# System-only kinds: apps with no launcher entry (Settings, chooser, splash), so NX Home never draws them.
+
+def keyboard(c):
+    c.round(6, 14, 52, 38, 10, SKY)
+    for i, k in enumerate([MINT, LAVENDER, PINK, BUTTER]):
+        c.round(12 + i * 9.5, 20, 7, 7, 2.4, k)
+    c.face(32, 35, gap=4.4)
+    c.round(19, 43, 26, 5, 2.5, CREAM)
+    c.spark(57, 9, PEACH, radius=3.4)
+
+
+def _phone_frame(c, sky):
+    c.round(17, 5, 30, 54, 9, CREAM)
+    c.round(21, 9, 22, 46, 6, sky, outline=False)
+    c.path(P().M(21, 43).Q(27, 37, 32, 41).Q(37, 45, 43, 39).L(43, 49).Q(43, 55, 37, 55).L(27, 55)
+           .Q(21, 55, 21, 49).Z(), MINT, outline=False)
+
+
+def wallpaper(c):
+    _phone_frame(c, SKY)
+    c.circle(37, 16, 3.2, BUTTER, outline=False)
+    c.face(32, 28, gap=3.6)
+    c.spark(55, 10, PINK, radius=3.4)
+    c.heart(9, 14, .45, PEACH)
+
+
+def live_wallpaper(c):
+    _phone_frame(c, LAVENDER)
+    c.spark(36, 16, BUTTER, radius=3.4)
+    c.spark(26, 20, CREAM, radius=2.2)
+    c.face(32, 30, gap=3.6)
+    for r in (4.5, 8.5):
+        c.stroke(arc(49, 30, r, -math.pi * .3, math.pi * .6), INK, 1.8)
+    c.spark(10, 12, MINT, radius=3)
+
+
+def sim(c):
+    c.path(P().M(18, 6).L(40, 6).L(50, 16).L(50, 54).Q(50, 58, 46, 58).L(18, 58).Q(14, 58, 14, 54).L(14, 10)
+           .Q(14, 6, 18, 6).Z(), BUTTER)
+    c.face(32, 19, gap=4)
+    c.round(21, 30, 22, 18, 4, LAVENDER)
+    c.line(21, 39, 43, 39, INK, 1.4)
+    c.line(32, 30, 32, 48, INK, 1.4)
+    c.spark(57, 10, MINT, radius=3.2)
+
+
 GENERIC_COLORS = [MINT, LAVENDER, PEACH, PINK, SKY, BUTTER]
 
 
@@ -330,7 +387,8 @@ def generic(variant):
 KINDS = {
     "phone": phone, "messaging": messaging, "camera": camera, "settings": settings, "files": files,
     "gallery": gallery, "clock": clock, "calendar": calendar, "contacts": contacts, "search": search,
-    "browser": browser, "calculator": calculator, "recorder": recorder, "compass": compass, "remote": remote,
+    "browser": browser, "calculator": calculator, "recorder": recorder, "compass": compass, "remote": remote, "themes": themes,
+    "keyboard": keyboard, "wallpaper": wallpaper, "live_wallpaper": live_wallpaper, "sim": sim,
     "mascot": generic(0), "mascot_lavender": generic(1),
 }
 

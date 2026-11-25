@@ -156,4 +156,8 @@
     <string name="wn_qs_d">Quick settings show the new theme colours right away after you change theme.</string>
     <string name="wn_charging_t">Charging clock</string>
     <string name="wn_charging_d">The NX charging clock starts by itself when the screen turns off while charging.</string>
+    <string name="wn_themepro_t">NX Themes</string>
+    <string name="wn_themepro_d">Make your own themes, NX wallpapers for home and lock, and a live wallpaper</string>
+    <string name="wn_icons_t">NX icons everywhere</string>
+    <string name="wn_icons_d">The same NX icons in Settings, Recents, notifications and the share sheet</string>
 </resources>

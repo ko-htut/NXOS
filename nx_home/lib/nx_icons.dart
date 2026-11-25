@@ -18,6 +18,7 @@ enum NxIconKind {
   recorder,
   compass,
   remote,
+  themes,
   generic,
 }
 
@@ -44,6 +45,9 @@ NxIconSpec nxIconForApp(LauncherApp app) {
     return const NxIconSpec(NxIconKind.recorder);
   }
   if (matches('compass')) return const NxIconSpec(NxIconKind.compass);
+  if (matches('dev.nx1.themes') || matches('themepicker')) {
+    return const NxIconSpec(NxIconKind.themes);
+  }
   if (matches('dialer') || matches('phone')) {
     return const NxIconSpec(NxIconKind.phone);
   }
@@ -221,6 +225,8 @@ class NxIconPainter extends CustomPainter {
         _compass(canvas);
       case NxIconKind.remote:
         _remote(canvas);
+      case NxIconKind.themes:
+        _themes(canvas);
       case NxIconKind.generic:
         _generic(canvas);
     }
@@ -622,6 +628,28 @@ class NxIconPainter extends CustomPainter {
     _circle(c, const Offset(25.5, 52), 2.3, pink, outline: false);
     _circle(c, const Offset(36.5, 52), 2.3, sky, outline: false);
     _spark(c, 9, 14, peach, radius: 3.2);
+  }
+
+  void _themes(Canvas c) {
+    _path(
+      c,
+      Path()
+        ..moveTo(32, 8)
+        ..cubicTo(47, 8, 58, 18, 58, 31)
+        ..cubicTo(58, 40, 51, 44, 45, 42)
+        ..cubicTo(40, 40.5, 37, 44, 39, 48)
+        ..cubicTo(41, 53, 37, 57, 30, 57)
+        ..cubicTo(16, 57, 6, 46, 6, 32)
+        ..cubicTo(6, 18, 17, 8, 32, 8)
+        ..close(),
+      butter,
+    );
+    _circle(c, const Offset(20, 23), 4.2, pink);
+    _circle(c, const Offset(33, 17), 4.2, mint);
+    _circle(c, const Offset(46, 23), 4.2, lavender);
+    _circle(c, const Offset(14.5, 36), 3.8, sky);
+    _face(c, 28, 41, gap: 4);
+    _spark(c, 58, 8, peach, radius: 3.4);
   }
 
   void _generic(Canvas c) {

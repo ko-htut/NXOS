@@ -14,7 +14,7 @@
             android:key="top_level_nx"
             android:icon="@*com.android.settings:drawable/ic_homepage_device"
             android:title="NX1"
-            android:summary="NX OS 1.0 · Android 17"
+            android:summary="NX OS 1.2 · Android 17"
             android:order="-10">
             <intent
                 android:targetPackage="dev.nx1.quickstep"
@@ -67,8 +67,12 @@
             android:key="top_level_wallpaper"
             android:summary="@*com.android.settings:string/wallpaper_dashboard_summary"
             android:order="-90"
-            settings:controller="com.android.settings.display.TopLevelWallpaperPreferenceController"
-            settings:highlightableMenuKey="@*com.android.settings:string/menu_key_wallpaper" />
+            settings:highlightableMenuKey="@*com.android.settings:string/menu_key_wallpaper">
+            <!-- 1.2: NX Themes (themes, NX wallpapers, live wallpaper) instead of the stock picker. -->
+            <intent
+                android:targetPackage="dev.nx1.themes"
+                android:targetClass="dev.nx1.themes.MainActivity" />
+        </com.android.settings.widget.RestrictedHomepagePreference>
         <com.android.settings.widget.HomepagePreference
             android:icon="@*com.android.settings:drawable/ic_homepage_sound"
             android:title="@*com.android.settings:string/sound_settings"

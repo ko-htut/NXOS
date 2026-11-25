@@ -39,6 +39,15 @@ TARGETS = {
     "Search": ("com.android.quicksearchbox", "search", ["mipmap/search_app_icon"]),
     "Settings": ("com.android.settings", "settings", ["mipmap/ic_launcher_settings"]),
     "SoundRecorder": ("com.android.soundrecorder", "recorder", ["mipmap/ic_app_soundrecorder"]),
+    "NXThemes": ("dev.nx1.themes", "themes", []),  # its own APK icon; listed so NX Home and the paper know it
+    # No launcher entry, but shown in Settings > Apps, the chooser and splash screens.
+    "Keyboard": ("com.android.inputmethod.latin", "keyboard", ["drawable/ic_launcher_keyboard"]),
+    "Wallpapers": ("com.android.wallpaper", "wallpaper", ["drawable/ic_home"]),
+    "LiveWallpapers": ("com.android.wallpaper.livepicker", "live_wallpaper", ["mipmap/ic_launcher_live_wallpaper"]),
+    "SimToolkit": ("com.android.stk", "sim", ["drawable/ic_launcher_sim_toolkit"]),
+    "Gallery3D": ("com.android.gallery3d", "mascot_lavender", ["mipmap/ic_launcher_gallery"]),
+    "WebViewShell": ("org.chromium.webview_shell", "mascot_lavender", ["drawable/ic_launcher"]),
+    "Camera2": ("com.android.camera2", "mascot_lavender", ["mipmap/logo_camera_color"]),
 }
 
 
@@ -101,6 +110,6 @@ if __name__ == "__main__":
     os.makedirs(OUT, exist_ok=True)
     only = set(sys.argv[1:])
     for name, (target, kind, resources) in TARGETS.items():
-        if only and name not in only:
+        if (only and name not in only) or not resources:
             continue
         print(f"{build(name, target, kind, resources)}  {target}  {kind}")

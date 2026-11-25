@@ -19,6 +19,7 @@ const _installedApps = <(String, String, NxIconKind)>[
   ('com.android.soundrecorder', 'Sound Recorder', NxIconKind.recorder),
   ('com.wtwd.compass', 'Compass', NxIconKind.compass),
   ('com.duokan.phone.remotecontroller', 'Mi Remote', NxIconKind.remote),
+  ('dev.nx1.themes', 'NX Themes', NxIconKind.themes),
 ];
 
 LauncherApp _app(String packageName, String label) => LauncherApp(

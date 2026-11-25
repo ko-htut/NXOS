@@ -185,7 +185,9 @@ class NxSettingsActivity : Activity() {
 
     private fun themesRow(): View = row(getString(R.string.themes_title),
         getString(NxThemesActivity.themeNameRes(NxThemesActivity.currentThemeId(this)))) {
-        startActivity(Intent(this, NxThemesActivity::class.java))
+        // 1.2: the NX Themes app (custom themes, NX wallpapers, live wallpaper); the built-in page is the fallback.
+        runCatching { startActivity(Intent("dev.nx1.action.THEMES").setPackage("dev.nx1.themes")) }
+            .onFailure { startActivity(Intent(this, NxThemesActivity::class.java)) }
     }
 
     private fun lockRow(): View = row(getString(R.string.lock_title), getString(R.string.lock_summary)) {

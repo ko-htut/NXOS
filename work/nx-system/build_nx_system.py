@@ -55,11 +55,12 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
     # 1.2: drawer motion, home backdrop, double-tap Home to lock; NX icons for every drawer app (0.18.2).
-    "nx_home": ROOT / "outputs/NX-Home-0.18.2-arm64.apk",
+    "nx_home": ROOT / "outputs/NX-Home-0.18.3-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
-    "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.2.1.apk",
+    # 1.2 (0.3.0): + NX quick-settings tile and footer glyphs (qs_glyphs.py).
+    "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.3.0.apk",
     "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
     "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
     "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
@@ -84,13 +85,18 @@ INPUTS = {
     "nx_gallery": ROOT / "outputs/NX-Gallery.apk",
     # 1.2: NX Camera, the China ROM (CN20260602) MediaTek camera ported to AOSP 17 (v17, Pixel night + preview).
     "nx_camera": ROOT / "outputs/nx-camera-repair/CN20260602-Camera-AOSP17-Pixel-night-preview-v17.apk",
+    # 1.2: NX Themes (custom themes, NX wallpapers for home + lock, live wallpaper, SET_WALLPAPER).
+    # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
+    # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
+    "nx_themes": ROOT / "outputs/NX-Themes.apk",
 }
 
 # 1.2: NX app icons everywhere (Recents, notifications, Settings, chooser, splash): one RRO per app pointing its
 # launcher icon resources at the NX icon (work/nx-home-icons/build_icon_overlays.py). Preinstalled only: most
 # targets use other keys, and RROs installed as data must share the target's certificate.
 sys.path.insert(0, str(HERE.parent / "nx-home-icons"))
-from build_icon_overlays import TARGETS as ICON_TARGETS  # noqa: E402
+from build_icon_overlays import TARGETS as _ALL_ICON_TARGETS  # noqa: E402
+ICON_TARGETS = {n: t for n, t in _ALL_ICON_TARGETS.items() if t[2]}  # entries without resources ship no RRO
 for _name in ICON_TARGETS:
     INPUTS[f"rro_icons_{_name}"] = HERE.parent / f"nx-home-icons/out/NXIcons-{_name}.apk"
 
@@ -203,6 +209,8 @@ COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
     <!-- P3: NX Gallery is the gallery; Gallery3D stays installed but leaves the launcher and VIEW handling. -->
     <component-override package="com.android.gallery3d">
         <component class="com.android.gallery3d.app.GalleryActivity" enabled="false" />
+        <!-- 1.2: NX Themes answers "Set wallpaper"; Gallery3D's wallpaper cropper leaves the chooser. -->
+        <component class="com.android.gallery3d.app.Wallpaper" enabled="false" />
     </component-override>
     <!-- 1.2: NX Camera (com.mediatek.camera) is the camera; Camera2 stays installed but leaves the launcher
          and every camera intent, so the power-button gesture and other apps open NX Camera directly. -->
@@ -336,6 +344,7 @@ def build_system(gsi, out_dir):
         "/system/app/NXBrowser/NXBrowser.apk": INPUTS["nx_browser"],
         "/system/app/NXGallery/NXGallery.apk": INPUTS["nx_gallery"],
         "/system/app/NXCamera/NXCamera.apk": INPUTS["nx_camera"],
+        "/system/app/NXThemes/NXThemes.apk": INPUTS["nx_themes"],
         **camera_libs(work),
         "/system/etc/default-permissions/default-permissions-nx.xml": defperms,
         "/system/product/overlay/NXClock.apk": INPUTS["rro_deskclock"],
@@ -348,7 +357,7 @@ def build_system(gsi, out_dir):
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
             "/system/priv-app/NXSetup", "/system/app/NXBrowser",
-            "/system/app/NXGallery", "/system/app/NXCamera", "/system/app/NXCamera/lib",
+            "/system/app/NXGallery", "/system/app/NXCamera", "/system/app/NXThemes", "/system/app/NXCamera/lib",
             "/system/app/NXCamera/lib/arm64"]
 
     lines = []

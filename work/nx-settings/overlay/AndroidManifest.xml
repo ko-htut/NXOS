@@ -1,11 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="dev.nx1.overlay.settings"
-    android:versionCode="8"
+    android:versionCode="9"
     android:versionName="1.7">
     <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36" />
     <overlay
         android:targetPackage="com.android.settings"
         android:isStatic="false"
         android:resourcesMap="@xml/overlays" />
-    <application android:hasCode="false" android:label="@string/app_name" />
+    <application android:icon="@drawable/nx_icon_mascot" android:hasCode="false" android:label="@string/app_name" />
 </manifest>

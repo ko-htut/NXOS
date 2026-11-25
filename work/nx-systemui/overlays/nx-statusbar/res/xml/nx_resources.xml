@@ -41,4 +41,41 @@
   <item target="drawable/ic_volume_alarm_mute" value="@drawable/nx_vol_ic_volume_alarm_mute" />
   <item target="drawable/ic_volume_voice_chat" value="@drawable/nx_vol_ic_volume_voice_chat" />
   <!-- /NX-VOLUME -->
+  <!-- NX-QS -->
+  <item target="drawable/qs_bluetooth_icon_on" value="@drawable/nx_qs_qs_bluetooth_icon_on_anim" />
+  <item target="drawable/qs_bluetooth_icon_off" value="@drawable/nx_qs_qs_bluetooth_icon_off_anim" />
+  <item target="drawable/qs_bluetooth_icon_disconnected" value="@drawable/nx_qs_qs_bluetooth_icon_disconnected_anim" />
+  <item target="drawable/qs_bluetooth_icon_search" value="@drawable/nx_qs_qs_bluetooth_icon_search_anim" />
+  <item target="drawable/qs_airplane_icon_on" value="@drawable/nx_qs_qs_airplane_icon_on_anim" />
+  <item target="drawable/qs_airplane_icon_off" value="@drawable/nx_qs_qs_airplane_icon_off_anim" />
+  <item target="drawable/qs_auto_rotate_icon_on" value="@drawable/nx_qs_qs_auto_rotate_icon_on_anim" />
+  <item target="drawable/qs_auto_rotate_icon_off" value="@drawable/nx_qs_qs_auto_rotate_icon_off_anim" />
+  <item target="drawable/qs_battery_saver_icon_on" value="@drawable/nx_qs_qs_battery_saver_icon_on_anim" />
+  <item target="drawable/qs_battery_saver_icon_off" value="@drawable/nx_qs_qs_battery_saver_icon_off_anim" />
+  <item target="drawable/qs_flashlight_icon_on" value="@drawable/nx_qs_qs_flashlight_icon_on_anim" />
+  <item target="drawable/qs_flashlight_icon_off" value="@drawable/nx_qs_qs_flashlight_icon_off_anim" />
+  <item target="drawable/qs_dnd_icon_on" value="@drawable/nx_qs_qs_dnd_icon_on_anim" />
+  <item target="drawable/qs_dnd_icon_off" value="@drawable/nx_qs_qs_dnd_icon_off_anim" />
+  <item target="drawable/qs_location_icon_on" value="@drawable/nx_qs_qs_location_icon_on_anim" />
+  <item target="drawable/qs_location_icon_off" value="@drawable/nx_qs_qs_location_icon_off_anim" />
+  <item target="drawable/qs_hotspot_icon_on" value="@drawable/nx_qs_qs_hotspot_icon_on_anim" />
+  <item target="drawable/qs_hotspot_icon_off" value="@drawable/nx_qs_qs_hotspot_icon_off_anim" />
+  <item target="drawable/qs_hotspot_icon_search" value="@drawable/nx_qs_qs_hotspot_icon_search_anim" />
+  <item target="drawable/qs_data_saver_icon_on" value="@drawable/nx_qs_qs_data_saver_icon_on_anim" />
+  <item target="drawable/qs_data_saver_icon_off" value="@drawable/nx_qs_qs_data_saver_icon_off_anim" />
+  <item target="drawable/qs_nightlight_icon_on" value="@drawable/nx_qs_qs_nightlight_icon_on_anim" />
+  <item target="drawable/qs_nightlight_icon_off" value="@drawable/nx_qs_qs_nightlight_icon_off_anim" />
+  <item target="drawable/qs_invert_colors_icon_on" value="@drawable/nx_qs_qs_invert_colors_icon_on_anim" />
+  <item target="drawable/qs_invert_colors_icon_off" value="@drawable/nx_qs_qs_invert_colors_icon_off_anim" />
+  <item target="drawable/qs_light_dark_theme_icon_on" value="@drawable/nx_qs_qs_light_dark_theme_icon_on_anim" />
+  <item target="drawable/qs_light_dark_theme_icon_off" value="@drawable/nx_qs_qs_light_dark_theme_icon_off_anim" />
+  <item target="drawable/ic_cast" value="@drawable/nx_qs_ic_cast" />
+  <item target="drawable/ic_cast_connected" value="@drawable/nx_qs_ic_cast_connected" />
+  <item target="drawable/ic_qs_footer_power" value="@drawable/nx_qs_ic_qs_footer_power" />
+  <item target="drawable/ic_qs_footer_settings" value="@drawable/nx_qs_ic_qs_footer_settings" />
+  <item target="drawable/ic_edit" value="@drawable/nx_qs_ic_edit" />
+  <item target="drawable/ic_wallet_lockscreen" value="@drawable/nx_qs_ic_wallet_lockscreen" />
+  <item target="drawable/ic_qs_dnd_on" value="@drawable/nx_qs_ic_qs_dnd_on" />
+  <item target="drawable/ic_do_not_disturb" value="@drawable/nx_qs_ic_do_not_disturb" />
+  <!-- /NX-QS -->
 </overlay>

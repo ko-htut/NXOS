@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX tile glyph as an animated-vector with no targets. -->
+<animated-vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:drawable="@drawable/nx_qs_qs_light_dark_theme_icon_on" />

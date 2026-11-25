@@ -3,5 +3,5 @@
     <!-- C6: NX look for com.android.documentsui; colours point at Monet (system_accent1_*), following NX Themes. -->
     <overlay android:targetPackage="com.android.documentsui" android:targetName="DocumentsUICustomization"
         android:isStatic="false" android:priority="1" />
-    <application android:hasCode="false" android:label="NX Files" />
+    <application android:icon="@drawable/nx_icon_mascot" android:hasCode="false" android:label="NX Files" />
 </manifest>

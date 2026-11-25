@@ -7,5 +7,5 @@
         android:targetPackage="android"
         android:isStatic="false"
         android:resourcesMap="@xml/overlays" />
-    <application android:hasCode="false" android:label="@string/app_name" />
+    <application android:icon="@drawable/nx_icon_mascot" android:hasCode="false" android:label="@string/app_name" />
 </manifest>

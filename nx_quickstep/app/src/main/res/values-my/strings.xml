@@ -156,4 +156,8 @@
     <string name="wn_qs_d">Theme ပြောင်းပြီးတာနဲ့ အမြန်ဆက်တင်မှာ အရောင်သစ် ချက်ချင်း ပေါ်ပါပြီ။</string>
     <string name="wn_charging_t">အားသွင်းချိန် နာရီ</string>
     <string name="wn_charging_d">အားသွင်းနေစဉ် မျက်နှာပြင် ပိတ်ရင် NX နာရီ အလိုအလျောက် ပေါ်ပါမယ်။</string>
+    <string name="wn_themepro_t">NX အပြင်အဆင်</string>
+    <string name="wn_themepro_d">ကိုယ်ပိုင် theme ဖန်တီးခြင်း၊ home နဲ့ lock အတွက် NX နောက်ခံပုံများ၊ live wallpaper</string>
+    <string name="wn_icons_t">NX icon အနှံ့</string>
+    <string name="wn_icons_d">Settings၊ Recents၊ notification နဲ့ share sheet မှာပါ NX icon တူတူ</string>
 </resources>
