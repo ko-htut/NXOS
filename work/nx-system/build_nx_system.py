@@ -54,8 +54,8 @@ SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 
 INPUTS = {
     "bootanimation": ROOT / "outputs/nx-cute-startup/bootanimation.zip",
-    # 1.2: drawer motion, home backdrop, double-tap Home to lock.
-    "nx_home": ROOT / "outputs/NX-Home-0.18.0-arm64.apk",
+    # 1.2: drawer motion, home backdrop, double-tap Home to lock; NX icons for every drawer app (0.18.2).
+    "nx_home": ROOT / "outputs/NX-Home-0.18.2-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
@@ -85,6 +85,14 @@ INPUTS = {
     # 1.2: NX Camera, the China ROM (CN20260602) MediaTek camera ported to AOSP 17 (v17, Pixel night + preview).
     "nx_camera": ROOT / "outputs/nx-camera-repair/CN20260602-Camera-AOSP17-Pixel-night-preview-v17.apk",
 }
+
+# 1.2: NX app icons everywhere (Recents, notifications, Settings, chooser, splash): one RRO per app pointing its
+# launcher icon resources at the NX icon (work/nx-home-icons/build_icon_overlays.py). Preinstalled only: most
+# targets use other keys, and RROs installed as data must share the target's certificate.
+sys.path.insert(0, str(HERE.parent / "nx-home-icons"))
+from build_icon_overlays import TARGETS as ICON_TARGETS  # noqa: E402
+for _name in ICON_TARGETS:
+    INPUTS[f"rro_icons_{_name}"] = HERE.parent / f"nx-home-icons/out/NXIcons-{_name}.apk"
 
 # Keys added (not replaced) at the end of a build.prop; stock does not define them.
 PROP_APPEND = {
@@ -136,8 +144,11 @@ OVERLAY_CONFIG = """<?xml version="1.0" encoding="utf-8"?>
     <overlay package="dev.nx1.overlay.deskclock" enabled="true" />
     <overlay package="dev.nx1.overlay.documentsui" enabled="true" />
     <overlay package="dev.nx1.overlay.calendar" enabled="true" />
+<!-- NX-ICONS -->
 </config>
 """
+OVERLAY_CONFIG = OVERLAY_CONFIG.replace("<!-- NX-ICONS -->\n", "    <!-- NX app icons on every surface (work/nx-home-icons). -->\n" + "".join(
+    f'    <overlay package="dev.nx1.overlay.icons.{n.lower()}" enabled="true" />\n' for n in ICON_TARGETS))
 
 
 def check_overlay_order(xml):
@@ -330,6 +341,7 @@ def build_system(gsi, out_dir):
         "/system/product/overlay/NXClock.apk": INPUTS["rro_deskclock"],
         "/system/product/overlay/NXFiles.apk": INPUTS["rro_documentsui"],
         "/system/product/overlay/NXCalendar.apk": INPUTS["rro_calendar"],
+        **{f"/system/product/overlay/NXIcons-{n}.apk": INPUTS[f"rro_icons_{n}"] for n in ICON_TARGETS},
         **{f"/system/product/media/audio/{group}/{name}.ogg": SOUNDS / group / f"{name}.ogg"
            for group, names in NX_SOUNDS.items() for name in names},
         **edit_props(image, work),
