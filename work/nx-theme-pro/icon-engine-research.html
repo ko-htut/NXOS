@@ -1,0 +1,147 @@
+<title>NX Icon Engine Research</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@700;800;900&family=Nunito+Sans:wght@400;600;700&family=Noto+Sans+Myanmar:wght@400;600;700&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: one reading column on NX paper; findings as numbered evidence cards, options as a comparison table. */
+:root{
+  --paper:#F4F6F5; --sheet:#FFFFFF; --ink:#18251E; --muted:#5B6B62; --line:#DCE5DF;
+  --accent:#216B48; --accent-soft:#DCEFE4; --warn:#B8621B; --warn-soft:#FBE3D6; --code-bg:#EEF3F0;
+  --display:"Nunito","Noto Sans Myanmar",ui-rounded,system-ui,sans-serif;
+  --body:"Nunito Sans","Noto Sans Myanmar",system-ui,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#111A15; --sheet:#18231D; --ink:#E6EEE9; --muted:#9DB0A5; --line:#2A3A31;
+  --accent:#8FD3B0; --accent-soft:#1F3A2C; --warn:#F2B183; --warn-soft:#3A2618; --code-bg:#1F2C25; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#111A15; --sheet:#18231D; --ink:#E6EEE9; --muted:#9DB0A5; --line:#2A3A31;
+  --accent:#8FD3B0; --accent-soft:#1F3A2C; --warn:#F2B183; --warn-soft:#3A2618; --code-bg:#1F2C25; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.8 var(--body);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:900px;margin:0 auto;padding-block:32px 72px}
+h1,h2,h3{font-family:var(--display);line-height:1.3;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+h2{font-size:clamp(22px,3.4vw,28px);font-weight:800;margin-top:56px}
+h3{font-size:18px;font-weight:800}
+p,li{max-width:70ch}
+p{margin:12px 0}
+code{font:500 .85em var(--mono);background:var(--code-bg);padding:1px 6px;border-radius:6px;word-break:break-word}
+.eyebrow{font:700 12px var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:18px;color:var(--muted)}
+.answer{background:var(--accent-soft);border-radius:22px;padding:18px 22px;margin-top:22px}
+.answer b{color:var(--accent)}
+.findings{list-style:none;padding:0;display:grid;gap:12px;margin-top:16px;counter-reset:f}
+.findings li{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:16px 20px;max-width:none;counter-increment:f}
+.findings li h3::before{content:"F" counter(f) "  ";font-family:var(--mono);color:var(--accent);font-size:14px}
+.ev{font-size:13.5px;color:var(--muted);margin-top:6px}
+.tbl{overflow-x:auto;margin-top:16px;border:1px solid var(--line);border-radius:18px;background:var(--sheet)}
+table{border-collapse:collapse;width:100%;min-width:640px;font-size:14.5px;line-height:1.55}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:700 12px var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--code-bg)}
+tr:last-child td{border-bottom:none}
+.ok{color:var(--accent);font-weight:700}.no{color:var(--warn);font-weight:700}
+figure{margin:18px 0 0}
+figure img{width:100%;height:auto;border-radius:18px;border:1px solid var(--line);background:#fff}
+figcaption{font-size:13.5px;color:var(--muted);margin-top:8px}
+.arch{list-style:none;padding:0;display:grid;gap:10px;margin-top:16px}
+.arch li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:14px 16px;max-width:none}
+.arch b{font-family:var(--display)}
+@media (max-width:620px){.arch li{grid-template-columns:1fr}}
+.steps{counter-reset:s;list-style:none;padding:0;display:grid;gap:10px;margin-top:14px}
+.steps li{counter-increment:s;padding-left:40px;position:relative;max-width:none}
+.steps li::before{content:counter(s);position:absolute;left:0;top:2px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:var(--paper);font:800 13px var(--body);display:grid;place-items:center}
+.callout{border-radius:18px;padding:16px 18px;margin-top:18px;background:var(--warn-soft)}
+.callout b{color:var(--warn)}
+footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--line);color:var(--muted);font-size:13px}
+</style>
+
+<main lang="my">
+  <span class="eyebrow">Research · NX Theme Pro · 2026-11-25</span>
+  <h1>NX Icon Engine</h1>
+  <p class="lede">NX Themes ကနေ app icon နဲ့ system icon တွေကို theme လိုပဲ ပြောင်းလို့ ရအောင် ဘယ်လို လုပ်နိုင်လဲ ဆိုတဲ့ research ပါ။ NX1 (Android 17, CP3A) ရဲ့ framework နဲ့ SystemUI code ကို တိုက်ရိုက် စစ်ထားပါတယ်။</p>
+
+  <div class="answer">
+    <b>အဖြေ:</b> ရပါတယ်။ Android 17 မှာ လမ်းကြောင်း ၃ ခု ရှိပါတယ်။ ဘယ်လမ်းကြောင်းပဲ သုံးသုံး NX Themes ကို <code>/system</code> မှာ preinstall လုပ်ထားဖို့ လိုပါတယ်။ အကြံပြုချက်က ပထမအဆင့်အနေနဲ့ <b>"Themed" icon pack</b> (Monet အရောင်နဲ့ အလိုလို လိုက်ပြောင်းတဲ့ icon) နဲ့ <b>icon pack ပြောင်းစနစ်</b> (RRO category) ကို လုပ်ဖို့ပါ။ ပြီးမှ app တစ်ခုချင်းစီကို စိတ်ကြိုက် icon ပေးနိုင်တဲ့ <b>fabricated overlay</b> ကို ဒုတိယအဆင့်အဖြစ် ထည့်ပါမယ်။
+  </div>
+
+  <h2>တွေ့ရှိချက်များ</h2>
+  <ol class="findings">
+    <li>
+      <h3>SystemUI ထဲမှာ icon pack ပြောင်းတဲ့ engine ပါပြီးသား</h3>
+      <p>SystemUI ရဲ့ theme engine က Monet JSON (<code>theme_customization_overlay_packages</code>) ထဲက key တွေကို ဖတ်ပြီး overlay တွေကို enable လုပ်ပေးပါတယ်။ အဲဒီ key တွေထဲမှာ <code>icon_pack.android</code>၊ <code>icon_pack.systemui</code>၊ <code>icon_pack.settings</code>၊ <code>icon_pack.launcher</code>၊ <code>icon_pack.themepicker</code> နဲ့ <code>adaptive_icon_shape</code> ပါပါတယ်။</p>
+      <p>ဒါဆိုရင် status bar၊ QS tile၊ Settings glyph တွေကို overlay pack အဖြစ် လုပ်ထားပြီး NX Themes က JSON key တစ်ခု ရေးရုံနဲ့ ပြောင်းလို့ ရပါတယ်။ အခု NXStatusBar ထဲမှာ ပုံသေ ထည့်ထားတဲ့ QS glyph တွေကိုလည်း ဒီပုံစံနဲ့ ပြောင်းလို့ရတဲ့ pack အဖြစ် ခွဲထုတ်နိုင်ပါတယ်။</p>
+      <p class="ev">Evidence: SystemUI 0.3.2 dex strings <code>android.theme.customization.icon_pack.{android,systemui,settings,launcher,themepicker}</code>, <code>…adaptive_icon_shape</code>.</p>
+    </li>
+    <li>
+      <h3>App တစ်ခုချင်းစီရဲ့ icon အတွက် RRO category နဲ့ ပြောင်းလို့ရ</h3>
+      <p>App icon ကို ပြောင်းဖို့ target app တစ်ခုကို RRO တစ်ခုစီ လိုပါတယ်။ Pack တစ်ခုစီကို category တစ်ခု (ဥပမာ <code>dev.nx1.iconpack</code>) ပေးထားရင် <code>setEnabledExclusiveInCategory</code> နဲ့ pack တစ်ခုကို ဖွင့်လိုက်တာနဲ့ အဲဒီ app အတွက် တခြား pack တွေ အလိုလို ပိတ်သွားပါတယ်။</p>
+      <p>Target app မှာ <code>&lt;overlayable&gt;</code> ကြေညာချက် မရှိရင် overlay ကို enable/disable လုပ်ဖို့ <code>CHANGE_OVERLAY_PACKAGES</code> permission လိုပါတယ်။ ဒီ permission က signature|privileged ဖြစ်လို့ preinstall လုပ်ထားတဲ့ NX Themes က ရပါတယ်။</p>
+      <p class="ev">Evidence: <code>OverlayActorEnforcer.isAllowedActor</code> → legacy path enforces <code>android.permission.CHANGE_OVERLAY_PACKAGES</code> (services.jar, classes2).</p>
+    </li>
+    <li>
+      <h3>Fabricated overlay (FRRO) — APK မလိုဘဲ runtime မှာ icon ဖန်တီး</h3>
+      <p>Android 14 ကစပြီး <code>FabricatedOverlay.setResourceValue(name, ParcelFileDescriptor, config)</code> နဲ့ PNG file ကို resource အဖြစ် ထည့်လို့ ရပါတယ်။ FRRO ကို ဖန်တီးတဲ့ app ကိုယ်တိုင်က owner ဖြစ်ပါတယ်။ Server က UID နဲ့ owner package ကိုက်မကိုက်ပဲ စစ်ပါတယ်။ Shell ကနေ ဖန်တီးတာကိုတော့ ပိတ်ထားပါတယ် ("Non-root shell cannot fabricate overlays")။</p>
+      <p>ဒီနည်းနဲ့ user က app တစ်ခုချင်းစီကို icon ရွေးတာ၊ ကိုယ်ပိုင် ပုံ ထည့်တာ၊ theme အရောင်နဲ့ PNG ကို ဖုန်းထဲမှာတင် ဆွဲတာမျိုး လုပ်နိုင်ပါတယ်။</p>
+      <p class="ev">Evidence: SDK 36 <code>android.content.om.FabricatedOverlay</code>; <code>OverlayManagerService$1.executeRequestLocked</code> (owner check, shell block).</p>
+    </li>
+    <li>
+      <h3>ဘယ် resource ကို ပြောင်းခွင့်ရလဲ ဆိုတာ owner ရဲ့ partition နဲ့ signature ပေါ်မှာ မူတည်</h3>
+      <p>Overlay တစ်ခုရဲ့ ခွင့်ပြုချက် (policy) ကို အောက်ပါအတိုင်း သတ်မှတ်ပါတယ်:</p>
+      <ul>
+        <li>Target နဲ့ signature တူရင် SIGNATURE (0x10) ရပါတယ်။</li>
+        <li>Actor signature (0x80) နဲ့ config signature (0x100) ကိုလည်း စစ်ပါတယ်။</li>
+        <li>Overlay ရှိတဲ့ partition (system 0x2၊ product 0x8၊ vendor၊ odm၊ oem) အလိုက် policy ရပါတယ်။</li>
+      </ul>
+      <p>FRRO ဆိုရင် owner app ရဲ့ partition ကို ကြည့်ပါတယ်။ NX Themes ကို <code>/system</code> မှာ ထည့်ထားရင် <code>&lt;overlayable&gt;</code> မကြေညာထားတဲ့ app (Calculator, Phone, Mi Remote …) တွေရဲ့ icon ကို ပြောင်းခွင့်ရပါတယ်။ Data app အဖြစ်ဆိုရင်တော့ platform key နဲ့ sign ထားတဲ့ app တွေကိုပဲ ပြောင်းလို့ရပါတယ်။</p>
+      <p class="ev">Evidence: <code>IdmapManager.calculateFulfilledPolicies</code>; this device has no <code>overlay-config-signature</code> entry.</p>
+    </li>
+    <li>
+      <h3>Icon ပုံသဏ္ဌာန် (mask) ကို reboot မလုပ်ဘဲ ပြောင်းလို့ရ</h3>
+      <p><code>AdaptiveIconDrawable</code> က icon အသစ် ဖန်တီးတိုင်း app ရဲ့ resources ကနေ <code>config_icon_mask</code> ကို ပြန်ဖတ်ပါတယ်။ ဒါကြောင့် shape overlay ပြောင်းရင် ဆွဲတဲ့ icon အသစ်တိုင်းမှာ ချက်ချင်း သက်ရောက်ပါတယ်။</p>
+      <p>ဒါပေမဲ့ အခု mask ကို immutable ဖြစ်တဲ့ NXIdentity ထဲမှာ ထည့်ထားလို့ ပြောင်းလို့ရတဲ့ shape overlay (<code>adaptive_icon_shape</code> category) အဖြစ် ခွဲထုတ်ဖို့ လိုပါတယ်။</p>
+      <p class="ev">Evidence: framework.jar <code>AdaptiveIconDrawable.&lt;init&gt;</code> reads <code>0x10402dd</code> (config_icon_mask) on each construction.</p>
+    </li>
+    <li>
+      <h3>Monet အရောင်နဲ့ အလိုလို လိုက်ပြောင်းတဲ့ icon</h3>
+      <p>RRO icon တွေမှာ အရောင်ကို hex အစား <code>@android:color/system_accent1_200</code> လို Monet token တွေနဲ့ ရေးထားရင် theme ပြောင်းတိုင်း icon အရောင်လည်း အလိုလို လိုက်ပြောင်းပါတယ်။ Built-in theme ဖြစ်ဖြစ်၊ ကိုယ်ပိုင် theme ဖြစ်ဖြစ် အလုပ်လုပ်ပါတယ်။ Theme ပြောင်းတဲ့အခါ icon pack ကို ထပ်ပြောင်းဖို့ မလိုပါဘူး။</p>
+      <p>NX pastel ၇ ရောင်ကို accent1/2/3 နဲ့ neutral tone တွေဆီ map လုပ်ထားလို့ icon တွေမှာ အရောင်မျိုးစုံ ကျန်နေဆဲပါ။</p>
+    </li>
+  </ol>
+
+  <h2>Prototype: icon style ၃ မျိုး</h2>
+  <p>ဒါက offline မှာ ဆွဲထားတဲ့ preview ပါ (<code>work/nx-home-icons/research/icon_styles.py</code>)။ Monet tone တွေကို HSL နဲ့ ခန့်မှန်းထားလို့ ဖုန်းပေါ်က တကယ့်အရောင်နဲ့ အနည်းငယ် ကွဲနိုင်ပါတယ်။</p>
+  <figure><img src="{{PREVIEW}}" alt="NX icon style preview: rows for NX Pastel, Themed in green, pink and blue, and Mono in lavender and peach, each showing phone, messaging, camera, settings, calculator and compass icons"><figcaption>အပေါ်ဆုံး: NX Pastel (အခု သုံးနေတာ)။ အလယ်: Themed (seed #216B48 / #C9587F / #3E84C0)။ အောက်: Mono (seed #6E5BB8 / #D9774A)။</figcaption></figure>
+
+  <h2>နည်းလမ်း နှိုင်းယှဉ်ချက်</h2>
+  <div class="tbl"><table>
+    <thead><tr><th>နည်းလမ်း</th><th>ဘာလုပ်နိုင်လဲ</th><th>လိုအပ်ချက်</th><th>အားနည်းချက်</th></tr></thead>
+    <tbody>
+      <tr><td><b>A. Icon pack RRO + category</b></td><td>Pack အလိုက် ပြောင်းခြင်း (Pastel / Themed / Mono / Stock)၊ vector icon</td><td>Pack တစ်ခုမှာ app တစ်ခုစီအတွက် RRO တစ်ခု (၂၂ × pack အရေအတွက်)၊ super ထဲ bake လုပ်ရမယ်၊ <code>CHANGE_OVERLAY_PACKAGES</code></td><td>Pack အသစ် ထည့်ချင်ရင် flash ပြန်လုပ်ရမယ်</td></tr>
+      <tr><td><b>B. Themed pack (Monet token)</b></td><td>Theme ပြောင်းတိုင်း icon အရောင် အလိုလို လိုက်ပြောင်း၊ ကိုယ်ပိုင် theme တွေနဲ့ပါ အလုပ်လုပ်</td><td>A ရဲ့ pack တစ်ခုအနေနဲ့ ထည့်ရုံပါ</td><td>Pastel ရဲ့ အရောင်မျိုးစုံ ဆန်မှု လျော့သွားမယ်</td></tr>
+      <tr><td><b>C. Fabricated overlay (PNG)</b></td><td>App တစ်ခုချင်းစီကို icon ရွေးနိုင်၊ ကိုယ်ပိုင် ပုံ ထည့်နိုင်၊ flash မလိုဘဲ pack အသစ် ထည့်နိုင်</td><td>NX Themes ကို preinstall လုပ်ထားရမယ်၊ ဖုန်းထဲမှာ PNG ဆွဲရမယ်</td><td>Bitmap ဖြစ်လို့ density အလိုက် ကြည်လင်ပြတ်သားမှု ကိုင်တွယ်ရမယ်။ PNG ရဲ့ config (anydpi/xhdpi) ကို စမ်းရဦးမယ်</td></tr>
+      <tr><td><b>D. System glyph pack</b></td><td>QS/status/Settings glyph ကို pack အလိုက် ပြောင်း</td><td><code>icon_pack.*</code> category overlay တွေ</td><td>QS glyph ကို NXStatusBar ထဲကနေ ခွဲထုတ်ရမယ်</td></tr>
+      <tr><td><b>E. Shape pack</b></td><td>Squircle / circle / rounded square စသဖြင့် ပုံသဏ္ဌာန် ပြောင်း</td><td><code>adaptive_icon_shape</code> overlay၊ NXIdentity ထဲက mask ကို ဖယ်ရမယ်</td><td>NX Home ကလည်း ဒီ mask ကို ဖတ်ဖို့ လိုမယ်</td></tr>
+    </tbody></table></div>
+
+  <h2>အကြံပြုထားတဲ့ ဗိသုကာ</h2>
+  <ul class="arch">
+    <li><b>NX Icon Engine</b><span><code>nxicons.py</code> တစ်ခုတည်းကနေ pack တွေ (pastel, themed, mono) ကို palette mapping နဲ့ ထုတ်ပါမယ်။ RRO တွေမှာ <code>android:category="dev.nx1.iconpack"</code> ပါပါမယ်။</span></li>
+    <li><b>NX Themes</b><span>"Icons" section အသစ်: pack ရွေးခြင်း (preview နဲ့)၊ shape ရွေးခြင်း၊ system glyph pack ရွေးခြင်း။ App icon pack ကို <code>OverlayManager</code> နဲ့ ပြောင်းပြီး system glyph နဲ့ shape ကို Monet JSON key တွေနဲ့ ပြောင်းပါမယ်။ Theme တစ်ခုမှာ icon pack ပါ သိမ်းထားလို့ theme code နဲ့ မျှဝေရင် icon pack ပါ ပါသွားပါမယ်။</span></li>
+    <li><b>NX Home</b><span>NX Themes ရဲ့ provider (<code>content://dev.nx1.themes.state</code>) ကနေ pack နဲ့ shape ကို ဖတ်ပြီး painter palette ကို ပြောင်းပါမယ်။ Themed pack ဆိုရင် system accent အရောင်တွေကို platform channel ကနေ ယူပါမယ်။</span></li>
+    <li><b>ဒုတိယအဆင့်</b><span>Fabricated overlay နဲ့ app တစ်ခုချင်းစီကို icon ရွေးတာ ("Calculator ကို butter အရောင်နဲ့")၊ ပုံ ထည့်တာ။</span></li>
+  </ul>
+
+  <h2>Flash ပြီးနောက် စမ်းရမယ့် အဆင့်များ</h2>
+  <ol class="steps">
+    <li>NX Themes က <code>CHANGE_OVERLAY_PACKAGES</code> ရ/မရ စစ်ပါမယ် (super မှာ preinstall လုပ်ပြီးမှ)။</li>
+    <li>Calculator အတွက် Themed RRO တစ်ခုကို update အဖြစ် ထည့်ပြီး theme ၂ ခုမှာ Settings &gt; Apps ထဲက icon အရောင် လိုက်ပြောင်း/မပြောင်း ကြည့်ပါမယ်။</li>
+    <li>NX Themes ထဲမှာ probe တစ်ခုထည့်ပြီး Calculator ရဲ့ <code>mipmap/ic_app_calculator</code> အတွက် FRRO PNG ကို config <code>""</code>, <code>anydpi</code>, <code>xhdpi</code> သုံးမျိုးနဲ့ စမ်းပြီး ဘယ်ဟာ အနိုင်ရလဲ ကြည့်ပါမယ်။</li>
+    <li>Shape overlay ၂ ခု (squircle, circle) နဲ့ <code>adaptive_icon_shape</code> key ကို ရေးပြီး reboot မလုပ်ဘဲ Settings/Recents မှာ ပြောင်း/မပြောင်း စစ်ပါမယ်။</li>
+    <li>QS glyph ကို <code>icon_pack.systemui</code> pack အဖြစ် ခွဲပြီး stock ↔ NX ကို JSON key နဲ့ ပြောင်းကြည့်ပါမယ်။</li>
+  </ol>
+  <div class="callout"><b>သတိပြုရန်:</b> အဲဒီ စမ်းသပ်မှုအားလုံးမှာ NX Themes ကို preinstall လုပ်ထားဖို့ လိုပါတယ်။ ဒါကြောင့် build လုပ်ထားပြီး flash မလုပ်ရသေးတဲ့ NX Theme Pro super ကို အရင် flash လုပ်ရပါမယ်။ Files (DocumentsUI) icon ကတော့ ဘယ်နည်းလမ်းနဲ့မှ မရပါဘူး (<code>&lt;overlayable&gt;</code> ကြေညာထားလို့ပါ)။</div>
+
+  <footer>Sources on device: <code>/system/framework/services.jar</code> (OverlayManagerService, OverlayActorEnforcer, IdmapManager), <code>/system/framework/framework.jar</code> (AdaptiveIconDrawable), SystemUI 0.3.2 dex. Decompiled with smali/baksmali 3.0.10. Prototype: <code>work/nx-home-icons/research/icon_styles.py</code>.</footer>
+</main>
