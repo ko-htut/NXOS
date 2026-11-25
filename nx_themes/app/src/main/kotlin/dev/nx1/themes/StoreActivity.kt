@@ -83,7 +83,6 @@ class StoreActivity : NxPage() {
             addView(text(getString(when (tab) {
                 1 -> R.string.tab_icons; 2 -> R.string.tab_fonts; 3 -> R.string.tab_mine; else -> R.string.store_title
             }), 26f, ink, true))
-            if (tab == 0) addView(text(getString(R.string.store_tagline), 14f, muted).apply { setPadding(0, dp(2), 0, 0) })
         })
         note?.let { list.addView(text(it, 14f, accent, true).apply { setPadding(dp(6), dp(6), dp(6), dp(4)) }) }
         when (tab) {
@@ -166,21 +165,25 @@ class StoreActivity : NxPage() {
 
         // Theme packs: art thumbnails.
         sectionHeader(getString(R.string.store_packs), null) {}
+        val cols = 3
+        val cellGap = dp(10)
+        val cellW = (resources.displayMetrics.widthPixels - dp(32) - cellGap * (cols - 1)) / cols
         list.addView(GridLayout(this).apply {
-            columnCount = 2
+            columnCount = cols
             character.forEachIndexed { i, p ->
                 addView(LinearLayout(context).apply {
                     orientation = LinearLayout.VERTICAL
                     isClickable = true; contentDescription = p.name; setOnClickListener { open(p) }
                     addView(PackThumb(context, p, p.id == current.id))
                     addView(TextView(context).apply {
-                        text = p.name; textSize = 16f; setTextColor(ink); maxLines = 1
-                        typeface = FontStyles.headline(StoreArt.headlineStyle(p)); setPadding(dp(4), dp(8), 0, 0)
+                        text = p.name; textSize = 14f; setTextColor(ink); maxLines = 1
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                        typeface = FontStyles.headline(StoreArt.headlineStyle(p)); setPadding(dp(2), dp(6), 0, 0)
                     })
-                    addView(text(summary(p), 12f, muted).apply { maxLines = 1; setPadding(dp(4), dp(1), 0, 0) })
-                }, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2, 1f)).apply {
-                    width = 0
-                    setMargins(if (i % 2 == 0) 0 else dp(7), if (i < 2) 0 else dp(16), if (i % 2 == 0) dp(7) else 0, 0)
+                }, GridLayout.LayoutParams(GridLayout.spec(i / cols), GridLayout.spec(i % cols)).apply {
+                    width = cellW
+                    if (i % cols != 0) marginStart = cellGap
+                    if (i >= cols) topMargin = dp(12)
                 })
             }
         })
@@ -286,79 +289,182 @@ class StoreActivity : NxPage() {
 
     // -- Icons, fonts, mine -------------------------------------------------------------------------------------
 
+    private var applyingIcons: String? = null
+
+    /** Icons: a compact two-column grid. Each card shows four icons on matching tiles in the pack's own colours. */
     private fun iconsTab() {
-        IconPacks.ALL.forEach { pack ->
-            val inUse = pack == IconPacks.current(this)
-            list.addView(LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                addView(iconPackCard(pack, compact = false))
-                if (!inUse) addView(pill(if (busy) getString(R.string.applying) else getString(R.string.store_apply_icons), mint, Color.WHITE) {
-                    if (!busy) work {
-                        ThemeStore.snapshot(this@StoreActivity)
-                        val r = IconPacks.apply(this@StoreActivity, pack)
-                        getString(R.string.icons_system_selected, IconPacks.label(this@StoreActivity, pack), r.systemEnabled, r.systemTargets)
-                    }
-                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(48)).apply { topMargin = dp(8) })
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
-        }
-        if (!IconPacks.canSwitch(this)) list.addView(text(getString(R.string.icons_note), 13f, muted).apply { setPadding(dp(6), dp(12), dp(6), 0) })
+        val current = IconPacks.current(this)
+        val gap = dp(12)
+        val colW = (resources.displayMetrics.widthPixels - dp(32) - gap) / 2
+        list.addView(GridLayout(this).apply {
+            columnCount = 2
+            IconPacks.ALL.forEachIndexed { i, pack ->
+                addView(iconPackTile(pack, pack == current, colW), GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2)).apply {
+                    width = colW; topMargin = if (i < 2) dp(12) else gap; if (i % 2 == 1) marginStart = gap
+                })
+            }
+        })
     }
 
+    private fun iconPackTile(pack: String, inUse: Boolean, width: Int): View {
+        val spec = ThemeStore.builtIns(this).firstOrNull { it.iconPack == pack } ?: ThemeStore.builtIns(this).first()
+        val name = IconPacks.label(this, pack)
+        val pad = dp(12)
+        val icon = (width - 2 * pad - dp(10)) / 2
+        return LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(pad, pad, pad, dp(10))
+            background = GradientDrawable().apply {
+                setColor(spec.card); cornerRadius = dpf(22)
+                if (inUse) setStroke(dp(2), spec.ink)
+            }
+            isClickable = !inUse
+            contentDescription = if (inUse) "$name, ${getString(R.string.store_in_use)}" else getString(R.string.store_use_icons_named, name)
+            if (!inUse) setOnClickListener { applyIcons(pack) }
+            addView(GridLayout(context).apply {
+                columnCount = 2
+                IconPacks.previewIcons(pack).forEachIndexed { i, id ->
+                    // Every icon on the same paper tile, so packs with and without their own tile line up.
+                    addView(ImageView(context).apply {
+                        setImageResource(id); scaleType = ImageView.ScaleType.FIT_CENTER
+                        background = GradientDrawable().apply { setColor(Color.parseColor("#F7FAF8")); cornerRadius = icon * .3f }
+                        clipToOutline = true
+                    }, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2)).apply {
+                        this.width = icon; height = icon
+                        if (i % 2 == 1) marginStart = dp(10)
+                        if (i >= 2) topMargin = dp(10)
+                    })
+                }
+            })
+            // The name gets the full width; the action sits under it as a slim bar, the same size on every card.
+            addView(text(name, 14f, ink, true).apply {
+                maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END; setPadding(dp(2), dp(10), dp(2), 0)
+            })
+            addView(text(when {
+                inUse -> "✓ " + getString(R.string.store_in_use)
+                applyingIcons == pack -> getString(R.string.applying)
+                else -> getString(R.string.store_use_short)
+            }, 13f, if (inUse) spec.ink else Color.WHITE, true).apply {
+                gravity = Gravity.CENTER
+                background = GradientDrawable().apply {
+                    cornerRadius = dpf(16)
+                    if (inUse) { setColor(Color.WHITE); setStroke(dp(1), spec.ink) } else setColor(spec.ink)
+                }
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(34)).apply { topMargin = dp(8) })
+        }
+    }
+
+    private fun applyIcons(pack: String) {
+        if (busy) return
+        applyingIcons = pack
+        work {
+            try {
+                ThemeStore.snapshot(this@StoreActivity)
+                val r = IconPacks.apply(this@StoreActivity, pack)
+                getString(R.string.icons_system_selected, IconPacks.label(this@StoreActivity, pack), r.systemEnabled, r.systemTargets)
+            } finally {
+                applyingIcons = null
+            }
+        }
+    }
+
+    private var applyingFont: String? = null
+
+    /** Fonts: one compact row per style: an "Aa" tile and the name in that font, a short sample and a slim action. */
     private fun fontsTab() {
         val current = ThemeStore.currentFont(this)
+        val accent = ThemeStore.current(this).ink
+        val tint = NxThemeSpec.blend(accent, Color.WHITE, .86f)
         FontStyles.ALL.forEach { style ->
             val inUse = style == current
+            val name = FontStyles.label(this, style)
             list.addView(LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                setPadding(dp(18), dp(16), dp(18), dp(16))
-                background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(22) }
-                addView(LinearLayout(context).apply {
-                    orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-                    addView(TextView(context).apply { text = FontStyles.label(context, style); textSize = 24f; setTextColor(ink); typeface = FontStyles.headline(style) },
-                        LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-                    if (inUse) addView(badge())
-                })
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(10), dp(10), dp(12), dp(10))
+                background = GradientDrawable().apply {
+                    setColor(Color.WHITE); cornerRadius = dpf(20)
+                    if (inUse) setStroke(dp(2), accent)
+                }
+                isClickable = !inUse
+                contentDescription = if (inUse) "$name, ${getString(R.string.store_in_use)}" else getString(R.string.store_use_font_named, name)
+                if (!inUse) setOnClickListener { applyFont(style) }
                 addView(TextView(context).apply {
-                    text = getString(R.string.font_sample_long); textSize = 15f; setTextColor(muted); typeface = FontStyles.body(style)
-                    setPadding(0, dp(6), 0, 0)
-                })
-                if (!inUse) addView(pill(if (busy) getString(R.string.applying) else getString(R.string.store_apply_font), mint, Color.WHITE) {
-                    if (!busy) work {
-                        ThemeStore.snapshot(this@StoreActivity)
-                        ThemeStore.setFont(this@StoreActivity, style).message(this@StoreActivity, FontStyles.label(this@StoreActivity, style))
+                    text = "Aa"; textSize = 24f; setTextColor(accent); typeface = FontStyles.headline(style); gravity = Gravity.CENTER
+                    background = GradientDrawable().apply { setColor(tint); cornerRadius = dpf(14) }
+                }, LinearLayout.LayoutParams(dp(52), dp(52)))
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(12), 0, dp(8), 0)
+                    addView(TextView(context).apply {
+                        text = name; textSize = 18f; setTextColor(ink); typeface = FontStyles.headline(style); maxLines = 1
+                        ellipsize = android.text.TextUtils.TruncateAt.END
+                    })
+                    addView(TextView(context).apply {
+                        text = getString(R.string.store_font_sample); textSize = 13f; setTextColor(muted); typeface = FontStyles.body(style)
+                        maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END
+                    })
+                }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                addView(text(when {
+                    inUse -> "✓ " + getString(R.string.store_in_use)
+                    applyingFont == style -> getString(R.string.applying)
+                    else -> getString(R.string.store_use_short)
+                }, 13f, if (inUse) accent else Color.WHITE, true).apply {
+                    gravity = Gravity.CENTER; setPadding(dp(14), 0, dp(14), 0)
+                    background = GradientDrawable().apply {
+                        cornerRadius = dpf(16)
+                        if (inUse) { setColor(Color.WHITE); setStroke(dp(1), accent) } else setColor(accent)
                     }
-                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(46)).apply { topMargin = dp(12) })
-            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
+                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, dp(34)))
+            }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         }
-        list.addView(text(getString(R.string.font_note), 13f, muted).apply { setPadding(dp(6), dp(12), dp(6), 0) })
     }
 
+    private fun applyFont(style: String) {
+        if (busy) return
+        applyingFont = style
+        work {
+            try {
+                ThemeStore.snapshot(this@StoreActivity)
+                ThemeStore.setFont(this@StoreActivity, style).message(this@StoreActivity, FontStyles.label(this@StoreActivity, style))
+            } finally {
+                applyingFont = null
+            }
+        }
+    }
+
+    /** Mine: the look in use, undo, your packs and the tools, each one line. */
     private fun mineTab() {
         val current = ThemeStore.current(this)
-        // The look in use: its store banner, then what it is made of.
-        list.addView(PackBanner(this, current, getString(R.string.mine_now)).apply {
-            isClickable = true; contentDescription = current.name; setOnClickListener { open(current) }
-        }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
         list.addView(LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(10), dp(18), dp(14))
-            background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(24) }
-            listOf(R.string.store_has_icons to IconPacks.label(context, IconPacks.current(context)),
-                R.string.store_has_font to FontStyles.label(context, ThemeStore.currentFont(context)),
-                R.string.appearance_title to getString(if (ThemeStore.isDark(context)) R.string.appearance_dark else R.string.appearance_light),
-            ).forEach { (k, v) -> addView(text(getString(k) + ": " + v, 14f, muted).apply { setPadding(0, dp(5), 0, 0) }) }
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(10), dp(10), dp(14), dp(10))
+            background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(22) }
+            isClickable = true; contentDescription = current.name
+            setOnClickListener { open(current) }
+            addView(PackBanner(context, current, "", showText = false), LinearLayout.LayoutParams(dp(112), ViewGroup.LayoutParams.WRAP_CONTENT))
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.VERTICAL; setPadding(dp(14), 0, dp(6), 0)
+                addView(TextView(context).apply {
+                    text = current.name; textSize = 19f; setTextColor(ink); maxLines = 1
+                    ellipsize = android.text.TextUtils.TruncateAt.END; typeface = FontStyles.headline(StoreArt.headlineStyle(current))
+                })
+                addView(text(listOf(
+                    getString(R.string.store_has_icons) + " " + IconPacks.label(context, IconPacks.current(context)),
+                    getString(R.string.store_has_font) + " " + FontStyles.label(context, ThemeStore.currentFont(context)),
+                    getString(R.string.store_has_sounds) + " " + SoundPacks.label(context, SoundPacks.current(context)),
+                ).joinToString(" · "), 12f, muted).apply { maxLines = 2; setPadding(0, dp(3), 0, 0) })
+            }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(text("›", 22f, muted))
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
 
-        val prev = ThemeStore.previous(this)
-        sectionHeader(getString(R.string.mine_history), null) {}
-        list.addView(card(
-            if (prev == null) text(getString(R.string.restore_none), 14f, muted).apply { setPadding(dp(18), dp(16), dp(18), dp(16)) }
-            else row(getString(R.string.restore_title), getString(R.string.restore_summary,
+        // Undo: only when there is something to undo.
+        ThemeStore.previous(this)?.let { prev ->
+            list.addView(card(iconRow(R.drawable.ic_nx_history, getString(R.string.restore_title), getString(R.string.restore_summary,
                 ThemeStore.find(this, prev.optString("themeId"))?.name ?: "—",
                 DateUtils.getRelativeTimeSpanString(prev.optLong("at"), System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS))) {
                 if (!busy) work { if (ThemeStore.restorePrevious(this)) getString(R.string.restore_done) else getString(R.string.failed) }
-            },
-        ))
+            }), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
+        }
 
         val custom = ThemeStore.custom(this)
         if (custom.isNotEmpty()) {
@@ -367,24 +473,44 @@ class StoreActivity : NxPage() {
                 LinearLayout(this).apply {
                     orientation = LinearLayout.VERTICAL
                     isClickable = true; setOnClickListener { open(p) }
-                    addView(PackThumb(context, p, p.id == current.id), LinearLayout.LayoutParams(dp(120), ViewGroup.LayoutParams.WRAP_CONTENT))
+                    addView(PackThumb(context, p, p.id == current.id), LinearLayout.LayoutParams(dp(96), ViewGroup.LayoutParams.WRAP_CONTENT))
                     addView(text(p.name, 13f, ink).apply { maxLines = 1; setPadding(dp(4), dp(6), 0, 0) })
                 }
-            }, dp(12)))
+            }, dp(10)))
         }
 
-        sectionHeader(getString(R.string.store_more), null) {}
+        // Tools: one line each.
         list.addView(card(
-            row(getString(R.string.store_make), getString(R.string.store_make_summary)) { startActivity(Intent(this, EditorActivity::class.java)) },
+            iconRow(R.drawable.ic_nx_add, getString(R.string.store_make)) { startActivity(Intent(this, EditorActivity::class.java)) },
             divider(),
-            row(getString(R.string.store_customize), getString(R.string.store_customize_summary)) { startActivity(Intent(this, MainActivity::class.java)) },
+            iconRow(R.drawable.ic_nx_tune, getString(R.string.store_customize)) { startActivity(Intent(this, MainActivity::class.java)) },
             divider(),
-            row(getString(R.string.wallpapers_title), getString(R.string.wallpapers_summary)) { startActivity(Intent(this, WallpaperActivity::class.java)) },
+            iconRow(R.drawable.ic_nx_wallpaper, getString(R.string.wallpapers_title)) { startActivity(Intent(this, WallpaperActivity::class.java)) },
             divider(),
-            row(getString(R.string.import_title), getString(R.string.import_summary)) {
+            iconRow(R.drawable.ic_nx_paste, getString(R.string.import_title)) {
                 startActivity(Intent(this, MainActivity::class.java).putExtra("import", true))
             },
-        ))
+        ), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
+    }
+
+    /** A one-line row with an icon in a soft accent circle. */
+    private fun iconRow(icon: Int, title: String, summary: String? = null, onClick: () -> Unit): View = LinearLayout(this).apply {
+        val accent = ThemeStore.current(context).ink
+        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(14), dp(10), dp(14), dp(10))
+        isClickable = true; background = selectable(false); contentDescription = title
+        setOnClickListener { onClick() }
+        addView(FrameLayout(context).apply {
+            background = GradientDrawable().apply { setColor(NxThemeSpec.blend(accent, Color.WHITE, .86f)); shape = GradientDrawable.OVAL }
+            addView(ImageView(context).apply { setImageResource(icon); imageTintList = ColorStateList.valueOf(accent) },
+                FrameLayout.LayoutParams(dp(20), dp(20), Gravity.CENTER))
+        }, LinearLayout.LayoutParams(dp(36), dp(36)))
+        addView(LinearLayout(context).apply {
+            orientation = LinearLayout.VERTICAL; setPadding(dp(14), 0, dp(8), 0)
+            addView(text(title, 15f, ink))
+            if (summary != null) addView(text(summary, 12f, muted).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
+        }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+        addView(text("›", 22f, muted))
     }
 
     private fun work(job: () -> String) {

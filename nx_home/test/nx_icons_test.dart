@@ -140,6 +140,8 @@ void main() {
       'erosensi',
       'rouge',
       'panda',
+      'mandalay',
+      'bagan',
       'mowmow',
     ]) {
       nxIconPack.value = pack;

@@ -94,7 +94,6 @@ class EditorActivity : NxPage() {
         list.addView(card(segments(getString(R.string.style_title), listOf(getString(R.string.style_soft),
             getString(R.string.style_vivid), getString(R.string.style_playful), getString(R.string.style_calm)),
             NxThemeSpec.STYLES.indexOf(style), mint) { i -> style = NxThemeSpec.STYLES[i]; rerender() }))
-        list.addView(text(getString(R.string.style_note), 13f, muted).apply { setPadding(dp(10), dp(8), dp(10), 0) })
 
         section(getString(R.string.section_appearance))
         list.addView(card(segments(getString(R.string.appearance_title), listOf(getString(R.string.appearance_keep),
@@ -105,8 +104,8 @@ class EditorActivity : NxPage() {
 
         section(getString(R.string.section_wallpaper))
         val wallpaperOptions = listOf(R.string.wp_hills, R.string.wp_mascot, R.string.wp_mowmow,
-            R.string.theme_erosensi, R.string.theme_rouge, R.string.theme_panda, R.string.pack_naruto, R.string.wp_live,
-            R.string.wp_keep)
+            R.string.theme_erosensi, R.string.theme_rouge, R.string.theme_panda, R.string.pack_naruto, R.string.theme_mandalay,
+            R.string.theme_bagan, R.string.wp_live, R.string.wp_keep)
             .map { getString(it) }
         list.addView(card(optionRow(R.string.wallpaper_kind, wallpaperOptions, NxThemeSpec.WALLPAPERS.indexOf(wallpaper)) { i ->
             wallpaper = NxThemeSpec.WALLPAPERS[i]; rerender()

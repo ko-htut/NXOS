@@ -61,7 +61,7 @@ INPUTS = {
     "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
     # 1.2 (0.3.0): + NX quick-settings tile and footer glyphs (qs_glyphs.py).
-    "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.3.0.apk",
+    "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.3.1.apk",
     "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
     "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
     "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
@@ -90,7 +90,7 @@ INPUTS = {
     # Platform-signed and preinstalled, so it holds WRITE_SECURE_SETTINGS / MODIFY_DAY_NIGHT_MODE /
     # SET_WALLPAPER_COMPONENT (Android 15+ grants platform signature permissions to preinstalled apps only).
     # 2.0: Theme Store redesign (banner carousel, art thumbnails, bottom nav, pack pages with sticky Apply).
-    "nx_themes": ROOT / "outputs/NX-Themes-2.4.apk",
+    "nx_themes": ROOT / "outputs/NX-Themes-2.5.apk",
     # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
     # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
     # re-signed with the platform key it already used.
@@ -126,6 +126,12 @@ NX_SOUNDS = {
     "alarms": ["NX_Morning"],
     "ui": ["Lock", "Unlock", "ChargingStarted", "WirelessChargingStarted", "LowBattery"],
 }
+# Pack sounds (work/nx-sounds/make_pack_sounds.py): ringtone, notification and alarm per character pack, indexed by
+# MediaStore, and UI sounds under ui/nx/<pack>/ that NX Themes points Settings.Global at.
+sys.path.insert(0, str(HERE.parent / "nx-sounds"))
+from make_pack_sounds import PACKS as _SOUND_PACKS, outputs as _pack_sound_outputs  # noqa: E402
+PACK_SOUNDS = _pack_sound_outputs()
+PACK_SOUND_DIRS = ["/system/product/media/audio/ui/nx"] + [f"/system/product/media/audio/ui/nx/{p}" for p in _SOUND_PACKS]
 
 # NX OS identity. ro.product.*.device/name stay generic: only the names people see change.
 NX_DISPLAY_ID = "NX OS 1.2 (CP3A.260905.010)"
@@ -370,12 +376,13 @@ def build_system(gsi, out_dir):
         **{f"/system/product/overlay/{apk}": INPUTS[f"rro_{apk[:-4]}"] for _p, apk in FONT_RROS},
         **{f"/system/product/media/audio/{group}/{name}.ogg": SOUNDS / group / f"{name}.ogg"
            for group, names in NX_SOUNDS.items() for name in names},
+        **PACK_SOUNDS,
         **edit_props(image, work),
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
             "/system/priv-app/NXSetup", "/system/app/NXBrowser",
             "/system/app/NXGallery", "/system/app/NXCamera", "/system/app/NXThemes", "/system/app/NXCamera/lib",
-            "/system/app/NXCamera/lib/arm64"]
+            "/system/app/NXCamera/lib/arm64", *PACK_SOUND_DIRS]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.

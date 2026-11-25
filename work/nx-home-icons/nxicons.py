@@ -412,6 +412,12 @@ def draw(kind):
     if kind.startswith("panda_"):
         import panda
         return panda.draw(kind.removeprefix("panda_"))
+    if kind.startswith("mandalay_"):
+        import mandalay
+        return mandalay.draw(kind.removeprefix("mandalay_"))
+    if kind.startswith("bagan_"):
+        import bagan
+        return bagan.draw(kind.removeprefix("bagan_"))
     c = Canvas()
     KINDS[kind](c)
     return c.out

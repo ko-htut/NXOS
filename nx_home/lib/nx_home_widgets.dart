@@ -106,6 +106,12 @@ class NxHomeWidgets extends StatelessWidget {
     final weekday = s.weekday(now);
     final date = s.dayMonth(now);
     final time = s.time(now);
+    final paperStyle = switch (status.themeId) {
+      'erosensi' => NxPaperClockStyle.erosensi,
+      'mandalay' => NxPaperClockStyle.mandalay,
+      'bagan' => NxPaperClockStyle.bagan,
+      _ => null,
+    };
     return Semantics(
       key: const ValueKey('nx-clock-widget'),
       label: '$weekday, $date, $time',
@@ -113,11 +119,12 @@ class NxHomeWidgets extends StatelessWidget {
       button: onClockTap != null,
       excludeSemantics: true,
       onTap: onClockTap,
-      child: status.themeId == 'erosensi'
+      child: paperStyle != null
           ? NxPaperNoteClock(
               time: time,
               date: date,
               myanmar: s.my,
+              style: paperStyle,
               onTap: onClockTap,
             )
           : _pastelClock(weekday, date, time, s.my),

@@ -23,27 +23,25 @@ class MainActivity : NxPage() {
         if (!importAsked && intent.getBooleanExtra("import", false)) { importAsked = true; list.post { importDialog() } }
         val current = ThemeStore.current(this)
         val dark = ThemeStore.isDark(this)
-        header(getString(R.string.app_name), getString(R.string.main_summary))
-
-        list.addView(ThemePreview(this).apply { spec = current; this.dark = dark },
-            LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply {
-                topMargin = dp(12)
-            })
-        list.addView(text(current.name, 16f, ink, true).apply { gravity = Gravity.CENTER; setPadding(0, dp(10), 0, 0) })
+        header(getString(R.string.store_customize))
 
         section(getString(R.string.section_themes))
         val themes = ThemeStore.all(this)
+        // Three compact columns: colour dots and the name; touch and hold a theme to edit it.
+        val cols = 3
+        val gap = dp(8)
+        val cellW = (resources.displayMetrics.widthPixels - dp(32) - gap * (cols - 1)) / cols
         list.addView(GridLayout(this).apply {
-            columnCount = 2
+            columnCount = cols
             (themes.map { it as NxThemeSpec? } + null).forEachIndexed { i, t ->
                 val v = if (t == null) newCard() else themeCard(t, t.id == current.id)
-                addView(v, GridLayout.LayoutParams(GridLayout.spec(i / 2), GridLayout.spec(i % 2, 1f)).apply {
-                    width = 0
-                    setMargins(if (i % 2 == 0) 0 else dp(6), if (i < 2) 0 else dp(12), if (i % 2 == 0) dp(6) else 0, 0)
+                addView(v, GridLayout.LayoutParams(GridLayout.spec(i / cols), GridLayout.spec(i % cols)).apply {
+                    width = cellW
+                    if (i % cols != 0) marginStart = gap
+                    if (i >= cols) topMargin = gap
                 })
             }
         })
-        list.addView(text(getString(R.string.themes_hint), 13f, muted).apply { setPadding(dp(10), dp(10), dp(10), 0) })
 
         section(getString(R.string.section_style))
         val styleIndex = NxThemeSpec.STYLES.indexOf(current.style)
@@ -62,10 +60,7 @@ class MainActivity : NxPage() {
                 if (result.systemEnabled == 0) getString(R.string.icons_home_selected, name)
                 else getString(R.string.icons_system_selected, name, result.systemEnabled, result.systemTargets)
             }
-        }, iconRow(pack)))
-        if (!IconPacks.canSwitch(this)) list.addView(text(getString(R.string.icons_note), 13f, muted).apply {
-            setPadding(dp(10), dp(8), dp(10), 0)
-        })
+        }))
 
         section(getString(R.string.section_font))
         val font = ThemeStore.currentFont(this)
@@ -84,33 +79,24 @@ class MainActivity : NxPage() {
 
         section(getString(R.string.section_wallpaper))
         list.addView(card(
-            row(getString(R.string.wallpapers_title), getString(R.string.wallpapers_summary)) {
+            row(getString(R.string.wallpapers_title), null) {
                 startActivity(Intent(this, WallpaperActivity::class.java))
             },
             divider(),
-            row(getString(R.string.wallpaper_match), getString(R.string.wallpaper_match_summary, current.name)) {
+            row(getString(R.string.wallpaper_match), null) {
                 work(getString(R.string.wallpaper_done)) { ThemeStore.applyWallpaper(this, current,
                     if (current.wallpaper == NxThemeSpec.WP_KEEP) NxThemeSpec.WP_HILLS else current.wallpaper) }
             },
             divider(),
-            row(getString(R.string.live_title), getString(R.string.live_summary)) {
+            row(getString(R.string.live_title), null) {
                 if (!ThemeStore.canSetLive(this)) startActivity(ThemeStore.liveIntent(this)) else work(getString(R.string.live_done)) { ThemeStore.applyWallpaper(this, current, NxThemeSpec.WP_LIVE) }
             },
         ))
 
         section(getString(R.string.section_share))
         list.addView(card(
-            row(getString(R.string.import_title), getString(R.string.import_summary)) { importDialog() },
+            row(getString(R.string.import_title), null) { importDialog() },
         ))
-    }
-
-    private fun iconRow(pack: String) = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER
-        setPadding(dp(12), 0, dp(12), dp(16))
-        IconPacks.previewIcons(pack).forEach { id ->
-            addView(android.widget.ImageView(context).apply { setImageResource(id) },
-                LinearLayout.LayoutParams(0, dp(56), 1f))
-        }
     }
 
     private fun styleLabels() = listOf(getString(R.string.style_soft), getString(R.string.style_vivid),
@@ -118,10 +104,10 @@ class MainActivity : NxPage() {
 
     private fun themeCard(t: NxThemeSpec, selected: Boolean): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        setPadding(dp(14), dp(14), dp(14), dp(14))
+        setPadding(dp(10), dp(10), dp(10), dp(10))
         background = GradientDrawable().apply {
-            setColor(t.card); cornerRadius = dpf(22)
-            if (selected) setStroke(dp(3), t.ink)
+            setColor(t.card); cornerRadius = dpf(18)
+            if (selected) setStroke(dp(2), t.ink)
         }
         isClickable = true
         contentDescription = t.name
@@ -137,32 +123,31 @@ class MainActivity : NxPage() {
             else listOf(t.ink, NxThemeSpec.blend(t.ink, Color.WHITE, .45f), Color.WHITE)
             tones.forEach { col ->
                 addView(View(context).apply { background = GradientDrawable().apply { shape = GradientDrawable.OVAL; setColor(col) } },
-                    LinearLayout.LayoutParams(dp(22), dp(22)).apply { marginEnd = dp(6) })
+                    LinearLayout.LayoutParams(dp(16), dp(16)).apply { marginEnd = dp(4) })
             }
         })
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
-            setPadding(0, dp(14), 0, 0)
-            addView(text(t.name, 15f, ink, selected).apply { maxLines = 1 },
+            setPadding(0, dp(10), 0, 0)
+            addView(text(t.name, 13f, ink, selected).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
-            if (selected) addView(text("✓", 16f, t.ink, true))
+            if (selected) addView(text("✓", 14f, t.ink, true))
         })
-        addView(text(if (t.builtIn) getString(R.string.tag_builtin) else getString(R.string.tag_custom), 12f, muted))
     }
 
     private fun newCard(): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL; gravity = Gravity.CENTER
-        setPadding(dp(14), dp(14), dp(14), dp(14))
-        minimumHeight = dp(112)
+        setPadding(dp(10), dp(10), dp(10), dp(10))
+        minimumHeight = dp(70)
         background = GradientDrawable().apply {
-            setColor(Color.WHITE); cornerRadius = dpf(22)
+            setColor(Color.WHITE); cornerRadius = dpf(18)
             setStroke(dp(2), Color.parseColor("#C9D3CD"), dpf(6), dpf(5))
         }
         isClickable = true
         contentDescription = getString(R.string.new_theme)
         setOnClickListener { startActivity(Intent(this@MainActivity, EditorActivity::class.java)) }
-        addView(text("+", 28f, mint, true).apply { gravity = Gravity.CENTER })
-        addView(text(getString(R.string.new_theme), 15f, ink, true).apply { gravity = Gravity.CENTER })
+        addView(text("+", 20f, mint, true).apply { gravity = Gravity.CENTER })
+        addView(text(getString(R.string.new_theme), 13f, ink, true).apply { gravity = Gravity.CENTER; maxLines = 1 })
     }
 
     private fun applyTheme(t: NxThemeSpec) = work { ThemeStore.apply(this, t).message(this, t.name) }

@@ -78,4 +78,12 @@
   <item target="drawable/ic_qs_dnd_on" value="@drawable/nx_qs_ic_qs_dnd_on" />
   <item target="drawable/ic_do_not_disturb" value="@drawable/nx_qs_ic_do_not_disturb" />
   <!-- /NX-QS -->
+  <!-- NX-STATUS -->
+  <item target="drawable/stat_sys_ringer_vibrate" value="@drawable/nx_status_stat_sys_ringer_vibrate" />
+  <item target="drawable/stat_sys_ringer_silent" value="@drawable/nx_status_stat_sys_ringer_silent" />
+  <item target="drawable/stat_sys_roaming" value="@drawable/nx_status_stat_sys_roaming" />
+  <item target="drawable/stat_sys_roaming_updated" value="@drawable/nx_status_stat_sys_roaming_updated" />
+  <item target="drawable/ic_mobile_vibrate" value="@drawable/nx_vol_ic_volume_ringer_vibrate" />
+  <item target="bool/flag_charging_ripple" value="@bool/nx_charging_ripple" />
+  <!-- /NX-STATUS -->
 </overlay>

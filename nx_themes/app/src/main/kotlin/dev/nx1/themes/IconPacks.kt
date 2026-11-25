@@ -24,8 +24,10 @@ object IconPacks {
     const val EROSENSI = "erosensi"
     const val ROUGE = "rouge"
     const val PANDA = "panda"
+    const val MANDALAY = "mandalay"
+    const val BAGAN = "bagan"
     const val KEEP = "keep"
-    val ALL = listOf(NX, MOWMOW, NARUTO, EROSENSI, ROUGE, PANDA)
+    val ALL = listOf(NX, MOWMOW, NARUTO, EROSENSI, ROUGE, PANDA, MANDALAY, BAGAN)
 
     private val PREFIX = mapOf(
         NX to "dev.nx1.overlay.icons",
@@ -34,6 +36,8 @@ object IconPacks {
         EROSENSI to "dev.nx1.overlay.iconpack.erosensi",
         ROUGE to "dev.nx1.overlay.iconpack.rouge",
         PANDA to "dev.nx1.overlay.iconpack.panda",
+        MANDALAY to "dev.nx1.overlay.iconpack.mandalay",
+        BAGAN to "dev.nx1.overlay.iconpack.bagan",
     )
 
     /** Short names of the pack RROs (same list as TARGETS in build_icon_overlays.py). */
@@ -85,6 +89,8 @@ object IconPacks {
         EROSENSI -> R.string.theme_erosensi
         ROUGE -> R.string.theme_rouge
         PANDA -> R.string.theme_panda
+        MANDALAY -> R.string.theme_mandalay
+        BAGAN -> R.string.theme_bagan
         else -> R.string.pack_nx
     })
 
@@ -100,6 +106,10 @@ object IconPacks {
             R.drawable.nx_icon_rouge_camera_fg, R.drawable.nx_icon_rouge_browser_fg)
         PANDA -> listOf(R.drawable.nx_icon_panda_phone_fg, R.drawable.nx_icon_panda_messaging_fg,
             R.drawable.nx_icon_panda_camera_fg, R.drawable.nx_icon_panda_browser_fg)
+        MANDALAY -> listOf(R.drawable.nx_icon_mandalay_phone_fg, R.drawable.nx_icon_mandalay_messaging_fg,
+            R.drawable.nx_icon_mandalay_camera_fg, R.drawable.nx_icon_mandalay_browser_fg)
+        BAGAN -> listOf(R.drawable.nx_icon_bagan_phone_fg, R.drawable.nx_icon_bagan_messaging_fg,
+            R.drawable.nx_icon_bagan_camera_fg, R.drawable.nx_icon_bagan_browser_fg)
         else -> listOf(R.drawable.nx_icon_phone, R.drawable.nx_icon_messaging,
             R.drawable.nx_icon_camera, R.drawable.nx_icon_browser)
     }

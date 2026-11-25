@@ -61,6 +61,16 @@ BANNERS = [  # pack id, store name, what the banner art is
     ("mint", "Mint", "generated"), ("lavender", "Lavender", "generated"), ("peach", "Peach", "generated"),
     ("pink", "Pink", "generated"), ("sky", "Sky", "generated"), ("butter", "Butter", "generated"),
 ]
+SOUND_PACKS = [  # pack, name, instruments (Myanmar), scale
+    ("mowmow", "Mow Mow", "Kalimba၊ ပူဖောင်းပေါက်သံ၊ synth နဲ့ ဖန်တီးထားတဲ့ ကြောင်ကလေး \"mew\" သံ", "G major pentatonic"),
+    ("naruto", "Naruto", "ဝါးပုလွေ၊ taiko စည်", "D minor pentatonic"),
+    ("erosensi", "Erosensi", "Music box၊ နူးညံ့တဲ့ pad", "F major pentatonic"),
+    ("rouge", "Rouge", "Electric piano (tremolo)၊ ဖန်ခွက်သံ", "A minor seventh chords"),
+    ("panda", "Panda", "ဝါးပတ္တလား၊ လေတိုက်ခေါင်းလောင်း", "C major pentatonic"),
+    ("mandalay", "Mandalay", "စောင်း (harp pluck)၊ စည်းနဲ့ဝါး၊ ပတ်ဝိုင်း စည်", "C D E G A"),
+    ("bagan", "Bagan", "ဘုရားခေါင်းလောင်း၊ မောင်း၊ လေတိုက်ခေါင်းလောင်း", "E minor pentatonic"),
+]
+SOUND_DIR = os.path.join(HERE, "..", "nx-sounds", "out", "packs")
 BANNER_DIR = os.path.join(HERE, "..", "..", "nx_themes", "app", "src", "main", "res", "drawable-nodpi")
 
 PASTELS = [("Ink", "#35594D"), ("Mint", "#B9E4CF"), ("Lavender", "#D9D1F1"), ("Peach", "#F6D2B8"),
@@ -139,6 +149,21 @@ def build():
         f'<figcaption><code>nx_banner_{b}.webp</code><span class="route">{kind}</span></figcaption></figure>'
         for b, name, kind in BANNERS)
 
+    sys.path.insert(0, os.path.join(HERE, "..", "nx-sounds"))
+    from make_pack_sounds import TITLES as SOUND_TITLES  # noqa: E402
+
+    def player(group, f, label):
+        return (f'<li><span>{e(label)}</span><audio controls preload="none" '
+                f'src="{data_uri(os.path.join(SOUND_DIR, group, f), "audio/ogg")}"></audio></li>')
+
+    sound_cards = "".join(
+        f'<article class="snd"><h4>{e(name)}</h4><p lang="my">{e(inst)}</p><code>{e(scale)}</code><ul>'
+        + player("ringtones", f"NXP_{pid}_ring.ogg", "Ringtone · " + SOUND_TITLES[pid][1])
+        + player("notifications", f"NXP_{pid}_notify.ogg", "Notification · " + SOUND_TITLES[pid][2])
+        + player("alarms", f"NXP_{pid}_alarm.ogg", "Alarm · " + SOUND_TITLES[pid][3])
+        + '</ul></article>'
+        for pid, name, inst, scale in SOUND_PACKS)
+
     home = data_uri(os.path.join(HERE, "assets", "nx_default_wallpaper.jpg"), "image/jpeg")
     lock = data_uri(os.path.join(HERE, "assets", "nx_lock_wallpaper.jpg"), "image/jpeg")
     mandalay_walls, mandalay_icons = heritage_specimens(
@@ -154,7 +179,7 @@ def build():
         "{{HERO_ICON}}": icon_svg("mascot", "hero-ic"), "{{HOME_WP}}": home, "{{LOCK_WP}}": lock,
         "{{ANATOMY}}": icon_svg("clock", "anatomy-ic"), "{{RRO_COUNT}}": str(len([t for t in TARGETS.values() if t[2]])),
         "{{MOW_CARDS}}": mow_cards, "{{MOW_PORTRAIT}}": mow_portrait,
-        "{{BANNER_CARDS}}": banner_cards, "{{BANNER_ANATOMY}}": banner_uri["naruto"],
+        "{{BANNER_CARDS}}": banner_cards, "{{SOUND_CARDS}}": sound_cards, "{{BANNER_ANATOMY}}": banner_uri["naruto"],
         "{{BANNER_COUNT}}": str(len(BANNERS)),
         "{{MANDALAY_WALLS}}": mandalay_walls, "{{MANDALAY_ICONS}}": mandalay_icons,
         "{{BAGAN_WALLS}}": bagan_walls, "{{BAGAN_ICONS}}": bagan_icons,
@@ -312,6 +337,13 @@ tr:last-child td{border-bottom:none}
 .bn figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px;font-size:13px;color:var(--muted)}
 .bn .route{font-size:12px}
 .heritage-palette code{white-space:nowrap}
+.snds{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:18px}
+.snd{background:var(--sheet);border:1px solid var(--line);border-radius:20px;padding:16px 18px}
+.snd h4{margin:0;font:800 18px var(--display)}
+.snd p{margin:4px 0 6px;font-size:14px;color:var(--muted)}
+.snd ul{list-style:none;padding:0;margin:12px 0 0;display:grid;gap:8px}
+.snd li{display:grid;gap:4px;font-size:13px;color:var(--muted);max-width:none}
+.snd audio{width:100%;height:36px}
 footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
 footer code{font-size:12px}
 a{color:var(--accent)}
@@ -341,7 +373,7 @@ a{color:var(--accent)}
 
   <span class="section-no">01</span>
   <h2 lang="my">ဒီဇိုင်း စံနှုန်းများ</h2>
-  <p class="col" lang="my">ဒီ စံနှုန်း ၆ ခုက icon၊ wallpaper၊ theme တစ်ခုခုကို "NX ဖြစ်ပြီ" လို့ သတ်မှတ်ဖို့ စစ်တဲ့ အချက်တွေ ဖြစ်ပါတယ်။</p>
+  <p class="col" lang="my">ဒီ စံနှုန်း ၇ ခုက icon၊ wallpaper၊ theme တစ်ခုခုကို "NX ဖြစ်ပြီ" လို့ သတ်မှတ်ဖို့ စစ်တဲ့ အချက်တွေ ဖြစ်ပါတယ်။</p>
   <ul class="rules" lang="my">
     <li><b>N1</b>App icon: 64-unit canvas ပေါ်မှာ vector နဲ့ ဆွဲရပါမယ်။ Ink outline (2.1, round cap) ပါရပါမယ်။ Pastel နဲ့ cream ပဲ သုံးရပါမယ်။ မျက်နှာ တစ်ခုနဲ့ sparkle (ဒါမှမဟုတ် အသဲ) တစ်ခု ပါရပါမယ်။ App နှစ်ခု ပုံမတူရပါ။</li>
     <li><b>N2</b>System glyph: တစ်ရောင်တည်းဖြစ်ပြီး အစွန်းလုံးရပါမယ်။ 24 dp grid ထဲမှာ ဆွဲရပါမယ်။ အဓိက glyph (Wi-Fi၊ battery၊ NX1) တွေမှာပဲ မျက်နှာ ထည့်ပါမယ်။</li>
@@ -349,6 +381,7 @@ a{color:var(--accent)}
     <li><b>N4</b>Wallpaper: NX တောင်ကုန်းပုံ ဖြစ်ရပါမယ်။ Home နဲ့ lock screen နှစ်ခုလုံး theme နဲ့ ကိုက်ညီရပါမယ်။</li>
     <li><b>N5</b>Reach: ပြတဲ့ နေရာတိုင်း (launcher၊ Recents၊ notification၊ Settings၊ chooser၊ splash screen) မှာ NX ဖြစ်မှ "ပြီးပြီ" လို့ သတ်မှတ်ပါတယ်။</li>
     <li><b>N6</b>Store banner: theme pack တိုင်းမှာ 16:10 banner (1080 × 675 WebP) <b>မဖြစ်မနေ</b> ရှိရပါမယ်။ Banner မပါတဲ့ pack ကို built-in pack အဖြစ် မထည့်ရပါ (အသေးစိတ်ကို အပိုင်း 06 မှာ ကြည့်ပါ)။</li>
+    <li><b>N7</b>Pack sound: ဇာတ်ကောင် pack တိုင်းမှာ ကိုယ်ပိုင် ဖုန်းမြည်သံ၊ အသိပေးသံ၊ နှိုးစက်သံ နဲ့ UI အသံ ၅ ခု ရှိရပါမယ်။ Sample မသုံးဘဲ synth နဲ့ပဲ ဖန်တီးရပါမယ်။ အသံကျယ်မှုကို NX အသံတွေနဲ့ တူအောင် ညှိရပါမယ် (အပိုင်း 07)။</li>
   </ul>
 
   <span class="section-no">02</span>
@@ -516,12 +549,32 @@ a{color:var(--accent)}
   <div class="banners">{{BANNER_CARDS}}</div>
 
   <span class="section-no">07</span>
+  <h2>Pack sounds</h2>
+  <p class="col" lang="my">NX Themes 2.5 ကစပြီး pack တစ်ခုကို apply လုပ်ရင် အသံတွေပါ တစ်ခါတည်း ပြောင်းပါတယ်။ ဖုန်းမြည်သံ၊ အသိပေးသံ၊ နှိုးစက်သံ နဲ့ lock၊ unlock၊ အားသွင်း၊ wireless အားသွင်း၊ battery နည်း အသံ ၅ ခု ပြောင်းပါတယ်။ အသံအားလုံးကို <code>make_pack_sounds.py</code> က synth နဲ့ ဖန်တီးထားတာပါ။ Sample နဲ့ တခြားသူ့ သီချင်း မပါပါ။ Pack တစ်ခုချင်းစီမှာ ကိုယ်ပိုင် တူရိယာ နဲ့ scale ရှိပါတယ်။ Colour pack တွေနဲ့ NX pack ကတော့ မူရင်း NX အသံ (NX Hello၊ NX Pop၊ NX Morning) ကို သုံးပါတယ်။</p>
+  <div class="snds">{{SOUND_CARDS}}</div>
+
+  <h3 lang="my">ဘယ်လို ပြောင်းလဲ</h3>
+  <div class="tbl"><table lang="my">
+    <thead><tr><th>အသံ</th><th>ဖိုင်</th><th>ပြောင်းပုံ</th></tr></thead>
+    <tbody>
+      <tr><td>ဖုန်းမြည်သံ၊ အသိပေးသံ၊ နှိုးစက်သံ</td><td><code>/product/media/audio/{ringtones,notifications,alarms}/NXP_&lt;pack&gt;_{ring,notify,alarm}.ogg</code></td><td>MediaStore က index လုပ်ထားတဲ့ item ကို <code>RingtoneManager.setActualDefaultRingtoneUri</code> နဲ့ default အဖြစ် သတ်မှတ်ပါတယ် (<code>WRITE_SETTINGS</code>)။ ချက်ချင်း သက်ရောက်ပါတယ်</td></tr>
+      <tr><td>အားသွင်း၊ wireless အားသွင်း၊ battery နည်း</td><td><code>/product/media/audio/ui/nx/&lt;pack&gt;/*.ogg</code></td><td><code>Settings.Global</code> path (<code>WRITE_SECURE_SETTINGS</code>)။ အသံ ထွက်တိုင်း ပြန်ဖတ်လို့ ချက်ချင်း သက်ရောက်ပါတယ်</td></tr>
+      <tr><td>Lock၊ unlock</td><td><code>/product/media/audio/ui/nx/&lt;pack&gt;/{Lock,Unlock}.ogg</code></td><td><code>Settings.Global</code> path ပါ။ SystemUI က စဖွင့်ချိန်မှာပဲ load လုပ်လို့ ဖုန်းပြန်စမှ ပြောင်းပါမယ်</td></tr>
+    </tbody></table></div>
+  <ul class="lessons col" lang="my">
+    <li><b>Mix and match:</b> Pack စာမျက်နှာမှာ "အသံ" chip ပါပါတယ်။ အသံကိုပဲ ရွေးပြီး apply လုပ်လို့ ရသလို အသံကို ချန်ထားလို့လည်း ရပါတယ်။ Preview pager ရဲ့ နောက်ဆုံး panel မှာ အသံ ၃ ခုကို ဖွင့်နားထောင်လို့ ရပါတယ်။</li>
+    <li><b>Restore:</b> Apply မလုပ်ခင် ဖုန်းမြည်သံ URI တွေနဲ့ UI path တွေကို snapshot ထဲ သိမ်းထားလို့ "Restore previous look" က အသံတွေကိုပါ ပြန်ထားပေးပါတယ်။</li>
+    <li><b>အသံကျယ်မှု:</b> EBU R128 နဲ့ နှစ်ကြိမ် တိုင်းပြီး ညှိပါတယ်။ ဖုန်းမြည်သံ −13၊ အသိပေးသံ −13.5၊ နှိုးစက်သံ −14၊ UI −17 LUFS ဖြစ်ပြီး peak ကို −1 dBTP အောက်မှာ ထားပါတယ်။ NX Hello (−12.5) နဲ့ NX Pop (−13.7) နဲ့ အသံကျယ်မှု တူပါတယ်။</li>
+    <li><b>Image အဟောင်း:</b> Pack ရဲ့ အသံဖိုင်တွေ မပါတဲ့ system image ပေါ်မှာ လက်ရှိ အသံတွေကို မပြောင်းဘဲ ထားပါတယ်။</li>
+  </ul>
+
+  <span class="section-no">08</span>
   <h2 lang="my">Super ထဲကို ဘယ်လို ထည့်ထားလဲ</h2>
   <div class="tbl"><table lang="my">
     <thead><tr><th>Component</th><th>နေရာ</th><th>လုပ်ဆောင်ချက်</th></tr></thead>
     <tbody>
       <tr><td>NXIdentity.apk</td><td><code>/product/overlay</code></td><td>Default wallpaper, icon mask, dream, browser, audio glyph — <b>immutable</b></td></tr>
-      <tr><td>NX Themes 2.1</td><td><code>/system/app</code></td><td>Theme Store (pack ကို တစ်ချက်နှိပ်ရုံနဲ့ ပြောင်းခြင်း၊ banner carousel)၊ theme ဖန်တီး/ပြင်ဆင်ခြင်း၊ NX wallpaper၊ live wallpaper</td></tr>
+      <tr><td>NX Themes 2.5</td><td><code>/system/app</code></td><td>Theme Store (pack ကို တစ်ချက်နှိပ်ရုံနဲ့ ပြောင်းခြင်း၊ banner carousel၊ pack sound)၊ theme ဖန်တီး/ပြင်ဆင်ခြင်း၊ NX wallpaper၊ live wallpaper</td></tr>
       <tr><td>NXIcons-*.apk ×{{RRO_COUNT}}</td><td><code>/product/overlay</code></td><td>App တစ်ခုစီရဲ့ icon (Compass အတွက် နာမည်ပါ)</td></tr>
       <tr><td>NXSettings, NXShade, NXStatusBar 0.3.0</td><td><code>/product/overlay</code></td><td>Settings glyph တွေ၊ Wallpaper row ကို NX Themes ဆီ ညွှန်ခြင်း၊ QS ထောင့်ကွေး၊ Wi-Fi/volume/QS tile/footer glyph တွေ</td></tr>
       <tr><td>NX Home 0.18.3</td><td><code>/product/app</code></td><td>Launcher ထဲက NX icon တွေ</td></tr>
@@ -530,7 +583,7 @@ a{color:var(--accent)}
     </tbody></table></div>
   <div class="callout" lang="my"><b>သင်ခန်းစာ:</b> <code>config.xml</code> ထဲမှာ immutable overlay တွေကို mutable overlay အားလုံးရဲ့ အရှေ့မှာ ထားရပါမယ်။ ဒီ rule ကို ချိုးဖောက်ခဲ့လို့ zygote crash ဖြစ်ပြီး boot loop ဖြစ်ခဲ့ပါတယ်။ အခု build script မှာ ဒီ rule ကို စစ်ပေးတဲ့ <code>check_overlay_order</code> ပါပါတယ်။</div>
 
-  <span class="section-no">08</span>
+  <span class="section-no">09</span>
   <h2 lang="my">နောက်ထပ် လုပ်စရာများ (ပြန်လည်စစ်ဆေးမှု)</h2>
   <div class="tbl"><table lang="my">
     <thead><tr><th>အပိုင်း</th><th>အခြေအနေ</th><th>မှတ်ချက်</th></tr></thead>
@@ -545,11 +598,12 @@ a{color:var(--accent)}
       <tr><td>Gallery3D wallpaper</td><td class="ok">ပြီးပြီ</td><td>Super ထဲက component override နဲ့ ဖျောက်ထားပါတယ်</td></tr>
       <tr><td>Files icon</td><td class="ok">ပြီးပြီ</td><td>DocumentsUI ကို overlayable patch လုပ်ပြီး Files RRO နဲ့ ပြောင်းထားပါတယ်</td></tr>
       <tr><td>Theme Store banner</td><td class="ok">ပြီးပြီ</td><td>Built-in pack {{BANNER_COUNT}} ခုလုံးမှာ banner ရှိပါတယ်။ NX Themes 2.1 ရဲ့ carousel နဲ့ Mine tab ကို ဖုန်းမှာ စစ်ပြီးပါပြီ။ mandalay နဲ့ Bagan ကိုလည်း banner gallery ထဲ ထည့်ထားပါတယ်</td></tr>
+      <tr><td>Pack sounds</td><td class="no">flash ပြီးမှ စစ်ရန်</td><td>Pack ၇ ခုရဲ့ အသံ ၅၆ ခုကို super ထဲ ထည့်ပြီးပါပြီ။ ဖုန်းမှာ ဖုန်းမြည်သံ၊ အသိပေးသံ၊ နှိုးစက်သံ ပြောင်းတာ၊ ဖွင့်နားထောင်တာနဲ့ အသံ chip တစ်ခုတည်း apply လုပ်တာကို စစ်ပြီးပါပြီ (စမ်းသပ်ဖို့ shared storage ထဲ ကူးထားတဲ့ ဖိုင်တွေနဲ့)။ UI အသံ ၅ ခုကိုတော့ flash ပြီးမှ စစ်ရပါမယ်</td></tr>
       <tr><td>Identity</td><td class="ok">ပြီးပြီ</td><td>Settings ထဲက NX1 row မှာ "NX OS 1.2" လို့ ပြပါပြီ</td></tr>
     </tbody></table></div>
 
   <section id="mandalay">
-    <span class="section-no">09</span>
+    <span class="section-no">10</span>
     <h2>mandalay</h2>
     <p class="col" lang="my">မန္တလေးနန်းမြို့ရိုး၊ ကျုံးနဲ့ အဆင့်ဆင့် ပြာသာဒ်အမိုးတွေကို Home အတွက် မနက်ခင်း၊ Lock အတွက် လရောင်နဲ့ ရေးဆွဲထားပါတယ်။ Clock ရဲ့ ကြေးဝါရောင်ထောင့်အဆင်က သစ်ပန်းပုလက်ရာကို ယူထားပြီး Files icon မှာ ပုရပိုက်ရဲ့ အလွှာတွေကို သုံးထားပါတယ်။ <a href="https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/reconstruction-of-mandalay-palace-an-interim-report-on-aspects-of-design/28615271E5A165CF4181154481D95343">နန်းတော်ဗိသုကာ သုတေသန</a> · <a href="https://www.metmuseum.org/art/collection/search/744940">The Met ရှိ ကုန်းဘောင်ခေတ် ပုရပိုက်</a></p>
     <p class="col heritage-palette" lang="my">Soft palette အတွက် အုတ်နီ <code>#8B332B</code>၊ ပန်းချီနဲ့ icon တွေအတွက် ကြေးဝါ <code>#D5AB62</code>၊ ကျုံးစိမ်းပြာ <code>#234147</code> နဲ့ ဆင်စွယ် <code>#F6EDD9</code> ကို သုံးထားပါတယ်။</p>
@@ -569,7 +623,7 @@ a{color:var(--accent)}
   </section>
 
   <section id="bagan">
-    <span class="section-no">10</span>
+    <span class="section-no">11</span>
     <h2>Bagan</h2>
     <p class="col" lang="my">Home wallpaper မှာ ပုဂံမြို့ဟောင်း နန်းတော်တူးဖော်ရာက အုတ်အခြေခံပုံစံနဲ့ ဓမ္မရံကြီးကို မှီငြမ်းထားတဲ့ မနက်ခင်းရှုခင်း ပါပါတယ်။ Lock wallpaper မှာ အာနန္ဒာကို မှီငြမ်းထားတဲ့ ဆည်းဆာရှုခင်းကို သုံးထားပါတယ်။ Clock နဲ့ Files icon ရဲ့ အနားသတ်တွေက ပုဂံအုတ်စီပုံကို ယူထားပါတယ်။ <a href="https://whc.unesco.org/document/166328">ပုဂံ ရှေးဟောင်းသုတေသန တင်သွင်းစာတမ်း</a></p>
     <p class="col heritage-palette" lang="my">Soft palette အတွက် အုတ်နီ <code>#A64C34</code>၊ နောက်ခံပန်းချီနဲ့ icon တွေအတွက် သဲရွှေ <code>#D7AD63</code>၊ မိုးပြာရင့် <code>#26343C</code> နဲ့ ဆင်စွယ် <code>#F5E8D0</code> ကို သုံးထားပါတယ်။</p>
@@ -589,7 +643,7 @@ a{color:var(--accent)}
   </section>
 
   <footer>
-    <p>Sources: <code>nx_home/lib/nx_icons.dart</code>, <code>work/nx-home-icons/nxicons.py</code>, <code>work/nx-home-icons/build_icon_overlays.py</code>, <code>nx_quickstep/…/NxThemesActivity.kt</code>, <code>work/nx-identity/overlay</code>, <code>work/nx-system/build_nx_system.py</code>, <code>work/nx-home-icons/NX-ICON-COVERAGE.md</code>, <code>work/nx-theme-pro/make_banners.py</code>, <code>nx_themes/…/StoreArt.kt</code>. Generated by <code>work/nx-theme-pro/build_whitepaper.py</code>.</p>
+    <p>Sources: <code>nx_home/lib/nx_icons.dart</code>, <code>work/nx-home-icons/nxicons.py</code>, <code>work/nx-home-icons/build_icon_overlays.py</code>, <code>nx_quickstep/…/NxThemesActivity.kt</code>, <code>work/nx-identity/overlay</code>, <code>work/nx-system/build_nx_system.py</code>, <code>work/nx-home-icons/NX-ICON-COVERAGE.md</code>, <code>work/nx-theme-pro/make_banners.py</code>, <code>work/nx-sounds/make_pack_sounds.py</code>, <code>nx_themes/…/SoundPacks.kt</code>, <code>nx_themes/…/StoreArt.kt</code>. Generated by <code>work/nx-theme-pro/build_whitepaper.py</code>.</p>
   </footer>
 </main>
 

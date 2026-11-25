@@ -76,6 +76,8 @@ PACKS = {
     "erosensi": ("dev.nx1.overlay.iconpack.erosensi", "NXErosensi", "erosensi_", "#FFFFF3EC", False),
     "rouge": ("dev.nx1.overlay.iconpack.rouge", "NXRouge", "rouge_", "#FFF4E8F1", False),
     "panda": ("dev.nx1.overlay.iconpack.panda", "NXPanda", "panda_", "#FFFFF5DF", False),
+    "mandalay": ("dev.nx1.overlay.iconpack.mandalay", "NXMandalay", "mandalay_", "#FFF6EDD9", False),
+    "bagan": ("dev.nx1.overlay.iconpack.bagan", "NXBagan", "bagan_", "#FFF5E8D0", False),
 }
 
 # Hidden by default on NX OS, but these packages still surface in Settings and choosers.
@@ -94,7 +96,7 @@ def run(*cmd):
 
 def build(name, target, base_kind, resources, pack="nx"):
     prefix, apk_prefix, kind_prefix, paper, _on = PACKS[pack]
-    if pack in ("naruto", "erosensi", "rouge", "panda"):
+    if pack in ("naruto", "erosensi", "rouge", "panda", "mandalay", "bagan"):
         base_kind = HIDDEN_APP_KINDS.get(name, base_kind)
     kind = kind_prefix + base_kind
     work = os.path.join(OUT, f"tmp-{pack}-{name}")

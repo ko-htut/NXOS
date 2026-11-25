@@ -23,6 +23,7 @@ data class NxThemeSpec(
     val builtIn: Boolean = false,
     val iconPack: String = IconPacks.KEEP,  // icon pack to switch to with this theme (or keep the current one)
     val font: String = FontStyles.KEEP,     // system font style (FontStyles) or keep the current one
+    val sounds: String = SoundPacks.KEEP,   // ringtone, notification, alarm and UI sounds (SoundPacks) or keep
 ) {
     /** Light pastel tone used for cards and the wallpaper sky. */
     val card: Int get() = seed?.let { blend(it, Color.WHITE, .84f) } ?: Color.parseColor("#EEF0EE")
@@ -34,7 +35,7 @@ data class NxThemeSpec(
     fun toJson(): JSONObject = JSONObject().put("v", 1).put("id", id).put("name", name)
         .put("seed", seed?.let { hex(it) } ?: JSONObject.NULL).put("style", style)
         .put("dark", dark ?: JSONObject.NULL).put("wallpaper", wallpaper).put("iconPack", iconPack)
-        .put("font", font)
+        .put("font", font).put("sounds", sounds)
 
     companion object {
         const val STYLE_SOFT = "TONAL_SPOT"
@@ -52,7 +53,10 @@ data class NxThemeSpec(
         const val WP_ROUGE = "rouge"
         const val WP_PANDA = "panda"
         const val WP_NARUTO = "naruto"
-        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_EROSENSI, WP_ROUGE, WP_PANDA, WP_NARUTO, WP_LIVE, WP_KEEP)
+        const val WP_MANDALAY = "mandalay"
+        const val WP_BAGAN = "bagan"
+        val WALLPAPERS = listOf(WP_HILLS, WP_MASCOT, WP_MOWMOW, WP_EROSENSI, WP_ROUGE, WP_PANDA, WP_NARUTO,
+            WP_MANDALAY, WP_BAGAN, WP_LIVE, WP_KEEP)
 
         fun fromJson(o: JSONObject, builtIn: Boolean = false) = NxThemeSpec(
             id = o.optString("id").ifEmpty { "custom-" + System.currentTimeMillis() },
@@ -64,6 +68,7 @@ data class NxThemeSpec(
             builtIn = builtIn,
             iconPack = o.optString("iconPack").takeIf { it in IconPacks.ALL } ?: IconPacks.KEEP,
             font = o.optString("font").takeIf { it in FontStyles.ALL } ?: FontStyles.KEEP,
+            sounds = o.optString("sounds").takeIf { it in SoundPacks.ALL } ?: SoundPacks.KEEP,
         )
 
         fun hex(c: Int) = String.format("#%06X", c and 0xFFFFFF)
@@ -86,12 +91,15 @@ object ThemeStore {
     private const val PREFS = "nx_themes"
     private const val KEY_CUSTOM = "custom"
     private const val KEY_APPLIED = "applied"
+    private const val KEY_BAGAN_LOCK_ID = "bagan_lock_wallpaper_id"
     const val MONET_KEY = "theme_customization_overlay_packages"
     const val ACTION_CHANGED = "dev.nx1.themes.CHANGED"
     val HOME_AND_LOCK = WallpaperManager.FLAG_SYSTEM or WallpaperManager.FLAG_LOCK
 
     /** The NX palettes (same seeds as NX OS 1.1/1.2, so the current Monet setting is recognised). */
-    fun builtIns(c: Context) = listOf(
+    fun builtIns(c: Context) = builtInSpecs(c).map { if (it.iconPack == IconPacks.KEEP) it else it.copy(sounds = it.iconPack) }
+
+    private fun builtInSpecs(c: Context) = listOf(
         NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true, iconPack = IconPacks.NX,
             font = FontStyles.DEFAULT),
         // Mow Mow: the peach tabby kitten's caramel, her wallpaper and her icon pack.
@@ -105,6 +113,10 @@ object ThemeStore {
             wallpaper = NxThemeSpec.WP_ROUGE, builtIn = true, iconPack = IconPacks.ROUGE, font = FontStyles.SCRIPT),
         NxThemeSpec("panda", c.getString(R.string.theme_panda), Color.parseColor("#346D59"),
             wallpaper = NxThemeSpec.WP_PANDA, builtIn = true, iconPack = IconPacks.PANDA, font = FontStyles.CLEAN),
+        NxThemeSpec("mandalay", c.getString(R.string.theme_mandalay), Color.parseColor("#8B332B"),
+            wallpaper = NxThemeSpec.WP_MANDALAY, builtIn = true, iconPack = IconPacks.MANDALAY),
+        NxThemeSpec("bagan", c.getString(R.string.theme_bagan), Color.parseColor("#A64C34"),
+            wallpaper = NxThemeSpec.WP_BAGAN, builtIn = true, iconPack = IconPacks.BAGAN),
         NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX),
         NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX),
@@ -163,6 +175,8 @@ object ThemeStore {
         NARUTO(R.drawable.nx_naruto_home, R.drawable.nx_naruto_lock),
         ROUGE(R.drawable.nx_rouge_home, R.drawable.nx_rouge_lock),
         PANDA(R.drawable.nx_panda_home, R.drawable.nx_panda_lock),
+        MANDALAY(R.drawable.nx_mandalay_home, R.drawable.nx_mandalay_lock),
+        BAGAN(R.drawable.nx_bagan_home, R.drawable.nx_bagan_lock),
     }
 
     fun illustratedPair(kind: String): IllustratedPair? = when (kind) {
@@ -170,6 +184,8 @@ object ThemeStore {
         NxThemeSpec.WP_ROUGE -> IllustratedPair.ROUGE
         NxThemeSpec.WP_PANDA -> IllustratedPair.PANDA
         NxThemeSpec.WP_NARUTO -> IllustratedPair.NARUTO
+        NxThemeSpec.WP_MANDALAY -> IllustratedPair.MANDALAY
+        NxThemeSpec.WP_BAGAN -> IllustratedPair.BAGAN
         else -> null
     }
 
@@ -188,6 +204,7 @@ object ThemeStore {
         val localComplete: Boolean,
         val illustratedWallpaper: WallpaperResult?,
         val icons: IconPacks.ApplyResult?,
+        val sounds: SoundPacks.ApplyResult? = null,
     ) {
         fun message(c: Context, name: String): String {
             if (!localComplete) {
@@ -205,7 +222,8 @@ object ThemeStore {
 
     /** Colours (Monet), style, appearance and wallpaper. Wallpaper work runs on the caller's thread. */
     @Synchronized
-    fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true, icons: Boolean = wallpaper): ApplyResult {
+    fun apply(c: Context, spec: NxThemeSpec, wallpaper: Boolean = true, icons: Boolean = wallpaper,
+              sounds: Boolean = wallpaper): ApplyResult {
         val json = monet(c)
         listOf("android.theme.customization.color_source", "android.theme.customization.system_palette",
             "android.theme.customization.accent_color", "android.theme.customization.color_index").forEach { json.remove(it) }
@@ -228,38 +246,41 @@ object ThemeStore {
             Settings.Secure.putString(c.contentResolver, MONET_KEY, json.toString())
         }.getOrDefault(false)
         val appearanceOk = spec.dark?.let { setDark(c, it) } ?: true
-        val illustrated = if (wallpaper) illustratedPair(spec.wallpaper)?.let {
-            applyStaticWallpapers(c, it, HOME_AND_LOCK)
-        } else null
+        val illustrated = if (wallpaper) applyIllustratedTheme(c, spec.wallpaper) else null
         val wallpaperOk = !wallpaper || (illustrated?.complete ?: applyWallpaper(c, spec, spec.wallpaper))
         if (paletteOk) prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
         val iconResult = if (icons && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
+        // An image without the pack's sound files keeps the current sounds.
+        val soundResult = if (sounds && SoundPacks.available(c, spec.sounds)) SoundPacks.apply(c, spec.sounds) else null
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
-        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult)
+        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult, soundResult)
     }
 
     /** Which parts of a pack to apply (the store's mix and match). */
     data class Parts(val colours: Boolean = true, val wallpaper: Boolean = true, val icons: Boolean = true,
-                     val font: Boolean = true)
+                     val font: Boolean = true, val sounds: Boolean = true)
 
     /** Applies the chosen parts of a pack, after saving the current look so it can be restored. */
     fun applyParts(c: Context, pack: NxThemeSpec, parts: Parts): ApplyResult {
-        snapshot(c)
         val now = current(c)
+        val repairingBagan = parts.wallpaper && pack.wallpaper == NxThemeSpec.WP_BAGAN &&
+            now.id == pack.id && !isBaganWallpaperApplied(c)
+        if (!repairingBagan) snapshot(c)
         var spec = pack
         if (!parts.colours) spec = spec.copy(seed = now.seed, style = now.style, dark = null)
         if (!parts.icons) spec = spec.copy(iconPack = IconPacks.KEEP)
         if (!parts.font) spec = spec.copy(font = FontStyles.KEEP)
-        return apply(c, spec, wallpaper = parts.wallpaper, icons = parts.icons)
+        return apply(c, spec, wallpaper = parts.wallpaper, icons = parts.icons, sounds = parts.sounds)
     }
 
     private const val KEY_PREVIOUS = "previous"
 
-    /** The look before the last store apply: Monet settings (colours, style, font), icon pack and theme. */
+    /** The look before the last store apply: Monet settings (colours, style, font), icon pack, sounds and theme. */
     fun snapshot(c: Context) {
         val o = JSONObject().put("monet", Settings.Secure.getString(c.contentResolver, MONET_KEY) ?: "{}")
             .put("iconPack", IconPacks.current(c)).put("themeId", current(c).id).put("at", System.currentTimeMillis())
+            .put("sounds", SoundPacks.snapshot(c))
         prefs(c).edit().putString(KEY_PREVIOUS, o.toString()).apply()
     }
 
@@ -272,13 +293,15 @@ object ThemeStore {
         snapshot(c)  // so Restore can be undone too
         val ok = runCatching { Settings.Secure.putString(c.contentResolver, MONET_KEY, prev.optString("monet")) }.getOrDefault(false)
         prev.optString("iconPack").takeIf { it in IconPacks.ALL }?.let { IconPacks.apply(c, it) }
-        if (theme != null) {
-            applyWallpaper(c, theme, theme.wallpaper)
+        prev.optJSONObject("sounds")?.let { SoundPacks.restore(c, it) }
+        val wallpaperOk = if (theme != null) {
+            val applied = applyWallpaper(c, theme, theme.wallpaper)
             prefs(c).edit().putString(KEY_APPLIED, theme.id).apply()
-        }
+            applied
+        } else true
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
-        return ok
+        return ok && wallpaperOk
     }
 
     /** Font overlays ship in the system image; on an older image the key would point at nothing. */
@@ -297,6 +320,35 @@ object ThemeStore {
             .setNightMode(if (on) UiModeManager.MODE_NIGHT_YES else UiModeManager.MODE_NIGHT_NO)
     }.isSuccess
 
+    private fun applyIllustratedTheme(c: Context, kind: String): WallpaperResult? = when (kind) {
+        NxThemeSpec.WP_BAGAN -> applyBaganWallpapers(c)
+        else -> illustratedPair(kind)?.let { applyStaticWallpapers(c, it, HOME_AND_LOCK) }
+    }
+
+    private fun baganHomeComponent(c: Context) = ComponentName(c, BaganLiveWallpaper::class.java)
+
+    fun isBaganHomeLive(c: Context): Boolean = runCatching {
+        WallpaperManager.getInstance(c).getWallpaperInfo(WallpaperManager.FLAG_SYSTEM)?.component == baganHomeComponent(c)
+    }.getOrDefault(false)
+
+    private fun isBaganLockApplied(c: Context): Boolean {
+        val id = prefs(c).getInt(KEY_BAGAN_LOCK_ID, 0)
+        return id > 0 && runCatching {
+            WallpaperManager.getInstance(c).getWallpaperId(WallpaperManager.FLAG_LOCK) == id
+        }.getOrDefault(false)
+    }
+
+    fun isBaganWallpaperApplied(c: Context) = isBaganHomeLive(c) && isBaganLockApplied(c)
+
+    /** Put a distinct lock image in place before switching just the Home live component. */
+    fun applyBaganWallpapers(c: Context): WallpaperResult {
+        if (!isBaganLockApplied(c)) applyStaticWallpapers(c, IllustratedPair.BAGAN, WallpaperManager.FLAG_LOCK)
+        val home = isBaganHomeLive(c) || setLive(c, baganHomeComponent(c))
+        val lock = isBaganLockApplied(c)
+        return WallpaperResult(HOME_AND_LOCK, (if (home) WallpaperManager.FLAG_SYSTEM else 0) or
+            (if (lock) WallpaperManager.FLAG_LOCK else 0))
+    }
+
     /** Updates and verifies each requested destination independently. */
     fun applyStaticWallpapers(c: Context, art: IllustratedPair, flags: Int): WallpaperResult {
         val wm = WallpaperManager.getInstance(c)
@@ -306,7 +358,11 @@ object ThemeStore {
             if (requested and target == 0) return
             val active = runCatching {
                 val id = c.resources.openRawResource(drawable).use { wm.setStream(it, null, true, target) }
-                id > 0 && wm.getWallpaperId(target) == id
+                val confirmed = id > 0 && wm.getWallpaperId(target) == id
+                if (confirmed && art == IllustratedPair.BAGAN && target == WallpaperManager.FLAG_LOCK) {
+                    prefs(c).edit().putInt(KEY_BAGAN_LOCK_ID, id).apply()
+                }
+                confirmed
             }.getOrDefault(false)
             if (active) applied = applied or target
         }
@@ -317,7 +373,7 @@ object ThemeStore {
 
     /** Home and lock follow the theme's existing gallery art or wallpaper service. */
     fun applyWallpaper(c: Context, spec: NxThemeSpec, kind: String): Boolean = runCatching {
-        illustratedPair(kind)?.let { return applyStaticWallpapers(c, it, HOME_AND_LOCK).complete }
+        applyIllustratedTheme(c, kind)?.let { return it.complete }
         val wm = WallpaperManager.getInstance(c)
         val m = c.resources.displayMetrics
         val w = minOf(m.widthPixels, m.heightPixels)
@@ -326,7 +382,7 @@ object ThemeStore {
             NxThemeSpec.WP_KEEP -> Unit
             NxThemeSpec.WP_LIVE -> {
                 if (!canSetLive(c)) return applyWallpaper(c, spec, NxThemeSpec.WP_HILLS)
-                setLive(c)
+                if (!setLive(c, ComponentName(c, NxLiveWallpaper::class.java))) return false
                 wm.setBitmap(WallpaperArt.render(c, spec, w, h, WallpaperArt.Kind.LOCK_HILLS), null, true,
                     WallpaperManager.FLAG_LOCK)
             }
@@ -351,11 +407,12 @@ object ThemeStore {
     fun liveIntent(c: Context) = android.content.Intent(WallpaperManager.ACTION_CHANGE_LIVE_WALLPAPER)
         .putExtra(WallpaperManager.EXTRA_LIVE_WALLPAPER_COMPONENT, ComponentName(c, NxLiveWallpaper::class.java))
 
-    /** WallpaperManager.setWallpaperComponent is a system API; NX Themes is platform-signed. */
-    fun setLive(c: Context) {
+    /** Android exposes this setter to its platform-signed wallpaper clients. */
+    private fun setLive(c: Context, component: ComponentName): Boolean = runCatching {
+        if (!canSetLive(c)) return false
         val wm = WallpaperManager.getInstance(c)
-        val component = ComponentName(c, NxLiveWallpaper::class.java)
-        wm.javaClass.getMethod("setWallpaperComponentWithFlags", ComponentName::class.java, Int::class.javaPrimitiveType)
+        val changed = wm.javaClass.getMethod("setWallpaperComponentWithFlags", ComponentName::class.java, Int::class.javaPrimitiveType)
             .invoke(wm, component, WallpaperManager.FLAG_SYSTEM)
-    }
+        changed == true && wm.getWallpaperInfo(WallpaperManager.FLAG_SYSTEM)?.component == component
+    }.getOrDefault(false)
 }

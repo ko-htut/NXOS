@@ -4,73 +4,234 @@ import 'package:flutter/material.dart';
 
 const _plum = Color(0xFF2D264C);
 
-/// The erosensi face for the existing NX Clock card.
+enum NxPaperClockStyle { erosensi, mandalay, bagan }
+
+/// Theme-specific paper faces for the existing NX Clock card.
 class NxPaperNoteClock extends StatelessWidget {
   const NxPaperNoteClock({
     super.key,
     required this.time,
     required this.date,
     required this.myanmar,
+    required this.style,
     this.onTap,
   });
 
   final String time;
   final String date;
   final bool myanmar;
+  final NxPaperClockStyle style;
   final VoidCallback? onTap;
 
   @override
-  Widget build(BuildContext context) => Center(
-    child: SizedBox(
-      width: 250,
-      child: CustomPaint(
-        painter: const _PaperNotePainter(),
-        child: Material(
-          color: Colors.transparent,
-          child: InkWell(
-            onTap: onTap,
-            borderRadius: BorderRadius.circular(14),
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(24, 23, 24, 24),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  FittedBox(
-                    fit: BoxFit.scaleDown,
-                    child: Text(
-                      time,
-                      maxLines: 1,
-                      softWrap: false,
-                      style: TextStyle(
-                        color: _plum,
-                        fontFamily: myanmar ? null : 'cursive',
-                        fontSize: myanmar ? 42 : 51,
-                        height: myanmar ? 1.5 : 1.14,
-                        fontStyle: myanmar
-                            ? FontStyle.normal
-                            : FontStyle.italic,
-                        fontWeight: FontWeight.w600,
-                        fontFeatures: const [FontFeature.tabularFigures()],
+  Widget build(BuildContext context) {
+    final (painter, timeInk, dateInk) = switch (style) {
+      NxPaperClockStyle.erosensi => (
+        const _PaperNotePainter(),
+        _plum,
+        const Color(0xFF675369),
+      ),
+      NxPaperClockStyle.mandalay => (
+        const _MandalayPaperPainter(),
+        const Color(0xFF72301F),
+        const Color(0xFF234147),
+      ),
+      NxPaperClockStyle.bagan => (
+        const _BaganPaperPainter(),
+        const Color(0xFF492719),
+        const Color(0xFF64412B),
+      ),
+    };
+    final isNote = style == NxPaperClockStyle.erosensi;
+    return Center(
+      child: SizedBox(
+        width: 250,
+        child: CustomPaint(
+          painter: painter,
+          child: Material(
+            color: Colors.transparent,
+            child: InkWell(
+              onTap: onTap,
+              borderRadius: BorderRadius.circular(14),
+              child: Padding(
+                padding: isNote
+                    ? const EdgeInsets.fromLTRB(24, 23, 24, 24)
+                    : const EdgeInsets.fromLTRB(34, 13, 34, 12),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        time,
+                        maxLines: 1,
+                        softWrap: false,
+                        style: TextStyle(
+                          color: timeInk,
+                          fontFamily: myanmar
+                              ? null
+                              : (isNote ? 'cursive' : 'serif'),
+                          fontSize: myanmar ? 42 : 51,
+                          height: myanmar ? 1.5 : 1.14,
+                          fontStyle: isNote && !myanmar
+                              ? FontStyle.italic
+                              : FontStyle.normal,
+                          fontWeight: FontWeight.w600,
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
                     ),
-                  ),
-                  Text(
-                    date,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(
-                      color: Color(0xFF675369),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w500,
+                    Text(
+                      date,
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        color: dateInk,
+                        fontSize: 12,
+                        fontWeight: FontWeight.w500,
+                      ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
           ),
         ),
       ),
-    ),
-  );
+    );
+  }
+}
+
+class _BaganPaperPainter extends CustomPainter {
+  const _BaganPaperPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paper = (Offset.zero & size).deflate(3);
+    final panel = Path()
+      ..moveTo(paper.left + 11, paper.top)
+      ..lineTo(paper.right - 11, paper.top)
+      ..lineTo(paper.right - 11, paper.top + 4)
+      ..lineTo(paper.right - 5, paper.top + 4)
+      ..lineTo(paper.right - 5, paper.top + 9)
+      ..lineTo(paper.right, paper.top + 9)
+      ..lineTo(paper.right, paper.bottom - 9)
+      ..lineTo(paper.right - 5, paper.bottom - 9)
+      ..lineTo(paper.right - 5, paper.bottom - 4)
+      ..lineTo(paper.right - 11, paper.bottom - 4)
+      ..lineTo(paper.right - 11, paper.bottom)
+      ..lineTo(paper.left + 11, paper.bottom)
+      ..lineTo(paper.left + 11, paper.bottom - 4)
+      ..lineTo(paper.left + 5, paper.bottom - 4)
+      ..lineTo(paper.left + 5, paper.bottom - 9)
+      ..lineTo(paper.left, paper.bottom - 9)
+      ..lineTo(paper.left, paper.top + 9)
+      ..lineTo(paper.left + 5, paper.top + 9)
+      ..lineTo(paper.left + 5, paper.top + 4)
+      ..lineTo(paper.left + 11, paper.top + 4)
+      ..close();
+    final paint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFFCF0DB), Color(0xFFF5E8D0)],
+      ).createShader(paper);
+    canvas.drawShadow(panel, const Color(0x70492719), 2, false);
+    canvas.drawPath(panel, paint);
+    paint
+      ..shader = null
+      ..color = const Color(0xFFB78A5B)
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1;
+    canvas.drawPath(panel, paint);
+
+    // Mirror the same brickwork at each corner, clear of the clock figures.
+    const bricks = [
+      Rect.fromLTWH(12, 0, 8, 5),
+      Rect.fromLTWH(5, 0, 6, 5),
+      Rect.fromLTWH(0, 5.5, 10, 5),
+      Rect.fromLTWH(0, 11, 6, 5),
+      Rect.fromLTWH(0, 16.5, 4, 4),
+    ];
+    paint.style = PaintingStyle.fill;
+    for (final (corner, x, y) in [
+      (paper.topLeft, 1.0, 1.0),
+      (paper.topRight, -1.0, 1.0),
+      (paper.bottomLeft, 1.0, -1.0),
+      (paper.bottomRight, -1.0, -1.0),
+    ]) {
+      canvas.save();
+      canvas.translate(corner.dx + x * 5, corner.dy + y * 4);
+      canvas.scale(x, y);
+      for (var index = 0; index < bricks.length; index++) {
+        canvas.drawRect(
+          bricks[index],
+          paint
+            ..color = index.isEven
+                ? const Color(0xFFA64B2A)
+                : const Color(0xFFC27048),
+        );
+      }
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _BaganPaperPainter oldDelegate) => false;
+}
+
+class _MandalayPaperPainter extends CustomPainter {
+  const _MandalayPaperPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final paper = (Offset.zero & size).deflate(2);
+    final paint = Paint()
+      ..shader = const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: [Color(0xFFFFF7E7), Color(0xFFF6EDD9)],
+      ).createShader(paper);
+    canvas.drawRect(paper, paint);
+    paint
+      ..shader = null
+      ..style = PaintingStyle.stroke
+      ..color = const Color(0xFFB28143)
+      ..strokeWidth = 1;
+    canvas.drawRect(paper, paint);
+    canvas.drawRect(paper.deflate(3), paint..color = const Color(0xFFD5AB62));
+
+    final carving = Path()
+      ..moveTo(1, 24)
+      ..cubicTo(4, 20, 4, 14, 8, 12)
+      ..cubicTo(13, 9, 14, 17, 9, 18)
+      ..quadraticBezierTo(7, 18, 7, 16)
+      ..moveTo(1, 15)
+      ..cubicTo(1, 9, 7, 4, 13, 4)
+      ..cubicTo(17, 4, 19, 8, 16, 10)
+      ..quadraticBezierTo(13, 12, 12, 8)
+      ..moveTo(3, 6)
+      ..cubicTo(8, 0, 13, 1, 19, 2)
+      ..quadraticBezierTo(24, 3, 27, 1)
+      ..moveTo(19, 5)
+      ..quadraticBezierTo(23, 9, 27, 4);
+    paint
+      ..color = const Color(0xFFAD7834)
+      ..strokeWidth = 1.35
+      ..strokeCap = StrokeCap.round
+      ..strokeJoin = StrokeJoin.round;
+    canvas.save();
+    canvas.translate(paper.left + 4, paper.top + 4);
+    canvas.drawPath(carving, paint);
+    canvas.restore();
+    canvas.save();
+    canvas.translate(paper.right - 4, paper.bottom - 4);
+    canvas.rotate(math.pi);
+    canvas.drawPath(carving, paint);
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(covariant _MandalayPaperPainter oldDelegate) => false;
 }
 
 class _PaperNotePainter extends CustomPainter {

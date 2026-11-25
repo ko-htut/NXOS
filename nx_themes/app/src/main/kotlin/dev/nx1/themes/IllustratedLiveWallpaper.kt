@@ -27,10 +27,12 @@ abstract class IllustratedLiveWallpaper : WallpaperService() {
 
     protected abstract val artwork: Int
     protected abstract fun drawEffects(canvas: Canvas, width: Float, height: Float, time: Float)
+    protected open fun effectsEnabled(): Boolean = true
 
     // The active wallpaper and the system preview can each have an engine in this service.
     private val backdrop by lazy { IllustratedWallpaperArt.load(this, artwork) }
     private val colors by lazy { WallpaperColors.fromBitmap(backdrop) }
+    protected val artworkAspectRatio: Float get() = backdrop.width.toFloat() / backdrop.height
 
     override fun onCreateEngine(): Engine = ArtworkEngine()
 
@@ -45,7 +47,9 @@ abstract class IllustratedLiveWallpaper : WallpaperService() {
         private val frame = object : Runnable {
             override fun run() {
                 if (!showing || !surfaceReady) return
-                drawFrame(surfaceHolder)
+                val animate = effectsEnabled()
+                drawFrame(surfaceHolder, animate)
+                if (!animate) return
                 val recentlyShown = SystemClock.uptimeMillis() - shownAt < QUICK_WINDOW_MS
                 handler.postDelayed(this, if (recentlyShown) QUICK_FRAME_MS else IDLE_FRAME_MS)
             }
@@ -87,7 +91,7 @@ abstract class IllustratedLiveWallpaper : WallpaperService() {
             if (showing && surfaceReady) handler.post(frame)
         }
 
-        private fun drawFrame(holder: SurfaceHolder) {
+        private fun drawFrame(holder: SurfaceHolder, animate: Boolean = effectsEnabled()) {
             if (!holder.surface.isValid) return
             val canvas = runCatching { holder.lockHardwareCanvas() }.getOrNull() ?: return
             try {
@@ -95,7 +99,7 @@ abstract class IllustratedLiveWallpaper : WallpaperService() {
                 val height = canvas.height.toFloat()
                 val seconds = (SystemClock.uptimeMillis() - createdAt) / 1000f
                 IllustratedWallpaperArt.draw(canvas, backdrop, width, height, backdropPaint)
-                drawEffects(canvas, width, height, seconds)
+                if (animate) drawEffects(canvas, width, height, seconds)
             } finally {
                 // System preview can replace the surface between locking and posting.
                 runCatching { holder.unlockCanvasAndPost(canvas) }

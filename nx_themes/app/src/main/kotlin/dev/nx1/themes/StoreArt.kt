@@ -112,9 +112,14 @@ class PackThumb(context: Context, private val spec: NxThemeSpec, private val inU
  * A wide banner (16:10): the pack's store banner (or its art cropped to fill), a scrim, and the pack name in its own
  * font with what it holds, drawn in the banner's text area (left, bottom).
  */
-class PackBanner(context: Context, private val spec: NxThemeSpec, private val subtitle: String) : View(context) {
+class PackBanner(context: Context, private val spec: NxThemeSpec, private val subtitle: String,
+                 private val showText: Boolean = true) : View(context) {
     private val d = resources.displayMetrics.density
     private val p = Paint(Paint.ANTI_ALIAS_FLAG)
+
+    /** Ellipsizes text to the banner's text area (left 55%, outside the icon pill). */
+    private fun fit(text: String, width: Float): String =
+        android.text.TextUtils.ellipsize(text, android.text.TextPaint(p), width - 20 * d, android.text.TextUtils.TruncateAt.END).toString()
 
     override fun onMeasure(w: Int, h: Int) {
         val width = MeasureSpec.getSize(w)
@@ -122,7 +127,7 @@ class PackBanner(context: Context, private val spec: NxThemeSpec, private val su
     }
 
     override fun onDraw(cv: Canvas) {
-        val w = width.toFloat(); val h = height.toFloat(); val r = 26 * d
+        val w = width.toFloat(); val h = height.toFloat(); val r = (if (showText) 26 else 14) * d
         cv.save()
         cv.clipPath(Path().apply { addRoundRect(RectF(0f, 0f, w, h), r, r, Path.Direction.CW) })
         val banner = StoreArt.banner(context, spec)
@@ -140,15 +145,17 @@ class PackBanner(context: Context, private val spec: NxThemeSpec, private val su
             StoreArt.drawWallpaper(context, cv, spec, w, artH)
             cv.restore()
         }
+        if (!showText) { cv.restore(); return }  // a small thumbnail: the art alone
         p.shader = LinearGradient(0f, h * .38f, 0f, h, Color.TRANSPARENT, Color.argb(190, 0, 0, 0), Shader.TileMode.CLAMP)
         cv.drawRect(0f, 0f, w, h, p)
         p.shader = null
         p.color = Color.WHITE
         p.typeface = FontStyles.headline(StoreArt.headlineStyle(spec)); p.textSize = 28 * d
-        cv.drawText(spec.name, 20 * d, h - 40 * d, p)
+        val textW = w * .55f
+        cv.drawText(fit(spec.name, textW), 20 * d, h - 40 * d, p)
         p.typeface = FontStyles.body(StoreArt.headlineStyle(spec)); p.textSize = 13 * d
         p.color = Color.argb(225, 255, 255, 255)
-        cv.drawText(subtitle, 20 * d, h - 18 * d, p)
+        cv.drawText(fit(subtitle, textW), 20 * d, h - 18 * d, p)
         cv.restore()
     }
 }

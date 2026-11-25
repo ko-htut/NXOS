@@ -30,8 +30,15 @@ class WallpaperActivity : NxPage() {
     private data class WallpaperImage(val drawable: Int, val title: Int)
 
     override fun render() {
-        header(getString(R.string.wallpapers_title), getString(R.string.wallpapers_page_summary))
+        header(getString(R.string.wallpapers_title))
 
+        illustratedSection(R.string.theme_bagan, ThemeStore.IllustratedPair.BAGAN,
+            R.string.target_home, R.string.target_lock,
+            livePreviewRow(R.string.bagan_live_name, R.string.bagan_live_description) {
+                BaganLiveWallpaper.previewIntent(this)
+            })
+        illustratedSection(R.string.theme_mandalay, ThemeStore.IllustratedPair.MANDALAY,
+            R.string.target_home, R.string.target_lock)
         illustratedSection(R.string.theme_panda, ThemeStore.IllustratedPair.PANDA,
             R.string.target_home, R.string.target_lock,
             livePreviewRow(R.string.panda_live_name, R.string.panda_live_description) {
@@ -54,7 +61,7 @@ class WallpaperActivity : NxPage() {
             })
 
         section(getString(R.string.section_live))
-        list.addView(card(row(getString(R.string.live_title), getString(R.string.live_summary)) {
+        list.addView(card(row(getString(R.string.live_title), null) {
             if (!ThemeStore.canSetLive(this)) startActivity(ThemeStore.liveIntent(this)) else work(getString(R.string.live_done)) { ThemeStore.applyWallpaper(this, ThemeStore.current(this), NxThemeSpec.WP_LIVE) }
         }))
 
@@ -111,7 +118,7 @@ class WallpaperActivity : NxPage() {
     }
 
     private fun livePreviewRow(title: Int, description: Int, preview: () -> Intent) =
-        row(getString(title), getString(description)) {
+        row(getString(title), null) {
             runCatching { startActivity(preview()) }.onFailure {
                 Toast.makeText(this, R.string.live_preview_unavailable, Toast.LENGTH_SHORT).show()
             }
