@@ -64,3 +64,6 @@ __pycache__/
 /work/nx-identity/*-after.png
 !/work/nx-shade/theme-before.json
 /work/nx-shade/*.png
+
+# --- Side project kept out of this repository (unrelated to NX OS) ---------------------
+/work/gta3-port/
