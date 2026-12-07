@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Clock icon: a cream alarm clock on sky with the NX face, in NX ink lines. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFC6E1EF" android:pathData="M0,0 h108 v108 h-108 Z" />
+    <path android:fillColor="#FFF1CAD8" android:strokeColor="#FF35594D" android:strokeWidth="2.6" android:strokeLineJoin="round" android:pathData="M30,38 a9,9 0 0 1 13,-12 Z M78,38 a9,9 0 0 0 -13,-12 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M40,78 l-5,6 M68,78 l5,6" />
+    <path android:fillColor="#FFFFFCF1" android:strokeColor="#FF35594D" android:strokeWidth="3.2" android:pathData="M30,56 a24,24 0 1 0 48,0 a24,24 0 1 0 -48,0 Z" />
+    <path android:fillColor="#FF35594D" android:pathData="M45.2,55 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z M59.2,55 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M51.5,60 q2.5,2.2 5,0" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF216B48" android:strokeWidth="2.6" android:strokeLineCap="round" android:pathData="M54,38 v8 M54,38 l7,-3" />
+    <path android:fillColor="#FFF1CAD8" android:pathData="M41.5,61 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 Z M63.3,61 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 Z" />
+</vector>

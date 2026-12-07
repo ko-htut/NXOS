@@ -1,0 +1,267 @@
+NX THEME PRO — RESEARCH
+2026-11-25  ·  Asia/Bangkok
+Scope  ·  NX1 / NX OS 1.2 / Android 17 CP3A.260905.010
+Source snapshot  ·  ca292116 (Mow Mow cat-object redesign)
+
+၁။ အဓိကရလဒ်
+
+NX Theme Pro က NX Themes app၊ NX Home painter၊ Android Monet၊ wallpaper
+service နဲ့ system resource overlays ကို ချိတ်ထားတဲ့ personalization
+စနစ်ဖြစ်ပါတယ်။ အခုအဆင့်မှာ NX Pastel နဲ့ Mow Mow ကို ဖုန်းပေါ်က
+မျက်နှာပြင်တွေမှာ တစ်ပြိုင်နက် တူအောင်ပြောင်းပြီး အခြေအနေကို မှန်မှန်ကန်ကန်
+ပြနိုင်ရေးကို ဦးစားပေးသင့်ပါတယ်။ ထပ်စမ်းမယ့် icon shape၊ Mono/themed
+pack နဲ့ per-app icon editor တို့အတွက် စမ်းသပ်ချက်တွေလည်း အောက်မှာ ပါပါတယ်။
+
+အရေးကြီးဆုံးတွေ့ရှိချက်တွေ
+
+• Icon pack apply မှာ requested pack ကို အရင်သိမ်းပါတယ်။ Target app
+  တစ်ခုရဲ့ overlay ပျက်ရင်တောင် Home က pack အသစ်ကို ဖတ်ပြီး UI မှာ
+  success ပြနိုင်ပါတယ်။ ဒီလိုဆို Home၊ Recents နဲ့ Settings ကြား icon
+  မတူတော့နိုင်ပါတယ်။
+• Mow Mow selected control ရဲ့ အဖြူစာသား contrast က 3.10:1 ဖြစ်ပါတယ်။
+  လက်ရှိ 13.5sp label အတွက် 4.5:1 ကို acceptance threshold ထားသင့်ပါတယ်။
+• Latest local image မှာ NX နှင့် Mow Mow RRO ၂၅ ခုပြည့်စီ ပါပါတယ်။
+  အရင် 2026-11-25 phone audit မှာ Themes 1.1 နဲ့ Home 0.18.4 data
+  updates ကို တွေ့ခဲ့ပြီး full Mow Mow system RRO set E2E proof ကျန်နေပါတယ်။
+• Mow Mow cat-object redesign မှာ နား၊ မျက်နှာနဲ့ အမြီးကို app icon
+  အရာဝတ္ထုနဲ့ ပေါင်းထားပါတယ်။ Home 0.18.5၊ Themes 1.2 နဲ့ system icon
+  artwork ထဲမှာ ဒီပုံစံ ပါလာပါတယ်။ ရှေ့ 0.18.4 က ကလေးကြောင် ခေါင်းပြူတဲ့
+  ပုံစံကို သုံးပါတယ်။ နောက်ဆုံးပုံစံက မျက်နှာပြင်တိုင်းမှာ ညီမညီ စစ်ဖို့ ကျန်ပါတယ်။
+
+၂။ လက်ရှိ feature နှင့် evidence
+
+အရောင်နှင့် appearance
+  NX Themes 1.2 မှာ NX Green၊ Mow Mow၊ Mint၊ Lavender၊ Peach၊ Pink၊
+  Sky၊ Butter နဲ့ wallpaper-derived preset ပါတယ်။ ကိုယ်ပိုင် palette
+  အတွက် swatches၊ HSV sliders၊ hex field နဲ့ Soft (TONAL_SPOT)၊ Vivid
+  (VIBRANT)၊ Playful (EXPRESSIVE)၊ Calm (SPRITZ) ရှိပါတယ်။ Save/duplicate/
+  delete လုပ်နိုင်ပြီး NXTHEME1: code နဲ့ theme settings ကို မျှဝေနိုင်ပါတယ်။
+  Local evidence — ThemeStore.kt:16–60, 85–120 and EditorActivity.kt:181–224
+  Sources — https://source.android.com/docs/core/display/dynamic-color/
+            https://source.android.com/docs/core/display/material
+
+Icon packs နှင့် သက်ရောက်မှု
+  NX Home 0.18.5 က read-only content provider ရဲ့ iconPack state ကို
+  ကြည့်ပြီး Flutter painter နဲ့ သီးသန့်ဆွဲပါတယ်။ Unknown apps အတွက်
+  stable generic colours/shapes အသုံးပြုပါတယ်။ Android system မျက်နှာပြင်တွေ
+  က compatible target APK resources ကို အစားထိုးတဲ့ RRO မှာ မှီခိုပါတယ်။
+  Latest receipt နှင့် config တွင် declared target ၂၅ ခု × pack ၂ ခု
+  ရှိပြီး NX enabled၊ Mow Mow disabled က fresh image default ဖြစ်ပါတယ်။
+  Files က DocumentsUI ရဲ့ DocumentsUICustomization overlayable mapping
+  ကို သုံးပါတယ်။ Target APK၊ resource config နဲ့ idmap ကို တစ်ခုချင်းစစ်မှ
+  Settings/Recents/splash စတဲ့မျက်နှာပြင်က အမှန်တကယ်သက်ရောက်မှု သိရပါတယ်။
+  Local evidence — nx_home/lib/nx_icons.dart:41, IconPacks.kt:25–56,
+  work/nx-home-icons/build_icon_overlays.py:24,
+  work/nx-system/out/receipt.json and out/work/config.xml.
+  Source — https://source.android.com/docs/core/runtime/rros
+
+Wallpaper နှင့် preview
+  Wallpaper Gallery မှာ Default၊ Hills၊ NX mascot၊ Mow Mow
+  ရှိပြီး static wallpaper ကို Home၊ Lock၊ Both ရွေးနိုင်ပါတယ်။ Full theme
+  မှာ Home/Lock အနုပညာကို သီးခြားထုတ်ပါတယ်။ NX live wallpaper က surface
+  မြင်နေချိန် ပထမ ၅ စက္ကန့် 66 ms ခန့် တစ်ကြိမ်၊ နောက်ပိုင်း 1 Hz
+  redraw လုပ်ပြီး မမြင်တော့ရင် callback ရပ်ပါတယ်။ အဲဒီနှုန်းတွေက code
+  အရ ဖြစ်ပြီး battery/frame-time တိုင်းတာချက် လိုသေးပါတယ်။ Engine က
+  wallpaper offsets ကို လက်ခံပါတယ်။ NX Home page swipe မှ offsets
+  ပို့တဲ့ integration နဲ့ တကယ် parallax ဖြစ်မှုကို အတည်ပြုဖို့ ကျန်ပါတယ်။
+  Keep/Live wallpaper နဲ့ palette style က preview ထဲမှာ အနီးစပ်ဆုံး
+  ပုံစံသာ ဖြစ်ပါတယ်။ အတိအကျ မြင်ရမယ့် preview scope ကို UI မှာ ဖော်ပြသင့်ပါတယ်။
+  Local evidence — WallpaperActivity.kt:72–108, ThemeStore.kt:176–216,
+  NxLiveWallpaper.kt:38–95, NxUi.kt:173–192.
+  Sources — https://developer.android.com/reference/android/app/WallpaperManager
+            https://developer.android.com/privacy-and-security/direct-boot
+
+Latest Mac build နှင့် phone record
+  • Local image receipt ရဲ့ expanded SHA-256 က 546542f71361… ပါ။
+    Themes 1.2၊ Home 0.18.5၊ Quickstep 0.13.3 နှင့် icon overlays ၅၀
+    ပါပါတယ်။ APK သုံးခုရဲ့ manifest versions နဲ့ SHA-256 ကို receipt နဲ့
+    ပြန်တိုက်စစ်ပြီး config default NX ၂၅ enabled / Mow Mow ၂၅ disabled
+    ကို စစ်ထားပါတယ်။
+  • အရင် 2026-11-25 read-only phone audit က Themes 1.1၊ Home 0.18.4၊
+    Quickstep 0.13.2 ကို ပြခဲ့ပါတယ်။ ဖတ်ခဲ့တဲ့ phone system files ထဲမှာ
+    latest Mow Mow Settings overlay နဲ့ baked NX Themes APK path
+    မတွေ့ခဲ့ပါ။ Research မှာ Mac build coverage၊ source logic နဲ့ prior
+    handset observation ကို သက်သေအမျိုးအစားအလိုက် ဖော်ပြထားပါတယ်။
+  • fvm flutter test --no-pub test/nx_icons_test.dart --reporter expanded
+    အောင်ပါတယ် (၅ ခု)။ App mapping၊ canvas paint နဲ့ Mow Mow repaint ကို
+    စမ်းထားပါတယ်။ System idmap၊ Apply နဲ့ reboot ကို NX1 ပေါ်မှာ စစ်ဖို့ ကျန်ပါတယ်။
+  Local evidence — work/nx-system/out/receipt.json:404,
+  nx_home/test/nx_icons_test.dart:33.
+
+၃။ Android platform နှင့် design စည်းကမ်း
+
+• Monet က wallpaper-derived seed သို့မဟုတ် explicit seed ကို tonal
+  palettes အဖြစ် ဖြန့်ပါတယ်။ Accent ရွေးစနစ်နဲ့ icon pack ရွေးစနစ်ကို
+  UI မှာ သီးခြား ထိန်းလို့ရသင့်ပါတယ်။ System colour လိုက်တဲ့ apps၊
+  theme opt-in လုပ်ထားတဲ့ NX surfaces နဲ့ သီးသန့် icon artwork တွေရဲ့
+  အကျိုးသက်ရောက်မှုကို preview မှာ ပြပါ။
+  Source — https://source.android.com/docs/core/display/dynamic-color/
+
+• Adaptive icon အတွက် foreground/background နှစ်လွှာ၊ 108×108dp
+  canvas နဲ့ 66×66dp safe zone ကို သုံးပါ။ Android 13+ themed icons
+  က launcher support လိုပါတယ်။ Android 16 QPR2 က monochrome asset
+  မပါတဲ့ apps အတွက် auto theming ပေးနိုင်ကြောင်း Android docs မှာ
+  ဖော်ပြထားပါတယ်။ NX Home ရဲ့ custom painter မှာ သီးခြား monochrome
+  mapping/fallback အလုပ်လုပ်မှုကို စမ်းရပါမယ်။ Current RRO generator
+  က foreground/background ထုတ်ထားပါတယ်။ Monet-themed/Mono pack က
+  လက်ရှိ experimental scope ဖြစ်ပါတယ်။
+  Sources — https://developer.android.com/develop/ui/compose/system/icon_design_adaptive
+  Local evidence — work/nx-home-icons/nxicons.py:437,
+  work/nx-theme-pro/icon-engine-research.html.
+
+• Runtime RRO switch က mutable overlay၊ ကိုက်ညီတဲ့ targetPackage၊
+  overlayable group/targetName၊ allowed resource နှင့် policy ကို
+  မှီခိုပါတယ်။ Public fabricated-overlay API ရဲ့ self-targeting scope
+  နဲ့ system-wide privileged overlay operations ကို scope အလိုက်
+  စစ်ရပါမယ်။ Per-app uploaded icon ကို system တစ်လျှောက် ချက်ချင်း
+  အစားထိုးပေးမယ်ဆိုတဲ့ feature ကို prototype အနေနဲ့ပဲ သတ်မှတ်ထားပါ။
+  Current framework mask က immutable NXIdentity ထဲမှာ ရှိပါတယ်။
+  Dynamic shape experiment အတွက် optional layer ကို continuity နဲ့
+  cold-boot tests တစ်ပါတည်း စီစဉ်ပါ။ Immutable ordering ကြောင့်
+  NX1 မှာ boot loop ဖြစ်ခဲ့ပြီး build-time order guard ရှိပါတယ်။
+  Sources — https://source.android.com/docs/core/runtime/rros
+            https://source.android.com/docs/core/runtime/rro-troubleshoot
+            https://developer.android.com/reference/android/content/om/OverlayManager
+            https://developer.android.com/reference/android/content/om/FabricatedOverlay
+  Local evidence — work/nx-system/build_nx_system.py:165 and
+  git f5ccea79.
+
+၄။ အခြား theme pickers မှ လေ့လာချက်
+
+Pixel Wallpaper & style
+  Home/Lock preview မျက်နှာပြင်ကို သီးခြား ပြပြီး wallpaper-based/preset/
+  custom colours ရွေးနိုင်ပါတယ်။ Home icon style/shape ရွေးနိုင်တဲ့
+  documentation မှာ All apps ရဲ့ shape coverage ကို သီးခြား ဖော်ပြထားပါတယ်။
+  NX အတွက် ယူသင့်တဲ့ pattern က Home၊ Lock၊ Recents/Settings preview
+  သီးခြားပြပြီး ဘယ်နေရာမှာ သက်ရောက်မလဲဆိုတာ Apply မတိုင်မီ ဖော်ပြခြင်း ပါ။
+  Sources — https://support.google.com/pixelphone/answer/7289143?hl=en-gb
+            https://support.google.com/pixelphone/answer/16520562
+
+Samsung Theme Park / Good Lock
+  Palette နဲ့ dark version ကို ချိန်နိုင်ပါတယ်။ Quick Panel၊ keyboard၊
+  volume နဲ့ icons တို့ကို သီးခြား theme သတ်မှတ်နိုင်တဲ့ module တွေ ရှိပါတယ်။
+  Galaxy Themes က downloadable catalogue သီးခြားဖြစ်ပြီး ဖုန်းနဲ့ software
+  version အလိုက် availability ကွာနိုင်ပါတယ်။ NX မှာ component ရွေးထားတာတွေ
+  ဘယ်လိုအတူတူ အကျိုးသက်ရောက်မလဲဆိုတာ ကြိုပြသင့်ပါတယ်။
+  Sources — https://www.samsung.com/in/support/mobile-devices/explore-good-lock-and-how-its-applications-enhance-your-samsung-device/
+            https://www.samsung.com/us/support/answer/ANS10001905/
+
+Xiaomi Themes
+  Theme အပြည့်အစုံ သို့မဟုတ် Lock/Home/System/Icons တစ်ခုချင်း Apply
+  လုပ်နိုင်ပါတယ်။ Wallpaper ရွေးစနစ်မှာ Home / Lock / Both သီးခြား
+  ရှိပါတယ်။ Catalogue က account/device region အလိုက် ကွာနိုင်ပါတယ်။
+  NX အတွက် local preset နဲ့ selective Apply ကို ရှင်းရှင်းထားပြီး
+  catalogue ကို သီးခြား scope အဖြစ် နောက်မှ ဆုံးဖြတ်သင့်ပါတယ်။
+  Sources — https://www.mi.com/th/support/article/KA-38116/
+            https://www.mi.com/uk/support/article/KA-608592/
+
+၅။ Code review နှင့် အကြံပြုထားတဲ့ release အစဉ်
+
+P0  ·  Apply outcome မှန်ကန်မှု
+  ThemeStore.apply မှာ Settings.Secure.putString ရဲ့ Boolean ကို
+  runCatching.isSuccess နဲ့သာ သတ်မှတ်ပါတယ်။ Dark mode၊ wallpaper
+  နှင့် icon pack outcomes တွေကို အပြီးသတ် status မှာ မပေါင်းပါ။
+  WallpaperManager.setBitmap/setStream က ID 0 ပြန်နိုင်ပြီး
+  setLive reflection return ကိုလည်း စစ်ဖို့လိုပါတယ်။ Home ရေးပြီး
+  Lock ရေးတာ ပျက်ရင် အပိုင်းလိုက် outcome ဖြစ်နိုင်ပါတယ်။
+  Evidence — ThemeStore.kt:145–216 and WallpaperActivity.kt:90–109.
+  Source — https://developer.android.com/reference/android/app/WallpaperManager
+
+  Proposed flow — preview → requested components → preflight →
+  serialize/apply → readback → publish → result/restore. Palette JSON၊
+  effective uiMode နှင့် night policy၊ supported targets ရဲ့ RRO enable
+  state၊ wallpaper IDs/component ကို အမှန်ဖတ်ပြီး သိမ်းပါ။ Available
+  overlay targets ကို ရွေး၊ အားလုံးအတွက် apply/readback ခွဲစစ်၊ backend
+  outcome မှသာ Home provider ကို verified state ပို့ပါ။ Apply job
+  တစ်ကြိမ်သာ run လုပ်ပြီး completion နဲ့ retry ကို တစ်သမတ်တည်း ကိုင်ပါ။
+
+  Outcome တစ်ခုချင်းကို Applied / Kept / Unavailable / Failed အဖြစ်
+  ဖော်ပြပါ။ Overlay group တစ်ခုတည်းအတွက် atomic transaction ရနိုင်မှုက
+  NX1 platform permission နှင့် API ပေါ် မူတည်ပါတယ်။ Wallpaper၊ Monet
+  နှင့် uiMode ကို Android transaction တစ်ခုတည်းနဲ့ ပြောင်းလို့မရတဲ့အတွက်
+  ကိုယ်ပိုင် settings/overlays နှင့် restorable generated assets ကို
+  previous snapshot ဆီ restore ပြန်လုပ်ပြီး အောင်မအောင် စစ်ပါ။ ပြန်ဖတ်ခွင့်
+  မရတဲ့ user wallpaper ကို backup လုပ်ထားတယ်လို့ မယူဆဘဲ Home/Lock
+  overwrite မတိုင်မီ scope ပြပြီး လိုလာရင် မူရင်းပုံ ပြန်ရွေးခွင့် ပေးပါ။
+  Evidence — IconPacks.kt:43–56 and MainActivity.kt:51–60.
+  Sources — https://developer.android.com/reference/android/content/om/OverlayManager
+            https://developer.android.com/reference/android/app/WallpaperManager
+
+P1  ·  Current theme၊ latest artwork နဲ့ preview
+  • NX Home cold-start မှာ _status ကို အရင်တင်ပြီး painter globals ဖြစ်တဲ့
+    nxPalette/nxIconPack ကို နောက် status refresh မှ သတ်မှတ်ပါတယ်။
+    ပထမ frame မှာ current pack အဟောင်းပေါ်နိုင်တဲ့ case တစ်ခုပါ။
+    Initial result နှင့် later refresh ကို တူညီတဲ့ update path မှာ သုံးပါ။
+    Evidence — nx_home/lib/main.dart:364–388.
+  • Theme စာရင်းကို applied snapshot နှင့် သီးခြားထားပါ။ Save/Delete
+    လုပ်တဲ့အခါ ချက်ချင်း applied theme မပြောင်းစေဖို့ resolved values
+    သိမ်းပါ။ Style သီးသန့်ပြောင်းလျှင် အရင် dark setting ထပ်မရေးစေဖို့
+    apply scope ခွဲပါ။ Actual Configuration.uiMode နဲ့ Auto/Custom
+    night policy ကို preview မှာ ခွဲဖော်ပြပါ။
+    Evidence — ThemeStore.kt:101–142, 169–174.
+  • NXTHEME1: import က v field ကို မစစ်ဘဲ {} တောင် defaults ဖြည့်ပြီး
+    သိမ်းနိုင်ပါတယ်။ Version/type/size limits၊ stable custom ID၊ seed,
+    style, wallpaper နှင့် pack enum validation ထည့်ပါ။ Legacy valid
+    codes ဖတ်နိုင်အောင် ထိန်းပြီး import မှာ preview first, explicit Apply
+    ဆိုတဲ့ flow ကို သုံးပါ။ Theme code က settings data ဖြစ်ပါတယ်။
+    Evidence — MainActivity.kt:169–195 and ThemeStore.kt:33–65.
+  • Cat-object artwork ရဲ့ Python adaptive vectors၊ Dart painter/layout
+    နဲ့ theme preview တို့ကို version တစ်ခုတည်းနဲ့ ထုတ်ထားကြောင်း စစ်ပါ။
+    သေးငယ်တဲ့ icon sizes မှာ app အရာဝတ္ထုနှင့် ကြောင် silhouette ကို
+    မှတ်မိလွယ်မှု၊ Settings/Recents/splash မှာ ပုံစံညီမှုကို စစ်ပါ။
+    Evidence — work/nx-home-icons/mowmow.py and
+    nx_home/lib/nx_mowmow_layout.dart, nx_home/lib/nx_icons.dart.
+
+P1  ·  Contrast နှင့် Myanmar UI
+  Source formula ကို sRGB relative luminance နဲ့ တိုင်းတာရာ white 13.5sp
+  selected labels အတွက် NX 6.44:1၊ Lavender 5.45:1၊ Mow Mow 3.10:1၊
+  Mint 3.34:1၊ Peach 3.14:1၊ Pink 4.05:1၊ Sky 3.99:1၊ Butter 3.14:1
+  ရပါတယ်။ ဒီတန်ဖိုးတွေက source colours ကို တွက်ထားတာ ဖြစ်ပါတယ်။
+  Theme artwork ရဲ့ hue ကို ထိန်းရင်း button ရဲ့ on-accent text colour
+  ကို contrast အရ ရွေးပါ။ 40dp equal-width single-line segmented controls
+  ကို 48dp touch target နဲ့ tested Myanmar text scale အတွက် ပြင်နိုင်ပါတယ်။
+  Evidence — ThemeStore.kt:27–31,74 and NxUi.kt:104–120.
+  Sources — https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html
+            https://developer.android.com/guide/topics/ui/accessibility/views/apps-views
+
+P2  ·  Experimental scope
+  Derive-and-preview monochrome icons၊ launcher-only per-app override နှင့်
+  shape ရွေးစနစ်ကို ပထမဆုံး isolated prototype အဖြစ် စစ်ပါ။ System-wide
+  shapes/Monet icon recolour/FRRO အတွက် device and permission coverage
+  သက်သေရပြီးမှ scope ချဲ့ပါ။ QS glyph pack ရွေးခွင့်နဲ့ theme marketplace
+  ကို ရွေးထားသော theme ကို reliably apply/restore လုပ်နိုင်ပြီးမှ ဆုံးဖြတ်ပါ။
+
+၆။ NX1 မှာ အတည်ပြုမယ့် test plan
+
+  Case                         Pass condition
+  NX → Mow Mow → NX             Home, folder/dock, launcher icons, Recents,
+                               Settings and Files show the verified pack.
+                               One matching mutable pack per supported target.
+  Overlay missing or denied    Affected targets and partial result visible.
+                               Provider reports observed state, restore works.
+  Cold launch / switch/reboot  First rendered frame uses saved verified pack.
+                               Persistence verified after app kill and reboot.
+  Palette / dark independence  Style-only preserves night policy. NX Home and
+                               QS show selected palette, with no stale colours.
+  Home / Lock / Both / Keep     Correct targets change; other requested Keep
+                               components remain as selected. Check wallpaper IDs.
+  Live / permission fallback   Preview matches capability, explicit fallback,
+                               live resumes after unlock, no hidden frame loop.
+  Import and save              Valid v1 round-trip. Invalid type/version/length
+                               is rejected. Saving a draft preserves applied state.
+  Colour + localization         4.5:1 normal text, 48dp controls, EN/MY,
+                               100–150% text, TalkBack and long theme names.
+  Image stability               Confirm immutable overlay ordering, build hashes,
+                               clean boot and known return-to-baseline procedure.
+
+နောက်ထပ် ဖတ်ရန်
+  work/nx-theme-pro/out/nx-theme-pro.html — project white paper
+  work/nx-theme-pro/icon-engine-research.html — experiments and prototypes
+  work/nx-home-icons/NX-ICON-COVERAGE.md — surfaces and coverage criteria
+  work/nx-system/out/receipt.json — local build evidence
+
+Research method
+  Reviewed current Kotlin/Dart/Python source, generated overlay configuration,
+  APK checksums and the previously recorded NX1 state. Compared official Android,
+  Pixel, Samsung and Xiaomi documentation, scoped to the documented builds and
+  regions. This entry records research and proposed acceptance criteria.

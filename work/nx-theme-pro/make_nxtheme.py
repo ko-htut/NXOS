@@ -11,6 +11,7 @@ Or give the files yourself:
     python3 -I make_nxtheme.py --id sakura --name Sakura --seed "#C95A7A" --banner b.webp --home h.webp --lock l.webp \
         [--ring r.ogg --notify n.ogg --alarm a.ogg] [--icons nx --ui-sounds mowmow --font soft --clock round]
         [--icons-dir DIR (<kind>.png) | --tint-nx-icons] [--live live.json | --live-preset sea|sakura|night|rain]
+        [--tags anime,dark] [--description "…" --description-my "…"]   (NX Themes 2.15: store search and pack page)
 
 Install on the phone (adb):  adb shell content write --uri content://dev.nx1.themes.packs/import < out/nxtheme/<id>.nxtheme
 Or open the file from Files / the Theme Store's "Add a theme pack file".
@@ -126,10 +127,18 @@ def main():
     ap.add_argument("--live-preset", choices=sorted(LIVE_PRESETS), help="a ready-made live.json")
     ap.add_argument("--version", type=int, default=1)
     ap.add_argument("--author", default="NX")
+    # NX Themes 2.15: store categories and search (anime, myanmar, cute, dark, elegant, colour, or your own words).
+    ap.add_argument("--tags", default="", help="comma-separated tags, e.g. anime,dark (at most 8)")
+    ap.add_argument("--description", help="one or two sentences for the pack page (English)")
+    ap.add_argument("--description-my", help="the same in Burmese")
     a = ap.parse_args()
 
     if not re.fullmatch(r"[a-z0-9_]{2,24}", a.id):
         ap.error("--id: 2-24 of a-z, 0-9, _")
+    tags = [t.strip().lower() for t in a.tags.split(",") if t.strip()]
+    bad = [t for t in tags if not re.fullmatch(r"[a-z0-9_-]{1,24}", t)]
+    if bad or len(tags) > 8:
+        ap.error("--tags: at most 8 tags of a-z, 0-9, _ and -")
     if not re.fullmatch(r"#[0-9A-Fa-f]{6}", a.seed):
         ap.error("--seed: #RRGGBB")
 
@@ -157,6 +166,12 @@ def main():
         "iconPack": a.icons or library, "font": a.font, "clock": a.clock,
         "uiSounds": a.ui_sounds or library, "haptics": a.haptics or a.ui_sounds or library,
     }
+    # Optional fields (NX Themes 2.15); older NX Themes ignore them.
+    if tags:
+        manifest["tags"] = tags
+    if a.description or a.description_my:
+        manifest["description"] = {**({"en": a.description} if a.description else {}),
+                                   **({"my": a.description_my} if a.description_my else {})}
     OUT.mkdir(parents=True, exist_ok=True)
     out = OUT / f"{a.id}.nxtheme"
     with zipfile.ZipFile(out, "w") as z:

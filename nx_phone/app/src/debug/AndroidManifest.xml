@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <!-- Debug builds only (never in the release APK): a fake incoming call through Telecom, no network, for
+             testing the in-call screen from adb (work/nx-core-apps/PLAN.md). -->
+        <service
+            android:name=".TestConnectionService"
+            android:exported="true"
+            android:permission="android.permission.BIND_TELECOM_CONNECTION_SERVICE">
+            <intent-filter>
+                <action android:name="android.telecom.ConnectionService" />
+            </intent-filter>
+        </service>
+        <receiver android:name=".TestCallReceiver" android:exported="true">
+            <intent-filter>
+                <action android:name="dev.nx1.phone.TEST_REGISTER" />
+                <action android:name="dev.nx1.phone.TEST_INCOMING" />
+                <action android:name="dev.nx1.phone.TEST_REMOTE_HANGUP" />
+                <action android:name="dev.nx1.phone.TEST_UNREGISTER" />
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>

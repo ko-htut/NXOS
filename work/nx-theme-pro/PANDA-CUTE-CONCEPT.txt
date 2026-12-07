@@ -1,0 +1,30 @@
+PANDA CUTE — NX1 THEME
+2026-11-25 · NX Theme Pro
+
+Design and implementation
+
+• The Home artwork shows a panda with a bamboo leaf in a mint grove. The
+  Lock artwork shows the panda asleep beside a pond. Both use quiet space
+  above the scene for the clock and NX1 cutout.
+• NX Themes 1.7 offers the Soft bamboo-green #346D59 preset and the paired
+  static art, a Panda icon pack and Panda Cute Live. Live uses the Lock
+  scene with drifting bamboo leaves and fireflies.
+• Both 841 × 1870 WebP files are in
+  nx_themes/app/src/main/res/drawable-nodpi/nx_panda_home.webp and nx_panda_lock.webp.
+• NX Home 0.18.9 uses 22 app designs and six variants for other applications.
+  Shared artwork source · work/nx-home-icons/panda.py
+  Icon sheet · assets/panda-cute-icon-sheet-v1.png
+• Signed app builds and all 59 FVM tests passed. The local system build
+  verified 25 Panda overlays. Its receipt is outputs/panda-cute-v1/receipt.json.
+• Both apps were installed on NX1 with the existing selection retained.
+  Two stable frames in Android's Panda Live preview confirmed motion.
+  Gallery proof · outputs/panda-cute-v1/nx1-panda-cute-gallery.png
+  Live proof · outputs/panda-cute-v1/nx1-panda-cute-live-preview.png
+
+Wallpaper artwork prompts · built-in ImageGen
+
+Home
+Use case: illustration-story. One very tall, full-bleed 9:20 portrait wallpaper for a friendly Android NX1 theme named Panda Cute. Original cute panda cub, plush black and creamy fur, simple rounded ears, two bright round eyes and very small pink cheeks, sitting on smooth moss stones beside a single tender bamboo shoot. The panda is relaxed, holding one bamboo leaf in its front paws, small enough to fit comfortably across center of the LOWER half. Setting: a soft mint bamboo grove in morning light, rounded green leaves, a little pond just visible near the edge and a few light yellow leaves. Palette creamy paper #FFF5DF, bamboo mint #BEE0C6, green ink #346D59, charcoal #273C35 and a tiny blush #F1B9BF. Original cozy hand-painted storybook animation style, confident rounded dark outlines, restraint in detail, airy. Leave the entire TOP 43 percent a quiet light mint-cream sky with soft fog and very faint leaf silhouettes near edges, suitable for Android clock and the centered pill cutout. Keep the area near bottom gentle and uncluttered for apps and dock. Keep meaningful shapes in center 65% width to tolerate 9:20 crop. One edge-to-edge portrait illustration only, no words, no text, no watermark, no phone, no mockup, no clock, no UI, no app icons, no logo, no existing character design.
+
+Lock
+Use case: illustration-story. One very tall edge-to-edge 9:20 Android Lock portrait wallpaper for Panda Cute, companion to a morning mint bamboo grove. At blue hour, an original plush black-and-cream panda cub rests curled up on a rounded moss bank between a few elegant bamboo stems; little blush cheeks, paws visible, face peaceful. Show the panda low at y~75%, with a medium-small warm moon and a few tiny muted jade fireflies in the middle distance at y~56%, and a soft pond reflection with a few falling bamboo leaves near the lower edge. Deep forest teal #172E2A, quiet dark jade #245049, muted bamboo green #BEE0C6, creamy fur and very restrained warm yellow firefly dots. Sparse natural storybook anime illustration, soft hand-painted textures without visual clutter, bold rounded silhouette and elegant grouping. Keep TOP 44% a clean, even midnight-jade sky almost free of detail for a bright white time/date and the NX1 camera cutout. Keep the main scene within centered 65% of the image width for crop. No stars or bright objects in the top 44%. Original cozy companion to the daytime art. No phone frame, cutout, text or numbers, UI, logos, watermark or existing characters.

@@ -1,0 +1,75 @@
+LUFFY THEME FOR NX1
+Concept 2026-11-25 · NX Theme Pro
+
+Scope
+
+A personal fan theme pack for the NX1 (not for distribution), built from the
+recurring motifs of One Piece and Monkey D. Luffy: the straw hat, the open sea,
+a small pirate ship flying a straw-hat jolly roger, gulls, sunshine and the red
+of Luffy's vest. The pack art uses motifs only. It does not trace or copy
+official character art, and no logos or series lettering appear in the UI.
+
+Pack id · luffy        Display name · Luffy
+Seed · straw-hat red #C8362C (Monet Vibrant)
+Palette · vest red #C8362C, straw gold #E9B949, ocean #1F6FA3, deep sea #14263F,
+          sand cream #FFF3DA, sky #9AD6F0, band red #B3261E
+Font · Soft            Lock clock · Chubby (bold, round)
+Sounds · "Grand Line": accordion-like squeeze box, ship bell and handclaps in
+         G major (a sea shanty feel; synthesized, no borrowed melodies)
+
+Wallpapers (841 × 1870, WebP, drawable-nodpi)
+
+Home · nx_luffy_home.webp — "Straw hat at sea"
+  Bright midday. Top 30% is a quiet clear sky for widgets. Big soft cumulus
+  clouds, a deep-blue horizon with a small three-sail ship flying a black flag
+  with a white skull wearing a straw hat. Gulls. In the lower third, the straw
+  hat (gold weave, red band) rests on a wooden ship railing / deck in the
+  foreground, with sea sparkle behind it. Room above the dock for icons.
+
+Lock · nx_luffy_lock.webp — "Night watch"
+  Deep sea-blue night. Upper half is a clean starry sky for the clock. A low
+  warm moon on the horizon, the ship silhouette with a lantern glow, gentle
+  moonlit waves, and the straw-hat silhouette at the bottom edge.
+
+Live · LuffyLiveWallpaper draws the home art with sea sparkles drifting on the
+water and two gulls gliding slowly across the sky.
+
+Icons · clear app silhouettes with ink outlines and small pack motifs:
+  phone (red handset with a straw-band stripe), messages (cream bubble with a
+  small straw-hat badge), camera (red body, ocean lens), files (treasure map
+  folder with an X), clock (ship's wheel dial), settings (gold gear with a
+  red band), mascot (straw hat), recents (wanted-poster-style cards, blank).
+
+Store banner · nx_banner_luffy.webp, cropped from the home art (make_banners.py).
+
+In this session the wallpapers are drawn in code (work/nx-theme-pro/make_luffy_art.py,
+SVG rendered with Quick Look). To replace them with painted ImageGen art,
+generate the two images below at 841 × 1870, save them as PNG, and run
+    python3 -I work/nx-theme-pro/make_luffy_art.py --from home.png lock.png
+which encodes them as the same WebP files; then rerun make_banners.py luffy.
+
+
+ImageGen prompt · Home (841 × 1870, portrait 9:20)
+
+Use case: phone wallpaper. Original fan illustration for a personal Android
+theme named "Luffy", inspired by the One Piece anime. Warm cel-shaded anime
+style with clean ink lines and soft gouache light. Bright midday on the open
+sea. The top 30 percent is a quiet clear cyan sky with no objects (room for a
+clock widget). Large soft white cumulus clouds in the middle of the sky. On the
+horizon, a small cheerful wooden pirate ship with three white sails and a black
+flag showing a white skull wearing a straw hat. A few gulls. In the lower third,
+foreground: a straw hat with a woven golden texture and a red band resting on a
+weathered wooden ship railing, sun glints on the sea behind it. Keep the bottom
+12 percent simple (dark wood) for the app dock. No people, no text, no logos,
+no watermark. Palette: vest red #C8362C, straw gold #E9B949, ocean #1F6FA3,
+sky #9AD6F0, sand cream #FFF3DA.
+
+ImageGen prompt · Lock (841 × 1870, portrait 9:20)
+
+Use case: lock screen wallpaper. Same style and world as the Home painting.
+Night at sea, deep blue #14263F sky with scattered stars; the upper half is
+clean and dark (room for a large clock). A low warm golden moon just above the
+horizon, its reflection on gentle waves. The same small pirate ship as a
+silhouette with one warm lantern glow, its straw-hat skull flag just readable.
+At the bottom, the straw hat seen as a dark silhouette with a red band rim
+light. Calm, adventurous, quiet. No people, no text, no logos, no watermark.

@@ -1,12 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings home icon tiles (S1), following the theme pack since S11: each NX group takes one Monet palette of the
+     pack's colour (accent1 primary, accent2 secondary, accent3 tertiary), tone 90 tile with tone 30 glyph, like the
+     stock tiles' m3 tone 90/30. The names keep the NX pastel each group had before. values-night: tone 80 tiles. -->
 <resources>
-    <color name="nx_mint_bg">#FFDCEFE4</color>
-    <color name="nx_mint_fg">#FF216B48</color>
-    <color name="nx_lavender_bg">#FFE8E2F7</color>
-    <color name="nx_lavender_fg">#FF5A4A8C</color>
-    <color name="nx_butter_bg">#FFF7EDC6</color>
-    <color name="nx_butter_fg">#FF6B5712</color>
-    <color name="nx_pink_bg">#FFF7DEE8</color>
-    <color name="nx_pink_fg">#FF8A3157</color>
-    <color name="nx_sky_bg">#FFDDEBF4</color>
-    <color name="nx_sky_fg">#FF2D5C77</color>
+    <!-- Network, Connected devices -->
+    <color name="nx_mint_bg">@android:color/system_accent1_100</color>
+    <color name="nx_mint_fg">@android:color/system_accent1_700</color>
+    <!-- Display, Wallpaper, Sound, Notifications, Modes, Hub -->
+    <color name="nx_lavender_bg">@android:color/system_accent3_100</color>
+    <color name="nx_lavender_fg">@android:color/system_accent3_700</color>
+    <!-- Apps, Battery, Storage -->
+    <color name="nx_butter_bg">@android:color/system_accent2_100</color>
+    <color name="nx_butter_fg">@android:color/system_accent2_700</color>
+    <!-- Security & privacy, Location, Safety, Supervision -->
+    <color name="nx_pink_bg">@android:color/system_accent1_100</color>
+    <color name="nx_pink_fg">@android:color/system_accent1_700</color>
+    <!-- System, Accessibility, Accounts, About, Help (and the Accessibility page tiles, S10) -->
+    <color name="nx_sky_bg">@android:color/system_accent3_100</color>
+    <color name="nx_sky_fg">@android:color/system_accent3_700</color>
 </resources>

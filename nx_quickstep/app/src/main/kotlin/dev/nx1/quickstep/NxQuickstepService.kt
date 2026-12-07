@@ -31,17 +31,21 @@ class NxQuickstepService : Service() {
         NxGestures.start(this)
         // SystemUI only binds the active recents provider, and that provider owns the navigation bar.
         NavBar.attach(this)
+        // NX Island (prototype): the pill at the camera notch.
+        NxIsland.attach(this)
         return proxy
     }
 
     override fun onUnbind(intent: Intent?): Boolean {
         Log.i(TAG, "SystemUI unbound")
         NavBar.detach()
+        NxIsland.detach()
         return false
     }
 
     override fun onDestroy() {
         NavBar.detach()
+        NxIsland.detach()
         super.onDestroy()
     }
 

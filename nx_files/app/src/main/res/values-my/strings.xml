@@ -1,0 +1,64 @@
+<resources>
+    <string name="app_name">ဖိုင်များ</string>
+    <string name="internal_storage">ဖုန်း သိုလှောင်ခန်း</string>
+    <string name="search">ရှာမယ်</string>
+    <string name="search_files">ဖိုင် ရှာမယ်</string>
+    <string name="search_hint">ဖိုင်အမည် ရိုက်ပါ</string>
+    <string name="no_results">ဖိုင် မတွေ့ပါ</string>
+    <string name="cancel">မလုပ်တော့ပါ</string>
+    <string name="ok">OK</string>
+    <string name="back">နောက်သို့</string>
+    <string name="more">နောက်ထပ်</string>
+    <string name="n_selected">%1$d ခု ရွေးထား</string>
+    <string name="select_all">အားလုံး ရွေး</string>
+    <string name="new_folder">folder အသစ်</string>
+    <string name="new_folder_name">folder အသစ်</string>
+    <string name="sort_by">စီပုံ</string>
+    <string name="sort_name">အမည်</string>
+    <string name="sort_date">အသစ်ဆုံး</string>
+    <string name="sort_size">အကြီးဆုံး</string>
+    <string name="show_hidden">ဖျောက်ထားတဲ့ ဖိုင် ပြ</string>
+    <string name="access_title">ဖိုင်တွေကို ဖွင့်ခွင့် ပေးပါ</string>
+    <string name="access_body">ဖုန်းထဲက ဖိုင်တွေကို ပြဖို့၊ ဖွင့်ဖို့၊ စီဖို့ NX Files ကို All files access ပေးရပါမယ်။ နောက် screen မှာ Files အတွက် ဖွင့်ပေးပါ။</string>
+    <string name="access_button">Setting ဖွင့်မယ်</string>
+    <string name="cat_images">ပုံ</string>
+    <string name="cat_videos">ဗီဒီယို</string>
+    <string name="cat_audio">အသံ</string>
+    <string name="cat_documents">စာရွက်</string>
+    <string name="cat_downloads">ဒေါင်းလုဒ်</string>
+    <string name="cat_apps">App (APK)</string>
+    <string name="categories">အမျိုးအစား</string>
+    <string name="recent">မကြာသေးခင်က</string>
+    <string name="no_recent">ရက် ၃၀ အတွင်း ပြောင်းထားတဲ့ ဖိုင် မရှိပါ</string>
+    <string name="space_line">%2$s အနက် %1$s သုံးထား · %3$d%%</string>
+    <string name="loading">ဖွင့်နေပါတယ်…</string>
+    <string name="empty_folder">ဒီ folder ထဲမှာ ဘာမှ မရှိပါ</string>
+    <string name="share">မျှဝေ</string>
+    <string name="copy">ကူး</string>
+    <string name="move">ရွှေ့</string>
+    <string name="rename">အမည်ပြောင်း</string>
+    <string name="delete">ဖျက်</string>
+    <string name="n_to_copy">ကူးဖို့ %1$d ခု · folder ဖွင့်ပါ</string>
+    <string name="n_to_move">ရွှေ့ဖို့ %1$d ခု · folder ဖွင့်ပါ</string>
+    <string name="paste_here">ဒီမှာ ထည့်</string>
+    <string name="open_folder_first">folder တစ်ခု အရင် ဖွင့်ပါ</string>
+    <string name="pick_folder">ထည့်မယ့် folder ကို ဖွင့်ပါ</string>
+    <string name="copying">ကူးနေပါတယ်…</string>
+    <string name="moving">ရွှေ့နေပါတယ်…</string>
+    <string name="done_n">ပြီးပါပြီ: %1$d ခု</string>
+    <string name="failed">တစ်ခုခု မှားသွားပါတယ်</string>
+    <string name="cant_open">ဒီဖိုင်ကို ဖွင့်လို့ မရပါ</string>
+    <string name="no_app">ဒီဖိုင်ကို ဖွင့်နိုင်တဲ့ app မရှိပါ</string>
+    <string name="share_files_only">folder ကို မျှဝေလို့ မရပါ</string>
+    <string name="name_taken">ဒီအမည်ကို သုံးလို့ မရပါ</string>
+    <string name="delete_warning">ပြန်ယူလို့ မရပါ။</string>
+    <plurals name="n_files">
+        <item quantity="other">ဖိုင် %d ခု</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="other">%d ခု</item>
+    </plurals>
+    <plurals name="delete_n">
+        <item quantity="other">%d ခု ဖျက်မလား?</item>
+    </plurals>
+</resources>

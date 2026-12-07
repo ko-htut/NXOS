@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NX entry icon for the Settings home page: NX squircle in mint with the mascot (40dp like stock tiles). -->
+<!-- NX entry icon for the Settings home page: NX squircle in the pack primary (S11) with the mascot (40dp like stock tiles). -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="40dp" android:height="40dp"
     android:viewportWidth="64" android:viewportHeight="64">
-    <path android:fillColor="#B9E4CF"
+    <path android:fillColor="@*com.android.settings:color/homepage_network_background"
         android:pathData="M32,0 C6,0 0,6 0,32 C0,58 6,64 32,64 C58,64 64,58 64,32 C64,6 58,0 32,0 Z" />
     <path android:fillColor="#E4F1E7" android:strokeColor="#35594D" android:strokeWidth="2.6"
         android:pathData="M25,22 L39,22 Q48,22 48,31 L48,41 Q48,50 39,50 L25,50 Q16,50 16,41 L16,31 Q16,22 25,22 Z" />

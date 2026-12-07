@@ -1,4 +1,7 @@
 <resources>
     <!-- S3: NX card shape on every Settings page (NX Home / NX1 hub cards are 24dp). Stock 20dp. -->
     <dimen name="nx_card_radius">24dp</dimen>
+    <!-- S7 (320 x 584 dp screen): Material 3 search bar height (stock 72dp, 20sp). -->
+    <dimen name="nx_search_bar_min_height">56dp</dimen>
+    <dimen name="nx_search_bar_text_size">18sp</dimen>
 </resources>

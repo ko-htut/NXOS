@@ -2,4 +2,6 @@
     <string name="app_name" translatable="false">NX Settings branding</string>
     <!-- Stock: "About phone" -->
     <string name="nx_about">About NX1</string>
+    <!-- S6: Sound & vibration row that opens NX Themes' Sounds page -->
+    <string name="nx_sounds_title">Ringtones &amp; vibration</string>
 </resources>

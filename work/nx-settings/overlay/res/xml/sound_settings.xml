@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Settings S6: stock xml/sound_settings (stock copy: ../../stock-sound_settings.xml, made by xmltree2xml.py)
+     with an NX "Ringtones & haptics" row in Sound patterns. -->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/prv/res/com.android.settings"
+    android:title="@*com.android.settings:string/sound_settings"
+    android:key="sound_settings"
+    settings:keywords="@*com.android.settings:string/keywords_sounds">
+    <PreferenceCategory
+        android:title=""
+        android:key="remote_media_group"
+        android:order="-185"
+        settings:allowDividerBelow="true"
+        settings:controller="com.android.settings.notification.RemoteVolumeGroupController" />
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="volume_controls_category"
+        android:order="-160">
+        <Preference
+            android:title="@*com.android.settings:string/media_output_title"
+            android:key="media_output"
+            android:order="-185"
+            android:dialogTitle="@*com.android.settings:string/media_output_title"
+            settings:controller="com.android.settings.sound.MediaOutputPreferenceController"
+            settings:searchable="false" />
+        <com.android.settings.sound.VolumeSliderPreference
+            android:icon="@*com.android.settings:drawable/ic_media_stream"
+            android:title="@*com.android.settings:string/media_volume_option_title"
+            android:key="media_volume"
+            android:order="-180"
+            settings:controller="com.android.settings.notification.MediaVolumePreferenceController"
+            settings:userRestriction="no_adjust_volume" />
+        <com.android.settings.sound.VolumeSliderPreference
+            android:icon="@*com.android.settings:drawable/ic_local_phone_24_lib"
+            android:title="@*com.android.settings:string/call_volume_option_title"
+            android:key="call_volume"
+            android:order="-170"
+            settings:controller="com.android.settings.notification.CallVolumePreferenceController"
+            settings:userRestriction="no_adjust_volume" />
+        <ListPreference
+            android:title="@*com.android.settings:string/take_call_on_title"
+            android:key="take_call_on_output"
+            android:order="-165"
+            android:dialogTitle="@*com.android.settings:string/take_call_on_title"
+            settings:controller="com.android.settings.sound.HandsFreeProfileOutputPreferenceController"
+            settings:searchable="false" />
+        <com.android.settings.sound.VolumeSliderPreference
+            android:icon="@*com.android.settings:drawable/ic_ring_volume"
+            android:title="@*com.android.settings:string/separate_ring_volume_option_title"
+            android:key="separate_ring_volume"
+            android:order="-155"
+            settings:controller="com.android.settings.notification.SeparateRingVolumePreferenceController"
+            settings:userRestriction="no_adjust_volume" />
+        <com.android.settings.sound.VolumeSliderPreference
+            android:icon="@*com.android.settings:drawable/ic_notifications"
+            android:title="@*com.android.settings:string/notification_volume_option_title"
+            android:key="notification_volume"
+            android:order="-150"
+            settings:controller="com.android.settings.notification.NotificationVolumePreferenceController"
+            settings:unavailableSliceSubtitle="@*com.android.settings:string/notification_volume_disabled_summary"
+            settings:userRestriction="no_adjust_volume" />
+        <com.android.settings.sound.VolumeSliderPreference
+            android:icon="@*android:drawable/ic_audio_alarm"
+            android:title="@*com.android.settings:string/alarm_volume_option_title"
+            android:key="alarm_volume"
+            android:order="-140"
+            settings:controller="com.android.settings.notification.AlarmVolumePreferenceController"
+            settings:userRestriction="no_adjust_volume" />
+        <com.android.settings.sound.VolumeSliderPreference
+            android:icon="@*android:drawable/ic_volume_voice_chat"
+            android:title="@*com.android.settings:string/assistant_volume_option_title"
+            android:key="assistant_volume"
+            android:order="-130"
+            settings:controller="com.android.settings.notification.AssistantVolumePreferenceController"
+            settings:userRestriction="no_adjust_volume" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="vibration_category"
+        android:order="-150">
+        <Preference
+            android:title="@*com.android.settings:string/accessibility_vibration_settings_title"
+            android:key="vibration_and_haptics"
+            android:order="-90"
+            android:fragment="com.android.settings.accessibility.VibrationSettings"
+            settings:controller="com.android.settings.accessibility.VibrationPreferenceController"
+            settings:keywords="@*com.android.settings:string/keywords_vibration" />
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+    <PreferenceCategory
+        android:title="@*com.android.settings:string/sound_patterns_category_title"
+        android:key="sound_patterns_category"
+        android:order="-140">
+        <!-- NX (S6): with ringtone haptics on (NXIdentity 1.5), Settings hides "Phone ringtone" and "Notification sound"
+             (PhoneRingtonePreferenceController / NotificationRingtonePreferenceController) and this build has no
+             replacement. This row opens NX Themes' Sounds page: ringtone, notification and alarm from pack and system
+             sounds, plus the ring vibration pattern. An overlaid XML cannot reach the overlay's own strings (they show
+             as "@-2147…"), so the title is a Settings string ("Call ringtone & vibrate", unused here) that
+             overlays.xml points at nx_sounds_title. -->
+        <Preference
+            android:key="nx_sounds"
+            android:title="@*com.android.settings:string/sound_category_call_ringtone_vibrate_title"
+            android:order="-130">
+            <intent
+                android:targetPackage="dev.nx1.themes"
+                android:targetClass="dev.nx1.themes.SoundsActivity" />
+        </Preference>
+        <com.android.settings.DefaultRingtonePreference
+            android:title="@*com.android.settings:string/ringtone_title"
+            android:key="phone_ringtone"
+            android:summary="@*com.android.settings:string/summary_placeholder"
+            android:order="-120"
+            android:dialogTitle="@*com.android.settings:string/ringtone_title"
+            android:ringtoneType="ringtone"
+            settings:keywords="@*com.android.settings:string/sound_settings" />
+        <com.android.settings.DefaultRingtonePreference
+            android:title="@*com.android.settings:string/notification_ringtone_title"
+            android:key="notification_ringtone"
+            android:summary="@*com.android.settings:string/summary_placeholder"
+            android:order="-70"
+            android:dialogTitle="@*com.android.settings:string/notification_ringtone_title"
+            android:ringtoneType="notification" />
+        <com.android.settings.DefaultRingtonePreference
+            android:persistent="false"
+            android:title="@*com.android.settings:string/alarm_ringtone_title"
+            android:key="alarm_ringtone"
+            android:summary="@*com.android.settings:string/summary_placeholder"
+            android:order="-60"
+            android:dialogTitle="@*com.android.settings:string/alarm_ringtone_title"
+            android:ringtoneType="alarm" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="@*com.android.settings:string/sound_audio_category_title"
+        android:key="audio_category"
+        android:order="-120">
+        <Preference
+            android:title="@*com.android.settings:string/spatial_audio_title"
+            android:key="spatial_audio_summary"
+            android:order="-107"
+            android:fragment="com.android.settings.notification.SpatialAudioSettings"
+            settings:controller="com.android.settings.notification.SpatialAudioParentPreferenceController" />
+        <Preference
+            android:title="@*com.android.settings:string/media_controls_title"
+            android:key="media_controls"
+            android:order="-100"
+            android:fragment="com.android.settings.sound.MediaControlsSettings"
+            settings:controller="com.android.settings.sound.MediaControlsParentPreferenceController"
+            settings:keywords="@*com.android.settings:string/keywords_media_controls" />
+        <com.android.settingslib.PrimarySwitchPreference
+            android:title="@*com.android.settings:string/gesture_prevent_ringing_sound_title"
+            android:key="gesture_prevent_ringing_sound"
+            android:order="-80"
+            android:fragment="com.android.settings.gestures.PreventRingingGestureSettings"
+            settings:controller="com.android.settings.gestures.PreventRingingParentPreferenceController" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="@*com.android.settings:string/system_sounds_and_vibrations_category_title"
+        android:key="system_sounds_and_vibrations_category"
+        android:order="-111">
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/notification_sound_enabled_title"
+            android:key="notification_sound_enabled"
+            android:order="-55" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/dial_pad_tones_title"
+            android:key="dtmf_tone"
+            android:order="-50" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/screen_locking_sounds_title"
+            android:key="lockscreen_sounds_enabled"
+            android:order="-45" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/charging_sounds_title"
+            android:key="charging_sounds_enabled"
+            android:order="-40" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/docking_sounds_title"
+            android:key="dock_sounds_enabled"
+            android:order="-35" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/touch_sounds_title"
+            android:key="sound_effects_enabled"
+            android:order="-30" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/vibrate_icon_title"
+            android:key="vibrate_icon"
+            android:order="-27" />
+        <DropDownPreference
+            android:title="@*com.android.settings:string/dock_audio_media_title"
+            android:key="dock_audio_media"
+            android:summary="%s"
+            android:order="-20" />
+        <SwitchPreferenceCompat
+            android:title="@*com.android.settings:string/boot_sounds_title"
+            android:key="boot_sounds"
+            android:order="-15" />
+        <DropDownPreference
+            android:title="@*com.android.settings:string/emergency_tone_title"
+            android:key="emergency_tone"
+            android:summary="%s"
+            android:order="-10" />
+    </PreferenceCategory>
+    <PreferenceCategory
+        android:title="@*com.android.settings:string/work_profile_sound_category_title"
+        android:key="work_sound_category"
+        android:order="-100"
+        settings:controller="com.android.settings.widget.PreferenceCategoryController">
+        <Preference
+            android:title="@*com.android.settings:string/sound_work_settings"
+            android:key="sound_work_settings"
+            android:order="100"
+            android:fragment="com.android.settings.notification.SoundWorkSettings"
+            settings:controller="com.android.settings.notification.WorkSoundsPreferenceController" />
+    </PreferenceCategory>
+</PreferenceScreen>

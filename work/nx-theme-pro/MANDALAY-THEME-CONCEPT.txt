@@ -1,0 +1,94 @@
+mandalay — NX1 THEME CONCEPT
+2026-11-25 · NX Theme Pro
+
+Research
+
+• ကုန်းဘောင်ခေတ် မန္တလေးနန်းတော်။ မင်းတုန်းမင်းလက်ထက် ၁၈၅၇–၁၈၅၉ မှာ
+  တည်ဆောက်ခဲ့တဲ့ ကျုံးနဲ့ မြို့ရိုးဝန်းရံထားသော နန်းတော်ပုံစံကို Home နဲ့ Lock
+  တို့ရဲ့ အဓိကအဖြစ် သုံးထားပါတယ်။ နန်းဆောင်တော်၏ ခုနစ်ဆင့်ပြာသာဒ်၊
+  ထွင်းထုထားတဲ့ သစ်သားလက်ရာနဲ့ ရွှေရောင်အနားတွေကို ကိုးကားထားပါတယ်။
+  Getty မှာ သစ်သားနန်းတော် အများစု ဒုတိယကမ္ဘာစစ်အတွင်း ပျက်စီးခဲ့ပြီး
+  ၁၉၉၀ ပြည့်နှစ်များမှာ ပြန်လည်တည်ဆောက်ခဲ့ကြောင်း မှတ်တမ်းတင်ထားပါတယ်။
+  Preview ထဲက နန်းတော်ပုံတွေကို သမိုင်းဝင်ပုံစံအခြေခံပြီး သီးခြားပြန်ဆွဲထားပါတယ်။
+  https://www.getty.edu/cona/CONAFullSubject.aspx?subid=700002962
+  https://www.tobunken.go.jp/japanese/publication/pdf/Traditional%20Wooden%20Buildings%20in%20Myanmar.pdf
+  https://searcharchives.bl.uk/catalog/040-003194563
+  https://searcharchives.bl.uk/catalog/032-003263713
+
+• ပျူနဲ့ ပုဂံ။ ဟန်လင်း၊ ဗိဿနိုးနဲ့ သရေခေတ္တရာတို့ရဲ့ အုတ်မြို့ရိုးနဲ့ ကျုံးတွေက
+  မြို့ရိုးလိုင်း၊ ရေစပ်နဲ့ layout geometry အတွက် ရည်ညွှန်းချက်ပါ။ ပုဂံက
+  ဗိသုကာလက်ရာ၊ အုတ်နဲ့ ရောင်စုံစဉ့်အဆင်တွေက အညိုနီရောင်နဲ့ အနားသတ်ပုံစံကို
+  ရွေးရာမှာ အထောက်အကူပြုပါတယ်။
+  https://whc.unesco.org/en/list/1444/
+  https://whc.unesco.org/en/list/1588/
+  https://whc.unesco.org/document/166328
+
+• အင်းဝ၊ အမရပူရနဲ့ မန္တလေး။ အင်းဝ၊ အမရပူရတို့နဲ့ မန္တလေးကြား နန်းတော်
+  ဆောက်လုပ်ပုံကို လေ့လာရာမှာ မန္တလေးနန်းတော်အတွက် အမရပူရက ကျွန်းသစ်
+  အဆောက်အအုံအစိတ်အပိုင်းတွေ ပြောင်းရွှေ့အသုံးပြုခဲ့ကြောင်း တွေ့ပါတယ်။
+  Clock frame နဲ့ icon အနားသတ်မှာ ဒီသစ်ပန်းပုလက်ရာကို ရိုးရိုးရှင်းရှင်း
+  ပြန်ထုတ်ထားပါတယ်။ အင်းဝမှာ ယနေ့ တွေ့ရတဲ့ ၁၈၃၄ ခုနှစ် ဘားဂယာကျောင်းက
+  ကုန်းဘောင်ခေတ်လက်ရာဖြစ်ပါတယ်။
+  https://whc.unesco.org/en/tentativelists/823
+  https://www.cambridge.org/core/journals/bulletin-of-the-school-of-oriental-and-african-studies/article/abs/reconstruction-of-mandalay-palace-an-interim-report-on-aspects-of-design/28615271E5A165CF4181154481D95343
+  https://www.mdn.gov.mm/en/local-foreign-travellers-throng-bagaya-kyaung-inwa
+
+• ဟံသာဝတီနဲ့ တောင်ငူ။ ဟံသာဝတီခေတ် ပဲခူး ရွှေဂူကြီးက စဉ့်အုတ်လက်ရာကို
+  Messages icon ရဲ့ စဉ့်ရောင်အနားသတ်အတွက် ကိုးကားထားပါတယ်။ နောက်ပိုင်း
+  တောင်ငူခေတ် ဘုရင့်နောင်ရဲ့ ကမ္ဘောဇသာဒီနန်းတော်နဲ့ တူးဖော်တွေ့ရှိတဲ့
+  သစ်တိုင်လက်ရာတွေက ပဲခူးမှာရှိတဲ့ သီးခြားသမိုင်းအလွှာတစ်ခုကို ပြပါတယ်။
+  https://www.britishmuseum.org/sites/default/files/2023-11/Burma_to_Myanmar_large_print_guide.pdf
+  https://www.moi.gov.mm/moi:eng/news/6024
+
+• ရခိုင် မြောက်ဦး။ ရေလမ်း၊ တောင်တန်းကြား မြို့တည်နေရာနဲ့ ကျောက်ထည်
+  အဆောက်အအုံတွေကို လေ့လာပြီး ရေလိုင်းနဲ့ ကျောက်ထွင်းသဏ္ဌာန်ကို icon
+  texture မှာ ရိုးရိုးလေး သုံးဖို့ ရွေးထားပါတယ်။
+  https://whc.unesco.org/en/tentativelists/824
+
+• ကုန်းဘောင် နန်းတွင်းပစ္စည်း။ ပုရပိုက်ရဲ့ စာရွက်အလွှာနဲ့ ရွှေရောင်
+  ယွန်းအဖုံးကို Files icon ရဲ့ အိုင်ဒီယာအဖြစ် သုံးထားပါတယ်။ နန်းတွင်း
+  အချိတ်လှိုင်းပုံစံက အနားသတ် အသေးစိတ်အတွက် ရည်ညွှန်းနိုင်တဲ့ motif ပါ။
+  https://www.metmuseum.org/art/collection/search/744940
+  https://searchcollection.asianart.org/objects/16021/mans-lower-garment
+
+Preview
+
+Asset · assets/mandalay-preview-v1.png · 1536 × 1024
+Home · မနက်ခင်း နန်းမြို့ရိုး၊ ကျုံးရေပြန်နဲ့ သစ်ပန်းပုအနားသတ် clock
+Lock · လရောင်၊ ကျုံးရေပြန်နဲ့ ပြာသာဒ်။ နာရီအတွက် ရှင်းထားတဲ့ အပေါ်ပိုင်း
+Icons · စဉ့်ရောင်၊ ယွန်းထည်နဲ့ ပုရပိုက် motif။ အသုံးအလိုက် app ပုံသဏ္ဌာန်
+Palette · terracotta #8B332B, brass #D5AB62, moat teal #234147, ivory #F6EDD9
+NX1 layout · pill cutout, combined status icon, slim gesture bar
+Live direction · a subtle gold shimmer in the moat if added later
+
+The approved board shows the original directions for the Home/Lock wallpapers,
+clock and icon artwork. The shipped resources and device results are recorded below.
+
+ImageGen prompts · built-in generator
+
+Use case: ui-mockup.
+Asset type: one finished landscape 3:2 heritage-inspired design board for a custom Mandalay NX1 Android theme, for review before implementation.
+Title exactly "mandalay" in lowercase, centered at the top, distinctly legible, warm dark cinnabar refined rounded lettering. Three columns labeled only "Home", "Lock screen", and "Icons". Large equal-height, front-facing Android NX1 screen mockups in the left and middle columns. Six newly designed app icons in a clean two-column by three-row grid on the right, with four palette swatches below. Warm natural ivory board, tasteful editorial layout. No logos, seals, flags, inscriptions, watermarks, marketing text, or renders of an existing proprietary UI.
+Design research: these are original illustrative interpretations of Mandalay's Konbaung-period royal enclosure. Its characteristic long low crenelated terracotta-brick outer wall, wide moat, Burmese carved wooden pavilion construction and the distinct Pyatthat, a graduated superstructure of square stacked wooden roofs (roughly seven tapering tiers on the tallest palace hall), are the central architecture. Use recognizable Burmese roof proportions, a broad single-story hall supporting the roof, and a fine finial, with no Thai temple roof or imperial Chinese pagoda styling. Other regions influence only the treatment of materials and small motifs: Pyu brick and moat geometry, Bagan warm clay and arch shapes, Bago glazed terracotta, Mrauk-U dressed stone and carved geometry, and Inwa/Amarapura woodwork. Do not place monuments from different places together in a photographic scene, or use portraits of rulers or sacred figures as decoration.
+Both phones: around 20:9 display, fine black bezels, one centered wide horizontal pill-shaped front camera cutout, about 38% of display width. Dark status text on Home, white status text on Lock. Tiny real Android clock "18:40" on the left, one single small system status glyph of a partly open battery ring around two Wi-Fi arcs with 3 tiny cellular-strength dots below INSIDE the same ring. Keep a clear gap to the cutout and the rounded corners. Only a slim short gesture pill at the bottom. Keep all outer edges of both phone devices visible.
+Home: bright restrained watercolor-gouache dawn sky, warm ivory and soft gold haze in the upper half. Illustrate the wide calm moat, low red-brick wall and gate pavilion, and central gilded Burmese palace Pyatthat above the roofline in the lower half. A blue-green still water reflection lends contrast. Behind the simple clock widget and app labels keep open sky and quiet imagery. Clock widget is a petite landscape paper rectangle with two subtle gold corner lines inspired by carved teak, number "18:40" in dark ink, no extra badge or date. Four app icons in one row with clear labels "Settings", "Files", "Gallery", "Clock". Four well-spaced matching dock icons for phone, messages, camera and teal browser globe. Clear ivory dock surface. No text in the scene itself.
+Lock: moonlit view across the same Mandalay moat, now in deep blue-jade and shadowy terracotta. In the lower half stand the long wall and one carefully drawn multi-tier roofed palace gate, tiny quiet warm amber highlights and mirror-like teal water below. More subtle than Home, empty midnight teal upper 42 percent for the large ivory Android lock clock "18:40" and date "Wed, Nov 25". Put the moon and faint highlights below the date zone well away from the camera cutout. One glow on the moat suggests a possible gentle reflection animation. Avoid text on architectural elements.
+Icons column, name labels left-to-right by row: "Phone", "Messages", "Camera", "Files", "Clock", "Settings". Original legible app silhouettes with lightly rounded dark teal outline, selective brass details, no enclosing round badge. Phone is a carved dark teal handset with small gold inlay. Messages is an ivory chat bubble trimmed in weathered jade glaze. Camera is a compact cinnabar and teal lacquered camera with pale amber lens. Files is a red-clay folder with ivory manuscript pages and tiny brass corner accent. Clock is a secular brass-motif dial with ink hands and a deep teal rim. Settings is a teal bronze-like gear with an abstract carved-wood rosette center, not a religious symbol. Match Files, Clock and Settings to the corresponding Home icons. Swatches below: terracotta #8B332B, brass #D5AB62, moat teal #234147, ivory #F6EDD9. Clean, legible labels; crisp composition, richly painted original environments, minimal UI. No artist or official branding.
+
+Use case: precise-object-edit. This is the exact mandalay NX1 board to edit. Keep its original 3:2 layout, title exactly "mandalay", border decorations, all text, architectural illustrations, colors, status bars, two phone mockups, six larger app icons, and palette exactly as shown. Change only ONE small element on the Home phone at left: its third app icon in the row immediately below the clock, above the existing label "Gallery". Replace the lotus-only picture with a small recognizable image gallery icon formed by two overlapping rectangular artwork prints, filled with warm ivory and outlined in deep moat teal. The front print has a tiny brass sun and a hint of two abstract terracotta and jade roof or landscape shapes. Add one tiny gold corner inlay to match the other mandalay icons. The icon must stay in its original spot and at the same size. Preserve the adjacent Clock and Files icons, and keep the label "Gallery". Make no other changes.
+
+Implementation and NX1 verification · 2026-11-25
+
+• NX Themes 2.2 (15) and NX Home 0.18.10 (46) were installed as signed app updates on NX1 Android 17. ThemeStore reported iconPack=mandalay and themeId=mandalay after Apply. Android reported Tonal Spot palette FF8B332B and separate SET_STATIC wallpaper IDs 54 (Home) and 55 (Lock), previously 50 and 51.
+• The 841 × 1870 standalone wallpaper resources are nx_mandalay_home.webp and nx_mandalay_lock.webp. Theme Store uses nx_banner_mandalay.webp (1080 × 675), rendered with the existing banner generator and the four dock specimens. The launcher's 28 vector kinds include six fallback variants. The existing Clock widget uses an ivory paper face with brass corners when the theme ID is mandalay. The status-bar artwork shown on the approval board is illustrative of the existing NX1 UI.
+• Verified the Home wallpaper, Clock face and launcher icons on the first page in outputs/mandalay-v1/nx1-mandalay-first-page.png. Lock wallpaper verified through WallpaperManager. All 60 NX Home tests passed through FVM. Existing theme font continued to use the installed script overlay.
+• Local system candidate outputs/mandalay-v1/receipt.json verifies the new app inputs and 25 Mandalay icon RROs. The phone reports zero registered Mandalay RROs on the installed firmware. On-device Mandalay icons are supplied by NX Home.
+• NX Theme Pro whitepaper has the Mandalay section, tested status and the addition to the banner gallery.
+
+ImageGen prompts · standalone wallpaper assets
+
+Home
+Use case: precise-object-edit. The attached mandalay NX1 theme preview is the visual source. Redraw and extend ONLY the left Home phone's wallpaper art into one edge-to-edge 9:20 very tall portrait wallpaper. Original illustration of Mandalay's Konbaung royal enclosure from across its moat at dawn: long low crenelated terracotta brick wall, a lower timber gate pavilion, and the gilded Burmese pyatthat of the palace rising behind it. Keep recognizably Myanmar square, stacked wooden roof tiers with a graceful finial, deeply carved cinnabar and gold eaves, and stylistic restraint. Pale ivory and apricot dawn light, quiet jade blue-green moat reflection, soft foliage mainly on the far bank. The top 45% must be light quiet sky with only subtle watercolor cloud, reserved for the clock and NX1 cutout. The highest spire begins below that space near the central lower half, and leave the bottom edge as softly painted low-contrast water to support dock labels. Keep the most important shapes within center 65% of width so the scene crops gracefully. Palette #8B332B #D5AB62 #234147 #F6EDD9. Refined original gouache and watercolor painting with physically plausible architecture and reflections, small historic timber details matching the preview. Do not add other landmarks, temple monuments or people. One artwork only: no UI of any kind, no frame or status bar, no clock, no cutout, no app icons, no text, no logo, no watermark.
+
+Lock
+Use case: precise-object-edit. The attached mandalay NX1 theme concept board is the visual source. Redraw and extend ONLY the middle Lock-screen wallpaper art into one edge-to-edge 9:20 very tall portrait wallpaper. The same Mandalay royal enclosure seen from across a calm moat at night, with the red brick city wall, an elegant warm small Burmese timber gateway and a distinct multi-tier wood pyatthat silhouette behind it, an unobtrusive golden halo reflected in dark jade water. A quiet dark forest teal sky upper 45 percent, preserve truly low detail and no bright elements above 45 percent for the lock clock. Above the palace but below the quiet clock region, one modest moon with diffuse cloud. Wide pool with restrained shimmering reflections at lower edge, dark teal #234147, midnight blue, small antique brass gold #D5AB62 and brick red #8B332B. Keep the important forms centered within the middle 65 percent of width. Refined original cinematic gouache watercolor look, the architectural form recalls the Konbaung Mandalay palace and classical Myanmar graduated wooden spire without inserting other places or monuments. Draw a cohesive single wallpaper, no people or modern objects. No device frame, text, date, clock, cutout, mockup, UI, app icons, watermark or poster border.

@@ -44,10 +44,11 @@ import org.json.JSONObject
 class NxThemesActivity : Activity() {
     data class NxTheme(val id: String, val seed: String?, val card: Int, val ink: Int, val name: Int)
 
-    private val ink = Color.parseColor("#18251E")
-    private val muted = Color.parseColor("#5B6B62")
-    private val mint = Color.parseColor("#216B48")
-    private val paper = Color.parseColor("#F4F6F5")
+    private val pal by lazy { NxPalette(this) }
+    private val ink by lazy { pal.ink }
+    private val muted by lazy { pal.muted }
+    private val mint by lazy { pal.mint }
+    private val paper by lazy { pal.paper }
 
     private val themes = listOf(
         NxTheme("nx", "FF216B48", c("#DCEFE4"), c("#216B48"), R.string.theme_nx),
@@ -69,7 +70,7 @@ class NxThemesActivity : Activity() {
         window.navigationBarColor = Color.TRANSPARENT
         val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
             WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(light, light)
+        window.insetsController?.setSystemBarsAppearance(if (pal.dark) 0 else light, light)
         list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), 0, dp(16), dp(28))
@@ -237,7 +238,8 @@ class NxThemesActivity : Activity() {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(14), 0, 0)
-            addView(text(getString(t.name), 15f, ink, bold = selected),
+            // The card is the theme's own light colour in both light and dark.
+            addView(text(getString(t.name), 15f, Color.parseColor("#18251E"), bold = selected),
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             if (selected) addView(text("✓", 16f, t.ink, bold = true))
         })
@@ -260,7 +262,7 @@ class NxThemesActivity : Activity() {
         }
 
     private fun segment(label: String, selected: Boolean, onClick: () -> Unit) = text(
-        label, 14f, if (selected) Color.WHITE else ink, bold = selected,
+        label, 14f, if (selected) pal.onFill(mint) else ink, bold = selected,
     ).apply {
         gravity = Gravity.CENTER
         background = GradientDrawable().apply { setColor(if (selected) mint else Color.TRANSPARENT); cornerRadius = dpf(20) }
@@ -286,7 +288,7 @@ class NxThemesActivity : Activity() {
 
     private fun card(vararg rows: View): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(24) }
+        background = GradientDrawable().apply { setColor(pal.surface); cornerRadius = dpf(24) }
         clipToOutline = true
         rows.forEach { addView(it) }
     }

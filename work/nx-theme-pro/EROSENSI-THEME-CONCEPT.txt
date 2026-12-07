@@ -1,0 +1,93 @@
+erosensi — NX1 THEME CONCEPT
+2026-11-25 · NX Theme Pro
+
+Research scope
+
+The reference set is Eromanga Sensei's 12 TV episode guides and the two OVA
+summaries from the official anime sites. The released collection confirms that
+scope. The concept shows the story's writing, illustration and friendship
+through shared objects and locations.
+https://eromanga-sensei.com/sp/bd-dvd/bdbox.html
+
+• Episodes 1–3 establish Sagiri's illustration work, the livestream reveal,
+  Megumi's first visit and the piano from the neighboring mansion. These
+  informed the daytime studio, pen tablet, chat icon and sheet music.
+  https://eromanga-senseiusa.com/sp/story/01.html
+  https://eromanga-senseiusa.com/story/02.html
+  https://eromanga-senseiusa.com/story/03.html
+• Episodes 4–7 develop Masamune and Sagiri's joint proposal and publication
+  effort. Megumi learns about light novels through Tomoe, and Elf helps with
+  revisions for the competition involving Muramasa. The app art uses stacked
+  drafts, bookmarks, book spines and ink strokes.
+  https://eromanga-senseiusa.com/story/04.html
+  https://eromanga-senseiusa.com/story/05.html
+  https://eromanga-senseiusa.com/story/06.html
+  https://eromanga-senseiusa.com/story/07.html
+• Episodes 8–10 give the concept distant summer fireworks and lower-key blue
+  and mint accents. These episodes cover the festival and a working retreat
+  at the Yamada vacation home.
+  https://eromanga-senseiusa.com/story/08.html
+  https://eromanga-senseiusa.com/story/09.html
+  https://eromanga-senseiusa.com/story/10.html
+• Episodes 11–12 bring the new book to stores and return to Sagiri's desk and
+  broadcast. A finished book lies beside the open sketchbook on Lock.
+  https://eromanga-senseiusa.com/story/11.html
+  https://eromanga-senseiusa.com/story/
+• The two OVAs add music at Elf's celebration and snowy-day scenes. The sheet
+  music and a cool pearl accent carry those details into the theme.
+  https://eromanga-sensei.com/bd-dvd/ova.html
+  https://eromanga-sensei.com/special/interview/
+
+Preview
+
+Asset · assets/erosensi-preview-v1.png · 1536 × 1024
+Home · daytime studio, lavender stationery, sketch-paper clock
+Lock · quiet blue-hour window, distant fireworks, book and warm desk lamp
+Icons · six app samples, dark plum outlines and familiar silhouettes
+Palette · lilac #C8BDF2, petal blush #F2BDC7, ice blue #EAF4FF, midnight plum #2D264C
+NX1 layout · centered camera cutout, merged status glyph, slim gesture bar
+Live direction · a faint lamp glow and occasional small distant fireworks
+
+This board is the before-Apply design review. It illustrates the static
+wallpapers, the clock and icon directions, and the intended live scene.
+The reference artwork is newly drawn and uses the official story guides for
+visual inspiration. The theme code and installation are later steps.
+
+ImageGen prompts · built-in generator
+
+Use case: ui-mockup.
+Asset type: one landscape 3:2 design concept board for a custom NX1 Android theme, before implementation.
+Title, verbatim with all lowercase and exact eight letters: "erosensi". Title centered near top in friendly rounded dark plum type, with generous padding. Three presentation columns with short labels "Home", "Lock screen", "Icons". Two large equal-height front-on Android NX1 phone screens, and a neat 2 × 3 grid of six custom app icons to their right. Soft pale-lavender studio-paper background beyond the phones, refined alignment, practical production UI. Original, wholesome Eromanga Sensei fan-theme illustration grounded in the series' creative-work story, not a recreation of a screenshot or official logo.
+Both phones: aspect ratio around 20:9, narrow neutral bezel with elongated, centered horizontal black pill camera cutout about 38% of screen width. Give comfortable space left and right of the cutout. Tiny status time "18:40" on the left and one merged circle glyph on the right (open battery ring encircling two Wi-Fi arcs and three tiny cellular dots). One short slim gesture bar at the bottom. Visually authentic Android launcher. Keep outer edges of both frames fully visible.
+Home: light airy pearl paper sky with subtle lavender and blue in upper 50%, quiet enough to read UI. A soft scrapbook-paper clock widget marked "18:40" with a tiny pencil stroke accent. A row of four evenly spaced, unframed app icons labeled exactly "Settings", "Files", "Gallery", "Clock". A clean row of dock icons below. Wallpaper scene occupies the lower half: Sagiri Izumi with recognizable soft silver-lavender hair, blue eyes and small rose ribbon, in a loose modest long-sleeved lilac cardigan over a high-neck white shirt, seated in daylight at her art desk, thoughtfully drawing on a pen tablet. A blank sketchbook, a few book spines, cold mint pen cup, and a manuscript with little page tabs extend the creative-work story with quiet warm detail. Her pose and depiction are entirely age-appropriate and focused on creating art. Desk and walls softly shaded; no text in wallpaper. Keep artwork behind the icon labels softly subdued and add a calm underlay for the dock.
+Lock screen: quiet indigo room at blue hour, viewed from a cozy drawing desk toward a window with very small, soft coral and lavender distant summer fireworks. Open sketchbook, closed illustrated light novel with no legible lettering, faint warm desk lamp and a tiny sheet-music corner in the lower third. Room unoccupied. Upper 42% mostly clean deep plum-blue for large high-contrast off-white clock "18:40" and date "Wed, Nov 25". Fireworks appear below the date. A couple of dustlike sparks around the lamp suggest a possible live wallpaper. Make quiet refined original anime environment art with believable desk geometry.
+Icons column, labels in this order row by row: "Phone", "Messages", "Camera", "Files", "Clock", "Settings". Soft dark plum outlines, legible familiar app silhouette from a distance, no enclosing circular badge. Phone is a lavender handset with a tiny ribbon-shaped charm. Messages is an ice-blue chat bubble with a coral folded corner and small ink dots. Camera is a pale periwinkle camera with a blue-lilac lens. Files is a parchment manila folder with a lilac paper tab and stacked manuscript pages. Clock is a tidy lilac desk clock with a tiny star accent. Settings is a periwinkle gear with a tiny penciled stroke beside it. Draw the same Clock, Files and Settings icons on the Home row at phone scale. Place a simple row of four palette swatches below the grid: lilac #C8BDF2, petal blush #F2BDC7, ice blue #EAF4FF, midnight plum #2D264C.
+Finish: sharp legible UI, pastel cel-shaded scene illustrations with a light paper texture, dark text on light surfaces, no duplicate panels, no extraneous captions, no fictional logo, no title misspellings, no watermarks. Render everything on a single balanced landscape board.
+
+Use case: precise-object-edit. The provided erosensi NX1 concept board is the exact edit target. Preserve the layout, title exactly "erosensi", all words and lettering throughout, both illustrations, character pose and full clothing, clock, app grid, 6 reference icon images, palette and swatch text, and both phone profiles. Make exactly two tiny changes to the phone UI.
+1. In the left Home phone's bottom dock, replace only the central multicolor browser app icon with a themed soft-blue globe, dark-plum ink outlines, two thin lavender meridians, and a tiny blush page-tab accent at its lower right. Match the scale and simple pastel hand-drawn finish of its four neighboring app icons. No commercial logo. The other four dock icons stay in the same places.
+2. On BOTH phones combine the status indicator at the upper right into one compact symbol, drawn dark plum on Home and white on Lock. Use an open battery ring that encircles two Wi-Fi arcs and a dot, with the three tiny cell signal dots directly below the Wi-Fi shapes inside the bottom opening of the ring. Remove separate marks outside this single icon. Keep the same clearance from the bezel and pill cutout, and keep the original status times.
+No other content changes. Do not enlarge or recrop the board.
+
+Applied build · NX Themes 1.5 and NX Home 0.18.7
+
+• Installed the release-signed applications on NX1 and selected the built-in
+  erosensi preset. Read-back confirmed the #66518F Soft palette, theme ID and
+  launcher icon pack. Separate static Home and Lock wallpapers were active
+  (IDs 35 and 36). The existing Clock widget uses the paper-note style.
+• The two 841 × 1870 wallpaper assets are nx_erosensi_home.webp and
+  nx_erosensi_lock.webp under nx_themes/app/src/main/res/drawable-nodpi/.
+  The optional Live service is registered in Android's wallpaper picker.
+• FVM tests passed (59), alongside the native and launcher release builds.
+  The local system image includes 25 erosensi system overlays. The running
+  phone has no erosensi system overlays, so app icons are active in NX Home.
+  Build receipt · outputs/erosensi-v1/receipt.json
+  Device Home screenshot · outputs/erosensi-v1/nx1-erosensi-home.png
+
+Wallpaper artwork prompts · built-in ImageGen
+
+Home
+Use case: precise-object-edit. The input is the approved erosensi NX1 theme concept board. Produce only the artwork for its left Home screen as one standalone full-bleed portrait wallpaper. Redraw and extend the left screen wallpaper to a very tall Android composition about 9:20. Reproduce the approved original wholesome scene with Sagiri Izumi seated at a desk drawing on a pen tablet, soft silver-lavender hair and tiny rose ribbon, modest loose long-sleeved lilac cardigan over a high-neck white shirt. Daytime art studio, a mint pen cup, sketchbook and manuscript paper with lavender tabs, daylight through a left rose-curtain window, softly shaded pastel books. Keep Sagiri and the tablet in the central 65 percent of width, around y=63 to 80%; use a quiet soft pastel paper sky and faint lavender cloud tones across the top 44% reserved for a clock and icons, keep bottom edge calm with very low contrast paper/desk imagery so dock remains legible. Palette off-white, lilac #C8BDF2, blush #F2BDC7 and ice-blue #EAF4FF with restrained plum stroke and soft cel shading. Original newly drawn anime illustration, neutral and age-appropriate. No phone frames, no clock, no UI elements, no labels, no text or logos, no cutout, no inset panels. Single high-quality portrait illustration, edge to edge.
+
+Lock
+Use case: precise-object-edit. The input is the approved erosensi NX1 concept board. Produce only its middle Lock-screen wallpaper as one standalone full-bleed portrait illustration. Redraw the empty illustrator's room from the approved board, very tall Android 9:20 composition: look over a warm wooden studio desk through a large, low window at blue hour; a few tiny coral, blush and lavender distant summer fireworks in the sky past rooftops. On the desk, light from a warm adjustable drawing lamp falls on an open sketchbook of neutral portrait studies, a closed pastel book with no legible text, loose sheet music and a pencil cup. Cozy painterly anime environment, violet plum #2D264C and deep indigo, soft lavender shadows and small amber highlights. Keep the upper 42% extremely quiet midnight plum with a smooth gradient, suitable for a white clock; fireworks below but visible, main shapes within the middle 65% of width so 9:20 crop still looks balanced. Room unoccupied. One clean cohesive wallpaper, no phone frame, no clock/date, no cutout, no UI elements, no app icons, no printed captions, no text or watermark. Single portrait illustration only.

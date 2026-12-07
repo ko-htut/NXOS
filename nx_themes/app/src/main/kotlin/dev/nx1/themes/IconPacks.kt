@@ -49,6 +49,9 @@ object IconPacks {
         "messaging", "miremote", "nxbrowser", "nxgallery", "nxhome", "search", "settings", "soundrecorder", "nxthemes",
         "nxrecents", "keyboard", "wallpapers", "livewallpapers", "simtoolkit", "gallery3d", "webviewshell", "camera2")
 
+    /** How many system apps a library pack themes (its RROs). */
+    val systemAppCount: Int get() = APPS.size
+
     private const val PREFS = "nx_icon_pack"
     private const val KEY = "pack"
 

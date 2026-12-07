@@ -40,6 +40,10 @@ class EditorActivity : NxPage() {
     private var wallpaper = NxThemeSpec.WP_HILLS
     private var iconPack = IconPacks.KEEP
     private var font = FontStyles.KEEP
+    // Not edited on this page, but kept when a saved theme (a mix, plan A5) is edited: sounds, lock clock, pack Home icons.
+    private var sounds = SoundPacks.KEEP
+    private var clock = LockClocks.KEEP
+    private var homeIcons: String? = null
     private var loaded = false
 
     private lateinit var preview: ThemePreview
@@ -49,7 +53,7 @@ class EditorActivity : NxPage() {
     private val bars = mutableListOf<SeekBar>()
 
     private fun spec() = NxThemeSpec(id ?: ("custom-" + System.currentTimeMillis()), name.ifBlank { getString(R.string.theme_custom) },
-        seed, style, dark, wallpaper, iconPack = iconPack, font = font)
+        seed, style, dark, wallpaper, iconPack = iconPack, font = font, sounds = sounds, clock = clock, homeIcons = homeIcons)
 
     private fun load() {
         if (loaded) return
@@ -63,6 +67,7 @@ class EditorActivity : NxPage() {
             name = if (copy) getString(R.string.copy_of, source.name) else source.name
             seed = source.seed ?: ThemeStore.current(this).seed ?: SWATCHES[0]
             style = source.style; dark = source.dark; iconPack = source.iconPack; font = source.font
+            sounds = source.sounds; clock = source.clock; homeIcons = source.homeIcons
             wallpaper = if (source.wallpaper == NxThemeSpec.WP_KEEP && source.seed == null) NxThemeSpec.WP_HILLS else source.wallpaper
         } else {
             seed = SWATCHES[(System.currentTimeMillis() % SWATCHES.size).toInt()]
@@ -126,10 +131,10 @@ class EditorActivity : NxPage() {
         list.addView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(0, dp(24), 0, 0)
-            addView(pill(getString(R.string.save_apply), mint, Color.WHITE) { save(apply = true) })
-            addView(pill(getString(R.string.save), Color.WHITE, ink) { save(apply = false) },
+            addView(pill(getString(R.string.save_apply), mint, onFill(mint)) { save(apply = true) })
+            addView(pill(getString(R.string.save), surface, ink) { save(apply = false) },
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
-            addView(pill(getString(R.string.copy_code), Color.WHITE, ink) { copyCode() },
+            addView(pill(getString(R.string.copy_code), surface, ink) { copyCode() },
                 LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(10) })
             if (!isNew) addView(pill(getString(R.string.delete), Color.parseColor("#FBE3D6"), Color.parseColor("#A2451E")) {
                 ThemeStore.delete(this@EditorActivity, this@EditorActivity.id!!); finish()
@@ -155,7 +160,7 @@ class EditorActivity : NxPage() {
                 addView(View(context).apply {
                     background = GradientDrawable().apply {
                         shape = GradientDrawable.OVAL; setColor(c)
-                        if (c == seed) setStroke(dp(3), Color.parseColor("#18251E"))
+                        if (c == seed) setStroke(dp(3), ink)
                     }
                 }, android.widget.FrameLayout.LayoutParams(dp(32), dp(32), Gravity.CENTER))
             }, GridLayout.LayoutParams(GridLayout.spec(i / 8), GridLayout.spec(i % 8, 1f)).apply {

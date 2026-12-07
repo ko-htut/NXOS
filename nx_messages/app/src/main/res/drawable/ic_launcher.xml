@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Messages icon: a cream speech bubble on pink with the NX face, in NX ink lines. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFF1CAD8" android:pathData="M0,0 h108 v108 h-108 Z" />
+    <path android:fillColor="#FFFFFCF1" android:strokeColor="#FF35594D" android:strokeWidth="3.2" android:strokeLineJoin="round" android:pathData="M34,30 h40 a8,8 0 0 1 8,8 v24 a8,8 0 0 1 -8,8 h-20 l-10,9 v-9 h-10 a8,8 0 0 1 -8,-8 v-24 a8,8 0 0 1 8,-8 Z" />
+    <path android:fillColor="#FF35594D" android:pathData="M45.2,47 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z M59.2,47 a1.8,1.8 0 1 0 3.6,0 a1.8,1.8 0 1 0 -3.6,0 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="2" android:strokeLineCap="round" android:pathData="M51.5,52 q2.5,2.2 5,0" />
+    <path android:fillColor="#FFB9E4CF" android:pathData="M41.5,52.5 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 Z M63.3,52.5 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 Z" />
+</vector>

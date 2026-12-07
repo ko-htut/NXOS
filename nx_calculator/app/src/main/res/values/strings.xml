@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="history">History</string>
+    <string name="history_empty">Your calculations will show here</string>
+    <string name="history_clear">Clear history</string>
+    <string name="error_divide">Can\'t divide by 0</string>
+    <string name="error_format">Check the expression</string>
+    <string name="error_large">Number too large</string>
+    <string name="key_clear">Clear</string>
+    <string name="key_backspace">Delete</string>
+    <string name="key_parens">Brackets</string>
+    <string name="key_percent">Percent</string>
+    <string name="key_equals">Equals</string>
+    <string name="mode_basic">Basic</string>
+    <string name="mode_sci">Sci</string>
+    <string name="mode_units">Units</string>
+    <string name="menu_more">More options</string>
+    <string name="myanmar_digits">Myanmar digits (၁၂၃)</string>
+    <string name="error_domain">Not defined</string>
+    <string name="history_hint">Tap to use · Touch &amp; hold to remove</string>
+    <string name="unit_swap">Swap units</string>
+    <string name="choose_unit">Choose a unit</string>
+    <string name="key_sign">Plus or minus</string>
+    <string name="key_angle">Degrees or radians</string>
+</resources>

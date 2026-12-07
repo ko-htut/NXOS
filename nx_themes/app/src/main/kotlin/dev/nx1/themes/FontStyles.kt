@@ -1,7 +1,10 @@
 package dev.nx1.themes
 
 import android.content.Context
+import android.content.om.OverlayManager
 import android.graphics.Typeface
+import android.os.Process
+import android.os.UserHandle
 
 /**
  * NX font styles: framework font overlays (category android.theme.customization.font, built by
@@ -45,6 +48,25 @@ object FontStyles {
         CLEAN -> Typeface.create("source-sans-pro", Typeface.NORMAL)
         else -> Typeface.create("sans-serif", Typeface.NORMAL)
     }
+
+    /** Settings companion per style (Settings' own text styles name their fonts, so the framework overlay misses them). */
+    fun settingsOverlay(style: String): String? = overlay(style)?.let { "$it.settings" }
+
+    /**
+     * Turns on the Settings companion of [style] (and the others off), or all of them off for the stock font.
+     * Built by work/nx-fonts/build_font_overlays.py; needs CHANGE_OVERLAY_PACKAGES like IconPacks.
+     */
+    fun syncSettings(c: Context, style: String) = runCatching {
+        val manager = c.getSystemService(OverlayManager::class.java)
+        val user = Process.myUserHandle()
+        val exclusive = manager.javaClass.getMethod("setEnabledExclusiveInCategory", String::class.java, UserHandle::class.java)
+        val setEnabled = manager.javaClass.getMethod("setEnabled", String::class.java, Boolean::class.javaPrimitiveType, UserHandle::class.java)
+        val wanted = settingsOverlay(style)?.takeIf { ThemeStore.overlayInstalled(c, it) }
+        if (wanted != null) exclusive.invoke(manager, wanted, user)
+        else ALL.mapNotNull { settingsOverlay(it) }.filter { ThemeStore.overlayInstalled(c, it) }
+            .forEach { runCatching { setEnabled.invoke(manager, it, false, user) } }
+        wanted
+    }.onFailure { android.util.Log.w("NxFonts", "Settings font companion", it) }.getOrNull()
 
     /** Reads the active style back from the Monet JSON. */
     fun current(json: org.json.JSONObject): String {

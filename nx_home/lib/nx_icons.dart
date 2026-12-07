@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'launcher_platform.dart';
 import 'nx_bagan_icons.dart';
@@ -10,6 +11,7 @@ import 'nx_mowmow_layout.dart';
 import 'nx_naruto_icons.dart';
 import 'nx_panda_icons.dart';
 import 'nx_rouge_icons.dart';
+import 'nx_thirdparty_icons.dart';
 
 /// The active icon pack from NX Themes' state provider (DeviceStatus.iconPack).
 final nxIconPack = ValueNotifier<String>('nx');
@@ -19,8 +21,13 @@ final nxPackIcons = ValueNotifier<Map<String, ImageProvider>>(const {});
 String? _packIconsKey;
 
 /// Loads the applied data pack's icons when the pack (or its import) changes.
-Future<void> nxSyncPackIcons(LauncherPlatform platform, DeviceStatus status) async {
-  final key = status.homeIcons == null ? null : '${status.homeIcons}@${status.homeIconsStamp}';
+Future<void> nxSyncPackIcons(
+  LauncherPlatform platform,
+  DeviceStatus status,
+) async {
+  final key = status.homeIcons == null
+      ? null
+      : '${status.homeIcons}@${status.homeIconsStamp}';
   if (key == _packIconsKey) return;
   _packIconsKey = key;
   if (key == null) {
@@ -30,7 +37,9 @@ Future<void> nxSyncPackIcons(LauncherPlatform platform, DeviceStatus status) asy
   try {
     final bytes = await platform.packIcons();
     if (_packIconsKey != key) return;
-    nxPackIcons.value = {for (final e in bytes.entries) e.key: MemoryImage(e.value)};
+    nxPackIcons.value = {
+      for (final e in bytes.entries) e.key: MemoryImage(e.value),
+    };
   } catch (_) {
     _packIconsKey = null; // try again on the next status
   }
@@ -70,6 +79,11 @@ class NxIconSpec {
 
 NxIconSpec nxIconForApp(LauncherApp app) {
   final package = app.packageName.toLowerCase();
+  // Third-party apps with their own NX art (nx_thirdparty_icons.dart) are drawn through NxAppIcon's override.
+  // They are kept out of the substring rules below, so KBZ Mobile Banking ("...android.phone.kbz...") is not
+  // taken for the Phone app (dock, clock widget).
+  if (nxThirdPartyKind(package) != null)
+    return const NxIconSpec(NxIconKind.generic);
   bool matches(String value) => package.contains(value);
   // Remote-control apps (Mi Remote: com.duokan.phone.remotecontroller) carry "phone" in their package
   // but are not phones, so they are matched first.
@@ -137,7 +151,9 @@ class NxAppIcon extends StatelessWidget {
         valueListenable: nxPackIcons,
         builder: (context, packIcons, _) {
           final spec = nxIconForApp(app);
-          final override = _overlayIconKinds[app.packageName.toLowerCase()];
+          final override =
+              _overlayIconKinds[app.packageName.toLowerCase()] ??
+              nxThirdPartyKind(app.packageName);
           final image = packIcons[override ?? spec.kind.name];
           if (image != null) {
             return Image(
@@ -152,7 +168,12 @@ class NxAppIcon extends StatelessWidget {
             valueListenable: nxIconPack,
             builder: (context, pack, _) => CustomPaint(
               size: Size.square(size),
-              painter: NxIconPainter(spec, pack: pack, kindOverride: override),
+              painter: NxIconPainter(
+                spec,
+                pack: pack,
+                kindOverride: override,
+                pixelRatio: MediaQuery.devicePixelRatioOf(context),
+              ),
             ),
           );
         },
@@ -161,19 +182,33 @@ class NxAppIcon extends StatelessWidget {
   );
 }
 
+/// Icon art rendered once to a bitmap at its on-screen pixel size, keyed by pack, art, size and pixel
+/// ratio. Drawing a bitmap is one textured quad; the vector art is dozens of filled and stroked paths that
+/// the GPU renderer would otherwise tessellate again on every frame Home or All apps is drawn.
+final _iconRasters = <String, ui.Image>{};
+String? _iconRasterPack;
+
 /// An unframed, static vector family on a 64-unit canvas. No bitmap masks or blur.
 class NxIconPainter extends CustomPainter {
-  const NxIconPainter(this.spec, {this.pack = 'nx', this.kindOverride})
-    : quiet = false;
+  /// With [pixelRatio], the art is painted from a cached bitmap made at that ratio (see [_iconRasters]);
+  /// without it, the vector art is painted directly.
+  const NxIconPainter(
+    this.spec, {
+    this.pack = 'nx',
+    this.kindOverride,
+    this.pixelRatio,
+  }) : quiet = false;
 
   /// An NX object drawn for the Mow Mow pack: her palette, her face instead of the NX face, no sparkles.
   const NxIconPainter._object(this.spec)
     : pack = 'mowmow',
       kindOverride = null,
+      pixelRatio = null,
       quiet = true;
   final NxIconSpec spec;
   final String pack;
   final String? kindOverride;
+  final double? pixelRatio;
   final bool quiet;
 
   /// Mow Mow icon pack (work/nx-home-icons/mowmow.py): every NX object becomes a little Mow Mow.
@@ -304,8 +339,49 @@ class NxIconPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    final ratio = pixelRatio;
+    if (ratio == null || ratio <= 0 || size.isEmpty) {
+      _paintArt(canvas, size);
+      return;
+    }
+    final image = _raster(size, ratio);
+    canvas.drawImageRect(
+      image,
+      Rect.fromLTWH(0, 0, image.width.toDouble(), image.height.toDouble()),
+      Offset.zero & size,
+      Paint()..filterQuality = FilterQuality.low,
+    );
+  }
+
+  ui.Image _raster(Size size, double ratio) {
+    if (_iconRasterPack != pack || _iconRasters.length > 400) {
+      // One pack is on screen at a time; the old pack's bitmaps are freed with their last use.
+      _iconRasters.clear();
+      _iconRasterPack = pack;
+    }
+    final key = '$artworkKind|$quiet|${size.width}x${size.height}@$ratio';
+    return _iconRasters.putIfAbsent(key, () {
+      final width = math.max(1, (size.width * ratio).round());
+      final height = math.max(1, (size.height * ratio).round());
+      final recorder = ui.PictureRecorder();
+      final canvas = Canvas(recorder)
+        ..scale(width / size.width, height / size.height);
+      _paintArt(canvas, size);
+      final picture = recorder.endRecording();
+      final image = picture.toImageSync(width, height);
+      picture.dispose();
+      return image;
+    });
+  }
+
+  void _paintArt(Canvas canvas, Size size) {
     canvas.save();
     canvas.scale(size.width / 64, size.height / 64);
+    final override = kindOverride;
+    if (override != null && paintThirdPartyIcon(canvas, pack, override)) {
+      canvas.restore();
+      return;
+    }
     switch (pack) {
       case 'naruto':
         paintNarutoIcon(canvas, artworkKind);
@@ -903,5 +979,6 @@ class NxIconPainter extends CustomPainter {
   bool shouldRepaint(covariant NxIconPainter oldDelegate) =>
       oldDelegate.spec != spec ||
       oldDelegate.pack != pack ||
-      oldDelegate.kindOverride != kindOverride;
+      oldDelegate.kindOverride != kindOverride ||
+      oldDelegate.pixelRatio != pixelRatio;
 }

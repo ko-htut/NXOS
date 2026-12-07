@@ -9,8 +9,51 @@
     <!-- P3: NX Gallery is the gallery; Gallery3D stays installed but leaves the launcher and VIEW handling. -->
     <component-override package="com.android.gallery3d">
         <component class="com.android.gallery3d.app.GalleryActivity" enabled="false" />
+        <!-- 1.2: NX Themes answers "Set wallpaper"; Gallery3D's wallpaper cropper leaves the chooser. -->
+        <component class="com.android.gallery3d.app.Wallpaper" enabled="false" />
+    </component-override>
+    <!-- 1.2: NX Camera (com.mediatek.camera) is the camera; Camera2 stays installed but leaves the launcher
+         and every camera intent, so the power-button gesture and other apps open NX Camera directly. -->
+    <component-override package="com.android.camera2">
+        <component class="com.android.camera.CameraActivity" enabled="false" />
+        <component class="com.android.camera.CameraLauncher" enabled="false" />
+        <component class="com.android.camera.CaptureActivity" enabled="false" />
+        <component class="com.android.camera.VideoCamera" enabled="false" />
+        <component class="com.android.camera.SecureCameraActivity" enabled="false" />
     </component-override>
     <component-override package="org.chromium.webview_shell">
         <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
+    </component-override>
+    <!-- NX core apps: NX Clock is the clock. DeskClock stays installed (its alarm receivers keep working) but
+         leaves the launcher and the SET_ALARM / SET_TIMER / SHOW_ALARMS handling. -->
+    <component-override package="com.android.deskclock">
+        <component class="com.android.deskclock.DeskClock" enabled="false" />
+        <component class="com.android.deskclock.HandleApiCalls" enabled="false" />
+        <component class="com.android.deskclock.HandleSetAlarmApiCalls" enabled="false" />
+    </component-override>
+    <!-- NX Calendar is the calendar (event INSERT / EDIT / VIEW and reminders); the stock app's screens and its
+         reminder receiver are off, so NX Calendar posts reminders and nothing notifies twice. -->
+    <component-override package="com.android.calendar">
+        <component class="com.android.calendar.AllInOneActivity" enabled="false" />
+        <component class="com.android.calendar.EditEventActivity" enabled="false" />
+        <component class="com.android.calendar.EventInfoActivity" enabled="false" />
+        <component class="com.android.calendar.alerts.AlertReceiver" enabled="false" />
+    </component-override>
+    <!-- NX Contacts is the contacts list; the stock Contacts app stays for its other screens. -->
+    <component-override package="com.android.contacts">
+        <component class="com.android.contacts.activities.PeopleActivity" enabled="false" />
+    </component-override>
+    <!-- NX Files is the file manager; DocumentsUI stays the system file picker but leaves the launcher. -->
+    <component-override package="com.android.documentsui">
+        <component class="com.android.documentsui.LauncherActivity" enabled="false" />
+    </component-override>
+    <!-- NX Phone and NX Messages (with MMS since 1.1) are the phone and SMS apps (NXIdentity names them the default
+         DIALER / SMS holders). The stock Dialer and Messaging stay installed, with their in-call and SMS parts, but
+         leave the launcher; a phone that still has them as defaults keeps working through the default-app settings. -->
+    <component-override package="com.android.dialer">
+        <component class="com.android.dialer.main.impl.MainActivity" enabled="false" />
+    </component-override>
+    <component-override package="com.android.messaging">
+        <component class="com.android.messaging.ui.conversationlist.ConversationListActivity" enabled="false" />
     </component-override>
 </config>

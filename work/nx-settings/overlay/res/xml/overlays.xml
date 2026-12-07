@@ -1,5 +1,7 @@
 <overlay>
     <item target="string/about_settings" value="@string/nx_about" />
+    <item target="xml/sound_settings" value="@xml/sound_settings" />
+    <item target="string/sound_category_call_ringtone_vibrate_title" value="@string/nx_sounds_title" />
     <item target="xml/top_level_settings_expressive" value="@xml/top_level_settings_expressive" />
     <item target="drawable/ic_homepage_device" value="@drawable/nx_homepage_nx" />
     <item target="color/homepage_network_background" value="@color/nx_mint_bg" />
@@ -70,4 +72,82 @@
     <item target="dimen/settingslib_preference_corner_radius" value="@dimen/nx_card_radius" />
     <item target="dimen/settingslib_entry_bg_radius" value="@dimen/nx_card_radius" />
     <item target="layout/settings_homepage_container" value="@layout/settings_homepage_container" />
+    <!-- S7: 320 dp density (row inside padding 12 dp, two-target gap 8 dp, M3 search bar); see work/nx-settings/RESEARCH-320DP.md -->
+    <item target="style/ExpressiveTwoTargetDividerStyle" value="@style/ExpressiveTwoTargetDividerStyle" />
+    <item target="style/ExpressivePreferenceTextFrameStyle" value="@style/ExpressivePreferenceTextFrameStyle" />
+    <item target="style/ActionPrimaryButton" value="@style/ActionPrimaryButton" />
+    <item target="style/SearchBarStyle_v2" value="@style/SearchBarStyle_v2" />
+    <item target="drawable/settingslib_round_background" value="@drawable/nx_round_background" />
+    <item target="drawable/settingslib_round_background_bottom" value="@drawable/nx_round_background_bottom" />
+    <item target="drawable/settingslib_round_background_bottom_highlighted" value="@drawable/nx_round_background_bottom_highlighted" />
+    <item target="drawable/settingslib_round_background_bottom_selected" value="@drawable/nx_round_background_bottom_selected" />
+    <item target="drawable/settingslib_round_background_center" value="@drawable/nx_round_background_center" />
+    <item target="drawable/settingslib_round_background_center_highlighted" value="@drawable/nx_round_background_center_highlighted" />
+    <item target="drawable/settingslib_round_background_center_selected" value="@drawable/nx_round_background_center_selected" />
+    <item target="drawable/settingslib_round_background_highlighted" value="@drawable/nx_round_background_highlighted" />
+    <item target="drawable/settingslib_round_background_selected" value="@drawable/nx_round_background_selected" />
+    <item target="drawable/settingslib_round_background_top" value="@drawable/nx_round_background_top" />
+    <item target="drawable/settingslib_round_background_top_highlighted" value="@drawable/nx_round_background_top_highlighted" />
+    <item target="drawable/settingslib_round_background_top_selected" value="@drawable/nx_round_background_top_selected" />
+    <item target="dimen/search_bar_min_height" value="@dimen/nx_search_bar_min_height" />
+    <item target="dimen/search_bar_text_size" value="@dimen/nx_search_bar_text_size" />
+    <item target="layout/preference_volume_slider" value="@layout/nx_preference_volume_slider" />
+    <item target="layout/more_settings_button" value="@layout/nx_more_settings_button" />
+    <item target="drawable/search_bar_selected_background" value="@drawable/nx_search_bar_selected_background" />
+    <!-- NX-GLYPHS-INNER (S10) -->
+    <item target="drawable/ic_settings_wireless" value="@drawable/nx2_ic_settings_wireless" />
+    <item target="drawable/ic_sim_card" value="@drawable/nx2_ic_sim_card" />
+    <item target="drawable/ic_airplanemode_active" value="@drawable/nx2_ic_airplanemode_active" />
+    <item target="drawable/ic_wifi_tethering" value="@drawable/nx2_ic_wifi_tethering" />
+    <item target="drawable/ic_settings_data_usage" value="@drawable/nx2_ic_settings_data_usage" />
+    <item target="drawable/ic_vpn_key" value="@drawable/nx2_ic_vpn_key" />
+    <item target="drawable/ic_calls_sms" value="@drawable/nx2_ic_calls_sms" />
+    <item target="drawable/ic_add_24dp" value="@drawable/nx2_ic_add_24dp" />
+    <item target="drawable/ic_cast_24dp" value="@drawable/nx2_ic_cast_24dp" />
+    <item target="drawable/ic_nfc" value="@drawable/nx2_ic_nfc" />
+    <item target="drawable/ic_media_stream" value="@drawable/nx2_ic_media_stream" />
+    <item target="drawable/ic_local_phone_24_lib" value="@drawable/nx2_ic_local_phone_24_lib" />
+    <item target="drawable/ic_ring_volume" value="@drawable/nx2_ic_ring_volume" />
+    <item target="drawable/ic_notifications" value="@drawable/nx2_ic_notifications" />
+    <item target="drawable/ic_storage" value="@drawable/nx2_ic_storage" />
+    <item target="drawable/ic_storage_apps" value="@drawable/nx2_ic_storage_apps" />
+    <item target="drawable/ic_photo_library" value="@drawable/nx2_ic_photo_library" />
+    <item target="drawable/ic_local_movies" value="@drawable/nx2_ic_local_movies" />
+    <item target="drawable/ic_videogame_vd_theme_24" value="@drawable/nx2_ic_videogame_vd_theme_24" />
+    <item target="drawable/ic_folder_vd_theme_24" value="@drawable/nx2_ic_folder_vd_theme_24" />
+    <item target="drawable/ic_category_vd_theme_24" value="@drawable/nx2_ic_category_vd_theme_24" />
+    <item target="drawable/ic_trash_can" value="@drawable/nx2_ic_trash_can" />
+    <item target="drawable/ic_delete" value="@drawable/nx2_ic_delete" />
+    <item target="drawable/ic_android_vd_theme_24" value="@drawable/nx2_ic_android_vd_theme_24" />
+    <item target="drawable/ic_database_vd_theme_24" value="@drawable/nx2_ic_database_vd_theme_24" />
+    <item target="drawable/ic_settings_languages" value="@drawable/nx2_ic_settings_languages" />
+    <item target="drawable/ic_settings_keyboards" value="@drawable/nx2_ic_settings_keyboards" />
+    <item target="drawable/ic_gesture_24px" value="@drawable/nx2_ic_gesture_24px" />
+    <item target="drawable/ic_settings_gestures" value="@drawable/nx2_ic_settings_gestures" />
+    <item target="drawable/ic_settings_date_time" value="@drawable/nx2_ic_settings_date_time" />
+    <item target="drawable/ic_settings_multiuser" value="@drawable/nx2_ic_settings_multiuser" />
+    <item target="drawable/ic_restore" value="@drawable/nx2_ic_restore" />
+    <item target="drawable/ic_system_update" value="@drawable/nx2_ic_system_update" />
+    <item target="drawable/ic_device_diagnostics" value="@drawable/nx2_ic_device_diagnostics" />
+    <item target="drawable/ic_default_controller" value="@drawable/nx2_ic_default_controller" />
+    <item target="drawable/ic_settings_mouse" value="@drawable/nx2_ic_settings_mouse" />
+    <item target="drawable/ic_settings_touchpad" value="@drawable/nx2_ic_settings_touchpad" />
+    <item target="drawable/ic_adaptive_font_download" value="@drawable/nx2_ic_adaptive_font_download" />
+    <item target="drawable/ic_color_and_motion" value="@drawable/nx2_ic_color_and_motion" />
+    <item target="drawable/ic_accessibility_magnification" value="@drawable/nx2_ic_accessibility_magnification" />
+    <item target="drawable/ic_tap_assistance" value="@drawable/nx2_ic_tap_assistance" />
+    <item target="drawable/ic_system_controls" value="@drawable/nx2_ic_system_controls" />
+    <item target="drawable/ic_vibration" value="@drawable/nx2_ic_vibration" />
+    <item target="drawable/ic_pointer_and_touchpad" value="@drawable/nx2_ic_pointer_and_touchpad" />
+    <item target="drawable/ic_sticky_keys" value="@drawable/nx2_ic_sticky_keys" />
+    <item target="drawable/ic_captioning" value="@drawable/nx2_ic_captioning" />
+    <item target="drawable/ic_live_caption" value="@drawable/nx2_ic_live_caption" />
+    <item target="drawable/ic_rtt_settings" value="@drawable/nx2_ic_rtt_settings" />
+    <item target="drawable/ic_audio_description" value="@drawable/nx2_ic_audio_description" />
+    <item target="drawable/ic_flash_notification" value="@drawable/nx2_ic_flash_notification" />
+    <item target="drawable/ic_hearing_aid" value="@drawable/nx2_ic_hearing_aid" />
+    <item target="drawable/ic_audio_adjustment" value="@drawable/nx2_ic_audio_adjustment" />
+    <item target="drawable/ic_reduce_bright_colors" value="@drawable/nx2_ic_reduce_bright_colors" />
+    <item target="drawable/ic_color_inversion" value="@drawable/nx2_ic_color_inversion" />
+    <!-- /NX-GLYPHS-INNER -->
 </overlay>

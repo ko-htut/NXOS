@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">စာတိုများ</string>
+    <string name="new_message">စာ အသစ်</string>
+    <string name="no_conversations">စာ မရှိသေးပါ</string>
+    <string name="access_title">စာတိုတွေကို ဖွင့်ခွင့် ပေးပါ</string>
+    <string name="access_body">NX Messages က စာတို (SMS) နဲ့ ပုံပါတဲ့ စာ (MMS) တွေကို ဖတ်ပြီး ပို့ပါတယ်။</string>
+    <string name="allow">ခွင့်ပြုမယ်</string>
+    <string name="default_title">NX Messages ကို default လုပ်မလား?</string>
+    <string name="default_body">Default app ပဲ စာအသစ်နဲ့ ပုံပါတဲ့ စာ (MMS) တွေကို လက်ခံပါတယ်။</string>
+    <string name="make_default">Default လုပ်မယ်</string>
+    <string name="delete_conversation_q">ဒီ စကားဝိုင်းကို ဖျက်မလား?</string>
+    <string name="delete_conversation_body">စာ အားလုံး ပျက်ပါမယ်။</string>
+    <string name="delete">ဖျက်မယ်</string>
+    <string name="cancel">မလုပ်တော့ပါ</string>
+    <string name="back">နောက်သို့</string>
+    <string name="to_hint">သို့: နံပါတ်</string>
+    <string name="choose_contact">အဆက်အသွယ် ရွေးမယ်</string>
+    <string name="call">ခေါ်မယ်</string>
+    <string name="write_hint">စာ ရေးပါ</string>
+    <string name="send">ပို့မယ်</string>
+    <string name="need_recipient">နံပါတ် အရင် ထည့်ပါ</string>
+    <string name="copied">ကူးပြီးပါပြီ</string>
+    <string name="not_sent">မပို့ရပါ</string>
+    <string name="sending">ပို့နေပါတယ်…</string>
+    <string name="channel_messages">စာတိုများ</string>
+    <string name="attach_picture">ပုံ ပူးတွဲမယ်</string>
+    <string name="remove_picture">ပုံ ဖယ်မယ်</string>
+    <string name="picture_message">ပုံပါတဲ့ စာ</string>
+    <string name="downloading">ဒေါင်းလုဒ်လုပ်နေတယ်…</string>
+    <string name="tap_to_download">ဒေါင်းလုဒ်လုပ်ဖို့ နှိပ်ပါ</string>
+    <string name="mms_needs_default">ပုံပို့ဖို့ NX Messages ကို default app လုပ်ပါ။</string>
+    <string name="picture_unreadable">ပုံကို ဖတ်လို့ မရပါ</string>
+</resources>

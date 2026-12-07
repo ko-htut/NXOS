@@ -1,0 +1,4 @@
+gap 669 ms at 0.67 s
+gap 51 ms at 0.72 s
+gap 205 ms at 0.96 s
+frames 170, gaps>33ms 3

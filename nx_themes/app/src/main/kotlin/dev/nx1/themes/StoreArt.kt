@@ -23,8 +23,8 @@ object StoreArt {
 
     /** Draws the pack's home (or lock) wallpaper to cover w x h. */
     fun drawWallpaper(c: Context, cv: Canvas, spec: NxThemeSpec, w: Float, h: Float, lock: Boolean = false) {
-        if (spec.wallpaper == NxThemeSpec.WP_PACK) {
-            DataPacks.wallpaperPreview(c, spec.id, lock)?.let {
+        ThemeStore.wallpaperPack(spec)?.let { packId ->
+            DataPacks.wallpaperPreview(c, packId, lock)?.let {
                 IllustratedWallpaperArt.draw(cv, it, w, h, Paint(Paint.FILTER_BITMAP_FLAG)); return
             }
         }
@@ -46,9 +46,10 @@ object StoreArt {
         cv.restore()
     }
 
-    /** The four dock icons a pack shows in the store: a data pack's own PNGs, else its library pack's. */
+    /** The four dock icons a pack shows in the store: a data pack's own PNGs (or a saved mix's), else its library pack's. */
     fun previewIcons(c: Context, spec: NxThemeSpec): List<android.graphics.drawable.Drawable> =
-        DataPacks.previewIcons(c, spec.id) ?: IconPacks.previewIcons(spec.iconPack).map { c.getDrawable(it)!! }
+        DataPacks.previewIcons(c, spec.homeIcons ?: spec.id)
+            ?: IconPacks.previewIcons(if (spec.iconPack == IconPacks.KEEP) IconPacks.current(c) else spec.iconPack).map { c.getDrawable(it)!! }
 
     fun headlineStyle(spec: NxThemeSpec) = if (spec.font == FontStyles.KEEP) FontStyles.DEFAULT else spec.font
 
@@ -68,7 +69,14 @@ object StoreArt {
     fun banner(c: Context, spec: NxThemeSpec): Bitmap? {
         if (DataPacks.isData(spec.id)) return DataPacks.banner(c, spec.id)
         val res = BANNERS[spec.id] ?: return null
-        return cache.get(res) ?: android.graphics.BitmapFactory.decodeResource(c.resources, res)?.also { cache.put(res, it) }
+        cache.get(res)?.let { return it }
+        // Banners are 1080 px wide; decode them no wider than the screen (half size on the 540 px NX1).
+        val bounds = android.graphics.BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        android.graphics.BitmapFactory.decodeResource(c.resources, res, bounds)
+        val options = android.graphics.BitmapFactory.Options().apply {
+            inSampleSize = DataPacks.sampleFor(bounds.outWidth, c.resources.displayMetrics.widthPixels)
+        }
+        return android.graphics.BitmapFactory.decodeResource(c.resources, res, options)?.also { cache.put(res, it) }
     }
 }
 
@@ -163,10 +171,13 @@ class PackBanner(context: Context, private val spec: NxThemeSpec, private val su
         p.color = Color.WHITE
         p.typeface = FontStyles.headline(StoreArt.headlineStyle(spec)); p.textSize = 28 * d
         val textW = w * .55f
-        cv.drawText(fit(spec.name, textW), 20 * d, h - 40 * d, p)
-        p.typeface = FontStyles.body(StoreArt.headlineStyle(spec)); p.textSize = 13 * d
-        p.color = Color.argb(225, 255, 255, 255)
-        cv.drawText(fit(subtitle, textW), 20 * d, h - 18 * d, p)
+        // Without a subtitle the name sits on the bottom line by itself.
+        cv.drawText(fit(spec.name, textW), 20 * d, h - (if (subtitle.isEmpty()) 22 else 40) * d, p)
+        if (subtitle.isNotEmpty()) {
+            p.typeface = FontStyles.body(StoreArt.headlineStyle(spec)); p.textSize = 13 * d
+            p.color = Color.argb(225, 255, 255, 255)
+            cv.drawText(fit(subtitle, textW), 20 * d, h - 18 * d, p)
+        }
         cv.restore()
     }
 }

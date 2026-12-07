@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">Phone</string>
+    <string name="keypad">Keypad</string>
+    <string name="recents">Recents</string>
+    <string name="contacts">Contacts</string>
+    <string name="call">Call</string>
+    <string name="delete">Delete</string>
+    <string name="no_app">No app can do this</string>
+    <string name="call_failed">Couldn\'t start the call</string>
+    <string name="no_calls">No calls yet</string>
+    <string name="allow_call_log">Tap to allow access to your call history</string>
+    <string name="unknown">Unknown</string>
+    <string name="default_hint">Calls show on the default phone app</string>
+    <string name="make_default">Make default</string>
+    <string name="incoming_call">Incoming call</string>
+    <string name="ongoing_call">Call in progress</string>
+    <string name="calling">Calling…</string>
+    <string name="on_hold">On hold</string>
+    <string name="call_ended">Call ended</string>
+    <string name="answer">Answer</string>
+    <string name="decline">Decline</string>
+    <string name="hang_up">Hang up</string>
+    <string name="mute">Mute</string>
+    <string name="speaker">Speaker</string>
+    <string name="hold">Hold</string>
+    <string name="hide_keypad">Hide keypad</string>
+    <string name="channel_incoming">Incoming calls</string>
+    <string name="channel_ongoing">Ongoing calls</string>
+</resources>

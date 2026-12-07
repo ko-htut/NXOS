@@ -126,3 +126,109 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
   overlaid but DreamManager reads them before dynamic overlays apply, so they need a static overlay later. At 100%
   the MTK charger toggles charging and ends the dream.
 - **Rollback:** `out/previous-2026-11-24k/`, then `-i`, `-j`.
+
+## NX core apps + 320 dp Settings (2026-11-26, flashed and verified)
+
+- **Super:** expanded SHA-256 `5f7cb989f3c899012d34c5bdf393cef0f121888ef18860128830979587b38e5f`, 274 chunks,
+  `validate_super.py` OK (every China partition byte-identical, system_a = system-nx.img `20e5fbba251c…`).
+- **What it adds:**
+  - NX core apps in `/system/app` (platform key): NXCalculator, NXClock, NXFiles, NXCalendarApp, NXContactsApp,
+    NXMessages, NXPhone (`work/nx-core-apps/PLAN.md`).
+  - Stock screens off through `nx-component-overrides.xml`: DeskClock (launcher, SET_ALARM, SET_TIMER), Calendar
+    (launcher, event screens, reminder receiver: NX Calendar posts reminders), Contacts (PeopleActivity), DocumentsUI
+    (launcher only; it stays the system file picker). Dialer and Messaging stay the default phone / SMS apps.
+  - NX Home 0.19.1 (no icon reflow while the keyboard is up), NX Themes 2.13, NX Quickstep 0.13.7 (nav bar takes
+    touches only in its 24 dp inset), NX Settings 1.13.1 (S6–S11).
+- **Flashed** 2026-11-26 11:57 from the bootloader over USB (161 s, 39 sparse chunks), after `dumpsys battery`
+  showed `USB powered: true`. The first try at 05:45 was held because the phone was not on USB.
+- **Checked after boot:** `sys.boot_completed=1`, NX OS 1.2, slot a, empty crash buffer. All seven core apps have a
+  `/system/app` copy. The launcher lists the NX apps and no longer lists stock Clock, Calendar, Contacts or Files.
+  SET_ALARM and SET_TIMER open `dev.nx1.clock/.HandleApiCalls`. Calendar INSERT/VIEW events open
+  `dev.nx1.calendar/.EventActivity`. HOME is NX Home, the recents RRO is on and `NXNavigationBar` is up.
+- **Gap, fixed after the flash:** `VIEW content://com.android.calendar/time/<ms>` (open the calendar at a date) had
+  no handler once AllInOneActivity was off. NX Calendar 1.0.4 (versionCode 5) takes it in CalendarActivity, with and
+  without the provider's `time/epoch` type, and selects that day.
+- **Data updates after the flash** (installed on the phone, not in this super; the next `build_nx_system.py` run picks
+  them up from `outputs/`): all seven core apps, for the white band under the nav bar, one font in text fields and
+  dialogs, Messages' cut date, Phone's empty Recents, the DEFAULT category on MAIN + APP_* and the notification ask.
+  List and checks: `work/nx-core-apps/PLAN.md`, "Flash ပြီးနောက် ပြင်ခဲ့တာ".
+  Also NX Themes 2.14 (the INPUTS entry now points at `NX-Themes-2.14.apk`), NX Quickstep 0.13.8, NX Gallery 1.1.1
+  and NX Browser 1.0.1, which turn off the same contrast scrim.
+- **Rollback:** `out/previous-2026-11-26a/` (the super flashed on 2026-11-25, NX Themes 2.10 / NX Home 0.19.0).
+
+## NX core app fixes in the super (2026-11-26 b, flashed and verified)
+
+- **Super:** expanded SHA-256 `ef7e862c4b45d9056f1ffe029e9bce1e9154d25b9d94f82708f22673384f2f23`, 274 chunks,
+  `validate_super.py` OK (China partitions match, system_a = system-nx.img `d6309ab0b5bd…`). Log: `out/build-2026-11-26b.log`.
+- **What changed from 2026-11-26 a:** the post-flash data updates above go into `/system`: NX Calculator 1.1.4,
+  Clock 1.1.3, Files 1.0.4, Calendar 1.0.5, Contacts 1.0.1, Messages 1.0.1, Phone 1.0.1, NX Themes 2.14,
+  NX Quickstep 0.13.8, NX Gallery 1.1.1, NX Browser 1.0.1. The receipt holds the SHA-256 of each of those APKs.
+- **Flashed** 12:33–12:36 from the bootloader over USB (163 s), after `USB powered: true` and no call in progress.
+- **Checked after boot:** `sys.boot_completed=1`, NX OS 1.2, slot a, empty crash buffer, every app above at its new
+  version in `/system`, HOME = NX Home, APP_CONTACTS = NX Contacts, the calendar `time/` link = NX Calendar,
+  SET_ALARM = NX Clock, `NXNavigationBar` up, recents and identity RROs on. The phone stayed locked, so the screens
+  were not opened again; the same APKs were checked on screen as data updates before the build (PLAN.md).
+- **Rollback:** `out/previous-2026-11-26b/` (the 2026-11-26 a super, SHA-256 of the sparse file `7b1e622e…`).
+
+## NX apps replace stock Phone, Messages, Calculator (2026-11-26 c, flashed; on-phone MMS / call tests skipped)
+
+- **Super:** expanded SHA-256 `6dc781aece17bb94eb4b8fd002115143d79194022470306051c59017a8e75246`, 274 chunks,
+  `validate_super.py` OK (system_a = system-nx.img `4637f543d58d…`). Log: `out/build-2026-11-26c.log`.
+- **What changed from b:** NX Calculator 1.1.5, Clock 1.1.4, Files 1.0.5, Calendar 1.0.6, Contacts 1.0.2 (strict review
+  fixes: keyboard inset, Myanmar digits and chips, timer text, one-line titles), NX Messages 1.1 (MMS: download, store,
+  send, pictures), NX Phone 1.1 (proximity screen-off in calls), NXIdentity 1.6 (`config_defaultDialer` /
+  `config_defaultSms` = NX Phone / NX Messages for a new phone), component overrides for the stock Dialer
+  (`main.impl.MainActivity`) and Messaging (`ConversationListActivity`) launchers. The stock Calculator (an adb data
+  app) was uninstalled on the phone, at the owner's request.
+- **Flashed** 13:29–13:32 from the bootloader over USB (162 s), after `USB powered: true` and no call. USB adb dropped
+  after the reboot (known); the checks ran over Wi-Fi adb.
+- **Checked after boot:** boot completed, NX OS 1.2, slot a, empty crash buffer, every app at its new version, the drawer
+  lists one Calculator / Phone / Messages (the NX ones), `cmd overlay lookup` gives dev.nx1.phone / dev.nx1.messages for
+  the default dialer / SMS configs, DIAL and tel: open NX Phone, APP_MESSAGING opens NX Messages.
+- **Roles stay as they were:** DIALER = com.android.dialer, SMS = com.android.messaging (the defaults only apply to a new
+  phone; the owner switches in NX Phone / NX Messages "Make default"). Until then smsto: links open the stock Messaging
+  compose screen, and incoming SMS / MMS go to it.
+- **After the flash:** NX Phone 1.1.1 (data update, next super): the call log VIEW (missed-call notifications) opened
+  stock Contacts' "not a phone" screen because the stock Dialer's main screen is off; NX Phone now answers it with Recents.
+- **Not tested:** a real MMS send / receive and a real call through NX Phone (the owner chose to flash first).
+- **Rollback:** `out/previous-2026-11-26c/` (super b, sparse SHA-256 `d6e4fc16…`).
+- **After super c (on-phone tests, 14:00–14:35):** NX Phone and NX Messages made the defaults with the owner's OK. Found:
+  NXIdentity 1.6's `config_defaultDialer` = NX Phone made NX Phone Telecom's *system dialer* too, and when default = system
+  Telecom binds only `<pkg>/com.android.incallui.InCallServiceImpl` — missing in NX Phone, so a real incoming call had no
+  screen. NX Phone 1.1.2 answers to that class name (data update, works now); NX Phone 1.1.3 also fixes a crash on every
+  incoming call (its call list was shadowed by `InCallService.getCalls()`). NXIdentity 1.7 puts the stock Dialer back as
+  the system dialer (the emergency / fallback in-call screen); it is a static RRO, so it needs the next super. NX Messages
+  1.1.1: download timeout, stale "downloading" bubble, picture snippet, unreadable shared picture, READ_CELL_BROADCASTS.
+
+## Super d: NX Home 0.19.3 icons, NX Phone 1.1.3, NXIdentity 1.7 (2026-11-28, flashed and verified)
+
+- **Super:** expanded SHA-256 `5dffd9d55311784d54e16394ec952bc7561cb768de4642c33fae3b51eca1bbc4`, 274 chunks,
+  `validate_super.py` OK (system_a = system-nx.img `4b38fa9d5f19…`). Log: `out/build-2026-11-28.log`.
+- **What changed from c:** NX Home 0.19.3 (every icon pack draws its own icon for 41 third-party and 37 Google apps,
+  `work/nx-icons-thirdparty/`), NX Phone 1.1.3 (no crash on an incoming call; Telecom's system-dialer class name),
+  NX Messages 1.1.1 (MMS fixes), NXIdentity 1.7 (stock Dialer stays Telecom's system dialer; NX Messages the default
+  SMS app for a new phone). The receipt holds the SHA-256 of each.
+- **Flashed** 16:58–17:01 from the bootloader (163 s). USB showed power but no USB adb; `svc usb resetUsbPort 0` over
+  Wi-Fi brought USB adb back, which proved the data cable before the reboot to the bootloader.
+- **Checked after boot:** boot completed, NX OS 1.2, slot a, every NX app at its new version; `telecom
+  get-default-dialer` = dev.nx1.phone, `get-system-dialer` = com.android.dialer (System Dialer component
+  `com.android.dialer/com.android.incallui.InCallServiceImpl`, the emergency / fallback in-call screen); roles SMS =
+  NX Messages, DIALER = NX Phone; `config_defaultDialer` = com.android.dialer, `config_defaultSms` = dev.nx1.messages.
+  No NX app crashed. Play services and the Play Store crash at boot on permission denials (data-installed GApps without
+  privileged permissions; not from this super).
+- **Rollback:** `out/previous-2026-11-26d/` (super c, sparse SHA-256 `52115e64…`).
+
+## Super e: NX Home 0.19.4 smooth All apps motion (2026-11-28, flashed and verified)
+
+- **Super:** expanded SHA-256 `cda78ae45725640c18e5eb00ab6577c2f658b5405b75fa5931ab1890f5670299`, 274 chunks,
+  `validate_super.py` OK (system_a = system-nx.img `bc65c2d7b8ae…`). Log: `out/build-2026-11-28e.log`.
+- **What changed from d:** only NX Home 0.19.4 (`outputs/NX-Home-0.19.4-release-arm64.apk`, SHA-256 `1f3d4127…`).
+  It has Impeller, a finger-following All apps drawer with a spring, Home moved as a snapshot, and icon bitmaps
+  (`nx_home/README.md` "Drawer motion and rendering").
+- **Flashed** 18:56–18:59 from the bootloader (162 s), after USB adb and `USB powered: true`.
+- **Checked after boot** (36 s to boot_completed):
+  - NX OS 1.2 on slot a; NX Home 0.19.4 in /system and as the data copy; the Impeller (Vulkan) backend is in use.
+  - Telecom: the default dialer is dev.nx1.phone and the system dialer is com.android.dialer.
+  - Roles: SMS = NX Messages, DIALER = NX Phone, HOME = NX Home.
+  - The only crash was Play services at boot, as before.
+- **Rollback:** `out/previous-2026-11-28e/` (super d, expanded SHA-256 `5dffd9d5…`).

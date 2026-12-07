@@ -160,4 +160,12 @@
     <string name="wn_themepro_d">Make your own themes, NX wallpapers for home and lock, and a live wallpaper</string>
     <string name="wn_icons_t">NX icons everywhere</string>
     <string name="wn_icons_d">The same NX icons in Settings, Recents, notifications and the share sheet</string>
+    <!-- NX Island (prototype) -->
+    <string name="island_charging">Charging</string>
+    <string name="island_full_in">Full in %1$s</string>
+    <string name="island_plugged">Plugged in</string>
+    <string name="island_battery_low">Battery low</string>
+    <string name="island_battery_saver">Tap for Battery Saver</string>
+    <string name="island_incoming">Incoming call</string>
+    <string name="island_playing">Playing</string>
 </resources>

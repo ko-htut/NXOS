@@ -180,7 +180,6 @@
     <string name="store_in_use">In use</string>
     <string name="store_has_wallpaper_short">Wallpaper</string>
     <string name="detail_includes">Wallpaper for home and lock · %1$s icons · sounds · %2$s font</string>
-    <string name="store_summary_line">Icons · sounds · %1$s font</string>
     <string name="store_has_sounds">Sounds</string>
     <string name="preview_sounds">Sounds</string>
     <string name="sound_ringtone">Ringtone</string>
@@ -188,8 +187,6 @@
     <string name="sound_alarm">Alarm</string>
     <string name="sound_play">Play %1$s</string>
     <string name="sound_keep">Keep current</string>
-    <string name="sound_keep_long">This pack keeps your current sounds.</string>
-    <string name="sound_missing">This pack\'s sounds come with the next NX OS update.</string>
     <string name="sound_ui_note">Lock, unlock and charging sounds change too. Lock sounds change after a restart.</string>
     <string name="icons_tab_hint">Changes only the app icons. Colours, wallpaper and sounds stay as they are.</string>
     <string name="store_use_short">Use</string>
@@ -204,5 +201,71 @@
     <string name="pack_remove_confirm">Remove %1$s from this phone? The current look stays until you apply another one.</string>
     <string name="pack_live_name">NX theme pack (live)</string>
     <string name="pack_live_description">The home wallpaper of the theme pack you applied, with its moving effects.</string>
+    <string name="sounds_title">Ringtones &amp; vibration</string>
+    <string name="sounds_section_sounds">Sounds</string>
+    <string name="sounds_section_vibration">Vibration</string>
+    <string name="sounds_ring_vibration">Ring vibration</string>
+    <string name="sounds_vibration_standard">Standard</string>
+    <string name="sounds_use">Use</string>
+    <string name="sounds_none">None</string>
     <string name="pack_removed">%1$s removed</string>
+    <!-- 2.15: store search and categories (StoreSearch) -->
+    <string name="tag_all">All</string>
+    <string name="tag_anime">Anime</string>
+    <string name="tag_myanmar">Myanmar</string>
+    <string name="tag_cute">Cute</string>
+    <string name="tag_dark">Dark</string>
+    <string name="tag_elegant">Elegant</string>
+    <string name="tag_colour">Colours</string>
+    <string name="tag_animal">Animals</string>
+    <string name="tag_tech">Tech</string>
+    <string name="tag_live">Live</string>
+    <string name="tag_minimal">Minimal</string>
+    <string name="search_hint">Search themes, icons and fonts</string>
+    <string name="search_clear">Clear search</string>
+    <string name="search_none">Nothing found</string>
+    <string name="search_packs">Theme packs (%1$d)</string>
+    <!-- 2.15: lock clock style names (LockClocks) -->
+    <string name="clock_round">Round</string>
+    <string name="clock_chubby">Chubby</string>
+    <string name="clock_dash">Dash</string>
+    <string name="clock_light">Light</string>
+    <string name="clock_elegant">Elegant</string>
+    <string name="clock_royal">Royal</string>
+    <string name="clock_calm">Calm</string>
+    <string name="clock_tech">Tech</string>
+    <!-- 2.15: what a pack changes, and where each part comes from (pack page) -->
+    <string name="detail_changes">In this pack</string>
+    <string name="src_keep">Keeps yours</string>
+    <string name="change_colours_wallpaper">From your wallpaper</string>
+    <string name="change_always_dark">always dark</string>
+    <string name="change_always_light">always light</string>
+    <string name="change_wallpaper_own">This pack\'s art</string>
+    <string name="change_wallpaper_live">This pack\'s art · moving</string>
+    <string name="change_wallpaper_drawn">NX art in this colour</string>
+    <string name="change_from">From %1$s</string>
+    <string name="change_set">%1$s set</string>
+    <string name="change_own">This pack\'s own</string>
+    <string name="change_home_icons">Home icons</string>
+    <string name="change_home_own">Own %1$d/%2$d · others: %3$s</string>
+    <string name="change_system_icons">System icons</string>
+    <string name="change_system_set">%1$s set · %2$d apps</string>
+    <string name="change_ringtones">Ringtones</string>
+    <string name="change_ui_sounds">System sounds, vibration</string>
+    <string name="change_clock">Lock clock</string>
+    <string name="info_version">Version %1$d</string>
+    <string name="info_by">by %1$s</string>
+    <!-- 2.15: apply result sheet -->
+    <string name="report_not_in_pack">Not in this pack</string>
+    <string name="report_not_on_phone">Not in this phone\'s NX OS yet</string>
+    <string name="report_icons">System apps %1$d/%2$d</string>
+    <string name="report_home_icons">Home screen</string>
+    <string name="report_count">%1$d/%2$d</string>
+    <string name="report_retry">Try the failed parts again</string>
+    <string name="report_hide">Hide</string>
+    <!-- 2.15: recent looks and saved mixes (Mine) -->
+    <string name="history_title">Recent looks</string>
+    <string name="history_restore_named">Go back to %1$s</string>
+    <string name="mix_title">Save this look</string>
+    <string name="mix_default_name">My look</string>
 </resources>

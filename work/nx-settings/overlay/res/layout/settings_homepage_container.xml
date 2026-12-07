@@ -73,7 +73,7 @@
               android:paddingStart="4dp"
               android:text="@*com.android.settings:string/settings_label"
               android:textSize="30sp"
-              android:fontFamily="sans-serif-medium"
+              android:fontFamily="@*android:string/config_headlineFontFamilyMedium"
               android:lineSpacingMultiplier="1.15"
               android:textColor="?android:textColorPrimary" />
           <ImageView

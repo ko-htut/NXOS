@@ -1,0 +1,20 @@
+{
+  "gsi": "/Users/minthanhtut/project/os/New AI Room AOSP/work/dsu-android17/system.img",
+  "services_jar_orig_sha256": "bc5d11f4f09ec079c5804a01008e8317a0854231502550acaff89aa9f1083a86",
+  "patched_dex": "classes2.dex",
+  "patched_dex_sha256": "a46d5d985eef1af2a1b24eb70d2d574334852621b4c1114fb2c17eba1b7528ce",
+  "helper_dex": "classes4.dex",
+  "helper_dex_sha256": "4eda003eff775622472f82f42a6d40fbe8d4519616befade1b035a38323558d7",
+  "services_jar_sha256": "b1a97a9776112584f5e6cc4219c96df8e89d299dcd76206e2897c52ce95077ae",
+  "gms_apk": "/Users/minthanhtut/project/os/New AI Room AOSP/firmware/microg/com.google.android.gms-252432036.apk",
+  "gms_apk_sha256": "1094fa60ace2367ac52bd08d1bd4f33fa8144ba930e355121b28234b8ebbf382",
+  "microg_signer_sha256": "9bd06727e62796c0130eb6dab39b73157451582cbd138e86c468acc395d14165",
+  "spoofed_cert_sha256": "f0fd6c5b410f25cb25c3b53346c8972fae30f8ee7411df910480ad6b2d60db83",
+  "spoofed_packages": [
+    "com.google.android.gms",
+    "com.android.vending",
+    "com.google.android.gsf"
+  ],
+  "conditions": "FLAG_SYSTEM and real signer == microg_signer_sha256",
+  "smali_diff": "--- orig\n+++ patched\n@@ -264,6 +264,12 @@\n     invoke-virtual {v1, p0}, Landroid/content/pm/PackageInfo;->setIsAppMetadataVerified(Z)V\n \n     :cond_c9\n+    move-wide/from16 v2, p2\n+\n+    invoke-static {v1, v2, v3}, Lcom/android/server/pm/NxSigSpoof;->apply(Landroid/content/pm/PackageInfo;J)Landroid/content/pm/PackageInfo;\n+\n+    move-result-object v1\n+\n     return-object v1\n \n     :cond_ca\n@@ -457,6 +463,12 @@\n     invoke-virtual {v0, v1, v2}, Landroid/content/pm/PackageInfo;->setArchiveTimeMillis(J)V\n \n     :cond_175\n+    move-wide/from16 v1, p2\n+\n+    invoke-static {v0, v1, v2}, Lcom/android/server/pm/NxSigSpoof;->apply(Landroid/content/pm/PackageInfo;J)Landroid/content/pm/PackageInfo;\n+\n+    move-result-object v0\n+\n     return-object v0\n \n     :cond_176\n"
+}

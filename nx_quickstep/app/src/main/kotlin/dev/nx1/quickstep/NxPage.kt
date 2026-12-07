@@ -21,11 +21,12 @@ import android.widget.TextView
 
 /** Shared NX page shell (paper background, back button, large title, white rounded cards, NX switches). */
 abstract class NxPage : Activity() {
-    protected val ink = Color.parseColor("#18251E")
-    protected val muted = Color.parseColor("#5B6B62")
-    protected val mint = Color.parseColor("#216B48")
-    protected val mintSoft = Color.parseColor("#B9E4CF")
-    protected val paper = Color.parseColor("#F4F6F5")
+    protected val pal by lazy { NxPalette(this) }
+    protected val ink by lazy { pal.ink }
+    protected val muted by lazy { pal.muted }
+    protected val mint by lazy { pal.mint }
+    protected val mintSoft by lazy { pal.mintSoft }
+    protected val paper by lazy { pal.paper }
     protected lateinit var list: LinearLayout
 
     protected fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -36,7 +37,7 @@ abstract class NxPage : Activity() {
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(light, light)
+        window.insetsController?.setSystemBarsAppearance(if (pal.dark) 0 else light, light)
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), dp(28)) }
         setContentView(ScrollView(this).apply {
             setBackgroundColor(paper); isVerticalScrollBarEnabled = false; addView(list)
@@ -70,7 +71,7 @@ abstract class NxPage : Activity() {
 
     protected fun card(vararg rows: View) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(24).toFloat() }
+        background = GradientDrawable().apply { setColor(pal.surface); cornerRadius = dp(24).toFloat() }
         rows.forEach { addView(it) }
     }
 
@@ -84,7 +85,7 @@ abstract class NxPage : Activity() {
         val sw = Switch(this).apply {
             isChecked = checked; isClickable = false; isFocusable = false
             thumbTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(Color.WHITE, Color.WHITE))
-            trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(mint, Color.parseColor("#C9D3CD")))
+            trackTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()), intArrayOf(mint, pal.line))
         }
         return LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL

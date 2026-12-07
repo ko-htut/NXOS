@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- NX Phone icon: a cream handset on sky with the NX face, in NX ink lines. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFC6E1EF" android:pathData="M0,0 h108 v108 h-108 Z" />
+    <path android:fillColor="#FFFFFCF1" android:strokeColor="#FF35594D" android:strokeWidth="3.2" android:strokeLineJoin="round" android:pathData="M37,28 h9 l4.5,12 l-6,5 a33,33 0 0 0 18.5,18.5 l5,-6 l12,4.5 v9 a6,6 0 0 1 -6,6 A47,47 0 0 1 31,34 a6,6 0 0 1 6,-6 Z" />
+    <path android:fillColor="#FF35594D" android:pathData="M52.2,56 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 Z M59.2,49 a1.6,1.6 0 1 0 3.2,0 a1.6,1.6 0 1 0 -3.2,0 Z" />
+    <path android:fillColor="#00000000" android:strokeColor="#FF35594D" android:strokeWidth="1.8" android:strokeLineCap="round" android:pathData="M60,57.5 q-0.2,2.8 -3,3" />
+</vector>

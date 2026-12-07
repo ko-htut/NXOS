@@ -180,7 +180,6 @@
     <string name="store_in_use">သုံးနေသည်</string>
     <string name="store_has_wallpaper_short">နောက်ခံပုံ</string>
     <string name="detail_includes">Home နဲ့ lock နောက်ခံပုံ · %1$s icon · အသံ · %2$s font</string>
-    <string name="store_summary_line">Icon · အသံ · %1$s font</string>
     <string name="store_has_sounds">အသံ</string>
     <string name="preview_sounds">အသံ</string>
     <string name="sound_ringtone">ဖုန်းမြည်သံ</string>
@@ -188,8 +187,6 @@
     <string name="sound_alarm">နှိုးစက်သံ</string>
     <string name="sound_play">%1$s ဖွင့်ကြည့်ရန်</string>
     <string name="sound_keep">လက်ရှိအတိုင်း</string>
-    <string name="sound_keep_long">ဒီ pack က လက်ရှိ အသံတွေကို မပြောင်းပါ။</string>
-    <string name="sound_missing">ဒီ pack ရဲ့ အသံတွေက နောက် NX OS update မှာ ပါလာပါမယ်။</string>
     <string name="sound_ui_note">Lock၊ unlock နဲ့ အားသွင်းသံတွေလည်း ပြောင်းပါတယ်။ Lock သံကတော့ ဖုန်းပြန်စမှ ပြောင်းပါမယ်။</string>
     <string name="icons_tab_hint">App icon တွေကိုပဲ ပြောင်းပါတယ်။ အရောင်၊ နောက်ခံပုံ နဲ့ အသံတွေ မပြောင်းပါ။</string>
     <string name="store_use_short">သုံးမယ်</string>
@@ -204,5 +201,71 @@
     <string name="pack_remove_confirm">%1$s ကို ဖုန်းကနေ ဖယ်မလား? တခြား theme မ apply မချင်း အခု ပုံစံ ဆက်ရှိနေပါမယ်။</string>
     <string name="pack_live_name">NX theme pack (live)</string>
     <string name="pack_live_description">Apply လုပ်ထားတဲ့ theme pack ရဲ့ home နောက်ခံပုံနဲ့ လှုပ်ရှားတဲ့ effect များ</string>
+    <string name="sounds_title">Ringtone နဲ့ တုန်ခါမှု</string>
+    <string name="sounds_section_sounds">အသံများ</string>
+    <string name="sounds_section_vibration">တုန်ခါမှု</string>
+    <string name="sounds_ring_vibration">ဖုန်းဝင်ချိန် တုန်ခါပုံ</string>
+    <string name="sounds_vibration_standard">ပုံမှန်</string>
+    <string name="sounds_use">သုံးမယ်</string>
+    <string name="sounds_none">မရှိ</string>
     <string name="pack_removed">%1$s ကို ဖယ်ပြီးပါပြီ</string>
+    <!-- 2.15: store search and categories (StoreSearch) -->
+    <string name="tag_all">အားလုံး</string>
+    <string name="tag_anime">Anime</string>
+    <string name="tag_myanmar">မြန်မာ</string>
+    <string name="tag_cute">ချစ်စရာ</string>
+    <string name="tag_dark">အမှောင်</string>
+    <string name="tag_elegant">ကျော့ရှင်း</string>
+    <string name="tag_colour">အရောင်</string>
+    <string name="tag_animal">တိရစ္ဆာန်</string>
+    <string name="tag_tech">Tech</string>
+    <string name="tag_live">Live</string>
+    <string name="tag_minimal">ရိုးရှင်း</string>
+    <string name="search_hint">Theme၊ icon၊ font ရှာရန်</string>
+    <string name="search_clear">ရှာတာကို ဖျက်ရန်</string>
+    <string name="search_none">မတွေ့ပါ</string>
+    <string name="search_packs">Theme pack (%1$d)</string>
+    <!-- 2.15: lock clock style names (LockClocks) -->
+    <string name="clock_round">ဝိုင်း</string>
+    <string name="clock_chubby">ဖောင်း</string>
+    <string name="clock_dash">စောင်း</string>
+    <string name="clock_light">ပါး</string>
+    <string name="clock_elegant">ကျော့</string>
+    <string name="clock_royal">ခမ်းနား</string>
+    <string name="clock_calm">တည်ငြိမ်</string>
+    <string name="clock_tech">Tech</string>
+    <!-- 2.15: what a pack changes, and where each part comes from (pack page) -->
+    <string name="detail_changes">ဒီ pack မှာ ပါတာ</string>
+    <string name="src_keep">လက်ရှိအတိုင်း</string>
+    <string name="change_colours_wallpaper">နောက်ခံပုံကနေ</string>
+    <string name="change_always_dark">အမြဲ အမှောင်</string>
+    <string name="change_always_light">အမြဲ အလင်း</string>
+    <string name="change_wallpaper_own">ဒီ pack ရဲ့ ပုံ</string>
+    <string name="change_wallpaper_live">ဒီ pack ရဲ့ ပုံ · လှုပ်ရှား</string>
+    <string name="change_wallpaper_drawn">ဒီအရောင်နဲ့ NX ပုံ</string>
+    <string name="change_from">%1$s ကနေ</string>
+    <string name="change_set">%1$s set</string>
+    <string name="change_own">ဒီ pack ကိုယ်ပိုင်</string>
+    <string name="change_home_icons">Home icon</string>
+    <string name="change_home_own">ကိုယ်ပိုင် %1$d/%2$d · ကျန်: %3$s</string>
+    <string name="change_system_icons">System icon</string>
+    <string name="change_system_set">%1$s set · app %2$d ခု</string>
+    <string name="change_ringtones">Ringtone များ</string>
+    <string name="change_ui_sounds">System အသံ၊ တုန်ခါမှု</string>
+    <string name="change_clock">Lock နာရီ</string>
+    <string name="info_version">Version %1$d</string>
+    <string name="info_by">ဖန်တီးသူ %1$s</string>
+    <!-- 2.15: apply result sheet -->
+    <string name="report_not_in_pack">ဒီ pack မှာ မပါ</string>
+    <string name="report_not_on_phone">ဒီဖုန်းရဲ့ NX OS မှာ မပါသေး</string>
+    <string name="report_icons">System app %1$d/%2$d</string>
+    <string name="report_home_icons">Home screen</string>
+    <string name="report_count">%1$d/%2$d</string>
+    <string name="report_retry">မအောင်မြင်တဲ့ အပိုင်းကို ထပ်စမ်းရန်</string>
+    <string name="report_hide">ဖျောက်ရန်</string>
+    <!-- 2.15: recent looks and saved mixes (Mine) -->
+    <string name="history_title">မကြာသေးခင်က ပုံစံများ</string>
+    <string name="history_restore_named">%1$s ကို ပြန်ယူရန်</string>
+    <string name="mix_title">ဒီပုံစံကို သိမ်းရန်</string>
+    <string name="mix_default_name">ကျွန်ုပ်၏ ပုံစံ</string>
 </resources>

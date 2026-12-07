@@ -129,7 +129,8 @@ class MainActivity : NxPage() {
         addView(LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(10), 0, 0)
-            addView(text(t.name, 13f, ink, selected).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END },
+            // The tile is the theme's own light card colour, in both light and dark.
+            addView(text(t.name, 13f, inkLight, selected).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END },
                 LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
             if (selected) addView(text("✓", 14f, t.ink, true))
         })
@@ -140,8 +141,8 @@ class MainActivity : NxPage() {
         setPadding(dp(10), dp(10), dp(10), dp(10))
         minimumHeight = dp(70)
         background = GradientDrawable().apply {
-            setColor(Color.WHITE); cornerRadius = dpf(18)
-            setStroke(dp(2), Color.parseColor("#C9D3CD"), dpf(6), dpf(5))
+            setColor(surface); cornerRadius = dpf(18)
+            setStroke(dp(2), line, dpf(6), dpf(5))
         }
         isClickable = true
         contentDescription = getString(R.string.new_theme)

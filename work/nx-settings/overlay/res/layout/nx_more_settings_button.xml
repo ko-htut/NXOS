@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S8 (G5): the Safety & emergency button lines up with the cards (no extra 16 dp margin) so "Open emergency information" fits on one line at 320 dp. Copied from the phone's Settings with xmltree2xml.py. -->
+<FrameLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/prv/res/com.android.settings"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <Button
+        android:theme="@*com.android.settings:style/RoundedCornerThemeOverlay"
+        android:id="@*com.android.settings:id/button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="8dp"
+        android:layout_marginHorizontal="0dp"
+        android:layout_marginVertical="8dp"
+        android:paddingHorizontal="12dp"
+        style="@*com.android.settings:style/ActionPrimaryButton" />
+</FrameLayout>

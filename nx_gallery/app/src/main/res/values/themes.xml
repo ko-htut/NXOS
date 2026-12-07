@@ -2,6 +2,9 @@
     <style name="NxGallery" parent="@android:style/Theme.DeviceDefault.DayNight">
         <item name="android:windowActionBar">false</item>
         <item name="android:windowNoTitle">true</item>
+        <!-- No 90 % white band under the NX nav bar: the page colour runs to the bottom edge. -->
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
     </style>
     <style name="NxGallery.Viewer">
         <item name="android:windowBackground">@android:color/black</item>

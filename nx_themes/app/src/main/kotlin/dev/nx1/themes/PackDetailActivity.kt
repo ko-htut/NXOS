@@ -11,6 +11,7 @@ import android.graphics.RectF
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.text.format.DateFormat
+import android.text.format.Formatter
 import android.view.Gravity
 import android.view.MotionEvent
 import android.view.View
@@ -34,9 +35,10 @@ class PackDetailActivity : NxPage() {
     companion object { const val EXTRA_ID = "id" }
 
     private var parts = ThemeStore.Parts()
-    private var busy = false
-    private var result: String? = null
+    /** Apply work lives in ApplyState, so it survives the activity restart a palette or font change causes. */
+    private val busy get() = ApplyState.busy
     private var baganPickerPending = false
+    private val packId get() = intent.getStringExtra(EXTRA_ID) ?: ""
     private var page = 0
     private lateinit var bar: LinearLayout
 
@@ -48,7 +50,7 @@ class PackDetailActivity : NxPage() {
         bar = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             background = GradientDrawable().apply {
-                setColor(Color.WHITE); cornerRadii = floatArrayOf(dpf(26), dpf(26), dpf(26), dpf(26), 0f, 0f, 0f, 0f)
+                setColor(surface); cornerRadii = floatArrayOf(dpf(26), dpf(26), dpf(26), dpf(26), 0f, 0f, 0f, 0f)
             }
             elevation = dpf(12)
             setOnApplyWindowInsetsListener { v, insets ->
@@ -63,7 +65,7 @@ class PackDetailActivity : NxPage() {
     }
 
     override fun render() {
-        val pack = ThemeStore.find(this, intent.getStringExtra(EXTRA_ID) ?: "") ?: run { finish(); return }
+        val pack = ThemeStore.find(this, packId) ?: run { finish(); return }
         val inUse = ThemeStore.current(this).id == pack.id &&
             (pack.wallpaper != NxThemeSpec.WP_BAGAN || ThemeStore.isBaganWallpaperApplied(this))
         list.removeAllViews()
@@ -99,7 +101,7 @@ class PackDetailActivity : NxPage() {
             dots.removeAllViews()
             labels.indices.forEach { i ->
                 dots.addView(View(this).apply {
-                    background = GradientDrawable().apply { setColor(if (i == page) pack.ink else Color.parseColor("#C9D3CD")); cornerRadius = dpf(4) }
+                    background = GradientDrawable().apply { setColor(if (i == page) onCard(pack.ink) else line); cornerRadius = dpf(4) }
                 }, LinearLayout.LayoutParams(if (i == page) dp(18) else dp(7), dp(7)).apply { marginStart = dp(3); marginEnd = dp(3) })
             }
         }
@@ -132,6 +134,12 @@ class PackDetailActivity : NxPage() {
         paintDots()
         list.addView(dots)
 
+        // The last apply of this pack, part by part (it survives the restart a colour change causes).
+        ApplyState.reportFor(pack.id)?.let { r ->
+            list.addView(reportCard(pack, r), LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(14) })
+        }
+
         // What to apply: toggle chips.
         list.addView(text(getString(R.string.detail_parts), 14f, ink, true).apply { setPadding(dp(4), dp(14), 0, dp(8)) })
         val cols = 3
@@ -154,11 +162,11 @@ class PackDetailActivity : NxPage() {
                 })
             }
         })
-        result?.let { list.addView(text(it, 14f, pack.ink, true).apply { setPadding(dp(4), dp(16), dp(4), 0) }) }
+        aboutPack(pack)
 
         // An imported pack (.nxtheme) can be removed; the look stays until another one is applied.
         if (DataPacks.isData(pack.id)) {
-            list.addView(text(getString(R.string.pack_remove), 14f, Color.parseColor("#B3261E"), true).apply {
+            list.addView(text(getString(R.string.pack_remove), 14f, if (nightUi) Color.parseColor("#F2B8B5") else Color.parseColor("#B3261E"), true).apply {
                 setPadding(dp(4), dp(18), dp(4), dp(6)); isClickable = true; background = selectable(false)
                 setOnClickListener {
                     android.app.AlertDialog.Builder(this@PackDetailActivity)
@@ -191,14 +199,14 @@ class PackDetailActivity : NxPage() {
         bar.addView(LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
             if (ThemeStore.previous(this@PackDetailActivity) != null) addView(FrameLayout(context).apply {
-                background = GradientDrawable().apply { setColor(NxThemeSpec.blend(pack.ink, Color.WHITE, .86f)); shape = GradientDrawable.OVAL }
+                background = GradientDrawable().apply { setColor(soft(pack.ink, .86f)); shape = GradientDrawable.OVAL }
                 isClickable = true; contentDescription = getString(R.string.restore_title)
                 foreground = selectable(true)
-                setOnClickListener { if (!busy) work { if (ThemeStore.restorePrevious(this@PackDetailActivity)) getString(R.string.restore_done) else getString(R.string.failed) } }
+                setOnClickListener { if (!busy) restore() }
                 addView(ImageView(context).apply { setImageResource(R.drawable.ic_nx_history); imageTintList = ColorStateList.valueOf(pack.ink) },
                     FrameLayout.LayoutParams(dp(22), dp(22), Gravity.CENTER))
             }, LinearLayout.LayoutParams(dp(50), dp(50)).apply { marginEnd = dp(10) })
-            addView(pill(label, if (enabled || busy) pack.ink else Color.parseColor("#C9D3CD"), Color.WHITE) {
+            addView(pill(label, if (enabled || busy) pack.ink else line, Color.WHITE) {
                 if (enabled) apply(pack)
             }.apply { contentDescription = getString(R.string.store_apply_named, pack.name) },
                 LinearLayout.LayoutParams(0, dp(50), 1f))
@@ -209,35 +217,221 @@ class PackDetailActivity : NxPage() {
         orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
         setPadding(dp(10), dp(9), dp(8), dp(9))
         background = GradientDrawable().apply {
-            setColor(if (on) NxThemeSpec.blend(pack.ink, Color.WHITE, .85f) else Color.WHITE); cornerRadius = dpf(14)
-            setStroke(dp(if (on) 2 else 1), if (on) pack.ink else Color.parseColor("#D5DDD8"))
+            setColor(if (on) soft(pack.ink, .85f) else surface); cornerRadius = dpf(14)
+            setStroke(dp(if (on) 2 else 1), if (on) onCard(pack.ink) else line)
         }
         isClickable = true
         contentDescription = label
         setOnClickListener { onClick() }
-        addView(text(if (on) "✓" else "+", 14f, if (on) pack.ink else muted, true).apply { setPadding(0, 0, dp(6), 0) })
+        addView(text(if (on) "✓" else "+", 14f, if (on) onCard(pack.ink) else muted, true).apply { setPadding(0, 0, dp(6), 0) })
         addView(text(label, 13f, ink, on).apply { maxLines = 1; ellipsize = android.text.TextUtils.TruncateAt.END })
     }
 
-    private fun apply(pack: NxThemeSpec) {
-        val chosen = parts
-        var openBaganPicker = false
-        work(after = { if (openBaganPicker) showBaganHomePicker() }) {
-            val r = ThemeStore.applyParts(this, pack, chosen)
-            val wallpaper = r.illustratedWallpaper
-            openBaganPicker = chosen.wallpaper && pack.wallpaper == NxThemeSpec.WP_BAGAN &&
-                wallpaper != null && wallpaper.applied and WallpaperManager.FLAG_SYSTEM == 0
-            val done = mutableListOf<String>()
-            if (chosen.colours) done += getString(R.string.store_has_colours)
-            if (chosen.wallpaper && wallpaper?.complete != false) done += getString(R.string.store_has_wallpaper_short)
-            if (chosen.icons && r.icons != null) {
-                done += getString(R.string.store_has_icons) + " ${r.icons.systemEnabled}/${r.icons.systemTargets}"
-            }
-            if (chosen.font) done += getString(R.string.store_has_font)
-            if (chosen.sounds && r.sounds != null) done += getString(R.string.store_has_sounds) + " ${r.sounds.applied}/${r.sounds.total}"
-            if (chosen.clock && r.clock == true) done += getString(R.string.store_has_clock)
-            r.message(this, pack.name) + "\n" + done.joinToString(" · ")
+    /** Applies [chosen] parts of [pack] (a retry passes only the parts that failed and keeps the history as it is). */
+    private fun apply(pack: NxThemeSpec, chosen: ThemeStore.Parts = parts, retry: Boolean = false) {
+        val app = applicationContext
+        ApplyState.run(pack.id, getString(R.string.failed)) {
+            report(app, pack, chosen, ThemeStore.applyParts(app, pack, chosen, snapshot = !retry))
         }
+        render()
+    }
+
+    private fun restore() {
+        val app = applicationContext
+        val key = packId
+        ApplyState.run(key, getString(R.string.failed)) {
+            ApplyReport(key, app.getString(if (ThemeStore.restorePrevious(app)) R.string.restore_done else R.string.failed))
+        }
+        render()
+    }
+
+    /** What one apply did, part by part (plan A1). Parts that failed outright can be tried again. */
+    private fun report(c: Context, pack: NxThemeSpec, chosen: ThemeStore.Parts, r: ThemeStore.ApplyResult): ApplyReport {
+        val out = mutableListOf<ApplyReport.Part>()
+        val notInPack = c.getString(R.string.report_not_in_pack)
+        fun add(label: Int, state: ApplyReport.State, detail: String? = null) {
+            out += ApplyReport.Part(c.getString(label), state, detail)
+        }
+        var retry = ThemeStore.Parts(false, false, false, false, false, false)
+        if (chosen.colours) {
+            add(R.string.store_has_colours, if (r.palette) ApplyReport.State.OK else ApplyReport.State.FAILED)
+            if (!r.palette) retry = retry.copy(colours = true)
+        }
+        val wallpaper = r.illustratedWallpaper
+        val baganPicker = chosen.wallpaper && pack.wallpaper == NxThemeSpec.WP_BAGAN &&
+            wallpaper != null && wallpaper.applied and WallpaperManager.FLAG_SYSTEM == 0
+        if (chosen.wallpaper) when {
+            pack.wallpaper == NxThemeSpec.WP_KEEP -> add(R.string.store_has_wallpaper_short, ApplyReport.State.SKIPPED, notInPack)
+            r.wallpaperOk -> add(R.string.store_has_wallpaper_short, ApplyReport.State.OK)
+            // Bagan's home is a live wallpaper the person sets in the system picker, which opens next.
+            baganPicker -> add(R.string.store_has_wallpaper_short, ApplyReport.State.PARTIAL, c.getString(R.string.bagan_live_choose_home))
+            else -> {
+                add(R.string.store_has_wallpaper_short, ApplyReport.State.FAILED, wallpaper?.let { c.getString(it.message) })
+                retry = retry.copy(wallpaper = true)
+            }
+        }
+        if (chosen.icons) {
+            val icons = r.icons
+            val home = if (r.homeIcons) c.getString(R.string.report_home_icons) else null
+            when {
+                icons != null -> {
+                    val state = when {
+                        icons.systemEnabled >= icons.systemTargets -> ApplyReport.State.OK
+                        icons.systemEnabled > 0 || r.homeIcons -> ApplyReport.State.PARTIAL
+                        else -> ApplyReport.State.FAILED
+                    }
+                    add(R.string.store_has_icons, state,
+                        listOfNotNull(c.getString(R.string.report_icons, icons.systemEnabled, icons.systemTargets), home).joinToString(" · "))
+                    if (state == ApplyReport.State.FAILED) retry = retry.copy(icons = true)
+                }
+                r.homeIcons -> add(R.string.store_has_icons, ApplyReport.State.OK, home)
+                else -> add(R.string.store_has_icons, ApplyReport.State.SKIPPED, notInPack)
+            }
+        }
+        if (chosen.font) when {
+            pack.font == FontStyles.KEEP -> add(R.string.store_has_font, ApplyReport.State.SKIPPED, notInPack)
+            r.palette -> add(R.string.store_has_font, ApplyReport.State.OK, FontStyles.label(c, pack.font))
+            else -> { add(R.string.store_has_font, ApplyReport.State.FAILED); retry = retry.copy(font = true) }
+        }
+        if (chosen.sounds) {
+            val s = r.sounds
+            when {
+                s != null -> {
+                    val state = when {
+                        s.applied >= s.total -> ApplyReport.State.OK
+                        s.applied > 0 -> ApplyReport.State.PARTIAL
+                        else -> ApplyReport.State.FAILED
+                    }
+                    add(R.string.store_has_sounds, state, c.getString(R.string.report_count, s.applied, s.total))
+                    if (state == ApplyReport.State.FAILED) retry = retry.copy(sounds = true)
+                }
+                pack.sounds == SoundPacks.KEEP -> add(R.string.store_has_sounds, ApplyReport.State.SKIPPED, notInPack)
+                else -> add(R.string.store_has_sounds, ApplyReport.State.SKIPPED, c.getString(R.string.report_not_on_phone))
+            }
+        }
+        if (chosen.clock) when {
+            pack.clock == LockClocks.KEEP -> add(R.string.store_has_clock, ApplyReport.State.SKIPPED, notInPack)
+            r.clock == true -> add(R.string.store_has_clock, ApplyReport.State.OK, LockClocks.label(c, pack.clock))
+            else -> { add(R.string.store_has_clock, ApplyReport.State.FAILED); retry = retry.copy(clock = true) }
+        }
+        val anyRetry = retry != ThemeStore.Parts(false, false, false, false, false, false)
+        return ApplyReport(pack.id, r.message(c, pack.name), out, retry.takeIf { anyRetry },
+            if (baganPicker) ApplyReport.ACTION_BAGAN_PICKER else null)
+    }
+
+    /** The apply result sheet: a line per part (✓ done, ◐ partly, ✕ failed, – not in the pack) and a retry. */
+    private fun reportCard(pack: NxThemeSpec, r: ApplyReport): View = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(16), dp(12), dp(8), dp(14))
+        background = GradientDrawable().apply { setColor(soft(pack.ink, .88f)); cornerRadius = dpf(20) }
+        val red = if (nightUi) Color.parseColor("#F2B8B5") else Color.parseColor("#B3261E")
+        val amber = if (nightUi) Color.parseColor("#FFB95C") else Color.parseColor("#9A5B00")
+        addView(LinearLayout(context).apply {
+            orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+            addView(text(r.title, 15f, ink, true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+            addView(text("✕", 16f, muted).apply {
+                gravity = Gravity.CENTER; isClickable = true; background = selectable(true)
+                contentDescription = getString(R.string.report_hide)
+                setOnClickListener { ApplyState.dismiss(r.key); render() }
+            }, LinearLayout.LayoutParams(dp(40), dp(40)))
+        })
+        r.parts.forEach { part ->
+            val (symbol, color) = when (part.state) {
+                ApplyReport.State.OK -> "✓" to onCard(pack.ink)
+                ApplyReport.State.PARTIAL -> "◐" to amber
+                ApplyReport.State.FAILED -> "✕" to red
+                ApplyReport.State.SKIPPED -> "–" to muted
+            }
+            addView(LinearLayout(context).apply {
+                orientation = LinearLayout.HORIZONTAL; gravity = Gravity.CENTER_VERTICAL
+                setPadding(0, dp(4), dp(8), dp(2))
+                addView(text(symbol, 15f, color, true).apply { gravity = Gravity.CENTER }, LinearLayout.LayoutParams(dp(24), ViewGroup.LayoutParams.WRAP_CONTENT))
+                addView(text(part.label, 14f, ink).apply { setPadding(dp(4), 0, dp(10), 0) })
+                part.detail?.let { addView(text(it, 12.5f, muted).apply { maxLines = 2 }, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)) }
+            })
+        }
+        r.retry?.let { retry ->
+            addView(pill(getString(R.string.report_retry), pack.ink, Color.WHITE) { if (!busy) apply(pack, retry, retry = true) },
+                LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dp(44)).apply { topMargin = dp(10); marginEnd = dp(8) })
+        }
+    }
+
+    // -- What this pack changes, and where each part comes from (plan A2) ----------------------------------------------
+
+    private fun styleLabel(style: String) = getString(when (style) {
+        NxThemeSpec.STYLE_VIVID -> R.string.style_vivid
+        NxThemeSpec.STYLE_PLAYFUL -> R.string.style_playful
+        NxThemeSpec.STYLE_CALM -> R.string.style_calm
+        else -> R.string.style_soft
+    })
+
+    private fun packName(themeId: String) = ThemeStore.find(this, themeId)?.name ?: DataPacks.rawId(themeId)
+
+    private fun changes(pack: NxThemeSpec, info: DataPacks.Info?): List<Pair<String, String>> {
+        val keep = getString(R.string.src_keep)
+        val out = mutableListOf<Pair<String, String>>()
+        out += getString(R.string.store_has_colours) to (pack.seed?.let { seed ->
+            listOfNotNull(NxThemeSpec.hex(seed), styleLabel(pack.style), when (pack.dark) {
+                true -> getString(R.string.change_always_dark)
+                false -> getString(R.string.change_always_light)
+                null -> null
+            }).joinToString(" · ")
+        } ?: getString(R.string.change_colours_wallpaper))
+        val wallpaperPack = ThemeStore.wallpaperPack(pack)
+        out += getString(R.string.store_has_wallpaper_short) to when {
+            pack.wallpaper == NxThemeSpec.WP_KEEP -> keep
+            wallpaperPack == pack.id -> getString(if (DataPacks.hasLive(this, pack.id)) R.string.change_wallpaper_live else R.string.change_wallpaper_own)
+            wallpaperPack != null -> getString(R.string.change_from, packName(wallpaperPack))
+            pack.wallpaper == NxThemeSpec.WP_BAGAN || pack.wallpaper == NxThemeSpec.WP_LIVE -> getString(R.string.change_wallpaper_live)
+            ThemeStore.illustratedPair(pack.wallpaper) != null -> getString(R.string.change_wallpaper_own)
+            else -> getString(R.string.change_wallpaper_drawn)
+        }
+        val library = if (pack.iconPack == IconPacks.KEEP) null else IconPacks.label(this, pack.iconPack)
+        val homeFrom = (pack.homeIcons ?: pack.id).takeIf { DataPacks.hasIcons(this, it) }
+        out += getString(R.string.change_home_icons) to when {
+            homeFrom == pack.id -> getString(R.string.change_home_own, info?.iconCount ?: 0, DataPacks.ICON_KINDS.size,
+                library?.let { getString(R.string.change_set, it) } ?: keep)
+            homeFrom != null -> getString(R.string.change_from, packName(homeFrom))
+            library != null -> getString(R.string.change_set, library)
+            else -> keep
+        }
+        out += getString(R.string.change_system_icons) to
+            (library?.let { getString(R.string.change_system_set, it, IconPacks.systemAppCount) } ?: keep)
+        out += getString(R.string.store_has_font) to (if (pack.font == FontStyles.KEEP) keep else FontStyles.label(this, pack.font))
+        val sounds = pack.sounds
+        val ownSounds = DataPacks.isData(sounds) && SoundPacks.Kind.values().any { SoundPacks.uri(this, sounds, it) != null }
+        out += getString(R.string.change_ringtones) to when {
+            sounds == SoundPacks.KEEP -> keep
+            DataPacks.isData(sounds) && !ownSounds -> keep
+            !SoundPacks.available(this, sounds) -> getString(R.string.report_not_on_phone)
+            sounds == pack.id -> getString(R.string.change_own)
+            DataPacks.isData(sounds) -> getString(R.string.change_from, packName(sounds))
+            else -> getString(R.string.change_set, SoundPacks.label(this, sounds))
+        }
+        // Lock, charging and battery sounds and the ring vibration come from the image's library sets.
+        val ui = if (DataPacks.isData(sounds)) DataPacks.uiSounds(this, sounds) else sounds.takeIf { it != SoundPacks.KEEP }
+        out += getString(R.string.change_ui_sounds) to (ui?.let { getString(R.string.change_set, IconPacks.label(this, it)) } ?: keep)
+        out += getString(R.string.change_clock) to (if (pack.clock == LockClocks.KEEP) keep else LockClocks.label(this, pack.clock))
+        return out
+    }
+
+    private fun aboutPack(pack: NxThemeSpec) {
+        val info = if (DataPacks.isData(pack.id)) DataPacks.info(this, pack.id) else null
+        info?.description?.let { list.addView(text(it, 14f, ink).apply { setPadding(dp(4), dp(18), dp(4), 0) }) }
+        list.addView(text(getString(R.string.detail_changes), 14f, ink, true).apply { setPadding(dp(4), dp(18), 0, dp(8)) })
+        val rows = changes(pack, info).flatMapIndexed { i, (label, value) ->
+            listOfNotNull(if (i > 0) divider() else null, LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(18), dp(10), dp(16), dp(10))
+                addView(text(label, 13f, muted))
+                addView(text(value, 14.5f, ink).apply { setPadding(0, dp(2), 0, 0) })
+            })
+        }
+        list.addView(card(*rows.toTypedArray()))
+        // A pack file's version, author and size; built-in packs and your own themes need no line.
+        if (info != null) list.addView(text(listOfNotNull(getString(R.string.info_version, info.version),
+            info.author?.let { getString(R.string.info_by, it) }, Formatter.formatShortFileSize(this, info.bytes)).joinToString(" · "),
+            12.5f, muted).apply { setPadding(dp(8), dp(10), dp(8), 0) })
     }
 
     private fun showBaganHomePicker() {
@@ -253,25 +447,21 @@ class PackDetailActivity : NxPage() {
 
     override fun onResume() {
         super.onResume()
+        ApplyState.listen(this) { render(); takeAction() }
+        takeAction()
         if (!baganPickerPending) return
         baganPickerPending = false
         if (ThemeStore.isBaganHomeLive(this)) {
-            work { getString(ThemeStore.applyBaganWallpapers(this).message) }
+            val app = applicationContext
+            val key = packId
+            ApplyState.run(key, getString(R.string.failed)) { ApplyReport(key, app.getString(ThemeStore.applyBaganWallpapers(app).message)) }
+            render()
         }
     }
 
-    private fun work(after: () -> Unit = {}, job: () -> String) {
-        busy = true; result = null
-        render()
-        Thread {
-            val message = runCatching(job).getOrElse { getString(R.string.failed) }
-            runOnUiThread {
-                busy = false
-                result = message
-                render()
-                after()
-            }
-        }.start()
+    /** A follow-up the finished apply asked for (the page showing now runs it, even if another page started the apply). */
+    private fun takeAction() {
+        if (ApplyState.takeAction(packId) == ApplyReport.ACTION_BAGAN_PICKER) showBaganHomePicker()
     }
 
     private fun iconsPanel(pack: NxThemeSpec) = FrameLayout(this).apply {
@@ -296,7 +486,7 @@ class PackDetailActivity : NxPage() {
             text = "♪"; textSize = 56f; setTextColor(pack.ink); gravity = Gravity.CENTER
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT))
         if (sounds == SoundPacks.KEEP || !SoundPacks.available(context, sounds)) {
-            addView(text(getString(if (sounds == SoundPacks.KEEP) R.string.sound_keep_long else R.string.sound_missing), 14f, muted).apply {
+            addView(text(getString(if (sounds == SoundPacks.KEEP) R.string.src_keep else R.string.report_not_on_phone), 14f, mutedLight).apply {
                 gravity = Gravity.CENTER; setPadding(0, dp(12), 0, 0)
             })
             return@apply
@@ -311,7 +501,7 @@ class PackDetailActivity : NxPage() {
                 setOnClickListener {
                     if (!SoundPacks.play(context, sounds, kind)) Toast.makeText(context, R.string.failed, Toast.LENGTH_SHORT).show()
                 }
-                addView(text(label, 15f, ink, true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
+                addView(text(label, 15f, inkLight, true), LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f))
                 addView(text("▶", 14f, Color.WHITE, true).apply {
                     gravity = Gravity.CENTER
                     background = GradientDrawable().apply { setColor(pack.ink); shape = GradientDrawable.OVAL }
@@ -323,6 +513,7 @@ class PackDetailActivity : NxPage() {
     override fun onPause() {
         super.onPause()
         SoundPacks.stop()
+        ApplyState.unlisten(this)
     }
 
     private fun fontPanel(pack: NxThemeSpec) = LinearLayout(this).apply {
@@ -331,9 +522,9 @@ class PackDetailActivity : NxPage() {
         background = GradientDrawable().apply { setColor(pack.card); cornerRadius = dpf(24) }
         val style = StoreArt.headlineStyle(pack)
         addView(TextView(context).apply { text = "Aa"; textSize = 72f; setTextColor(pack.ink); typeface = FontStyles.headline(style) })
-        addView(TextView(context).apply { text = FontStyles.label(context, style); textSize = 20f; setTextColor(ink); typeface = FontStyles.headline(style) })
+        addView(TextView(context).apply { text = FontStyles.label(context, style); textSize = 20f; setTextColor(inkLight); typeface = FontStyles.headline(style) })
         addView(TextView(context).apply {
-            text = getString(R.string.font_sample_long); textSize = 15f; setTextColor(muted); typeface = FontStyles.body(style)
+            text = getString(R.string.font_sample_long); textSize = 15f; setTextColor(mutedLight); typeface = FontStyles.body(style)
             setPadding(0, dp(12), 0, 0)
         })
     }

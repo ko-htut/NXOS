@@ -17,7 +17,11 @@ PROJECT = Path(__file__).resolve().parent
 AUDIT_ROOT = PROJECT.parent.parent
 TASK_WORK = AUDIT_ROOT.parent
 PACKAGE = "dev.nx1.overlay.framework.cutout"
-CUTOUT = "M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z"
+# 0.2.0: the real camera hole, a 220x68 px stadium at (160,21)-(380,89), radius 34 (work/nx-island/GEOMETRY.md).
+# 0.1.0 shipped China's "M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z", only the hole's top 38 px.
+CUTOUT = "M -76,21 L 76,21 A 34,34 0 0 1 76,89 L -76,89 A 34,34 0 0 1 -76,21 Z"
+# Bounding rect and safe insets are built from the approximation, so keep it a plain rect around the stadium.
+APPROX = "M -110,21 L 110,21 L 110,89 L -110,89 Z"
 TARGET_SHA = "07e8eef9f777195fe91bd60b0e699d869bd2033b5efffe02dd0a89a11fe0dd1c"
 CERT_SHA = "c8a2e9bccf597c2fb6dc66bee293fc13f2fc47ec77bc6b2b0d52c11f51192ab8"
 KEY_SHA = "1ad8ef556870edb70f69a9d3c112544c07de5162ba440d84d33f8bb0c5962875"
@@ -71,7 +75,7 @@ def main():
     strings = ET.parse(PROJECT / "res/values/strings.xml").getroot()
     values = {node.get("name"): node.text for node in strings}
     assert values["nx1_cutout_path"] == CUTOUT
-    assert values["nx1_cutout_approximation"] == "@string/nx1_cutout_path"
+    assert values["nx1_cutout_approximation"] == APPROX
     tools = args.sdk_root / "build-tools/36.1.0"
     aapt = tools / "aapt2"
     android_jar = args.sdk_root / "platforms/android-36/android.jar"
@@ -102,7 +106,7 @@ def main():
     strings = {x.get("name"): x.text for x in ET.parse(
         PROJECT / "res/values/strings.xml").getroot()}
     assert strings["nx1_cutout_path"] == CUTOUT
-    assert strings["nx1_cutout_approximation"] == "@string/nx1_cutout_path"
+    assert strings["nx1_cutout_approximation"] == APPROX
     dimensions = ET.parse(PROJECT / "res/values-port/dimens.xml").getroot()
     assert {x.get("name"): x.text for x in dimensions} == {
         "nx1_status_bar_height_default": "60dp",
@@ -166,12 +170,12 @@ def main():
                                 for name, (rid, value) in EXPECTED.items()},
         "expected_after": {
             "cutout_path": CUTOUT,
-            "cutout_approximation": CUTOUT,
+            "cutout_approximation": APPROX,
             "portrait_status_bar_height_default_dp": 60,
             "portrait_status_bar_height_portrait_dp": 60,
             "non_portrait_height": "No overlay configuration; retain target resource fallback",
-            "native_geometry_ratio_1": {"bounding_rect_px": [160, 20, 380, 58], "safe_top_px": 58},
-            "at_240dpi_portrait_statusbar_px": 90,
+            "native_geometry_ratio_1": {"bounding_rect_px": [160, 21, 380, 89], "safe_top_px": 89},
+            "at_270dpi_portrait_statusbar_px": 101,
         },
         "rollback_package": PACKAGE,
         "signed_apk": str(signed),

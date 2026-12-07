@@ -23,8 +23,10 @@ data class NxThemeSpec(
     val builtIn: Boolean = false,
     val iconPack: String = IconPacks.KEEP,  // icon pack to switch to with this theme (or keep the current one)
     val font: String = FontStyles.KEEP,     // system font style (FontStyles) or keep the current one
-    val sounds: String = SoundPacks.KEEP,   // ringtone, notification, alarm and UI sounds (SoundPacks) or keep
+    val sounds: String = SoundPacks.KEEP,   // ringtone, notification, alarm and UI sounds (SoundPacks or a data pack id) or keep
     val clock: String = LockClocks.KEEP,    // lock screen clock style (LockClocks) or keep
+    val homeIcons: String? = null,          // a data pack whose own NX Home icons this theme uses (a saved mix)
+    val tags: List<String> = emptyList(),   // store categories and search words (StoreSearch); not saved for custom themes
 ) {
     /** Light pastel tone used for cards and the wallpaper sky. */
     val card: Int get() = seed?.let { blend(it, Color.WHITE, .84f) } ?: Color.parseColor("#EEF0EE")
@@ -37,6 +39,7 @@ data class NxThemeSpec(
         .put("seed", seed?.let { hex(it) } ?: JSONObject.NULL).put("style", style)
         .put("dark", dark ?: JSONObject.NULL).put("wallpaper", wallpaper).put("iconPack", iconPack)
         .put("font", font).put("sounds", sounds).put("clock", clock)
+        .apply { if (homeIcons != null) put("homeIcons", homeIcons) }
 
     companion object {
         const val STYLE_SOFT = "TONAL_SPOT"
@@ -68,12 +71,14 @@ data class NxThemeSpec(
             seed = o.optString("seed").takeIf { it.isNotEmpty() && it != "null" }?.let { parseHex(it) },
             style = o.optString("style").takeIf { it in STYLES } ?: STYLE_SOFT,
             dark = if (o.isNull("dark") || !o.has("dark")) null else o.optBoolean("dark"),
-            wallpaper = o.optString("wallpaper").takeIf { it in WALLPAPERS } ?: WP_HILLS,
+            // A saved mix may point at a data pack's wallpaper, sounds or Home icons by the pack's theme id.
+            wallpaper = o.optString("wallpaper").takeIf { it in WALLPAPERS || DataPacks.isData(it) } ?: WP_HILLS,
             builtIn = builtIn,
             iconPack = o.optString("iconPack").takeIf { it in IconPacks.ALL } ?: IconPacks.KEEP,
             font = o.optString("font").takeIf { it in FontStyles.ALL } ?: FontStyles.KEEP,
-            sounds = o.optString("sounds").takeIf { it in SoundPacks.ALL } ?: SoundPacks.KEEP,
+            sounds = o.optString("sounds").takeIf { it in SoundPacks.ALL || DataPacks.isData(it) } ?: SoundPacks.KEEP,
             clock = o.optString("clock").takeIf { it in LockClocks.ALL } ?: LockClocks.KEEP,
+            homeIcons = o.optString("homeIcons").takeIf { DataPacks.isData(it) },
         )
 
         fun hex(c: Int) = String.format("#%06X", c and 0xFFFFFF)
@@ -106,38 +111,45 @@ object ThemeStore {
         it.copy(sounds = if (it.iconPack == IconPacks.KEEP) it.sounds else it.iconPack, clock = LockClocks.forPack(it.id))
     }
 
+    private val COLOUR = listOf(StoreSearch.COLOUR)
+
     private fun builtInSpecs(c: Context) = listOf(
         NxThemeSpec("nx", c.getString(R.string.theme_nx), Color.parseColor("#216B48"), builtIn = true, iconPack = IconPacks.NX,
-            font = FontStyles.DEFAULT),
+            font = FontStyles.DEFAULT, tags = COLOUR + "minimal"),
         // Mow Mow: the peach tabby kitten's caramel, her wallpaper and her icon pack.
         NxThemeSpec("mowmow", c.getString(R.string.theme_mowmow), Color.parseColor("#C9824C"),
-            wallpaper = NxThemeSpec.WP_MOWMOW, builtIn = true, iconPack = IconPacks.MOWMOW, font = FontStyles.SOFT),
+            wallpaper = NxThemeSpec.WP_MOWMOW, builtIn = true, iconPack = IconPacks.MOWMOW, font = FontStyles.SOFT,
+            tags = listOf("cute", "animal")),
         NxThemeSpec("naruto", c.getString(R.string.pack_naruto), Color.parseColor("#D9692B"),
-            wallpaper = NxThemeSpec.WP_NARUTO, builtIn = true, iconPack = IconPacks.NARUTO, font = FontStyles.CLEAN),
+            wallpaper = NxThemeSpec.WP_NARUTO, builtIn = true, iconPack = IconPacks.NARUTO, font = FontStyles.CLEAN,
+            tags = listOf("anime")),
         NxThemeSpec("erosensi", c.getString(R.string.theme_erosensi), Color.parseColor("#66518F"),
-            wallpaper = NxThemeSpec.WP_EROSENSI, builtIn = true, iconPack = IconPacks.EROSENSI, font = FontStyles.CLASSIC),
+            wallpaper = NxThemeSpec.WP_EROSENSI, builtIn = true, iconPack = IconPacks.EROSENSI, font = FontStyles.CLASSIC,
+            tags = listOf("anime", "cute")),
         NxThemeSpec("rouge", c.getString(R.string.theme_rouge), Color.parseColor("#8B315A"),
-            wallpaper = NxThemeSpec.WP_ROUGE, builtIn = true, iconPack = IconPacks.ROUGE, font = FontStyles.SCRIPT),
+            wallpaper = NxThemeSpec.WP_ROUGE, builtIn = true, iconPack = IconPacks.ROUGE, font = FontStyles.SCRIPT,
+            tags = listOf("elegant")),
         NxThemeSpec("panda", c.getString(R.string.theme_panda), Color.parseColor("#346D59"),
-            wallpaper = NxThemeSpec.WP_PANDA, builtIn = true, iconPack = IconPacks.PANDA, font = FontStyles.CLEAN),
+            wallpaper = NxThemeSpec.WP_PANDA, builtIn = true, iconPack = IconPacks.PANDA, font = FontStyles.CLEAN,
+            tags = listOf("cute", "animal")),
         NxThemeSpec("mandalay", c.getString(R.string.theme_mandalay), Color.parseColor("#8B332B"),
-            wallpaper = NxThemeSpec.WP_MANDALAY, builtIn = true, iconPack = IconPacks.MANDALAY),
+            wallpaper = NxThemeSpec.WP_MANDALAY, builtIn = true, iconPack = IconPacks.MANDALAY, tags = listOf("myanmar", "elegant")),
         NxThemeSpec("bagan", c.getString(R.string.theme_bagan), Color.parseColor("#A64C34"),
-            wallpaper = NxThemeSpec.WP_BAGAN, builtIn = true, iconPack = IconPacks.BAGAN),
+            wallpaper = NxThemeSpec.WP_BAGAN, builtIn = true, iconPack = IconPacks.BAGAN, tags = listOf("myanmar", "live")),
         // Luffy: straw-hat red, the open sea, a ship's wheel clock and sea-shanty sounds.
         NxThemeSpec("luffy", c.getString(R.string.theme_luffy), Color.parseColor("#C8362C"),
             style = NxThemeSpec.STYLE_VIVID, wallpaper = NxThemeSpec.WP_LUFFY, builtIn = true, iconPack = IconPacks.LUFFY,
-            font = FontStyles.SOFT),
+            font = FontStyles.SOFT, tags = listOf("anime")),
         // Nuclear Cypher: a hacker terminal in phosphor green on black glass; always dark.
         NxThemeSpec("cypher", c.getString(R.string.theme_cypher), Color.parseColor("#1FA866"),
             style = NxThemeSpec.STYLE_VIVID, dark = true, wallpaper = NxThemeSpec.WP_CYPHER, builtIn = true,
-            iconPack = IconPacks.CYPHER, font = FontStyles.CLEAN),
-        NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX),
-        NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX),
-        NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX),
-        NxThemeSpec("pink", c.getString(R.string.theme_pink), Color.parseColor("#C9587F"), builtIn = true, iconPack = IconPacks.NX),
-        NxThemeSpec("sky", c.getString(R.string.theme_sky), Color.parseColor("#3E84C0"), builtIn = true, iconPack = IconPacks.NX),
-        NxThemeSpec("butter", c.getString(R.string.theme_butter), Color.parseColor("#B88A12"), builtIn = true, iconPack = IconPacks.NX),
+            iconPack = IconPacks.CYPHER, font = FontStyles.CLEAN, tags = listOf("dark", "tech")),
+        NxThemeSpec("mint", c.getString(R.string.theme_mint), Color.parseColor("#2F9E7A"), builtIn = true, iconPack = IconPacks.NX, tags = COLOUR),
+        NxThemeSpec("lavender", c.getString(R.string.theme_lavender), Color.parseColor("#6E5BB8"), builtIn = true, iconPack = IconPacks.NX, tags = COLOUR),
+        NxThemeSpec("peach", c.getString(R.string.theme_peach), Color.parseColor("#D9774A"), builtIn = true, iconPack = IconPacks.NX, tags = COLOUR),
+        NxThemeSpec("pink", c.getString(R.string.theme_pink), Color.parseColor("#C9587F"), builtIn = true, iconPack = IconPacks.NX, tags = COLOUR),
+        NxThemeSpec("sky", c.getString(R.string.theme_sky), Color.parseColor("#3E84C0"), builtIn = true, iconPack = IconPacks.NX, tags = COLOUR),
+        NxThemeSpec("butter", c.getString(R.string.theme_butter), Color.parseColor("#B88A12"), builtIn = true, iconPack = IconPacks.NX, tags = COLOUR),
         NxThemeSpec("wallpaper", c.getString(R.string.theme_wallpaper), null, wallpaper = NxThemeSpec.WP_KEEP,
             builtIn = true),
     )
@@ -225,6 +237,9 @@ object ThemeStore {
         val icons: IconPacks.ApplyResult?,
         val sounds: SoundPacks.ApplyResult? = null,
         val clock: Boolean? = null,
+        val palette: Boolean = localComplete,     // colours, style and font (one settings write) and the appearance
+        val wallpaperOk: Boolean = localComplete,
+        val homeIcons: Boolean = false,           // a data pack's own PNGs went on NX Home
     ) {
         fun message(c: Context, name: String): String {
             if (!localComplete) {
@@ -266,38 +281,70 @@ object ThemeStore {
             Settings.Secure.putString(c.contentResolver, MONET_KEY, json.toString())
         }.getOrDefault(false)
         val appearanceOk = spec.dark?.let { setDark(c, it) } ?: true
+        val wallpaperPack = wallpaperPack(spec)
         val illustrated = if (!wallpaper) null
-            else if (spec.wallpaper == NxThemeSpec.WP_PACK) DataPacks.applyWallpapers(c, spec.id)
+            else if (wallpaperPack != null) DataPacks.applyWallpapers(c, wallpaperPack)
             else applyIllustratedTheme(c, spec.wallpaper)
         val wallpaperOk = !wallpaper || (illustrated?.complete ?: applyWallpaper(c, spec, spec.wallpaper))
+        if (wallpaper && wallpaperOk && spec.wallpaper != NxThemeSpec.WP_KEEP) noteWallpaper(c, wallpaperPack ?: spec.wallpaper)
         if (paletteOk) prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
+        if (paletteOk && spec.font != FontStyles.KEEP) FontStyles.syncSettings(c, FontStyles.current(json))
         val iconResult = if (icons && spec.iconPack != IconPacks.KEEP) IconPacks.apply(c, spec.iconPack) else null
         // A data pack's own PNGs go on NX Home (system icons stay with the library pack above).
-        if (icons && DataPacks.hasIcons(c, spec.id)) IconPacks.setHomePack(c, spec.id)
+        val homePack = (spec.homeIcons ?: spec.id).takeIf { DataPacks.hasIcons(c, it) }
+        if (icons && homePack != null) IconPacks.setHomePack(c, homePack)
         // An image without the pack's sound files keeps the current sounds.
         val soundResult = if (sounds && SoundPacks.available(c, spec.sounds)) SoundPacks.apply(c, spec.sounds) else null
         val clockResult = if (clock && spec.clock != LockClocks.KEEP) {
             // The pack's own lock art is known; otherwise ask the lock wallpaper itself.
-            val darkLock = if (wallpaper && spec.wallpaper == NxThemeSpec.WP_PACK) DataPacks.lockIsDark(c, spec.id)
+            val darkLock = if (wallpaper && wallpaperPack != null) DataPacks.lockIsDark(c, wallpaperPack)
                 else if (wallpaper && spec.wallpaper != NxThemeSpec.WP_KEEP) illustratedPair(spec.wallpaper) != null
                 else LockClocks.lockIsDark(c)
             LockClocks.apply(c, spec.clock, spec.seed?.let { LockClocks.tone(it, darkLock) })
         } else null
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
-        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult, soundResult, clockResult)
+        return ApplyResult(paletteOk && appearanceOk && wallpaperOk, illustrated, iconResult, soundResult, clockResult,
+            palette = paletteOk && appearanceOk, wallpaperOk = wallpaperOk, homeIcons = icons && homePack != null)
+    }
+
+    /** The data pack whose wallpaper files a theme uses: its own (a pack) or another pack's (a saved mix). */
+    fun wallpaperPack(spec: NxThemeSpec): String? = when {
+        spec.wallpaper == NxThemeSpec.WP_PACK -> spec.id
+        DataPacks.isData(spec.wallpaper) -> spec.wallpaper
+        else -> null
+    }
+
+    private const val KEY_WALLPAPER_FROM = "wallpaper_from"
+    private const val KEY_WALLPAPER_LOCK_ID = "wallpaper_from_lock_id"
+
+    /** Remembers which wallpaper NX Themes set, with the lock wallpaper's id to tell when something else replaced it. */
+    private fun noteWallpaper(c: Context, kind: String) {
+        val id = runCatching { WallpaperManager.getInstance(c).getWallpaperId(WallpaperManager.FLAG_LOCK) }.getOrDefault(-1)
+        prefs(c).edit().putString(KEY_WALLPAPER_FROM, kind).putInt(KEY_WALLPAPER_LOCK_ID, id).apply()
+    }
+
+    /** The wallpaper kind (or data pack id) NX Themes last set, while it is still the one on the lock screen. */
+    fun currentWallpaper(c: Context): String? {
+        val p = prefs(c)
+        val kind = p.getString(KEY_WALLPAPER_FROM, null) ?: return null
+        val now = runCatching { WallpaperManager.getInstance(c).getWallpaperId(WallpaperManager.FLAG_LOCK) }.getOrDefault(-2)
+        return kind.takeIf { now == p.getInt(KEY_WALLPAPER_LOCK_ID, -3) }
     }
 
     /** Which parts of a pack to apply (the store's mix and match). */
     data class Parts(val colours: Boolean = true, val wallpaper: Boolean = true, val icons: Boolean = true,
                      val font: Boolean = true, val sounds: Boolean = true, val clock: Boolean = true)
 
-    /** Applies the chosen parts of a pack, after saving the current look so it can be restored. */
-    fun applyParts(c: Context, pack: NxThemeSpec, parts: Parts): ApplyResult {
+    /**
+     * Applies the chosen parts of a pack, after saving the current look so it can be restored. A retry of the parts that
+     * failed passes [snapshot] = false, so the half-applied look does not take a place in the history.
+     */
+    fun applyParts(c: Context, pack: NxThemeSpec, parts: Parts, snapshot: Boolean = true): ApplyResult {
         val now = current(c)
         val repairingBagan = parts.wallpaper && pack.wallpaper == NxThemeSpec.WP_BAGAN &&
             now.id == pack.id && !isBaganWallpaperApplied(c)
-        if (!repairingBagan) snapshot(c)
+        if (snapshot && !repairingBagan) snapshot(c)
         var spec = pack
         if (!parts.colours) spec = spec.copy(seed = now.seed, style = now.style, dark = null)
         if (!parts.icons) spec = spec.copy(iconPack = IconPacks.KEEP)
@@ -305,38 +352,112 @@ object ThemeStore {
         return apply(c, spec, wallpaper = parts.wallpaper, icons = parts.icons, sounds = parts.sounds, clock = parts.clock)
     }
 
-    private const val KEY_PREVIOUS = "previous"
+    // -- Look history (plan A4): the last five looks before a store apply, newest first -------------------------------
 
-    /** The look before the last store apply: Monet settings (colours, style, font), icon pack, sounds and theme. */
-    fun snapshot(c: Context) {
-        val o = JSONObject().put("monet", Settings.Secure.getString(c.contentResolver, MONET_KEY) ?: "{}")
-            .put("iconPack", IconPacks.current(c)).put("themeId", current(c).id).put("at", System.currentTimeMillis())
-            .put("homeIcons", IconPacks.homePack(c) ?: JSONObject.NULL)
-            .put("sounds", SoundPacks.snapshot(c))
-            .put("clock", LockClocks.current(c) ?: JSONObject.NULL)
-        prefs(c).edit().putString(KEY_PREVIOUS, o.toString()).apply()
+    private const val KEY_PREVIOUS = "previous"   // 2.14 and older: one snapshot
+    private const val KEY_HISTORY = "history"
+    const val HISTORY_SIZE = 5
+
+    /** The look now: Monet settings (colours, style, font), appearance, icons, sounds, clock, wallpaper and theme. */
+    private fun look(c: Context): JSONObject = JSONObject().put("monet", Settings.Secure.getString(c.contentResolver, MONET_KEY) ?: "{}")
+        .put("iconPack", IconPacks.current(c)).put("themeId", current(c).id).put("at", System.currentTimeMillis())
+        .put("homeIcons", IconPacks.homePack(c) ?: JSONObject.NULL)
+        .put("sounds", SoundPacks.snapshot(c))
+        .put("clock", LockClocks.current(c) ?: JSONObject.NULL)
+        .put("wallpaper", currentWallpaper(c) ?: JSONObject.NULL)
+        .put("dark", isDark(c))
+
+    /** Two looks are the same when everything but the time stamps matches. */
+    private fun sameLook(a: JSONObject, b: JSONObject): Boolean {
+        fun key(o: JSONObject) = JSONObject(o.toString()).apply {
+            remove("at")
+            put("monet", runCatching { JSONObject(optString("monet")).apply { remove("_applied_timestamp") }.toString() }.getOrDefault(""))
+        }.toString()
+        return key(a) == key(b)
     }
 
-    fun previous(c: Context): JSONObject? = prefs(c).getString(KEY_PREVIOUS, null)?.let { runCatching { JSONObject(it) }.getOrNull() }
+    fun history(c: Context): List<JSONObject> {
+        val p = prefs(c)
+        val saved = p.getString(KEY_HISTORY, null)?.let { s ->
+            runCatching { JSONArray(s).let { a -> (0 until a.length()).map { a.getJSONObject(it) } } }.getOrNull()
+        }
+        if (saved != null) return saved
+        // First run of 2.15: the 2.14 snapshot becomes the first entry.
+        return listOfNotNull(p.getString(KEY_PREVIOUS, null)?.let { runCatching { JSONObject(it) }.getOrNull() })
+    }
 
-    /** Puts the snapshot back: colours, style and font, the icon pack, and that theme's wallpaper. */
-    fun restorePrevious(c: Context): Boolean {
-        val prev = previous(c) ?: return false
+    private fun saveHistory(c: Context, list: List<JSONObject>) {
+        prefs(c).edit().putString(KEY_HISTORY, JSONArray(list.take(HISTORY_SIZE)).toString()).remove(KEY_PREVIOUS).apply()
+    }
+
+    /** Puts the look now at the top of the history (unless it is already there). */
+    fun snapshot(c: Context) {
+        val now = look(c)
+        val list = history(c)
+        if (list.firstOrNull()?.let { sameLook(it, now) } == true) return
+        saveHistory(c, listOf(now) + list)
+    }
+
+    fun previous(c: Context): JSONObject? = history(c).firstOrNull()
+
+    fun restorePrevious(c: Context): Boolean = restore(c, 0)
+
+    /**
+     * Puts history entry [index] back: colours, style, font and appearance, icons, sounds, clock and wallpaper. The look
+     * it replaces takes its place at the top, so a restore can be undone the same way.
+     */
+    fun restore(c: Context, index: Int): Boolean {
+        val list = history(c)
+        val prev = list.getOrNull(index) ?: return false
         val theme = find(c, prev.optString("themeId"))
-        snapshot(c)  // so Restore can be undone too
+        val now = look(c)
+        saveHistory(c, listOf(now) + list.filterIndexed { i, _ -> i != index })
         val ok = runCatching { Settings.Secure.putString(c.contentResolver, MONET_KEY, prev.optString("monet")) }.getOrDefault(false)
+        if (ok) FontStyles.syncSettings(c, FontStyles.current(runCatching { JSONObject(prev.optString("monet")) }.getOrDefault(JSONObject())))
+        if (prev.has("dark") && prev.optBoolean("dark") != isDark(c)) setDark(c, prev.optBoolean("dark"))
         prev.optString("iconPack").takeIf { it in IconPacks.ALL }?.let { IconPacks.apply(c, it) }
         if (prev.has("homeIcons")) IconPacks.setHomePack(c, if (prev.isNull("homeIcons")) null else prev.optString("homeIcons"))
         prev.optJSONObject("sounds")?.let { SoundPacks.restore(c, it) }
         if (prev.has("clock")) LockClocks.restore(c, if (prev.isNull("clock")) null else prev.optString("clock"))
-        val wallpaperOk = if (theme != null) {
-            val applied = applyWallpaper(c, theme, theme.wallpaper)
-            prefs(c).edit().putString(KEY_APPLIED, theme.id).apply()
+        // The wallpaper NX Themes had set then; for older entries (or one it did not set), that theme's own.
+        val kind = prev.optString("wallpaper").takeIf { !prev.isNull("wallpaper") && it.isNotEmpty() } ?: theme?.wallpaper
+        val wallpaperOk = if (kind != null && kind != NxThemeSpec.WP_KEEP) {
+            val applied = if (DataPacks.isData(kind)) DataPacks.applyWallpapers(c, kind).complete
+                else applyWallpaper(c, theme ?: current(c), kind)
+            if (applied) noteWallpaper(c, kind)
             applied
         } else true
+        if (theme != null) prefs(c).edit().putString(KEY_APPLIED, theme.id).apply()
         c.contentResolver.notifyChange(StateProvider.URI, null)
         c.sendBroadcast(android.content.Intent(ACTION_CHANGED).setPackage(c.packageName))
         return ok && wallpaperOk
+    }
+
+    // -- Save my mix (plan A5) ----------------------------------------------------------------------------------------
+
+    /**
+     * The look now as a theme of its own: the colours, style and appearance in use, the wallpaper NX Themes set (if it is
+     * still there), the icon set and any pack Home icons, the font, the sounds and the lock clock.
+     */
+    fun currentMix(c: Context, name: String): NxThemeSpec {
+        val now = current(c)
+        return NxThemeSpec(
+            id = "custom-" + System.currentTimeMillis(),
+            name = name.trim().ifEmpty { c.getString(R.string.mix_default_name) }.take(40),
+            seed = now.seed, style = now.style, dark = isDark(c),
+            wallpaper = currentWallpaper(c)?.takeIf { it in NxThemeSpec.WALLPAPERS || DataPacks.isData(it) } ?: NxThemeSpec.WP_KEEP,
+            iconPack = IconPacks.current(c), homeIcons = IconPacks.homePack(c), font = currentFont(c),
+            sounds = SoundPacks.current(c), clock = LockClocks.currentStyle(c),
+        )
+    }
+
+    /** Saves [currentMix] and marks it as the theme in use. */
+    fun saveMix(c: Context, name: String): NxThemeSpec {
+        val spec = currentMix(c, name)
+        save(c, spec)
+        prefs(c).edit().putString(KEY_APPLIED, spec.id).apply()
+        c.contentResolver.notifyChange(StateProvider.URI, null)
+        return spec
     }
 
     /** Font overlays ship in the system image; on an older image the key would point at nothing. */

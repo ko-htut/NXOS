@@ -148,6 +148,11 @@ class FrroLabReceiver : BroadcastReceiver() {
                     android.media.RingtoneManager.setActualDefaultRingtoneUri(c, kind.type, uri)
                     "set $kind $uri"
                 }
+                // S8: --es target default|soft|classic|script|clean (same path as the font row in NX Themes)
+                "dev.nx1.themes.FONT_SET" -> {
+                    val r = ThemeStore.setFont(c, target)
+                    "font $target ok=${r.localComplete} settings=${FontStyles.settingsOverlay(target)}"
+                }
                 else -> "unknown action"
             }
         }.getOrElse { e -> Log.e("NxFrro", "lab failed", e); "failed: ${e.javaClass.simpleName}: ${e.message}" }

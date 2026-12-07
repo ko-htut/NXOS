@@ -1,0 +1,38 @@
+NUCLEAR CYPHER · NX1 THEME CONCEPT
+2026-11-25 · NX Theme Pro
+
+An original hacker-terminal pack. Phosphor-green code on near-black glass,
+cipher glyphs, a glowing radiation trefoil and CRT scanlines. No real
+organisations, logos or hazard text claims.
+
+Pack id · cypher          Display name · Nuclear Cypher
+Seed · terminal green #1FA866 (Monet Vibrant), appearance forced Dark
+Palette · void #070B09, panel #0F2A1E, phosphor #39FF88, acid #B6FF3B,
+          amber alert #FFB000, alarm red #FF4D6A, dim code #1F7A4A
+Font · Clean              Lock clock · Tech (wide, square, heavy)
+Sounds · "Decrypt": square-wave synth arps, data blips and a sub pulse in
+         A minor (synthesized)
+
+Wallpapers (841 × 1870, WebP)
+Home · nx_cypher_home.webp — "Core access"
+  Black glass with a faint green grid and columns of dim hex/cipher glyphs.
+  Top 30% stays dark and quiet. Lower half: a glowing radiation trefoil inside
+  a hexagon frame, with concentric cipher-ring ticks, bracket corners and a
+  small terminal prompt line. CRT scanlines over everything.
+Lock · nx_cypher_lock.webp — "Cipher wheel"
+  Near-black. Upper half empty for the clock. Lower half: a large cipher
+  wheel (two rings of letters, offset) around a small trefoil, amber alert
+  ticks, faint code rain at the edges.
+Live · CypherLiveWallpaper: code rain falls slowly in a few columns, the
+  trefoil glow pulses and a thin scanline sweeps down the screen.
+
+Icons · dark glass objects with phosphor outlines: phone, terminal bubble
+  (>_), camera with green lens, encrypted folder (padlock), clock with tick
+  ring, gear with trefoil hub, wireframe globe, trefoil mascot, stacked
+  terminal windows for recents. Icon paper #FF0B1410.
+
+Home clock · black terminal card with a green border, "> " prompt marks and
+  a blinking-cursor bar, phosphor digits.
+
+Painted replacement (optional): generate 841 × 1870 images from the notes
+above and run  python3 -I work/nx-theme-pro/make_cypher_art.py --from home.png lock.png

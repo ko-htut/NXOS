@@ -25,7 +25,9 @@ Repeatable for every new AOSP GSI: point --gsi at its raw ext4 system.img.
   * /system/priv-app/NXSetup/NXSetup.apk                       NX first-boot setup wizard (HOME + SETUP_WIZARD, priority 5)
   * /system/etc/permissions/privapp-permissions-nx-setup.xml  its privileged-permission allowlist (enforce mode)
   * /system/product/etc/sysconfig/nx-component-overrides.xml  Launcher3's Home activity off: it stays only as
-                                                              the fallback recents engine, out of the Home chooser
+                                                              the fallback recents engine, out of the Home chooser;
+                                                              stock Clock / Calendar / Contacts / Files screens off
+  * /system/app/NX{Calculator,Clock,Files,CalendarApp,ContactsApp,Messages,Phone}  NX core apps (../../nx_*)
   * build.prop (system, product, system_ext)                  NX OS identity: brand NX, model NX1
 
 Then the canonical CN20260602 super is rewritten (see ../nx-bootanim-gsi/build_super.py):
@@ -41,12 +43,15 @@ import shutil
 import struct
 import subprocess
 import sys
+import zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE.parent / "nx-bootanim-gsi"))
 import lp  # noqa: E402
+sys.path.insert(0, str(HERE.parent / "nx-microg"))
+import microg_payload  # noqa: E402
 
 E2FS = Path("/opt/homebrew/opt/e2fsprogs/sbin")
 LABEL = b"u:object_r:system_file:s0\0"
@@ -57,9 +62,13 @@ INPUTS = {
     # 1.2: drawer motion, home backdrop, double-tap Home to lock; NX icons for every drawer app (0.18.2).
     # Use the release lineage from nx_home/tool/sign_release.sh for in-place updates.
     # 0.19.0: draws a .nxtheme pack's own PNG icons (NX Themes state provider); Luffy and Nuclear Cypher icons.
-    "nx_home": ROOT / "outputs/NX-Home-0.19.0-release-arm64.apk",
+    # 0.19.1: the keyboard (app search) no longer makes the home screen move icons to the next screen.
+    # 0.19.3: every icon pack draws its own icon for 41 third-party and 37 Google apps (work/nx-icons-thirdparty).
+    # 0.19.4: smooth All apps motion (Impeller, finger-following drawer, snapshot Home, icon bitmaps; nx_home/README.md).
+    "nx_home": ROOT / "outputs/NX-Home-0.19.4-release-arm64.apk",
     "nx_installer": ROOT / "outputs/NX-Installer.apk",
-    "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
+    # 0.2.0: the real camera hole, a 220x68 px stadium at (160,21)-(380,89) (work/nx-island/GEOMETRY.md).
+    "rro_cutout": ROOT / "outputs/nx-global-status/NX1-Cutout-0.2.0.apk",
     # C5: + NX volume glyphs, coral Emergency, 24dp power menu.
     # 1.2 (0.3.0): + NX quick-settings tile and footer glyphs (qs_glyphs.py).
     "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.3.1.apk",
@@ -93,7 +102,19 @@ INPUTS = {
     # 2.0: Theme Store redesign (banner carousel, art thumbnails, bottom nav, pack pages with sticky Apply).
     # 2.10: Luffy and Nuclear Cypher packs, pack haptics, .nxtheme data packs (import, icons, MediaStore sounds,
     # PackLiveWallpaper live.json engine), FRRO lab (adb only, DUMP).
-    "nx_themes": ROOT / "outputs/NX-Themes-2.10.apk",
+    # 2.13: dark (S9) and light (S11) pages in the pack's Monet colours, Sounds page (S6), font companions (S8).
+    "nx_themes": ROOT / "outputs/NX-Themes-2.14.apk",
+    # NX core apps (work/nx-core-apps/PLAN.md), platform key, /system/app. Calculator, Clock, Calendar, Files and
+    # Contacts replace the stock ones (their launcher and intent entries are off below). Since NX Messages 1.1 (MMS)
+    # NX Phone and NX Messages replace the stock Dialer / Messaging too: default holders through NXIdentity, stock
+    # launchers off below.
+    "nx_calculator": ROOT / "outputs/NX-Calculator.apk",
+    "nx_clock": ROOT / "outputs/NX-Clock.apk",
+    "nx_files": ROOT / "outputs/NX-Files.apk",
+    "nx_calendar": ROOT / "outputs/NX-Calendar.apk",
+    "nx_contacts": ROOT / "outputs/NX-Contacts.apk",
+    "nx_messages": ROOT / "outputs/NX-Messages.apk",
+    "nx_phone": ROOT / "outputs/NX-Phone.apk",
     # 1.2: stock DocumentsUI (sha256 f7db1705…) with its icon added to the DocumentsUICustomization overlayable
     # (work/nx-files/patch_documentsui.py), so the Files icon RRO and NX icon packs can change it. Same dex,
     # re-signed with the platform key it already used.
@@ -252,6 +273,38 @@ COMPONENT_OVERRIDES = """<?xml version="1.0" encoding="utf-8"?>
     <component-override package="org.chromium.webview_shell">
         <component class="org.chromium.webview_shell.WebViewBrowserActivity" enabled="false" />
     </component-override>
+    <!-- NX core apps: NX Clock is the clock. DeskClock stays installed (its alarm receivers keep working) but
+         leaves the launcher and the SET_ALARM / SET_TIMER / SHOW_ALARMS handling. -->
+    <component-override package="com.android.deskclock">
+        <component class="com.android.deskclock.DeskClock" enabled="false" />
+        <component class="com.android.deskclock.HandleApiCalls" enabled="false" />
+        <component class="com.android.deskclock.HandleSetAlarmApiCalls" enabled="false" />
+    </component-override>
+    <!-- NX Calendar is the calendar (event INSERT / EDIT / VIEW and reminders); the stock app's screens and its
+         reminder receiver are off, so NX Calendar posts reminders and nothing notifies twice. -->
+    <component-override package="com.android.calendar">
+        <component class="com.android.calendar.AllInOneActivity" enabled="false" />
+        <component class="com.android.calendar.EditEventActivity" enabled="false" />
+        <component class="com.android.calendar.EventInfoActivity" enabled="false" />
+        <component class="com.android.calendar.alerts.AlertReceiver" enabled="false" />
+    </component-override>
+    <!-- NX Contacts is the contacts list; the stock Contacts app stays for its other screens. -->
+    <component-override package="com.android.contacts">
+        <component class="com.android.contacts.activities.PeopleActivity" enabled="false" />
+    </component-override>
+    <!-- NX Files is the file manager; DocumentsUI stays the system file picker but leaves the launcher. -->
+    <component-override package="com.android.documentsui">
+        <component class="com.android.documentsui.LauncherActivity" enabled="false" />
+    </component-override>
+    <!-- NX Phone and NX Messages (with MMS since 1.1) are the phone and SMS apps (NXIdentity names them the default
+         DIALER / SMS holders). The stock Dialer and Messaging stay installed, with their in-call and SMS parts, but
+         leave the launcher; a phone that still has them as defaults keeps working through the default-app settings. -->
+    <component-override package="com.android.dialer">
+        <component class="com.android.dialer.main.impl.MainActivity" enabled="false" />
+    </component-override>
+    <component-override package="com.android.messaging">
+        <component class="com.android.messaging.ui.conversationlist.ConversationListActivity" enabled="false" />
+    </component-override>
 </config>
 """
 
@@ -283,6 +336,11 @@ PRIVAPP_NX_SETUP = """<?xml version="1.0" encoding="utf-8"?>
     </privapp-permissions>
 </permissions>
 """
+
+
+# NX core apps: INPUTS key -> /system/app folder and APK name.
+NX_CORE = {"nx_calculator": "NXCalculator", "nx_clock": "NXClock", "nx_files": "NXFiles", "nx_calendar": "NXCalendarApp",
+           "nx_contacts": "NXContactsApp", "nx_messages": "NXMessages", "nx_phone": "NXPhone"}
 
 
 def mode_of(path):
@@ -328,14 +386,51 @@ def camera_libs(work):
     return libs
 
 
-def build_system(gsi, out_dir):
+# MindTheGapps (dev builds for the owner's own NX1 only; NX OS releases ship without GApps).
+# Skipped: tablet-only Google app, Google's setup wizard (NX Setup stays the only setup flow), recovery addon.d.
+GAPPS_SKIP = ("addon.d/", "product/priv-app/VelvetTitan/", "system_ext/priv-app/SetupWizard/",
+              "product/overlay/GmsSetupWizardOverlay.apk")
+
+
+def gapps_files(zip_path, work):
+    """Extracts the zip's system/ tree; returns ({image path: local file}, [image dirs, parents first], total bytes)."""
+    dest = work / "gapps"
+    shutil.rmtree(dest, ignore_errors=True)
+    files, dirs, total = {}, set(), 0
+    with zipfile.ZipFile(zip_path) as z:
+        for info in z.infolist():
+            name = info.filename
+            if info.is_dir() or not name.startswith("system/"):
+                continue
+            rel = name[len("system/"):]
+            if any(rel.startswith(p) for p in GAPPS_SKIP) or ".." in rel.split("/"):
+                continue
+            local = dest / rel
+            local.parent.mkdir(parents=True, exist_ok=True)
+            with z.open(info) as src, local.open("wb") as dst:
+                shutil.copyfileobj(src, dst)
+            image_path = "/system/" + rel
+            files[image_path] = local
+            total += info.file_size
+            parts = image_path.split("/")[1:-1]
+            for i in range(2, len(parts) + 1):
+                dirs.add("/" + "/".join(parts[:i]))
+    return files, sorted(dirs, key=lambda d: (d.count("/"), d)), total
+
+
+def build_system(gsi, out_dir, gapps=None, microg=None):
     work = out_dir / "work"
     work.mkdir(parents=True, exist_ok=True)
     image = out_dir / "system-nx.img"
     shutil.copyfile(gsi, image)
     size = image.stat().st_size
+    g_files, g_dirs, g_bytes = gapps_files(gapps, work) if gapps else ({}, [], 0)
+    m_files, m_dirs, m_rm, m_receipt = microg_payload.files(microg, gsi, work) if microg else ({}, [], [], None)
+    g_bytes += sum(Path(f).stat().st_size for f in m_files.values())
+    # Only create directories the GSI lacks; existing ones keep their own mode and SELinux label.
+    g_dirs = [d for d in g_dirs if "Inode:" not in run(E2FS / "debugfs", "-R", f"stat {d}", gsi)]
     with open(image, "r+b") as f:
-        f.truncate(size + (768 << 20))
+        f.truncate(size + (768 << 20) + int(g_bytes * 1.15) + (256 << 20 if gapps or microg else 0))
     run(E2FS / "resize2fs", image)
     run(E2FS / "e2fsck", "-fy", "-E", "unshare_blocks", image, ok=(0, 1))
 
@@ -373,6 +468,7 @@ def build_system(gsi, out_dir):
         "/system/app/NXGallery/NXGallery.apk": INPUTS["nx_gallery"],
         "/system/app/NXCamera/NXCamera.apk": INPUTS["nx_camera"],
         "/system/app/NXThemes/NXThemes.apk": INPUTS["nx_themes"],
+        **{f"/system/app/{NX_CORE[k]}/{NX_CORE[k]}.apk": INPUTS[k] for k in NX_CORE},
         "/system/priv-app/DocumentsUI/DocumentsUI.apk": INPUTS["documentsui"],
         **camera_libs(work),
         "/system/etc/default-permissions/default-permissions-nx.xml": defperms,
@@ -386,11 +482,14 @@ def build_system(gsi, out_dir):
         **PACK_SOUNDS,
         **PACK_HAPTICS,
         **edit_props(image, work),
+        **g_files,
+        **m_files,
     }
     dirs = ["/system/media", "/system/product/app/NXHome", "/system/product/overlay/config", "/system/app/NXQuickstep",
             "/system/priv-app/NXSetup", "/system/app/NXBrowser",
             "/system/app/NXGallery", "/system/app/NXCamera", "/system/app/NXThemes", "/system/app/NXCamera/lib",
-            "/system/app/NXCamera/lib/arm64", *PACK_SOUND_DIRS]
+            *[f"/system/app/{d}" for d in NX_CORE.values()],
+            "/system/app/NXCamera/lib/arm64", *PACK_SOUND_DIRS, *g_dirs, *m_dirs]
 
     lines = []
     # Stock PackageInstaller's precompiled oat/vdex no longer match its APK.
@@ -401,6 +500,8 @@ def build_system(gsi, out_dir):
     for stale in ("oat/arm64/SystemUI.odex", "oat/arm64/SystemUI.vdex"):
         lines.append(f"rm /system/system_ext/priv-app/SystemUI/{stale}")
     lines += ["rmdir /system/system_ext/priv-app/SystemUI/oat/arm64", "rmdir /system/system_ext/priv-app/SystemUI/oat"]
+    # microG: the prebuilt services odex/vdex/art (and fs-verity metadata) belong to the unpatched services.jar.
+    lines += [f"rm {stale}" for stale in m_rm]
     for path, src in files.items():
         lines.append(f"rm {path}")  # harmless "not found" for new files
     for d in dirs:
@@ -442,7 +543,9 @@ def build_system(gsi, out_dir):
     assert "oat" not in oat, "stale PackageInstaller oat still present"
     oat = run(E2FS / "debugfs", "-R", "ls /system/system_ext/priv-app/SystemUI", image)
     assert "oat" not in oat, "stale SystemUI oat still present"
-    return image, checked
+    for stale in m_rm:
+        assert "Inode:" not in run(E2FS / "debugfs", "-R", f"stat {stale}", image), f"{stale} still present"
+    return image, checked, m_receipt
 
 
 BLK = 4096
@@ -503,13 +606,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gsi", type=Path, default=HERE.parent / "dsu-android17/system.img")
     ap.add_argument("--out", type=Path, default=HERE / "out")
+    ap.add_argument("--gapps", type=Path, help="MindTheGapps zip: owner's dev build only (never a release)")
+    ap.add_argument("--microg", type=Path, help="dir with the microG APKs + SHA256SUMS.txt (firmware/microg)")
     args = ap.parse_args()
     gsi = args.gsi.resolve()
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
     for name, path in INPUTS.items():
         assert path.exists(), f"missing input {name}: {path}"
-    image, checked = build_system(gsi, out)
+    gapps = args.gapps.resolve() if args.gapps else None
+    microg = args.microg.resolve() if args.microg else None
+    assert not (gapps and microg), "--gapps and --microg are exclusive (both provide com.google.android.gms)"
+    image, checked, m_receipt = build_system(gsi, out, gapps, microg)
     super_out = out / "super-nx-prefix.sparse.img"
     sup = build_super(image, super_out)
     receipt = {
@@ -517,6 +625,8 @@ def main():
         "inputs": {k: {"path": str(v), "sha256": sha(v)} for k, v in INPUTS.items()},
         "system_image": str(image), "system_sha256": sha(image), "system_bytes": image.stat().st_size,
         "injected_files_verified": checked, "super": str(super_out), **sup,
+        "gapps": {"zip": str(gapps), "sha256": sha(gapps), "skipped": list(GAPPS_SKIP)} if gapps else None,
+        "microg": m_receipt,
     }
     (out / "receipt.json").write_text(json.dumps(receipt, indent=1))
     print(json.dumps({k: receipt[k] for k in ("system_bytes", "system_sha256", "expanded_bytes", "chunks", "expanded_sha256")}, indent=1))

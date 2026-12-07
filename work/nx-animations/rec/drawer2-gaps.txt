@@ -1,0 +1,26 @@
+gap 710 ms at 0.72 s
+gap 34 ms at 0.79 s
+gap 1112 ms at 2.44 s
+gap 37 ms at 2.74 s
+gap 485 ms at 3.54 s
+gap 937 ms at 4.82 s
+gap 45 ms at 4.86 s
+gap 1229 ms at 6.51 s
+gap 820 ms at 7.75 s
+gap 685 ms at 8.79 s
+gap 34 ms at 9.15 s
+gap 533 ms at 9.68 s
+gap 220 ms at 10.13 s
+gap 2532 ms at 13.07 s
+gap 722 ms at 13.79 s
+gap 422 ms at 14.83 s
+gap 130 ms at 14.96 s
+gap 34 ms at 15.29 s
+gap 2495 ms at 17.83 s
+gap 287 ms at 18.12 s
+gap 369 ms at 19.13 s
+gap 51 ms at 19.40 s
+gap 630 ms at 20.03 s
+gap 52 ms at 20.70 s
+gap 44 ms at 20.80 s
+frames 466, gaps>33ms 25

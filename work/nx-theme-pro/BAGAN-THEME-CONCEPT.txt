@@ -1,0 +1,87 @@
+Bagan · NX1 THEME CONCEPT
+2026-11-25 · NX Theme Pro
+
+Research
+
+• ပုဂံမြို့တော်နဲ့ ရှုခင်း။ ၁၁–၁၃ ရာစု ပုဂံနိုင်ငံရဲ့ မြို့တော်ဟာ ဧရာဝတီမြစ်ကွေ့နားက
+  ခြောက်သွေ့လွင်ပြင်မှာ တည်ရှိခဲ့ပါတယ်။ ဘုရားစေတီ၊ ဘုန်းတော်ကြီးကျောင်း၊ ကျောက်စာနဲ့
+  နံရံဆေးရေးလက်ရာတွေဟာ အဲဒီခေတ်ကို နားလည်စေတဲ့ အထောက်အထားတွေပါ။ ပန်းချီမှာ
+  ခြောက်သွေ့လွင်ပြင်၊ ထန်းပင်နဲ့ အုတ်ဘုရားတန်းတွေကို သုံးထားပါတယ်။
+  https://whc.unesco.org/en/list/1588/
+
+• ရှေးနန်းတော်။ ပုဂံမြို့ဟောင်း တူးဖော်ချက်တွေမှာ အုတ်နံရံ၊ တိုင်ကျင်း၊ ရေတွင်းနဲ့
+  ရေမြောင်းတွေ တွေ့ရပါတယ်။ ယနေ့ Bagan Golden Palace က ၂၀၀၈ ခုနှစ် ခန့်မှန်း
+  တည်ဆောက်ထားတဲ့ အဆောက်အအုံပါ။ Home ပုံရဲ့ ရှေ့ပိုင်းက နိမ့်တဲ့ အုတ်အခြေခံတွေကို
+  တူးဖော်တွေ့ရှိချက်ပေါ် အခြေခံပြီး ပန်းချီအဖြစ် ရေးဆွဲထားပါတယ်။ ပုံရဲ့ ရှုထောင့်နဲ့
+  ဘုရားတွေ နေရာချထားမှုက ဒီဇိုင်းအတွက် ဖန်တီးထားတာပါ။
+  https://whc.unesco.org/document/166328
+  Nomination dossier §2.a.15, printed pp. 112–115, and §3.1.c, printed p. 160.
+
+• ဘုရားဗိသုကာနဲ့ လက်မှုပညာ။ Home ရဲ့ အဆင့်ဆင့်မြင့်လာတဲ့ နီညိုရောင် အုတ်ဘုရားပုံစံကို
+  ဓမ္မရံကြီးကနေ ယူထားပါတယ်။ Lock screen ရဲ့ အချိုးကျ ကျောင်းတော်နဲ့ ရွှေရောင်
+  ထိပ်အလှပုံစံက အာနန္ဒာကို အခြေခံထားပါတယ်။ အာနန္ဒာရဲ့ စဉ့်အုတ်ပြားတွေကို
+  ကျောက်စိမ်းစိမ်းရောင် အစက်အပြောက်တွေအတွက် ကိုးကားထားပါတယ်။ Clock၊ Files နဲ့
+  Settings အနားသတ်တွေမှာ အုတ်စီပုံ ရိုးရိုးဂျီဩမေတြီကို သုံးထားပါတယ်။
+  https://www.myanmargeneva.org/tourism/bagan/
+  https://whc.unesco.org/document/166328
+  Nomination dossier pp. 74–77 and 154–155.
+
+• ပုဂံခေတ်မှတ်တမ်း။ ၁၁၁၃ ခုနှစ် မြစေတီကျောက်စာမှာ ပျူ၊ မွန်၊ မြန်မာနဲ့ ပါဠိ
+  ဘာသာလေးမျိုး ပါပါတယ်။ ခေတ်နောက်ခံအတွက် လေ့လာထားပြီး UI မှာ ကျောက်စာ
+  စာသား သို့မဟုတ် ဘာသာရေးရုပ်ပုံတွေကို အလှဆင်အဖြစ် မသုံးထားပါ။
+  https://www.unesco.org/en/memory-world/myazedi-quadrilingual-stone-inscription
+
+Preview
+
+Asset · assets/bagan-preview-v1.png · 1536 × 1024
+Home · မနက်ခင်း အုတ်ဘုရားတန်း၊ တူးဖော်ထားတဲ့ နန်းတော်အုတ်အခြေခံ၊
+       အုတ်စီပုံအနားသတ် ဆင်စွယ်ရောင် Clock widget
+Lock · ညနေဆည်းဆာ၊ အာနန္ဒာကို မှီငြမ်းထားတဲ့ ဘုရား၊ နာရီအပေါ်ပိုင်းအတွက် ရှင်းထားတဲ့ ကောင်းကင်
+Icons · Phone, Messages, Camera, Files, Clock, Settings
+Palette · fired brick #A64C34, sand gold #D7AD63, dusk ink #26343C, limewash ivory #F5E8D0
+Status · approved, installed and verified on NX1 Android 17
+
+Implementation and device verification · 2026-11-25
+
+• NX Themes 2.4 (17) and NX Home 0.18.11 (47) were installed as signed app
+  updates. Device readback reported `bagan` for the theme and icon pack.
+• The BaganLiveWallpaper service animates soft morning light and drifting mist
+  over the Home backdrop. It stops animating when hidden and honors Android’s
+  animation setting. Android reported Home ID 59 as SET_LIVE for that service.
+  Lock was set separately as the static dusk painting (SET_STATIC, ID 58).
+• Verified motion on physical NX1 Home by comparing the same 22,800 wallpaper
+  pixels across two captures 3.5 seconds apart. 17,421 changed. The capture area
+  excluded widgets and clock labels. An eight-second capture is stored at
+  outputs/bagan-live-v1/nx1-bagan-live-preview.mp4.
+• The Home screenshot verifies the kiln-brick Clock and Bagan launcher icons.
+  Android reported the Tonal Spot seed FFA64C34. FVM launcher tests passed 61/61.
+• Local system build outputs/bagan-live-v1/receipt.json verifies the two app inputs
+  and 25 Bagan system icon overlays. The current phone has 0/25 registered.
+
+ImageGen prompt · built-in generator
+
+Use case: ui-mockup.
+Asset type: one beautifully composed landscape 3:2 preview board for an original custom Android NX1 heritage theme, named exactly "Bagan", to review before implementation.
+
+Design the approved-project-style presentation as two complete phone previews and six functional icon specimens. Exact text to show: title "Bagan", labels "Home", "Lock screen", and "Icons". No subtitle, slogan, markings, flags, watermark, device branding or historical claims printed on the image. Warm parchment editorial background with a hairline kiln-red frame and original subtle geometric brick course at the bottom. Sophisticated warm ink-and-gouache with lightly speckled handmade paper, edge details precise and excellent readability.
+
+Research and depiction: Bagan is the 11th–13th-century royal capital on the Ayeyarwady bend. Old Bagan palace survives as excavated low brick foundations and pillar traces. Show a small, subtly legible fragment of low exposed brick foundation courses and one path only in the lower foreground of the Home landscape, based on walled Old Bagan archaeology, as a respectful interpretation. Do not reconstruct a palace above ground, show grand golden wooden palace roofs, put a giant moat or mirror lake in the foreground, or depict a palace as a temple. Show on the far dry plain an array of authentic Bagan-style reddish brick Buddhist temple silhouettes under dusty pale apricot dawn. The principal Home temple should take cues from Dhammayangyi: very broad massive stepped terraced brick profile, then a simply tapered shikhara and finial. Frame it with modest bell stupas on square stepped terraces and some dry-zone toddy palms and acacia silhouettes. Separate foundation from distant temple landscape naturally, no crowds, statues, levitating objects, balloons or modern tourism gimmicks. Lock view is a second genuine Bagan treatment: dusk with an Ananda-inspired pale, symmetric temple with stepped roof terraces and a single central gilded ribbed/tapered shikhara, across fields dotted with modest brick stupas. Deep ink-blue sky with quiet upper half for the clock. Just a warm afterglow on the horizon and low light on the temple. No big moon, no Mandalay Palace, no Thai multi-gabled roof, no Chinese pagoda, no Gothic silhouette. Respect the monuments as a living sacred landscape. No religious figures or inscriptions in the UI motifs.
+
+Composition: show two full front-facing upright Android phone mockups, equal width and height, with black thin framing and centered slightly wide pill-shaped front camera cutout. Both fully visible above their short labels. Each has unobtrusive appropriate tiny status details and just a slim gesture pill below, all completely clear of the notch. A third equal-height right column shows six app icon samples with labels in a 2 columns × 3 rows grid and four simple solid palette swatches underneath. Intentional, human, generous alignment. Capital B only in title "Bagan". Add only the requested exact labels, no extra decorative copy.
+
+Home UI: when seen standing upright, quiet first 30 percent of dawn sky. One compact original clock card "08:24" with a small date "25 November"; paper cream face and gentle geometric stepped brickwork corners in ochre and kiln red, dark espresso numerals. Home app row exactly "Settings", "Files", "Gallery", "Clock" with functional artwork, and a slim cream dock of four small icons (Phone, Messages, Camera, Browser). Wallpaper stays visible across most of this screen; don't cover the foundation completely. Lock UI: easily legible cream "08:24" and small "Wed, Nov 25" in the clear upper half, temple and low dark field in the lower half. UI looks like a bespoke NX Android theme.
+
+Icon style and text, read left to right: "Phone", "Messages", "Camera", "Files", "Clock", "Settings". Compact and clean, consistent hand-painted outline, recognizable object silhouettes, no enclosing disks or badge. Phone is a curved jade handset. Messages is an ivory speech bubble with a clay bevel and three dark dots. Camera is a small kiln-red compact camera with dark outlines and a muted jade lens. Files is a light clay folder with two warm ivory pages and a stepped corner edge inspired by brickwork. Clock is a brass and clay dial with unmistakable dark simple hands and small stepped decorative marks. Settings is a dark earth gear with a pale non-sacred architectural-geometric rosette. Make Gallery a pair of small overlapping landscape prints (just present on Home). Each app has a distinct silhouette. Exact palette for four swatches: fired brick #A64C34, sand gold #D7AD63, dusk ink #26343C, limewash ivory #F5E8D0. Optional desaturated ceramic jade #467C71 used at small scale inside two icons. No swatch labels needed.
+
+Standalone wallpaper assets · built-in ImageGen
+
+The approved concept board was the style and composition reference for the two
+841 × 1870 paintings. The Android app stores the images as WebP files named
+nx_bagan_home.webp and nx_bagan_lock.webp. The dawn painting is the live
+wallpaper backdrop. The dusk painting is the lock screen wallpaper.
+
+Home
+Use case: compositing. Asset type: production-ready standalone tall phone wallpaper, target aspect 9:20. Input is the approved Bagan theme board, style and composition reference only. Extract and repaint the scenery of the LEFT "Home" panel as edge-to-edge original art. Full bleed, absolutely NO phone frame, letters, UI, time, labels, cutout, black bezels, swatches, icons, trees crossing off as border decoration. Warm early morning over Bagan's Ayeyarwady dry zone: gentle dusty apricot and peach open sky for the top 35%, minimal texture where the user places widgets, with just a touch of top desaturation for legible white status text. Under it, a wide view with quiet spaced clay stupas and one Dhammayangyi-inspired, broad symmetric reddish brick temple with massive stepped terraces and a simple tapered top. At center-lower foreground show exactly what is evidenced for Old Bagan palace, a low section of brick foundations and a modest dry footpath, no above-ground palace reconstruction. Native palmyra palms and modest dry scrub toward the edges. In the bottom 20% keep the ochre earth dark and low-detail for dock icon readability. The board's warm historically informed painted-gouache grain with clean architecture, fine warm red terracotta and pale amber highlights, an earthy lower foreground rather than a moat or water scene. Follow the approved Home composition. No figures, statues, cars, buildings in Thai or Chinese style, balloons, extra symbols or text. Art from first pixel to last. Portrait phone wallpaper.
+
+Lock
+Use case: compositing. Asset type: production-ready standalone tall phone wallpaper, target aspect 9:20. Input is the approved Bagan theme board, style and composition reference only. Extract and repaint the scenery of the MIDDLE "Lock screen" panel as edge-to-edge original art. Full bleed without any phone, cutout, frame, letter, label, time, icon, watermark, swatch or UI. Over the dry plain of Bagan the upper 42% is open quiet deep ink blue dusk with very subtle gouache-paper grain so a white system clock fits easily. Lower down a muted strip of copper afterglow on the horizon. In the middle-lower visual field show an Ananda-inspired symmetrical pale Buddhist temple, gently stepped terraces and one central gilded ribbed tapered shikhara, which catches the final warm light. Surround it in the lower field with several smaller clay stupas, dry acacia, paths and subtle warm patches of grass, foreground gently shadowed. Closely follow the approved Lock landscape and hand-painted, finely detailed atmosphere, with correct Bagan-based silhouettes distinct from wooden palaces. No moon or large bright shape in open upper sky. No water or reflections, text or inscriptions, religious figures, fireworks, people, balloons, or flags. No device or overlay elements. Art fills the whole tall image.

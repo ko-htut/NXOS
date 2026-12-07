@@ -1,0 +1,25 @@
+<resources>
+    <string name="app_name">ဂဏန်းတွက်စက်</string>
+    <string name="history">မှတ်တမ်း</string>
+    <string name="history_empty">တွက်ထားတာတွေ ဒီမှာ ပေါ်ပါမယ်</string>
+    <string name="history_clear">မှတ်တမ်း ရှင်းမယ်</string>
+    <string name="error_divide">သုညနဲ့ စားလို့ မရပါ</string>
+    <string name="error_format">ပုံစံ ပြန်စစ်ပါ</string>
+    <string name="error_large">ဂဏန်း အရမ်းကြီးနေပါတယ်</string>
+    <string name="key_clear">ရှင်းမယ်</string>
+    <string name="key_backspace">ဖျက်မယ်</string>
+    <string name="key_parens">ကွင်း</string>
+    <string name="key_percent">ရာခိုင်နှုန်း</string>
+    <string name="key_equals">ညီမျှ</string>
+    <string name="mode_basic">ရိုးရိုး</string>
+    <string name="mode_sci">သိပ္ပံ</string>
+    <string name="mode_units">ယူနစ်</string>
+    <string name="menu_more">နောက်ထပ်</string>
+    <string name="myanmar_digits">မြန်မာ ဂဏန်း (၁၂၃)</string>
+    <string name="error_domain">သတ်မှတ်ချက် မရှိပါ</string>
+    <string name="history_hint">နှိပ်ရင် ပြန်သုံး · ဖိထားရင် ဖျက်</string>
+    <string name="unit_swap">ယူနစ် လဲမယ်</string>
+    <string name="choose_unit">ယူနစ် ရွေးပါ</string>
+    <string name="key_sign">အပေါင်း သို့ အနုတ်</string>
+    <string name="key_angle">ဒီဂရီ သို့ ရေဒီယန်</string>
+</resources>

@@ -1,0 +1,42 @@
+MIDNIGHT ROUGE — NX1 THEME
+2026-11-25 · NX Theme Pro
+
+Design
+
+An original anime city-café night theme. The Home artwork shows an adult
+character in a rainy cafe, and the Lock artwork shows the window and booth.
+The upper portion of both images has room for the status bar and clock.
+Soft berry accent #8B315A, violet and rose icons, dark plum shadows.
+
+Implementation
+
+• NX Themes 1.6 includes the Midnight Rouge preset, static Home and Lock
+  wallpapers, a preview, and the Rouge icon pack.
+• The packaged 841 × 1870 artwork files live at
+  nx_themes/app/src/main/res/drawable-nodpi/nx_rouge_home.webp and nx_rouge_lock.webp.
+• NX Home 0.18.8 draws 22 app designs and six fallback variants via the
+  shared generator in work/nx-home-icons/rouge.py.
+• Release builds passed and 59 FVM tests passed. Both apps were installed
+  on NX1, preserving the previously selected erosensi theme, icon pack
+  and live wallpaper configuration.
+• outputs/midnight-rouge-v1/receipt.json records the local build with
+  25 Rouge system icon overlays.
+
+Live wallpaper · NX Themes 1.6.1
+
+• Midnight Rouge Live uses the rainy window artwork, with raindrops confined
+  to the glass and slowly changing neon and lamp reflections. The shared
+  wallpaper engine stops frame callbacks when hidden.
+• The signed 1.6.1 APK was installed on NX1. Android confirmed the Rouge
+  service active on Home after selection in the system wallpaper chooser.
+  The Lock screen was a separate static wallpaper. Two stable Home frames
+  confirmed motion in the window and reflection area.
+• Device screenshot · outputs/midnight-rouge-v1/nx1-midnight-rouge-live-home.png
+
+Wallpaper artwork prompts · built-in ImageGen
+
+Home
+Use case: illustration-story. One standalone extra-tall 9:20 portrait Android wallpaper for the original Midnight Rouge anime theme. Scene at a quiet city café after dark, rainy window with a few streaks of muted rose and violet neon, reflections on the pavement. Original 30-year-old woman with dark auburn hair, a tailored oxblood blazer over a high-neck blouse with black trousers, sitting comfortably on a café window bench, looking at the rain with a coffee mug in hand. Neutral, fully clothed, adult fashion portrait, focus on beautiful street-light reflections and the quiet rainy atmosphere. Keep the character mostly within the middle 62% of the image width and in the lower half. Top 43% is a dark, deliberately unbusy midnight-plum gradient with faint rain highlights, for phone notch/status/clock. Keep the lower edges calm and relatively dark so app icons and their white labels can read. Soft indigo with muted rose neon and small champagne accents. High-quality original hand-painted anime background, with deep shadows, clear cel-shaded shapes, restrained light bloom, clean cinematic framing. Single artwork edge to edge, no words, no sign lettering, no logo, no phone, no clock, no UI, no watermark. Reference palette #282237 #8B315A #E9A2B5 #BDAFF2 #FFE5DE.
+
+Lock
+Use case: illustration-story. One standalone extra-tall 9:20 portrait Android lock wallpaper from the same original Midnight Rouge anime-inspired city café series. Unoccupied quiet café booth and raindrop-covered window after dark, crescent moon reflected in violet glass, burgundy bokeh through the window, softly lit wine-red velvet seat, pencil sketchbook and a porcelain coffee cup beside a tiny amber lamp on the bottom edge. Elegant adult urban nightlife atmosphere, romantic ambient color, painterly original anime environment, navy/plum shadows, faint magenta and lilac neon accents, subtle reflections. Upper 44% exceptionally quiet and dark with a low-contrast #282237-to-deep-indigo gradient for white time and date, main details below; avoid bright light or anything busy in the top 42%. Keep composition working on 9:20 centered crop. High-end clean cel shading with warm ink shadows and finely crafted rain. One edge-to-edge portrait artwork, no characters, no device bezel, no notch, no date or numbers, no interface, no text or watermarks. Reference palette #282237 #8B315A #E9A2B5 #BDAFF2 #FFE5DE.

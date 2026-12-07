@@ -33,10 +33,11 @@ import android.widget.TextView
 class NxLockScreenActivity : Activity() {
     private data class Affordance(val id: String, val name: String)
 
-    private val ink = Color.parseColor("#18251E")
-    private val muted = Color.parseColor("#5B6B62")
-    private val mint = Color.parseColor("#216B48")
-    private val paper = Color.parseColor("#F4F6F5")
+    private val pal by lazy { NxPalette(this) }
+    private val ink by lazy { pal.ink }
+    private val muted by lazy { pal.muted }
+    private val mint by lazy { pal.mint }
+    private val paper by lazy { pal.paper }
     private lateinit var list: LinearLayout
 
     private fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -47,7 +48,7 @@ class NxLockScreenActivity : Activity() {
         window.statusBarColor = Color.TRANSPARENT
         window.navigationBarColor = Color.TRANSPARENT
         val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(light, light)
+        window.insetsController?.setSystemBarsAppearance(if (pal.dark) 0 else light, light)
         list = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL; setPadding(dp(16), 0, dp(16), dp(28)) }
         setContentView(ScrollView(this).apply {
             setBackgroundColor(paper); addView(list)
@@ -150,10 +151,10 @@ class NxLockScreenActivity : Activity() {
 
     private fun card() = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(24).toFloat() }
+        background = GradientDrawable().apply { setColor(pal.surface); cornerRadius = dp(24).toFloat() }
     }
 
-    private fun chip(label: String, selected: Boolean, onClick: () -> Unit) = text(label, 14f, if (selected) Color.WHITE else ink, selected).apply {
+    private fun chip(label: String, selected: Boolean, onClick: () -> Unit) = text(label, 14f, if (selected) pal.onFill(mint) else ink, selected).apply {
         setPadding(dp(14), dp(8), dp(14), dp(8)); gravity = Gravity.CENTER
         background = GradientDrawable().apply {
             setColor(if (selected) mint else paper); cornerRadius = dp(18).toFloat()

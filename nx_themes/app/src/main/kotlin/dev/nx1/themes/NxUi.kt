@@ -25,12 +25,37 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 
-/** NX page shell: paper background, back button, big title, white rounded cards (same look as NX Settings). */
+/**
+ * NX page shell: paper background, back button, big title, rounded cards (same look as NX Settings).
+ * Colours are the Monet surfaces Settings uses (surface container page, surface bright cards, primary accent), so a
+ * page opened from Settings looks like part of it and follows the theme pack's colour (light theme since NX Settings
+ * S11; before it light was the fixed NX greens).
+ */
 abstract class NxPage : Activity() {
-    protected val ink = Color.parseColor("#18251E")
-    protected val muted = Color.parseColor("#5B6B62")
-    protected val mint = Color.parseColor("#216B48")
-    protected val paper = Color.parseColor("#F4F6F5")
+    protected val nightUi by lazy {
+        (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+    }
+    /** Text on a pack's own light art (preview panels), which stays light in the dark theme. */
+    protected val inkLight = Color.parseColor("#18251E")
+    protected val mutedLight = Color.parseColor("#5B6B62")
+    protected val ink by lazy { getColor(if (nightUi) android.R.color.system_on_surface_dark else android.R.color.system_on_surface_light) }
+    protected val muted by lazy { getColor(if (nightUi) android.R.color.system_on_surface_variant_dark else android.R.color.system_on_surface_variant_light) }
+    protected val mint by lazy { getColor(if (nightUi) android.R.color.system_primary_dark else android.R.color.system_primary_light) }
+    protected val paper by lazy { getColor(if (nightUi) android.R.color.system_surface_container_dark else android.R.color.system_surface_container_light) }
+    /** Card fill. */
+    protected val surface by lazy { getColor(if (nightUi) android.R.color.system_surface_bright_dark else android.R.color.system_surface_bright_light) }
+    /** Hairlines, dashed outlines and idle dots. */
+    protected val line by lazy { getColor(if (nightUi) android.R.color.system_outline_variant_dark else android.R.color.system_outline_variant_light) }
+
+    /** A pale tint of [accent] on the card colour. */
+    protected fun soft(accent: Int, t: Float) = NxThemeSpec.blend(accent, surface, if (nightUi) minOf(t, .72f) else t)
+
+    /** Text on a [fill]: dark on light fills (the dark theme's pale primary), white on dark ones. */
+    protected fun onFill(fill: Int) = if (Color.luminance(fill) > .45f) inkLight else Color.WHITE
+
+    /** [accent] as text or a stroke on a card: lighter in the dark theme so dark pack colours stay readable. */
+    protected fun onCard(accent: Int) = if (nightUi) NxThemeSpec.blend(accent, Color.WHITE, .55f) else accent
     protected lateinit var list: LinearLayout
 
     protected fun dp(v: Int) = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_DIP, v.toFloat(), resources.displayMetrics).toInt()
@@ -50,7 +75,7 @@ abstract class NxPage : Activity() {
             }
         })
         val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(light, light)
+        window.insetsController?.setSystemBarsAppearance(if (nightUi) 0 else light, light)
     }
 
     override fun onResume() { super.onResume(); render() }
@@ -79,7 +104,7 @@ abstract class NxPage : Activity() {
 
     protected fun card(vararg rows: View) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(24) }
+        background = GradientDrawable().apply { setColor(surface); cornerRadius = dpf(24) }
         clipToOutline = true
         rows.forEach { addView(it) }
     }
@@ -125,7 +150,7 @@ abstract class NxPage : Activity() {
                 background = GradientDrawable().apply { setColor(paper); cornerRadius = dpf(24) }
                 options.forEachIndexed { i, label ->
                     val on = i == selected
-                    addView(text(label, 13.5f, if (on) Color.WHITE else ink, on).apply {
+                    addView(text(label, 13.5f, if (on) onFill(accent) else ink, on).apply {
                         gravity = Gravity.CENTER; maxLines = 1
                         background = GradientDrawable().apply { setColor(if (on) accent else Color.TRANSPARENT); cornerRadius = dpf(20) }
                         isClickable = true; contentDescription = label
@@ -192,7 +217,10 @@ class ThemePreview(context: Context) : View(context) {
         }
         val icons = packIcons.getValue(if (s.iconPack in IconPacks.ALL) s.iconPack else IconPacks.current(context))
         val illustrated = ThemeStore.illustratedPair(s.wallpaper)
-        if (illustrated != null) {
+        val packArt = ThemeStore.wallpaperPack(s)?.let { DataPacks.wallpaperPreview(context, it, lock = false) }
+        if (packArt != null) {
+            IllustratedWallpaperArt.draw(cv, packArt, pw, ph, backdropPaint)
+        } else if (illustrated != null) {
             val bitmap = backdrops.getOrPut(illustrated) {
                 IllustratedWallpaperArt.load(context, illustrated.home, sampleSize = 4)
             }

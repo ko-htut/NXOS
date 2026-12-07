@@ -25,7 +25,7 @@ ro.product.build.version.sdk_full=37.1
 # begin build properties
 ro.build.id=CP3A.260905.010
 ro.build.uuid=JcMlVWbfIs22zG_Rlr_X7dHaiR5adNJ56PQXhcZsiS4
-ro.build.display.id=NX OS 1.0 (CP3A.260905.010)
+ro.build.display.id=NX OS 1.2 (CP3A.260905.010)
 ro.build.version.incremental=16176746
 ro.build.version.sdk=37
 ro.build.version.sdk_full=37.1

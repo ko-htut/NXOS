@@ -38,12 +38,14 @@ import org.json.JSONObject
  * IMEI, SIM status, legal and the build-number tap (developer options) stay on the stock About page.
  */
 class NxSettingsActivity : Activity() {
-    private val ink = Color.parseColor("#18251E")
-    private val muted = Color.parseColor("#5B6B62")
-    private val mint = Color.parseColor("#216B48")
-    private val mintPaper = Color.parseColor("#DCEFE4")
-    private val paper = Color.parseColor("#F4F6F5")
-    private val tilePalette = listOf("#F7EDC6", "#E8E2F7", "#F7DEE8", "#DDEBF4").map(Color::parseColor)
+    private val pal by lazy { NxPalette(this) }
+    private val ink by lazy { pal.ink }
+    private val muted by lazy { pal.muted }
+    private val mint by lazy { pal.mint }
+    private val mintPaper by lazy { pal.mintPaper }
+    private val paper by lazy { pal.paper }
+    // Storage, memory, battery, screen: the pack's Monet pastels (S11; before, the fixed NX butter, lavender, pink, sky).
+    private val tilePalette by lazy { with(pal) { listOf(accent2Tile, accent3Tile, accent1Tile, accent2Tile).map { tile(it) } } }
 
     private lateinit var list: LinearLayout
 
@@ -54,7 +56,7 @@ class NxSettingsActivity : Activity() {
         window.navigationBarColor = Color.TRANSPARENT
         val light = WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS or
             WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS
-        window.insetsController?.setSystemBarsAppearance(light, light)
+        window.insetsController?.setSystemBarsAppearance(if (pal.dark) 0 else light, light)
         list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), 0, dp(16), dp(28))
@@ -140,7 +142,7 @@ class NxSettingsActivity : Activity() {
         gravity = Gravity.CENTER_HORIZONTAL
         setPadding(dp(20), dp(26), dp(20), dp(24))
         background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-            intArrayOf(Color.parseColor("#E9F5EE"), mintPaper)).apply { cornerRadius = dpf(28) }
+            intArrayOf(pal.heroTop, mintPaper)).apply { cornerRadius = dpf(28) }
         addView(ImageView(context).apply {
             setImageResource(R.drawable.nx_mascot)
             elevation = dpf(3)
@@ -154,7 +156,7 @@ class NxSettingsActivity : Activity() {
         val nx = Build.DISPLAY.removePrefix("NX OS ").substringBefore(" ")
         addView(text(getString(R.string.hub_chip, nx, Build.VERSION.RELEASE), 13f, mint, bold = true).apply {
             setPadding(dp(14), dp(6), dp(14), dp(6))
-            background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(16) }
+            background = GradientDrawable().apply { setColor(pal.surface); cornerRadius = dpf(16) }
         }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT))
     }
 
@@ -213,7 +215,7 @@ class NxSettingsActivity : Activity() {
     }
 
     private fun segment(label: String, selected: Boolean, onClick: () -> Unit) = text(
-        label, 14f, if (selected) Color.WHITE else ink, bold = selected,
+        label, 14f, if (selected) pal.onFill(mint) else ink, bold = selected,
     ).apply {
         gravity = Gravity.CENTER
         background = GradientDrawable().apply {
@@ -301,7 +303,7 @@ class NxSettingsActivity : Activity() {
 
     private fun card(vararg rows: View): View = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
-        background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dpf(24) }
+        background = GradientDrawable().apply { setColor(pal.surface); cornerRadius = dpf(24) }
         clipToOutline = true
         rows.forEach { addView(it) }
     }

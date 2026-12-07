@@ -1,0 +1,1 @@
+NXTHEME1:{"v":1,"name":"Moon Pond","seed":"#28566B","style":"TONAL_SPOT","dark":null,"wallpaper":"keep","iconPack":"keep"}

@@ -1,0 +1,1610 @@
+{
+ "gsi": "/Users/minthanhtut/project/os/New AI Room AOSP/work/dsu-android17/system.img",
+ "gsi_sha256": "e5db44e3365f9e542ee3f6d4caf88ece554a460e2987086b8bf21f6c440a25ec",
+ "inputs": {
+  "bootanimation": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/nx-cute-startup/bootanimation.zip",
+   "sha256": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55"
+  },
+  "nx_home": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Home-0.19.1-release-arm64.apk",
+   "sha256": "65c4d5a55137d0ebaf7ffe2c293e63181c15b977eb33ef191aecd2a954d19c8d"
+  },
+  "nx_installer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Installer.apk",
+   "sha256": "2f95d880bd08909d786e515acd9641ef3a8718a74a024db32086d296a5e1f9d6"
+  },
+  "rro_cutout": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/nx-global-status/NX1-Cutout-0.1.0.apk",
+   "sha256": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024"
+  },
+  "rro_statusbar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.3.1.apk",
+   "sha256": "3822e1d9a996b6756fdeb72f5c8052de7c11f452b42ea0c750915062461e3784"
+  },
+  "rro_identity": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-identity/overlay/out/NXIdentity.apk",
+   "sha256": "7f8c71e91454c0708194cb5efa68f5ea3bcba2421044665d5f4c1f68a8d0f91e"
+  },
+  "rro_shade": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-shade/overlay/out/NXShade.apk",
+   "sha256": "0293e6cefae386ab120f21df63a1a0c8e2af901c91c3a845f03afcb65f8cc275"
+  },
+  "nx_quickstep": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Quickstep.apk",
+   "sha256": "a5b775ba021bfa656343e6dd011c21681b4cdf31f75572dc592e3843ac86b028"
+  },
+  "rro_recents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-recents/overlay/out/NXRecentsProvider.apk",
+   "sha256": "5607e605ef2d45755649b74bdb9daf42aafe1c9a4009125ef477d1651e66108f"
+  },
+  "rro_settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-settings/overlay/out/NXSettings.apk",
+   "sha256": "fb859caf7d7a5433443adcc6e165b9005b6ccf2d84b7b0a39a82161cc6815b4c"
+  },
+  "nx_setup": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Setup.apk",
+   "sha256": "94eb76cbe8ab9a6c4dc0fba9b8df5f2d89f7be49ad488336f25c554ce0f00f57"
+  },
+  "systemui": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-SystemUI-CP3A-Combined-0.3.2.apk",
+   "sha256": "d7034077c1b37e43db9094eb72ccff903bcf3e5760cce0acdacf45930b563813"
+  },
+  "rro_dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-phone/out/NXDialerOverlay.apk",
+   "sha256": "8088cd19b726161dc0da232ea122b5f72512d12de74fae8ccb788873afcf4882"
+  },
+  "rro_messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-phone/out/NXMessagingOverlay.apk",
+   "sha256": "cc6215df142fe783d1f4b9be91ef7ddff25ebadf7670de6574d16469e7630bf9"
+  },
+  "rro_contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-phone/out/NXContactsOverlay.apk",
+   "sha256": "d9462bfbf6aacfbb40ccdef91288773e2053f0d2e3272a72800bb217b03ea41d"
+  },
+  "nx_browser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Browser.apk",
+   "sha256": "bc974f95aed53a7fbcc71ba066c4491a52149601f35f052f98fba5783cbba940"
+  },
+  "rro_deskclock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-apps/out/NXDeskclockOverlay.apk",
+   "sha256": "944edb96b150adb24d9ca8c52cb7caaa53cf91186d4f4ef75448f74186dc32d2"
+  },
+  "rro_documentsui": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-apps/out/NXDocumentsuiOverlay.apk",
+   "sha256": "b0b8e827585c4890148d77464822c49ca2c76da438edf145d64663c4769a8e36"
+  },
+  "rro_calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-apps/out/NXCalendarOverlay.apk",
+   "sha256": "036cca0a35771791bb39f0704bbf791eb67bdef09e499752321b26e68b2336c6"
+  },
+  "nx_gallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Gallery.apk",
+   "sha256": "8c976d067912f0df406630d1f76e9a6773876af4a8378289986b142529e488ba"
+  },
+  "nx_camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/nx-camera-repair/CN20260602-Camera-AOSP17-Pixel-night-preview-v17.apk",
+   "sha256": "f5ca6c655f5970018a016a2f246073fab665ce4c341dfc308c58ae3b23bd8893"
+  },
+  "nx_themes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Themes-2.14.apk",
+   "sha256": "5fb4346b5f4271145b25bb55245d2be6d0b5dd21a31ab2e4350f5f70860fb611"
+  },
+  "nx_calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Calculator.apk",
+   "sha256": "cb9151e6f25a7086aba2e30586495f2e79ec0b54a99a601fa5d786a95b01b384"
+  },
+  "nx_clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Clock.apk",
+   "sha256": "ef7a883c4f340f379b84f62af96311e814093dbf2725443182bb6d11e075ded2"
+  },
+  "nx_files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Files.apk",
+   "sha256": "6960a2bc75dbdf4928df366b506502ffcbcb66ba33fc0c9819effd0f9ebae03c"
+  },
+  "nx_calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Calendar.apk",
+   "sha256": "a82b1b84a7637f812ad6b466186c22d16e834318870eb3df5cf40968b9724da6"
+  },
+  "nx_contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Contacts.apk",
+   "sha256": "b2274b214781a555fb15becd199e3fa85baae95ee5c87cb46c3c9af189e3c109"
+  },
+  "nx_messages": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Messages.apk",
+   "sha256": "28afa0b4bf9971f6fed19e4b31d4aac103e103855b0eb442d287ef454acdd4b9"
+  },
+  "nx_phone": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Phone.apk",
+   "sha256": "b8c2e27228f8ec4cd69f72af9180af61ab844f93784402087e5561fea7699d00"
+  },
+  "documentsui": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-files/out/DocumentsUI-nx.apk",
+   "sha256": "d3d206fe7fd313dc416d63601d24c78d687e5cbae571b0af77f1cf77c23267df"
+  },
+  "rro_NXFont-soft": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-soft.apk",
+   "sha256": "3c14544e4d7b3355277d7c6da92964ab47f51f5b64b464f27e8f09f2a04eef7c"
+  },
+  "rro_NXFont-classic": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-classic.apk",
+   "sha256": "9ae87a8bc9af8ae60f2cb45df511cbec6b39a2fd6c2d12400ca89e838064ee3d"
+  },
+  "rro_NXFont-script": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-script.apk",
+   "sha256": "3c75bfd38d0f922f7a7c92219bee3da9519e9c0543c3c135f16d19ae1df2d638"
+  },
+  "rro_NXFont-clean": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-clean.apk",
+   "sha256": "b33f4c6cd0b3a4eb29f20db1f5462854440801968a3aeb41553c76eaf8a1f336"
+  },
+  "rro_NXFont-soft-settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-soft-settings.apk",
+   "sha256": "286831e2f9d09e585b122c00239b989de7711bebe0909c311c065ff1f6a18ada"
+  },
+  "rro_NXFont-classic-settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-classic-settings.apk",
+   "sha256": "8fe521db7d91477434056716849c78ee91315b168df259b5e0314375d80386c1"
+  },
+  "rro_NXFont-script-settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-script-settings.apk",
+   "sha256": "d10f21142481a746d6e421365b0ce20607f827a4ce5bad6df2570e441bd3ca3b"
+  },
+  "rro_NXFont-clean-settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-fonts/out/NXFont-clean-settings.apk",
+   "sha256": "3bccc166885e0e3ec7ccedf9c935e27358e723829f24771d91c683f842365a74"
+  },
+  "rro_NXIcons-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Calculator.apk",
+   "sha256": "eb4556ad25e8516e2791fd59c09e9f81e17c6d5eb2e87e201a234bec80e622fb"
+  },
+  "rro_NXIcons-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Calendar.apk",
+   "sha256": "5225b10fcae9122062ed0e180c909252cab3a192a9d4b3714f519fd96f5cdbf2"
+  },
+  "rro_NXIcons-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Camera.apk",
+   "sha256": "9e830f5ef6c9fc8cbb712010e4cd14cd7d4608395858855c4fe4a86716685b75"
+  },
+  "rro_NXIcons-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Clock.apk",
+   "sha256": "4e9d6f9262e80f7be25c5e18acb5966839ab0f19e23cccaaf84027d3219a844a"
+  },
+  "rro_NXIcons-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Compass.apk",
+   "sha256": "8468fb91c423cac19a0af4be88d0afb580fa3290950f8faf562cdfdcefdb05f9"
+  },
+  "rro_NXIcons-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Contacts.apk",
+   "sha256": "7ef5170fd68ea042c5866a343b8dac37ccc461e0241ba6e7e8a3a673a72fc508"
+  },
+  "rro_NXIcons-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Dialer.apk",
+   "sha256": "6bfb4940b92a60c741aa273804db7eaa3fab4db339c063033faf2b06164adf2c"
+  },
+  "rro_NXIcons-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Files.apk",
+   "sha256": "7709a4a702b921628ff2d03a6e211d96f8146d523c60bb09032804b5650ff700"
+  },
+  "rro_NXIcons-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Messaging.apk",
+   "sha256": "f14d273ec011f30896fb23d0f2fadfcabd833a3bf8371acf2626d1dfa1d86ac4"
+  },
+  "rro_NXIcons-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-MiRemote.apk",
+   "sha256": "8dfa05c74d70a0e79df55fbcd7260feed38a618b905c9e4fd82dd0831d9dbede"
+  },
+  "rro_NXIcons-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-NXBrowser.apk",
+   "sha256": "e34692636c36c345e0e9dae3dc28f9d1c90e2bd05e6c2673ca80bffbd823a295"
+  },
+  "rro_NXIcons-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-NXGallery.apk",
+   "sha256": "3e02476903516375c30138e98182b154276aa194a575254216bbd2f91f5a2c41"
+  },
+  "rro_NXIcons-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-NXHome.apk",
+   "sha256": "9da3b1fb6e503573a68a11714dde2d675cbfd3afacf803d368c1026044d91aac"
+  },
+  "rro_NXIcons-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Search.apk",
+   "sha256": "8369882d51dcab998061e74e8a7f2a3e536f007499bbd5e60e50bdfe3e047f65"
+  },
+  "rro_NXIcons-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Settings.apk",
+   "sha256": "b65b99980d116de438faf1d909dd4d68e1557686eb44631390ea5ac2b5b5bff7"
+  },
+  "rro_NXIcons-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-SoundRecorder.apk",
+   "sha256": "3ec81b4e890b8c31d8724fb69e0ed96eb9bffea3a83e3403b08fd8db2197f82a"
+  },
+  "rro_NXIcons-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-NXThemes.apk",
+   "sha256": "2e396dda14a6a2831ba32f1a98e8aeb3bf47fdb9f87df1f7a322368fa3ff3dab"
+  },
+  "rro_NXIcons-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-NXRecents.apk",
+   "sha256": "530ea899d83dcd89921af0c2b4174ce785eb4afa1872556afb06148bc53d6854"
+  },
+  "rro_NXIcons-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Keyboard.apk",
+   "sha256": "977eefb620f6aafdce312bb440973098b00c8dd716a55c8e5a0205aee6028fad"
+  },
+  "rro_NXIcons-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Wallpapers.apk",
+   "sha256": "5d7dc0fd516678eb92f309c47a70ba06816a98eb855c2db66580178647312158"
+  },
+  "rro_NXIcons-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-LiveWallpapers.apk",
+   "sha256": "307cf1f5f39dc7bf8e91d20865e938a917a8bc04360d672eb64e80065a279cd9"
+  },
+  "rro_NXIcons-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-SimToolkit.apk",
+   "sha256": "922c63a08fdf86113bd327023b1a22e919a27648ad67458a1fb0f49af9f74011"
+  },
+  "rro_NXIcons-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Gallery3D.apk",
+   "sha256": "4231c6977fec7aeb47b7d745f60ddc9df4445a499b7714ce31ab3685666dded0"
+  },
+  "rro_NXIcons-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-WebViewShell.apk",
+   "sha256": "cf63061337dcf104b68962d338df521550c72f5c5984f7e2a13295b3383b0371"
+  },
+  "rro_NXIcons-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXIcons-Camera2.apk",
+   "sha256": "e206f0379a4402ad3eee228d9bd962769b3403e7d5dac26762dc5abdcbe3e999"
+  },
+  "rro_NXMowMow-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Calculator.apk",
+   "sha256": "a5da1774d831f2af5a5ebe093442642c4c023109923c102814e33dad240dc677"
+  },
+  "rro_NXMowMow-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Calendar.apk",
+   "sha256": "9e513188474047503a5b40bfc0eda18e32658a661e213ba2d0980d8a5b96208e"
+  },
+  "rro_NXMowMow-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Camera.apk",
+   "sha256": "f60391b73f37af5724943ed50ddc7476644b242ccd61e50ad0e52ac36f44c1ae"
+  },
+  "rro_NXMowMow-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Clock.apk",
+   "sha256": "55e75b2c5be2df140650a217ef9cee3577fd7cf25114500b8f230cb4e48734e8"
+  },
+  "rro_NXMowMow-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Compass.apk",
+   "sha256": "f7bed5e6d933d829ade2226a80ba043c4f31478fec9e0f2c3b88c18e6ee1f49e"
+  },
+  "rro_NXMowMow-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Contacts.apk",
+   "sha256": "8fa8d8dd972ea19b85715903a2bbf9bbe23a3b568afd897ba90563632c3ff49a"
+  },
+  "rro_NXMowMow-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Dialer.apk",
+   "sha256": "251c1e071c3355d8f5b89fe1ad368772d5560721a69444bb39c44bb5e78544f9"
+  },
+  "rro_NXMowMow-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Files.apk",
+   "sha256": "9fe785cdc4bad0e5bfa5424d01599f577b595886b20a8f1e7a457cb665e98817"
+  },
+  "rro_NXMowMow-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Messaging.apk",
+   "sha256": "c5800c37d54916a1bc109cf02e5a14450f308cea0f7275b8f09b5a9b39539f24"
+  },
+  "rro_NXMowMow-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-MiRemote.apk",
+   "sha256": "8288fb55372edc00b7eafa3771228c076cdcc08245bd64039e1641559bbf7b1b"
+  },
+  "rro_NXMowMow-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-NXBrowser.apk",
+   "sha256": "4137a33af4ef0179f203031aed50e0cb8087f4021f60c5b456953d79955f655a"
+  },
+  "rro_NXMowMow-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-NXGallery.apk",
+   "sha256": "244d3975b49dc997916a2c0fc8fbc364ff2fb7dac13491293776575f5329ed3b"
+  },
+  "rro_NXMowMow-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-NXHome.apk",
+   "sha256": "dbc35b05641a1c832c223cea68ce508355e26aa66da97edfe515b0f51064c0ba"
+  },
+  "rro_NXMowMow-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Search.apk",
+   "sha256": "bad121fc5e72ea1d822bd8b58416fdc6950014e672a32ccbc3d71fd76fbd5114"
+  },
+  "rro_NXMowMow-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Settings.apk",
+   "sha256": "8fc114d49f4217391bc29c66ffa82d990b0322674f927de83ef33b9fc614d978"
+  },
+  "rro_NXMowMow-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-SoundRecorder.apk",
+   "sha256": "5172da02709e886876639c14562c7b6b727c6db3ed63fd151f9aa5c045ad9965"
+  },
+  "rro_NXMowMow-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-NXThemes.apk",
+   "sha256": "100a6907032efe41fc11791054f44224a62c9bd220d690afa89db8c2d7fc9302"
+  },
+  "rro_NXMowMow-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-NXRecents.apk",
+   "sha256": "8de154c853f70665636064568e4893b71bf88e25a9fdff1c99a6b8aa60657a6b"
+  },
+  "rro_NXMowMow-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Keyboard.apk",
+   "sha256": "bee589547f1c2e6172d5c5cebf3a6147e3022d4450f1a69a82e3a8010165208e"
+  },
+  "rro_NXMowMow-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Wallpapers.apk",
+   "sha256": "b39058c1c9b4f4d81ac72ace5739fb1f75216d812a62980c65dfdf7bdc82c466"
+  },
+  "rro_NXMowMow-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-LiveWallpapers.apk",
+   "sha256": "b2a7bf36a0d2f18557f8971526a1dbbcfb18e95c6b166ca6864ef42c0a13890c"
+  },
+  "rro_NXMowMow-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-SimToolkit.apk",
+   "sha256": "f299acdafc31b3586b14a44021ebe4bfa7f11309c3bf0a040ec5a191c8706354"
+  },
+  "rro_NXMowMow-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Gallery3D.apk",
+   "sha256": "073dd51df9952452df837d1871aae1fee2ff7d3ebd27988260ca8f3cc6d81c42"
+  },
+  "rro_NXMowMow-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-WebViewShell.apk",
+   "sha256": "278a05401d195552b06ba30e691782df86d353851ce36c35a0ac3083f9f50924"
+  },
+  "rro_NXMowMow-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMowMow-Camera2.apk",
+   "sha256": "ac57a45a99d3f7360df7fef8aeaa867bd6357976d474c497ca4b308a831d1f6b"
+  },
+  "rro_NXNaruto-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Calculator.apk",
+   "sha256": "a56192e3ac1fad666fc8d4871ec838101d45dc4af8a991088a895e05abcc25b0"
+  },
+  "rro_NXNaruto-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Calendar.apk",
+   "sha256": "845b50981b7f07fb3e5c804bf5ae52b02fbace52ba9f5738e2cd23a32ec8e70e"
+  },
+  "rro_NXNaruto-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Camera.apk",
+   "sha256": "d557fd94da1a00cf90b84149a77021a4a8d8f40f33e8f1235c9f6ab939fb45e7"
+  },
+  "rro_NXNaruto-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Clock.apk",
+   "sha256": "51760ffc5cb416add18fbb6b4c2c1c3d83b80df96016f2a8a8aadbc49cb395f3"
+  },
+  "rro_NXNaruto-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Compass.apk",
+   "sha256": "e10cb8eb72f58fad13d2df792e25f188d81d9287bb70ad427be1327142c7ba2f"
+  },
+  "rro_NXNaruto-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Contacts.apk",
+   "sha256": "77462b92b3e5c6f88eaa637383520c9d27e80660c34abaece501be10fb9767f3"
+  },
+  "rro_NXNaruto-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Dialer.apk",
+   "sha256": "aa84cb34df87d9e01d473d9bf91426d93848ba556ef1d5d4522f7eb169228b9b"
+  },
+  "rro_NXNaruto-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Files.apk",
+   "sha256": "7d467b81376a182225efd125e82c491cee0ad047720311a7cea6fb742a3d14e4"
+  },
+  "rro_NXNaruto-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Messaging.apk",
+   "sha256": "59d0eb8bcefa5f91df616a8f7423f3a898c91ec01266c6011c3b6769ad10fc02"
+  },
+  "rro_NXNaruto-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-MiRemote.apk",
+   "sha256": "13f595d15a77ec10fd4deff80e125c8f3a55488e9ff527c745b25ae046e90b84"
+  },
+  "rro_NXNaruto-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-NXBrowser.apk",
+   "sha256": "effcf3baa7cce89a32d630d9356223bf4f4544484ae8586878004be2b6295e02"
+  },
+  "rro_NXNaruto-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-NXGallery.apk",
+   "sha256": "dcbbc801cd5a0ee99d895911f5ba76c97f8bd99f0c73e26304f1913c18f04f1c"
+  },
+  "rro_NXNaruto-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-NXHome.apk",
+   "sha256": "205a872458ab88598511ee5bbe5ead88a807bb9380c3e2c81fd3c81a49c31364"
+  },
+  "rro_NXNaruto-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Search.apk",
+   "sha256": "fa6167bd86333e3b90b713c0d67064913eefa0d334898418e95447c56e525da8"
+  },
+  "rro_NXNaruto-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Settings.apk",
+   "sha256": "aecbc8c97fe1a8079b7807b06c76fa7de0b2bed28f36d1155dcea198d561a025"
+  },
+  "rro_NXNaruto-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-SoundRecorder.apk",
+   "sha256": "9772ef6b927bce135aa2aaae9a4a33605a3f983cf735edd9015b961fca240162"
+  },
+  "rro_NXNaruto-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-NXThemes.apk",
+   "sha256": "c182881136d1653e30fb4e330fdb3c26648fe425fa69d74ad84ca818a6344187"
+  },
+  "rro_NXNaruto-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-NXRecents.apk",
+   "sha256": "678bef826de21dd2014364d3444c069e225b32871001dda58cf35aef27a644da"
+  },
+  "rro_NXNaruto-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Keyboard.apk",
+   "sha256": "17f8cfc696eb56e6d7ba48bf64a39acd5346dbabbd9e1e9770683dbe0c2e1ead"
+  },
+  "rro_NXNaruto-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Wallpapers.apk",
+   "sha256": "1b8b58b731068cdbce8ad8e27f3764d79435bed3943009cb2593d85ce5de9851"
+  },
+  "rro_NXNaruto-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-LiveWallpapers.apk",
+   "sha256": "8e796141fa005001bd1ce9a633fbe7c0a21cab01574deaa70c01267f1e90a275"
+  },
+  "rro_NXNaruto-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-SimToolkit.apk",
+   "sha256": "7c09101c71819b5271600feb49ed33672fcb8556c30cd3754c4630c66abaf521"
+  },
+  "rro_NXNaruto-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Gallery3D.apk",
+   "sha256": "e1efbc672819e274cbc61e2d6f3b3f2f1b425eea268b0ee9f2a08b3512192957"
+  },
+  "rro_NXNaruto-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-WebViewShell.apk",
+   "sha256": "df02a0911ad4b3d430c11a71ffafe7368a0907d4ff4183512074a1c9cfc32b74"
+  },
+  "rro_NXNaruto-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXNaruto-Camera2.apk",
+   "sha256": "11e09026bdbe3f58279b93624c9823918487f2bcd7929dc291050985e64b79a5"
+  },
+  "rro_NXErosensi-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Calculator.apk",
+   "sha256": "dd00613ab5b4fa848d5c17a550689baf39120415abc68b00473a0048e444e63a"
+  },
+  "rro_NXErosensi-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Calendar.apk",
+   "sha256": "35cf3a5cfa5d2c37446fda4dff0242dc060a6d0103b97a170a1c0cb3c3971ded"
+  },
+  "rro_NXErosensi-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Camera.apk",
+   "sha256": "a9c1180d2e0475d7093b4a055a95c7ee18ef25465b87278e034f662619b38295"
+  },
+  "rro_NXErosensi-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Clock.apk",
+   "sha256": "d71d97aa8cfc903b1655160cf50bb47cc2cb098aceb700e12ffd9fa0be8fdd90"
+  },
+  "rro_NXErosensi-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Compass.apk",
+   "sha256": "9c4bb18cc8bbd29fdb2e96396fbbf842ff8f4396bd0ae9fdd8d35f344e809a42"
+  },
+  "rro_NXErosensi-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Contacts.apk",
+   "sha256": "1e274642ee44b4e61ba82b020d175bdf9b219d710d85bbc8c38250bee22647ae"
+  },
+  "rro_NXErosensi-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Dialer.apk",
+   "sha256": "9aacf0b1b02ed59ab55cd29b539950f1c17fdca5b5d851e6bd50bf17791dd635"
+  },
+  "rro_NXErosensi-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Files.apk",
+   "sha256": "1bd293dce8609ec0e1b6f79f9be5827ebf6562441fb891da5794b911b6e3d090"
+  },
+  "rro_NXErosensi-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Messaging.apk",
+   "sha256": "db7929bd9d7698e6b5e7022fc3805ca130b63851c48c1f4cee46c7771103f2fe"
+  },
+  "rro_NXErosensi-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-MiRemote.apk",
+   "sha256": "d6794a14d1b6b79a31fcf50b2821ccdd3eb460297e7a94dc5faf6c4c77cccc27"
+  },
+  "rro_NXErosensi-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-NXBrowser.apk",
+   "sha256": "5ba585298c53432449fa86183e804ab57be84779e4e98aaac4b11f257b7c97c6"
+  },
+  "rro_NXErosensi-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-NXGallery.apk",
+   "sha256": "a3d6554b0cfdc45ea8125da5d780598ebe8d85cdb5d18dcec782441f08bf7f92"
+  },
+  "rro_NXErosensi-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-NXHome.apk",
+   "sha256": "f5d9b39e94f9d2c625d44e75781f2b53ae431c3a5a7fd565d5fbd1a17570e111"
+  },
+  "rro_NXErosensi-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Search.apk",
+   "sha256": "14aae14c42a9ec4995dc9bf0265a456be503ce4d22a2976679f546ba22afec8e"
+  },
+  "rro_NXErosensi-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Settings.apk",
+   "sha256": "46d2a22b8071a4266a2bb899c7ca969ece3b4504f8461faeb613a8b8d30c0d11"
+  },
+  "rro_NXErosensi-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-SoundRecorder.apk",
+   "sha256": "cfaa2e80b0f833dcbcf7b38acacb311aacf5ae9322316a1eadce0bb01d236d25"
+  },
+  "rro_NXErosensi-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-NXThemes.apk",
+   "sha256": "2598eeacf6c44f4a50b761a908ec143979519832dc9be22619c153a6b758bba2"
+  },
+  "rro_NXErosensi-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-NXRecents.apk",
+   "sha256": "8f6604959bc27e44cc27a1aa51f7c5e451307df4c4ac980986f1934066a27fb6"
+  },
+  "rro_NXErosensi-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Keyboard.apk",
+   "sha256": "28133cf165b733b9b1fa8b56637411db1670e1daf66e91e5421e240887e166fd"
+  },
+  "rro_NXErosensi-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Wallpapers.apk",
+   "sha256": "9fa50b25577695d1184bd3aa4032f0738e38ef2425b6a9108a4133bdd8e67b54"
+  },
+  "rro_NXErosensi-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-LiveWallpapers.apk",
+   "sha256": "a7a95fd79b6c799dcffdbc5a1386804c737b707aea5c6fbd6649218a344a4eb1"
+  },
+  "rro_NXErosensi-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-SimToolkit.apk",
+   "sha256": "da36ee46245ef05f1b8f9b239ec59609c824dfd206223783b1321f6dd3d707e3"
+  },
+  "rro_NXErosensi-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Gallery3D.apk",
+   "sha256": "46becc9760a88d803d4f9930f935b0743b2b295b55adb81ae348f6b6cd348f88"
+  },
+  "rro_NXErosensi-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-WebViewShell.apk",
+   "sha256": "1b9f1336dd818f988a3f5ffdffe0392ab5ef64f3a8511f34fdd587280f07ff18"
+  },
+  "rro_NXErosensi-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXErosensi-Camera2.apk",
+   "sha256": "b3e248c96f44db78229723d3e725f8fc96af272843a00d65328d77a29ceea1ce"
+  },
+  "rro_NXRouge-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Calculator.apk",
+   "sha256": "0fb1eeb59193231c246363768881c3cac44710c714411a13d9a49bcc5ccd68ec"
+  },
+  "rro_NXRouge-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Calendar.apk",
+   "sha256": "6dd6547887a64b81e07a73b6760ee652fef05b90217ff88ea5681a39f4091d2a"
+  },
+  "rro_NXRouge-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Camera.apk",
+   "sha256": "9b35cd7d3c3615e541ac4cf3f0e472f5de8232f7c06ec8d57e4774ee08a3a2cc"
+  },
+  "rro_NXRouge-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Clock.apk",
+   "sha256": "576a12a0c677ac723f86cc94eaf2234c4853d22e8e3e2231836cfdee3e2e998a"
+  },
+  "rro_NXRouge-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Compass.apk",
+   "sha256": "b518d6d1a76de1277fa68eef2b6ec421f0c0ad93ea70fe941f82d2218df3c4df"
+  },
+  "rro_NXRouge-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Contacts.apk",
+   "sha256": "8c95d9239357fed0d61472f7fc9baafba22068bcfa040102c7b4145598c55a94"
+  },
+  "rro_NXRouge-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Dialer.apk",
+   "sha256": "695f6dd5ec4b46f699fcb34f4073382c25483a7fd3f3c500109a4718ef76689a"
+  },
+  "rro_NXRouge-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Files.apk",
+   "sha256": "3032dcbc0593f37efc8fbaa8a2409199da9b56ead2eb3ea8dcca626bebf77454"
+  },
+  "rro_NXRouge-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Messaging.apk",
+   "sha256": "09cb78a148506399fbb3fbf3b7777733138a65c5e426eb820060963e8facd5b8"
+  },
+  "rro_NXRouge-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-MiRemote.apk",
+   "sha256": "3a3dc86140434052278df6a20cc0d459b662df067820c1c3e8d0324b4075391c"
+  },
+  "rro_NXRouge-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-NXBrowser.apk",
+   "sha256": "c8427434ee24fa381aef4c3f763d189ac58ec0e58d80133e765adabf7056d562"
+  },
+  "rro_NXRouge-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-NXGallery.apk",
+   "sha256": "746fe8f8982f5ae8f904668562285d33d64b8a89502283b3306bdd3c924b25aa"
+  },
+  "rro_NXRouge-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-NXHome.apk",
+   "sha256": "e0227a1d401962984564f6730b26ac606e66c619abda8da96b16d63e02fcf893"
+  },
+  "rro_NXRouge-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Search.apk",
+   "sha256": "224d559c67427f3b305aed6185e657980d76a2f4b8dd162a5262bfe819300b6c"
+  },
+  "rro_NXRouge-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Settings.apk",
+   "sha256": "b1e501db85b4f748ddf8857362c9a9d1f5f59a6386c516f55e084e7733edd7e9"
+  },
+  "rro_NXRouge-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-SoundRecorder.apk",
+   "sha256": "4e185af02ed4e50834036e8dcf2a90fe593816efcf00a235b1216bf182b08699"
+  },
+  "rro_NXRouge-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-NXThemes.apk",
+   "sha256": "0b66079310bc23bf147eef1d5c8fee7d1eac58537ebb089edf9593b538d9dfc4"
+  },
+  "rro_NXRouge-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-NXRecents.apk",
+   "sha256": "cf1b988770753c6edc7d5e8c9988043c845d74fd9e351518101d789baccca78f"
+  },
+  "rro_NXRouge-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Keyboard.apk",
+   "sha256": "442c7070b123f143b9304095c1d5cd309e3c97ec05bad8b22d8b0b2fd772e4c7"
+  },
+  "rro_NXRouge-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Wallpapers.apk",
+   "sha256": "169e3862a2f85f823d8fb666ae389728968faa7eab6ca3ee8bfd12d49632f6f3"
+  },
+  "rro_NXRouge-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-LiveWallpapers.apk",
+   "sha256": "9870e58a27f2f6aca58252c0f824d3fabffc8da4242389b6541c0aad68664b10"
+  },
+  "rro_NXRouge-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-SimToolkit.apk",
+   "sha256": "13060db8a05817790cc7559a2c77946d7919bfc27a48778b2cee56164cae9889"
+  },
+  "rro_NXRouge-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Gallery3D.apk",
+   "sha256": "5641bea90f47fecedfe6640f896913d4769012f197027137ea523dd03b3ba1b5"
+  },
+  "rro_NXRouge-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-WebViewShell.apk",
+   "sha256": "5b8f60408220810817eb9dc4203c8f42ba5d626b0978b4593695dae9f198e7b5"
+  },
+  "rro_NXRouge-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXRouge-Camera2.apk",
+   "sha256": "98e9dc04b2f80ff5ab508d5996626624246096336ec7497d2e4c48a326679e69"
+  },
+  "rro_NXPanda-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Calculator.apk",
+   "sha256": "61cae2b8e408b44ae71a2bda5c6f2b611d87b0cbb1b177113ef35f847dd8532e"
+  },
+  "rro_NXPanda-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Calendar.apk",
+   "sha256": "49ebd6efce63260ba7d0048f81159778eb46f34318927574b66c811de541ef30"
+  },
+  "rro_NXPanda-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Camera.apk",
+   "sha256": "16400eb17787e5702ab3882805c5ca6d5168661353ff7070eaaaef520326415e"
+  },
+  "rro_NXPanda-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Clock.apk",
+   "sha256": "31aa3d946a4bf40a2ea027e4aa36e1f9bfb2091f0bd6b1eaf28ddc8c9283936d"
+  },
+  "rro_NXPanda-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Compass.apk",
+   "sha256": "91b8b5ecbf4738d633236966f3ec1e5718648276df077bea96f8559e077fe68c"
+  },
+  "rro_NXPanda-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Contacts.apk",
+   "sha256": "bfede232e11bd72088b2f07d51c8d0958de3434a35e6efe67a1ec5e33362be59"
+  },
+  "rro_NXPanda-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Dialer.apk",
+   "sha256": "5811b5027f92fe482a6e4e52bc850aeb899cd926acdb8a9813c801bec05681c8"
+  },
+  "rro_NXPanda-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Files.apk",
+   "sha256": "c3365b5ca9d66a1bfb2939ebb68daf22adba6dfe2e7ba6ac2543eb382539cb9c"
+  },
+  "rro_NXPanda-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Messaging.apk",
+   "sha256": "7db59e14a6b8bc59ca14eee793d2804a5cc9dfef10abe0ef2c1324079cb7f85a"
+  },
+  "rro_NXPanda-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-MiRemote.apk",
+   "sha256": "d4619e630cc9d07671599ba0b841a37faa84559a373e3be1ea57e891de2de737"
+  },
+  "rro_NXPanda-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-NXBrowser.apk",
+   "sha256": "7716c4d6c06ec2139d00817a1d2d9ece22db4ed077d5abb424c4fe0cd9932bbe"
+  },
+  "rro_NXPanda-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-NXGallery.apk",
+   "sha256": "0d3ee453f9af2fd94c57b06003a27887efcdfdb51af2973a61dd76138c83e15f"
+  },
+  "rro_NXPanda-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-NXHome.apk",
+   "sha256": "2367b2113860a82834f55d574fa46f49de98c8aa59cf09a19badf3f593a94736"
+  },
+  "rro_NXPanda-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Search.apk",
+   "sha256": "c308a54947689f8b2bfa2b14d9058a209f63d33765f68f5c40dbd9b8c493bde6"
+  },
+  "rro_NXPanda-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Settings.apk",
+   "sha256": "a2c4c5374e05db920cb080b94aaa5a06596ddef825c8adf130bea3ebf754961a"
+  },
+  "rro_NXPanda-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-SoundRecorder.apk",
+   "sha256": "c48f8c49660cb89605a0554bc1cd886d6b2bbdd5b9d38ef3eb9952fcc2588b35"
+  },
+  "rro_NXPanda-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-NXThemes.apk",
+   "sha256": "f1fda3715baa990824ea2676314379ae369fc82337e9be8d560f0279b5bca374"
+  },
+  "rro_NXPanda-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-NXRecents.apk",
+   "sha256": "d8fd0a8b8e9fac49841bf28c3b03401492d6313d6a27b103142850cf42dcc335"
+  },
+  "rro_NXPanda-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Keyboard.apk",
+   "sha256": "9a63de6e289c05da7adb1aa6925ddeae08460e508330a91f29786a51b2a98676"
+  },
+  "rro_NXPanda-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Wallpapers.apk",
+   "sha256": "3d5e893391b8a0cf4cba3c216ad2f8dc27b781f88d879b20aec140b056f8ea24"
+  },
+  "rro_NXPanda-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-LiveWallpapers.apk",
+   "sha256": "dbffb504abef323c5793f301f6764e5e54e5786947cbca8e8ae5cfda62e0798f"
+  },
+  "rro_NXPanda-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-SimToolkit.apk",
+   "sha256": "676b12bfa9822e46aec9e56861522927dba24f9930ee431eb6fcded04e1cbdb0"
+  },
+  "rro_NXPanda-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Gallery3D.apk",
+   "sha256": "3a30b04fc6b48c55cf3b8a0c6e546102798b64da644793fb42a939c62301a012"
+  },
+  "rro_NXPanda-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-WebViewShell.apk",
+   "sha256": "c41b0bc0b6d94d51edd081e9116177cff4d75b4f99331a6efea51751dbe5c5ab"
+  },
+  "rro_NXPanda-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXPanda-Camera2.apk",
+   "sha256": "c8900eef0ec192e1b4851306afb3b0b5096821ac67814da90a196505e6314254"
+  },
+  "rro_NXMandalay-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Calculator.apk",
+   "sha256": "4d5d5b04fcdf0ca47536096a8097c6a07aa3a03446e0c38c28f81b3499a87484"
+  },
+  "rro_NXMandalay-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Calendar.apk",
+   "sha256": "58e93dcf377cf876eba0b9d21613d24fd1b977fdee1c7b783b03b016e22de2a3"
+  },
+  "rro_NXMandalay-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Camera.apk",
+   "sha256": "d4229f934577643a9e657a60e39f67b8f023b6a67d94cb5a4b6bcd1b468a7092"
+  },
+  "rro_NXMandalay-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Clock.apk",
+   "sha256": "fdbb9070fe6438741646ca22f39bae2f595abc542719dba88d62adcf258282a3"
+  },
+  "rro_NXMandalay-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Compass.apk",
+   "sha256": "2bb883bf217740375357f74f6aa097ab60e56bca1011566a31b7b6b8ed32a002"
+  },
+  "rro_NXMandalay-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Contacts.apk",
+   "sha256": "3a7f5e53f1c6e4eefd6a65cee29790ade951ec2520008c77757c033bb6c920af"
+  },
+  "rro_NXMandalay-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Dialer.apk",
+   "sha256": "440a7a8bc04dfee66821cc34750ec13a4cb0852ccf9e613686e1111ac087cbf7"
+  },
+  "rro_NXMandalay-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Files.apk",
+   "sha256": "0b2865248d4796f5d129056f2883d7c1c171e2262ce06225daf0fd37ff010164"
+  },
+  "rro_NXMandalay-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Messaging.apk",
+   "sha256": "d2f2737851375ca615c611997b3420ae83b0329262cff61872d8d18dc76c3da1"
+  },
+  "rro_NXMandalay-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-MiRemote.apk",
+   "sha256": "bb9c5fea9f41c720ca58b33a9bc8c4c445dd858060bea74fba3047e9be732248"
+  },
+  "rro_NXMandalay-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-NXBrowser.apk",
+   "sha256": "84b91eb3ad7dd7def8c92226b54bda995ccb3d760700d642c3548c21e602bba0"
+  },
+  "rro_NXMandalay-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-NXGallery.apk",
+   "sha256": "2c3848281bc801213fa92b7a22b81e9fbd4db6d5d0ee117f3c1bf12a714f9986"
+  },
+  "rro_NXMandalay-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-NXHome.apk",
+   "sha256": "48914c74c7bdc5edc7c34e3be64f4452fd7998401060bc9e07a49eb278026927"
+  },
+  "rro_NXMandalay-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Search.apk",
+   "sha256": "1b154e5eb103d311548ac4ddf087c935f59834489925adc14d413af90c65a92a"
+  },
+  "rro_NXMandalay-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Settings.apk",
+   "sha256": "5b86c460c8d21626762b2f04b304bdcacfcc831ed88c8534138c8ac1133e6f22"
+  },
+  "rro_NXMandalay-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-SoundRecorder.apk",
+   "sha256": "4e869571bab83044b3bc67fc82f815d90c4be97e7a52001252531c19e9a07eeb"
+  },
+  "rro_NXMandalay-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-NXThemes.apk",
+   "sha256": "7e0651278956b135530ec8dd7f2059934320fbefc5b34134aa046126e3276d68"
+  },
+  "rro_NXMandalay-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-NXRecents.apk",
+   "sha256": "116f112606962746a4052f900f52e3d7d464e1f3ee9b920b3c6d1941dc6b86f7"
+  },
+  "rro_NXMandalay-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Keyboard.apk",
+   "sha256": "c15a1f1826e9582db310d8341656659aed542d50b2a1a92d0dd3344c3c5aa321"
+  },
+  "rro_NXMandalay-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Wallpapers.apk",
+   "sha256": "a717a32c617a667e51945877b335339d5422ae76c2dcab1b086ac76fcd756975"
+  },
+  "rro_NXMandalay-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-LiveWallpapers.apk",
+   "sha256": "47c26d0e09796022bb402ac9992350cd44c39f138d6371218909cfcc83c03e28"
+  },
+  "rro_NXMandalay-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-SimToolkit.apk",
+   "sha256": "c2e3b72fec05519eb8364844664405dc11907667053b345a390347c688c7a739"
+  },
+  "rro_NXMandalay-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Gallery3D.apk",
+   "sha256": "ebeb928eb3185b7d74d8008c8df53828ee003bdf7d4b8454e864216fafab3a9b"
+  },
+  "rro_NXMandalay-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-WebViewShell.apk",
+   "sha256": "3c8ec33a7c7bc98d7d32339bdd71fe5f54db32e7b647002edef278e4c81ed57d"
+  },
+  "rro_NXMandalay-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXMandalay-Camera2.apk",
+   "sha256": "8b2b8f24bad6abef026f3725f12121af91b897c0253cd00821934eb34392a613"
+  },
+  "rro_NXBagan-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Calculator.apk",
+   "sha256": "a685d4886c06eba44bae84f6813daf39f71036a08d571819d3b7c01954a74926"
+  },
+  "rro_NXBagan-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Calendar.apk",
+   "sha256": "34eeb7ac81d7bbaaa6ed02682f699e8c64a701e9b58c21d39e7b22ae6587df5a"
+  },
+  "rro_NXBagan-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Camera.apk",
+   "sha256": "5f9a17f73e67422934947e7677eb89bbc9226df42fc527f015de6a6e4a984030"
+  },
+  "rro_NXBagan-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Clock.apk",
+   "sha256": "9b2c1f91425bf4aafbb699c8262a0e90eb04841e192d51d9b63c87fb78d7128c"
+  },
+  "rro_NXBagan-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Compass.apk",
+   "sha256": "9b38bd50c006359f178cf28047cf8f9e5dc0c129bfd4f3d094000f1ecb51ec98"
+  },
+  "rro_NXBagan-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Contacts.apk",
+   "sha256": "14d4161e9e3152a4f67a8a984be5e925b2bd07db9fc60fa9a9ecd5d319863565"
+  },
+  "rro_NXBagan-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Dialer.apk",
+   "sha256": "ae371da39cc7f70a63019c742dff2bbb8d0838444342235b94459bab738fac9b"
+  },
+  "rro_NXBagan-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Files.apk",
+   "sha256": "8a99c169651b2f494864a62e14cd1b83b953868d78f3fb9efcd8c438753d1cb6"
+  },
+  "rro_NXBagan-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Messaging.apk",
+   "sha256": "622efb49ae36678e5e122cf47930d792434f6fb78c2365ed947d94a0cf83b010"
+  },
+  "rro_NXBagan-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-MiRemote.apk",
+   "sha256": "e984dee390f7572c2b6bca14d84c1d3df482d5ee3569648e83aa230f9accd4dd"
+  },
+  "rro_NXBagan-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-NXBrowser.apk",
+   "sha256": "95cf51b42974372c8071ed48bcb38ea21b6f1c87588d074049e06b6ec13aa502"
+  },
+  "rro_NXBagan-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-NXGallery.apk",
+   "sha256": "68072fa8c45a1dd9ccb670a417d6750c93cbe247f2b4ed12a95a1bf26196fd99"
+  },
+  "rro_NXBagan-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-NXHome.apk",
+   "sha256": "481ca4fb183cc1fdf00bb34844af3e05c88243e3027511f963d7f982db5a6dbd"
+  },
+  "rro_NXBagan-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Search.apk",
+   "sha256": "b1b113d95f9e1c779bfe9f93d96b197cd16ea3587b6d70c048c38289c19a3088"
+  },
+  "rro_NXBagan-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Settings.apk",
+   "sha256": "3278395df45fbb9693337488de220acf499d9b355a951ab8a0a2ef6330e46349"
+  },
+  "rro_NXBagan-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-SoundRecorder.apk",
+   "sha256": "350c1344bbbb6770c12e6ccfd6f038fa43459065bf95fb51d24f90badb7a1d1f"
+  },
+  "rro_NXBagan-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-NXThemes.apk",
+   "sha256": "5fd632176716e950cf6e0c5bd9feb5fba1fe7edfdf034c75b8adb27eb80ed79a"
+  },
+  "rro_NXBagan-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-NXRecents.apk",
+   "sha256": "27b5f25dfe7b79656099776226c2e2be2aa48d4f088c63ff5d2d7469aaeaeeca"
+  },
+  "rro_NXBagan-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Keyboard.apk",
+   "sha256": "5322137dee19c24a5d412b8a948484a6e8cde6ec6154e0775fcc444202be6b9e"
+  },
+  "rro_NXBagan-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Wallpapers.apk",
+   "sha256": "b77036dc2b19acb6df324a8fd032a37dd5e7d50b3fae091730be430de55a79f6"
+  },
+  "rro_NXBagan-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-LiveWallpapers.apk",
+   "sha256": "23b4b2e86c1a2f7086b7bde3304e268dfb567b284de9c944337429a8a09ad3c3"
+  },
+  "rro_NXBagan-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-SimToolkit.apk",
+   "sha256": "49712434d908a87318730070bc1529e2d695d847c86ee7bfd7663e24bbe24c93"
+  },
+  "rro_NXBagan-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Gallery3D.apk",
+   "sha256": "67ce99c61d4af772c21377c24887341fa5e101a927481ee55f3214b2613d5519"
+  },
+  "rro_NXBagan-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-WebViewShell.apk",
+   "sha256": "803c71d87cb43dca578922b54c310cb28784e24a8b3023ec5381982904a671aa"
+  },
+  "rro_NXBagan-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXBagan-Camera2.apk",
+   "sha256": "e77998a4c24581cd9ef5793a8866a42ff3f3f58d1e6312b1e6bc2e55cfcd5b81"
+  },
+  "rro_NXLuffy-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Calculator.apk",
+   "sha256": "24c173a8d69cfb174a0104d2551534797eda5f1ff27477c85518ac4b7791f02d"
+  },
+  "rro_NXLuffy-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Calendar.apk",
+   "sha256": "a4719747908054d88253f580773344bad402fa701ef05a5abc5f28b1d1638800"
+  },
+  "rro_NXLuffy-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Camera.apk",
+   "sha256": "3d61c8e0223b8bdd7a3200a4d34b7ce5cd59e257fb2819e512cf36c6d6a6c555"
+  },
+  "rro_NXLuffy-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Clock.apk",
+   "sha256": "68284a7a5f0e1d8ebc0e7c9cbf2d27deb577ceb190f64317f2aca049a7f89e34"
+  },
+  "rro_NXLuffy-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Compass.apk",
+   "sha256": "cc1493a7f67d393c94dbad960287873bce40df624e3080aef49d358d25c75719"
+  },
+  "rro_NXLuffy-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Contacts.apk",
+   "sha256": "05423bd5b74370dba0f60df5efa5e628550180a6a82896dab4dc4f8c41531201"
+  },
+  "rro_NXLuffy-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Dialer.apk",
+   "sha256": "6832e52d3d8c4b133d342bd3db23691d2c5293fb24d2e7970bc0a558c77c4c75"
+  },
+  "rro_NXLuffy-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Files.apk",
+   "sha256": "c288206d0ecc058b82dd187b4ab8e52aabf21b15b046daeaa7a1093afdab54e7"
+  },
+  "rro_NXLuffy-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Messaging.apk",
+   "sha256": "fcf61c179eb6774def5b3a8e7be2a8dc3618f189ca6280fde08c9ba9e7463cd8"
+  },
+  "rro_NXLuffy-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-MiRemote.apk",
+   "sha256": "5aca323447c71fff458525afd616dc0cb6aae86055e623f7380cc7d0494d6339"
+  },
+  "rro_NXLuffy-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-NXBrowser.apk",
+   "sha256": "afe1f7cd5c66f1c11e839cefc08133b1aaf1feb11a42b53b69957718dd270312"
+  },
+  "rro_NXLuffy-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-NXGallery.apk",
+   "sha256": "ee57e4428c2c89d466edf0608368d0486de0020e3611c79ff30b7170ec33737e"
+  },
+  "rro_NXLuffy-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-NXHome.apk",
+   "sha256": "44fa9f33639d322d2122c4542c6daefd73675f2796cc7afc4b69fe906d9b7d31"
+  },
+  "rro_NXLuffy-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Search.apk",
+   "sha256": "1335f4729c4737d641556e0dd95ae8c6ec73d9d0f12340792d91629068ededae"
+  },
+  "rro_NXLuffy-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Settings.apk",
+   "sha256": "f50897eb14c26a19a4f29be3493cba177c51fc75e5180c3a977c94c3413d4155"
+  },
+  "rro_NXLuffy-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-SoundRecorder.apk",
+   "sha256": "4c66314d0af8e7ba0ff5f62fe0577526d7afe87a813bf670b1f2ec376063136c"
+  },
+  "rro_NXLuffy-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-NXThemes.apk",
+   "sha256": "b2e57684dbbf5e6c0aa7642097b4c026f513c3d5960e52f41e4228a14ac14e60"
+  },
+  "rro_NXLuffy-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-NXRecents.apk",
+   "sha256": "b6280cb194cc6e1ef64765641235bab0d211b5a66d769be176c80852f04f2cf1"
+  },
+  "rro_NXLuffy-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Keyboard.apk",
+   "sha256": "1ff4da11a7c90542370da6bc02962ae4e67c636e438933989e4559d75565be79"
+  },
+  "rro_NXLuffy-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Wallpapers.apk",
+   "sha256": "468ded0e02bd0857e6bce1c66508bd6f61d4a7e7a1146c8fb7a3f16bf0d9cdfc"
+  },
+  "rro_NXLuffy-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-LiveWallpapers.apk",
+   "sha256": "1fec7749b3cfe595cfe4e9ec5b3704a63acbef65b2962f2ccb55f406dcafb476"
+  },
+  "rro_NXLuffy-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-SimToolkit.apk",
+   "sha256": "bbfcc0ffa4e142fcf52016db4e01b7dbf6b60000f8ec85e810ec537d301a0ce4"
+  },
+  "rro_NXLuffy-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Gallery3D.apk",
+   "sha256": "44fab8d2ed85388c980cbcae2d486893890c8665a7e17423840ba0e061759ac2"
+  },
+  "rro_NXLuffy-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-WebViewShell.apk",
+   "sha256": "05f19853aaa311e74078aee5506b75938e2b3e84465193fd720660e5a971a7cc"
+  },
+  "rro_NXLuffy-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXLuffy-Camera2.apk",
+   "sha256": "3307c1c40ad6f326a6a7774c9fd75682553678a5e81d2747b7fad331d6452302"
+  },
+  "rro_NXCypher-Calculator": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Calculator.apk",
+   "sha256": "3a1a24e35e0cb3f064f69aac5618c4f668b779050ed8abdbf4b72d6d8b179a53"
+  },
+  "rro_NXCypher-Calendar": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Calendar.apk",
+   "sha256": "1619153a4248d751ffa076009ee6ec3ca4d15147b46d29eefcf66c928d00e8f2"
+  },
+  "rro_NXCypher-Camera": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Camera.apk",
+   "sha256": "74aad37e168d312f61b1835cc09b454866a17959efab17c59bd1b7d343338340"
+  },
+  "rro_NXCypher-Clock": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Clock.apk",
+   "sha256": "4afa792aeb4610bf0c8ee424c8520e5010564f45e6b55d7433f4337cd9e9d4a3"
+  },
+  "rro_NXCypher-Compass": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Compass.apk",
+   "sha256": "a0ef3f73478a0527f24c72ccb68f5b547589f28d87d54d3c5e948b31a57c1946"
+  },
+  "rro_NXCypher-Contacts": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Contacts.apk",
+   "sha256": "f4df86f752ceda7a6d47986332cf9f19a33f070e5dc7a4bc4f90a8a4ac79f924"
+  },
+  "rro_NXCypher-Dialer": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Dialer.apk",
+   "sha256": "f27e041c57f29708a6274bed5be1b6d9f92a458c0f0f126fb523090c936a9fd4"
+  },
+  "rro_NXCypher-Files": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Files.apk",
+   "sha256": "409f4213eb01c9e712074b58d4f6c8c2ea9b19b030ded9ef71d7ee40ddf185e3"
+  },
+  "rro_NXCypher-Messaging": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Messaging.apk",
+   "sha256": "493b0626e1da0a0e520fcccc045dd17fb8d84497fd09539533736abc4b2ee192"
+  },
+  "rro_NXCypher-MiRemote": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-MiRemote.apk",
+   "sha256": "37d2a66a239886523086c2bb08ea20536d0ad1997c3c10346b3958cc1d03bd01"
+  },
+  "rro_NXCypher-NXBrowser": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-NXBrowser.apk",
+   "sha256": "767e605e80997d19ee8ff1ce69ecbde11292d4e04ae23c241634c10257908d16"
+  },
+  "rro_NXCypher-NXGallery": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-NXGallery.apk",
+   "sha256": "17ebbf54cc8e7b29a87bf2e5f99960b72af396e314519a432b12524b32197d02"
+  },
+  "rro_NXCypher-NXHome": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-NXHome.apk",
+   "sha256": "06b92d556be2195b195e8add317cf6d37414c877d4c0d2781dc251144aadf5dd"
+  },
+  "rro_NXCypher-Search": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Search.apk",
+   "sha256": "70b7c483cc3816269c83c45e4c95ed00e466825968d5fbb04a88c80011ecf6b2"
+  },
+  "rro_NXCypher-Settings": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Settings.apk",
+   "sha256": "66d3184e96e893597551e18c2b63de5212f87509d57ee9aa004e6e76e7a2f64a"
+  },
+  "rro_NXCypher-SoundRecorder": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-SoundRecorder.apk",
+   "sha256": "03b617e57fa762890ea9bee3781232c661632e3e36ed276fa6004f3abcb69e15"
+  },
+  "rro_NXCypher-NXThemes": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-NXThemes.apk",
+   "sha256": "616060851ff5ac1ee3e4d20b64301690a55e61cddc4b9a0a7c5e987dc9637cfb"
+  },
+  "rro_NXCypher-NXRecents": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-NXRecents.apk",
+   "sha256": "3c2d6c35036eb009b4e51b20e0010789ecc9d411e94a3698538047fd2952638d"
+  },
+  "rro_NXCypher-Keyboard": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Keyboard.apk",
+   "sha256": "2c3ce4208b6f8fcd86760c077f36605e998068f3a5498410aa37989ed7a19e4e"
+  },
+  "rro_NXCypher-Wallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Wallpapers.apk",
+   "sha256": "56b50eb756ff452138b6c13a2ba9f568132e73e5e44bf8617649543512d53c55"
+  },
+  "rro_NXCypher-LiveWallpapers": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-LiveWallpapers.apk",
+   "sha256": "c7632ceced68c30a707379982f364b196458d20b9062e05798c3eee506dedb21"
+  },
+  "rro_NXCypher-SimToolkit": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-SimToolkit.apk",
+   "sha256": "75457c29fd03c49e7cc687150df04cbf5d1729e9de42ea8bbc0e3c718c823fd9"
+  },
+  "rro_NXCypher-Gallery3D": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Gallery3D.apk",
+   "sha256": "891e05073ea584f74bf3a253447ee8d2c6a0c591297d6ad147818786852eca57"
+  },
+  "rro_NXCypher-WebViewShell": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-WebViewShell.apk",
+   "sha256": "81932c2be3373ac2945c703cea9692322f7dd066692921c28d8f4988cc4d34b5"
+  },
+  "rro_NXCypher-Camera2": {
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-home-icons/out/NXCypher-Camera2.apk",
+   "sha256": "ce545d10b8612c56dbadbffdbb8b99a441ce8b3fafd509537cfb273514638c82"
+  }
+ },
+ "system_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out-gapps/system-nx.img",
+ "system_sha256": "8b9c38f00b7b08c7ed27ede3101969704ffb551d4c3f52e7f6893662e035a8f5",
+ "system_bytes": 2848047104,
+ "injected_files_verified": {
+  "/system/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
+  "/system/product/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
+  "/system/product/app/NXHome/NXHome.apk": "65c4d5a55137d0ebaf7ffe2c293e63181c15b977eb33ef191aecd2a954d19c8d",
+  "/system/product/overlay/NX1Cutout.apk": "82057e9fc619a221f510b7fc71f9576894dec660237bb839a2594749d1883024",
+  "/system/product/overlay/NXStatusBar.apk": "3822e1d9a996b6756fdeb72f5c8052de7c11f452b42ea0c750915062461e3784",
+  "/system/product/overlay/config/config.xml": "ae78e09efa6e933b8b7429521145d4921bdf32f25bbd6f563d4216bd161bda80",
+  "/system/priv-app/PackageInstaller/PackageInstaller.apk": "2f95d880bd08909d786e515acd9641ef3a8718a74a024db32086d296a5e1f9d6",
+  "/system/product/overlay/NXIdentity.apk": "7f8c71e91454c0708194cb5efa68f5ea3bcba2421044665d5f4c1f68a8d0f91e",
+  "/system/product/overlay/NXShade.apk": "0293e6cefae386ab120f21df63a1a0c8e2af901c91c3a845f03afcb65f8cc275",
+  "/system/app/NXQuickstep/NXQuickstep.apk": "a5b775ba021bfa656343e6dd011c21681b4cdf31f75572dc592e3843ac86b028",
+  "/system/product/overlay/NXRecentsProvider.apk": "5607e605ef2d45755649b74bdb9daf42aafe1c9a4009125ef477d1651e66108f",
+  "/system/product/overlay/NXSettings.apk": "fb859caf7d7a5433443adcc6e165b9005b6ccf2d84b7b0a39a82161cc6815b4c",
+  "/system/product/etc/sysconfig/nx-component-overrides.xml": "efcf03af893061efe899d8bd471323c60a25a94927ed7a6db4efc57ed7ab7ee5",
+  "/system/priv-app/NXSetup/NXSetup.apk": "94eb76cbe8ab9a6c4dc0fba9b8df5f2d89f7be49ad488336f25c554ce0f00f57",
+  "/system/etc/permissions/privapp-permissions-nx-setup.xml": "ef66bef4f8d915938cbf8ed15c692a0a9bccc5325caaf7117abc30e202d57381",
+  "/system/system_ext/priv-app/SystemUI/SystemUI.apk": "d7034077c1b37e43db9094eb72ccff903bcf3e5760cce0acdacf45930b563813",
+  "/system/product/overlay/NXDialer.apk": "8088cd19b726161dc0da232ea122b5f72512d12de74fae8ccb788873afcf4882",
+  "/system/product/overlay/NXMessaging.apk": "cc6215df142fe783d1f4b9be91ef7ddff25ebadf7670de6574d16469e7630bf9",
+  "/system/product/overlay/NXContacts.apk": "d9462bfbf6aacfbb40ccdef91288773e2053f0d2e3272a72800bb217b03ea41d",
+  "/system/app/NXBrowser/NXBrowser.apk": "bc974f95aed53a7fbcc71ba066c4491a52149601f35f052f98fba5783cbba940",
+  "/system/app/NXGallery/NXGallery.apk": "8c976d067912f0df406630d1f76e9a6773876af4a8378289986b142529e488ba",
+  "/system/app/NXCamera/NXCamera.apk": "f5ca6c655f5970018a016a2f246073fab665ce4c341dfc308c58ae3b23bd8893",
+  "/system/app/NXThemes/NXThemes.apk": "5fb4346b5f4271145b25bb55245d2be6d0b5dd21a31ab2e4350f5f70860fb611",
+  "/system/app/NXCalculator/NXCalculator.apk": "cb9151e6f25a7086aba2e30586495f2e79ec0b54a99a601fa5d786a95b01b384",
+  "/system/app/NXClock/NXClock.apk": "ef7a883c4f340f379b84f62af96311e814093dbf2725443182bb6d11e075ded2",
+  "/system/app/NXFiles/NXFiles.apk": "6960a2bc75dbdf4928df366b506502ffcbcb66ba33fc0c9819effd0f9ebae03c",
+  "/system/app/NXCalendarApp/NXCalendarApp.apk": "a82b1b84a7637f812ad6b466186c22d16e834318870eb3df5cf40968b9724da6",
+  "/system/app/NXContactsApp/NXContactsApp.apk": "b2274b214781a555fb15becd199e3fa85baae95ee5c87cb46c3c9af189e3c109",
+  "/system/app/NXMessages/NXMessages.apk": "28afa0b4bf9971f6fed19e4b31d4aac103e103855b0eb442d287ef454acdd4b9",
+  "/system/app/NXPhone/NXPhone.apk": "b8c2e27228f8ec4cd69f72af9180af61ab844f93784402087e5561fea7699d00",
+  "/system/priv-app/DocumentsUI/DocumentsUI.apk": "d3d206fe7fd313dc416d63601d24c78d687e5cbae571b0af77f1cf77c23267df",
+  "/system/app/NXCamera/lib/arm64/libbcr.so": "65fe704129fc46b9027c9d77d3c23e969b002725f258cdae494cd8e94364b396",
+  "/system/app/NXCamera/lib/arm64/libbcgbsnap.so": "76c5a69dbef137938f481ef473a03dfe3331ef6b6cc282f3a3abd1495b9779e4",
+  "/system/app/NXCamera/lib/arm64/libcrfaceV4.so": "941063d89575be0daf858bd9e6571e3be7a893659bfa9a51c31d93cc7ebccfef",
+  "/system/app/NXCamera/lib/arm64/libgmgl.so": "d195b610f440454604e69191f47c91b60c07011578fe88d9f795ed849515a0bf",
+  "/system/app/NXCamera/lib/arm64/libbcco.so": "98f3a0771ff41cce3a1a9789e202a8552a9d11d7f543a61dc5ab190d541d4715",
+  "/system/app/NXCamera/lib/arm64/libglf.so": "b36452aed3ecd0a5d351c7979b2fc5b3815b31cdec70b5d92ac9c733cfe4fa5f",
+  "/system/etc/default-permissions/default-permissions-nx.xml": "2161c8cd8d181999e3503f70a5c22c090a2e804ebb715802e5836e6184f9a64e",
+  "/system/product/overlay/NXClock.apk": "944edb96b150adb24d9ca8c52cb7caaa53cf91186d4f4ef75448f74186dc32d2",
+  "/system/product/overlay/NXFiles.apk": "b0b8e827585c4890148d77464822c49ca2c76da438edf145d64663c4769a8e36",
+  "/system/product/overlay/NXCalendar.apk": "036cca0a35771791bb39f0704bbf791eb67bdef09e499752321b26e68b2336c6",
+  "/system/product/overlay/NXIcons-Calculator.apk": "eb4556ad25e8516e2791fd59c09e9f81e17c6d5eb2e87e201a234bec80e622fb",
+  "/system/product/overlay/NXIcons-Calendar.apk": "5225b10fcae9122062ed0e180c909252cab3a192a9d4b3714f519fd96f5cdbf2",
+  "/system/product/overlay/NXIcons-Camera.apk": "9e830f5ef6c9fc8cbb712010e4cd14cd7d4608395858855c4fe4a86716685b75",
+  "/system/product/overlay/NXIcons-Clock.apk": "4e9d6f9262e80f7be25c5e18acb5966839ab0f19e23cccaaf84027d3219a844a",
+  "/system/product/overlay/NXIcons-Compass.apk": "8468fb91c423cac19a0af4be88d0afb580fa3290950f8faf562cdfdcefdb05f9",
+  "/system/product/overlay/NXIcons-Contacts.apk": "7ef5170fd68ea042c5866a343b8dac37ccc461e0241ba6e7e8a3a673a72fc508",
+  "/system/product/overlay/NXIcons-Dialer.apk": "6bfb4940b92a60c741aa273804db7eaa3fab4db339c063033faf2b06164adf2c",
+  "/system/product/overlay/NXIcons-Files.apk": "7709a4a702b921628ff2d03a6e211d96f8146d523c60bb09032804b5650ff700",
+  "/system/product/overlay/NXIcons-Messaging.apk": "f14d273ec011f30896fb23d0f2fadfcabd833a3bf8371acf2626d1dfa1d86ac4",
+  "/system/product/overlay/NXIcons-MiRemote.apk": "8dfa05c74d70a0e79df55fbcd7260feed38a618b905c9e4fd82dd0831d9dbede",
+  "/system/product/overlay/NXIcons-NXBrowser.apk": "e34692636c36c345e0e9dae3dc28f9d1c90e2bd05e6c2673ca80bffbd823a295",
+  "/system/product/overlay/NXIcons-NXGallery.apk": "3e02476903516375c30138e98182b154276aa194a575254216bbd2f91f5a2c41",
+  "/system/product/overlay/NXIcons-NXHome.apk": "9da3b1fb6e503573a68a11714dde2d675cbfd3afacf803d368c1026044d91aac",
+  "/system/product/overlay/NXIcons-Search.apk": "8369882d51dcab998061e74e8a7f2a3e536f007499bbd5e60e50bdfe3e047f65",
+  "/system/product/overlay/NXIcons-Settings.apk": "b65b99980d116de438faf1d909dd4d68e1557686eb44631390ea5ac2b5b5bff7",
+  "/system/product/overlay/NXIcons-SoundRecorder.apk": "3ec81b4e890b8c31d8724fb69e0ed96eb9bffea3a83e3403b08fd8db2197f82a",
+  "/system/product/overlay/NXIcons-NXThemes.apk": "2e396dda14a6a2831ba32f1a98e8aeb3bf47fdb9f87df1f7a322368fa3ff3dab",
+  "/system/product/overlay/NXIcons-NXRecents.apk": "530ea899d83dcd89921af0c2b4174ce785eb4afa1872556afb06148bc53d6854",
+  "/system/product/overlay/NXIcons-Keyboard.apk": "977eefb620f6aafdce312bb440973098b00c8dd716a55c8e5a0205aee6028fad",
+  "/system/product/overlay/NXIcons-Wallpapers.apk": "5d7dc0fd516678eb92f309c47a70ba06816a98eb855c2db66580178647312158",
+  "/system/product/overlay/NXIcons-LiveWallpapers.apk": "307cf1f5f39dc7bf8e91d20865e938a917a8bc04360d672eb64e80065a279cd9",
+  "/system/product/overlay/NXIcons-SimToolkit.apk": "922c63a08fdf86113bd327023b1a22e919a27648ad67458a1fb0f49af9f74011",
+  "/system/product/overlay/NXIcons-Gallery3D.apk": "4231c6977fec7aeb47b7d745f60ddc9df4445a499b7714ce31ab3685666dded0",
+  "/system/product/overlay/NXIcons-WebViewShell.apk": "cf63061337dcf104b68962d338df521550c72f5c5984f7e2a13295b3383b0371",
+  "/system/product/overlay/NXIcons-Camera2.apk": "e206f0379a4402ad3eee228d9bd962769b3403e7d5dac26762dc5abdcbe3e999",
+  "/system/product/overlay/NXMowMow-Calculator.apk": "a5da1774d831f2af5a5ebe093442642c4c023109923c102814e33dad240dc677",
+  "/system/product/overlay/NXMowMow-Calendar.apk": "9e513188474047503a5b40bfc0eda18e32658a661e213ba2d0980d8a5b96208e",
+  "/system/product/overlay/NXMowMow-Camera.apk": "f60391b73f37af5724943ed50ddc7476644b242ccd61e50ad0e52ac36f44c1ae",
+  "/system/product/overlay/NXMowMow-Clock.apk": "55e75b2c5be2df140650a217ef9cee3577fd7cf25114500b8f230cb4e48734e8",
+  "/system/product/overlay/NXMowMow-Compass.apk": "f7bed5e6d933d829ade2226a80ba043c4f31478fec9e0f2c3b88c18e6ee1f49e",
+  "/system/product/overlay/NXMowMow-Contacts.apk": "8fa8d8dd972ea19b85715903a2bbf9bbe23a3b568afd897ba90563632c3ff49a",
+  "/system/product/overlay/NXMowMow-Dialer.apk": "251c1e071c3355d8f5b89fe1ad368772d5560721a69444bb39c44bb5e78544f9",
+  "/system/product/overlay/NXMowMow-Files.apk": "9fe785cdc4bad0e5bfa5424d01599f577b595886b20a8f1e7a457cb665e98817",
+  "/system/product/overlay/NXMowMow-Messaging.apk": "c5800c37d54916a1bc109cf02e5a14450f308cea0f7275b8f09b5a9b39539f24",
+  "/system/product/overlay/NXMowMow-MiRemote.apk": "8288fb55372edc00b7eafa3771228c076cdcc08245bd64039e1641559bbf7b1b",
+  "/system/product/overlay/NXMowMow-NXBrowser.apk": "4137a33af4ef0179f203031aed50e0cb8087f4021f60c5b456953d79955f655a",
+  "/system/product/overlay/NXMowMow-NXGallery.apk": "244d3975b49dc997916a2c0fc8fbc364ff2fb7dac13491293776575f5329ed3b",
+  "/system/product/overlay/NXMowMow-NXHome.apk": "dbc35b05641a1c832c223cea68ce508355e26aa66da97edfe515b0f51064c0ba",
+  "/system/product/overlay/NXMowMow-Search.apk": "bad121fc5e72ea1d822bd8b58416fdc6950014e672a32ccbc3d71fd76fbd5114",
+  "/system/product/overlay/NXMowMow-Settings.apk": "8fc114d49f4217391bc29c66ffa82d990b0322674f927de83ef33b9fc614d978",
+  "/system/product/overlay/NXMowMow-SoundRecorder.apk": "5172da02709e886876639c14562c7b6b727c6db3ed63fd151f9aa5c045ad9965",
+  "/system/product/overlay/NXMowMow-NXThemes.apk": "100a6907032efe41fc11791054f44224a62c9bd220d690afa89db8c2d7fc9302",
+  "/system/product/overlay/NXMowMow-NXRecents.apk": "8de154c853f70665636064568e4893b71bf88e25a9fdff1c99a6b8aa60657a6b",
+  "/system/product/overlay/NXMowMow-Keyboard.apk": "bee589547f1c2e6172d5c5cebf3a6147e3022d4450f1a69a82e3a8010165208e",
+  "/system/product/overlay/NXMowMow-Wallpapers.apk": "b39058c1c9b4f4d81ac72ace5739fb1f75216d812a62980c65dfdf7bdc82c466",
+  "/system/product/overlay/NXMowMow-LiveWallpapers.apk": "b2a7bf36a0d2f18557f8971526a1dbbcfb18e95c6b166ca6864ef42c0a13890c",
+  "/system/product/overlay/NXMowMow-SimToolkit.apk": "f299acdafc31b3586b14a44021ebe4bfa7f11309c3bf0a040ec5a191c8706354",
+  "/system/product/overlay/NXMowMow-Gallery3D.apk": "073dd51df9952452df837d1871aae1fee2ff7d3ebd27988260ca8f3cc6d81c42",
+  "/system/product/overlay/NXMowMow-WebViewShell.apk": "278a05401d195552b06ba30e691782df86d353851ce36c35a0ac3083f9f50924",
+  "/system/product/overlay/NXMowMow-Camera2.apk": "ac57a45a99d3f7360df7fef8aeaa867bd6357976d474c497ca4b308a831d1f6b",
+  "/system/product/overlay/NXNaruto-Calculator.apk": "a56192e3ac1fad666fc8d4871ec838101d45dc4af8a991088a895e05abcc25b0",
+  "/system/product/overlay/NXNaruto-Calendar.apk": "845b50981b7f07fb3e5c804bf5ae52b02fbace52ba9f5738e2cd23a32ec8e70e",
+  "/system/product/overlay/NXNaruto-Camera.apk": "d557fd94da1a00cf90b84149a77021a4a8d8f40f33e8f1235c9f6ab939fb45e7",
+  "/system/product/overlay/NXNaruto-Clock.apk": "51760ffc5cb416add18fbb6b4c2c1c3d83b80df96016f2a8a8aadbc49cb395f3",
+  "/system/product/overlay/NXNaruto-Compass.apk": "e10cb8eb72f58fad13d2df792e25f188d81d9287bb70ad427be1327142c7ba2f",
+  "/system/product/overlay/NXNaruto-Contacts.apk": "77462b92b3e5c6f88eaa637383520c9d27e80660c34abaece501be10fb9767f3",
+  "/system/product/overlay/NXNaruto-Dialer.apk": "aa84cb34df87d9e01d473d9bf91426d93848ba556ef1d5d4522f7eb169228b9b",
+  "/system/product/overlay/NXNaruto-Files.apk": "7d467b81376a182225efd125e82c491cee0ad047720311a7cea6fb742a3d14e4",
+  "/system/product/overlay/NXNaruto-Messaging.apk": "59d0eb8bcefa5f91df616a8f7423f3a898c91ec01266c6011c3b6769ad10fc02",
+  "/system/product/overlay/NXNaruto-MiRemote.apk": "13f595d15a77ec10fd4deff80e125c8f3a55488e9ff527c745b25ae046e90b84",
+  "/system/product/overlay/NXNaruto-NXBrowser.apk": "effcf3baa7cce89a32d630d9356223bf4f4544484ae8586878004be2b6295e02",
+  "/system/product/overlay/NXNaruto-NXGallery.apk": "dcbbc801cd5a0ee99d895911f5ba76c97f8bd99f0c73e26304f1913c18f04f1c",
+  "/system/product/overlay/NXNaruto-NXHome.apk": "205a872458ab88598511ee5bbe5ead88a807bb9380c3e2c81fd3c81a49c31364",
+  "/system/product/overlay/NXNaruto-Search.apk": "fa6167bd86333e3b90b713c0d67064913eefa0d334898418e95447c56e525da8",
+  "/system/product/overlay/NXNaruto-Settings.apk": "aecbc8c97fe1a8079b7807b06c76fa7de0b2bed28f36d1155dcea198d561a025",
+  "/system/product/overlay/NXNaruto-SoundRecorder.apk": "9772ef6b927bce135aa2aaae9a4a33605a3f983cf735edd9015b961fca240162",
+  "/system/product/overlay/NXNaruto-NXThemes.apk": "c182881136d1653e30fb4e330fdb3c26648fe425fa69d74ad84ca818a6344187",
+  "/system/product/overlay/NXNaruto-NXRecents.apk": "678bef826de21dd2014364d3444c069e225b32871001dda58cf35aef27a644da",
+  "/system/product/overlay/NXNaruto-Keyboard.apk": "17f8cfc696eb56e6d7ba48bf64a39acd5346dbabbd9e1e9770683dbe0c2e1ead",
+  "/system/product/overlay/NXNaruto-Wallpapers.apk": "1b8b58b731068cdbce8ad8e27f3764d79435bed3943009cb2593d85ce5de9851",
+  "/system/product/overlay/NXNaruto-LiveWallpapers.apk": "8e796141fa005001bd1ce9a633fbe7c0a21cab01574deaa70c01267f1e90a275",
+  "/system/product/overlay/NXNaruto-SimToolkit.apk": "7c09101c71819b5271600feb49ed33672fcb8556c30cd3754c4630c66abaf521",
+  "/system/product/overlay/NXNaruto-Gallery3D.apk": "e1efbc672819e274cbc61e2d6f3b3f2f1b425eea268b0ee9f2a08b3512192957",
+  "/system/product/overlay/NXNaruto-WebViewShell.apk": "df02a0911ad4b3d430c11a71ffafe7368a0907d4ff4183512074a1c9cfc32b74",
+  "/system/product/overlay/NXNaruto-Camera2.apk": "11e09026bdbe3f58279b93624c9823918487f2bcd7929dc291050985e64b79a5",
+  "/system/product/overlay/NXErosensi-Calculator.apk": "dd00613ab5b4fa848d5c17a550689baf39120415abc68b00473a0048e444e63a",
+  "/system/product/overlay/NXErosensi-Calendar.apk": "35cf3a5cfa5d2c37446fda4dff0242dc060a6d0103b97a170a1c0cb3c3971ded",
+  "/system/product/overlay/NXErosensi-Camera.apk": "a9c1180d2e0475d7093b4a055a95c7ee18ef25465b87278e034f662619b38295",
+  "/system/product/overlay/NXErosensi-Clock.apk": "d71d97aa8cfc903b1655160cf50bb47cc2cb098aceb700e12ffd9fa0be8fdd90",
+  "/system/product/overlay/NXErosensi-Compass.apk": "9c4bb18cc8bbd29fdb2e96396fbbf842ff8f4396bd0ae9fdd8d35f344e809a42",
+  "/system/product/overlay/NXErosensi-Contacts.apk": "1e274642ee44b4e61ba82b020d175bdf9b219d710d85bbc8c38250bee22647ae",
+  "/system/product/overlay/NXErosensi-Dialer.apk": "9aacf0b1b02ed59ab55cd29b539950f1c17fdca5b5d851e6bd50bf17791dd635",
+  "/system/product/overlay/NXErosensi-Files.apk": "1bd293dce8609ec0e1b6f79f9be5827ebf6562441fb891da5794b911b6e3d090",
+  "/system/product/overlay/NXErosensi-Messaging.apk": "db7929bd9d7698e6b5e7022fc3805ca130b63851c48c1f4cee46c7771103f2fe",
+  "/system/product/overlay/NXErosensi-MiRemote.apk": "d6794a14d1b6b79a31fcf50b2821ccdd3eb460297e7a94dc5faf6c4c77cccc27",
+  "/system/product/overlay/NXErosensi-NXBrowser.apk": "5ba585298c53432449fa86183e804ab57be84779e4e98aaac4b11f257b7c97c6",
+  "/system/product/overlay/NXErosensi-NXGallery.apk": "a3d6554b0cfdc45ea8125da5d780598ebe8d85cdb5d18dcec782441f08bf7f92",
+  "/system/product/overlay/NXErosensi-NXHome.apk": "f5d9b39e94f9d2c625d44e75781f2b53ae431c3a5a7fd565d5fbd1a17570e111",
+  "/system/product/overlay/NXErosensi-Search.apk": "14aae14c42a9ec4995dc9bf0265a456be503ce4d22a2976679f546ba22afec8e",
+  "/system/product/overlay/NXErosensi-Settings.apk": "46d2a22b8071a4266a2bb899c7ca969ece3b4504f8461faeb613a8b8d30c0d11",
+  "/system/product/overlay/NXErosensi-SoundRecorder.apk": "cfaa2e80b0f833dcbcf7b38acacb311aacf5ae9322316a1eadce0bb01d236d25",
+  "/system/product/overlay/NXErosensi-NXThemes.apk": "2598eeacf6c44f4a50b761a908ec143979519832dc9be22619c153a6b758bba2",
+  "/system/product/overlay/NXErosensi-NXRecents.apk": "8f6604959bc27e44cc27a1aa51f7c5e451307df4c4ac980986f1934066a27fb6",
+  "/system/product/overlay/NXErosensi-Keyboard.apk": "28133cf165b733b9b1fa8b56637411db1670e1daf66e91e5421e240887e166fd",
+  "/system/product/overlay/NXErosensi-Wallpapers.apk": "9fa50b25577695d1184bd3aa4032f0738e38ef2425b6a9108a4133bdd8e67b54",
+  "/system/product/overlay/NXErosensi-LiveWallpapers.apk": "a7a95fd79b6c799dcffdbc5a1386804c737b707aea5c6fbd6649218a344a4eb1",
+  "/system/product/overlay/NXErosensi-SimToolkit.apk": "da36ee46245ef05f1b8f9b239ec59609c824dfd206223783b1321f6dd3d707e3",
+  "/system/product/overlay/NXErosensi-Gallery3D.apk": "46becc9760a88d803d4f9930f935b0743b2b295b55adb81ae348f6b6cd348f88",
+  "/system/product/overlay/NXErosensi-WebViewShell.apk": "1b9f1336dd818f988a3f5ffdffe0392ab5ef64f3a8511f34fdd587280f07ff18",
+  "/system/product/overlay/NXErosensi-Camera2.apk": "b3e248c96f44db78229723d3e725f8fc96af272843a00d65328d77a29ceea1ce",
+  "/system/product/overlay/NXRouge-Calculator.apk": "0fb1eeb59193231c246363768881c3cac44710c714411a13d9a49bcc5ccd68ec",
+  "/system/product/overlay/NXRouge-Calendar.apk": "6dd6547887a64b81e07a73b6760ee652fef05b90217ff88ea5681a39f4091d2a",
+  "/system/product/overlay/NXRouge-Camera.apk": "9b35cd7d3c3615e541ac4cf3f0e472f5de8232f7c06ec8d57e4774ee08a3a2cc",
+  "/system/product/overlay/NXRouge-Clock.apk": "576a12a0c677ac723f86cc94eaf2234c4853d22e8e3e2231836cfdee3e2e998a",
+  "/system/product/overlay/NXRouge-Compass.apk": "b518d6d1a76de1277fa68eef2b6ec421f0c0ad93ea70fe941f82d2218df3c4df",
+  "/system/product/overlay/NXRouge-Contacts.apk": "8c95d9239357fed0d61472f7fc9baafba22068bcfa040102c7b4145598c55a94",
+  "/system/product/overlay/NXRouge-Dialer.apk": "695f6dd5ec4b46f699fcb34f4073382c25483a7fd3f3c500109a4718ef76689a",
+  "/system/product/overlay/NXRouge-Files.apk": "3032dcbc0593f37efc8fbaa8a2409199da9b56ead2eb3ea8dcca626bebf77454",
+  "/system/product/overlay/NXRouge-Messaging.apk": "09cb78a148506399fbb3fbf3b7777733138a65c5e426eb820060963e8facd5b8",
+  "/system/product/overlay/NXRouge-MiRemote.apk": "3a3dc86140434052278df6a20cc0d459b662df067820c1c3e8d0324b4075391c",
+  "/system/product/overlay/NXRouge-NXBrowser.apk": "c8427434ee24fa381aef4c3f763d189ac58ec0e58d80133e765adabf7056d562",
+  "/system/product/overlay/NXRouge-NXGallery.apk": "746fe8f8982f5ae8f904668562285d33d64b8a89502283b3306bdd3c924b25aa",
+  "/system/product/overlay/NXRouge-NXHome.apk": "e0227a1d401962984564f6730b26ac606e66c619abda8da96b16d63e02fcf893",
+  "/system/product/overlay/NXRouge-Search.apk": "224d559c67427f3b305aed6185e657980d76a2f4b8dd162a5262bfe819300b6c",
+  "/system/product/overlay/NXRouge-Settings.apk": "b1e501db85b4f748ddf8857362c9a9d1f5f59a6386c516f55e084e7733edd7e9",
+  "/system/product/overlay/NXRouge-SoundRecorder.apk": "4e185af02ed4e50834036e8dcf2a90fe593816efcf00a235b1216bf182b08699",
+  "/system/product/overlay/NXRouge-NXThemes.apk": "0b66079310bc23bf147eef1d5c8fee7d1eac58537ebb089edf9593b538d9dfc4",
+  "/system/product/overlay/NXRouge-NXRecents.apk": "cf1b988770753c6edc7d5e8c9988043c845d74fd9e351518101d789baccca78f",
+  "/system/product/overlay/NXRouge-Keyboard.apk": "442c7070b123f143b9304095c1d5cd309e3c97ec05bad8b22d8b0b2fd772e4c7",
+  "/system/product/overlay/NXRouge-Wallpapers.apk": "169e3862a2f85f823d8fb666ae389728968faa7eab6ca3ee8bfd12d49632f6f3",
+  "/system/product/overlay/NXRouge-LiveWallpapers.apk": "9870e58a27f2f6aca58252c0f824d3fabffc8da4242389b6541c0aad68664b10",
+  "/system/product/overlay/NXRouge-SimToolkit.apk": "13060db8a05817790cc7559a2c77946d7919bfc27a48778b2cee56164cae9889",
+  "/system/product/overlay/NXRouge-Gallery3D.apk": "5641bea90f47fecedfe6640f896913d4769012f197027137ea523dd03b3ba1b5",
+  "/system/product/overlay/NXRouge-WebViewShell.apk": "5b8f60408220810817eb9dc4203c8f42ba5d626b0978b4593695dae9f198e7b5",
+  "/system/product/overlay/NXRouge-Camera2.apk": "98e9dc04b2f80ff5ab508d5996626624246096336ec7497d2e4c48a326679e69",
+  "/system/product/overlay/NXPanda-Calculator.apk": "61cae2b8e408b44ae71a2bda5c6f2b611d87b0cbb1b177113ef35f847dd8532e",
+  "/system/product/overlay/NXPanda-Calendar.apk": "49ebd6efce63260ba7d0048f81159778eb46f34318927574b66c811de541ef30",
+  "/system/product/overlay/NXPanda-Camera.apk": "16400eb17787e5702ab3882805c5ca6d5168661353ff7070eaaaef520326415e",
+  "/system/product/overlay/NXPanda-Clock.apk": "31aa3d946a4bf40a2ea027e4aa36e1f9bfb2091f0bd6b1eaf28ddc8c9283936d",
+  "/system/product/overlay/NXPanda-Compass.apk": "91b8b5ecbf4738d633236966f3ec1e5718648276df077bea96f8559e077fe68c",
+  "/system/product/overlay/NXPanda-Contacts.apk": "bfede232e11bd72088b2f07d51c8d0958de3434a35e6efe67a1ec5e33362be59",
+  "/system/product/overlay/NXPanda-Dialer.apk": "5811b5027f92fe482a6e4e52bc850aeb899cd926acdb8a9813c801bec05681c8",
+  "/system/product/overlay/NXPanda-Files.apk": "c3365b5ca9d66a1bfb2939ebb68daf22adba6dfe2e7ba6ac2543eb382539cb9c",
+  "/system/product/overlay/NXPanda-Messaging.apk": "7db59e14a6b8bc59ca14eee793d2804a5cc9dfef10abe0ef2c1324079cb7f85a",
+  "/system/product/overlay/NXPanda-MiRemote.apk": "d4619e630cc9d07671599ba0b841a37faa84559a373e3be1ea57e891de2de737",
+  "/system/product/overlay/NXPanda-NXBrowser.apk": "7716c4d6c06ec2139d00817a1d2d9ece22db4ed077d5abb424c4fe0cd9932bbe",
+  "/system/product/overlay/NXPanda-NXGallery.apk": "0d3ee453f9af2fd94c57b06003a27887efcdfdb51af2973a61dd76138c83e15f",
+  "/system/product/overlay/NXPanda-NXHome.apk": "2367b2113860a82834f55d574fa46f49de98c8aa59cf09a19badf3f593a94736",
+  "/system/product/overlay/NXPanda-Search.apk": "c308a54947689f8b2bfa2b14d9058a209f63d33765f68f5c40dbd9b8c493bde6",
+  "/system/product/overlay/NXPanda-Settings.apk": "a2c4c5374e05db920cb080b94aaa5a06596ddef825c8adf130bea3ebf754961a",
+  "/system/product/overlay/NXPanda-SoundRecorder.apk": "c48f8c49660cb89605a0554bc1cd886d6b2bbdd5b9d38ef3eb9952fcc2588b35",
+  "/system/product/overlay/NXPanda-NXThemes.apk": "f1fda3715baa990824ea2676314379ae369fc82337e9be8d560f0279b5bca374",
+  "/system/product/overlay/NXPanda-NXRecents.apk": "d8fd0a8b8e9fac49841bf28c3b03401492d6313d6a27b103142850cf42dcc335",
+  "/system/product/overlay/NXPanda-Keyboard.apk": "9a63de6e289c05da7adb1aa6925ddeae08460e508330a91f29786a51b2a98676",
+  "/system/product/overlay/NXPanda-Wallpapers.apk": "3d5e893391b8a0cf4cba3c216ad2f8dc27b781f88d879b20aec140b056f8ea24",
+  "/system/product/overlay/NXPanda-LiveWallpapers.apk": "dbffb504abef323c5793f301f6764e5e54e5786947cbca8e8ae5cfda62e0798f",
+  "/system/product/overlay/NXPanda-SimToolkit.apk": "676b12bfa9822e46aec9e56861522927dba24f9930ee431eb6fcded04e1cbdb0",
+  "/system/product/overlay/NXPanda-Gallery3D.apk": "3a30b04fc6b48c55cf3b8a0c6e546102798b64da644793fb42a939c62301a012",
+  "/system/product/overlay/NXPanda-WebViewShell.apk": "c41b0bc0b6d94d51edd081e9116177cff4d75b4f99331a6efea51751dbe5c5ab",
+  "/system/product/overlay/NXPanda-Camera2.apk": "c8900eef0ec192e1b4851306afb3b0b5096821ac67814da90a196505e6314254",
+  "/system/product/overlay/NXMandalay-Calculator.apk": "4d5d5b04fcdf0ca47536096a8097c6a07aa3a03446e0c38c28f81b3499a87484",
+  "/system/product/overlay/NXMandalay-Calendar.apk": "58e93dcf377cf876eba0b9d21613d24fd1b977fdee1c7b783b03b016e22de2a3",
+  "/system/product/overlay/NXMandalay-Camera.apk": "d4229f934577643a9e657a60e39f67b8f023b6a67d94cb5a4b6bcd1b468a7092",
+  "/system/product/overlay/NXMandalay-Clock.apk": "fdbb9070fe6438741646ca22f39bae2f595abc542719dba88d62adcf258282a3",
+  "/system/product/overlay/NXMandalay-Compass.apk": "2bb883bf217740375357f74f6aa097ab60e56bca1011566a31b7b6b8ed32a002",
+  "/system/product/overlay/NXMandalay-Contacts.apk": "3a7f5e53f1c6e4eefd6a65cee29790ade951ec2520008c77757c033bb6c920af",
+  "/system/product/overlay/NXMandalay-Dialer.apk": "440a7a8bc04dfee66821cc34750ec13a4cb0852ccf9e613686e1111ac087cbf7",
+  "/system/product/overlay/NXMandalay-Files.apk": "0b2865248d4796f5d129056f2883d7c1c171e2262ce06225daf0fd37ff010164",
+  "/system/product/overlay/NXMandalay-Messaging.apk": "d2f2737851375ca615c611997b3420ae83b0329262cff61872d8d18dc76c3da1",
+  "/system/product/overlay/NXMandalay-MiRemote.apk": "bb9c5fea9f41c720ca58b33a9bc8c4c445dd858060bea74fba3047e9be732248",
+  "/system/product/overlay/NXMandalay-NXBrowser.apk": "84b91eb3ad7dd7def8c92226b54bda995ccb3d760700d642c3548c21e602bba0",
+  "/system/product/overlay/NXMandalay-NXGallery.apk": "2c3848281bc801213fa92b7a22b81e9fbd4db6d5d0ee117f3c1bf12a714f9986",
+  "/system/product/overlay/NXMandalay-NXHome.apk": "48914c74c7bdc5edc7c34e3be64f4452fd7998401060bc9e07a49eb278026927",
+  "/system/product/overlay/NXMandalay-Search.apk": "1b154e5eb103d311548ac4ddf087c935f59834489925adc14d413af90c65a92a",
+  "/system/product/overlay/NXMandalay-Settings.apk": "5b86c460c8d21626762b2f04b304bdcacfcc831ed88c8534138c8ac1133e6f22",
+  "/system/product/overlay/NXMandalay-SoundRecorder.apk": "4e869571bab83044b3bc67fc82f815d90c4be97e7a52001252531c19e9a07eeb",
+  "/system/product/overlay/NXMandalay-NXThemes.apk": "7e0651278956b135530ec8dd7f2059934320fbefc5b34134aa046126e3276d68",
+  "/system/product/overlay/NXMandalay-NXRecents.apk": "116f112606962746a4052f900f52e3d7d464e1f3ee9b920b3c6d1941dc6b86f7",
+  "/system/product/overlay/NXMandalay-Keyboard.apk": "c15a1f1826e9582db310d8341656659aed542d50b2a1a92d0dd3344c3c5aa321",
+  "/system/product/overlay/NXMandalay-Wallpapers.apk": "a717a32c617a667e51945877b335339d5422ae76c2dcab1b086ac76fcd756975",
+  "/system/product/overlay/NXMandalay-LiveWallpapers.apk": "47c26d0e09796022bb402ac9992350cd44c39f138d6371218909cfcc83c03e28",
+  "/system/product/overlay/NXMandalay-SimToolkit.apk": "c2e3b72fec05519eb8364844664405dc11907667053b345a390347c688c7a739",
+  "/system/product/overlay/NXMandalay-Gallery3D.apk": "ebeb928eb3185b7d74d8008c8df53828ee003bdf7d4b8454e864216fafab3a9b",
+  "/system/product/overlay/NXMandalay-WebViewShell.apk": "3c8ec33a7c7bc98d7d32339bdd71fe5f54db32e7b647002edef278e4c81ed57d",
+  "/system/product/overlay/NXMandalay-Camera2.apk": "8b2b8f24bad6abef026f3725f12121af91b897c0253cd00821934eb34392a613",
+  "/system/product/overlay/NXBagan-Calculator.apk": "a685d4886c06eba44bae84f6813daf39f71036a08d571819d3b7c01954a74926",
+  "/system/product/overlay/NXBagan-Calendar.apk": "34eeb7ac81d7bbaaa6ed02682f699e8c64a701e9b58c21d39e7b22ae6587df5a",
+  "/system/product/overlay/NXBagan-Camera.apk": "5f9a17f73e67422934947e7677eb89bbc9226df42fc527f015de6a6e4a984030",
+  "/system/product/overlay/NXBagan-Clock.apk": "9b2c1f91425bf4aafbb699c8262a0e90eb04841e192d51d9b63c87fb78d7128c",
+  "/system/product/overlay/NXBagan-Compass.apk": "9b38bd50c006359f178cf28047cf8f9e5dc0c129bfd4f3d094000f1ecb51ec98",
+  "/system/product/overlay/NXBagan-Contacts.apk": "14d4161e9e3152a4f67a8a984be5e925b2bd07db9fc60fa9a9ecd5d319863565",
+  "/system/product/overlay/NXBagan-Dialer.apk": "ae371da39cc7f70a63019c742dff2bbb8d0838444342235b94459bab738fac9b",
+  "/system/product/overlay/NXBagan-Files.apk": "8a99c169651b2f494864a62e14cd1b83b953868d78f3fb9efcd8c438753d1cb6",
+  "/system/product/overlay/NXBagan-Messaging.apk": "622efb49ae36678e5e122cf47930d792434f6fb78c2365ed947d94a0cf83b010",
+  "/system/product/overlay/NXBagan-MiRemote.apk": "e984dee390f7572c2b6bca14d84c1d3df482d5ee3569648e83aa230f9accd4dd",
+  "/system/product/overlay/NXBagan-NXBrowser.apk": "95cf51b42974372c8071ed48bcb38ea21b6f1c87588d074049e06b6ec13aa502",
+  "/system/product/overlay/NXBagan-NXGallery.apk": "68072fa8c45a1dd9ccb670a417d6750c93cbe247f2b4ed12a95a1bf26196fd99",
+  "/system/product/overlay/NXBagan-NXHome.apk": "481ca4fb183cc1fdf00bb34844af3e05c88243e3027511f963d7f982db5a6dbd",
+  "/system/product/overlay/NXBagan-Search.apk": "b1b113d95f9e1c779bfe9f93d96b197cd16ea3587b6d70c048c38289c19a3088",
+  "/system/product/overlay/NXBagan-Settings.apk": "3278395df45fbb9693337488de220acf499d9b355a951ab8a0a2ef6330e46349",
+  "/system/product/overlay/NXBagan-SoundRecorder.apk": "350c1344bbbb6770c12e6ccfd6f038fa43459065bf95fb51d24f90badb7a1d1f",
+  "/system/product/overlay/NXBagan-NXThemes.apk": "5fd632176716e950cf6e0c5bd9feb5fba1fe7edfdf034c75b8adb27eb80ed79a",
+  "/system/product/overlay/NXBagan-NXRecents.apk": "27b5f25dfe7b79656099776226c2e2be2aa48d4f088c63ff5d2d7469aaeaeeca",
+  "/system/product/overlay/NXBagan-Keyboard.apk": "5322137dee19c24a5d412b8a948484a6e8cde6ec6154e0775fcc444202be6b9e",
+  "/system/product/overlay/NXBagan-Wallpapers.apk": "b77036dc2b19acb6df324a8fd032a37dd5e7d50b3fae091730be430de55a79f6",
+  "/system/product/overlay/NXBagan-LiveWallpapers.apk": "23b4b2e86c1a2f7086b7bde3304e268dfb567b284de9c944337429a8a09ad3c3",
+  "/system/product/overlay/NXBagan-SimToolkit.apk": "49712434d908a87318730070bc1529e2d695d847c86ee7bfd7663e24bbe24c93",
+  "/system/product/overlay/NXBagan-Gallery3D.apk": "67ce99c61d4af772c21377c24887341fa5e101a927481ee55f3214b2613d5519",
+  "/system/product/overlay/NXBagan-WebViewShell.apk": "803c71d87cb43dca578922b54c310cb28784e24a8b3023ec5381982904a671aa",
+  "/system/product/overlay/NXBagan-Camera2.apk": "e77998a4c24581cd9ef5793a8866a42ff3f3f58d1e6312b1e6bc2e55cfcd5b81",
+  "/system/product/overlay/NXLuffy-Calculator.apk": "24c173a8d69cfb174a0104d2551534797eda5f1ff27477c85518ac4b7791f02d",
+  "/system/product/overlay/NXLuffy-Calendar.apk": "a4719747908054d88253f580773344bad402fa701ef05a5abc5f28b1d1638800",
+  "/system/product/overlay/NXLuffy-Camera.apk": "3d61c8e0223b8bdd7a3200a4d34b7ce5cd59e257fb2819e512cf36c6d6a6c555",
+  "/system/product/overlay/NXLuffy-Clock.apk": "68284a7a5f0e1d8ebc0e7c9cbf2d27deb577ceb190f64317f2aca049a7f89e34",
+  "/system/product/overlay/NXLuffy-Compass.apk": "cc1493a7f67d393c94dbad960287873bce40df624e3080aef49d358d25c75719",
+  "/system/product/overlay/NXLuffy-Contacts.apk": "05423bd5b74370dba0f60df5efa5e628550180a6a82896dab4dc4f8c41531201",
+  "/system/product/overlay/NXLuffy-Dialer.apk": "6832e52d3d8c4b133d342bd3db23691d2c5293fb24d2e7970bc0a558c77c4c75",
+  "/system/product/overlay/NXLuffy-Files.apk": "c288206d0ecc058b82dd187b4ab8e52aabf21b15b046daeaa7a1093afdab54e7",
+  "/system/product/overlay/NXLuffy-Messaging.apk": "fcf61c179eb6774def5b3a8e7be2a8dc3618f189ca6280fde08c9ba9e7463cd8",
+  "/system/product/overlay/NXLuffy-MiRemote.apk": "5aca323447c71fff458525afd616dc0cb6aae86055e623f7380cc7d0494d6339",
+  "/system/product/overlay/NXLuffy-NXBrowser.apk": "afe1f7cd5c66f1c11e839cefc08133b1aaf1feb11a42b53b69957718dd270312",
+  "/system/product/overlay/NXLuffy-NXGallery.apk": "ee57e4428c2c89d466edf0608368d0486de0020e3611c79ff30b7170ec33737e",
+  "/system/product/overlay/NXLuffy-NXHome.apk": "44fa9f33639d322d2122c4542c6daefd73675f2796cc7afc4b69fe906d9b7d31",
+  "/system/product/overlay/NXLuffy-Search.apk": "1335f4729c4737d641556e0dd95ae8c6ec73d9d0f12340792d91629068ededae",
+  "/system/product/overlay/NXLuffy-Settings.apk": "f50897eb14c26a19a4f29be3493cba177c51fc75e5180c3a977c94c3413d4155",
+  "/system/product/overlay/NXLuffy-SoundRecorder.apk": "4c66314d0af8e7ba0ff5f62fe0577526d7afe87a813bf670b1f2ec376063136c",
+  "/system/product/overlay/NXLuffy-NXThemes.apk": "b2e57684dbbf5e6c0aa7642097b4c026f513c3d5960e52f41e4228a14ac14e60",
+  "/system/product/overlay/NXLuffy-NXRecents.apk": "b6280cb194cc6e1ef64765641235bab0d211b5a66d769be176c80852f04f2cf1",
+  "/system/product/overlay/NXLuffy-Keyboard.apk": "1ff4da11a7c90542370da6bc02962ae4e67c636e438933989e4559d75565be79",
+  "/system/product/overlay/NXLuffy-Wallpapers.apk": "468ded0e02bd0857e6bce1c66508bd6f61d4a7e7a1146c8fb7a3f16bf0d9cdfc",
+  "/system/product/overlay/NXLuffy-LiveWallpapers.apk": "1fec7749b3cfe595cfe4e9ec5b3704a63acbef65b2962f2ccb55f406dcafb476",
+  "/system/product/overlay/NXLuffy-SimToolkit.apk": "bbfcc0ffa4e142fcf52016db4e01b7dbf6b60000f8ec85e810ec537d301a0ce4",
+  "/system/product/overlay/NXLuffy-Gallery3D.apk": "44fab8d2ed85388c980cbcae2d486893890c8665a7e17423840ba0e061759ac2",
+  "/system/product/overlay/NXLuffy-WebViewShell.apk": "05f19853aaa311e74078aee5506b75938e2b3e84465193fd720660e5a971a7cc",
+  "/system/product/overlay/NXLuffy-Camera2.apk": "3307c1c40ad6f326a6a7774c9fd75682553678a5e81d2747b7fad331d6452302",
+  "/system/product/overlay/NXCypher-Calculator.apk": "3a1a24e35e0cb3f064f69aac5618c4f668b779050ed8abdbf4b72d6d8b179a53",
+  "/system/product/overlay/NXCypher-Calendar.apk": "1619153a4248d751ffa076009ee6ec3ca4d15147b46d29eefcf66c928d00e8f2",
+  "/system/product/overlay/NXCypher-Camera.apk": "74aad37e168d312f61b1835cc09b454866a17959efab17c59bd1b7d343338340",
+  "/system/product/overlay/NXCypher-Clock.apk": "4afa792aeb4610bf0c8ee424c8520e5010564f45e6b55d7433f4337cd9e9d4a3",
+  "/system/product/overlay/NXCypher-Compass.apk": "a0ef3f73478a0527f24c72ccb68f5b547589f28d87d54d3c5e948b31a57c1946",
+  "/system/product/overlay/NXCypher-Contacts.apk": "f4df86f752ceda7a6d47986332cf9f19a33f070e5dc7a4bc4f90a8a4ac79f924",
+  "/system/product/overlay/NXCypher-Dialer.apk": "f27e041c57f29708a6274bed5be1b6d9f92a458c0f0f126fb523090c936a9fd4",
+  "/system/product/overlay/NXCypher-Files.apk": "409f4213eb01c9e712074b58d4f6c8c2ea9b19b030ded9ef71d7ee40ddf185e3",
+  "/system/product/overlay/NXCypher-Messaging.apk": "493b0626e1da0a0e520fcccc045dd17fb8d84497fd09539533736abc4b2ee192",
+  "/system/product/overlay/NXCypher-MiRemote.apk": "37d2a66a239886523086c2bb08ea20536d0ad1997c3c10346b3958cc1d03bd01",
+  "/system/product/overlay/NXCypher-NXBrowser.apk": "767e605e80997d19ee8ff1ce69ecbde11292d4e04ae23c241634c10257908d16",
+  "/system/product/overlay/NXCypher-NXGallery.apk": "17ebbf54cc8e7b29a87bf2e5f99960b72af396e314519a432b12524b32197d02",
+  "/system/product/overlay/NXCypher-NXHome.apk": "06b92d556be2195b195e8add317cf6d37414c877d4c0d2781dc251144aadf5dd",
+  "/system/product/overlay/NXCypher-Search.apk": "70b7c483cc3816269c83c45e4c95ed00e466825968d5fbb04a88c80011ecf6b2",
+  "/system/product/overlay/NXCypher-Settings.apk": "66d3184e96e893597551e18c2b63de5212f87509d57ee9aa004e6e76e7a2f64a",
+  "/system/product/overlay/NXCypher-SoundRecorder.apk": "03b617e57fa762890ea9bee3781232c661632e3e36ed276fa6004f3abcb69e15",
+  "/system/product/overlay/NXCypher-NXThemes.apk": "616060851ff5ac1ee3e4d20b64301690a55e61cddc4b9a0a7c5e987dc9637cfb",
+  "/system/product/overlay/NXCypher-NXRecents.apk": "3c2d6c35036eb009b4e51b20e0010789ecc9d411e94a3698538047fd2952638d",
+  "/system/product/overlay/NXCypher-Keyboard.apk": "2c3ce4208b6f8fcd86760c077f36605e998068f3a5498410aa37989ed7a19e4e",
+  "/system/product/overlay/NXCypher-Wallpapers.apk": "56b50eb756ff452138b6c13a2ba9f568132e73e5e44bf8617649543512d53c55",
+  "/system/product/overlay/NXCypher-LiveWallpapers.apk": "c7632ceced68c30a707379982f364b196458d20b9062e05798c3eee506dedb21",
+  "/system/product/overlay/NXCypher-SimToolkit.apk": "75457c29fd03c49e7cc687150df04cbf5d1729e9de42ea8bbc0e3c718c823fd9",
+  "/system/product/overlay/NXCypher-Gallery3D.apk": "891e05073ea584f74bf3a253447ee8d2c6a0c591297d6ad147818786852eca57",
+  "/system/product/overlay/NXCypher-WebViewShell.apk": "81932c2be3373ac2945c703cea9692322f7dd066692921c28d8f4988cc4d34b5",
+  "/system/product/overlay/NXCypher-Camera2.apk": "ce545d10b8612c56dbadbffdbb8b99a441ce8b3fafd509537cfb273514638c82",
+  "/system/product/overlay/NXFont-soft.apk": "3c14544e4d7b3355277d7c6da92964ab47f51f5b64b464f27e8f09f2a04eef7c",
+  "/system/product/overlay/NXFont-classic.apk": "9ae87a8bc9af8ae60f2cb45df511cbec6b39a2fd6c2d12400ca89e838064ee3d",
+  "/system/product/overlay/NXFont-script.apk": "3c75bfd38d0f922f7a7c92219bee3da9519e9c0543c3c135f16d19ae1df2d638",
+  "/system/product/overlay/NXFont-clean.apk": "b33f4c6cd0b3a4eb29f20db1f5462854440801968a3aeb41553c76eaf8a1f336",
+  "/system/product/overlay/NXFont-soft-settings.apk": "286831e2f9d09e585b122c00239b989de7711bebe0909c311c065ff1f6a18ada",
+  "/system/product/overlay/NXFont-classic-settings.apk": "8fe521db7d91477434056716849c78ee91315b168df259b5e0314375d80386c1",
+  "/system/product/overlay/NXFont-script-settings.apk": "d10f21142481a746d6e421365b0ce20607f827a4ce5bad6df2570e441bd3ca3b",
+  "/system/product/overlay/NXFont-clean-settings.apk": "3bccc166885e0e3ec7ccedf9c935e27358e723829f24771d91c683f842365a74",
+  "/system/product/media/audio/ringtones/NX_Hello.ogg": "4cfce0c216b0d98f10137952b2f669f85e89b028730bde0457b821d507c63da9",
+  "/system/product/media/audio/ringtones/NX_Bubbles.ogg": "b38a1c8dd2db7a38c9eff26db6d46fd33c1623ca8af69361af1f13945dcd2af5",
+  "/system/product/media/audio/notifications/NX_Pop.ogg": "30d0ef87a17dfdee01c8fed4775d46a9ad56d35d2bfc3a31cecc9ca66694d3b3",
+  "/system/product/media/audio/notifications/NX_Chime.ogg": "ac76a7cc33e47f15b0fd1427bdf3cb6d499e15c46d8b1ee0e2d48c939e9b58be",
+  "/system/product/media/audio/notifications/NX_Leaf.ogg": "c9bdd69e6d8751d2ee24f6e736438bdd1c22d2aafa735b68ddae0347297f4158",
+  "/system/product/media/audio/alarms/NX_Morning.ogg": "d2fa31344eb09ab7c7a6dbf2c72802409f3a8c835b4166ec441ef17dd3a9d8c1",
+  "/system/product/media/audio/ui/Lock.ogg": "6f7b34636f8142cd24a7253f6d13ecb2201d39daebd2655572e0d2aaf2f8f85c",
+  "/system/product/media/audio/ui/Unlock.ogg": "02870012cd8fbfb6343f771aaacaead14fd8ceca19467982c62291ced9713d15",
+  "/system/product/media/audio/ui/ChargingStarted.ogg": "0497995e772c152a50d7f15ccabe51dfe572d92c0c5435e9b3c7626e7df1c699",
+  "/system/product/media/audio/ui/WirelessChargingStarted.ogg": "d09bf2435cf1a4368123a492e09414dff2f2656bdd9314d2d37d72cc83d0a784",
+  "/system/product/media/audio/ui/LowBattery.ogg": "38266f6eca9859c3a21818b611f7dcd5bff7d394a7fa8bef39e83300904333cd",
+  "/system/product/media/audio/ringtones/NXP_mowmow_ring.ogg": "440ecf2e3aa6b2f09433bcb0ee9c2a119e6c64079a0369d25838d440b6dee270",
+  "/system/product/media/audio/notifications/NXP_mowmow_notify.ogg": "0fee98255de0a73cb20470cb02f4b7cd303088619342f7f581a2fb8f6ad1c4e2",
+  "/system/product/media/audio/alarms/NXP_mowmow_alarm.ogg": "7becf0d80fcfc2f096d4b6abaa25cfb31eda4c76bfdd7e1e6de6476940b2eda5",
+  "/system/product/media/audio/ui/nx/mowmow/Lock.ogg": "d040263e75ff6edf97692b71deaa8f5ad98c55750ff1397bc99fa562804f1d76",
+  "/system/product/media/audio/ui/nx/mowmow/Unlock.ogg": "372fcddc0c3d848f06eaa6d5bd8a0d82d38ea8fb118bc966d2fb1db202bda52f",
+  "/system/product/media/audio/ui/nx/mowmow/ChargingStarted.ogg": "0e7908925f8b8d85c9b47df5155fc231feaaa538c87fd907f70a911cd50946f0",
+  "/system/product/media/audio/ui/nx/mowmow/WirelessChargingStarted.ogg": "b342ff8850679a9700aeacb8415b06b21e2eb220c94f6a7325e4cf112f58ffc7",
+  "/system/product/media/audio/ui/nx/mowmow/LowBattery.ogg": "5b8a0e996e85050c0df948e079a652f9c9c3fb3c4d16127705c91de6a1281800",
+  "/system/product/media/audio/ringtones/NXP_naruto_ring.ogg": "5a5b5523320ffe98410e470c1ad5a356842e73f845bf1e36984de4145a3df88b",
+  "/system/product/media/audio/notifications/NXP_naruto_notify.ogg": "a04ccba276791ea235ee0c0af26c2fc076c120a545f1358ed9107512485dc039",
+  "/system/product/media/audio/alarms/NXP_naruto_alarm.ogg": "a1206d8fcc98ca2deb30596a92c149a00d36b1d3adcb8ab3bb5fb2c9a7b993ab",
+  "/system/product/media/audio/ui/nx/naruto/Lock.ogg": "abb0de8e70eed3f4a8be899cf9dd2497b50a5760c4323cf0baebda90e3d280f5",
+  "/system/product/media/audio/ui/nx/naruto/Unlock.ogg": "9cab8f7ce635b5c5779a0e5936005b4bc2c81e6f7c882a5971714d8e45d65335",
+  "/system/product/media/audio/ui/nx/naruto/ChargingStarted.ogg": "9b1507549004cf5c999819ffddf790700964bb5f68a126be07f4abbc07b1005f",
+  "/system/product/media/audio/ui/nx/naruto/WirelessChargingStarted.ogg": "a8dbd7a7252f350914d245b2dba3e7d20ccaa8c6c9a53f8c86c2b9c10cbbe0d2",
+  "/system/product/media/audio/ui/nx/naruto/LowBattery.ogg": "fdadb34e61b8963280ce430ee1103b7f0e3a30955e875b5142f8f6af2a8e0d65",
+  "/system/product/media/audio/ringtones/NXP_erosensi_ring.ogg": "93bd78999581dd770ad90172368ee2ccaeb11706945fa9988c0ec1ddbcc9bbbd",
+  "/system/product/media/audio/notifications/NXP_erosensi_notify.ogg": "aa2cc1985d298bae32a36df1e98ce682d45bb87517d9f032f7c56eaa52fb4b4c",
+  "/system/product/media/audio/alarms/NXP_erosensi_alarm.ogg": "6fffd7fb4e7af0891545addbef513172691a6926c9eda374ca5f53cf29507400",
+  "/system/product/media/audio/ui/nx/erosensi/Lock.ogg": "7126901f953e6b395eca9ffbc8e115db023bbd44dabc9cfe8840e092f86d144a",
+  "/system/product/media/audio/ui/nx/erosensi/Unlock.ogg": "22293669d6affcf2299f6ba00362bb1097f32d8ecdc11b0661322b51cae9532e",
+  "/system/product/media/audio/ui/nx/erosensi/ChargingStarted.ogg": "63ccda1c7a8224448028b359f81dce9239e45ffb96a2d2f18d8c5972d19f0690",
+  "/system/product/media/audio/ui/nx/erosensi/WirelessChargingStarted.ogg": "655fa6851b900aaa84ff07e3c833cb0bf4da8e718a2e4ebf1ca198a4cdefe86a",
+  "/system/product/media/audio/ui/nx/erosensi/LowBattery.ogg": "65eda480d25fa3dcd4474d0e8a2d79c892db78652a21371bf31bb7e03f19202d",
+  "/system/product/media/audio/ringtones/NXP_rouge_ring.ogg": "a782cab5e18337bcc86cc256cd6974b6c15697b34091c8838a5d5b6322aa9b49",
+  "/system/product/media/audio/notifications/NXP_rouge_notify.ogg": "cbdc2c3a1691ed768219a31bbadfa27c95e796246e4d1a67156b937cba97a1af",
+  "/system/product/media/audio/alarms/NXP_rouge_alarm.ogg": "7bdf4d542f249af96245e4348d38a422952b4609a418b99ed7fb69d12cbf5c13",
+  "/system/product/media/audio/ui/nx/rouge/Lock.ogg": "05e4498e54cbeb3b09b907ff0c0bd7dced4cd602ef08364ee11ea788ef70f174",
+  "/system/product/media/audio/ui/nx/rouge/Unlock.ogg": "e8bfb525354ed1e55543ef89b967166dc0f0b51ae867abce5422b0abc0f0a2ba",
+  "/system/product/media/audio/ui/nx/rouge/ChargingStarted.ogg": "cef2b6183fb3ad75bd377df1b42be43f39438d6bf44e6d077f98a29393410299",
+  "/system/product/media/audio/ui/nx/rouge/WirelessChargingStarted.ogg": "2d1e84dca1315404ef6ec5b130e301d642d6fe62ed615184f91cae4a33cb2fd7",
+  "/system/product/media/audio/ui/nx/rouge/LowBattery.ogg": "0a26f9d137c7ab0c28fa4507810f58adee92ff9716e4445e4bcad42c8f603424",
+  "/system/product/media/audio/ringtones/NXP_panda_ring.ogg": "29f5ac17d6a7d3ef59e61b243b7aa97d6136604f08722d5d00902f3e144940f9",
+  "/system/product/media/audio/notifications/NXP_panda_notify.ogg": "4e806ae5fa324f1c53c906129d9bcb8b4ccb9b5c7cc9ef2e254943e0dd33472d",
+  "/system/product/media/audio/alarms/NXP_panda_alarm.ogg": "caca8f370a5c2ca328ea2442bb06779154e8572e01e666594ec46d7948932d0c",
+  "/system/product/media/audio/ui/nx/panda/Lock.ogg": "0b55aaec0ffaa0a431afcbc910029bfc319a05d95a6a9c068be83a3828fb8b5e",
+  "/system/product/media/audio/ui/nx/panda/Unlock.ogg": "5c253a386abc77568769a834500c393c0bc33fcb185733c515b5bd0358c18f7b",
+  "/system/product/media/audio/ui/nx/panda/ChargingStarted.ogg": "b2a3dc6f4ee084662c837a2491eb2735e746bb6a750ce7505ea4d8d009e4b1c0",
+  "/system/product/media/audio/ui/nx/panda/WirelessChargingStarted.ogg": "096c5d8458a66beb0b6dadcf55be1a67c5d909fb7e53da61439230b3b8d405af",
+  "/system/product/media/audio/ui/nx/panda/LowBattery.ogg": "5dfb9d66ccbd792a9aa77ae4e48f06cc2f588596f08bce0044e091da343adc5d",
+  "/system/product/media/audio/ringtones/NXP_mandalay_ring.ogg": "6e18b863a9e833a0bd184bf8d923d095880950fc87ed9281fb3c36da42f7622b",
+  "/system/product/media/audio/notifications/NXP_mandalay_notify.ogg": "99662c57892a9fed3d4db184537735ac74a2911f316604ca012cc039d6900bdc",
+  "/system/product/media/audio/alarms/NXP_mandalay_alarm.ogg": "0ce266cb9ca7146fd2c8520523d0f60069fc92d32194bd0216c4109c6364ce3b",
+  "/system/product/media/audio/ui/nx/mandalay/Lock.ogg": "664af5fb801c001c55cca74bcc8fd5292bad43bd702ae5f6b8f491228fd0af13",
+  "/system/product/media/audio/ui/nx/mandalay/Unlock.ogg": "b12ea373299d12d357c4901914f3088a31d0cce48e18f482d0765e87ecdab8f7",
+  "/system/product/media/audio/ui/nx/mandalay/ChargingStarted.ogg": "5a046a2988c3fb1577d73fdf5b3e97d0d282895205ad254a70e13dd87f3c2c39",
+  "/system/product/media/audio/ui/nx/mandalay/WirelessChargingStarted.ogg": "e3cbbe8379511e10c3d24a27ec9ae83acd2e93ebe4cadc83fac1c92b1a9e1f20",
+  "/system/product/media/audio/ui/nx/mandalay/LowBattery.ogg": "101349cceb5efa8182d19b5c484f163c6cf60a2a2475603b55e6e61c0e3806b2",
+  "/system/product/media/audio/ringtones/NXP_bagan_ring.ogg": "5e9d23818c3376d0bd8f330fb202f7d00d469c37787bac274e55c98bcfc9de3e",
+  "/system/product/media/audio/notifications/NXP_bagan_notify.ogg": "2b3af25b072c3af91e49e88258c319d6a8cf698b9a02089bd39160431fb322da",
+  "/system/product/media/audio/alarms/NXP_bagan_alarm.ogg": "4b1565c61f50c88ac085af1c8e22599b9ae60fa27d0f83f648317e47e24c7f53",
+  "/system/product/media/audio/ui/nx/bagan/Lock.ogg": "fbbb972b036a6f49f3ede106f221d8f363b5eb003f5d879666f5a169aa52a318",
+  "/system/product/media/audio/ui/nx/bagan/Unlock.ogg": "f87bcb91fc749853eb43241edd21f6f95ec61f371c505feb2589f991f95b0d9e",
+  "/system/product/media/audio/ui/nx/bagan/ChargingStarted.ogg": "1314a40cdf8586629af4567d08c2ed474900c11e42ada2954e0fd0086f7c298e",
+  "/system/product/media/audio/ui/nx/bagan/WirelessChargingStarted.ogg": "cd859ea8f3307047f3636f09e8e1bd3dc89ae711916a5aa3ff876ff94f147eae",
+  "/system/product/media/audio/ui/nx/bagan/LowBattery.ogg": "1455dc2853b27ea86a739996b7cc1b47ec264260166d1e43fa925bf6b47c8963",
+  "/system/product/media/audio/ringtones/NXP_luffy_ring.ogg": "37824c4f0f1fe417e0aa94190efd553b60d433ee728f9a57ffc94e8413395c8e",
+  "/system/product/media/audio/notifications/NXP_luffy_notify.ogg": "ceed4d28a23b00ed46ffd2f0a0a1fa1e4831b13a84bf0f5c6cb3189f8741cef0",
+  "/system/product/media/audio/alarms/NXP_luffy_alarm.ogg": "5ffe5905523509c319519c092dbe1ccb6146c434c2c82afab9fc50ed460de5d4",
+  "/system/product/media/audio/ui/nx/luffy/Lock.ogg": "807912db8a2313899073d55377aa74a95c421323a055692fa4477a947bf12bd6",
+  "/system/product/media/audio/ui/nx/luffy/Unlock.ogg": "2ad710e007664c0eb610f6babe360b46c8b296e9651928c6c098df8dd4822aac",
+  "/system/product/media/audio/ui/nx/luffy/ChargingStarted.ogg": "7ac7fb9720a5fede32c12c8f71afd02c208e627f6dba40648e773c8909cc005d",
+  "/system/product/media/audio/ui/nx/luffy/WirelessChargingStarted.ogg": "825df4749eed866d9c609bfb1e96814d82a86bf29cf27752dc872ea010f8d2f0",
+  "/system/product/media/audio/ui/nx/luffy/LowBattery.ogg": "ecf3e28b858583aefd832bf8d57bbb52f4a0244e9923dcfb47c85e1774fa14ca",
+  "/system/product/media/audio/ringtones/NXP_cypher_ring.ogg": "f33745a5a0886d42fbebe870e113b01b92b18a9582ed3f4082db31eae6481682",
+  "/system/product/media/audio/notifications/NXP_cypher_notify.ogg": "155a158403db15d4108f29fe0c351007fb5aa93f874ef471a8057339965083a2",
+  "/system/product/media/audio/alarms/NXP_cypher_alarm.ogg": "350322ac45b0f14993af4d36fe306465405270d1a67d61c5b26aa05a1b1d8ac3",
+  "/system/product/media/audio/ui/nx/cypher/Lock.ogg": "efac0ba04be9cf4311b4074ec6d3b16ea0eac2c60eef8675334317127180db34",
+  "/system/product/media/audio/ui/nx/cypher/Unlock.ogg": "84ece6c0d11dac863efa89ccc8ae876e696ebccd1f5e9c7b963bb9bfdf96b260",
+  "/system/product/media/audio/ui/nx/cypher/ChargingStarted.ogg": "b5454bba8767b262ba70ab155db7356ffac7eac5e51a2098c405a99a3ae2c5d8",
+  "/system/product/media/audio/ui/nx/cypher/WirelessChargingStarted.ogg": "3ecc294de8322f1992dcbecd58d25ac9891c2a14ef0a11d8dd0dd16486c0f820",
+  "/system/product/media/audio/ui/nx/cypher/LowBattery.ogg": "e80556d196b3747b36c185b140d1beb818ae3ab84ae60e1882263fbde2c1ea9d",
+  "/system/product/media/audio/vibrations/nx/nx.ahv": "2522aa62b82d434e5f55a7bf52d6c2f6b7499b889e4dc67ea4c9782e0f84e41e",
+  "/system/product/media/audio/vibrations/nx/mowmow.ahv": "633bcf0b482038708fa2ea48d8b28730e2873ece7bec03ef6b397b32afc721db",
+  "/system/product/media/audio/vibrations/nx/naruto.ahv": "a7bcf2a893c8c36a2f1a063c5a2a2494192a602552b1004c36b99a86314368f8",
+  "/system/product/media/audio/vibrations/nx/erosensi.ahv": "14184113bbee73ced199c80c9ed897b4b1740e32342997028b5a5222c59c1cb6",
+  "/system/product/media/audio/vibrations/nx/rouge.ahv": "385c99b4ed6c88a51ad5a32653486750f1181960b748447eec24486dfa5adbe5",
+  "/system/product/media/audio/vibrations/nx/panda.ahv": "95baf1524d20fe0e35ea3435a4bcd7dad9ff25ab0c8facc2e3e2d8a7a1f9c729",
+  "/system/product/media/audio/vibrations/nx/mandalay.ahv": "674a614095e6b59a1719ff4ea2c27a6422ead764ab2ed898c4e4e02e033e56c5",
+  "/system/product/media/audio/vibrations/nx/bagan.ahv": "006a121dd66ac97521a98f7b3280da74f8810fbc08404cf6fd7e723740c36603",
+  "/system/product/media/audio/vibrations/nx/luffy.ahv": "9d1b6573148e31e46e7f4928a51294289920cb8874d065e1a4ee6c63e809fd3f",
+  "/system/product/media/audio/vibrations/nx/cypher.ahv": "af6a618435594b2f4384ae5d7489c49c2c185ab967f5e461505952a9e5747646",
+  "/system/build.prop": "a4ffbb2811445afceb20afb2879f7f0e6df237c91505a8d0314f0edfae316c7b",
+  "/system/product/etc/build.prop": "6f58207f790960323fc19385ca6ae135f38203834f304440c3b94e18ad12df74",
+  "/system/system_ext/etc/build.prop": "09e42b74b43aa064cf8d3021e95403d4499337f0e85f9e63d83c332522e45249",
+  "/system/product/apex/com.google.android.gmssystem.prodvic.apex": "fd56d1e45eb46c9a56253129242231c0d47555e568870ae39c1317ca818efa4c",
+  "/system/product/app/GoogleCalendarSyncAdapter/GoogleCalendarSyncAdapter.apk": "0b3aa6f8d4bc16645b26136dbc228f3a0fe503c01f54892f577715f61e3ef5a7",
+  "/system/product/app/GoogleContactsSyncAdapter/GoogleContactsSyncAdapter.apk": "5396a4ddf818f69a51d34a10ab23c8356add171ef2394f5bbca9e63b74594f4e",
+  "/system/product/app/PrebuiltExchange3Google/PrebuiltExchange3Google.apk": "3f65c5fb9da1e341590373497a520c18b286eb44946d0b1b6a8e588e6985acdb",
+  "/system/product/app/SpeechServicesByGoogle/SpeechServicesByGoogle.apk": "db98860a224c8f6a2439d467bfd0a9ca411b2562a759fd45a072269d309cacda",
+  "/system/product/app/talkback/talkback.apk": "d6c5a7848dab3c5a47d4ed05cbeee6536cf7e841c74a0ba5b69bf11eb83b671e",
+  "/system/product/etc/default-permissions/default-permissions-google.xml": "75aed46d9b30bdf9371bd9e713ab3ef191f90ea476b45952e31cc326e7ee1354",
+  "/system/product/etc/default-permissions/default-permissions-mtg.xml": "250a22a5b0fd63140ae3842404d3ea85b5f390962d8350c96ff4b7ce4029a4f3",
+  "/system/product/etc/init/gapps.rc": "c39439ea6fe0b6971ca360f1e7c4412248959f39044075d9f14ad1ac20cbf62d",
+  "/system/product/etc/permissions/com.google.android.dialer.support.xml": "b3b530828259e81adffbd78cd64735afe65849f78dc2bb09b62e14b8ddef3244",
+  "/system/product/etc/permissions/privapp-permissions-google-product.xml": "dd6b89032c052a53f77954aa2762cfe98ebf23af8969321d0bc5443d1b31dafc",
+  "/system/product/etc/permissions/privapp-permissions-mtg.xml": "44da0c634eb9ef97d43b5783b68c6dedd00232b03ebe66556e696c9855507d9d",
+  "/system/product/etc/security/fsverity/gms_fsverity_cert.der": "1a78f5d70b87441c7d13384179e377f4f3105be25814eef05cd95d1b736775b9",
+  "/system/product/etc/sysconfig/allowed_apex_com.google.android.gmssystem.xml": "741b47e0fbbbac2ea9ff684698ddb7963dcd2e6c929012bcc5ac46f93d219595",
+  "/system/product/etc/sysconfig/d2d_cable_migration_feature.xml": "364372d5bb87bbf22b2628b14e2b56d521fb17ce27df804713c6fbea2eb2088c",
+  "/system/product/etc/sysconfig/google-hiddenapi-package-allowlist.xml": "101de8a2abfbcd1f08712eedd5b123c72b81e9fef701f0cbf6b29ccb81c24c45",
+  "/system/product/etc/sysconfig/google.xml": "863fa3b4623dfa8b6c2a33dd69ffa32de9156900a8a73048b6b26f368b3973be",
+  "/system/product/etc/sysconfig/sysconfig-mtg.xml": "c37f9eaf1d708b3f7ccb262c1378e7c7e742bb45150087d84db4b008fe2ce318",
+  "/system/product/etc/sysconfig/wellbeing.xml": "eb737eb93ffa855638793cf898c9bb73dff81fa48fa0ecaf7707280a9f1b2753",
+  "/system/product/framework/com.google.android.dialer.support.jar": "584859f94fe2dd0c4aec65f514a990b6f4fc8290bfd7565e2fe036d761aee89e",
+  "/system/product/lib64/libjni_latinimegoogle.so": "41a39a7410dfe3e90d530aeca84cb4dfbe2c2e411ca7470cb32e93625a5f33e0",
+  "/system/product/overlay/GmsOverlay.apk": "c60c5cecdea5770b232fafe9e1a4abb12787c516bb61dded5e5e22e0051ef8e6",
+  "/system/product/overlay/GmsSettingsOverlay.apk": "81315cf74321f8974c92ad20f9d66e420936526e7df822e70dda7a211aacb3a3",
+  "/system/product/overlay/GmsSettingsProviderOverlay.apk": "d6e500d5b38be4807d63c9f57010bbadb3c015f777e04738e731316e3a983501",
+  "/system/product/priv-app/AndroidAutoStub/AndroidAutoStub.apk": "8cd34781445d122621f1ecc75eb92e71c519cb73a40585c46107543f7ca85345",
+  "/system/product/priv-app/FamilyLinkParentalControls/FamilyLinkParentalControls.apk": "0e57780e7a16aca3421c5cd7f1089e6b231f7e42f4ff0c61b84c56abeea0bb21",
+  "/system/product/priv-app/GooglePartnerSetup/GooglePartnerSetup.apk": "6ee2ea824e1c39eed76f815929a29848b66f26457a6c88398aee0fefb92c81f2",
+  "/system/product/priv-app/GoogleRestore/GoogleRestore.apk": "7abf24869a15847fdf2a5abb1e73c68a3f27242ee6c4f09c15530ca04f9108cc",
+  "/system/product/priv-app/Phonesky/Phonesky.apk": "259bdd44ebaed8a0378b9773d5b838e9cb45383ae084458b3ec44e06a88c1039",
+  "/system/product/priv-app/Velvet/Velvet.apk": "edf7bcc2c818a529d19cb8c2316fc3c82fec08cd431a1d44c21f68de1085c5d3",
+  "/system/product/priv-app/Wellbeing/Wellbeing.apk": "9bb424cf2267e7739bcafc68c3bd87746bc261b378e0b00710b3a8851e2afccd",
+  "/system/system_ext/etc/permissions/privapp-permissions-google-system_ext.xml": "e22d9050b622d139eac56b80fb551786b2a212d791225d8c248e63b108cc9982",
+  "/system/system_ext/priv-app/GoogleFeedback/GoogleFeedback.apk": "6478956cd0e39fd7ab6dc175e6a5f5c086c12dd0e51e9b8b6f0a8f576ee1da13",
+  "/system/system_ext/priv-app/GoogleServicesFramework/GoogleServicesFramework.apk": "a923583e561945309599a8117cad54de2896f4f93b333e50789dc7b3f2cc30eb"
+ },
+ "super": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out-gapps/super-nx-prefix.sparse.img",
+ "expanded_bytes": 5281177600,
+ "chunks": 315,
+ "expanded_sha256": "34190190d2a8097f7c414ed572b820ffa35c2c94ff3f5ac69365d4458bff2940",
+ "system_extent_sectors": [
+  4752208,
+  5562592
+ ],
+ "gapps": {
+  "zip": "/Users/minthanhtut/project/os/New AI Room AOSP/firmware/gapps/MindTheGapps-17.0.0-arm64-20261022_132445.zip",
+  "sha256": "a6844eeb2613541558237e467b20feb01f8b45b2ebab0109834140ea59b6ca4d",
+  "skipped": [
+   "addon.d/",
+   "product/priv-app/VelvetTitan/",
+   "system_ext/priv-app/SetupWizard/",
+   "product/overlay/GmsSetupWizardOverlay.apk"
+  ]
+ }
+}

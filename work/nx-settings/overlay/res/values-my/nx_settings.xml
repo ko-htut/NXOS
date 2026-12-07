@@ -1,4 +1,5 @@
 <resources>
     <!-- Stock: "ဖုန်းအကြောင်း" -->
     <string name="nx_about">NX1 အကြောင်း</string>
+    <string name="nx_sounds_title">Ringtone နဲ့ တုန်ခါမှု</string>
 </resources>

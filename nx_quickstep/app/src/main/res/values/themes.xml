@@ -12,8 +12,17 @@
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:windowLayoutInDisplayCutoutMode">always</item>
         <item name="android:windowAnimationStyle">@style/NxRecentsAnimation</item>
+        <!-- No 90 % white band under the NX nav bar: the page colour runs to the bottom edge. -->
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
     </style>
 
+    <!-- The NX1 hub pages (Settings, Themes, Gestures, Screen time, What's new, Lock screen). -->
+    <style name="NxPageTheme" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <!-- No 90 % white band under the NX nav bar: the page colour runs to the bottom edge. -->
+        <item name="android:enforceNavigationBarContrast">false</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+    </style>
     <style name="NxRecentsAnimation" parent="@android:style/Animation.Activity">
         <item name="android:activityOpenEnterAnimation">@android:anim/fade_in</item>
         <item name="android:activityCloseExitAnimation">@android:anim/fade_out</item>

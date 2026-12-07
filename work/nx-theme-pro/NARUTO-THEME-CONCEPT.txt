@@ -1,0 +1,107 @@
+NARUTO THEME FOR NX1
+Concept reviewed 2026-11-25 · NX Theme Pro
+
+Anime research
+
+Scope covers the 2002–2017 original Naruto and Naruto Shippuden television
+series. The official key visuals and story guides span both series. The
+illustration brings recurring subjects from the stories into two scenes.
+https://naruto-official.com/en/special/anime-gallery
+
+• Team 7, Land of Waves, Chunin Exams and the early Leaf Village give the Home
+  scene its setting. Forest tones, cloth and the exam scroll inform the palette
+  and Files icon. The mist and quieter backgrounds of the early missions inform
+  where the artwork leaves room for labels.
+  https://naruto-official.com/en/anime/naruto1
+  https://naruto-official.com/en/news/01_1282
+• Search for Tsunade, Jiraiya's training and Sasuke Retrieval inform the blue
+  chakra spiral and the Valley of the End motif.
+  https://naruto-official.com/en/news/01_1610
+• Kazekage Rescue and Akatsuki's pursuit of the Tailed Beasts inform the sand
+  tones and the small crimson cloud on Messages. The warmer return to Konoha
+  carries the rebuilding thread after Pain's attack into the Home palette.
+  https://naruto-official.com/en/anime/naruto2
+  https://naruto-official.com/en/news/01_1610
+• Kurama, the Fourth Great Ninja War, Team 7's reunion and the final duel inform
+  the amber silhouette, paired statues and twilight indigo on Lock. The late
+  episodes return to Konoha and Naruto's bonds, which connect back to Home.
+  https://naruto-official.com/en/news/01_1611
+  https://naruto-official.com/en/anime/naruto2/list/01_920
+  https://naruto-official.com/en/anime/naruto2/list/01_944
+
+Approved concept
+
+Preview image · assets/naruto-preview-v1.png (1536 × 1024)
+Palette · ember #F48A34, indigo #17243D, parchment #FFF0D6, chakra #65BFE7
+Home · parchment sky, Konoha at sunset, young Naruto, scroll-inspired clock
+Lock · deep indigo, Final Valley, Kurama and a Rasengan glow, clear clock space
+Icons · clear app silhouettes with ink outlines and small series motifs
+
+The preview is a concept image. Its wallpapers, clock widget and SystemUI layout
+are illustrated. The icon pack is the first implementation scope after approval.
+In the preview the Messages dock bubble has a simpler finish than the reference;
+the pack uses the cloud-accented Messages illustration in each app-icon location.
+
+Icon pack implementation
+
+• The complete sheet is assets/naruto-icon-sheet-v1.png. It shows the 22 app
+  designs and six fallback variants generated from work/nx-home-icons/naruto.py.
+• NX Home 0.18.6 uses those vectors in Home, dock, folders, drawer and app
+  menus. NX Themes 1.3 offers Naruto under App icons.
+• The output at outputs/naruto-icons-v1-signed/receipt.json records the candidate
+  image with NX Home's established release-signing lineage.
+  Compared with the prior local image, the input changes are NX Home, NX Themes
+  and 25 added Naruto overlays. NX Pastel remains the fresh-image default.
+• FVM Flutter tests passed (58). The scoped Flutter analysis and native release
+  build passed. All 25 Naruto overlays were checked for signing certificate,
+  target resource, exclusive category and generated artwork in the local image.
+• NX1 received the NX Home 0.18.6 and NX Themes 1.3 app updates over wireless ADB.
+  The Naruto option and its selected state were confirmed on the phone. The
+  screenshot is outputs/naruto-icons-v1-signed/nx1-naruto-option.png.
+• The running NX1 build has no Naruto system overlays. System overlay switching
+  and reboot validation are pending on the release-signed candidate image.
+
+ImageGen prompts · built-in generator
+
+Use case: ui-mockup.
+Asset type: one landscape 3:2 concept board for the Naruto theme in a custom NX1 Android ROM, for review before implementation.
+Primary request: Show three clean columns on a warm cream canvas: two equally tall front-facing NX1 screen mockups side by side and, to their right, six theme app icons in a 2-by-3 grid and four color swatches. Name the concept exactly "Naruto" in bold, warm charcoal type at the top. Small section labels only: "Home", "Lock screen", "Icons". Original fan-theme illustration and cohesive, cute NX styling with quiet, practical Android UI.
+Both NX1 displays must have an accurate very slim dark bezel and an elongated black horizontal pill cutout at the top center, about 40% of the screen width. Status time left and a tiny merged Wi-Fi/battery/cellular ring glyph right with generous clearance on the sides of the pill and from the rounded corners. One slim bottom gesture bar, no physical home buttons. Screen proportions around 20:9 portrait. Keep the two screen mockups large and sharp, and all artwork safely inside the displays.
+Left screen, Home: light UI with a pale parchment sky, richly illustrated Hidden Leaf Village at sunset in the lower half, a tucked-away small chibi young Naruto in his recognizable orange-and-blue outfit and Leaf headband near the bottom. Keep the top and center quiet so a small elegant rounded clock widget, one tidy row of four labeled apps and a four-icon dock are easy to scan. Dark ink labels. Orange and muted olive fabric accents reference the original Leaf village, ninja exam scrolls, and bonds of Team 7. A tiny horizontally paged launcher indicator above the dock. App row labels exactly "Settings", "Files", "Gallery", "Clock". No extra navigation on the mockup.
+Middle screen, Lock screen: deep twilight-indigo Valley of the End with waterfall and small paired stone statues near the lower edges. Shippuden-era Naruto in the lower third, with a soft amber Kurama silhouette behind him and a small blue Rasengan glow. Cozy and determined tone, expressive manga-inspired background painting, gentle depth. Keep the upper 40% a quiet deep indigo sky. Render one large, high-contrast Android lock clock "18:40", date "Tue, Nov 25" beneath, clear of cutout and wallpaper focal points. White indicators above, no icons grid. Same illustration craft as Home, blue dusk colors balanced with warm ember light.
+Right column, Icons: six instantly recognizable app silhouettes with small Naruto flourishes, labels "Phone", "Messages", "Camera", "Files", "Clock", "Settings". Draw them as playful objects with consistent midnight-ink outlines and round corners, no enclosing circular badge; handset with orange grip, speech bubble with tiny muted vermilion cloud accent, camera with blue chakra lens, tied exam scroll, circular clock face with small spiral marks, and gear with a leaf accent. Maintain app shapes at phone-icon sizes. Four small solid swatches of ember orange, midnight indigo, scroll parchment and chakra blue, colors roughly #F48A34 #17243D #FFF0D6 #65BFE7.
+Lighting and finish: restrained illustrated cel shading, warm-neutral presentation board, a little paper texture in artwork only; highly legible interface and elegant alignment. Avoid poster-title lettering mimicking the official logo, duplicate clocks, iOS layout, busy backgrounds under app labels, giant orange cards, decorative marketing copy, scene collages, screenshots from the anime, branding outside the named theme, and watermarks. Keep the entire board visible.
+
+Use case: precise-object-edit. The attached Naruto NX1 concept board is the exact edit target. Retain the entire landscape canvas, composition, lettering outside the phone UI, presentation colors, both phone dimensions and pill cutouts, every background detail, both Naruto figures, the Kurama scene, and the six large icon reference drawings exactly. Make only these four small local UI corrections:
+1. On the left Home screen, directly above the "Settings" text replace the star-shaped icon with a miniature of the large gray gear-and-leaf Settings reference icon from the right panel.
+2. On the left Home screen, directly above "Files" replace the folder with a miniature of the large rolled parchment Files reference icon from the right panel. Keep the Gallery and Clock icons, positions and all four labels.
+3. On both phones, replace the three separate tiny top-right status glyphs with one tiny system glyph in the exact same region: a 3/4 circular battery ring containing two small wifi arcs and a dot, with tiny cellular dots along the bottom of the ring. One graphic, same positions, dark ink on Home and white on Lock. Maintain clear space from the cutout and rounded corners. Do not change the time.
+4. Beneath the large lock clock, replace "Tue, Nov 25" with "Wed, Nov 25". Same font and position.
+Keep the title "Naruto", columns "Home", "Lock screen", "Icons", all six large app names and palette exactly. Maintain crisp readable small text. The result should otherwise look like the same board, with no added editing marks or captions.
+
+Wallpaper implementation · NX Themes 1.4.1
+
+• NX wallpapers / Naruto offers Konoha sunset for Home, Final Valley for Lock and
+  Naruto Live. The static previews use the bundled WebP artwork. Android's screen
+  picker applies only after the user selects a destination.
+• App assets are nx_themes/app/src/main/res/drawable-nodpi/nx_naruto_home.webp
+  (887 × 1774) and nx_naruto_lock.webp (1024 × 1536). Both were generated from the
+  approved reference with the built-in ImageGen tool.
+• NarutoLiveWallpaper renders Konoha with moving leaves and embers. The bitmap is
+  cached, the redraw cadence drops after six seconds and stops when hidden.
+• NX Themes 1.4.1 was installed on NX1 via wireless ADB. The live service was
+  registered and Android reported Naruto Live active for Home and Lock (flags 3)
+  after the phone's user selected it. Package update retained the wallpaper ID.
+  The Home screenshot is outputs/naruto-wallpapers-v1/nx1-naruto-live-home.png.
+• An Android 36.1 emulator caught a cold-start window-insets error. Setting the
+  system bar appearance after installing the view fixed it. The emulator then
+  verified both static previews, distinct Home and Lock wallpaper IDs after
+  applying both, and the Android chooser binding to the live preview service.
+
+Wallpaper ImageGen prompts · built-in generator
+
+Home
+Use case: precise-object-edit. Input is the approved Naruto NX1 concept board. Redraw and extend the wallpaper art visible inside the left Home-screen phone into one independent full-bleed portrait wallpaper. Output a single illustration only. Exact subject and palette from that left drawing: young Naruto Uzumaki in his original bright orange and blue jacket with Leaf headband and whisker marks, contentedly leaning on a timber and sandstone walkway at Konoha sunset. Dense warm tile rooftops, distant Hokage faces in a rocky ridge, olive Leaf cloth, late orange sun and pale scroll-paper sky. Original hand-painted anime fan artwork with confident ink outlines, textured architecture and clean cel shading. Layout suited to a 9:20 Android cutout display: keep meaningful content within the middle 65 percent of the width, put Naruto small in the lower third around x=37%, y=75%, soft Konoha architecture from y=52% down, the top 48% a calm light parchment sky with just two wispy distant clouds behind icons and clock, no flags crossing the top; keep the lower edge clear enough for a dock. Full-height portrait, no frames, no phone hardware, no black cutout, no UI, no clock or time, no app icons, no words, no watermark. Single scene from edge to edge, high resolution. Do not include material from the center or right panels of the reference.
+
+Lock
+Use case: precise-object-edit. Input is the approved Naruto NX1 concept board. Redraw and extend the anime wallpaper art inside only the middle Lock screen into one independent full-bleed portrait Android wallpaper. Shippuden Naruto Uzumaki in orange-black jacket and Leaf forehead protector, blond spikes and whisker marks, standing in the lower third, looking into the distance cradling a luminous blue Rasengan. Amber spirit outline of Kurama behind him, Valley of the End waterfall and paired stone statues set into twilight silhouettes. Keep the palette deep indigo with warm amber and concentrated pale chakra blue. Carefully balance detail with subdued negative space: upper 42% mostly clean rich midnight-blue sky for a white lock clock, Kurama visible behind Naruto near the center, statues and waterfall lower behind him, no bright elements above 42% of image height. Keep Naruto and the main composition within the central 65% of width for a 9:20 crop on a centered-cutout phone. Premium painterly anime fan art with dark clean contour, calm dusk, blue river under soft amber reflection, based on the approved scene. Artwork only, no phone body, no cutout, no UI, no clock, no text or watermarks, no decorative border, no collage. Single full portrait image. Do not include material from left or right panels.

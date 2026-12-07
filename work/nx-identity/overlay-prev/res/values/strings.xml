@@ -1,0 +1,17 @@
+<resources>
+    <string name="app_name" translatable="false">NX OS identity</string>
+    <!-- NX squircle, the same soft rounded square as the NX mascot. Stock: 8/100 corner rounded square. -->
+    <string name="nx_icon_mask" translatable="false">M50,0 C10,0 0,10 0,50 C0,90 10,100 50,100 C90,100 100,90 100,50 C100,10 90,0 50,0 Z</string>
+    <!-- C6: NX Browser holds the BROWSER role by default (also after a factory reset). -->
+    <string name="nx_default_browser" translatable="false">dev.nx1.browser</string>
+    <!-- NX core apps: NX Messages holds the SMS role by default (a new phone or a factory reset; an existing choice
+         stays). The dialer config stays the stock Dialer on purpose: Telecom makes config_defaultDialer the "system
+         dialer" (that package + com.android.incallui.InCallServiceImpl), its fallback in-call screen for emergency
+         calls and when the chosen phone app fails. Pointing it at NX Phone left that fallback without a component
+         (1.6); NX Phone becomes the default phone app from its "Make default" card instead. -->
+    <string name="nx_default_sms" translatable="false">dev.nx1.messages</string>
+    <!-- P3: the NX charging clock is the default screensaver, shown while charging (no hardware AOD).
+         Keep it when a full battery briefly stops charging. -->
+    <string name="nx_dream_component" translatable="false">dev.nx1.quickstep/dev.nx1.quickstep.NxClockDream</string>
+    <bool name="nx_true">true</bool>
+</resources>

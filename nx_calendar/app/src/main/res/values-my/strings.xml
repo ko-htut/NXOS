@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">ပြက္ခဒိန်</string>
+    <string name="calendar_name">NX</string>
+    <string name="today">ဒီနေ့</string>
+    <string name="previous_month">ပြီးခဲ့တဲ့လ</string>
+    <string name="next_month">နောက်လ</string>
+    <string name="new_event">event အသစ်</string>
+    <string name="edit_event">event ပြင်မယ်</string>
+    <string name="save">သိမ်းမယ်</string>
+    <string name="cancel">မလုပ်တော့ပါ</string>
+    <string name="no_events">event မရှိပါ။ + ကို နှိပ်ပြီး ထည့်ပါ။</string>
+    <string name="no_title">(ခေါင်းစဉ် မရှိ)</string>
+    <string name="all_day">တစ်နေကုန်</string>
+    <string name="title_hint">ခေါင်းစဉ်</string>
+    <string name="location_hint">နေရာ ထည့်မယ်</string>
+    <string name="notes_hint">မှတ်စု ထည့်မယ်</string>
+    <string name="starts">စ</string>
+    <string name="ends">ဆုံး</string>
+    <string name="repeat">ထပ်ခါ</string>
+    <string name="repeat_none">မထပ်</string>
+    <string name="repeat_daily">နေ့တိုင်း</string>
+    <string name="repeat_weekly">အပတ်တိုင်း</string>
+    <string name="repeat_monthly">လတိုင်း</string>
+    <string name="repeat_yearly">နှစ်တိုင်း</string>
+    <string name="reminder">သတိပေးချက်</string>
+    <string name="reminder_none">မထား</string>
+    <string name="reminder_at_time">အချိန်ကျ</string>
+    <string name="minutes_before">%1$d မိနစ် အလို</string>
+    <string name="hours_before">%1$d နာရီ အလို</string>
+    <plurals name="days_before">
+        <item quantity="other">%1$d ရက် အလို</item>
+    </plurals>
+    <string name="calendar">ပြက္ခဒိန်</string>
+    <string name="delete_event">event ဖျက်မယ်</string>
+    <string name="delete_event_q">ဒီ event ကို ဖျက်မလား?</string>
+    <string name="delete_event_body">ပြက္ခဒိန်ထဲက ဖယ်ပါမယ်။</string>
+    <string name="delete_event_body_repeat">ထပ်ခါ အားလုံးကို ဖယ်ပါမယ်။</string>
+    <string name="delete">ဖျက်မယ်</string>
+    <string name="save_failed">event ကို သိမ်းလို့ မရပါ</string>
+    <string name="no_calendar">သိမ်းစရာ ပြက္ခဒိန် မရှိပါ</string>
+    <string name="access_title">ပြက္ခဒိန်ကို ဖွင့်ခွင့် ပေးပါ</string>
+    <string name="access_body">NX Calendar က ဖုန်းရဲ့ ပြက္ခဒိန်ထဲမှာ event တွေကို ပြပြီး သိမ်းပါတယ်။</string>
+    <string name="access_button">ခွင့်ပြုမယ်</string>
+    <string name="channel_reminders">event သတိပေးချက်</string>
+</resources>

@@ -43,6 +43,18 @@ object LockClocks {
         else -> floatArrayOf(500f, 110f, 100f, 0f)
     }
 
+    fun label(c: Context, style: String) = c.getString(when (style) {
+        ROUND -> R.string.clock_round
+        CHUBBY -> R.string.clock_chubby
+        DASH -> R.string.clock_dash
+        LIGHT -> R.string.clock_light
+        ELEGANT -> R.string.clock_elegant
+        ROYAL -> R.string.clock_royal
+        CALM -> R.string.clock_calm
+        TECH -> R.string.clock_tech
+        else -> R.string.sound_keep
+    })
+
     /** The clock a built-in pack uses (packs the user makes keep the current clock unless they pick one). */
     fun forPack(id: String) = when (id) {
         "mowmow", "panda", "luffy" -> CHUBBY

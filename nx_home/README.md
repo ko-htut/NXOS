@@ -19,8 +19,10 @@ A compact offline launcher for the BLUEFOX NX1, built with Flutter through FVM.
   Home content scrolls.
 - Swipe sideways between three workspace pages. Shortcuts sit above the dock
   and can use three or four columns.
-- Swipe up from the dock to open the searchable app drawer. Three configurable
-  dock slots and the All apps button stay in place as the pages change.
+- Swipe up from the dock (or past the end of a Home page) to open the searchable
+  app drawer. The drawer follows the finger and settles with the release velocity;
+  pull its handle or the top of the list down to close it the same way. Three
+  configurable dock slots and the All apps button stay in place as the pages change.
 - Hold and drag a Home shortcut or the handle on an Android widget to move it.
   Hold the NX clock, Wi-Fi, or battery card itself to drag that card.
   Pause at either side to turn to another page, then release on that page.
@@ -70,7 +72,8 @@ access but no Internet, contacts, media, or broad package-list permission. Layou
 preferences stay in the app's private storage.
 
 Icons are drawn locally in Flutter; Android sends app identity and labels without
-rasterising every installed app icon. Package identity controls the icon style,
+rasterising every installed app icon. (Since 0.19.4 Flutter caches each drawn icon as
+a bitmap at its on-screen size; see Drawer motion and rendering.) Package identity controls the icon style,
 so renaming or translating an app label does not change its design. The adaptive
 Android launcher icon uses the matching NX sprout character.
 
@@ -99,6 +102,47 @@ Version 0.3.0 was previously installed on the NX1. Live checks confirmed the new
 cards, Clock and Wi-Fi settings launching, all 11 custom app icons, existing
 favourites surviving a cold process launch, and gesture navigation remaining
 enabled. Phone screenshots are saved in `outputs/` at the workspace root.
+
+## Drawer motion and rendering (0.19.4)
+
+Measured on the NX1 (MT6768, Mali-G52 MC2, 540 x 1168 at 60 Hz) with `tool/drawer_bench.sh`
+(4 open/close cycles; frame gaps from HWUI framestats, since NX Home draws into a TextureView):
+
+| Build | Flutter raster thread CPU | Missed vsyncs while moving |
+|---|---|---|
+| 0.19.3 (Skia, TweenAnimationBuilder + Opacity/scale) | 1944 ms | 69 in 8 motions (about 8 of 15 frames per motion) |
+| Impeller on | 1715 ms | 40 in 8 |
+| + snapshot motion | 605 ms | 16 in 6 |
+| + icon bitmaps | 326 ms | 6 in 6 |
+| 0.19.4 (Home snapshot kept under the drawer, drawer slides live) | 630 ms | 1–5 in 6 |
+
+What each step fixed:
+
+- **Impeller** (`EnableImpeller` = true in the manifest). The Skia opt-out is deprecated in Flutter 3.41.
+- **Drawer motion** (`_drawerMotion`, `_settleDrawer` in `lib/main.dart`). An AnimationController follows the
+  finger. On release, a critically damped spring takes over with the release velocity, started one frame in so the
+  hand-off has no still frame. The drawer slides up as one retained layer (RepaintBoundary + translate).
+  Home fades and settles back as one snapshot image (`SnapshotWidget`, `_HomeMotionPainter`). Opacity is the image
+  paint's alpha, so a frame has no offscreen layer.
+- **Home snapshot is kept while the drawer covers Home.** After Home was hidden, its blurred label shadows and the
+  paper-note clock take about 30 ms to render again on this GPU. Re-rendering Home at the start of a close was
+  the last big stall. A key of what Home shows (`_homeKeyOf`) retakes the snapshot, unseen, when Home changes
+  behind the drawer, for example on a clock minute or after Add to Home.
+- **Icon bitmaps** (`NxIconPainter` with `pixelRatio`). Each icon's vector art is rendered once to a bitmap at its
+  on-screen pixel size. Impeller would otherwise tessellate dozens of stroked paths per icon on every frame.
+- **Keyboard:** the Scaffold no longer resizes for the keyboard. The app list pads itself instead, so the All apps
+  search keyboard neither throws away Home's snapshot nor relays out Home on every keyboard frame.
+
+Tried and dropped:
+
+- SurfaceView render mode: no fewer hitches, and a risk of a blank Home while the surface is recreated after an
+  app.
+- `DisableMergedPlatformUIThread`: Flutter 3.41 refuses it at start, and NX Home crashes.
+- Flipping the status bar icons only at rest: it was not the cause of the remaining hitches.
+
+The remaining odd frame is in the TextureView hand-off (Flutter frames themselves stay under 10 ms while moving).
+To see per-frame build and raster times in a release build, register `SchedulerBinding.instance.addTimingsCallback`
+and `debugPrint` the `FrameTiming`s temporarily.
 
 ## NX1 camera island
 

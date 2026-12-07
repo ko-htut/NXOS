@@ -62,7 +62,7 @@ class NxScreenTimeActivity : NxPage() {
         list.addView(LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL; setPadding(dp(20), dp(20), dp(20), dp(18))
             background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
-                intArrayOf(Color.parseColor("#E9F5EE"), Color.parseColor("#DCEFE4"))).apply { cornerRadius = dp(28).toFloat() }
+                intArrayOf(pal.heroTop, pal.mintPaper)).apply { cornerRadius = dp(28).toFloat() }
             addView(text(getString(R.string.screen_time_today), 14f, muted))
             addView(text(duration(today.total), 36f, ink, true).apply { setPadding(0, dp(2), 0, dp(2)) })
             if (average != null && average > 0) {
@@ -106,7 +106,7 @@ class NxScreenTimeActivity : NxPage() {
 
     private fun stat(value: String, label: String) = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL; setPadding(dp(14), dp(10), dp(14), dp(10))
-        background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = dp(18).toFloat() }
+        background = GradientDrawable().apply { setColor(pal.surface); cornerRadius = dp(18).toFloat() }
         addView(text(value, 20f, ink, true))
         addView(text(label, 12f, muted))
     }

@@ -46,7 +46,7 @@
             android:value="2" />
         <meta-data
             android:name="io.flutter.embedding.android.EnableImpeller"
-            android:value="false" />
+            android:value="true" />
         <!-- Notification dots: only enabled after the user grants Notification access. -->
         <service
             android:name=".NxNotificationListener"

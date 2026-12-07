@@ -1,7 +1,9 @@
 import 'nx_icon_anchor.dart';
 import 'dart:async';
 import 'dart:convert';
+import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
+import 'package:flutter/physics.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -162,7 +164,7 @@ class LauncherScreen extends StatefulWidget {
 }
 
 class _LauncherScreenState extends State<LauncherScreen>
-    with SingleTickerProviderStateMixin {
+    with TickerProviderStateMixin {
   final _search = TextEditingController();
   final _searchFocus = FocusNode();
   final _pages = PageController();
@@ -190,7 +192,25 @@ class _LauncherScreenState extends State<LauncherScreen>
   Offset? _dragPosition;
   double _dragDistance = 0;
   double _upwardOverscroll = 0;
-  double _dockDrag = 0;
+
+  /// NX drawer motion (0.19.4): 0 = Home, 1 = All apps. A swipe moves it with the finger and a spring
+  /// settles it with the release velocity. The drawer slides as one retained layer (its icons are cached
+  /// bitmaps, see NxIconPainter). Home fades and settles back as one snapshot image ([_HomeMotionPainter]):
+  /// drawn live, its blurred label shadows and clock would be rendered again on every frame.
+  late final AnimationController _drawerAnim = AnimationController(vsync: this)
+    ..addListener(_syncDrawerMotion);
+  final _homeSnapshot = SnapshotController();
+  late final _homeMotionPainter = _HomeMotionPainter(_drawerAnim);
+
+  /// What Home showed when [_homeSnapshot] was taken, and what it shows now ([_homeKeyOf]).
+  Object? _homeSnapshotKey;
+  Object? _homeKey;
+
+  /// Paints Home once, unseen under the open drawer, so a stale snapshot is retaken before it is needed.
+  bool _homeRefresh = false;
+  final _barOverDrawer = ValueNotifier<bool>(false);
+  bool _drawerTracking = false;
+  double _drawerHeight = 600;
   bool _refreshing = false;
   String? _error;
   late final AnimationController _wakeReveal;
@@ -236,6 +256,10 @@ class _LauncherScreenState extends State<LauncherScreen>
     _searchFocus.dispose();
     _pages.dispose();
     _wakeReveal.dispose();
+    _homeMotionPainter.dispose();
+    _drawerAnim.dispose();
+    _homeSnapshot.dispose();
+    _barOverDrawer.dispose();
     widget.platform.setEventHandler(null);
     super.dispose();
   }
@@ -495,6 +519,9 @@ class _LauncherScreenState extends State<LauncherScreen>
   /// screen scroll.
   void _reflowOverflow() {
     if (!mounted || _drag != null || _savingLayout || _loading) return;
+    // The keyboard (app search) shrinks the screen for a moment; that is not a
+    // reason to move icons (it moved 8 icons off the first screen once).
+    if (MediaQuery.viewInsetsOf(context).bottom > 0) return;
     final pages = _copyPages();
     final moved = <String>[];
     for (var page = 0; page < pages.length; page++) {
@@ -626,14 +653,153 @@ class _LauncherScreenState extends State<LauncherScreen>
     }
   }
 
-  void _home({bool firstPage = false}) {
+  /// [velocity]: see [_settleDrawer].
+  void _home({bool firstPage = false, double velocity = 0}) {
     _endDrag();
     FocusManager.instance.primaryFocus?.unfocus();
     _search.clear();
     Navigator.of(context).popUntil((route) => route.isFirst);
     if (!mounted) return;
-    setState(() => _drawer = false);
+    _settleDrawer(false, velocity: velocity);
     if (firstPage && _pages.hasClients) _pages.jumpToPage(0);
+  }
+
+  // Critically damped: no bounce, and the release velocity carries straight into the settle.
+  static final _drawerSpring = SpringDescription.withDampingRatio(
+    mass: 1,
+    stiffness: 600,
+  );
+
+  /// Moves the drawer to Home (false) or All apps (true). [velocity] is in drawer heights per second,
+  /// positive towards All apps. State that only matters once it has stopped is rebuilt then, so the
+  /// motion never starts with a full rebuild of Home and the drawer.
+  void _settleDrawer(bool open, {double velocity = 0}) {
+    _drawerTracking = false;
+    _drawer = open;
+    final target = open ? 1.0 : 0.0;
+    final from = _drawerAnim.value;
+    if (from == target) {
+      _drawerAnim.stop();
+      _syncDrawerMotion();
+      setState(() {});
+      return;
+    }
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _drawerAnim.value = target;
+      setState(() {});
+      return;
+    }
+    // A velocity above distance * omega would overshoot and then bounce back off the clamp.
+    final omega = 24.5; // sqrt(stiffness / mass)
+    final cap = (target - from).abs() * omega;
+    final v = velocity.clamp(-cap, cap);
+    final simulation = SpringSimulation(
+      _drawerSpring,
+      from,
+      target,
+      v,
+      // Stop exactly on Home or All apps, so the covered view goes offstage.
+      snapToEnd: true,
+      tolerance: const Tolerance(distance: 0.002, velocity: 0.05),
+    );
+    // The ticker's first frame is at elapsed 0, which repeats the position the finger left: start one
+    // frame in, so a fling carries on without a still frame at release.
+    final ahead = _AheadSimulation(simulation, 1 / 60);
+    (open ? _drawerAnim.animateWith(ahead) : _drawerAnim.animateBackWith(ahead))
+        .whenCompleteOrCancel(() {
+          if (!mounted || _drawerTracking || _drawerAnim.isAnimating) return;
+          _syncDrawerMotion();
+          setState(() {});
+        });
+  }
+
+  /// A finger takes the drawer (from Home, the dock, the drawer handle or the top of the app list).
+  bool _drawerDragStart() {
+    if (_drag != null || _loading || _error != null) return false;
+    _drawerAnim.stop();
+    _drawerTracking = true;
+    _syncDrawerMotion();
+    return true;
+  }
+
+  /// [dy] is the finger's movement in logical pixels, positive downwards.
+  void _drawerDragUpdate(double dy) {
+    if (!_drawerTracking) return;
+    _drawerAnim.value = (_drawerAnim.value - dy / _drawerHeight).clamp(
+      0.0,
+      1.0,
+    );
+  }
+
+  /// [velocityY] is the release velocity in logical pixels per second, positive downwards.
+  void _drawerDragEnd(double velocityY) {
+    if (!_drawerTracking) return;
+    final v = -velocityY / _drawerHeight;
+    // A fling decides by its direction; a slow release by how far the drawer came from where it started
+    // (_drawer still holds that state while the finger moves it).
+    final t = _drawerAnim.value;
+    final open = velocityY.abs() > 350 ? v > 0 : (_drawer ? t > 0.8 : t > 0.2);
+    if (open) {
+      if (!_drawer) _search.clear();
+      _settleDrawer(true, velocity: v);
+    } else {
+      // Closing resets the drawer the way Back does.
+      _home(velocity: v);
+    }
+  }
+
+  void _syncDrawerMotion() {
+    final t = _drawerAnim.value;
+    final moving = (_drawerTracking || _drawerAnim.isAnimating) && t > 0;
+    // Home's snapshot is kept while All apps covers it, so closing starts without rendering Home again:
+    // after Home was hidden, its blurred label shadows take ~30 ms to redraw on the NX1 (Impeller, Mali-G52).
+    final keep = !_drawerDragOut && (moving || t >= 1);
+    if (keep && !_homeSnapshot.allowSnapshotting) _homeSnapshotKey = _homeKey;
+    _homeSnapshot.allowSnapshotting = keep;
+    // Dark status bar icons once the light drawer is under them.
+    _barOverDrawer.value = !_drawerDragOut && t > 0.9;
+  }
+
+  /// What Home shows, so a snapshot kept under All apps is retaken when Home changes behind it.
+  Object _homeKeyOf(BuildContext context) {
+    final now = widget.now();
+    return Object.hashAll([
+      _page,
+      _prefs,
+      _apps,
+      _badges,
+      _status,
+      _placedWidgets,
+      _widgetsBusy,
+      _widgetsFailed,
+      _savingLayout,
+      _drag,
+      _hoverCell,
+      _groupTarget,
+      _edge,
+      _s,
+      nxIconPack.value,
+      nxPackIcons.value,
+      now.hour,
+      now.minute,
+      MediaQuery.sizeOf(context),
+      MediaQuery.textScalerOf(context),
+    ]);
+  }
+
+  void _checkHomeSnapshot(BuildContext context) {
+    final key = _homeKeyOf(context);
+    _homeKey = key;
+    if (!_homeSnapshot.allowSnapshotting || key == _homeSnapshotKey) return;
+    _homeSnapshotKey = key;
+    _homeSnapshot.clear();
+    if (_drawerAnim.value >= 1 && !_homeRefresh) {
+      _homeRefresh = true;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (!mounted) return;
+        setState(() => _homeRefresh = false);
+      });
+    }
   }
 
   double get _tileHeight =>
@@ -694,7 +860,8 @@ class _LauncherScreenState extends State<LauncherScreen>
   void _allApps({bool focusSearch = false}) {
     if (_drawer || _drag != null) return;
     _search.clear();
-    setState(() => _drawer = true);
+    // A small start velocity, so a tap opens with the same quick lift as a swipe.
+    _settleDrawer(true, velocity: 3);
     // The drawer stays mounted (pre-built), so autofocus no longer fires: focus the search field directly.
     if (focusSearch) _searchFocus.requestFocus();
   }
@@ -852,6 +1019,11 @@ class _LauncherScreenState extends State<LauncherScreen>
     _edgeTimer?.cancel();
     _edgeTimer = null;
     if (!mounted || _drag == null) return;
+    if (_drawerDragOut) {
+      // The drawer already faded away while the icon was dragged: it closes without motion.
+      _drawerAnim.stop();
+      _drawerAnim.value = 0;
+    }
     setState(() {
       if (_drawerDragOut) {
         _drawer = false;
@@ -1128,19 +1300,29 @@ class _LauncherScreenState extends State<LauncherScreen>
 
   bool _homeScroll(ScrollNotification notification) {
     if (_drag != null) return false;
-    // Swiping up past the end of a home screen always opens All apps, even
-    // when that screen's cards and widgets make it scroll.
+    // Swiping up past the end of a home screen pulls All apps up with the
+    // finger, even when that screen's cards and widgets make it scroll.
     if (notification.metrics.axis != Axis.vertical) return false;
     if (notification is ScrollStartNotification) _upwardOverscroll = 0;
     if (notification is OverscrollNotification &&
         notification.dragDetails != null) {
-      _upwardOverscroll += notification.overscroll;
+      if (_drawerTracking) {
+        _drawerDragUpdate(-notification.overscroll);
+      } else if (!_drawer) {
+        _upwardOverscroll += notification.overscroll;
+        // A little slop, so a page that ends exactly at the edge does not twitch the drawer.
+        if (_upwardOverscroll > 8 && _drawerDragStart()) {
+          _drawerDragUpdate(-(_upwardOverscroll - 8));
+        }
+      }
     }
-    if (notification is ScrollEndNotification && _upwardOverscroll > 56) {
+    if (notification is ScrollEndNotification) {
       _upwardOverscroll = 0;
-      scheduleMicrotask(() {
-        if (mounted) _allApps();
-      });
+      if (_drawerTracking) {
+        _drawerDragEnd(
+          notification.dragDetails?.velocity.pixelsPerSecond.dy ?? 0,
+        );
+      }
     }
     return false;
   }
@@ -1169,8 +1351,8 @@ class _LauncherScreenState extends State<LauncherScreen>
     ],
   );
 
-  SystemUiOverlayStyle get _barStyle {
-    final lightSurface = _drawer || _loading || _error != null;
+  SystemUiOverlayStyle _barStyle(bool overDrawer) {
+    final lightSurface = overDrawer || _loading || _error != null;
     final style = lightSurface || _status.darkWallpaperText
         ? SystemUiOverlayStyle.dark
         : SystemUiOverlayStyle.light;
@@ -1185,6 +1367,7 @@ class _LauncherScreenState extends State<LauncherScreen>
   @override
   Widget build(BuildContext context) {
     _scheduleIconReport(context);
+    _checkHomeSnapshot(context);
     return PopScope(
       canPop: false,
       onPopInvokedWithResult: (didPop, result) {
@@ -1195,9 +1378,18 @@ class _LauncherScreenState extends State<LauncherScreen>
           _showPage(0);
         }
       },
-      child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: _barStyle,
+      child: ValueListenableBuilder<bool>(
+        valueListenable: _barOverDrawer,
+        builder: (context, overDrawer, child) =>
+            AnnotatedRegion<SystemUiOverlayStyle>(
+              value: _barStyle(overDrawer),
+              child: child!,
+            ),
         child: Scaffold(
+          // The keyboard (All apps search) must not resize Home and the drawer: a resize would throw away
+          // Home's kept snapshot and relayout Home on every frame of the keyboard animation. The app list
+          // pads itself for the keyboard instead.
+          resizeToAvoidBottomInset: false,
           backgroundColor: _loading || _error != null
               ? _bg
               : Colors.transparent,
@@ -1236,50 +1428,63 @@ class _LauncherScreenState extends State<LauncherScreen>
   }
 
   /// NX drawer motion. The drawer is pre-built and kept mounted offstage while closed, so opening it starts
-  /// on its first frame instead of stalling to build the grid; both views are built once per state change
-  /// and reused on every animation frame.
+  /// on its first frame instead of stalling to build the grid. Both views are built once per state change;
+  /// a motion frame only moves the drawer's retained layer and redraws Home's snapshot.
   Widget _drawerMotion(Widget home, Widget drawer) {
-    return TweenAnimationBuilder<double>(
-      tween: Tween(end: _drawer ? 1 : 0),
-      duration: MediaQuery.disableAnimationsOf(context)
-          ? Duration.zero
-          : const Duration(milliseconds: 240),
-      curve: const Cubic(0.2, 0, 0, 1),
-      builder: (context, t, _) => Stack(
-        fit: StackFit.expand,
-        children: [
-          Offstage(
-            offstage: t >= 1 && !_drawerDragOut,
-            child: IgnorePointer(
-              ignoring: _drawer && !_drawerDragOut,
-              child: Opacity(
-                opacity: (1 - t * 0.9).clamp(0.0, 1.0),
-                child: Transform.scale(scale: 1 - 0.04 * t, child: home),
-              ),
-            ),
-          ),
-          Offstage(
-            offstage: t <= 0,
-            child: TickerMode(
-              enabled: t > 0,
-              child: IgnorePointer(
-                ignoring: _drawerDragOut || !_drawer,
-                child: AnimatedOpacity(
-                  opacity: _drawerDragOut ? 0 : 1,
-                  duration: const Duration(milliseconds: 150),
-                  child: Opacity(
-                    opacity: t.clamp(0.0, 1.0),
-                    child: Transform.translate(
-                      offset: Offset(0, (1 - t) * 48),
-                      child: drawer,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        _drawerHeight = constraints.maxHeight.isFinite
+            ? constraints.maxHeight.clamp(200.0, double.infinity)
+            : 600;
+        return AnimatedBuilder(
+          animation: _drawerAnim,
+          builder: (context, _) {
+            final t = _drawerAnim.value.clamp(0.0, 1.0);
+            final covered = t >= 1 && !_drawerDragOut;
+            return Stack(
+              fit: StackFit.expand,
+              children: [
+                Offstage(
+                  offstage: covered && !_homeRefresh,
+                  child: ExcludeSemantics(
+                    excluding: covered,
+                    child: IgnorePointer(
+                      ignoring: _drawer && !_drawerDragOut,
+                      child: SnapshotWidget(
+                        controller: _homeSnapshot,
+                        // Home widgets are platform views: with one on screen Home moves live instead.
+                        mode: SnapshotMode.permissive,
+                        autoresize: true,
+                        painter: _homeMotionPainter,
+                        child: home,
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ),
-          ),
-        ],
-      ),
+                Offstage(
+                  offstage: t <= 0,
+                  child: TickerMode(
+                    enabled: t > 0,
+                    child: IgnorePointer(
+                      ignoring: _drawerDragOut || !_drawer,
+                      child: AnimatedOpacity(
+                        opacity: _drawerDragOut ? 0 : 1,
+                        duration: const Duration(milliseconds: 150),
+                        // Slides up from the bottom edge as one sheet; the boundary keeps its layer, so a
+                        // frame only moves it.
+                        child: Transform.translate(
+                          offset: Offset(0, (1 - t) * _drawerHeight),
+                          child: RepaintBoundary(child: drawer),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            );
+          },
+        );
+      },
     );
   }
 
@@ -1413,12 +1618,15 @@ class _LauncherScreenState extends State<LauncherScreen>
         GestureDetector(
           key: const ValueKey('home-dock-gestures'),
           behavior: HitTestBehavior.opaque,
-          onVerticalDragStart: (_) => _dockDrag = 0,
-          onVerticalDragUpdate: (details) =>
-              _dockDrag += details.primaryDelta ?? 0,
-          onVerticalDragEnd: (_) {
-            if (_dockDrag < -36) _allApps();
+          // All apps follows the finger up from the dock and settles with the release velocity.
+          onVerticalDragStart: (_) {
+            if (!_drawer) _drawerDragStart();
           },
+          onVerticalDragUpdate: (details) =>
+              _drawerDragUpdate(details.primaryDelta ?? 0),
+          onVerticalDragEnd: (details) =>
+              _drawerDragEnd(details.primaryVelocity ?? 0),
+          onVerticalDragCancel: () => _drawerDragEnd(0),
           child: Column(children: [_pageIndicators(), _dock()]),
         ),
       ],
@@ -1502,11 +1710,15 @@ class _LauncherScreenState extends State<LauncherScreen>
                 .toInt();
             final rows = used + virtual;
             _blockRows[page] = (virtual, rows);
-            _fitRows[page] = fit.clamp(0, maxGridRows).toInt();
-            if (cards.isEmpty && !_placedWidgets.any((w) => w.page == page)) {
-              _screenRows = fit.clamp(1, maxGridRows).toInt();
+            // Measure only at full height: with the keyboard up the viewport is
+            // short, and icons that fit would look like overflow.
+            if (MediaQuery.viewInsetsOf(context).bottom == 0) {
+              _fitRows[page] = fit.clamp(0, maxGridRows).toInt();
+              if (cards.isEmpty && !_placedWidgets.any((w) => w.page == page)) {
+                _screenRows = fit.clamp(1, maxGridRows).toInt();
+              }
+              if (used > fit && page < _pageCount) _scheduleReflow();
             }
-            if (used > fit && page < _pageCount) _scheduleReflow();
             final block = rows == 0
                 ? 0.0
                 : rows * extent + (rows - 1) * spacing + blockPadding;
@@ -1911,8 +2123,6 @@ class _LauncherScreenState extends State<LauncherScreen>
     );
   }
 
-  double _drawerPull = 0;
-
   Widget _drawerView() {
     final query = _search.text.trim().toLowerCase();
     final apps = _apps
@@ -1933,12 +2143,15 @@ class _LauncherScreenState extends State<LauncherScreen>
             GestureDetector(
               key: const ValueKey('drawer-handle'),
               behavior: HitTestBehavior.opaque,
-              onVerticalDragStart: (_) => _drawerPull = 0,
-              onVerticalDragUpdate: (details) =>
-                  _drawerPull += details.primaryDelta ?? 0,
-              onVerticalDragEnd: (_) {
-                if (_drawerPull > 48) _home();
+              // The drawer follows the finger back down and settles with the release velocity.
+              onVerticalDragStart: (_) {
+                if (_drawer) _drawerDragStart();
               },
+              onVerticalDragUpdate: (details) =>
+                  _drawerDragUpdate(details.primaryDelta ?? 0),
+              onVerticalDragEnd: (details) =>
+                  _drawerDragEnd(details.primaryVelocity ?? 0),
+              onVerticalDragCancel: () => _drawerDragEnd(0),
               child: Column(
                 children: [
                   const SizedBox(height: 8),
@@ -1993,29 +2206,50 @@ class _LauncherScreenState extends State<LauncherScreen>
             Expanded(
               child: apps.isEmpty
                   ? _empty(_s.noAppsFound, _s.tryAnotherName)
-                  : NotificationListener<OverscrollNotification>(
-                      // Overscrolling down at the top closes the drawer.
+                  : NotificationListener<ScrollNotification>(
+                      // Pulling down at the top of the list moves the drawer down with the finger.
                       onNotification: (n) {
-                        if (n.dragDetails != null && n.overscroll < -12) {
-                          scheduleMicrotask(() {
-                            if (mounted && _drawer) _home();
-                          });
+                        if (n.metrics.axis != Axis.vertical) return false;
+                        if (n is OverscrollNotification &&
+                            n.dragDetails != null) {
+                          if (!_drawerTracking && _drawer && n.overscroll < 0) {
+                            _drawerDragStart();
+                          }
+                          if (_drawerTracking) {
+                            _drawerDragUpdate(-n.overscroll);
+                          }
+                        }
+                        if (n is ScrollEndNotification && _drawerTracking) {
+                          _drawerDragEnd(
+                            n.dragDetails?.velocity.pixelsPerSecond.dy ?? 0,
+                          );
                         }
                         return false;
                       },
-                      child: GridView.builder(
-                        padding: const EdgeInsets.fromLTRB(12, 4, 12, 16),
-                        itemCount: apps.length,
-                        gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                          crossAxisCount: MediaQuery.sizeOf(context).width < 330
-                              ? 4
-                              : 5,
-                          // Myanmar app names get a second line in All apps.
-                          mainAxisExtent: _tileHeight + (_s.my ? 22 : 0),
-                          crossAxisSpacing: 2,
-                          mainAxisSpacing: 8,
+                      child: NotificationListener<OverscrollIndicatorNotification>(
+                        // No stretch at the top: the whole drawer moves there instead.
+                        onNotification: (n) {
+                          if (n.leading) n.disallowIndicator();
+                          return false;
+                        },
+                        child: GridView.builder(
+                          padding: EdgeInsets.fromLTRB(
+                            12,
+                            4,
+                            12,
+                            16 + MediaQuery.viewInsetsOf(context).bottom,
+                          ),
+                          itemCount: apps.length,
+                          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount:
+                                MediaQuery.sizeOf(context).width < 330 ? 4 : 5,
+                            // Myanmar app names get a second line in All apps.
+                            mainAxisExtent: _tileHeight + (_s.my ? 22 : 0),
+                            crossAxisSpacing: 2,
+                            mainAxisSpacing: 8,
+                          ),
+                          itemBuilder: (_, index) => _drawerTile(apps[index]),
                         ),
-                        itemBuilder: (_, index) => _drawerTile(apps[index]),
                       ),
                     ),
             ),
@@ -2725,4 +2959,102 @@ class _LauncherScreenState extends State<LauncherScreen>
       }
     }
   }
+}
+
+/// Paints Home for the NX drawer motion from its snapshot image (or, when Home shows a platform view and
+/// cannot be snapshotted, from its live layers): Home fades out and settles back a little as All apps rises.
+/// Opacity is the image paint's alpha, so a motion frame needs no offscreen layer.
+class _HomeMotionPainter extends SnapshotPainter {
+  _HomeMotionPainter(this.motion) {
+    motion.addListener(notifyListeners);
+  }
+
+  final Animation<double> motion;
+
+  double get _t => motion.value.clamp(0.0, 1.0);
+
+  /// Home is gone by the time the drawer covers 70 % of the screen.
+  double get _opacity => (1 - _t / 0.7).clamp(0.0, 1.0);
+
+  double get _scale => 1 - 0.06 * _t;
+
+  @override
+  void paintSnapshot(
+    PaintingContext context,
+    Offset offset,
+    Size size,
+    ui.Image image,
+    Size sourceSize,
+    double pixelRatio,
+  ) {
+    final opacity = _opacity;
+    if (opacity <= 0) return;
+    context.canvas.drawImageRect(
+      image,
+      Offset.zero & sourceSize,
+      Rect.fromCenter(
+        center: (offset & size).center,
+        width: size.width * _scale,
+        height: size.height * _scale,
+      ),
+      Paint()
+        ..filterQuality = FilterQuality.low
+        ..color = Color.fromRGBO(0, 0, 0, opacity),
+    );
+  }
+
+  @override
+  void paint(
+    PaintingContext context,
+    Offset offset,
+    Size size,
+    PaintingContextCallback painter,
+  ) {
+    final t = _t;
+    if (t <= 0) {
+      painter(context, offset);
+      return;
+    }
+    final opacity = _opacity;
+    if (opacity <= 0) return;
+    final center = size.center(offset);
+    final scale = _scale;
+    final transform = Matrix4.identity()
+      ..translateByDouble(center.dx, center.dy, 0, 1)
+      ..scaleByDouble(scale, scale, 1, 1)
+      ..translateByDouble(-center.dx, -center.dy, 0, 1);
+    context.pushOpacity(
+      offset,
+      (opacity * 255).round(),
+      (context, offset) =>
+          context.pushTransform(true, offset, transform, painter),
+    );
+  }
+
+  @override
+  void dispose() {
+    motion.removeListener(notifyListeners);
+    super.dispose();
+  }
+
+  @override
+  bool shouldRepaint(covariant _HomeMotionPainter oldPainter) =>
+      oldPainter.motion != motion;
+}
+
+/// [inner], [ahead] seconds in.
+class _AheadSimulation extends Simulation {
+  _AheadSimulation(this.inner, this.ahead) : super(tolerance: inner.tolerance);
+
+  final Simulation inner;
+  final double ahead;
+
+  @override
+  double x(double time) => inner.x(time + ahead);
+
+  @override
+  double dx(double time) => inner.dx(time + ahead);
+
+  @override
+  bool isDone(double time) => inner.isDone(time + ahead);
 }

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S7: Settings card row background, content padding 32 -> 28 dp (16 dp card margin + 12 dp inside, stock 16). Copied from the phone's Settings. -->
+<ripple
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/prv/res/com.android.settings"
+    android:color="@*com.android.settings:color/settingslib_preference_ripple_color"
+    android:paddingStart="28dp"
+    android:paddingEnd="28dp">
+    <item
+        android:start="?android:attr/listPreferredItemPaddingStart"
+        android:end="?android:attr/listPreferredItemPaddingEnd">
+        <shape
+            android:tint="?android:attr/colorAccent"
+            android:shape="rectangle">
+            <corners
+                android:topLeftRadius="4dp"
+                android:topRightRadius="4dp"
+                android:bottomLeftRadius="@*com.android.settings:dimen/settingslib_preference_corner_radius"
+                android:bottomRightRadius="@*com.android.settings:dimen/settingslib_preference_corner_radius" />
+            <solid
+                android:color="#42000000" />
+        </shape>
+    </item>
+</ripple>

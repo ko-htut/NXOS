@@ -10,7 +10,10 @@ OUT=$HERE/out; rm -rf "$OUT"; mkdir -p "$OUT"
 # The home-page XML references Settings' own resources (@com.android.settings:…), so link against the device's
 # Settings APK; the overlay takes package id 0x80 so its ids don't collide with Settings' 0x7f.
 TARGET=$HERE/../Settings-target.apk
-"$BT/aapt2" link -I "$SDK/platforms/android-36/android.jar" -I "$TARGET" --package-id 0x80 --allow-reserved-package-id \
+# Link against the phone's framework-res (adb pull /system/framework/framework-res.apk), not the SDK's android.jar:
+# the Settings XML copies use private framework drawables, whose ids differ between the SDK and the device.
+FRAMEWORK=$HERE/../framework-res-target.apk
+"$BT/aapt2" link -I "$FRAMEWORK" -I "$TARGET" --package-id 0x80 --allow-reserved-package-id \
   --manifest "$HERE/AndroidManifest.xml" \
   --min-sdk-version 29 --target-sdk-version 36 --no-resource-removal -o "$OUT/unsigned.apk" "$OUT/compiled.zip"
 "$BT/zipalign" -f 4 "$OUT/unsigned.apk" "$OUT/aligned.apk"

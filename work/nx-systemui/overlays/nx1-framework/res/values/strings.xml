@@ -1,5 +1,9 @@
 <resources>
     <string name="app_name" translatable="false">NX1 physical cutout</string>
-    <string name="nx1_cutout_path" translatable="false">M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z</string>
-    <string name="nx1_cutout_approximation" translatable="false">@string/nx1_cutout_path</string>
+    <!-- 0.2.0: the real camera hole, a 220 x 68 px stadium at (160,21)-(380,89), radius 34
+         (work/nx-island/GEOMETRY.md). Physical px, x from the screen centre. China's own value,
+         M 0,20 L -110,20 L -110,58 L 110,58 L 110,20 Z, covered only the hole's top 38 px. -->
+    <string name="nx1_cutout_path" translatable="false">M -76,21 L 76,21 A 34,34 0 0 1 76,89 L -76,89 A 34,34 0 0 1 -76,21 Z</string>
+    <!-- Bounding rect and safe insets come from this one: a plain rect is cheap to transform. -->
+    <string name="nx1_cutout_approximation" translatable="false">M -110,21 L 110,21 L 110,89 L -110,89 Z</string>
 </resources>

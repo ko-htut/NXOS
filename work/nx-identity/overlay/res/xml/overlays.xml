@@ -3,6 +3,8 @@
     <item target="bool/config_dreamsActivatedOnSleepByDefault" value="@bool/nx_true" />
     <item target="bool/config_keepDreamingWhenUnplugging" value="@bool/nx_true" />
     <item target="string/config_defaultBrowser" value="@string/nx_default_browser" />
+    <item target="string/config_defaultSms" value="@string/nx_default_sms" />
+    <item target="string/config_systemAutomotiveProjection" value="@string/nx_auto_projection" />
     <item target="string/config_icon_mask" value="@string/nx_icon_mask" />
     <item target="drawable/default_wallpaper" value="@drawable/nx_default_wallpaper" />
     <item target="drawable/default_lock_wallpaper" value="@drawable/nx_lock_wallpaper" />

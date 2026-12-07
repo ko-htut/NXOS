@@ -160,4 +160,12 @@
     <string name="wn_themepro_d">ကိုယ်ပိုင် theme ဖန်တီးခြင်း၊ home နဲ့ lock အတွက် NX နောက်ခံပုံများ၊ live wallpaper</string>
     <string name="wn_icons_t">NX icon အနှံ့</string>
     <string name="wn_icons_d">Settings၊ Recents၊ notification နဲ့ share sheet မှာပါ NX icon တူတူ</string>
+    <!-- NX Island (prototype) -->
+    <string name="island_charging">အားသွင်းနေသည်</string>
+    <string name="island_full_in">%1$s အတွင်း အားပြည့်မည်</string>
+    <string name="island_plugged">ကြိုးတပ်ထားသည်</string>
+    <string name="island_battery_low">ဘက်ထရီ နည်းနေပြီ</string>
+    <string name="island_battery_saver">Battery Saver ဖွင့်ရန် နှိပ်ပါ</string>
+    <string name="island_incoming">ဖုန်းဝင်နေသည်</string>
+    <string name="island_playing">ဖွင့်နေသည်</string>
 </resources>

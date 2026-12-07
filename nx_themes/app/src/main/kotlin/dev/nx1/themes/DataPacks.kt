@@ -26,7 +26,8 @@ import java.util.zip.ZipInputStream
  *   manifest.json         {"format":"nxtheme","v":1,"id":"sakura","version":1,"name":{"en":"Sakura","my":"…"},
  *                          "author":"…","seed":"#C95A7A","style":"TONAL_SPOT","dark":null,
  *                          "iconPack":"<IconPacks id>|keep","font":"<FontStyles id>|keep","clock":"<LockClocks id>|keep",
- *                          "uiSounds":"<SoundPacks id>|keep","haptics":"<pattern id>|keep"}
+ *                          "uiSounds":"<SoundPacks id>|keep","haptics":"<pattern id>|keep",
+ *                          "tags":["anime","dark"], "description":{"en":"…","my":"…"}}   ← last two optional (2.15)
  *   banner.webp           store banner, 1080 x 675 (required, white paper rule N6)
  *   wallpaper/home.webp   home wallpaper (required)
  *   wallpaper/lock.webp   lock wallpaper (required)
@@ -94,10 +95,44 @@ object DataPacks {
         return o.optString("name").ifEmpty { o.optString("id") }
     }
 
+    /** Both names of a pack (English and Burmese), for search. */
+    fun names(c: Context, themeId: String): List<String> {
+        val o = manifest(c, themeId) ?: return emptyList()
+        val n = o.opt("name")
+        return if (n is JSONObject) n.keys().asSequence().map { n.optString(it) }.filter { it.isNotEmpty() }.toList()
+            else listOfNotNull(o.optString("name").ifEmpty { null })
+    }
+
+    private val TAG_ID = Regex("[a-z0-9_-]{1,24}")
+
+    /** Optional manifest "tags" (v1, 2.15): lower-case ids such as "anime", "myanmar", "cute", "dark"; at most 8. */
+    private fun tags(o: JSONObject): List<String> {
+        val a = o.optJSONArray("tags") ?: return emptyList()
+        return (0 until a.length()).map { a.optString(it).trim().lowercase(Locale.ROOT) }
+            .filter { TAG_ID.matches(it) }.distinct().take(8)
+    }
+
+    /** What the store shows about a pack file: version, author, size on the phone, its own description. */
+    data class Info(val version: Int, val author: String?, val bytes: Long, val description: String?, val iconCount: Int)
+
+    fun info(c: Context, themeId: String): Info? {
+        val o = manifest(c, themeId) ?: return null
+        val d = o.opt("description")
+        val description = when (d) {
+            is JSONObject -> d.optString(Locale.getDefault().language).ifEmpty { d.optString("en") }
+            is String -> d
+            else -> ""
+        }.trim().take(400).ifEmpty { null }
+        return Info(o.optInt("version", 1), o.optString("author").trim().take(40).ifEmpty { null },
+            dir(c, themeId).walkTopDown().filter { it.isFile }.sumOf { it.length() }, description,
+            ICON_KINDS.count { iconFile(c, themeId, it).exists() })
+    }
+
     private fun spec(c: Context, o: JSONObject): NxThemeSpec {
         val id = o.getString("id")
         fun pick(key: String, all: List<String>, keep: String) = o.optString(key).takeIf { it in all } ?: keep
         return NxThemeSpec(
+            tags = tags(o),
             id = PREFIX + id,
             name = localName(o).take(40),
             seed = NxThemeSpec.parseHex(o.optString("seed")) ?: throw PackException("seed"),
@@ -131,8 +166,10 @@ object DataPacks {
     /** Four icons for store previews (phone, messages, camera, browser), or null to use the library pack's. */
     fun previewIcons(c: Context, themeId: String): List<android.graphics.drawable.Drawable>? {
         if (!hasIcons(c, themeId)) return null
+        // Previews draw icons at 44-84 dp; a 1024 px PNG decoded whole would take 4 MB each.
+        val target = (96 * c.resources.displayMetrics.density).toInt()
         return listOf("phone", "messaging", "camera", "browser").map { kind ->
-            bitmap(c, themeId, "icons/$kind.png", 1)?.let { android.graphics.drawable.BitmapDrawable(c.resources, it) }
+            bitmap(c, themeId, "icons/$kind.png", target)?.let { android.graphics.drawable.BitmapDrawable(c.resources, it) }
                 ?: c.getDrawable(R.drawable.nx_icon_phone)!!
         }
     }
@@ -144,16 +181,32 @@ object DataPacks {
         override fun sizeOf(key: String, value: Bitmap) = value.byteCount
     }
 
-    private fun bitmap(c: Context, themeId: String, name: String, sample: Int): Bitmap? {
+    /** The largest power-of-two sample that keeps the decoded width at or above [targetWidth]. */
+    fun sampleFor(srcWidth: Int, targetWidth: Int): Int {
+        var s = 1
+        while (targetWidth > 0 && srcWidth / (s * 2) >= targetWidth) s *= 2
+        return s
+    }
+
+    /** Decodes a pack image no wider than needed for [targetWidth] (plan A6), cached by file, date and width. */
+    private fun bitmap(c: Context, themeId: String, name: String, targetWidth: Int): Bitmap? {
         val f = file(c, themeId, name)
-        val key = "${f.path}@${f.lastModified()}/$sample"
-        return bitmaps.get(key) ?: BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
+        if (!f.exists()) return null
+        val key = "${f.path}@${f.lastModified()}/$targetWidth"
+        bitmaps.get(key)?.let { return it }
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeFile(f.path, bounds)
+        val sample = sampleFor(bounds.outWidth, targetWidth)
+        return BitmapFactory.decodeFile(f.path, BitmapFactory.Options().apply { inSampleSize = sample })
             ?.also { it.density = Bitmap.DENSITY_NONE; bitmaps.put(key, it) }
     }
 
-    fun banner(c: Context, themeId: String) = bitmap(c, themeId, "banner.webp", 1)
+    /** Banners fill the screen width at most (1080 px art on the 540 px NX1 decodes at half size). */
+    fun banner(c: Context, themeId: String) = bitmap(c, themeId, "banner.webp", c.resources.displayMetrics.widthPixels)
+
+    /** Thumbnails and preview panels are a third to a half of the screen wide. */
     fun wallpaperPreview(c: Context, themeId: String, lock: Boolean) =
-        bitmap(c, themeId, if (lock) "wallpaper/lock.webp" else "wallpaper/home.webp", 4)
+        bitmap(c, themeId, if (lock) "wallpaper/lock.webp" else "wallpaper/home.webp", c.resources.displayMetrics.widthPixels / 3)
 
     // -- Applying -----------------------------------------------------------------------------------------------------
 

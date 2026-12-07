@@ -24,6 +24,7 @@ import android.view.KeyCharacterMap
 import android.view.KeyEvent
 import android.view.MotionEvent
 import android.view.View
+import android.view.ViewTreeObserver
 import android.view.ViewConfiguration
 import android.view.WindowInsets
 import android.view.WindowManager
@@ -117,8 +118,8 @@ object NavBar {
     private fun addWindow(wc: Context) {
         val mode = navMode(wc)
         val inset = systemDimen("navigation_bar_height", if (mode == NAV_MODE_3BUTTON) 48 else 24, wc)
-        // Gesture mode: the window (touch area) is taller than the inset apps see, like Launcher3's Taskbar,
-        // so a swipe does not have to start exactly on the thin handle.
+        // Gesture mode: the window is taller than the inset apps see (mandatorySystemGestures covers it, like
+        // Launcher3's Taskbar), but only the inset takes touches (limitTouch): taps just above it reach the app.
         val height = if (mode == NAV_MODE_3BUTTON) inset
         else maxOf(inset, systemDimen("navigation_bar_frame_height", 48, wc), (48 * wc.resources.displayMetrics.density).toInt())
         val view = BarView(wc, mode)
@@ -135,9 +136,42 @@ object NavBar {
             layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS
         }
         setProvidedInsets(lp, mode, inset, height)
+        if (height > inset) limitTouch(view, inset)
         runCatching { wc.getSystemService(WindowManager::class.java).addView(view, lp) }
             .onSuccess { root = view; Log.i(TAG, "NX navigation bar added, mode=$mode height=$height inset=$inset") }
             .onFailure { Log.e(TAG, "NX navigation bar could not be added", it) }
+    }
+
+    /**
+     * Touches only in the bottom [touchPx] of the bar (the inset apps leave free). Without this the whole 48 dp
+     * window took touches, so the bottom 24 dp of every app (Files' action labels, Clock's tabs) could not be tapped.
+     * Hidden API ViewTreeObserver.OnComputeInternalInsetsListener with TOUCHABLE_INSETS_REGION, like SystemUI's bar.
+     */
+    private fun limitTouch(view: View, touchPx: Int) {
+        runCatching {
+            val listener = Class.forName("android.view.ViewTreeObserver\$OnComputeInternalInsetsListener")
+            val info = Class.forName("android.view.ViewTreeObserver\$InternalInsetsInfo")
+            val setTouchable = info.getMethod("setTouchableInsets", Integer.TYPE)
+            val regionField = info.getField("touchableRegion")
+            val regionMode = info.getField("TOUCHABLE_INSETS_REGION").getInt(null)
+            lateinit var proxy: Any
+            proxy = java.lang.reflect.Proxy.newProxyInstance(listener.classLoader, arrayOf(listener)) { _, m, args ->
+                when (m.name) {
+                    "onComputeInternalInsets" -> {
+                        val i = args!![0]
+                        setTouchable.invoke(i, regionMode)
+                        (regionField.get(i) as android.graphics.Region).set(0, view.height - touchPx, view.width, view.height)
+                        null
+                    }
+                    "equals" -> proxy === args!![0]
+                    "hashCode" -> System.identityHashCode(proxy)
+                    "toString" -> "NavBarTouchRegion"
+                    else -> null
+                }
+            }
+            ViewTreeObserver::class.java.getMethod("addOnComputeInternalInsetsListener", listener)
+                .invoke(view.viewTreeObserver, proxy)
+        }.onFailure { Log.e(TAG, "limitTouch failed", it) }
     }
 
     private fun removeWindow() {

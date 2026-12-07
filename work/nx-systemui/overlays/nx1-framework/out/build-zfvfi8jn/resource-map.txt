@@ -1,0 +1,13 @@
+E: overlay (line=1)
+    E: item (line=2)
+      A: target="string/config_mainBuiltInDisplayCutout" (Raw: "string/config_mainBuiltInDisplayCutout")
+      A: value=@0x7f020002
+    E: item (line=3)
+      A: target="string/config_mainBuiltInDisplayCutoutRectApproximation" (Raw: "string/config_mainBuiltInDisplayCutoutRectApproximation")
+      A: value=@0x7f020001
+    E: item (line=4)
+      A: target="dimen/status_bar_height_default" (Raw: "dimen/status_bar_height_default")
+      A: value=@0x7f010000
+    E: item (line=5)
+      A: target="dimen/status_bar_height_portrait" (Raw: "dimen/status_bar_height_portrait")
+      A: value=@0x7f010001

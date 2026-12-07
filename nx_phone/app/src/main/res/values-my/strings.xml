@@ -1,0 +1,29 @@
+<resources>
+    <string name="app_name">ဖုန်း</string>
+    <string name="keypad">နံပါတ်ခလုတ်</string>
+    <string name="recents">မကြာခင်က</string>
+    <string name="contacts">အဆက်အသွယ်</string>
+    <string name="call">ခေါ်မယ်</string>
+    <string name="delete">ဖျက်မယ်</string>
+    <string name="no_app">ဒါကို လုပ်နိုင်တဲ့ app မရှိပါ</string>
+    <string name="call_failed">ခေါ်လို့ မရပါ</string>
+    <string name="no_calls">ခေါ်ဆိုမှု မရှိသေးပါ</string>
+    <string name="allow_call_log">ခေါ်ဆိုမှုမှတ်တမ်း ဖွင့်ခွင့်ပေးဖို့ နှိပ်ပါ</string>
+    <string name="unknown">မသိ</string>
+    <string name="default_hint">ဖုန်းဝင်/ထွက်ကို default ဖုန်း app မှာ ပြပါတယ်</string>
+    <string name="make_default">Default လုပ်မယ်</string>
+    <string name="incoming_call">ဖုန်းဝင်နေပါတယ်</string>
+    <string name="ongoing_call">ဖုန်းပြောနေပါတယ်</string>
+    <string name="calling">ခေါ်နေပါတယ်…</string>
+    <string name="on_hold">ခဏစောင့်ထား</string>
+    <string name="call_ended">ဖုန်းချပြီး</string>
+    <string name="answer">ကိုင်မယ်</string>
+    <string name="decline">မကိုင်ပါ</string>
+    <string name="hang_up">ချမယ်</string>
+    <string name="mute">အသံပိတ်</string>
+    <string name="speaker">စပီကာ</string>
+    <string name="hold">စောင့်ထား</string>
+    <string name="hide_keypad">ခလုတ် ဖျောက်မယ်</string>
+    <string name="channel_incoming">ဖုန်းဝင်</string>
+    <string name="channel_ongoing">ပြောနေတဲ့ ဖုန်း</string>
+</resources>

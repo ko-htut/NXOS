@@ -1,0 +1,67 @@
+<resources>
+    <string name="app_name">Files</string>
+    <string name="internal_storage">Internal storage</string>
+    <string name="search">Search</string>
+    <string name="search_files">Search files</string>
+    <string name="search_hint">Type a file name</string>
+    <string name="no_results">No files found</string>
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="back">Back</string>
+    <string name="more">More options</string>
+    <string name="n_selected">%1$d selected</string>
+    <string name="select_all">Select all</string>
+    <string name="new_folder">New folder</string>
+    <string name="new_folder_name">New folder</string>
+    <string name="sort_by">Sort by</string>
+    <string name="sort_name">Name</string>
+    <string name="sort_date">Newest</string>
+    <string name="sort_size">Largest</string>
+    <string name="show_hidden">Show hidden files</string>
+    <string name="access_title">Allow access to your files</string>
+    <string name="access_body">NX Files needs All files access to show, open and organise the files on this phone. Turn it on for Files on the next screen.</string>
+    <string name="access_button">Open settings</string>
+    <string name="cat_images">Images</string>
+    <string name="cat_videos">Videos</string>
+    <string name="cat_audio">Audio</string>
+    <string name="cat_documents">Documents</string>
+    <string name="cat_downloads">Downloads</string>
+    <string name="cat_apps">Apps (APK)</string>
+    <string name="categories">Categories</string>
+    <string name="recent">Recent</string>
+    <string name="no_recent">No files changed in the last 30 days</string>
+    <string name="space_line">%1$s of %2$s used · %3$d%%</string>
+    <string name="loading">Loading…</string>
+    <string name="empty_folder">This folder is empty</string>
+    <string name="share">Share</string>
+    <string name="copy">Copy</string>
+    <string name="move">Move</string>
+    <string name="rename">Rename</string>
+    <string name="delete">Delete</string>
+    <string name="n_to_copy">%1$d to copy · open a folder</string>
+    <string name="n_to_move">%1$d to move · open a folder</string>
+    <string name="paste_here">Paste here</string>
+    <string name="open_folder_first">Open a folder first</string>
+    <string name="pick_folder">Open the folder to paste into</string>
+    <string name="copying">Copying…</string>
+    <string name="moving">Moving…</string>
+    <string name="done_n">Done: %1$d</string>
+    <string name="failed">Something went wrong</string>
+    <string name="cant_open">Can\'t open this file</string>
+    <string name="no_app">No app can open this file</string>
+    <string name="share_files_only">Folders can\'t be shared</string>
+    <string name="name_taken">That name can\'t be used</string>
+    <string name="delete_warning">This can\'t be undone.</string>
+    <plurals name="n_files">
+        <item quantity="one">%d file</item>
+        <item quantity="other">%d files</item>
+    </plurals>
+    <plurals name="n_items">
+        <item quantity="one">%d item</item>
+        <item quantity="other">%d items</item>
+    </plurals>
+    <plurals name="delete_n">
+        <item quantity="one">Delete %d item?</item>
+        <item quantity="other">Delete %d items?</item>
+    </plurals>
+</resources>
