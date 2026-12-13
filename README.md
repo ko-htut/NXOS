@@ -13,7 +13,7 @@ recents, system UI, settings, setup wizard, theme engine and core apps, all in E
 |---|---|
 | Device | BLUEFOX NX1 (`TLF2608A000083`), MT6768, A/B + Virtual A/B, 9 GiB super |
 | Base | AOSP 17 QPR1 GSI `aosp_arm64-exp CP3A.260905.010` (user build), China vendor `CN20260602` |
-| Current build | **NX OS 1.2, super f** — flashed 2026-11-28 20:17: NX Home 0.19.4, NX Themes 2.14, SystemUI Combined 0.3.2, NX1Cutout 0.2.0, 270 RROs (source trees are ahead: NX Themes 2.15, Quickstep 0.14.0) |
+| Current build | **NX OS 1.2, super g** — flashed 2026-12-13 22:04: clean, no Google apps and no microG. NX Home 0.19.4, NX Themes 2.15, NX Quickstep 0.14.0 (NX Island), SystemUI Combined 0.3.2, NX1Cutout 0.2.0, 270 RROs |
 | Google services | microG 0.3.18 by default (release); real GApps as a one-tap option for Android Auto |
 | Languages | English, မြန်မာ (`values-my` in every NX app) |
 | Status | Daily-driver prototype on one phone. Not a public release. |
@@ -296,8 +296,8 @@ debugging back on after every reboot. Close Chrome, Brave, ChatGPT and 3uTools o
 
 | Situation | What to do |
 |---|---|
-| New NX super misbehaves | `fastboot flash super work/nx-system/out/previous-2026-11-28f/super-nx-prefix.sparse.img` (super e). `previous-2026-11-28e/` is super d. |
-| Back to a no-GApps build | `out/` (super f) or `out/previous-2026-11-28f/` |
+| New NX super misbehaves | `fastboot flash super work/nx-system/out/previous-2026-12-13g/super-nx-prefix.sparse.img` (super f). `previous-2026-11-28f/` is super e, `previous-2026-11-28e/` is super d. |
+| Back to a no-GApps build | `out/` (super g, clean) or `out/previous-2026-12-13g/` (super f) |
 | NX Installer update is broken | Install the stock installer with a raised versionCode (`nx_installer/make_rollback.py`) |
 | SystemUI / status icons | `outputs/restore-native-status-icons.py`, `outputs/restore-stock-status-bar.py` |
 | Back to the China OS | Flash `work/nx-camera/cn20260602-update/recovery-sparse/super-required-prefix-only.sparse.img` as super plus the CN `vbmeta` (verification on), then wipe. See `work/nx-bootanim-gsi/README.md`. |

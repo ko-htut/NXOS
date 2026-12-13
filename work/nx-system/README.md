@@ -232,3 +232,29 @@ Rollback: `fastboot flash super ../nx-bootanim-gsi/super-nx-prefix.sparse.img` (
   - Roles: SMS = NX Messages, DIALER = NX Phone, HOME = NX Home.
   - The only crash was Play services at boot, as before.
 - **Rollback:** `out/previous-2026-11-28e/` (super d, expanded SHA-256 `5dffd9d5…`).
+
+## Super g: clean NX OS, no Google apps (2026-12-13, flashed and verified)
+
+- **Super:** expanded SHA-256 `ca0e2d887ee56af945ff5d125edb9d5a344cbe28d94469bb6c15aa04f3f90360`, 274 chunks,
+  `validate_super.py` OK (every China partition byte-identical, system_a = system-nx.img `332ef610752d…`).
+  Log: `out/build-2026-12-13g.log`. Built with no `--gapps` and no `--microg` (receipt: both `null`).
+- **What changed from f:** NX Themes 2.15 (`outputs/NX-Themes-2.15.apk`, `7d689a1e…`) and NX Quickstep 0.14.0 with
+  NX Island (`outputs/NX-Quickstep-0.14.0-island.apk`, `915319b2…`), the same APKs the phone had run as data
+  updates since 2026-11-28. The /system copy of Quickstep now holds `MEDIA_CONTENT_CONTROL`,
+  `READ_PRIVILEGED_PHONE_STATE` and `EXPAND_STATUS_BAR` (island music pill, in-call tap, drag to shade).
+- **No Google apps in the image:** all 388 APKs and 44 APEXes in app, priv-app, apex, framework and overlay dirs
+  (system, product, system_ext) were dumped and read with `aapt2 dump packagename`: no `com.google.*`, GMS, GSF,
+  Play Store or microG package. The only Google-named file is AOSP's own feature flag
+  `etc/sysconfig/com.google.android.mainline.patchlevel.2.xml`. NXIdentity still names
+  `com.google.android.projection.gearhead` for `config_systemAutomotiveProjection` (a string, inert without that app;
+  it keeps the GApps one-tap path working).
+- **Flashed** 22:02–22:04 from the bootloader with `flash_resumable.py out/super-nx-prefix.sparse.img --from-mib 2320`
+  (22 pieces, 2066 MiB, every piece on the first try; `out/flash-2026-12-13g.log`). No call, USB powered, 28 %.
+- **On the phone after boot** (34 s): the six Google data apps left from the GApps dev build (Play services, Android
+  Auto, YouTube, Google app, SafetyCore, Contact Keys) were uninstalled with the owner's OK, with their data. No
+  `com.google.*` package, no Google APEX and no Google account remain.
+- **Checked after a second boot** (31 s): NX OS 1.2, slot a, empty crash buffer (the boot-time GMS crashes are gone),
+  HOME = NX Home, DIALER = NX Phone, SMS = NX Messages, BROWSER = NX Browser, NXNavigationBar and NXIsland windows up,
+  Themes 2.15 and Quickstep 0.14.0 in /system hash-match `outputs/`.
+- **Rollback:** `out/previous-2026-12-13g/` (super f, expanded SHA-256 `4dcd6cd6…`). The removed Google apps come back
+  only with the GApps build (`out-gapps/`) and a new sign-in.
