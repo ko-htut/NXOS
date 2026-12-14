@@ -14,9 +14,13 @@ recents, system UI, settings, setup wizard, theme engine and core apps, all in E
 | Device | BLUEFOX NX1 (`TLF2608A000083`), MT6768, A/B + Virtual A/B, 9 GiB super |
 | Base | AOSP 17 QPR1 GSI `aosp_arm64-exp CP3A.260905.010` (user build), China vendor `CN20260602` |
 | Current build | **NX OS 1.2, super g** — flashed 2026-12-13 22:04: clean, no Google apps and no microG. NX Home 0.19.4, NX Themes 2.15, NX Quickstep 0.14.0 (NX Island), SystemUI Combined 0.3.2, NX1Cutout 0.2.0, 270 RROs |
-| Google services | microG 0.3.18 by default (release); real GApps as a one-tap option for Android Auto |
+| Google services | None in super g and in release `nxos-1.2g`. Planned for a public release: microG 0.3.18 by default, real GApps as a one-tap option for Android Auto |
 | Languages | English, မြန်မာ (`values-my` in every NX app) |
-| Status | Daily-driver prototype on one phone. Not a public release. |
+| Status | Daily-driver prototype on one phone. Not a public release. Private release `nxos-1.2g` for other NX1 phones. |
+
+> **Install NX OS on another NX1:** follow [docs/INSTALL-NEW-NX1.md](docs/INSTALL-NEW-NX1.md) (step by step, in
+> Burmese). The tool is [`tools/nxkit`](tools/nxkit/README.md). The prebuilt inputs and the CN20260602 firmware kit are
+> in the private GitHub release [`nxos-1.2g`](https://github.com/ko-htut/NXOS/releases/tag/nxos-1.2g).
 
 ---
 
@@ -35,6 +39,8 @@ recents, system UI, settings, setup wizard, theme engine and core apps, all in E
 11. [Signing keys](#signing-keys)
 12. [Documentation index](#documentation-index)
 13. [Known limitations](#known-limitations)
+
+Installing on another NX1: [docs/INSTALL-NEW-NX1.md](docs/INSTALL-NEW-NX1.md).
 
 ---
 
@@ -147,6 +153,7 @@ Git holds **source, scripts, docs and text evidence** only. See [`.gitignore`](.
 | `outputs/**` receipts (`.md .txt .json .tsv`) | APKs in `outputs/` |
 | `firmware/**` README, `manifest.json`, `SHA256SUMS.txt` | The firmware itself (≈31 GB) |
 | — | Signing keys (`*.pk8`, `*.jks`, `*.keystore`, `~/.nx1-keys/`) |
+| `tools/nxkit/release.json`: SHA-256 of every release file | **Private GitHub release** `nxos-1.2g`: the 381 build inputs: APKs, boot animation, sound pack (`nx-inputs-nxos-1.2g.zip`) and the CN20260602 firmware kit (`nx1-cn20260602-kit.tar.xz.part00`) |
 
 The firmware library can be re-checked at any time:
 
@@ -353,12 +360,16 @@ today, which is fine for a prototype but is **not** a secure release. The relock
 | Boot logo, LK patch | [work/nx-bootlogo/README.md](work/nx-bootlogo/README.md), [work/nx-lk/README.md](work/nx-lk/README.md) |
 | Emulator | [work/nx-emulator/README.md](work/nx-emulator/README.md) |
 | Firmware library | [firmware/README.txt](firmware/README.txt) |
+| **Install on another NX1** (Burmese, step by step) | [docs/INSTALL-NEW-NX1.md](docs/INSTALL-NEW-NX1.md) |
+| nxkit (fetch, build, flash, release) | [tools/nxkit/README.md](tools/nxkit/README.md) |
 
 ---
 
 ## Known limitations
 
-- One device, one owner. Nothing here has been tested on a second NX1.
+- One device, one owner. The install path for another NX1 (`tools/nxkit`) was checked from a fresh clone on the
+  build Mac (fetch, a byte-identical build, and every flash mode against a simulated bootloader), but no second phone
+  has been flashed with it yet. It supports phones on slot a only.
 - The system image is a `user` GSI: no root, no `adb remount`. Every system change is a reflash.
 - Verified boot is off (`--disable-verity --disable-verification`), and the stock root key is the public AOSP testkey.
 - Play Protect marks GApps dev builds "uncertified" after about two days; the GSF ID must be registered by hand
