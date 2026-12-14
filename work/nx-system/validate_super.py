@@ -1,7 +1,11 @@
 import hashlib, io, struct, sys
-sys.path.insert(0, '../nx-bootanim-gsi')
+from pathlib import Path
+# usage: python3 -I validate_super.py [OUT_DIR]   (default: out/ next to this script; runs from any directory)
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE.parent / 'nx-bootanim-gsi'))
 import lp
-SP = 'out/super-nx-prefix.sparse.img'; SUPER = '../nx-camera/cn20260602-update/final-images/super.img'; SYS = 'out/system-nx.img'
+OUT = Path(sys.argv[1]).resolve() if len(sys.argv) > 1 else HERE / 'out'
+SP = OUT / 'super-nx-prefix.sparse.img'; SUPER = HERE.parent / 'nx-camera/cn20260602-update/final-images/super.img'; SYS = OUT / 'system-nx.img'
 f = open(SP, 'rb')
 magic, maj, mnr, fh, ch, blk, tblk, tch, _ = struct.unpack('<IHHHHIIII', f.read(28))
 assert (magic, maj, fh, ch, blk) == (0xED26FF3A, 1, 28, 12, 4096)

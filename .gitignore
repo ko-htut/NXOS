@@ -67,3 +67,6 @@ __pycache__/
 
 # --- Side project kept out of this repository (unrelated to NX OS) ---------------------
 /work/gta3-port/
+
+# --- nxkit: builds made by tools/nxkit/nxkit.py (machine-specific receipts and images) ----
+/work/nx-system/out-nxkit/
