@@ -74,7 +74,9 @@ INPUTS = {
     "rro_statusbar": HERE.parent / "nx-systemui/overlays/nx-statusbar/build/NX-StatusBar-0.3.1.apk",
     "rro_identity": HERE.parent / "nx-identity/overlay/out/NXIdentity.apk",
     "rro_shade": HERE.parent / "nx-shade/overlay/out/NXShade.apk",
-    "nx_quickstep": ROOT / "outputs/NX-Quickstep.apk",
+    # 0.14.0: NX Island (work/nx-island). Its music pill and in-call tap need MEDIA_CONTENT_CONTROL and
+    # READ_PRIVILEGED_PHONE_STATE, which only a /system copy that requests them can hold.
+    "nx_quickstep": ROOT / "outputs/NX-Quickstep-0.14.0-island.apk",
     "rro_recents": HERE.parent / "nx-recents/overlay/out/NXRecentsProvider.apk",
     "rro_settings": HERE.parent / "nx-settings/overlay/out/NXSettings.apk",
     "nx_setup": ROOT / "outputs/NX-Setup.apk",
@@ -103,7 +105,8 @@ INPUTS = {
     # 2.10: Luffy and Nuclear Cypher packs, pack haptics, .nxtheme data packs (import, icons, MediaStore sounds,
     # PackLiveWallpaper live.json engine), FRRO lab (adb only, DUMP).
     # 2.13: dark (S9) and light (S11) pages in the pack's Monet colours, Sounds page (S6), font companions (S8).
-    "nx_themes": ROOT / "outputs/NX-Themes-2.14.apk",
+    # 2.15: apply result sheet, pack info, search and tags (work/nx-themes-store/RESEARCH.md A1–A6).
+    "nx_themes": ROOT / "outputs/NX-Themes-2.15.apk",
     # NX core apps (work/nx-core-apps/PLAN.md), platform key, /system/app. Calculator, Clock, Calendar, Files and
     # Contacts replace the stock ones (their launcher and intent entries are off below). Since NX Messages 1.1 (MMS)
     # NX Phone and NX Messages replace the stock Dialer / Messaging too: default holders through NXIdentity, stock

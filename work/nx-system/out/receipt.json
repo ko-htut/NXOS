@@ -31,8 +31,8 @@
    "sha256": "0293e6cefae386ab120f21df63a1a0c8e2af901c91c3a845f03afcb65f8cc275"
   },
   "nx_quickstep": {
-   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Quickstep.apk",
-   "sha256": "a5b775ba021bfa656343e6dd011c21681b4cdf31f75572dc592e3843ac86b028"
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Quickstep-0.14.0-island.apk",
+   "sha256": "915319b2c2f044197394c3891b32c72e7174db9d3b024b3435f9b34421f0c13e"
   },
   "rro_recents": {
    "path": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-recents/overlay/out/NXRecentsProvider.apk",
@@ -87,8 +87,8 @@
    "sha256": "f5ca6c655f5970018a016a2f246073fab665ce4c341dfc308c58ae3b23bd8893"
   },
   "nx_themes": {
-   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Themes-2.14.apk",
-   "sha256": "5fb4346b5f4271145b25bb55245d2be6d0b5dd21a31ab2e4350f5f70860fb611"
+   "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Themes-2.15.apk",
+   "sha256": "7d689a1e6691c0ff208d24122369c322f33f98812868df7c3f47cd70747dae12"
   },
   "nx_calculator": {
    "path": "/Users/minthanhtut/project/os/New AI Room AOSP/outputs/NX-Calculator.apk",
@@ -1156,7 +1156,7 @@
   }
  },
  "system_image": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/system-nx.img",
- "system_sha256": "f9714a9de325fc5e2c9e6021a255a37020daf4a688ae3c564279e0236a296783",
+ "system_sha256": "332ef610752d73fcfc10281af22c3d092db631ec47d7e2378b43537a4f99a13c",
  "system_bytes": 2149228544,
  "injected_files_verified": {
   "/system/media/bootanimation.zip": "c8cf4a66e1bd27b7b8fe729e7b6cd13c5411cc9d85e20228a12940105706db55",
@@ -1168,7 +1168,7 @@
   "/system/priv-app/PackageInstaller/PackageInstaller.apk": "2f95d880bd08909d786e515acd9641ef3a8718a74a024db32086d296a5e1f9d6",
   "/system/product/overlay/NXIdentity.apk": "7f8c71e91454c0708194cb5efa68f5ea3bcba2421044665d5f4c1f68a8d0f91e",
   "/system/product/overlay/NXShade.apk": "0293e6cefae386ab120f21df63a1a0c8e2af901c91c3a845f03afcb65f8cc275",
-  "/system/app/NXQuickstep/NXQuickstep.apk": "a5b775ba021bfa656343e6dd011c21681b4cdf31f75572dc592e3843ac86b028",
+  "/system/app/NXQuickstep/NXQuickstep.apk": "915319b2c2f044197394c3891b32c72e7174db9d3b024b3435f9b34421f0c13e",
   "/system/product/overlay/NXRecentsProvider.apk": "5607e605ef2d45755649b74bdb9daf42aafe1c9a4009125ef477d1651e66108f",
   "/system/product/overlay/NXSettings.apk": "fb859caf7d7a5433443adcc6e165b9005b6ccf2d84b7b0a39a82161cc6815b4c",
   "/system/product/etc/sysconfig/nx-component-overrides.xml": "efcf03af893061efe899d8bd471323c60a25a94927ed7a6db4efc57ed7ab7ee5",
@@ -1181,7 +1181,7 @@
   "/system/app/NXBrowser/NXBrowser.apk": "bc974f95aed53a7fbcc71ba066c4491a52149601f35f052f98fba5783cbba940",
   "/system/app/NXGallery/NXGallery.apk": "8c976d067912f0df406630d1f76e9a6773876af4a8378289986b142529e488ba",
   "/system/app/NXCamera/NXCamera.apk": "f5ca6c655f5970018a016a2f246073fab665ce4c341dfc308c58ae3b23bd8893",
-  "/system/app/NXThemes/NXThemes.apk": "5fb4346b5f4271145b25bb55245d2be6d0b5dd21a31ab2e4350f5f70860fb611",
+  "/system/app/NXThemes/NXThemes.apk": "7d689a1e6691c0ff208d24122369c322f33f98812868df7c3f47cd70747dae12",
   "/system/app/NXCalculator/NXCalculator.apk": "cb9151e6f25a7086aba2e30586495f2e79ec0b54a99a601fa5d786a95b01b384",
   "/system/app/NXClock/NXClock.apk": "ef7a883c4f340f379b84f62af96311e814093dbf2725443182bb6d11e075ded2",
   "/system/app/NXFiles/NXFiles.apk": "6960a2bc75dbdf4928df366b506502ffcbcb66ba33fc0c9819effd0f9ebae03c",
@@ -1558,10 +1558,11 @@
  "super": "/Users/minthanhtut/project/os/New AI Room AOSP/work/nx-system/out/super-nx-prefix.sparse.img",
  "expanded_bytes": 4582359040,
  "chunks": 274,
- "expanded_sha256": "4dcd6cd6c062d3acd3010422b3667202d22a89009f789563ba4a6a8037e014bc",
+ "expanded_sha256": "ca0e2d887ee56af945ff5d125edb9d5a344cbe28d94469bb6c15aa04f3f90360",
  "system_extent_sectors": [
   4752208,
   4197712
  ],
- "gapps": null
+ "gapps": null,
+ "microg": null
 }
