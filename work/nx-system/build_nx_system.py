@@ -571,7 +571,7 @@ def build_system(gsi, out_dir, gapps=None, microg=None):
     assert "oat" not in oat, "stale SystemUI oat still present"
     for stale in m_rm:
         assert "Inode:" not in run(E2FS / "debugfs", "-R", f"stat {stale}", image), f"{stale} still present"
-    return image, checked, m_receipt
+    return image, checked, m_receipt, files
 
 
 BLK = 4096
@@ -647,7 +647,10 @@ def main():
         os.environ[var] = str(args.epoch)
     gsi = args.gsi.resolve()
     out = args.out.resolve()
-    missing = [f"{name}: {path}" for name, path in INPUTS.items() if not path.exists()]
+    sounds = {**{f"sound {g}/{n}": SOUNDS / g / f"{n}.ogg" for g, names in NX_SOUNDS.items() for n in names},
+              **{f"pack sound {k}": v for k, v in PACK_SOUNDS.items()},
+              **{f"pack haptic {k}": v for k, v in PACK_HAPTICS.items()}}
+    missing = [f"{name}: {path}" for name, path in {**INPUTS, **sounds}.items() if not path.exists()]
     if not gsi.exists():
         missing.insert(0, f"GSI system.img: {gsi}")
     if not SUPER.exists():
@@ -659,7 +662,7 @@ def main():
     gapps = args.gapps.resolve() if args.gapps else None
     microg = args.microg.resolve() if args.microg else None
     assert not (gapps and microg), "--gapps and --microg are exclusive (both provide com.google.android.gms)"
-    image, checked, m_receipt = build_system(gsi, out, gapps, microg)
+    image, checked, m_receipt, files = build_system(gsi, out, gapps, microg)
     super_out = out / "super-nx-prefix.sparse.img"
     sup = build_super(image, super_out)
     receipt = {
@@ -669,6 +672,10 @@ def main():
         "inputs": {k: {"path": str(v), "rel": str(v.relative_to(ROOT)), "sha256": sha(v)} for k, v in INPUTS.items()},
         "system_image": str(image), "system_sha256": sha(image), "system_bytes": image.stat().st_size,
         "injected_files_verified": checked, "super": str(super_out), **sup,
+        # Where each injected file came from, for files in this repository that the build does not generate
+        # (INPUTS plus the sound pack): tools/nxkit/nxkit.py pack bundles exactly these.
+        "sources": {path: str(Path(src).resolve().relative_to(ROOT)) for path, src in files.items()
+                    if Path(src).resolve().is_relative_to(ROOT) and not Path(src).resolve().is_relative_to(out)},
         "gapps": {"zip": str(gapps), "sha256": sha(gapps), "skipped": list(GAPPS_SKIP)} if gapps else None,
         "microg": m_receipt,
     }

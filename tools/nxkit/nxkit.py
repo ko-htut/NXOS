@@ -461,7 +461,7 @@ def cmd_build(args):
         if r["e2fsprogs"] != exp["e2fsprogs"]:
             say(f"Different because this machine has {r['e2fsprogs']}, the release used {exp['e2fsprogs']}.")
         say("It differs from the release build. It passed validation, so it is usable, but it is not the "
-            "byte-identical release. See docs/INSTALL-NEW-NX1.md, 'If the hash differs'.")
+            "byte-identical release. See docs/INSTALL-NEW-NX1.md, section 13: 'build hash differs'.")
     say(f"\nNext: python3 tools/nxkit/nxkit.py flash --new-phone   (image: {out / 'super-nx-prefix.sparse.img'})")
 
 
@@ -483,8 +483,8 @@ def preflight(m, fb, new_phone, force):
     devs = subprocess.run([str(fb), "devices"], capture_output=True, text=True).stdout.split("\n")
     devs = [d for d in devs if d.strip()]
     if len(devs) != 1:
-        die(f"fastboot sees {len(devs)} devices; connect exactly one NX1 in bootloader (fastboot) mode.\n"
-            "  adb reboot bootloader   (or: power off, then hold Volume Down + Power)")
+        die(f"fastboot sees {len(devs)} devices; connect exactly one NX1 in bootloader (fastboot) mode:\n"
+            "  adb reboot bootloader   (docs/INSTALL-NEW-NX1.md, section 13: 'fastboot sees 0 devices')")
     v = fastboot_vars(fb)
     d = m["device"]
     say("Phone in fastboot mode:")
@@ -494,20 +494,22 @@ def preflight(m, fb, new_phone, force):
     if v.get("product") != d["product"]:
         hard.append(f"product is {v.get('product')}, not {d['product']}: this is not a BLUEFOX NX1")
     if v.get("unlocked") != "yes":
-        hard.append("the bootloader is locked. Unlock it first (docs/INSTALL-NEW-NX1.md, step 4)")
+        hard.append("the bootloader is locked. Unlock it first (docs/INSTALL-NEW-NX1.md, section 7)")
     for part, size in d["partition_sizes"].items():
         got = v.get(f"partition-size:{part}")
-        if got is not None and int(got, 16) != size:
+        if got is None:
+            hard.append(f"partition {part}: fastboot did not report its size (replug the cable and run again)")
+        elif int(got, 16) != size:
             hard.append(f"partition {part} is {int(got, 16)} bytes, expected {size}")
     if new_phone and not v.get("version-bootloader", "").startswith(d["bootloader_prefix"]):
         hard.append(f"bootloader {v.get('version-bootloader')} is not the CN20260602 one "
-                    f"({d['bootloader_prefix']}…). Update the stock China OS to 20260602 first (guide, step 2)")
+                    f"({d['bootloader_prefix']}…). Update the stock China OS to 20260602 first (docs/INSTALL-NEW-NX1.md, section 5)")
     if new_phone and v.get("current-slot") != "a":
         # Every official OTA also rewrites lk, tee, gz, modem, preloader, scp, sspm and spmfw on the slot it
         # installs to. On a phone that runs slot b, slot a still holds the older firmware, and the NX super
-        # only has slot-a partitions. That mix has never been tested, so stop (guide: "If the phone is on slot b").
+        # only has slot-a partitions. That mix has never been tested, so stop (docs/INSTALL-NEW-NX1.md, section 13: 'slot b').
         hard.append(f"the phone runs slot {v.get('current-slot')}; NX OS is only tested on slot a "
-                    "(guide: 'If the phone is on slot b')")
+                    "(docs/INSTALL-NEW-NX1.md, section 13: 'slot b')")
     soft = []
     if v.get("version-baseband") != d["baseband"]:
         soft.append(f"modem {v.get('version-baseband')} differs from the tested {d['baseband']}")
@@ -536,7 +538,7 @@ def run_fb(fb, *args, dry):
         return
     p = subprocess.run([str(fb), *args])
     if p.returncode:
-        die(f"fastboot {' '.join(args)} failed. Do not reboot; read 'If something fails' in the guide.")
+        die(f"fastboot {' '.join(args)} failed. Do not reboot; see docs/INSTALL-NEW-NX1.md, section 13.")
 
 
 def make_china_prefix(m, cache):
@@ -624,7 +626,7 @@ def cmd_flash(args):
             say("\nRebooting into the stock China OS. The first boot takes a few minutes.")
         else:
             say("\nRebooting. The first boot takes 1-3 minutes; then the NX setup screen appears.")
-            say("Checks after setup: docs/INSTALL-NEW-NX1.md, step 9.")
+            say("Checks after setup: docs/INSTALL-NEW-NX1.md, section 10.")
 
 
 def cmd_keys(args):
@@ -642,6 +644,39 @@ def cmd_keys(args):
         dest.write_bytes(data)
         say(f"  {name}: downloaded and verified")
     say(f"AOSP platform key in {KEY_DIR.relative_to(ROOT)} (public test key; git ignores it)")
+
+
+def make_kit(assets):
+    """super.img as an Android sparse image plus the slot-a images, in one tar.xz split into parts under 2 GiB."""
+    def clean(ti):                       # no local owner names or times in the archive
+        ti.mtime, ti.uid, ti.gid, ti.uname, ti.gname = 0, 0, 0, "", ""
+        return ti
+    simg = assets / "super.simg"
+    to_sparse(KIT_DIR / "super.img", simg)
+    xz_path = assets / "nx1-cn20260602-kit.tar.xz"
+    with open(xz_path, "wb") as xzout:
+        xz = subprocess.Popen(["xz", "-T0", "-6", "-c"], stdin=subprocess.PIPE, stdout=xzout)
+        with tarfile.open(fileobj=xz.stdin, mode="w|", format=tarfile.PAX_FORMAT) as tar:
+            tar.add(simg, "super.simg", filter=clean)
+            for f in KIT_FILES[1:]:
+                tar.add(KIT_DIR / f, f, filter=clean)
+        xz.stdin.close()
+        if xz.wait():
+            die("xz failed (brew install xz)")
+    simg.unlink()
+    for old_part in assets.glob("nx1-cn20260602-kit.tar.xz.part*"):
+        old_part.unlink()
+    parts = []
+    with open(xz_path, "rb") as f:
+        for i in range(1000):
+            data = f.read(PART_BYTES)
+            if not data:
+                break
+            p = assets / f"nx1-cn20260602-kit.tar.xz.part{i:02d}"
+            p.write_bytes(data)
+            parts.append(p)
+    xz_path.unlink()
+    return parts
 
 
 def release_notes(m):
@@ -697,6 +732,8 @@ def cmd_pack(args):
 
     say("2/4 inputs bundle")
     files = {i["rel"]: i["sha256"] for i in r["inputs"].values()}
+    for path, rel in r.get("sources", {}).items():          # the sound pack and anything else the build copies in
+        files.setdefault(rel, r["injected_files_verified"][path])
     bundle = assets / f"nx-inputs-{tag}.zip"
     with zipfile.ZipFile(bundle, "w", zipfile.ZIP_DEFLATED, compresslevel=6) as z:
         for rel in sorted(files):
@@ -707,31 +744,15 @@ def cmd_pack(args):
     kit_files = {}
     for f in KIT_FILES:
         kit_files[f] = {"bytes": (KIT_DIR / f).stat().st_size, "sha256": sha256_file(KIT_DIR / f, f)}
-    simg = assets / "super.simg"
-    to_sparse(KIT_DIR / "super.img", simg)
-    xz_path = assets / "nx1-cn20260602-kit.tar.xz"
-    with open(xz_path, "wb") as xzout:
-        xz = subprocess.Popen(["xz", "-T0", "-6", "-c"], stdin=subprocess.PIPE, stdout=xzout)
-        with tarfile.open(fileobj=xz.stdin, mode="w|", format=tarfile.PAX_FORMAT) as tar:
-            tar.add(simg, "super.simg")
-            for f in KIT_FILES[1:]:
-                tar.add(KIT_DIR / f, f)
-        xz.stdin.close()
-        if xz.wait():
-            die("xz failed (brew install xz)")
-    simg.unlink()
-    for old_part in assets.glob("nx1-cn20260602-kit.tar.xz.part*"):
-        old_part.unlink()
-    parts = []
-    with open(xz_path, "rb") as f:
-        for i in range(1000):
-            data = f.read(PART_BYTES)
-            if not data:
-                break
-            p = assets / f"nx1-cn20260602-kit.tar.xz.part{i:02d}"
-            p.write_bytes(data)
-            parts.append(p)
-    xz_path.unlink()
+    old_kit = old.get("kit", {})
+    reuse = bool(old_kit.get("assets")) and old_kit.get("files") == kit_files and all(
+        (assets / a["name"]).exists() and (assets / a["name"]).stat().st_size == a["bytes"]
+        and sha256_file(assets / a["name"]) == a["sha256"] for a in old_kit["assets"])
+    if reuse:
+        say("  the kit has not changed and its parts are already here: reusing them (no new upload needed)")
+        parts = [assets / a["name"] for a in old_kit["assets"]]
+    else:
+        parts = make_kit(assets)
 
     say("4/4 manifest")
     def asset(p):
