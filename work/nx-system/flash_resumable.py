@@ -15,13 +15,29 @@ build); the first chunk (LP metadata) is always included.
 import argparse
 import hashlib
 import json
+import os
+import shutil
 import struct
 import subprocess
 import sys
 import time
 from pathlib import Path
 
-FASTBOOT = Path.home() / "Library/Android/sdk/platform-tools/fastboot"
+
+def find_fastboot():
+    """$NX_FASTBOOT, then PATH, then $ANDROID_HOME / the default Android SDK locations."""
+    if os.environ.get("NX_FASTBOOT"):
+        return Path(os.environ["NX_FASTBOOT"])
+    if shutil.which("fastboot"):
+        return Path(shutil.which("fastboot"))
+    for sdk in (os.environ.get("ANDROID_HOME"), os.environ.get("ANDROID_SDK_ROOT"),
+                Path.home() / "Library/Android/sdk", Path.home() / "Android/Sdk"):
+        if sdk and (Path(sdk) / "platform-tools/fastboot").exists():
+            return Path(sdk) / "platform-tools/fastboot"
+    return Path("fastboot")  # fails with a clear "No such file" if it is really missing
+
+
+FASTBOOT = find_fastboot()
 RAW, FILL, DONT_CARE, CRC = 0xCAC1, 0xCAC2, 0xCAC3, 0xCAC4
 
 
@@ -69,6 +85,15 @@ def fastboot(*args, timeout=600):
     return p.returncode, (p.stdout + p.stderr)
 
 
+def phone_id():
+    """A short hash of the phone's serial number, so saved progress is never applied to a different phone."""
+    rc, out = fastboot("getvar", "serialno", timeout=15)
+    for line in out.splitlines():
+        if line.startswith("serialno:") and line.split(":", 1)[1].strip():
+            return hashlib.sha256(line.split(":", 1)[1].strip().encode()).hexdigest()[:16]
+    return None
+
+
 def wait_ready():
     """Polls until the bootloader answers a getvar (a stuck USB pipe fails this)."""
     while True:
@@ -99,7 +124,7 @@ def main():
     state_path = work / "state.json"
     key = hashlib.sha256(f"{img}:{img.stat().st_size}:{img.stat().st_mtime_ns}:{a.from_mib}:{a.piece_mib}".encode()).hexdigest()
     state = json.loads(state_path.read_text()) if state_path.exists() else {}
-    if state.get("key") != key:
+    if state.get("key") != key or state.get("complete"):   # a finished run is never resumed: flash it all again
         state = {"key": key, "done": []}
     sent_mib = sum(c[1] for c in keep) * blk / (1 << 20)
     print(f"{img.name}: {len(chunks)} chunks, sending {len(keep)} ({sent_mib:.0f} MiB) in {len(groups)} pieces; "
@@ -112,7 +137,13 @@ def main():
     if not a.dry_run:
         slot = wait_ready()
         print(f"bootloader ready (slot {slot})", flush=True)
-        caff = subprocess.Popen(["caffeinate", "-i", "-s"])     # no Mac idle/system sleep while flashing
+        pid = phone_id()
+        if state["done"] and state.get("phone") and pid and state["phone"] != pid:
+            print("  the saved progress belongs to another phone: starting from the first piece", flush=True)
+            state = {"key": key, "done": []}
+        state["phone"] = pid or state.get("phone")
+        # No Mac idle/system sleep while flashing (macOS only; elsewhere keep the machine awake yourself).
+        caff = subprocess.Popen(["caffeinate", "-i", "-s"]) if shutil.which("caffeinate") else None
     try:
         for i, g in enumerate(groups):
             if i in state["done"]:
@@ -137,7 +168,7 @@ def main():
                 raise SystemExit(f"piece {i + 1} failed 5 times; progress saved, run again to resume")
             piece.unlink()
     finally:
-        if not a.dry_run:
+        if not a.dry_run and caff:
             caff.terminate()
     if not a.dry_run and len(state["done"]) == len(groups):
         print("ALL PIECES WRITTEN. Reboot with: fastboot reboot", flush=True)

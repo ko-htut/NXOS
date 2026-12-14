@@ -39,10 +39,12 @@ usage: python3 -I build_nx_system.py [--gsi PATH] [--out DIR]
 import argparse
 import hashlib
 import json
+import os
 import shutil
 import struct
 import subprocess
 import sys
+import time
 import zipfile
 from pathlib import Path
 
@@ -53,7 +55,8 @@ import lp  # noqa: E402
 sys.path.insert(0, str(HERE.parent / "nx-microg"))
 import microg_payload  # noqa: E402
 
-E2FS = Path("/opt/homebrew/opt/e2fsprogs/sbin")
+E2FS = Path("/opt/homebrew/opt/e2fsprogs/sbin")  # replaced by find_e2fs() in main()
+E2FS_TOOLS = ("debugfs", "e2fsck", "resize2fs", "dumpe2fs")
 LABEL = b"u:object_r:system_file:s0\0"
 SUPER = HERE.parent / "nx-camera/cn20260602-update/final-images/super.img"
 
@@ -229,6 +232,26 @@ def sha(path):
         for block in iter(lambda: f.read(1 << 20), b""):
             h.update(block)
     return h.hexdigest()
+
+
+def find_e2fs():
+    """The e2fsprogs sbin directory: $NX_E2FS, then Homebrew (Apple Silicon, Intel), then PATH (Linux)."""
+    candidates = [Path(os.environ["NX_E2FS"])] if os.environ.get("NX_E2FS") else []
+    candidates += [Path("/opt/homebrew/opt/e2fsprogs/sbin"), Path("/usr/local/opt/e2fsprogs/sbin")]
+    found = shutil.which("debugfs") or shutil.which("debugfs", path="/usr/sbin:/sbin")
+    if found:
+        candidates.append(Path(found).resolve().parent)
+    for c in candidates:
+        if all((c / tool).exists() for tool in E2FS_TOOLS):
+            return c
+    raise SystemExit("e2fsprogs not found. macOS: brew install e2fsprogs. Linux: apt install e2fsprogs. "
+                     "Or set NX_E2FS to the directory that holds debugfs, e2fsck, resize2fs and dumpe2fs.")
+
+
+def e2fs_version():
+    proc = subprocess.run([str(E2FS / "debugfs"), "-V"], capture_output=True, text=True)
+    lines = (proc.stdout + proc.stderr).strip().splitlines()
+    return lines[0] if lines else "unknown"
 
 
 def run(*args, ok=(0,)):
@@ -548,7 +571,7 @@ def build_system(gsi, out_dir, gapps=None, microg=None):
     assert "oat" not in oat, "stale SystemUI oat still present"
     for stale in m_rm:
         assert "Inode:" not in run(E2FS / "debugfs", "-R", f"stat {stale}", image), f"{stale} still present"
-    return image, checked, m_receipt
+    return image, checked, m_receipt, files
 
 
 BLK = 4096
@@ -611,23 +634,48 @@ def main():
     ap.add_argument("--out", type=Path, default=HERE / "out")
     ap.add_argument("--gapps", type=Path, help="MindTheGapps zip: owner's dev build only (never a release)")
     ap.add_argument("--microg", type=Path, help="dir with the microG APKs + SHA256SUMS.txt (firmware/microg)")
+    ap.add_argument("--epoch", type=int, default=int(os.environ.get("SOURCE_DATE_EPOCH") or time.time()),
+                    help="timestamp for every file and superblock time the build writes (default: now). The same "
+                         "epoch and the same inputs give a byte-identical image; reuse the epoch from a release "
+                         "receipt to reproduce it. A new release needs a new (later) epoch: PackageManager's "
+                         "parse cache trusts an APK whose path and mtime did not change.")
     args = ap.parse_args()
+    global E2FS
+    E2FS = find_e2fs()
+    # libext2fs (debugfs, resize2fs) reads E2FSPROGS_FAKE_TIME / SOURCE_DATE_EPOCH; e2fsck reads E2FSCK_TIME.
+    for var in ("SOURCE_DATE_EPOCH", "E2FSPROGS_FAKE_TIME", "E2FSCK_TIME"):
+        os.environ[var] = str(args.epoch)
     gsi = args.gsi.resolve()
     out = args.out.resolve()
+    sounds = {**{f"sound {g}/{n}": SOUNDS / g / f"{n}.ogg" for g, names in NX_SOUNDS.items() for n in names},
+              **{f"pack sound {k}": v for k, v in PACK_SOUNDS.items()},
+              **{f"pack haptic {k}": v for k, v in PACK_HAPTICS.items()}}
+    missing = [f"{name}: {path}" for name, path in {**INPUTS, **sounds}.items() if not path.exists()]
+    if not gsi.exists():
+        missing.insert(0, f"GSI system.img: {gsi}")
+    if not SUPER.exists():
+        missing.insert(0, f"CN20260602 super: {SUPER}")
+    if missing:
+        raise SystemExit(f"{len(missing)} build inputs are missing (first: {missing[0]}). "
+                         "Run tools/nxkit/nxkit.py fetch, or see docs/INSTALL-NEW-NX1.md.")
     out.mkdir(parents=True, exist_ok=True)
-    for name, path in INPUTS.items():
-        assert path.exists(), f"missing input {name}: {path}"
     gapps = args.gapps.resolve() if args.gapps else None
     microg = args.microg.resolve() if args.microg else None
     assert not (gapps and microg), "--gapps and --microg are exclusive (both provide com.google.android.gms)"
-    image, checked, m_receipt = build_system(gsi, out, gapps, microg)
+    image, checked, m_receipt, files = build_system(gsi, out, gapps, microg)
     super_out = out / "super-nx-prefix.sparse.img"
     sup = build_super(image, super_out)
     receipt = {
+        "epoch": args.epoch,
+        "e2fsprogs": e2fs_version(),
         "gsi": str(gsi), "gsi_sha256": sha(gsi),
-        "inputs": {k: {"path": str(v), "sha256": sha(v)} for k, v in INPUTS.items()},
+        "inputs": {k: {"path": str(v), "rel": str(v.relative_to(ROOT)), "sha256": sha(v)} for k, v in INPUTS.items()},
         "system_image": str(image), "system_sha256": sha(image), "system_bytes": image.stat().st_size,
         "injected_files_verified": checked, "super": str(super_out), **sup,
+        # Where each injected file came from, for files in this repository that the build does not generate
+        # (INPUTS plus the sound pack): tools/nxkit/nxkit.py pack bundles exactly these.
+        "sources": {path: str(Path(src).resolve().relative_to(ROOT)) for path, src in files.items()
+                    if Path(src).resolve().is_relative_to(ROOT) and not Path(src).resolve().is_relative_to(out)},
         "gapps": {"zip": str(gapps), "sha256": sha(gapps), "skipped": list(GAPPS_SKIP)} if gapps else None,
         "microg": m_receipt,
     }
